@@ -1,0 +1,369 @@
+"""Read-only operations over a trusted, immutable local snapshot store.
+
+A handle verifies a snapshot on first use. Warm calls retain that validated
+manifest, verify the selected content on read, and recheck a changed index.
+This bounded cache is not protection from hostile concurrent filesystem writers.
+"""
+from __future__ import annotations
+
+import base64
+from collections import OrderedDict
+from copy import deepcopy
+import hashlib
+import hmac
+import json
+from pathlib import Path
+import re
+import sqlite3
+import stat
+import threading
+
+from . import __version__
+from .admission import serving_policy
+from .common import AOMError, canonical_bytes, sha256_bytes
+from .constraints import IDENTIFIER, TOPIC_LIMIT
+from .snapshot import read_unit, verify_index, verify_snapshot
+from .store import active_snapshot, cursor_secret
+
+
+TOOLS = {"get_corpus_status", "list_publications", "get_table_of_contents",
+         "search", "read_pattern", "read_section", "backlinks"}
+KINDS = {"model", "pattern", "guide", "tradeoff", "case"}
+PAGE_LIMIT = 1000
+READ_LIMIT = 1_000_000
+QUERY_LIMIT = 512
+TOKEN_LIMIT = 32
+CURSOR_LIMIT = 4096
+HANDLE_LIMIT = 2
+# Change this value when result ordering, filtering, or continuation semantics
+# change. Content identity alone cannot bind a cursor to serving-code behavior.
+CURSOR_RULES_VERSION = "aom-read-order-and-cursor-v2"
+PARAMETERS = {
+    "get_corpus_status": (set(), set()),
+    "list_publications": ({"cursor", "limit", "expected_snapshot"}, set()),
+    "get_table_of_contents": ({"publication", "expected_snapshot"},
+                              {"publication", "expected_snapshot"}),
+    "search": ({"query", "kind", "topic", "limit", "cursor", "expected_snapshot"},
+               {"query"}),
+    "read_pattern": ({"pattern_id", "expected_snapshot", "offset", "limit"},
+                     {"pattern_id", "expected_snapshot"}),
+    "read_section": ({"publication", "section", "expected_snapshot", "offset", "limit"},
+                     {"publication", "section", "expected_snapshot"}),
+    "backlinks": ({"id", "expected_snapshot"}, {"id", "expected_snapshot"}),
+}
+
+
+def _invalid(message="Invalid application arguments."):
+    raise AOMError("invalid_argument", message)
+
+
+def _check_request(request):
+    if type(request) is not dict or request.get("tool") not in TOOLS:
+        _invalid("A supported application operation is required.")
+    tool = request["tool"]
+    if set(request) != {"tool", "arguments"} or type(request.get("arguments")) is not dict:
+        _invalid()
+    args = request["arguments"]
+    allowed, required = PARAMETERS[tool]
+    if set(args) - allowed or not required <= set(args):
+        _invalid()
+    for name, value in args.items():
+        if name in {"offset", "limit"}:
+            if type(value) is not int or value < (0 if name == "offset" else 1):
+                _invalid()
+            if name == "limit" and value > (READ_LIMIT if tool.startswith("read_") else PAGE_LIMIT):
+                _invalid("Requested limit exceeds the documented application bound.")
+        elif type(value) is not str or not value:
+            _invalid()
+        elif name in {"id", "section", "pattern_id", "publication"}:
+            if IDENTIFIER.fullmatch(value) is None:
+                _invalid("Invalid identifier.")
+        elif name == "kind" and value not in KINDS:
+            _invalid()
+        elif name == "cursor" and len(value) > CURSOR_LIMIT:
+            _invalid("Invalid continuation cursor.")
+        elif name == "topic" and len(value) > TOPIC_LIMIT:
+            _invalid()
+        elif name == "expected_snapshot" and len(value) > 128:
+            _invalid()
+        elif name == "query":
+            if len(value) > QUERY_LIMIT or not value.strip():
+                _invalid("Search query is empty or exceeds the documented application bound.")
+            if len(re.findall(r"[^\W_]+", value)) > TOKEN_LIMIT:
+                _invalid("Search query has too many terms.")
+        if isinstance(value, str):
+            try:
+                value.encode("utf-8")
+            except UnicodeError:
+                _invalid("Application strings must be valid UTF-8 text.")
+
+
+def _file_signature(path):
+    """A change detector for trusted local files, not an integrity proof."""
+    details = path.lstat()
+    if not stat.S_ISREG(details.st_mode):
+        raise AOMError("unavailable", "Library data is not a regular file.")
+    return (details.st_dev, details.st_ino, details.st_size,
+            details.st_mtime_ns, details.st_ctime_ns)
+
+
+def _index_signature(directory):
+    try:
+        return _file_signature(directory / "index.sqlite")
+    except (OSError, AOMError):
+        return None
+
+
+class _SnapshotHandle:
+    def __init__(self, manifest, manifest_signature, index_signature, invalid_index_signature=None):
+        self.manifest = manifest
+        self.manifest_signature = manifest_signature
+        self.index_signature = index_signature
+        self.invalid_index_signature = invalid_index_signature
+        self.index_lock = threading.Lock()
+        self.units = {u["id"]: u for u in manifest["units"]}
+        self.unavailable = {u["id"]: u for u in manifest["content_identity"].get("unavailable_entries", [])}
+        self.publications = {p["id"]: p for p in manifest["publications"]}
+        self.ordered_publications = sorted(self.publications.values(), key=lambda p: p["id"])
+        self.sections = {pid: [] for pid in self.publications}
+        for unit in sorted(self.units.values(), key=lambda u: u["id"]):
+            self.sections[unit["publication"]].append(
+                {key: unit[key] for key in ("id", "title", "kind")})
+
+
+class Library:
+    """Resolve active identity once per call; retain at most two validated handles.
+
+    Only immutable metadata is cached. Every read hashes its selected file; no
+    SQLite connection is shared between calls. An in-flight call keeps its own
+    handle even if promotion or cache eviction occurs meanwhile.
+    """
+
+    def __init__(self, store: Path):
+        self.store = Path(store)
+        self._handles = OrderedDict()
+        self._handles_lock = threading.Lock()
+
+    def _handle(self, snapshot, directory):
+        signature = _file_signature(directory / "manifest.json")
+        with self._handles_lock:
+            cached = self._handles.get(snapshot)
+            if cached is not None and cached.manifest_signature == signature:
+                self._handles.move_to_end(snapshot)
+                return cached
+            self._handles.pop(snapshot, None)
+            index_signature = _index_signature(directory)
+            invalid_index_signature = None
+            try:
+                # Normal cold load establishes both canonical and derived data.
+                manifest = verify_snapshot(directory, check_index=True)
+            except AOMError:
+                # An unavailable index must not prevent exact canonical reads.
+                # This fallback cannot hide canonical/manifest corruption.
+                manifest = verify_snapshot(directory, check_index=False)
+                if _index_signature(directory) == index_signature:
+                    invalid_index_signature = index_signature
+                index_signature = None
+            if manifest["snapshot"] != snapshot or _file_signature(directory / "manifest.json") != signature:
+                raise AOMError("unavailable", "Active snapshot identity changed during validation.")
+            if index_signature is not None and _index_signature(directory) != index_signature:
+                raise AOMError("unavailable", "Search index changed during validation.")
+            handle = _SnapshotHandle(manifest, signature, index_signature, invalid_index_signature)
+            self._handles[snapshot] = handle
+            while len(self._handles) > HANDLE_LIMIT:
+                self._handles.popitem(last=False)
+            return handle
+
+    @staticmethod
+    def _checked_index(directory, handle):
+        with handle.index_lock:
+            signature = _index_signature(directory)
+            if signature is None:
+                raise AOMError("unavailable", "The search index is unavailable.")
+            if signature == handle.invalid_index_signature:
+                raise AOMError("unavailable", "The search index failed validation.")
+            if signature != handle.index_signature:
+                try:
+                    verify_index(directory, handle.manifest)
+                except AOMError:
+                    if _index_signature(directory) == signature:
+                        handle.invalid_index_signature = signature
+                    raise
+                if _index_signature(directory) != signature:
+                    raise AOMError("unavailable", "Search index changed during validation.")
+                handle.index_signature = signature
+                handle.invalid_index_signature = None
+
+    def call(self, request: dict) -> dict:
+        # Unknown operations remain outside the known-operation response union.
+        if type(request) is not dict or type(request.get("tool")) is not str or request["tool"] not in TOOLS:
+            _invalid("A supported application operation is required.")
+        tool = request["tool"]
+        snapshot = "unavailable"
+        try:
+            _check_request(request)
+            snapshot, directory = active_snapshot(self.store)
+            policy = serving_policy(self.store, snapshot)
+            if not policy["serve"] or (not policy["discover"] and tool in {
+                    "list_publications", "get_table_of_contents", "search", "backlinks"}):
+                raise AOMError("unavailable", "The requested library operation is unavailable under the current disposition.")
+            handle = self._handle(snapshot, directory)
+            args = request["arguments"]
+            if args.get("expected_snapshot", snapshot) != snapshot:
+                raise AOMError("snapshot_mismatch", "The requested snapshot is not active.")
+            position = self._position(tool, args, snapshot)
+            data = self._dispatch(tool, args, snapshot, directory, handle, position)
+            return {"tool": tool, "status": "ok", "snapshot": snapshot, "data": deepcopy(data)}
+        except AOMError as exc:
+            return {"tool": tool, "status": "error", "snapshot": snapshot,
+                    "error": {"code": exc.code, "message": exc.message}}
+        except (OSError, ValueError, KeyError, TypeError, sqlite3.Error, UnicodeError):
+            return {"tool": tool, "status": "error", "snapshot": snapshot,
+                    "error": {"code": "unavailable", "message": "The active library data is unavailable."}}
+
+    def _binding(self, tool, args, snapshot, position):
+        # Integrity token, not authorization or encryption; no query in payload.
+        request_hash = sha256_bytes(canonical_bytes({
+            "query": args.get("query"), "kind": args.get("kind"), "topic": args.get("topic")}))
+        return {"version": 2, "rules_version": CURSOR_RULES_VERSION, "tool": tool,
+                "snapshot": snapshot, "request_sha256": request_hash, "position": position}
+
+    def _cursor(self, tool, args, snapshot, position):
+        payload = canonical_bytes(self._binding(tool, args, snapshot, position))
+        encoded = base64.urlsafe_b64encode(payload).decode("ascii").rstrip("=")
+        signature = hmac.new(cursor_secret(self.store), payload, hashlib.sha256).hexdigest()
+        return encoded + "." + signature
+
+    def _position(self, tool, args, snapshot):
+        cursor = args.get("cursor")
+        if cursor is None:
+            return 0
+        try:
+            encoded, signature = cursor.split(".")
+            if re.fullmatch(r"[A-Za-z0-9_-]+", encoded) is None or re.fullmatch(r"[0-9a-f]{64}", signature) is None:
+                _invalid("Invalid continuation cursor.")
+            payload = base64.b64decode(encoded + "=" * (-len(encoded) % 4), altchars=b"-_", validate=True)
+            expected = hmac.new(cursor_secret(self.store), payload, hashlib.sha256).hexdigest()
+            if not hmac.compare_digest(signature, expected):
+                _invalid("Invalid continuation cursor.")
+            binding = json.loads(payload)
+            if type(binding) is not dict or set(binding) != set(self._binding(tool, args, snapshot, 0)):
+                _invalid("Invalid continuation cursor.")
+            if type(binding["position"]) is not int or binding["position"] < 0 or type(binding["version"]) is not int or binding["version"] != 2:
+                _invalid("Invalid continuation cursor.")
+            if binding["snapshot"] != snapshot:
+                raise AOMError("snapshot_mismatch", "The cursor snapshot is not active.")
+            if binding != self._binding(tool, args, snapshot, binding["position"]):
+                _invalid("The continuation cursor belongs to another request or serving-rule version.")
+            return binding["position"]
+        except (ValueError, TypeError, KeyError, UnicodeError):
+            _invalid("Invalid continuation cursor.")
+
+    def _page(self, values, key, tool, args, snapshot, position):
+        if position > len(values):
+            _invalid("Invalid continuation position.")
+        end = min(position + args.get("limit", 20), len(values))
+        return {key: values[position:end], "next_cursor":
+                self._cursor(tool, args, snapshot, end) if end < len(values) else None}
+
+    @staticmethod
+    def _text(directory, unit):
+        return read_unit(directory, unit)
+
+    def _dispatch(self, tool, args, snapshot, directory, handle, position):
+        manifest, units, publications = handle.manifest, handle.units, handle.publications
+        if tool == "get_corpus_status":
+            identity = manifest["content_identity"]
+            profile = identity["scope"]
+            return {"server_version": __version__, "built_at": manifest["built_at"],
+                    "source_revisions": [{"source": r["id"], "revision": r["revision"],
+                        "checked_at": manifest["built_at"], "freshness": "unknown"}
+                        for r in identity.get("source_revisions", [])],
+                    "completeness": {"available_units": len(units),
+                                     "required_units": len(units) + len(identity.get("unavailable_entries", []))},
+                    "validation": {"scope": f"Input profile: {profile}. Structural checks do not establish public distribution, MCP transport or method validation.",
+                                   "status": "not_run", "evidence_refs": []}}
+        if tool == "list_publications":
+            return self._page(handle.ordered_publications, "publications", tool, args, snapshot, position)
+        if tool in {"get_table_of_contents", "read_section"} and args["publication"] not in publications:
+            raise AOMError("not_found", "Publication not found.")
+        if tool == "get_table_of_contents":
+            return {"publication": args["publication"], "sections": handle.sections[args["publication"]]}
+        if tool == "search":
+            self._checked_index(directory, handle)
+            return self._search(directory, units, args, snapshot, position)
+        uid = args.get("pattern_id", args.get("section", args.get("id")))
+        unit = units.get(uid)
+        if unit is None and uid in handle.unavailable and tool in {"read_pattern", "read_section"}:
+            raise AOMError("unavailable", "The known unit is planned or currently unavailable.")
+        if (unit is None and uid not in handle.unavailable) or (tool == "read_pattern" and unit["kind"] != "pattern") or (
+                tool == "read_section" and unit["publication"] != args["publication"]):
+            raise AOMError("not_found", "Unit not found.")
+        if tool in {"read_pattern", "read_section"}:
+            text = self._text(directory, unit)
+            offset = args.get("offset", 0)
+            if offset > len(text):
+                _invalid("Read offset exceeds the canonical content length.")
+            end = min(offset + args.get("limit", len(text)), len(text))
+            return {"id": uid, "kind": unit["kind"], "language": "en", "text": text[offset:end],
+                    "citation": unit["citation"], "content_sha256": unit["text_sha256"],
+                    "offset": offset, "total_characters": len(text), "complete": end == len(text),
+                    "next_offset": None if end == len(text) else end}
+        # Literal backlinks intentionally inspect corpus bodies. This operation
+        # remains corpus-sized; it is not covered by the paged-search work bound.
+        links = []
+        mention = re.compile(r"(?<![A-Za-z0-9._-])" + re.escape(uid) + r"(?![A-Za-z0-9._-])")
+        for source in sorted(units.values(), key=lambda u: u["id"]):
+            links.extend(link for link in source["relations"] if link["target"] == uid)
+            if source["id"] == uid:
+                continue
+            text = self._text(directory, source)
+            found = mention.search(text)
+            if found:
+                links.append({"source": source["id"], "target": uid, "citation": source["citation"],
+                              "kind": "literal_mention", "excerpt": text[max(0, found.start()-50):found.end()+80]})
+        return {"id": uid, "links": links}
+
+    def _search(self, directory, units, args, snapshot, position):
+        query = args["query"]
+        values = []
+        if query in units:
+            select = "SELECT u.id FROM units AS u WHERE u.id = ?"
+            values.append(query)
+            ordering = " ORDER BY u.id"
+        else:
+            terms = re.findall(r"[^\W_]+", query)
+            if not terms:
+                return {"results": [], "next_cursor": None}
+            # Never interpret request text as FTS operators, SQL or paths.
+            expression = " AND ".join('"' + term.replace('"', '""') + '"' for term in terms)
+            select = ("SELECT u.id FROM search_index JOIN units AS u ON u.id = search_index.id "
+                      "WHERE search_index MATCH ?")
+            values.append(expression)
+            ordering = " ORDER BY bm25(search_index), u.id"
+        if "kind" in args:
+            select += " AND u.kind = ?"
+            values.append(args["kind"])
+        if "topic" in args:
+            select += " AND EXISTS (SELECT 1 FROM json_each(u.topics) WHERE value = ?)"
+            values.append(args["topic"])
+        limit = args.get("limit", 20)
+        connection = sqlite3.connect((directory / "index.sqlite").as_uri() + "?mode=ro", uri=True)
+        try:
+            connection.execute("PRAGMA query_only=ON")
+            # SQL may still scan/rank matching rows. Only at most limit + 1 IDs
+            # cross into Python, and only this page's bodies become snippets.
+            ids = [row[0] for row in connection.execute(
+                select + ordering + " LIMIT ? OFFSET ?", (*values, limit + 1, position))]
+        finally:
+            connection.close()
+        if position and not ids:
+            _invalid("Invalid continuation position.")
+        results = []
+        for uid in ids[:limit]:
+            unit = units[uid]
+            text = self._text(directory, unit)
+            results.append({"id": uid, "kind": unit["kind"], "title": unit["title"],
+                            "snippet": text[:240], "citation": unit["citation"]})
+        return {"results": results, "next_cursor":
+                self._cursor("search", args, snapshot, position + limit) if len(ids) > limit else None}

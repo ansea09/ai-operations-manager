@@ -1,0 +1,140 @@
+---
+id: OM.P19
+kind: pattern
+title: Reconcile Portfolio Starts, Buffers and Operating Commitments
+version: 0.1.2
+language: en
+author: Anna Lubenchenko
+license: CC-BY-4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+updated: 2026-11-27
+editorial_status: draft
+distribution: public
+intended_use: Resolve a bounded conflict among starts, continuing service, shared provision, reserves and accepted results across cases or horizons.
+applicability:
+  - Individually reasonable admission, service, improvement or financial decisions cannot coexist under the same resource and protection conditions.
+  - New releases create future operating demand or a proposed reallocation moves burden to another commitment or recipient.
+source_refs:
+  - id: FPF-OPS19-423f9d3
+    url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6056-L6292
+    description: OPS.19, Reconcile Simultaneous Operating Work Across Cases and Scales; complete body read through MCP FPF Tools in snapshot 20261125T054841Z-7b084255babf17c2.
+  - id: TENDON-TAMEFLOW-2022
+    description: Steve Tendon, The Book of TameFlow, edition 17 January 2022; chapters 8–9, 12–17, especially future workload pp. 127–133, protection pp. 226–230, and execution/governance pp. 248–270.
+  - id: CIO-TAMEFLOW-2014
+    description: The CIO's Guide to Breakthrough Project Portfolio Performance, supplied 2014 edition; chapters 2–4, 6 and 8. Qualified full-reading findings support build/run demand and portfolio protection as design inputs.
+  - id: AOM-SEVEN-BOOKS-2026-11-26
+    description: Authored application informed by the cited seven-book sources; public editions, bounded contributions and transfer limits are identified in the bibliography.
+relations:
+  - type: requires_result
+    target: OM.P05
+    note: Reuse checked common-resource sequences, reserve terms and bounds for the affected alternatives; obtain only the missing feasibility result and include each donor's displaced work.
+    condition: "The cross-case choice depends on unresolved common-resource feasibility, reserve terms or displacement."
+    result: "Checked sequences, reserve terms or necessary bounds for the affected alternatives and each donor obligation."
+    reuse_or_stop: "Reuse adequate local accounts; obtain only the missing feasibility result and keep protected service explicit."
+  - type: requires_result
+    target: OM.P06
+    note: Preserve the exact current promise and a qualified outlook where the choice changes delivery; a changed start or forecast does not revise the promise.
+    condition: "The portfolio choice affects a delivery promise whose supported outlook or disposition is unresolved."
+    result: "The exact current promise, qualified outlook and effective authority or unresolved commitment decision."
+    reuse_or_stop: "Reuse a current sufficient promise account; changing the portfolio start does not revise the promise automatically."
+  - type: requires_result
+    target: OM.P09
+    note: Obtain a whole-period operating and dated-money comparison when it can change the choice; a ratio ranking cannot replace that result.
+    condition: "Whole-period economics, indivisible expense, demand or dated funding can change the cross-case choice."
+    result: "A qualified common-period operating and dated-money comparison for the feasible alternatives."
+    reuse_or_stop: "Reuse an adequate comparison; omit a new financial model when economics cannot change the bounded decision."
+  - type: continues_with
+    target: OM.P18
+    note: Route a current exception or required protection through its own evidence and authority; a portfolio comparison must not delay an already authorized response.
+    condition: "The cross-case account identifies a current exception or protection question needing its own response."
+    result: "The affected service or result, interpretable signal, existing protection and actual authority conditions."
+    reuse_or_stop: "Use an already required authorized response directly; portfolio comparison must not delay it or repeat an adequate disposition."
+  - type: explains
+    target: OM.C03
+    note: Explains the cross-case reconciliation demonstrated by the constructed build/run case, including future-load conflict, transition cost, independent provision and the difference between a schedule and an executed commitment change.
+validation_refs: []
+---
+
+# OM.P19 — Reconcile Portfolio Starts, Buffers and Operating Commitments
+
+Use this method when a portfolio, service or resource owner must reconcile decisions that are individually reasonable but collectively incompatible. A team can have permission to launch, a support owner can have an obligation to sustain the result, and the next project can already hold the same specialist's future window. Resolving that conflict requires an operating choice across those scopes.
+
+Return a short supported reconfiguration, bounded continuation, justified refusal or unresolved decision. This authored draft does not supply authority to change an enterprise. Its teaching case and procedures remain unvalidated by agent or field evaluation.
+
+## Enter only for the unresolved cross-case question
+
+Use [OM.P05](OM.P05-protect-shared-capacity-and-control-release.md) when one current resource arrangement settles the question, P06 for one forecast/promise reconciliation, and P09 for a comparison their adequate results already support. Reuse a mature integrated account if it preserves the material conditions. Neither the word portfolio nor the number of projects requires a new master plan.
+
+Open this method when a proposed local choice exports delay, burden, cost or risk to another case, continuing service, protected reserve or future horizon and that consequence changes the answer. Name the exposed choice: start another package, lend a specialist, launch a support-intensive feature, consume time margin, open an improvement trial or hold current work.
+
+## Minimum account
+
+Recover the required results and actual commitments, decision horizon, current arrangement, relevant work identities and remaining demand, common qualified resources and windows, material readiness and acceptance joins, protected conditions and holders of the decisions that may change. Keep absent facts as exact gaps.
+
+Build work, run/service work and capability work can overlap in time while remaining distinct work. A shared person or common goal does not make them successive phases of one process. For intended work, retain the planned conditions; for actual work, retain occurrence evidence. The board, schedule and financial account describe these subjects and can omit a material relation.
+
+## Procedure
+
+1. **State the local choice and conflicting result.** Identify the recipient, useful service or accepted outcome, period, local reason for the proposal and the consequence that could defeat it. Say whether the request is an assessment, comparison, recommendation or authorized decision. A scoped explanation can complete an assessment without implementing a change.
+2. **Recover simultaneous current and future claims.** Include consequential accepted packages, continuing support, incident/recovery protection, preparation, returns, improvement and transition work. Follow known upstream packages to their later resource visits even when no item has arrived in the local queue. Keep optional demand separate from obligations and actual ready work separate from prospective load. Count a shared occurrence once; retain its contributions to several results.
+3. **Extend the horizon only where it changes the choice.** For a new release, identify what run, monitoring, review, compatibility or recovery demand begins, ends or changes after adoption. Use dated assumptions and uptake conditions, including retirement or transfer of old work. For capability work, include learning, mentoring, receiving use and continuing support. A completed release or training plan does not establish the projected capacity gain. [OM.M03](../models/OM.M03-shared-capacity-active-work-and-waiting.md) and [OM.M11](../models/OM.M11-scarce-expertise-and-deferred-capability-work.md) explain the candidate mechanisms.
+4. **Keep the protections distinct and executable.** Recover each buffer or reserve's protected result, units, location, source of provision, replenishment/consumption events, size basis, usable response window and actual authority. A ready-work buffer protects a resource against missing input; a commitment time reserve protects a receiving event; reserved capacity protects an ability to respond. Budget is spendable only under its actual terms and cannot supply unavailable competence or an earlier window. Do not spend the same reserve independently in several alternatives or branches.
+5. **Construct materially different whole arrangements.** Compare the current arrangement with a changed start/order, bounded hold, qualified handoff, narrower agreed outcome, additional provision or a supported refusal where applicable. Preserve mandatory joins and recipient acceptance. For each arrangement identify the exact donor work or protection that loses a resource, and the receiving result expected to improve. A green donor dashboard does not establish spare qualified capacity.
+6. **Check feasibility, then compare consequences.** Use P05's necessary bounds and checked sequences for the actual windows, interruptions, predecessors and joint work. A failed ordering rules out that ordering; a violated necessary bound can rule out the whole requested combination within its assumptions. Include preparation, donor recovery, coordination and transition. Compare service, cash, quality, recovery and evidence on their own subjects. Use [OM.P09](OM.P09-compare-service-and-fallback-options.md) when whole-period economics, indivisible expense, demand or dated funding changes the choice. Do not average unlike consequences into an unsupported score or let a contribution-per-hour ranking decide accepted obligations.
+7. **Apply the authority that governs each change.** Identify who can allocate the window, borrow a reserve, change priority, release a product, accept a handoff and revise a promise. Use current delegated authority without a redundant approval layer. A coordinator's recommendation supplies none of another holder's missing decisions. Independently authorized protection can proceed under its own rule while the remaining conflict is resolved. Preserve existing obligations until their permitted revision takes effect.
+8. **Return the disposition with an executable continuation.** State what may start, what remains held, what is preserved, the supported reason, affected recipients, remaining input or decision, and a useful review trigger. Where the task includes authorized execution, verify the actual event and receiving result before reporting it. A proposed reallocation is not implemented capacity; a revised forecast is not a revised agreement.
+
+## Read future workload without mistaking it for readiness
+
+A compact account can use these positions:
+
+| Position | Decision-relevant content |
+|---|---|
+| Case or continuing service | Stable identity, result, recipient and commitment status |
+| Future claim | Required operation or recurring duty, readiness/dependency, duration basis and prospective period |
+| Provision | Actual qualified resource, occupied or reserved windows and independent protection |
+| Receiving relation | Mandatory join, acceptance, support or other condition needed for the result |
+| Alternative | Changed start, sequence, allocation or scope; displaced work and transition |
+| Disposition | Supported choice or exact gap, actual holder, remaining obligation and review condition |
+
+Only maintain detail that can affect the decision. Normalize within each resource and calendar before comparing demands. A count of projects or the longest average elapsed column does not establish how much qualified provision is required. Conditional future scenarios should remain distinct; do not silently sum mutually exclusive options as though all are committed, or ignore simultaneous obligations because they have different sponsors.
+
+An analytical comparison horizon need not be a common deadline. Use a real integration point when multiple contributions are jointly required. Do not invent a shared commitment for independent recipients to make timelines line up. Conversely, if one mandatory contribution is late, a healthy aggregate or high count of completed children does not satisfy that joint result.
+
+## Reallocate only the provision the receiver can use
+
+Check the donor's current and prospective work, skill, access, setup and hand-back before lending a person or window. Determine whether the receiving work requires joint help or permits independent execution. Include any retained supervision, specialist review and recovery of interrupted donor work. A transfer from a low-risk project can create a later acceptance conflict that its current color does not show.
+
+For a reserve, establish whether the applicable policy permits borrowing and whether recall can preserve the protected response. If not, compare another arrangement. For time margin, check the actual dependency chain and available response: adding nominal days cannot recreate a missed earlier review or funding window. For money, inspect whether an authorized payment can obtain the needed qualified provision in time. These are different operating changes.
+
+When a current constraint appears to move, distinguish a changed workload/capacity regime from one transient disruption or a stale monitoring basis. Use P18/P03 only for the unanswered interpretation. Preserve independently sufficient protection while investigating; do not repeatedly move starts and people solely to follow the latest red point.
+
+## Return and stopping boundary
+
+The decision holder should be able to use one short account:
+
+> **Choice and conflict:** the proposed local action and the wider result it threatens. **Basis:** the simultaneous work, future load, current terms and protected conditions used. **Alternatives:** the checked arrangements and where each moves burden. **Return:** the supported reconfiguration, bounded continuation, refusal or unresolved decision, with its authority and next useful action. **Review:** the changed condition that could reopen this result.
+
+A known incompatibility across every permitted arrangement supports infeasibility or a justified refusal; show the excluding bound or argument. Missing information supports an unresolved return, not proof of impossibility. For an existing obligation, a hold or refusal still needs any applicable notice, remedy or authorized revision. A new request can be declined under the actual standing terms without inventing an unaccepted obligation.
+
+Stop when the receiving decision has adequate support or its precise missing result is visible. Observation, coordination and account maintenance have costs; count them where they consume the contested resource. Reopen affected decisions after a changed service obligation, ready date, mix, calendar, return, acceptance, reserve rule, uptake assumption, support capability or source of authority. Retain unchanged adequate results.
+
+## Constructed application and contrasting returns
+
+In [OM.C03](../cases/OM.C03-portfolio-starts-and-operating-load.md), one expert has forty usable hours: sixteen for continuing run work, four protected, and twenty available for build. A release adds six recurring expert-hours, leaving fourteen for an eighteen-hour accepted build package. The deficit is established under that window. The empty local build queue at the planning cutoff conceals the future conflict.
+
+A support handoff eventually leaves only two expert-hours of continuing review, restoring eighteen build hours, but its four-hour training transition does not repair the current deadline. The case therefore returns that branch as a future conditional arrangement with a separate current commitment decision. When independently qualified provision can already absorb the new six-hour support duty without expert supervision, the baseline expert sequence becomes feasible again. These different returns follow changed conditions, not a universal preference for starting, hiring or deferring.
+
+**Short path:** an existing portfolio arrangement already accounts for the same support demand, qualified windows, acceptance and protection. Reuse it and apply the current admission rule. Rebuilding a network diagram adds no decision value.
+
+## Grounds and evaluation limits
+
+OPS.19 by Anatoly Levenchuk supplies the cross-case operating decision, preservation of distinct work and measures, materially different arrangements, protection, authority and truthful unresolved outcomes. Its complete body was read through MCP in the pinned snapshot above; see the [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The named portfolio procedure and case are authored applications rather than a claim to implement every OPS dependency.
+
+The books contribute future workload, build/run coupling, separate buffer purposes and timely executive decisions. Their numerical promises, universal constraint rules, forced common deadlines and blanket bans on changing commitments are not adopted. The [public bibliography](../../bibliography.md#seven-book-sources) identifies the editions, contributions and transfer limits. A dashboard alone does not create trust; actual responses, authority and conditions for reporting concerns matter independently.
+
+Development cases must vary future load at identical current queues, donor loss, protected versus excess availability, transition versus steady-state capacity, real versus artificial joins, and qualified independent provision. Include sufficient positive continuations, supported refusals and exact unresolved returns. Book-derived and teaching cases belong to development; none is an independent held-out validation or an observed enterprise effect.
+
+## Attribution and source scope
+
+Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md). FPF sources are by Anatoly Levenchuk, FPF Library, under CC BY 4.0. This AOM adaptation adds operating instructions, explanations and constructed examples under the stated limits; it does not reproduce or implement every source method.

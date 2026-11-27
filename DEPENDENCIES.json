@@ -1,0 +1,436 @@
+{
+  "schema_version": 1,
+  "purpose": "Declared Python dependencies for the source-only preview; recipients install these packages themselves.",
+  "recorded_at": "2026-11-27",
+  "package_version": "0.3.0-source-preview",
+  "distribution": "source-only; no vendored third-party packages or interpreter",
+  "requirements": [
+    {
+      "path": "requirements-serving.lock",
+      "sha256": "2b955318a2d4d2473a09d1a3e394f6f093438ffc5f926798ccad05b5b3a857d7"
+    },
+    {
+      "path": "requirements-authoring.txt",
+      "sha256": "ef3483939ab75c14c2414c71e310e78ce9bea9270bf6ee5742650410b52185cb"
+    }
+  ],
+  "counts": {
+    "serving": 29,
+    "optional_authoring": 1
+  },
+  "packages": [
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "MIT",
+      "exact_version_metadata": "https://pypi.org/pypi/annotated-types/0.8.0/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/annotated-types/0.8.0/json",
+        "https://github.com/annotated-types/annotated-types",
+        "https://github.com/annotated-types/annotated-types/releases"
+      ]
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "MIT",
+      "exact_version_metadata": "https://pypi.org/pypi/anyio/4.16.0/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/anyio/4.16.0/json",
+        "https://anyio.readthedocs.io/en/latest/",
+        "https://anyio.readthedocs.io/en/stable/versionhistory.html",
+        "https://github.com/agronholm/anyio",
+        "https://github.com/agronholm/anyio/issues"
+      ]
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "MIT",
+      "exact_version_metadata": "https://pypi.org/pypi/attrs/26.1.0/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/attrs/26.1.0/json",
+        "https://www.attrs.org/",
+        "https://www.attrs.org/en/stable/changelog.html",
+        "https://github.com/python-attrs/attrs",
+        "https://github.com/sponsors/hynek",
+        "https://tidelift.com/subscription/pkg/pypi-attrs?utm_source=pypi-attrs&utm_medium=pypi"
+      ]
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "MPL-2.0",
+      "exact_version_metadata": "https://pypi.org/pypi/certifi/2026.11.20/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/certifi/2026.11.20/json",
+        "https://github.com/certifi/python-certifi",
+        "https://www.mozilla.org/en-US/MPL/2.0/",
+        "https://www.mozilla.org/en-US/MPL/2.0/FAQ/"
+      ]
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "MIT-0",
+      "exact_version_metadata": "https://pypi.org/pypi/cffi/2.1.1/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/cffi/2.1.1/json",
+        "https://cffi.readthedocs.io/",
+        "https://cffi.readthedocs.io/en/latest/whatsnew.html",
+        "https://github.com/python-cffi/cffi/releases",
+        "https://groups.google.com/forum/#!forum/python-cffi",
+        "https://github.com/python-cffi/cffi",
+        "https://github.com/python-cffi/cffi/issues"
+      ]
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "BSD-3-Clause",
+      "exact_version_metadata": "https://pypi.org/pypi/click/8.5.1/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/click/8.5.1/json",
+        "https://click.palletsprojects.com/page/changes/",
+        "https://discord.gg/pallets",
+        "https://click.palletsprojects.com/",
+        "https://palletsprojects.com/donate",
+        "https://github.com/pallets/click/"
+      ]
+    },
+    {
+      "name": "cryptography",
+      "version": "50.0.2",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "Apache-2.0 OR BSD-3-Clause",
+      "exact_version_metadata": "https://pypi.org/pypi/cryptography/50.0.2/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/cryptography/50.0.2/json",
+        "https://cryptography.io/en/latest/changelog/",
+        "https://cryptography.io/",
+        "https://github.com/pyca/cryptography",
+        "https://github.com/pyca/cryptography/issues",
+        "https://github.com/pyca/cryptography/"
+      ]
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "MIT",
+      "exact_version_metadata": "https://pypi.org/pypi/h11/0.16.0/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/h11/0.16.0/json"
+      ]
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "BSD-3-Clause",
+      "exact_version_metadata": "https://pypi.org/pypi/httpcore/1.0.9/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/httpcore/1.0.9/json",
+        "https://www.encode.io/httpcore",
+        "https://www.encode.io/httpcore/",
+        "https://github.com/encode/httpcore"
+      ]
+    },
+    {
+      "name": "httpx",
+      "version": "0.29.0",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "BSD-3-Clause",
+      "exact_version_metadata": "https://pypi.org/pypi/httpx/0.29.0/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/httpx/0.29.0/json",
+        "https://github.com/encode/httpx/blob/master/CHANGELOG.md",
+        "https://www.python-httpx.org",
+        "https://github.com/encode/httpx"
+      ]
+    },
+    {
+      "name": "httpx-sse",
+      "version": "0.4.3",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "MIT",
+      "exact_version_metadata": "https://pypi.org/pypi/httpx-sse/0.4.3/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/httpx-sse/0.4.3/json",
+        "https://github.com/florimondmanca/httpx-sse"
+      ]
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "BSD-3-Clause",
+      "exact_version_metadata": "https://pypi.org/pypi/idna/3.20/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/idna/3.20/json",
+        "https://github.com/kjd/idna/blob/master/HISTORY.md",
+        "https://github.com/kjd/idna/issues",
+        "https://github.com/kjd/idna"
+      ]
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "MIT",
+      "exact_version_metadata": "https://pypi.org/pypi/jsonschema/4.26.0/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/jsonschema/4.26.0/json",
+        "https://github.com/python-jsonschema/jsonschema",
+        "https://python-jsonschema.readthedocs.io/",
+        "https://github.com/python-jsonschema/jsonschema/issues/",
+        "https://github.com/sponsors/Julian",
+        "https://tidelift.com/subscription/pkg/pypi-jsonschema?utm_source=pypi-jsonschema&utm_medium=referral&utm_campaign=pypi-link",
+        "https://github.com/python-jsonschema/jsonschema/blob/main/CHANGELOG.rst"
+      ]
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "MIT",
+      "exact_version_metadata": "https://pypi.org/pypi/jsonschema-specifications/2025.9.1/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/jsonschema-specifications/2025.9.1/json",
+        "https://jsonschema-specifications.readthedocs.io/",
+        "https://github.com/python-jsonschema/jsonschema-specifications",
+        "https://github.com/python-jsonschema/jsonschema-specifications/issues/",
+        "https://github.com/sponsors/Julian",
+        "https://tidelift.com/subscription/pkg/pypi-jsonschema-specifications?utm_source=pypi-jsonschema-specifications&utm_medium=referral&utm_campaign=pypi-link"
+      ]
+    },
+    {
+      "name": "mcp",
+      "version": "1.26.0",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "MIT",
+      "exact_version_metadata": "https://pypi.org/pypi/mcp/1.26.0/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/mcp/1.26.0/json",
+        "https://modelcontextprotocol.io",
+        "https://github.com/modelcontextprotocol/python-sdk",
+        "https://github.com/modelcontextprotocol/python-sdk/issues"
+      ]
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "BSD-3-Clause",
+      "exact_version_metadata": "https://pypi.org/pypi/pycparser/3.12/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/pycparser/3.12/json",
+        "https://github.com/eliben/pycparser"
+      ]
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "MIT",
+      "exact_version_metadata": "https://pypi.org/pypi/pydantic/2.14.4/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/pydantic/2.14.4/json",
+        "https://github.com/pydantic/pydantic",
+        "https://pydantic.dev/docs/validation/latest/get-started/",
+        "https://github.com/sponsors/samuelcolvin",
+        "https://pydantic.dev/docs/validation/latest/get-started/changelog/"
+      ]
+    },
+    {
+      "name": "pydantic-settings",
+      "version": "2.16.3",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "MIT",
+      "exact_version_metadata": "https://pypi.org/pypi/pydantic-settings/2.16.3/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/pydantic-settings/2.16.3/json",
+        "https://github.com/pydantic/pydantic-settings",
+        "https://github.com/sponsors/samuelcolvin",
+        "https://github.com/pydantic/pydantic-settings/releases",
+        "https://docs.pydantic.dev/dev-v2/concepts/pydantic_settings/"
+      ]
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "MIT",
+      "exact_version_metadata": "https://pypi.org/pypi/pydantic_core/2.50.5/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/pydantic_core/2.50.5/json",
+        "https://github.com/sponsors/samuelcolvin",
+        "https://github.com/pydantic",
+        "https://github.com/pydantic/pydantic/tree/main/pydantic-core"
+      ]
+    },
+    {
+      "name": "PyJWT",
+      "version": "2.15.1",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "MIT",
+      "exact_version_metadata": "https://pypi.org/pypi/PyJWT/2.15.1/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/PyJWT/2.15.1/json",
+        "https://github.com/jpadilla/pyjwt"
+      ]
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "BSD-3-Clause",
+      "exact_version_metadata": "https://pypi.org/pypi/python-dotenv/1.2.4/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/python-dotenv/1.2.4/json",
+        "https://github.com/theskumar/python-dotenv"
+      ]
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.34",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "Apache-2.0",
+      "exact_version_metadata": "https://pypi.org/pypi/python-multipart/0.0.34/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/python-multipart/0.0.34/json",
+        "https://github.com/Kludex/python-multipart",
+        "https://kludex.github.io/python-multipart/",
+        "https://github.com/Kludex/python-multipart/blob/master/CHANGELOG.md"
+      ]
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "MIT",
+      "exact_version_metadata": "https://pypi.org/pypi/referencing/0.37.0/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/referencing/0.37.0/json",
+        "https://referencing.readthedocs.io/",
+        "https://github.com/python-jsonschema/referencing",
+        "https://github.com/python-jsonschema/referencing/issues/",
+        "https://github.com/sponsors/Julian",
+        "https://tidelift.com/subscription/pkg/pypi-referencing?utm_source=pypi-referencing&utm_medium=referral&utm_campaign=pypi-link",
+        "https://referencing.readthedocs.io/en/stable/changes/"
+      ]
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "MIT",
+      "exact_version_metadata": "https://pypi.org/pypi/rpds-py/2026.9.1/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/rpds-py/2026.9.1/json",
+        "https://rpds.readthedocs.io/",
+        "https://github.com/sponsors/Julian",
+        "https://github.com/crate-py/rpds",
+        "https://github.com/crate-py/rpds/issues/",
+        "https://tidelift.com/subscription/pkg/pypi-rpds-py?utm_source=pypi-rpds-py&utm_medium=referral&utm_campaign=pypi-link",
+        "https://github.com/orium/rpds"
+      ]
+    },
+    {
+      "name": "sse-starlette",
+      "version": "3.7.1",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "BSD-3-Clause",
+      "exact_version_metadata": "https://pypi.org/pypi/sse-starlette/3.7.1/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/sse-starlette/3.7.1/json",
+        "https://github.com/sysid/sse-starlette",
+        "https://github.com/sysid/sse-starlette/issues"
+      ]
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "BSD-3-Clause",
+      "exact_version_metadata": "https://pypi.org/pypi/starlette/1.10.0/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/starlette/1.10.0/json",
+        "https://github.com/Kludex/starlette",
+        "https://starlette.dev/",
+        "https://starlette.dev/release-notes/",
+        "https://github.com/sponsors/Kludex"
+      ]
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "MIT",
+      "exact_version_metadata": "https://pypi.org/pypi/typing-inspection/0.4.5/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/typing-inspection/0.4.5/json",
+        "https://github.com/pydantic/typing-inspection",
+        "https://pydantic.github.io/typing-inspection/dev/",
+        "https://github.com/pydantic/typing-inspection/blob/main/HISTORY.md"
+      ]
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "PSF-2.0",
+      "exact_version_metadata": "https://pypi.org/pypi/typing_extensions/4.16.0/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/typing_extensions/4.16.0/json",
+        "https://github.com/python/typing_extensions/issues",
+        "https://github.com/python/typing_extensions/blob/main/CHANGELOG.md",
+        "https://typing-extensions.readthedocs.io/",
+        "https://github.com/python/typing_extensions",
+        "https://github.com/python/typing/discussions"
+      ]
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.54.0",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "BSD-3-Clause",
+      "exact_version_metadata": "https://pypi.org/pypi/uvicorn/0.54.0/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/uvicorn/0.54.0/json",
+        "https://uvicorn.dev/release-notes",
+        "https://github.com/sponsors/Kludex",
+        "https://uvicorn.dev/",
+        "https://github.com/Kludex/uvicorn"
+      ]
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.3",
+      "requirement_file": "requirements-authoring.txt",
+      "license_expression": "MIT",
+      "exact_version_metadata": "https://pypi.org/pypi/PyYAML/6.0.3/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/PyYAML/6.0.3/json",
+        "https://github.com/yaml/pyyaml/issues",
+        "https://github.com/yaml/pyyaml/actions",
+        "https://pyyaml.org/wiki/PyYAMLDocumentation",
+        "http://lists.sourceforge.net/lists/listinfo/yaml-core",
+        "https://github.com/yaml/pyyaml"
+      ]
+    }
+  ],
+  "limits": [
+    "Names and versions match the inspected requirements files. Upstream license expressions are recorded from the exact-version metadata and supplied notices.",
+    "This inventory is not a complete binary SBOM, a vulnerability assessment, or an independent copyright-title guarantee.",
+    "Platform-specific wheels can contain native libraries with additional notices. Redistributing wheels, an interpreter, a virtual environment, or a container requires its own component and notice inventory.",
+    "The serving requirements pin versions without artifact hashes. Installation artifacts depend on the recipient platform and index.",
+    "The optional PyYAML authoring dependency is not required by the serving core or adapters."
+  ]
+}

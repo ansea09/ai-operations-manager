@@ -1,0 +1,2 @@
+# Optional source preparation only; never required by the serving core/adapters.
+PyYAML==6.0.3

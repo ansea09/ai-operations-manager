@@ -1,0 +1,124 @@
+{
+  "schema_version": 2,
+  "editorial_status": "draft",
+  "distribution": "internal_only",
+  "execution_status": "not_an_execution_engine",
+  "contracts": [
+    {
+      "source": "OM.P18",
+      "target": "OM.P12",
+      "trigger": "A required continuation remains unclaimed under the actual receiving rule.",
+      "source_result": "Identified case/version, obligation, queue rule and transfer evidence.",
+      "target_input": "Required continuation and evidence on each side of handoff.",
+      "preserved_conditions": "Original waiting origin, valid queue ownership, service obligation.",
+      "remaining_question": "Who accepts or validly disposes of the continuation?",
+      "receiver_use": "The operating owner uses a supported recovery or disposition.",
+      "stop_or_reuse": "Stop or reuse when adequate current responsibility is established.",
+      "counterexample": "An owned queue with a missing personal acknowledgement does not establish an orphan.",
+      "new_burden": "Count only the preparation, execution, receiving review and displaced work actually required by this continuation.",
+      "metadata_edge": {
+        "source": "OM.P18",
+        "type": "continues_with",
+        "target": "OM.P12"
+      },
+      "direction": "source_result_to_target_input"
+    },
+    {
+      "source": "OM.P18",
+      "target": "OM.P05",
+      "trigger": "Ready operations compete for the same qualified window.",
+      "source_result": "Operations, readiness, common resource, calendars and protected results.",
+      "target_input": "Finite operations and resource/receiving conditions for a feasibility check.",
+      "preserved_conditions": "Actual shared identity, required continuity, protection and accepted promises.",
+      "remaining_question": "Which sequence or provision preserves the results?",
+      "receiver_use": "The admission holder uses a checked sequence or necessary bound.",
+      "stop_or_reuse": "Reuse an adequate schedule while its conditions hold.",
+      "counterexample": "Elapsed autonomous time is not automatically exclusive human occupation.",
+      "new_burden": "Count only the preparation, execution, receiving review and displaced work actually required by this continuation.",
+      "metadata_edge": {
+        "source": "OM.P18",
+        "type": "continues_with",
+        "target": "OM.P05"
+      },
+      "direction": "source_result_to_target_input"
+    },
+    {
+      "source": "OM.P18",
+      "target": "OM.P06",
+      "trigger": "Current evidence changes the support for an accepted promise.",
+      "source_result": "Named scope, clock, evidence/model and current promise.",
+      "target_input": "Qualified scope and forecast basis, actual agreement and authority.",
+      "preserved_conditions": "Mandatory bundle, prior promise and original forecast history.",
+      "remaining_question": "What arrangement or effective agreement resolves the mismatch?",
+      "receiver_use": "The promise holder uses a bounded forecast and disposition.",
+      "stop_or_reuse": "Stop at a supported bounded forecast if no commitment decision is requested.",
+      "counterexample": "A notification alone does not revise an agreement.",
+      "new_burden": "Count only the preparation, execution, receiving review and displaced work actually required by this continuation.",
+      "metadata_edge": {
+        "source": "OM.P18",
+        "type": "continues_with",
+        "target": "OM.P06"
+      },
+      "direction": "source_result_to_target_input"
+    },
+    {
+      "source": "OM.P18",
+      "target": "OM.P02",
+      "trigger": "Observation meaning or coverage materially affects the conclusion.",
+      "source_result": "Raw observation, source/time, proposed meaning and exact affected claim.",
+      "target_input": "Claim, source and attainable discriminating evidence.",
+      "preserved_conditions": "Raw history, subject/version, known unknowns and independent protection.",
+      "remaining_question": "Which calculation or interpretation remains supported?",
+      "receiver_use": "The analyst returns a reusable measurement or evidence account.",
+      "stop_or_reuse": "Reuse sufficient evidence; missing start need not block accepted-output count.",
+      "counterexample": "A repaired recording error does not demonstrate a physical improvement.",
+      "new_burden": "Count only the preparation, execution, receiving review and displaced work actually required by this continuation.",
+      "metadata_edge": {
+        "source": "OM.P18",
+        "type": "continues_with",
+        "target": "OM.P02"
+      },
+      "direction": "source_result_to_target_input"
+    },
+    {
+      "source": "OM.P14",
+      "target": "OM.P04",
+      "trigger": "A suitable next method and product are selected but operational readiness needs checking.",
+      "source_result": "Method, input needs, work product, receiver/use and protected conditions.",
+      "target_input": "Bounded operation, capability/access, resource and receiving needs.",
+      "preserved_conditions": "Method choice distinct from admission; acceptance and obligation remainder.",
+      "remaining_question": "Can this operation start under the actual rule and window?",
+      "receiver_use": "The admission holder uses a ready/conditional/hold decision.",
+      "stop_or_reuse": "Reuse existing valid readiness; do not duplicate authorized checks.",
+      "counterexample": "A named performer in prose is not an allocated qualified window.",
+      "new_burden": "Count only the preparation, execution, receiving review and displaced work actually required by this continuation.",
+      "metadata_edge": {
+        "source": "OM.P04",
+        "type": "requires_result",
+        "target": "OM.P14"
+      },
+      "direction": "target_result_to_source_input"
+    },
+    {
+      "source": "OM.P05",
+      "target": "OM.P19",
+      "trigger": "Local feasible arrangements are incompatible across accepted work or service horizons.",
+      "source_result": "Adequate local routes, schedules, resource identities and specific conflict.",
+      "target_input": "Conflicting cases/services, commitments, windows, reserves and alternatives.",
+      "preserved_conditions": "Separate results, resource identity, authority and protected service/human conditions.",
+      "remaining_question": "Which feasible cross-case arrangement is admissible?",
+      "receiver_use": "The authorized operating holder chooses an arrangement or addresses a precise gap.",
+      "stop_or_reuse": "Retain an adequate incumbent; stop without a global enterprise redesign.",
+      "counterexample": "A single sufficient local check does not require portfolio escalation.",
+      "new_burden": "Count only the preparation, execution, receiving review and displaced work actually required by this continuation.",
+      "metadata_edge": {
+        "source": "OM.P05",
+        "type": "continues_with",
+        "target": "OM.P19"
+      },
+      "direction": "source_result_to_target_input"
+    }
+  ],
+  "version": "0.1.1",
+  "relation_dictionary": "relation-types.json"
+}

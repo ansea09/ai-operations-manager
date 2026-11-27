@@ -1,0 +1,145 @@
+{
+  "format_version": "aom-i1-selection-v1",
+  "scope": "synthetic_i1",
+  "publications": [
+    {
+      "id": "FIX.LIBRARY",
+      "title": "Synthetic I1 library",
+      "version": "1.0.0",
+      "language": "en"
+    }
+  ],
+  "source_revisions": [
+    {
+      "id": "i1-synthetic",
+      "revision": "s1"
+    }
+  ],
+  "units": [
+    {
+      "path": "corpus/en/FIX.P01.md",
+      "metadata": {
+        "id": "FIX.P01",
+        "kind": "pattern",
+        "title": "Check a synthetic queue",
+        "publication": "FIX.LIBRARY",
+        "unit_version": "1.0.0",
+        "language": "en",
+        "topics": [
+          "technical-fixture",
+          "queue"
+        ],
+        "source_refs": [
+          "fixture:original-synthetic-text"
+        ],
+        "relations": [
+          {
+            "relation_type": "uses_model",
+            "target": "FIX.M01",
+            "note": "The synthetic pattern uses this synthetic model."
+          }
+        ],
+        "editorial_status": "draft",
+        "distribution": "internal_only",
+        "intended_use": "Exercise the local I1 builder and reader; not management advice.",
+        "applicability": "Synthetic technical verification only.",
+        "validation_refs": []
+      }
+    },
+    {
+      "path": "corpus/en/FIX.M01.md",
+      "metadata": {
+        "id": "FIX.M01",
+        "kind": "model",
+        "title": "Synthetic queue model",
+        "publication": "FIX.LIBRARY",
+        "unit_version": "1.0.0",
+        "language": "en",
+        "topics": [
+          "technical-fixture",
+          "queue"
+        ],
+        "source_refs": [
+          "fixture:original-synthetic-text"
+        ],
+        "relations": [],
+        "editorial_status": "draft",
+        "distribution": "internal_only",
+        "intended_use": "Exercise the local I1 builder and reader; not management advice.",
+        "applicability": "Synthetic technical verification only.",
+        "validation_refs": []
+      }
+    },
+    {
+      "path": "corpus/en/FIX.G01.md",
+      "metadata": {
+        "id": "FIX.G01",
+        "kind": "guide",
+        "title": "Read the synthetic library",
+        "publication": "FIX.LIBRARY",
+        "unit_version": "1.0.0",
+        "language": "en",
+        "topics": [
+          "technical-fixture",
+          "queue"
+        ],
+        "source_refs": [
+          "fixture:original-synthetic-text"
+        ],
+        "relations": [],
+        "editorial_status": "draft",
+        "distribution": "internal_only",
+        "intended_use": "Exercise the local I1 builder and reader; not management advice.",
+        "applicability": "Synthetic technical verification only.",
+        "validation_refs": []
+      }
+    },
+    {
+      "path": "corpus/en/FIX.T01.md",
+      "metadata": {
+        "id": "FIX.T01",
+        "kind": "tradeoff",
+        "title": "Synthetic delivery trade-off",
+        "publication": "FIX.LIBRARY",
+        "unit_version": "1.0.0",
+        "language": "en",
+        "topics": [
+          "technical-fixture",
+          "queue"
+        ],
+        "source_refs": [
+          "fixture:original-synthetic-text"
+        ],
+        "relations": [],
+        "editorial_status": "draft",
+        "distribution": "internal_only",
+        "intended_use": "Exercise the local I1 builder and reader; not management advice.",
+        "applicability": "Synthetic technical verification only.",
+        "validation_refs": []
+      }
+    },
+    {
+      "path": "corpus/en/FIX.C01.md",
+      "metadata": {
+        "id": "FIX.C01",
+        "kind": "case",
+        "title": "Synthetic case",
+        "publication": "FIX.LIBRARY",
+        "unit_version": "1.0.0",
+        "language": "en",
+        "topics": [
+          "technical-fixture"
+        ],
+        "source_refs": [
+          "fixture:original-synthetic-text"
+        ],
+        "relations": [],
+        "editorial_status": "draft",
+        "distribution": "internal_only",
+        "intended_use": "Exercise the local I1 builder and reader; not management advice.",
+        "applicability": "Synthetic technical verification only.",
+        "validation_refs": []
+      }
+    }
+  ]
+}

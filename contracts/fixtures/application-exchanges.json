@@ -1,0 +1,1291 @@
+{
+  "fixture_version": "0.1.0",
+  "scope": "Synthetic application contract examples; no running server, publication, field validation or MCP wire conformance is asserted.",
+  "publication": {
+    "id": "FIX.PUBLICATION",
+    "title": "Synthetic contract publication",
+    "version": "0.0.0-fixture",
+    "language": "en"
+  },
+  "canonical_units": [
+    {
+      "id": "FIX.P01",
+      "kind": "pattern",
+      "title": "A synthetic receiving check",
+      "publication": "FIX.PUBLICATION",
+      "version": "0.0.0-fixture",
+      "text": "# A synthetic receiving check\n\nName the receiver and the accepted result.\nKeep the word café and the markers ✓ and 🚀 unchanged.\n",
+      "distribution": "synthetic_fixture_only",
+      "topics": [
+        "fixture"
+      ]
+    },
+    {
+      "id": "FIX.M01",
+      "kind": "model",
+      "title": "A synthetic waiting mechanism",
+      "publication": "FIX.PUBLICATION",
+      "version": "0.0.0-fixture",
+      "text": "# A synthetic waiting mechanism\n\nThis is a constructed mechanism, not an observed diagnosis.\n",
+      "distribution": "synthetic_fixture_only",
+      "topics": [
+        "fixture"
+      ]
+    },
+    {
+      "id": "FIX.G01",
+      "kind": "guide",
+      "title": "A synthetic next step",
+      "publication": "FIX.PUBLICATION",
+      "version": "0.0.0-fixture",
+      "text": "# A synthetic next step\n\nRead FIX.P01 before using its receiving check.\n",
+      "distribution": "synthetic_fixture_only",
+      "topics": [
+        "fixture"
+      ]
+    },
+    {
+      "id": "FIX.T01",
+      "kind": "tradeoff",
+      "title": "A synthetic service choice",
+      "publication": "FIX.PUBLICATION",
+      "version": "0.0.0-fixture",
+      "text": "# A synthetic service choice\n\nCompare the remaining obligation and the cost of each option.\n",
+      "distribution": "synthetic_fixture_only",
+      "topics": [
+        "fixture"
+      ]
+    },
+    {
+      "id": "FIX.C01",
+      "kind": "case",
+      "title": "A synthetic example",
+      "publication": "FIX.PUBLICATION",
+      "version": "0.0.0-fixture",
+      "text": "# A synthetic example\n\nThis invented example is not a client record.\n",
+      "distribution": "synthetic_fixture_only",
+      "topics": [
+        "fixture"
+      ]
+    }
+  ],
+  "unavailable_ids": [
+    "FIX.PRIVATE"
+  ],
+  "cursor_bindings": {
+    "fixture-cursor-2": {
+      "snapshot": "fixture-snapshot-1",
+      "tool": "search",
+      "query": "synthetic",
+      "kind": null,
+      "topic": null,
+      "position": 2
+    },
+    "fixture-cursor-4": {
+      "snapshot": "fixture-snapshot-1",
+      "tool": "search",
+      "query": "synthetic",
+      "kind": null,
+      "topic": null,
+      "position": 4
+    },
+    "fixture-cursor-old": {
+      "snapshot": "fixture-snapshot-0",
+      "tool": "search",
+      "query": "synthetic",
+      "kind": null,
+      "topic": null,
+      "position": 2
+    },
+    "fixture-publication-1": {
+      "snapshot": "fixture-snapshot-1",
+      "tool": "list_publications",
+      "query": null,
+      "kind": null,
+      "topic": null,
+      "position": 1
+    }
+  },
+  "read_sequences": [
+    [
+      "CT09-read-first-part",
+      "CT10-read-last-part"
+    ]
+  ],
+  "cases": [
+    {
+      "id": "CT01-status",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "get_corpus_status",
+          "arguments": {}
+        },
+        "response": {
+          "tool": "get_corpus_status",
+          "status": "ok",
+          "snapshot": "fixture-snapshot-1",
+          "data": {
+            "server_version": "0.0.0-fixture",
+            "built_at": "2026-11-26T00:00:00Z",
+            "source_revisions": [
+              {
+                "source": "synthetic-fixture",
+                "revision": "fixture-1",
+                "checked_at": "2026-11-26T00:00:00Z",
+                "freshness": "unknown"
+              }
+            ],
+            "completeness": {
+              "available_units": 5,
+              "required_units": 5
+            },
+            "validation": {
+              "scope": "Synthetic application examples only",
+              "status": "not_run",
+              "evidence_refs": []
+            }
+          }
+        },
+        "text_response": "{\n  \"tool\": \"get_corpus_status\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"server_version\": \"0.0.0-fixture\",\n    \"built_at\": \"2026-11-26T00:00:00Z\",\n    \"source_revisions\": [\n      {\n        \"source\": \"synthetic-fixture\",\n        \"revision\": \"fixture-1\",\n        \"checked_at\": \"2026-11-26T00:00:00Z\",\n        \"freshness\": \"unknown\"\n      }\n    ],\n    \"completeness\": {\n      \"available_units\": 5,\n      \"required_units\": 5\n    },\n    \"validation\": {\n      \"scope\": \"Synthetic application examples only\",\n      \"status\": \"not_run\",\n      \"evidence_refs\": []\n    }\n  }\n}"
+      }
+    },
+    {
+      "id": "CT02-list",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "list_publications",
+          "arguments": {
+            "limit": 1,
+            "expected_snapshot": "fixture-snapshot-1"
+          }
+        },
+        "response": {
+          "tool": "list_publications",
+          "status": "ok",
+          "snapshot": "fixture-snapshot-1",
+          "data": {
+            "publications": [
+              {
+                "id": "FIX.PUBLICATION",
+                "title": "Synthetic contract publication",
+                "version": "0.0.0-fixture",
+                "language": "en"
+              }
+            ],
+            "next_cursor": "fixture-publication-1"
+          }
+        },
+        "text_response": "{\n  \"tool\": \"list_publications\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"publications\": [\n      {\n        \"id\": \"FIX.PUBLICATION\",\n        \"title\": \"Synthetic contract publication\",\n        \"version\": \"0.0.0-fixture\",\n        \"language\": \"en\"\n      }\n    ],\n    \"next_cursor\": \"fixture-publication-1\"\n  }\n}"
+      }
+    },
+    {
+      "id": "CT03-toc",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "get_table_of_contents",
+          "arguments": {
+            "publication": "FIX.PUBLICATION",
+            "expected_snapshot": "fixture-snapshot-1"
+          }
+        },
+        "response": {
+          "tool": "get_table_of_contents",
+          "status": "ok",
+          "snapshot": "fixture-snapshot-1",
+          "data": {
+            "publication": "FIX.PUBLICATION",
+            "sections": [
+              {
+                "id": "FIX.C01",
+                "title": "A synthetic example",
+                "kind": "case"
+              },
+              {
+                "id": "FIX.G01",
+                "title": "A synthetic next step",
+                "kind": "guide"
+              },
+              {
+                "id": "FIX.M01",
+                "title": "A synthetic waiting mechanism",
+                "kind": "model"
+              },
+              {
+                "id": "FIX.P01",
+                "title": "A synthetic receiving check",
+                "kind": "pattern"
+              },
+              {
+                "id": "FIX.T01",
+                "title": "A synthetic service choice",
+                "kind": "tradeoff"
+              }
+            ]
+          }
+        },
+        "text_response": "{\n  \"tool\": \"get_table_of_contents\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"publication\": \"FIX.PUBLICATION\",\n    \"sections\": [\n      {\n        \"id\": \"FIX.C01\",\n        \"title\": \"A synthetic example\",\n        \"kind\": \"case\"\n      },\n      {\n        \"id\": \"FIX.G01\",\n        \"title\": \"A synthetic next step\",\n        \"kind\": \"guide\"\n      },\n      {\n        \"id\": \"FIX.M01\",\n        \"title\": \"A synthetic waiting mechanism\",\n        \"kind\": \"model\"\n      },\n      {\n        \"id\": \"FIX.P01\",\n        \"title\": \"A synthetic receiving check\",\n        \"kind\": \"pattern\"\n      },\n      {\n        \"id\": \"FIX.T01\",\n        \"title\": \"A synthetic service choice\",\n        \"kind\": \"tradeoff\"\n      }\n    ]\n  }\n}"
+      }
+    },
+    {
+      "id": "CT04-search-first",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "search",
+          "arguments": {
+            "query": "synthetic",
+            "limit": 2,
+            "expected_snapshot": "fixture-snapshot-1"
+          }
+        },
+        "response": {
+          "tool": "search",
+          "status": "ok",
+          "snapshot": "fixture-snapshot-1",
+          "data": {
+            "results": [
+              {
+                "id": "FIX.C01",
+                "title": "A synthetic example",
+                "kind": "case",
+                "snippet": "# A synthetic example\n\nThis invented example ",
+                "citation": {
+                  "publication": "FIX.PUBLICATION",
+                  "section": "FIX.C01",
+                  "unit_version": "0.0.0-fixture",
+                  "source_refs": [
+                    "fixture:original-synthetic-text"
+                  ],
+                  "uri": "https://example.invalid/aom/FIX.C01"
+                }
+              },
+              {
+                "id": "FIX.G01",
+                "title": "A synthetic next step",
+                "kind": "guide",
+                "snippet": "# A synthetic next step\n\nRead FIX.P01 before ",
+                "citation": {
+                  "publication": "FIX.PUBLICATION",
+                  "section": "FIX.G01",
+                  "unit_version": "0.0.0-fixture",
+                  "source_refs": [
+                    "fixture:original-synthetic-text"
+                  ],
+                  "uri": "https://example.invalid/aom/FIX.G01"
+                }
+              }
+            ],
+            "next_cursor": "fixture-cursor-2"
+          }
+        },
+        "text_response": "{\n  \"tool\": \"search\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"results\": [\n      {\n        \"id\": \"FIX.C01\",\n        \"title\": \"A synthetic example\",\n        \"kind\": \"case\",\n        \"snippet\": \"# A synthetic example\\n\\nThis invented example \",\n        \"citation\": {\n          \"publication\": \"FIX.PUBLICATION\",\n          \"section\": \"FIX.C01\",\n          \"unit_version\": \"0.0.0-fixture\",\n          \"source_refs\": [\n            \"fixture:original-synthetic-text\"\n          ],\n          \"uri\": \"https://example.invalid/aom/FIX.C01\"\n        }\n      },\n      {\n        \"id\": \"FIX.G01\",\n        \"title\": \"A synthetic next step\",\n        \"kind\": \"guide\",\n        \"snippet\": \"# A synthetic next step\\n\\nRead FIX.P01 before \",\n        \"citation\": {\n          \"publication\": \"FIX.PUBLICATION\",\n          \"section\": \"FIX.G01\",\n          \"unit_version\": \"0.0.0-fixture\",\n          \"source_refs\": [\n            \"fixture:original-synthetic-text\"\n          ],\n          \"uri\": \"https://example.invalid/aom/FIX.G01\"\n        }\n      }\n    ],\n    \"next_cursor\": \"fixture-cursor-2\"\n  }\n}"
+      }
+    },
+    {
+      "id": "CT05-search-next",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "search",
+          "arguments": {
+            "query": "synthetic",
+            "limit": 2,
+            "cursor": "fixture-cursor-2",
+            "expected_snapshot": "fixture-snapshot-1"
+          }
+        },
+        "response": {
+          "tool": "search",
+          "status": "ok",
+          "snapshot": "fixture-snapshot-1",
+          "data": {
+            "results": [
+              {
+                "id": "FIX.M01",
+                "title": "A synthetic waiting mechanism",
+                "kind": "model",
+                "snippet": "# A synthetic waiting mechanism\n\nThis is a co",
+                "citation": {
+                  "publication": "FIX.PUBLICATION",
+                  "section": "FIX.M01",
+                  "unit_version": "0.0.0-fixture",
+                  "source_refs": [
+                    "fixture:original-synthetic-text"
+                  ],
+                  "uri": "https://example.invalid/aom/FIX.M01"
+                }
+              },
+              {
+                "id": "FIX.P01",
+                "title": "A synthetic receiving check",
+                "kind": "pattern",
+                "snippet": "# A synthetic receiving check\n\nName the recei",
+                "citation": {
+                  "publication": "FIX.PUBLICATION",
+                  "section": "FIX.P01",
+                  "unit_version": "0.0.0-fixture",
+                  "source_refs": [
+                    "fixture:original-synthetic-text"
+                  ],
+                  "uri": "https://example.invalid/aom/FIX.P01"
+                }
+              }
+            ],
+            "next_cursor": "fixture-cursor-4"
+          }
+        },
+        "text_response": "{\n  \"tool\": \"search\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"results\": [\n      {\n        \"id\": \"FIX.M01\",\n        \"title\": \"A synthetic waiting mechanism\",\n        \"kind\": \"model\",\n        \"snippet\": \"# A synthetic waiting mechanism\\n\\nThis is a co\",\n        \"citation\": {\n          \"publication\": \"FIX.PUBLICATION\",\n          \"section\": \"FIX.M01\",\n          \"unit_version\": \"0.0.0-fixture\",\n          \"source_refs\": [\n            \"fixture:original-synthetic-text\"\n          ],\n          \"uri\": \"https://example.invalid/aom/FIX.M01\"\n        }\n      },\n      {\n        \"id\": \"FIX.P01\",\n        \"title\": \"A synthetic receiving check\",\n        \"kind\": \"pattern\",\n        \"snippet\": \"# A synthetic receiving check\\n\\nName the recei\",\n        \"citation\": {\n          \"publication\": \"FIX.PUBLICATION\",\n          \"section\": \"FIX.P01\",\n          \"unit_version\": \"0.0.0-fixture\",\n          \"source_refs\": [\n            \"fixture:original-synthetic-text\"\n          ],\n          \"uri\": \"https://example.invalid/aom/FIX.P01\"\n        }\n      }\n    ],\n    \"next_cursor\": \"fixture-cursor-4\"\n  }\n}"
+      }
+    },
+    {
+      "id": "CT06-search-last",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "search",
+          "arguments": {
+            "query": "synthetic",
+            "limit": 2,
+            "cursor": "fixture-cursor-4",
+            "expected_snapshot": "fixture-snapshot-1"
+          }
+        },
+        "response": {
+          "tool": "search",
+          "status": "ok",
+          "snapshot": "fixture-snapshot-1",
+          "data": {
+            "results": [
+              {
+                "id": "FIX.T01",
+                "title": "A synthetic service choice",
+                "kind": "tradeoff",
+                "snippet": "# A synthetic service choice\n\nCompare the rem",
+                "citation": {
+                  "publication": "FIX.PUBLICATION",
+                  "section": "FIX.T01",
+                  "unit_version": "0.0.0-fixture",
+                  "source_refs": [
+                    "fixture:original-synthetic-text"
+                  ],
+                  "uri": "https://example.invalid/aom/FIX.T01"
+                }
+              }
+            ],
+            "next_cursor": null
+          }
+        },
+        "text_response": "{\n  \"tool\": \"search\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"results\": [\n      {\n        \"id\": \"FIX.T01\",\n        \"title\": \"A synthetic service choice\",\n        \"kind\": \"tradeoff\",\n        \"snippet\": \"# A synthetic service choice\\n\\nCompare the rem\",\n        \"citation\": {\n          \"publication\": \"FIX.PUBLICATION\",\n          \"section\": \"FIX.T01\",\n          \"unit_version\": \"0.0.0-fixture\",\n          \"source_refs\": [\n            \"fixture:original-synthetic-text\"\n          ],\n          \"uri\": \"https://example.invalid/aom/FIX.T01\"\n        }\n      }\n    ],\n    \"next_cursor\": null\n  }\n}"
+      }
+    },
+    {
+      "id": "CT07-empty-search",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "search",
+          "arguments": {
+            "query": "no matching method",
+            "expected_snapshot": "fixture-snapshot-1"
+          }
+        },
+        "response": {
+          "tool": "search",
+          "status": "ok",
+          "snapshot": "fixture-snapshot-1",
+          "data": {
+            "results": [],
+            "next_cursor": null
+          }
+        },
+        "text_response": "{\n  \"tool\": \"search\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"results\": [],\n    \"next_cursor\": null\n  }\n}"
+      }
+    },
+    {
+      "id": "CT08-read-pattern",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "read_pattern",
+          "arguments": {
+            "pattern_id": "FIX.P01",
+            "expected_snapshot": "fixture-snapshot-1"
+          }
+        },
+        "response": {
+          "tool": "read_pattern",
+          "status": "ok",
+          "snapshot": "fixture-snapshot-1",
+          "data": {
+            "id": "FIX.P01",
+            "kind": "pattern",
+            "language": "en",
+            "text": "# A synthetic receiving check\n\nName the receiver and the accepted result.\nKeep the word café and the markers ✓ and 🚀 unchanged.\n",
+            "citation": {
+              "publication": "FIX.PUBLICATION",
+              "section": "FIX.P01",
+              "unit_version": "0.0.0-fixture",
+              "source_refs": [
+                "fixture:original-synthetic-text"
+              ],
+              "uri": "https://example.invalid/aom/FIX.P01"
+            },
+            "content_sha256": "5a7acc785ee1dd75b4531ef1cdf7aeeae2a1362adc0e5e9c01ffd7a0363d7773",
+            "offset": 0,
+            "total_characters": 128,
+            "complete": true,
+            "next_offset": null
+          }
+        },
+        "text_response": "{\n  \"tool\": \"read_pattern\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"id\": \"FIX.P01\",\n    \"kind\": \"pattern\",\n    \"language\": \"en\",\n    \"text\": \"# A synthetic receiving check\\n\\nName the receiver and the accepted result.\\nKeep the word café and the markers ✓ and 🚀 unchanged.\\n\",\n    \"citation\": {\n      \"publication\": \"FIX.PUBLICATION\",\n      \"section\": \"FIX.P01\",\n      \"unit_version\": \"0.0.0-fixture\",\n      \"source_refs\": [\n        \"fixture:original-synthetic-text\"\n      ],\n      \"uri\": \"https://example.invalid/aom/FIX.P01\"\n    },\n    \"content_sha256\": \"5a7acc785ee1dd75b4531ef1cdf7aeeae2a1362adc0e5e9c01ffd7a0363d7773\",\n    \"offset\": 0,\n    \"total_characters\": 128,\n    \"complete\": true,\n    \"next_offset\": null\n  }\n}"
+      }
+    },
+    {
+      "id": "CT09-read-first-part",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "read_pattern",
+          "arguments": {
+            "pattern_id": "FIX.P01",
+            "expected_snapshot": "fixture-snapshot-1",
+            "limit": 116
+          }
+        },
+        "response": {
+          "tool": "read_pattern",
+          "status": "ok",
+          "snapshot": "fixture-snapshot-1",
+          "data": {
+            "id": "FIX.P01",
+            "kind": "pattern",
+            "language": "en",
+            "text": "# A synthetic receiving check\n\nName the receiver and the accepted result.\nKeep the word café and the markers ✓ and 🚀",
+            "citation": {
+              "publication": "FIX.PUBLICATION",
+              "section": "FIX.P01",
+              "unit_version": "0.0.0-fixture",
+              "source_refs": [
+                "fixture:original-synthetic-text"
+              ],
+              "uri": "https://example.invalid/aom/FIX.P01"
+            },
+            "content_sha256": "5a7acc785ee1dd75b4531ef1cdf7aeeae2a1362adc0e5e9c01ffd7a0363d7773",
+            "offset": 0,
+            "total_characters": 128,
+            "complete": false,
+            "next_offset": 116
+          }
+        },
+        "text_response": "{\n  \"tool\": \"read_pattern\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"id\": \"FIX.P01\",\n    \"kind\": \"pattern\",\n    \"language\": \"en\",\n    \"text\": \"# A synthetic receiving check\\n\\nName the receiver and the accepted result.\\nKeep the word café and the markers ✓ and 🚀\",\n    \"citation\": {\n      \"publication\": \"FIX.PUBLICATION\",\n      \"section\": \"FIX.P01\",\n      \"unit_version\": \"0.0.0-fixture\",\n      \"source_refs\": [\n        \"fixture:original-synthetic-text\"\n      ],\n      \"uri\": \"https://example.invalid/aom/FIX.P01\"\n    },\n    \"content_sha256\": \"5a7acc785ee1dd75b4531ef1cdf7aeeae2a1362adc0e5e9c01ffd7a0363d7773\",\n    \"offset\": 0,\n    \"total_characters\": 128,\n    \"complete\": false,\n    \"next_offset\": 116\n  }\n}"
+      }
+    },
+    {
+      "id": "CT10-read-last-part",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "read_pattern",
+          "arguments": {
+            "pattern_id": "FIX.P01",
+            "expected_snapshot": "fixture-snapshot-1",
+            "offset": 116
+          }
+        },
+        "response": {
+          "tool": "read_pattern",
+          "status": "ok",
+          "snapshot": "fixture-snapshot-1",
+          "data": {
+            "id": "FIX.P01",
+            "kind": "pattern",
+            "language": "en",
+            "text": " unchanged.\n",
+            "citation": {
+              "publication": "FIX.PUBLICATION",
+              "section": "FIX.P01",
+              "unit_version": "0.0.0-fixture",
+              "source_refs": [
+                "fixture:original-synthetic-text"
+              ],
+              "uri": "https://example.invalid/aom/FIX.P01"
+            },
+            "content_sha256": "5a7acc785ee1dd75b4531ef1cdf7aeeae2a1362adc0e5e9c01ffd7a0363d7773",
+            "offset": 116,
+            "total_characters": 128,
+            "complete": true,
+            "next_offset": null
+          }
+        },
+        "text_response": "{\n  \"tool\": \"read_pattern\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"id\": \"FIX.P01\",\n    \"kind\": \"pattern\",\n    \"language\": \"en\",\n    \"text\": \" unchanged.\\n\",\n    \"citation\": {\n      \"publication\": \"FIX.PUBLICATION\",\n      \"section\": \"FIX.P01\",\n      \"unit_version\": \"0.0.0-fixture\",\n      \"source_refs\": [\n        \"fixture:original-synthetic-text\"\n      ],\n      \"uri\": \"https://example.invalid/aom/FIX.P01\"\n    },\n    \"content_sha256\": \"5a7acc785ee1dd75b4531ef1cdf7aeeae2a1362adc0e5e9c01ffd7a0363d7773\",\n    \"offset\": 116,\n    \"total_characters\": 128,\n    \"complete\": true,\n    \"next_offset\": null\n  }\n}"
+      }
+    },
+    {
+      "id": "CT11-read-model",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "read_section",
+          "arguments": {
+            "publication": "FIX.PUBLICATION",
+            "section": "FIX.M01",
+            "expected_snapshot": "fixture-snapshot-1"
+          }
+        },
+        "response": {
+          "tool": "read_section",
+          "status": "ok",
+          "snapshot": "fixture-snapshot-1",
+          "data": {
+            "id": "FIX.M01",
+            "kind": "model",
+            "language": "en",
+            "text": "# A synthetic waiting mechanism\n\nThis is a constructed mechanism, not an observed diagnosis.\n",
+            "citation": {
+              "publication": "FIX.PUBLICATION",
+              "section": "FIX.M01",
+              "unit_version": "0.0.0-fixture",
+              "source_refs": [
+                "fixture:original-synthetic-text"
+              ],
+              "uri": "https://example.invalid/aom/FIX.M01"
+            },
+            "content_sha256": "906cd8717a622e2d1a6f9814adea9efd03d651b9cb75af1e97f297eb22c73db6",
+            "offset": 0,
+            "total_characters": 93,
+            "complete": true,
+            "next_offset": null
+          }
+        },
+        "text_response": "{\n  \"tool\": \"read_section\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"id\": \"FIX.M01\",\n    \"kind\": \"model\",\n    \"language\": \"en\",\n    \"text\": \"# A synthetic waiting mechanism\\n\\nThis is a constructed mechanism, not an observed diagnosis.\\n\",\n    \"citation\": {\n      \"publication\": \"FIX.PUBLICATION\",\n      \"section\": \"FIX.M01\",\n      \"unit_version\": \"0.0.0-fixture\",\n      \"source_refs\": [\n        \"fixture:original-synthetic-text\"\n      ],\n      \"uri\": \"https://example.invalid/aom/FIX.M01\"\n    },\n    \"content_sha256\": \"906cd8717a622e2d1a6f9814adea9efd03d651b9cb75af1e97f297eb22c73db6\",\n    \"offset\": 0,\n    \"total_characters\": 93,\n    \"complete\": true,\n    \"next_offset\": null\n  }\n}"
+      }
+    },
+    {
+      "id": "CT12-read-guide",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "read_section",
+          "arguments": {
+            "publication": "FIX.PUBLICATION",
+            "section": "FIX.G01",
+            "expected_snapshot": "fixture-snapshot-1"
+          }
+        },
+        "response": {
+          "tool": "read_section",
+          "status": "ok",
+          "snapshot": "fixture-snapshot-1",
+          "data": {
+            "id": "FIX.G01",
+            "kind": "guide",
+            "language": "en",
+            "text": "# A synthetic next step\n\nRead FIX.P01 before using its receiving check.\n",
+            "citation": {
+              "publication": "FIX.PUBLICATION",
+              "section": "FIX.G01",
+              "unit_version": "0.0.0-fixture",
+              "source_refs": [
+                "fixture:original-synthetic-text"
+              ],
+              "uri": "https://example.invalid/aom/FIX.G01"
+            },
+            "content_sha256": "85c43d65279dcc3e838816b81c24cf5b855761ab724fc00dda69a36bd68dbd3a",
+            "offset": 0,
+            "total_characters": 72,
+            "complete": true,
+            "next_offset": null
+          }
+        },
+        "text_response": "{\n  \"tool\": \"read_section\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"id\": \"FIX.G01\",\n    \"kind\": \"guide\",\n    \"language\": \"en\",\n    \"text\": \"# A synthetic next step\\n\\nRead FIX.P01 before using its receiving check.\\n\",\n    \"citation\": {\n      \"publication\": \"FIX.PUBLICATION\",\n      \"section\": \"FIX.G01\",\n      \"unit_version\": \"0.0.0-fixture\",\n      \"source_refs\": [\n        \"fixture:original-synthetic-text\"\n      ],\n      \"uri\": \"https://example.invalid/aom/FIX.G01\"\n    },\n    \"content_sha256\": \"85c43d65279dcc3e838816b81c24cf5b855761ab724fc00dda69a36bd68dbd3a\",\n    \"offset\": 0,\n    \"total_characters\": 72,\n    \"complete\": true,\n    \"next_offset\": null\n  }\n}"
+      }
+    },
+    {
+      "id": "CT13-read-tradeoff",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "read_section",
+          "arguments": {
+            "publication": "FIX.PUBLICATION",
+            "section": "FIX.T01",
+            "expected_snapshot": "fixture-snapshot-1"
+          }
+        },
+        "response": {
+          "tool": "read_section",
+          "status": "ok",
+          "snapshot": "fixture-snapshot-1",
+          "data": {
+            "id": "FIX.T01",
+            "kind": "tradeoff",
+            "language": "en",
+            "text": "# A synthetic service choice\n\nCompare the remaining obligation and the cost of each option.\n",
+            "citation": {
+              "publication": "FIX.PUBLICATION",
+              "section": "FIX.T01",
+              "unit_version": "0.0.0-fixture",
+              "source_refs": [
+                "fixture:original-synthetic-text"
+              ],
+              "uri": "https://example.invalid/aom/FIX.T01"
+            },
+            "content_sha256": "b9b11f6ad24ccef615197669cf59b5fc05b91df14d5f43aad63dc4b1a1e14e2b",
+            "offset": 0,
+            "total_characters": 92,
+            "complete": true,
+            "next_offset": null
+          }
+        },
+        "text_response": "{\n  \"tool\": \"read_section\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"id\": \"FIX.T01\",\n    \"kind\": \"tradeoff\",\n    \"language\": \"en\",\n    \"text\": \"# A synthetic service choice\\n\\nCompare the remaining obligation and the cost of each option.\\n\",\n    \"citation\": {\n      \"publication\": \"FIX.PUBLICATION\",\n      \"section\": \"FIX.T01\",\n      \"unit_version\": \"0.0.0-fixture\",\n      \"source_refs\": [\n        \"fixture:original-synthetic-text\"\n      ],\n      \"uri\": \"https://example.invalid/aom/FIX.T01\"\n    },\n    \"content_sha256\": \"b9b11f6ad24ccef615197669cf59b5fc05b91df14d5f43aad63dc4b1a1e14e2b\",\n    \"offset\": 0,\n    \"total_characters\": 92,\n    \"complete\": true,\n    \"next_offset\": null\n  }\n}"
+      }
+    },
+    {
+      "id": "CT14-read-case",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "read_section",
+          "arguments": {
+            "publication": "FIX.PUBLICATION",
+            "section": "FIX.C01",
+            "expected_snapshot": "fixture-snapshot-1"
+          }
+        },
+        "response": {
+          "tool": "read_section",
+          "status": "ok",
+          "snapshot": "fixture-snapshot-1",
+          "data": {
+            "id": "FIX.C01",
+            "kind": "case",
+            "language": "en",
+            "text": "# A synthetic example\n\nThis invented example is not a client record.\n",
+            "citation": {
+              "publication": "FIX.PUBLICATION",
+              "section": "FIX.C01",
+              "unit_version": "0.0.0-fixture",
+              "source_refs": [
+                "fixture:original-synthetic-text"
+              ],
+              "uri": "https://example.invalid/aom/FIX.C01"
+            },
+            "content_sha256": "b1299e81a4ab924dfb25bd33475633671b23a9e578dd550ee181aaccfedfc5f6",
+            "offset": 0,
+            "total_characters": 69,
+            "complete": true,
+            "next_offset": null
+          }
+        },
+        "text_response": "{\n  \"tool\": \"read_section\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"id\": \"FIX.C01\",\n    \"kind\": \"case\",\n    \"language\": \"en\",\n    \"text\": \"# A synthetic example\\n\\nThis invented example is not a client record.\\n\",\n    \"citation\": {\n      \"publication\": \"FIX.PUBLICATION\",\n      \"section\": \"FIX.C01\",\n      \"unit_version\": \"0.0.0-fixture\",\n      \"source_refs\": [\n        \"fixture:original-synthetic-text\"\n      ],\n      \"uri\": \"https://example.invalid/aom/FIX.C01\"\n    },\n    \"content_sha256\": \"b1299e81a4ab924dfb25bd33475633671b23a9e578dd550ee181aaccfedfc5f6\",\n    \"offset\": 0,\n    \"total_characters\": 69,\n    \"complete\": true,\n    \"next_offset\": null\n  }\n}"
+      }
+    },
+    {
+      "id": "CT15-backlinks",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "backlinks",
+          "arguments": {
+            "id": "FIX.P01",
+            "expected_snapshot": "fixture-snapshot-1"
+          }
+        },
+        "response": {
+          "tool": "backlinks",
+          "status": "ok",
+          "snapshot": "fixture-snapshot-1",
+          "data": {
+            "id": "FIX.P01",
+            "links": [
+              {
+                "source": "FIX.M01",
+                "target": "FIX.P01",
+                "kind": "authored",
+                "relation_type": "explains",
+                "note": "A synthetic mechanism illustrates the kind of explanation a receiving check could ask for.",
+                "citation": {
+                  "publication": "FIX.PUBLICATION",
+                  "section": "FIX.M01",
+                  "unit_version": "0.0.0-fixture",
+                  "source_refs": [
+                    "fixture:original-synthetic-text"
+                  ],
+                  "uri": "https://example.invalid/aom/FIX.M01"
+                }
+              },
+              {
+                "source": "FIX.G01",
+                "target": "FIX.P01",
+                "kind": "literal_mention",
+                "excerpt": "Read FIX.P01 before using its receiving check.",
+                "citation": {
+                  "publication": "FIX.PUBLICATION",
+                  "section": "FIX.G01",
+                  "unit_version": "0.0.0-fixture",
+                  "source_refs": [
+                    "fixture:original-synthetic-text"
+                  ],
+                  "uri": "https://example.invalid/aom/FIX.G01"
+                }
+              }
+            ]
+          }
+        },
+        "text_response": "{\n  \"tool\": \"backlinks\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"id\": \"FIX.P01\",\n    \"links\": [\n      {\n        \"source\": \"FIX.M01\",\n        \"target\": \"FIX.P01\",\n        \"kind\": \"authored\",\n        \"relation_type\": \"explains\",\n        \"note\": \"A synthetic mechanism illustrates the kind of explanation a receiving check could ask for.\",\n        \"citation\": {\n          \"publication\": \"FIX.PUBLICATION\",\n          \"section\": \"FIX.M01\",\n          \"unit_version\": \"0.0.0-fixture\",\n          \"source_refs\": [\n            \"fixture:original-synthetic-text\"\n          ],\n          \"uri\": \"https://example.invalid/aom/FIX.M01\"\n        }\n      },\n      {\n        \"source\": \"FIX.G01\",\n        \"target\": \"FIX.P01\",\n        \"kind\": \"literal_mention\",\n        \"excerpt\": \"Read FIX.P01 before using its receiving check.\",\n        \"citation\": {\n          \"publication\": \"FIX.PUBLICATION\",\n          \"section\": \"FIX.G01\",\n          \"unit_version\": \"0.0.0-fixture\",\n          \"source_refs\": [\n            \"fixture:original-synthetic-text\"\n          ],\n          \"uri\": \"https://example.invalid/aom/FIX.G01\"\n        }\n      }\n    ]\n  }\n}"
+      }
+    },
+    {
+      "id": "CT16-stale-snapshot",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "read_pattern",
+          "arguments": {
+            "pattern_id": "FIX.P01",
+            "expected_snapshot": "fixture-snapshot-0"
+          }
+        },
+        "response": {
+          "tool": "read_pattern",
+          "status": "error",
+          "snapshot": "fixture-snapshot-1",
+          "error": {
+            "code": "snapshot_mismatch",
+            "message": "The requested snapshot is not available. Restart reading against the reported snapshot."
+          }
+        },
+        "text_response": "{\n  \"tool\": \"read_pattern\",\n  \"status\": \"error\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"error\": {\n    \"code\": \"snapshot_mismatch\",\n    \"message\": \"The requested snapshot is not available. Restart reading against the reported snapshot.\"\n  }\n}"
+      }
+    },
+    {
+      "id": "CT17-cursor-query-mismatch",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "search",
+          "arguments": {
+            "query": "different question",
+            "cursor": "fixture-cursor-2",
+            "expected_snapshot": "fixture-snapshot-1"
+          }
+        },
+        "response": {
+          "tool": "search",
+          "status": "error",
+          "snapshot": "fixture-snapshot-1",
+          "error": {
+            "code": "invalid_argument",
+            "message": "The cursor belongs to a different query or filter set."
+          }
+        },
+        "text_response": "{\n  \"tool\": \"search\",\n  \"status\": \"error\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"error\": {\n    \"code\": \"invalid_argument\",\n    \"message\": \"The cursor belongs to a different query or filter set.\"\n  }\n}"
+      }
+    },
+    {
+      "id": "CT18-cursor-snapshot-mismatch",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "search",
+          "arguments": {
+            "query": "synthetic",
+            "cursor": "fixture-cursor-old",
+            "expected_snapshot": "fixture-snapshot-1"
+          }
+        },
+        "response": {
+          "tool": "search",
+          "status": "error",
+          "snapshot": "fixture-snapshot-1",
+          "error": {
+            "code": "snapshot_mismatch",
+            "message": "The cursor belongs to an unavailable snapshot. Restart the search."
+          }
+        },
+        "text_response": "{\n  \"tool\": \"search\",\n  \"status\": \"error\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"error\": {\n    \"code\": \"snapshot_mismatch\",\n    \"message\": \"The cursor belongs to an unavailable snapshot. Restart the search.\"\n  }\n}"
+      }
+    },
+    {
+      "id": "CT19-unknown-id",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "read_pattern",
+          "arguments": {
+            "pattern_id": "FIX.UNKNOWN",
+            "expected_snapshot": "fixture-snapshot-1"
+          }
+        },
+        "response": {
+          "tool": "read_pattern",
+          "status": "error",
+          "snapshot": "fixture-snapshot-1",
+          "error": {
+            "code": "not_found",
+            "message": "The requested pattern is not available in this snapshot."
+          }
+        },
+        "text_response": "{\n  \"tool\": \"read_pattern\",\n  \"status\": \"error\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"The requested pattern is not available in this snapshot.\"\n  }\n}"
+      }
+    },
+    {
+      "id": "CT20-invalid-path-id",
+      "request_schema_valid": false,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "read_pattern",
+          "arguments": {
+            "pattern_id": "../research/private",
+            "expected_snapshot": "fixture-snapshot-1"
+          }
+        },
+        "response": {
+          "tool": "read_pattern",
+          "status": "error",
+          "snapshot": "fixture-snapshot-1",
+          "error": {
+            "code": "invalid_argument",
+            "message": "The identifier is invalid."
+          }
+        },
+        "text_response": "{\n  \"tool\": \"read_pattern\",\n  \"status\": \"error\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"error\": {\n    \"code\": \"invalid_argument\",\n    \"message\": \"The identifier is invalid.\"\n  }\n}"
+      }
+    },
+    {
+      "id": "CT21-corrupt-index",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "corrupt"
+      },
+      "exchange": {
+        "request": {
+          "tool": "search",
+          "arguments": {
+            "query": "synthetic",
+            "expected_snapshot": "fixture-snapshot-1"
+          }
+        },
+        "response": {
+          "tool": "search",
+          "status": "error",
+          "snapshot": "fixture-snapshot-1",
+          "error": {
+            "code": "unavailable",
+            "message": "The search index is unavailable. Retry after service recovery."
+          }
+        },
+        "text_response": "{\n  \"tool\": \"search\",\n  \"status\": \"error\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"error\": {\n    \"code\": \"unavailable\",\n    \"message\": \"The search index is unavailable. Retry after service recovery.\"\n  }\n}"
+      }
+    },
+    {
+      "id": "CT22-non-admitted-id",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "read_pattern",
+          "arguments": {
+            "pattern_id": "FIX.PRIVATE",
+            "expected_snapshot": "fixture-snapshot-1"
+          }
+        },
+        "response": {
+          "tool": "read_pattern",
+          "status": "error",
+          "snapshot": "fixture-snapshot-1",
+          "error": {
+            "code": "not_found",
+            "message": "The requested pattern is not available in this snapshot."
+          }
+        },
+        "text_response": "{\n  \"tool\": \"read_pattern\",\n  \"status\": \"error\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"The requested pattern is not available in this snapshot.\"\n  }\n}"
+      }
+    },
+    {
+      "id": "CT23-cursor-filter-mismatch",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "search",
+          "arguments": {
+            "query": "synthetic",
+            "kind": "model",
+            "cursor": "fixture-cursor-2",
+            "expected_snapshot": "fixture-snapshot-1"
+          }
+        },
+        "response": {
+          "tool": "search",
+          "status": "error",
+          "snapshot": "fixture-snapshot-1",
+          "error": {
+            "code": "invalid_argument",
+            "message": "The cursor belongs to a different query or filter set."
+          }
+        },
+        "text_response": "{\n  \"tool\": \"search\",\n  \"status\": \"error\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"error\": {\n    \"code\": \"invalid_argument\",\n    \"message\": \"The cursor belongs to a different query or filter set.\"\n  }\n}"
+      }
+    },
+    {
+      "id": "CT24-kind-model",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "search",
+          "arguments": {
+            "query": "synthetic",
+            "kind": "model",
+            "expected_snapshot": "fixture-snapshot-1"
+          }
+        },
+        "response": {
+          "tool": "search",
+          "status": "ok",
+          "snapshot": "fixture-snapshot-1",
+          "data": {
+            "results": [
+              {
+                "id": "FIX.M01",
+                "title": "A synthetic waiting mechanism",
+                "kind": "model",
+                "snippet": "# A synthetic waiting mechanism\n\nThis is a co",
+                "citation": {
+                  "publication": "FIX.PUBLICATION",
+                  "section": "FIX.M01",
+                  "unit_version": "0.0.0-fixture",
+                  "source_refs": [
+                    "fixture:original-synthetic-text"
+                  ],
+                  "uri": "https://example.invalid/aom/FIX.M01"
+                }
+              }
+            ],
+            "next_cursor": null
+          }
+        },
+        "text_response": "{\n  \"tool\": \"search\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"results\": [\n      {\n        \"id\": \"FIX.M01\",\n        \"title\": \"A synthetic waiting mechanism\",\n        \"kind\": \"model\",\n        \"snippet\": \"# A synthetic waiting mechanism\\n\\nThis is a co\",\n        \"citation\": {\n          \"publication\": \"FIX.PUBLICATION\",\n          \"section\": \"FIX.M01\",\n          \"unit_version\": \"0.0.0-fixture\",\n          \"source_refs\": [\n            \"fixture:original-synthetic-text\"\n          ],\n          \"uri\": \"https://example.invalid/aom/FIX.M01\"\n        }\n      }\n    ],\n    \"next_cursor\": null\n  }\n}"
+      }
+    },
+    {
+      "id": "CT25-kind-pattern",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "search",
+          "arguments": {
+            "query": "synthetic",
+            "kind": "pattern",
+            "expected_snapshot": "fixture-snapshot-1"
+          }
+        },
+        "response": {
+          "tool": "search",
+          "status": "ok",
+          "snapshot": "fixture-snapshot-1",
+          "data": {
+            "results": [
+              {
+                "id": "FIX.P01",
+                "title": "A synthetic receiving check",
+                "kind": "pattern",
+                "snippet": "# A synthetic receiving check\n\nName the recei",
+                "citation": {
+                  "publication": "FIX.PUBLICATION",
+                  "section": "FIX.P01",
+                  "unit_version": "0.0.0-fixture",
+                  "source_refs": [
+                    "fixture:original-synthetic-text"
+                  ],
+                  "uri": "https://example.invalid/aom/FIX.P01"
+                }
+              }
+            ],
+            "next_cursor": null
+          }
+        },
+        "text_response": "{\n  \"tool\": \"search\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"results\": [\n      {\n        \"id\": \"FIX.P01\",\n        \"title\": \"A synthetic receiving check\",\n        \"kind\": \"pattern\",\n        \"snippet\": \"# A synthetic receiving check\\n\\nName the recei\",\n        \"citation\": {\n          \"publication\": \"FIX.PUBLICATION\",\n          \"section\": \"FIX.P01\",\n          \"unit_version\": \"0.0.0-fixture\",\n          \"source_refs\": [\n            \"fixture:original-synthetic-text\"\n          ],\n          \"uri\": \"https://example.invalid/aom/FIX.P01\"\n        }\n      }\n    ],\n    \"next_cursor\": null\n  }\n}"
+      }
+    },
+    {
+      "id": "CT26-kind-guide",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "search",
+          "arguments": {
+            "query": "synthetic",
+            "kind": "guide",
+            "expected_snapshot": "fixture-snapshot-1"
+          }
+        },
+        "response": {
+          "tool": "search",
+          "status": "ok",
+          "snapshot": "fixture-snapshot-1",
+          "data": {
+            "results": [
+              {
+                "id": "FIX.G01",
+                "title": "A synthetic next step",
+                "kind": "guide",
+                "snippet": "# A synthetic next step\n\nRead FIX.P01 before ",
+                "citation": {
+                  "publication": "FIX.PUBLICATION",
+                  "section": "FIX.G01",
+                  "unit_version": "0.0.0-fixture",
+                  "source_refs": [
+                    "fixture:original-synthetic-text"
+                  ],
+                  "uri": "https://example.invalid/aom/FIX.G01"
+                }
+              }
+            ],
+            "next_cursor": null
+          }
+        },
+        "text_response": "{\n  \"tool\": \"search\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"results\": [\n      {\n        \"id\": \"FIX.G01\",\n        \"title\": \"A synthetic next step\",\n        \"kind\": \"guide\",\n        \"snippet\": \"# A synthetic next step\\n\\nRead FIX.P01 before \",\n        \"citation\": {\n          \"publication\": \"FIX.PUBLICATION\",\n          \"section\": \"FIX.G01\",\n          \"unit_version\": \"0.0.0-fixture\",\n          \"source_refs\": [\n            \"fixture:original-synthetic-text\"\n          ],\n          \"uri\": \"https://example.invalid/aom/FIX.G01\"\n        }\n      }\n    ],\n    \"next_cursor\": null\n  }\n}"
+      }
+    },
+    {
+      "id": "CT27-kind-tradeoff",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "search",
+          "arguments": {
+            "query": "synthetic",
+            "kind": "tradeoff",
+            "expected_snapshot": "fixture-snapshot-1"
+          }
+        },
+        "response": {
+          "tool": "search",
+          "status": "ok",
+          "snapshot": "fixture-snapshot-1",
+          "data": {
+            "results": [
+              {
+                "id": "FIX.T01",
+                "title": "A synthetic service choice",
+                "kind": "tradeoff",
+                "snippet": "# A synthetic service choice\n\nCompare the rem",
+                "citation": {
+                  "publication": "FIX.PUBLICATION",
+                  "section": "FIX.T01",
+                  "unit_version": "0.0.0-fixture",
+                  "source_refs": [
+                    "fixture:original-synthetic-text"
+                  ],
+                  "uri": "https://example.invalid/aom/FIX.T01"
+                }
+              }
+            ],
+            "next_cursor": null
+          }
+        },
+        "text_response": "{\n  \"tool\": \"search\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"results\": [\n      {\n        \"id\": \"FIX.T01\",\n        \"title\": \"A synthetic service choice\",\n        \"kind\": \"tradeoff\",\n        \"snippet\": \"# A synthetic service choice\\n\\nCompare the rem\",\n        \"citation\": {\n          \"publication\": \"FIX.PUBLICATION\",\n          \"section\": \"FIX.T01\",\n          \"unit_version\": \"0.0.0-fixture\",\n          \"source_refs\": [\n            \"fixture:original-synthetic-text\"\n          ],\n          \"uri\": \"https://example.invalid/aom/FIX.T01\"\n        }\n      }\n    ],\n    \"next_cursor\": null\n  }\n}"
+      }
+    },
+    {
+      "id": "CT28-kind-case",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "search",
+          "arguments": {
+            "query": "synthetic",
+            "kind": "case",
+            "expected_snapshot": "fixture-snapshot-1"
+          }
+        },
+        "response": {
+          "tool": "search",
+          "status": "ok",
+          "snapshot": "fixture-snapshot-1",
+          "data": {
+            "results": [
+              {
+                "id": "FIX.C01",
+                "title": "A synthetic example",
+                "kind": "case",
+                "snippet": "# A synthetic example\n\nThis invented example ",
+                "citation": {
+                  "publication": "FIX.PUBLICATION",
+                  "section": "FIX.C01",
+                  "unit_version": "0.0.0-fixture",
+                  "source_refs": [
+                    "fixture:original-synthetic-text"
+                  ],
+                  "uri": "https://example.invalid/aom/FIX.C01"
+                }
+              }
+            ],
+            "next_cursor": null
+          }
+        },
+        "text_response": "{\n  \"tool\": \"search\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"results\": [\n      {\n        \"id\": \"FIX.C01\",\n        \"title\": \"A synthetic example\",\n        \"kind\": \"case\",\n        \"snippet\": \"# A synthetic example\\n\\nThis invented example \",\n        \"citation\": {\n          \"publication\": \"FIX.PUBLICATION\",\n          \"section\": \"FIX.C01\",\n          \"unit_version\": \"0.0.0-fixture\",\n          \"source_refs\": [\n            \"fixture:original-synthetic-text\"\n          ],\n          \"uri\": \"https://example.invalid/aom/FIX.C01\"\n        }\n      }\n    ],\n    \"next_cursor\": null\n  }\n}"
+      }
+    },
+    {
+      "id": "CT29-list-next",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "list_publications",
+          "arguments": {
+            "limit": 1,
+            "cursor": "fixture-publication-1",
+            "expected_snapshot": "fixture-snapshot-1"
+          }
+        },
+        "response": {
+          "tool": "list_publications",
+          "status": "ok",
+          "snapshot": "fixture-snapshot-1",
+          "data": {
+            "publications": [
+              {
+                "id": "FIX.SUPPLEMENT",
+                "title": "Synthetic supplemental publication",
+                "version": "0.0.0-fixture",
+                "language": "en"
+              }
+            ],
+            "next_cursor": null
+          }
+        },
+        "text_response": "{\n  \"tool\": \"list_publications\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"publications\": [\n      {\n        \"id\": \"FIX.SUPPLEMENT\",\n        \"title\": \"Synthetic supplemental publication\",\n        \"version\": \"0.0.0-fixture\",\n        \"language\": \"en\"\n      }\n    ],\n    \"next_cursor\": null\n  }\n}"
+      }
+    }
+  ],
+  "publications": [
+    {
+      "id": "FIX.PUBLICATION",
+      "title": "Synthetic contract publication",
+      "version": "0.0.0-fixture",
+      "language": "en"
+    },
+    {
+      "id": "FIX.SUPPLEMENT",
+      "title": "Synthetic supplemental publication",
+      "version": "0.0.0-fixture",
+      "language": "en"
+    }
+  ]
+}

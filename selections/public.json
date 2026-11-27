@@ -1,0 +1,1777 @@
+{
+  "format_version": "aom-public-selection-v1",
+  "license_files": [
+    {
+      "path": "LICENSE",
+      "sha256": "2d5efa323ec1fda1d230ef1b184092f7906c69b10adce8419a6bf4428b97883b"
+    },
+    {
+      "path": "LICENSES/CC-BY-4.0.txt",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    {
+      "path": "LICENSES/MCP-Python-SDK-MIT.txt",
+      "sha256": "5e13dbbc1d120fc2a03cecde7c91424ae2d7de11b63d58ded2f4431e261ee50d"
+    },
+    {
+      "path": "LICENSES/MIT.txt",
+      "sha256": "668feccc7f1aa4f17a992c7014e70df4dcb76f642edc6e69aba3528da6a1bc51"
+    },
+    {
+      "path": "LICENSING.md",
+      "sha256": "c6dc3b66db467e46bd49a7aa21777f150757dc51edaa8148fd5dfb1203e6373a"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "05b066765bd1c6e5180d5a88bd9a3b048338503e8272c8238c55f5862e118772"
+    },
+    {
+      "path": "corpus/bibliography.md",
+      "sha256": "a5ce25a40ec45eb419902704cb8d9c38f3d6737d41e89ebd7ad59d8ff138e850"
+    }
+  ],
+  "publications": [
+    {
+      "id": "AOM.Library",
+      "language": "en",
+      "title": "AI Operations Manager Source Preview",
+      "version": "0.3.0-source-preview"
+    }
+  ],
+  "scope": "authored_public_preview_v1",
+  "source_revisions": [
+    {
+      "id": "AOM.Library",
+      "revision": "aom-0.3.0-source-preview"
+    }
+  ],
+  "unavailable_entries": [
+    {
+      "id": "OM.M01",
+      "kind": "model",
+      "reason": "Required unit is planned; no canonical body is present in corpus/en.",
+      "status": "planned"
+    },
+    {
+      "id": "OM.M02",
+      "kind": "model",
+      "reason": "Required unit is planned; no canonical body is present in corpus/en.",
+      "status": "planned"
+    },
+    {
+      "id": "OM.M04",
+      "kind": "model",
+      "reason": "Required unit is planned; no canonical body is present in corpus/en.",
+      "status": "planned"
+    },
+    {
+      "id": "OM.M06",
+      "kind": "model",
+      "reason": "Required unit is planned; no canonical body is present in corpus/en.",
+      "status": "planned"
+    },
+    {
+      "id": "OM.M07",
+      "kind": "model",
+      "reason": "Required unit is planned; no canonical body is present in corpus/en.",
+      "status": "planned"
+    },
+    {
+      "id": "OM.M08",
+      "kind": "model",
+      "reason": "Required unit is planned; no canonical body is present in corpus/en.",
+      "status": "planned"
+    },
+    {
+      "id": "OM.P01",
+      "kind": "pattern",
+      "reason": "Required unit is planned; no canonical body is present in corpus/en.",
+      "status": "planned"
+    },
+    {
+      "id": "OM.P08",
+      "kind": "pattern",
+      "reason": "Required unit is planned; no canonical body is present in corpus/en.",
+      "status": "planned"
+    }
+  ],
+  "units": [
+    {
+      "expected_body_sha256": "21eb91aa6fb6e08dc7c766a6f911d829e7c3af6865f12040be4c9b7ef9a7019b",
+      "metadata": {
+        "applicability": "Verification, unattended build work and acceptance share consequential dependencies and resource windows.\nA schedule question can be answered under supplied deterministic assumptions without claiming a delivery probability.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.C01",
+        "intended_use": "Follow a constructed operating question from raw records to a checked feasible sequence, a changed-condition decision and a receiving work product.",
+        "kind": "case",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Recover operations, product versions, real shared resources and receiving conditions.",
+            "relation_type": "illustrates",
+            "target": "OM.P15"
+          },
+          {
+            "note": "Check a feasible sequence rather than treating a load total or one failed ordering as decisive.",
+            "relation_type": "illustrates",
+            "target": "OM.P05"
+          },
+          {
+            "note": "A feasible deterministic schedule is not a delivery probability or an authorized promise.",
+            "relation_type": "shows_boundary",
+            "target": "OM.P06"
+          },
+          {
+            "note": "A new exception needs an accounted-for displacement or another qualified provision.",
+            "relation_type": "shows_boundary",
+            "target": "OM.P07"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-OPS-GUIDES-2026-11-26"
+        ],
+        "title": "Release Recovery with Shared QA",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.1.1",
+        "validation_refs": []
+      },
+      "path": "corpus/en/cases/OM.C01-release-recovery-with-shared-qa.md"
+    },
+    {
+      "expected_body_sha256": "e38d94042c505f4cc0dbf93a92484c77596ea68f8e6cec304f62a6588a5176f1",
+      "metadata": {
+        "applicability": "A completed-duration report is being used to describe all work or to infer the state of an unfinished case.\nChanges in case disposition or tracker structure affect population counts and reported output.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.C02",
+        "intended_use": "Follow a constructed event ledger into compatible flow quantities, explain the completed-only shortcut's failure at a cutoff, and preserve meaning after cancellation, return or splitting.",
+        "kind": "case",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Reconstruct case populations and interval contributions from events under an explicit clock.",
+            "relation_type": "illustrates",
+            "target": "OM.P02"
+          },
+          {
+            "note": "Completed-case selection and changed records can distort the interpretation of waiting or output.",
+            "relation_type": "illustrates",
+            "target": "OM.M05"
+          },
+          {
+            "note": "The same events support cumulative, completed and open-work views with different questions.",
+            "relation_type": "illustrates",
+            "target": "OM.G03"
+          },
+          {
+            "note": "An exact historical quantity does not determine the unfinished case's remaining time or a delivery probability.",
+            "relation_type": "shows_boundary",
+            "target": "OM.P06"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-SEVEN-BOOKS-2026-11-26",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5066-L5274"
+        ],
+        "title": "Reconstructing a Flow from Events",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.1.1",
+        "validation_refs": []
+      },
+      "path": "corpus/en/cases/OM.C02-reconstructing-a-flow-from-events.md"
+    },
+    {
+      "expected_body_sha256": "7a4d55a76b83c4d7f8446ceb4103cabb5e9e46d34a3842d6fb2abb6ce0aa0f9e",
+      "metadata": {
+        "applicability": "New delivery creates continuing demand on the same specialist needed by accepted future build work.\nA proposed handoff or additional contributor changes both transition and continuing resource requirements.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.C03",
+        "intended_use": "Follow a post-launch service obligation through future workload, a capacity bound, a qualified handoff and checked alternative schedules.",
+        "kind": "case",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "The same specialist's future service and build claims must share one calendar even before the build item arrives in its ready queue.",
+            "relation_type": "illustrates",
+            "target": "OM.M03"
+          },
+          {
+            "note": "Post-launch run demand and the work needed to transfer it can consume the same scarce provision.",
+            "relation_type": "illustrates",
+            "target": "OM.M11"
+          },
+          {
+            "note": "Reconcile the accepted build result, continuing service, protection and future handoff under distinct authorities.",
+            "relation_type": "illustrates",
+            "target": "OM.P19"
+          },
+          {
+            "note": "Check explicit schedules after the necessary load bound; preserve review and acceptance joins.",
+            "relation_type": "illustrates",
+            "target": "OM.P05"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-SEVEN-BOOKS-2026-11-26",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6056-L6292"
+        ],
+        "title": "Portfolio Build, Run and Protected Capacity",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.1.1",
+        "validation_refs": []
+      },
+      "path": "corpus/en/cases/OM.C03-portfolio-starts-and-operating-load.md"
+    },
+    {
+      "expected_body_sha256": "f7d80ba91a4d6e29febe6c27e0237fe3fa9c926fde3a8323c0e8405d81b5cf93",
+      "metadata": {
+        "applicability": "A team names its tasks or documents but the result available to a recipient remains unclear.\nSeveral creation, delivery and use routes are being treated as one flow.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.G01",
+        "intended_use": "Connect a team's contribution to the receiving work before choosing an operating diagnosis or change.",
+        "kind": "guide",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "condition": "The purpose or receiving use needed to connect the team contribution is materially unresolved.",
+            "note": "Recover a material missing purpose; reuse sufficient grounding.",
+            "relation_type": "requires_result",
+            "result": "A grounded receiving question, intended result and supported reason to act.",
+            "reuse_or_stop": "Reuse sufficient current grounding; stop the grounding inquiry when the receiving question is clear enough.",
+            "target": "OM.P13"
+          },
+          {
+            "note": "Establishes the receiving question for an operating arrangement.",
+            "relation_type": "explains",
+            "target": "OM.P15"
+          },
+          {
+            "note": "Distinguishes intended use from observed receiving work.",
+            "relation_type": "explains",
+            "target": "OM.P16"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-OPS-GUIDES-2026-11-26",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180",
+          "source:AOM-R1R4-2026-11-26"
+        ],
+        "title": "From Team Work to Recipient Use",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.2.2",
+        "validation_refs": []
+      },
+      "path": "corpus/en/overview/from-team-work-to-recipient-use.md"
+    },
+    {
+      "expected_body_sha256": "aad3650a32d8891df08613c98d8c69071bbb07c043050013378a1c7dcb096362",
+      "metadata": {
+        "applicability": "A mixed intake needs a usable classification.\nNew tracker fields are proposed without a defined receiving decision.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.G02",
+        "intended_use": "Choose only the work distinctions needed for routing, priority, resource allocation or forecasting.",
+        "kind": "guide",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Separate classes only where routing, provision or receiving conditions affect the model.",
+            "relation_type": "explains",
+            "target": "OM.P15"
+          },
+          {
+            "note": "The intended decision selects a useful distinction and its evidence.",
+            "relation_type": "explains",
+            "target": "OM.P14"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-OPS-GUIDES-2026-11-26",
+          "source:AOM-R1R4-2026-11-26"
+        ],
+        "title": "Classify Work for a Decision",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.2.1",
+        "validation_refs": []
+      },
+      "path": "corpus/en/concepts/classify-work-for-a-decision.md"
+    },
+    {
+      "expected_body_sha256": "25787801e173c4b91dc76d90441ff820eb7b7838b857d7342b0014445df97fa7",
+      "metadata": {
+        "applicability": "A cumulative flow, cycle-time, aging or throughput chart is being used to explain delay or justify a change.\nA visible pattern may arise from operating behavior, population selection or the observation procedure.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.G03",
+        "intended_use": "Use a relevant flow view to identify and test an operating explanation without treating chart shape as a cause or an automatic instruction to intervene.",
+        "kind": "guide",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "condition": "A consequential chart interpretation depends on unresolved event meanings, population, clock or coverage.",
+            "note": "Use an adequate existing measurement account or qualify consequential event and population meanings.",
+            "relation_type": "requires_result",
+            "result": "A qualified measurement account for the chart subject, events, population and observation window.",
+            "reuse_or_stop": "Reuse an adequate current account; obtain only the missing measurement basis and retain independently supported quantities.",
+            "target": "OM.P02"
+          },
+          {
+            "note": "Chart patterns identify candidate questions, while discriminating evidence supports a constraint diagnosis.",
+            "relation_type": "explains",
+            "target": "OM.P03"
+          },
+          {
+            "note": "Connect a supported observation to the actual protection, investigation or response policy.",
+            "relation_type": "explains",
+            "target": "OM.P18"
+          },
+          {
+            "note": "A target miss or visual excursion does not by itself justify repeated process adjustment.",
+            "relation_type": "shows_boundary",
+            "target": "OM.M12"
+          },
+          {
+            "note": "Selection, recording delay and changed boundaries can change a chart without the claimed service change.",
+            "relation_type": "illustrates",
+            "target": "OM.M05"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-SEVEN-BOOKS-2026-11-26",
+          "source:Vacanti-ActionableAgile-2015",
+          "source:Vacanti-Seele-FlowMetrics-2022",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5066-L5274"
+        ],
+        "title": "Read Flow Charts and Test the Explanation",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.1.2",
+        "validation_refs": []
+      },
+      "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
+    },
+    {
+      "expected_body_sha256": "49fc564facb30805be1ce7e3b0060bc3afb6adad84047403566c7536e438170e",
+      "metadata": {
+        "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.G04",
+        "intended_use": "Select a useful continuation from an obtained result and changed conditions while preserving obligations and allowing reuse or stopping.",
+        "kind": "guide",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "An actual receiving input and fit condition determine a continuation; listed order does not.",
+            "relation_type": "explains",
+            "target": "OM.P14"
+          },
+          {
+            "note": "Different supported explanations of one aging signal can require different operations or no new work.",
+            "relation_type": "explains",
+            "target": "OM.P18"
+          }
+        ],
+        "source_refs": [
+          "source:TAMEFLOW-PATTERNS-2016-02-18",
+          "source:AOM-SEVEN-BOOKS-2026-11-26"
+        ],
+        "title": "Compose Patterns through Receiving Results",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.1.2",
+        "validation_refs": []
+      },
+      "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
+    },
+    {
+      "expected_body_sha256": "f89d691a33f4c7d23f19d84dee3277f9cf79ee52c9e14a6f8928dd605da0ee79",
+      "metadata": {
+        "applicability": "A plan treats several functions, stations or projects as independently resourced although they use the same people, equipment or windows.\nVisible queues or elapsed status durations are being used to infer resource use, future availability or a capacity deficit.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.M03",
+        "intended_use": "Explain how several work demands compete for the same qualified provision and distinguish actual occupation, reserved availability, waiting and future demand.",
+        "kind": "model",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Explains why shared-resource competition requires actual common windows. Pass consequential operations, resource identities, occupied intervals and current windows when a start or sequence needs a feasibility check; preserve unknown duration and protected availability.",
+            "relation_type": "explains",
+            "target": "OM.P05"
+          },
+          {
+            "note": "Explains how future demand and conflicting current uses can make local decisions incompatible across cases or horizons. Pass that identified conflict when consequential; one sufficient local schedule can remain with P05.",
+            "relation_type": "explains",
+            "target": "OM.P19"
+          },
+          {
+            "note": "A present resource conflict does not establish a continuing dependence loop; that claim also needs the capability-change route and later receiving conditions.",
+            "relation_type": "shows_boundary",
+            "target": "OM.M11"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-SEVEN-BOOKS-2026-11-26",
+          "source:TENDON-TAMEFLOW-2022",
+          "source:CIO-TAMEFLOW-2014",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6056-L6292"
+        ],
+        "title": "Shared Capacity, Active Work and Waiting",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.1.2",
+        "validation_refs": []
+      },
+      "path": "corpus/en/models/OM.M03-shared-capacity-active-work-and-waiting.md"
+    },
+    {
+      "expected_body_sha256": "e6415e10d2d5c049bdbfd6011dfe1e13e67091fdbe9d007e4a1f3a122f19519e",
+      "metadata": {
+        "applicability": "A closed record or completed local activity is being used as evidence of acceptance or service fulfillment.\nA metric changes after a new workflow, splitting rule, reporting procedure or recovery of old work.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.M05",
+        "intended_use": "Explain and test how changes in records, boundaries, selected completions or counting units can change an operating metric without the corresponding change in the receiving result.",
+        "kind": "model",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Supplies candidate mechanisms to test through evidence qualification and event reconstruction.",
+            "relation_type": "explains",
+            "target": "OM.P02"
+          },
+          {
+            "note": "A changed observation can arise without any incentive effect; recover actual consequences before adding that explanation.",
+            "relation_type": "shows_boundary",
+            "target": "OM.M13"
+          },
+          {
+            "note": "Recorded dispatch can conceal a necessary continuation with no accepted responsibility.",
+            "relation_type": "explains",
+            "target": "OM.P12"
+          },
+          {
+            "note": "A changed metric may require repair of the account rather than intervention in the operation.",
+            "relation_type": "explains",
+            "target": "OM.P18"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-SEVEN-BOOKS-2026-11-26",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5066-L5274",
+          "source:Vacanti-ActionableAgile-2015",
+          "source:Vacanti-Seele-FlowMetrics-2022"
+        ],
+        "title": "Records, Acceptance and Metric Distortion",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.1.1",
+        "validation_refs": []
+      },
+      "path": "corpus/en/models/OM.M05-records-acceptance-and-metric-distortion.md"
+    },
+    {
+      "expected_body_sha256": "decd5d62b66c24085561e75827875054961be1472d6e19711ca9a58c8fc8152f",
+      "metadata": {
+        "applicability": "A procedure, test method, reusable tool or other enabling work product is transformed or adapted by its recipients.\nThe provider cannot explain whether the delivered version remains usable under the receiving conditions.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.M09",
+        "intended_use": "Explain and discriminate a consequential mismatch between a supplied way of working and its actual use before changing the product, method or feedback arrangement.",
+        "kind": "model",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Supplies a candidate explanation to examine when tracing a work product into actual use.",
+            "relation_type": "explains",
+            "target": "OM.P16"
+          },
+          {
+            "note": "Accepted responsibility and completed transfer do not establish suitability in the receiving use.",
+            "relation_type": "shows_boundary",
+            "target": "OM.P12"
+          }
+        ],
+        "source_refs": [
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6293-L6593",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/FPF-Spec.md?plain=1#L12266-L12452",
+          "source:AOM-R1R4-2026-11-26"
+        ],
+        "title": "Method-to-Use Drift",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.1.1",
+        "validation_refs": []
+      },
+      "path": "corpus/en/models/OM.M09-method-to-use-drift.md"
+    },
+    {
+      "expected_body_sha256": "a1e1998f04b44d30ea81098c8dd112e97169f8d9b6b435feb2c9740a8e555840",
+      "metadata": {
+        "applicability": "A release or integrated result changes while its components are being assembled or checked.\nRepeated work may reflect changed evidence scope, defects, unstable inputs or resource waiting.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.M10",
+        "intended_use": "Explain repeated integration and verification by relating each attempt to the actual candidate configuration and the evidence it can support.",
+        "kind": "model",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Supplies a return-loop hypothesis when reconstructing an integration or release route.",
+            "relation_type": "explains",
+            "target": "OM.P15"
+          },
+          {
+            "note": "A verification result concerns its subject and configuration; applicability to a changed candidate needs grounds.",
+            "relation_type": "shows_boundary",
+            "target": "OM.P08"
+          }
+        ],
+        "source_refs": [
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180",
+          "source:AOM-R1R4-2026-11-26"
+        ],
+        "title": "Configuration Churn and Revalidation Loops",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.1.1",
+        "validation_refs": []
+      },
+      "path": "corpus/en/models/OM.M10-configuration-churn-and-revalidation-loops.md"
+    },
+    {
+      "expected_body_sha256": "50463e0fb12a30fc07ddb88836b1404f268b357341a74506effffb50130b4ae3",
+      "metadata": {
+        "applicability": "Current service depends on a small set of qualified people or a required pairing.\nRefactoring, learning, tooling or practice support also requires those people and is repeatedly deferred.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.M11",
+        "intended_use": "Explain when present delivery and work intended to expand future capability compete for the same scarce qualified provision, and compare feasible bounded alternatives.",
+        "kind": "model",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Explains the dependence between current delivery and future capability demand on the same scarce provision. Pass dated build, run and capability demand only when their coexistence creates a cross-case or cross-horizon conflict; retain protection, transition and remaining qualification conditions.",
+            "relation_type": "explains",
+            "target": "OM.P19"
+          },
+          {
+            "note": "Explains why a capability-change route and continuing delivery must retain their actual common resources.",
+            "relation_type": "explains",
+            "target": "OM.P15"
+          },
+          {
+            "note": "Training and a published procedure do not establish usable receiving capability or retained practice.",
+            "relation_type": "shows_boundary",
+            "target": "OM.P17"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-SEVEN-BOOKS-2026-11-26",
+          "source:CIO-TAMEFLOW-2014",
+          "source:TENDON-TAMEFLOW-2022",
+          "source:AOM-OPS-GUIDES-2026-11-26",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6293-L6593",
+          "source:AOM-R1R4-2026-11-26"
+        ],
+        "title": "Scarce Expertise and Deferred Capability Work",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.3.2",
+        "validation_refs": []
+      },
+      "path": "corpus/en/models/OM.M11-scarce-expertise-and-deferred-capability-work.md"
+    },
+    {
+      "expected_body_sha256": "974bb7d2b9f92fd74ca0ef40c3563c976135f7f1910d0691e7822d8d26e9ee3f",
+      "metadata": {
+        "applicability": "Each unfavorable observation triggers a change to priorities, assignments, quotas or settings without a suitable basis for distinguishing ordinary variation from change.\nA recurring process needs a response to observed variation while product, service and protective requirements remain applicable.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.M12",
+        "intended_use": "Distinguish disturbance introduced by reactive corrections from a real process change, and choose the evidence needed before changing a recurring operation.",
+        "kind": "model",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Supplies a candidate mechanism to test before choosing a process response to ordinary variation.",
+            "relation_type": "explains",
+            "target": "OM.P18"
+          },
+          {
+            "note": "A target may provoke reactive adjustment without an incentive-induced reporting change; recover the actual mechanism.",
+            "relation_type": "shows_boundary",
+            "target": "OM.M13"
+          }
+        ],
+        "source_refs": [
+          "source:NEAVE-2014-CH4",
+          "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5814-L6055",
+          "source:AOM-OPS-GUIDES-2026-11-26"
+        ],
+        "title": "Reactive Adjustment Can Amplify Process Variation",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.1.1",
+        "validation_refs": []
+      },
+      "path": "corpus/en/models/OM.M12-tampering-amplifies-process-variation.md"
+    },
+    {
+      "expected_body_sha256": "126fbd5ff6b9fc583e6ae2a7bb4bc2193d1188bdc49a827dd6ca37c554952239",
+      "metadata": {
+        "applicability": "The same number is used to express an expectation, set a performance demand and authorize resources, with potentially conflicting consequences.\nA metric improves while the recipient's result, case selection, resource use or reporting behavior changes in a way the aggregate does not explain.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.M13",
+        "intended_use": "Test whether the consequences attached to targets, forecasts, resource requests and rewards explain changes in real work or its reporting before changing the governing arrangement.",
+        "kind": "model",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Supplies a candidate explanation when the observed population or report changes under a target or allocation rule.",
+            "relation_type": "explains",
+            "target": "OM.P18"
+          },
+          {
+            "note": "A metric can change through selection or reporting without a physical process change or reactive adjustment of its settings.",
+            "relation_type": "shows_boundary",
+            "target": "OM.M12"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-SEVEN-BOOKS-2026-11-26",
+          "source:HOPE-FRASER-2003-CH1",
+          "source:BOGSNES-2016-CH4",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5814-L6055",
+          "source:AOM-OPS-GUIDES-2026-11-26"
+        ],
+        "title": "Targets Can Distort Work and Reporting",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.2.1",
+        "validation_refs": []
+      },
+      "path": "corpus/en/models/OM.M13-targets-distort-work-and-reporting.md"
+    },
+    {
+      "expected_body_sha256": "df3e0456c4bb9393d75a9a81853f16e8671fb0b85c75a6d6bd03080a613166d7",
+      "metadata": {
+        "applicability": "An operating decision depends on records whose meaning, coverage, timing or applicability is uncertain.\nTwo measurements disagree, or an apparently improved metric may reflect changed counting rather than changed service.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.P02",
+        "intended_use": "Establish what an operating record, account or calculation supports for the receiving question, and return a usable conclusion, bound or precise evidence gap.",
+        "kind": "pattern",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Distinguish changed service from changed records, boundaries and selected populations.",
+            "relation_type": "tests_hypothesis",
+            "target": "OM.M05"
+          },
+          {
+            "condition": "The qualified observation leaves a causal or limiting-mechanism question that can change the response.",
+            "note": "Continue with causal discrimination only when the receiving decision requires an explanation.",
+            "relation_type": "continues_with",
+            "result": "The supported operating observation, exact affected result, evidence limits and unresolved explanation.",
+            "reuse_or_stop": "Stop after evidence qualification when no explanation is needed; reuse an adequate current causal result.",
+            "target": "OM.P03"
+          },
+          {
+            "condition": "The receiving question requires a forecast or promise decision beyond the qualified historical account.",
+            "note": "A qualified historical account supplies inputs but does not itself establish a forecast or promise.",
+            "relation_type": "continues_with",
+            "result": "Qualified scope, events, population, clock and historical coverage with their unresolved limits.",
+            "reuse_or_stop": "Stop at the historical conclusion when sufficient; do not infer forecast adequacy or a promise from that account.",
+            "target": "OM.P06"
+          },
+          {
+            "note": "Establish the quantities and populations before interpreting a flow chart.",
+            "relation_type": "explains",
+            "target": "OM.G03"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-SEVEN-BOOKS-2026-11-26",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5066-L5274",
+          "source:Vacanti-ActionableAgile-2015",
+          "source:Vacanti-Seele-FlowMetrics-2022"
+        ],
+        "title": "Qualify the Evidence",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.1.2",
+        "validation_refs": []
+      },
+      "path": "corpus/en/patterns/OM.P02-qualify-the-evidence.md"
+    },
+    {
+      "expected_body_sha256": "f3a108945a7305a924885f078166d06bd46983f05ef9f44067df97794a6791e2",
+      "metadata": {
+        "applicability": "A required result is delayed, unavailable or restricted and the explanation changes the operating response.\nA sufficient resource or dependency bound may settle the question without a new experiment.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.P03",
+        "intended_use": "Establish what limits a specified operating result and prepare a justified response or the smallest decision-changing check.",
+        "kind": "pattern",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "condition": "Discriminating the operating constraint depends on a materially missing route, readiness, resource or event connection.",
+            "note": "Recover only the missing route, readiness, resource or event basis.",
+            "relation_type": "requires_result",
+            "result": "A bounded account of the consequential operations, inputs, shared resources and receiving events.",
+            "reuse_or_stop": "Reuse an adequate route account; do not reconstruct the enterprise for a settled local explanation.",
+            "target": "OM.P15"
+          },
+          {
+            "condition": "A proposed response relies on shared-resource feasibility that is not already established.",
+            "note": "Construct the resource arrangement when a proposed response depends on it.",
+            "relation_type": "requires_result",
+            "result": "A checked sequence, violated necessary bound or precise resource-feasibility gap for that response.",
+            "reuse_or_stop": "Reuse a sufficient current schedule or bound; stop at a qualified diagnosis if no response arrangement is requested.",
+            "target": "OM.P05"
+          },
+          {
+            "condition": "A material unresolved intervention effect warrants an authorized distinguishing trial.",
+            "note": "Use a bounded trial when the unresolved effect warrants an authorized test.",
+            "relation_type": "continues_with",
+            "result": "The candidate explanation and response, live rival, uncertain effect and conditions that must remain protected.",
+            "reuse_or_stop": "Reuse sufficient effect evidence; stop without a new trial when it cannot improve the decision or lacks required authority.",
+            "target": "OM.P10"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-OPS-GUIDES-2026-11-26",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L2787-L3006",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/FPF-Spec.md?plain=1#L71242-L72027"
+        ],
+        "title": "Discriminate the Operating Constraint",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.1.2",
+        "validation_refs": []
+      },
+      "path": "corpus/en/patterns/OM.P03-discriminate-the-operating-constraint.md"
+    },
+    {
+      "expected_body_sha256": "48a8a4026d95561e1c927f01e4873c19d45a6578e1cb3aab25dba97a4de72613",
+      "metadata": {
+        "applicability": "A grounded request and suitable method need an operational readiness or start decision.\nPreparation, slicing or an inquiry could make the next result usable sooner without removing required outcome or protection conditions.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.P04",
+        "intended_use": "Prepare the next useful operation and make or propose a bounded admission decision using current inputs, qualified provision, receiving conditions and actual authority.",
+        "kind": "pattern",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "condition": "Admission depends on a material unresolved purpose or intended-result question.",
+            "note": "Reuse sufficient grounds for the proposed next step; obtain only a material purpose or outcome gap before admission, preserving an independently authorized protective response.",
+            "relation_type": "requires_result",
+            "result": "Sufficiently grounded purpose, receiving result and consequential uncertainty for the next operation.",
+            "reuse_or_stop": "Reuse adequate grounds; a missing ordinary grounding result does not suspend an independently authorized protective response.",
+            "target": "OM.P13"
+          },
+          {
+            "condition": "The next operation lacks a justified method or usable preparation account.",
+            "note": "Use a suitable method and prepared operation with its input and receiving product; a method recommendation alone supplies no resource window or authority.",
+            "relation_type": "requires_result",
+            "result": "A selected suitable method, bounded operation, input needs, work product and receiving use.",
+            "reuse_or_stop": "Reuse a current adequate preparation note; method selection leaves resource allocation and admission to their actual rules.",
+            "target": "OM.P14"
+          },
+          {
+            "condition": "The proposed start consumes contested provision and its usable window has not been established.",
+            "note": "Reuse an adequate window or obtain the missing shared-resource check when the proposed start consumes contested provision; include preparation and review demand.",
+            "relation_type": "requires_result",
+            "result": "A shared-resource feasibility result including preparation, execution, review and protected reservations.",
+            "reuse_or_stop": "Reuse an adequate window or schedule; an uncontested established window does not require a new scheduling exercise.",
+            "target": "OM.P05"
+          },
+          {
+            "condition": "Local admission exposes a conflict across work packages, service or future capability that it cannot settle.",
+            "note": "Return a conflict across current service, several packages or future capability when local admission cannot preserve their commitments and protections.",
+            "relation_type": "continues_with",
+            "result": "The bounded proposed start, its local readiness result and the specific affected commitments or protections.",
+            "reuse_or_stop": "Stop at local admission when it settles the question; reuse an adequate cross-case disposition when its conditions hold.",
+            "target": "OM.P19"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-SEVEN-BOOKS-2026-11-26",
+          "source:TENDON-TAMEFLOW-2022",
+          "source:Vacanti-Seele-FlowMetrics-2022"
+        ],
+        "title": "Prepare and Admit Work Proportionately",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.1.2",
+        "validation_refs": []
+      },
+      "path": "corpus/en/patterns/OM.P04-prepare-and-admit-work-proportionately.md"
+    },
+    {
+      "expected_body_sha256": "51158d939b7fa44eefb622bc5ee88694ac1a0085422d013541d08174cfe9692f",
+      "metadata": {
+        "applicability": "Several works or services claim the same capability or resource window.\nA new start, return, batch policy or WIP change could alter what can be completed.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.P05",
+        "intended_use": "Construct a feasible use of shared capacity and an explicit release rule while retaining returns, protected service and affected commitments.",
+        "kind": "pattern",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "condition": "Checked local arrangements conflict across cases, services or consequential future horizons.",
+            "note": "Pass checked alternatives and their affected service, reserve and commitment conditions when the remaining decision crosses cases or horizons; do not impose a portfolio model on a settled local start.",
+            "relation_type": "continues_with",
+            "result": "Adequate local operations, schedules or bounds, shared-resource identities and the particular cross-case conflict.",
+            "reuse_or_stop": "Retain an adequate incumbent arrangement; stop without portfolio escalation when one local check settles the question.",
+            "target": "OM.P19"
+          },
+          {
+            "condition": "Scheduling depends on a materially missing operation, resource identity, predecessor or receiving condition.",
+            "note": "Recover an adequate operation and resource account only where it is missing.",
+            "relation_type": "requires_result",
+            "result": "The consequential operation and resource account with versions, calendars, dependencies and receiving conditions.",
+            "reuse_or_stop": "Reuse an adequate current account; obtain only the missing connection before relying on the affected sequence.",
+            "target": "OM.P15"
+          },
+          {
+            "condition": "The checked resource consequence changes a requested forecast or affects an existing promise.",
+            "note": "Reconcile changed scope and promises after a resource consequence is established.",
+            "relation_type": "continues_with",
+            "result": "The feasible arrangement or bound, affected scope and current commitment with its unchanged authority conditions.",
+            "reuse_or_stop": "Stop at the resource result if no forecast or commitment decision remains; preserve the promise until a valid revision takes effect.",
+            "target": "OM.P06"
+          },
+          {
+            "condition": "The capacity account identifies an urgent claim whose priority, displacement or exception remains unresolved.",
+            "note": "Resolve an urgent claim and its displacement using the actual shared windows.",
+            "relation_type": "continues_with",
+            "result": "The current shared windows, affected operations, protected work and known displacement consequences.",
+            "reuse_or_stop": "Reuse an effective urgency rule and current disposition; do not create an expedite decision from resource conflict alone.",
+            "target": "OM.P07"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-SEVEN-BOOKS-2026-11-26",
+          "source:TENDON-TAMEFLOW-2022",
+          "source:AOM-OPS-GUIDES-2026-11-26",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3433-L3696",
+          "source:Roser-Pull-2021",
+          "source:Pound-Bell-Spearman-2014"
+        ],
+        "title": "Protect Shared Capacity and Control Release",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.2.2",
+        "validation_refs": []
+      },
+      "path": "corpus/en/patterns/OM.P05-protect-shared-capacity-and-control-release.md"
+    },
+    {
+      "expected_body_sha256": "40e1f70a82f0a86016ef8875c9e75c29e24da61464f9a04ed1b834eccd970d26",
+      "metadata": {
+        "applicability": "A proposed date or scope needs support from remaining work, calendars and a suitable history or scenario.\nAn existing promise is at risk because its scope, dependencies, available resources or forecasting basis changed.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.P06",
+        "intended_use": "Produce a reproducible forecast or bounded scenario for the required result and connect it to an authorized service decision.",
+        "kind": "pattern",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "condition": "The forecast or bounded scenario depends on an unresolved feasible resource sequence or impossibility bound.",
+            "note": "Use a feasible resource sequence or impossibility bound when aggregate history cannot answer the scope question.",
+            "relation_type": "requires_result",
+            "result": "A supported sequence or necessary bound for the actual remaining scope and qualified calendars.",
+            "reuse_or_stop": "Reuse a sufficient current arrangement; a deterministic feasibility result supplies no delivery probability by itself.",
+            "target": "OM.P05"
+          },
+          {
+            "condition": "The outlook depends on an unresolved urgency decision, displacement or protected response.",
+            "note": "Account for changed priorities, displacement and protected response before relying on the revised outlook.",
+            "relation_type": "requires_result",
+            "result": "The effective priority disposition and accounted-for displaced work, recovery and protected response.",
+            "reuse_or_stop": "Reuse an effective current disposition; preserve independently authorized protection and do not require a new approval already supplied by the rule.",
+            "target": "OM.P07"
+          },
+          {
+            "condition": "Forecasting the required result depends on an unresolved bundle, dependency or acceptance route.",
+            "note": "Reconstruct the required bundle and acceptance route only where necessary.",
+            "relation_type": "requires_result",
+            "result": "A sufficient account of the required bundle, consequential operations and receiving completion conditions.",
+            "reuse_or_stop": "Reuse the current adequate route and scope; stop reconstruction when the forecast-relevant inputs are established.",
+            "target": "OM.P15"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-OPS-GUIDES-2026-11-26",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4413-L4639",
+          "source:Vacanti-Seele-FlowMetrics-2022",
+          "source:Vacanti-WhenWillItBeDone-2018"
+        ],
+        "title": "Reconcile Scope, Forecast and Promise",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.2.2",
+        "validation_refs": []
+      },
+      "path": "corpus/en/patterns/OM.P06-reconcile-scope-forecast-and-promise.md"
+    },
+    {
+      "expected_body_sha256": "04da721cad41fb69688dbcd10303e73b27996f3c0f5e43170370aa9839102980",
+      "metadata": {
+        "applicability": "Further delay can change a named consequence and a faster response competes with current work.\nRepeated urgent claims or conflicting priority rules make the effective resource choice unclear.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.P07",
+        "intended_use": "Resolve an urgent work claim under the applicable rule while accounting for actual capability, displaced work, recovery and affected commitments.",
+        "kind": "pattern",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "condition": "The expedited response changes shared windows and feasibility or displacement is materially unresolved.",
+            "note": "Check the common resource and affected operations when expedited work changes the sequence.",
+            "relation_type": "requires_result",
+            "result": "A checked response and recovery sequence, or a precise bound or gap, covering competing operations and protected work.",
+            "reuse_or_stop": "Reuse sufficient current feasibility; independently authorized executable protection does not wait for ordinary backlog analysis.",
+            "target": "OM.P05"
+          },
+          {
+            "condition": "The urgent disposition changes the feasible outlook for an existing service commitment.",
+            "note": "Reconcile the forecast and effective service terms for displaced work.",
+            "relation_type": "continues_with",
+            "result": "The admitted response, displaced work, recovery sequence and affected existing promise.",
+            "reuse_or_stop": "Stop without a new promise decision when existing terms remain supported; notification alone does not revise an agreement.",
+            "target": "OM.P06"
+          },
+          {
+            "condition": "The urgency or displacement decision depends on consequential work omitted from the current account.",
+            "note": "Recover unrepresented work and its origin where that changes the admission decision.",
+            "relation_type": "requires_result",
+            "result": "A bounded reconciliation of omitted work, its origin, existing accounting and affected resource demand.",
+            "reuse_or_stop": "Reuse an adequate work account; omission alone does not establish urgency or require a full time-accounting exercise.",
+            "target": "OM.P11"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-OPS-GUIDES-2026-11-26",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L1968-L2170",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4413-L4639"
+        ],
+        "title": "Admit an Expedite and Account for Displacement",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.1.2",
+        "validation_refs": []
+      },
+      "path": "corpus/en/patterns/OM.P07-admit-an-expedite-and-account-for-displacement.md"
+    },
+    {
+      "expected_body_sha256": "a14a838adc414d4fe3c3265b2a7fd4221df3158f61b97a83531b87c644e84af2",
+      "metadata": {
+        "applicability": "Earlier service, added capacity, reduced scope, deferral or another provider must be compared under current obligations.\nReleased hours, contribution per hour or a positive eventual cash result are being used to justify an operating choice.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.P09",
+        "intended_use": "Compare feasible service alternatives over one relevant period, including shared resources, commitments, changed payments and fallback conditions.",
+        "kind": "pattern",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "condition": "Comparing service alternatives depends on shared-resource feasibility not already supported.",
+            "note": "Reuse a sufficient shared-resource and schedule result; investigate only missing feasibility conditions.",
+            "relation_type": "requires_result",
+            "result": "A sufficient schedule or feasibility bound for each consequential alternative and its displaced work.",
+            "reuse_or_stop": "Reuse supported schedules and bounds; investigate only the feasibility difference that can change the comparison.",
+            "target": "OM.P05"
+          },
+          {
+            "note": "Connect released provision and capability work to a whole feasible alternative and actual payments.",
+            "relation_type": "explains",
+            "target": "OM.T01"
+          },
+          {
+            "condition": "A material uncertainty left by the operating comparison warrants a justified distinguishing check.",
+            "note": "Use a distinguishing check only when a material uncertainty warrants it; an adequate comparison needs no compulsory trial.",
+            "relation_type": "continues_with",
+            "result": "The compared alternatives, unresolved decision-changing assumption and protected operating conditions.",
+            "reuse_or_stop": "Use the adequate existing comparison when it settles the choice; no trial is compulsory.",
+            "target": "OM.P10"
+          }
+        ],
+        "source_refs": [
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4642-L4862",
+          "source:AOM-OPS-GUIDES-2026-11-26"
+        ],
+        "title": "Compare Service and Fallback Options",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.1.2",
+        "validation_refs": []
+      },
+      "path": "corpus/en/patterns/OM.P09-compare-service-and-fallback-options.md"
+    },
+    {
+      "expected_body_sha256": "0c1b8531635c8f6ec3355e6c43111122af142e346ab20c3099e90cd8f0aa3f6b",
+      "metadata": {
+        "applicability": "A proposed change needs a bounded comparison with current practice and a decision about its intended use.\nA favorable pilot is being treated as proof of cause, independent practice or readiness for wider deployment.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.P10",
+        "intended_use": "Use sufficient current evidence or a justified distinguishing check to decide whether to retain, revise, narrow or stop a practice change under protected operating conditions.",
+        "kind": "pattern",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "condition": "The practice-change comparison relies on observations whose meaning, coverage or applicability is unresolved.",
+            "note": "Reuse current qualified observations and their limitations; repair only evidence needed by the receiving decision.",
+            "relation_type": "requires_result",
+            "result": "Qualified observations and calculations with the limits relevant to the change decision.",
+            "reuse_or_stop": "Reuse current qualified evidence; repair only a gap that can change the decision or a required assurance.",
+            "target": "OM.P02"
+          },
+          {
+            "condition": "The useful next inquiry or method for the practice-change decision remains unresolved.",
+            "note": "Compare approaches when the next inquiry or method remains open.",
+            "relation_type": "requires_result",
+            "result": "A justified next approach, required inputs, bounded product and receiving use.",
+            "reuse_or_stop": "Reuse a suitable current method; stop selection when the next useful operation is adequately prepared.",
+            "target": "OM.P14"
+          },
+          {
+            "condition": "The local change decision leaves a requested claim about receiving use, independence, population adoption or retention.",
+            "note": "A claim about later use, independence or retention in a practitioner population needs its own evidence.",
+            "relation_type": "continues_with",
+            "result": "The selected practice version, local findings, inspected population and conditions of support.",
+            "reuse_or_stop": "Stop at the local change decision when sufficient; preserve support conditions and do not infer wider adoption from a pilot.",
+            "target": "OM.P17"
+          }
+        ],
+        "source_refs": [
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5277-L5566",
+          "source:AOM-OPS-GUIDES-2026-11-26"
+        ],
+        "title": "Test a Practice Change and Decide What to Keep",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.1.2",
+        "validation_refs": []
+      },
+      "path": "corpus/en/patterns/OM.P10-test-a-practice-change-and-decide-what-to-keep.md"
+    },
+    {
+      "expected_body_sha256": "d9788a4f2a09ec37b5f4b4cd01b48e29a4f6ce025e949488c8730d3ba1881d77",
+      "metadata": {
+        "applicability": "A plan, tracker or outcome report omits work that may affect the receiving decision.\nThe practitioner can inspect relevant work evidence and clarify its meaning with participants.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.P11",
+        "intended_use": "Recover consequential work missing from an operating account before interpreting capacity, progress or improvement.",
+        "kind": "pattern",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "condition": "The work reconciliation identifies a necessary continuation without established responsibility.",
+            "note": "Use P12 when the material question is unclaimed continuation across a handoff.",
+            "relation_type": "continues_with",
+            "result": "The identified work or request, its supported necessity, transfer evidence and specific unclaimed continuation.",
+            "reuse_or_stop": "Reuse established queue ownership; stop when the actual receiving rule already assigns the continuation.",
+            "target": "OM.P12"
+          },
+          {
+            "condition": "The invisible-work account depends on unresolved actual use or adaptation of a supplied product.",
+            "note": "Use only when the observed receiving work needs reconstruction.",
+            "relation_type": "requires_result",
+            "result": "A bounded observed receiving episode, adaptations and supported extra work with evidence limits.",
+            "reuse_or_stop": "Reuse adequate use evidence; commission observation only when the missing contribution changes the operating account.",
+            "target": "OM.P16"
+          },
+          {
+            "condition": "Accounting for practice-support work requires a qualification of the receiving capability or support claim.",
+            "note": "Use only when the practice-support contribution needs qualification.",
+            "relation_type": "requires_result",
+            "result": "A bounded practice-use and support account for the relevant population, cases, time and conditions.",
+            "reuse_or_stop": "Reuse an adequate support account; do not require a new adoption programme for an already supported work contribution.",
+            "target": "OM.P17"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-OPS-GUIDES-2026-11-26",
+          "source:AOM-R1R4-2026-11-26",
+          "https://github.com/ailev/FPF/blob/6888fbeafda36109c23755ae3bf8869c82d9cfc0/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5057-L5265",
+          "source:AOM-user-design-input-2026-11-20"
+        ],
+        "title": "Discover and Account for Invisible Work",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.3.2",
+        "validation_refs": []
+      },
+      "path": "corpus/en/patterns/OM.P11-discover-and-account-for-invisible-work.md"
+    },
+    {
+      "expected_body_sha256": "9eaa14fd49592cbabb272b0f679de22f5a269e99de8f42967b25b9204d34a7a9",
+      "metadata": {
+        "applicability": "A request, completed contribution or expected acceptance has no reliable account of its next responsible step.\nThe practitioner can inspect the applicable handoff rule and evidence from the sending and receiving sides.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.P12",
+        "intended_use": "Find necessary continuations without established responsibility and restore a supported next step.",
+        "kind": "pattern",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "condition": "Handoff recovery reveals consequential coordination or enabling work missing from the operating account.",
+            "note": "Use P11 when performed or necessary work is missing from the operating account.",
+            "relation_type": "continues_with",
+            "result": "The reconciled continuation and evidence identifying omitted work and its receiving purpose.",
+            "reuse_or_stop": "Stop at the handoff disposition when no work-account gap remains; preserve existing effort accounting without double counting.",
+            "target": "OM.P11"
+          },
+          {
+            "condition": "The handoff disposition depends on an unresolved receiving connection or shared-provision relation.",
+            "note": "Use only for an unresolved consequential receiving connection.",
+            "relation_type": "requires_result",
+            "result": "A sufficient route and provision account for the consequential sending and receiving operations.",
+            "reuse_or_stop": "Reuse an adequate existing connection; do not expand the whole operating model to settle an already supported handoff.",
+            "target": "OM.P15"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-OPS-GUIDES-2026-11-26",
+          "source:AOM-R1R4-2026-11-26",
+          "https://github.com/ailev/FPF/blob/6888fbeafda36109c23755ae3bf8869c82d9cfc0/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5057-L5265",
+          "source:AOM-user-design-input-2026-11-20"
+        ],
+        "title": "Reconcile Handoffs and Recover Orphaned Work",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.3.2",
+        "validation_refs": []
+      },
+      "path": "corpus/en/patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md"
+    },
+    {
+      "expected_body_sha256": "677932323fde95c2c2eecc9ec819ef0e2bc4e3678eba64c4d8ec0b0373f60299",
+      "metadata": {
+        "applicability": "A request's purpose, evidence, intended change or consequential unknowns are unclear or contested.\nThe practitioner needs to distinguish a sound inquiry from a premature implementation request.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.P13",
+        "intended_use": "Establish what warrants a work request and whether its formulation supports a justified next step.",
+        "kind": "pattern",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "condition": "The request is sufficiently grounded and the method or prepared next step remains unresolved.",
+            "note": "Use P14 directly when the request is already grounded and the unresolved question is how to proceed.",
+            "relation_type": "continues_with",
+            "result": "A qualified request, supported intended result, receiving use and consequential remaining uncertainty.",
+            "reuse_or_stop": "Use adequate current grounding directly without repeating P13; stop when no method-selection or preparation question remains.",
+            "target": "OM.P14"
+          },
+          {
+            "note": "Ground product characteristics in a relevant receiving use.",
+            "relation_type": "explains",
+            "target": "OM.G01"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-OPS-GUIDES-2026-11-26",
+          "source:AOM-R1R4-2026-11-26",
+          "https://github.com/ailev/FPF/blob/d325a051ac7b2bb37cd870f90b4ed8b2d0426e58/FPF-Spec.md?plain=1#L110526-L110971",
+          "source:AOM-user-design-input-2026-11-20"
+        ],
+        "title": "Ground and Qualify a Work Request",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.3.2",
+        "validation_refs": []
+      },
+      "path": "corpus/en/patterns/OM.P13-ground-and-qualify-a-work-request.md"
+    },
+    {
+      "expected_body_sha256": "bbe351633a4fc0d8ad60684ba7a1e4462aa9e19a607bc793dcca3b00c90e689f",
+      "metadata": {
+        "applicability": "A sufficiently grounded request leaves the method or actionable next step unresolved.\nSeveral approaches, an existing result or a conditional continuation may serve the current decision.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.P14",
+        "intended_use": "Select a justified way to obtain the next useful result and prepare a bounded continuation with a work product and receiving use.",
+        "kind": "pattern",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "condition": "A material grounding gap prevents a justified method choice or continuation.",
+            "note": "Return to P13 only for a material grounding gap; an already adequate request need not be qualified again.",
+            "relation_type": "requires_result",
+            "result": "A sufficiently grounded purpose, supported situation and intended receiving result.",
+            "reuse_or_stop": "Reuse adequate grounds; reopen only the premise changed by the present question or evidence.",
+            "target": "OM.P13"
+          },
+          {
+            "condition": "The selected useful inquiry is to establish actual receiving use or adaptation of a product.",
+            "note": "Use observation when it answers the current inquiry.",
+            "relation_type": "continues_with",
+            "result": "The bounded use question, identified product and recipient, available evidence and justified observation scope.",
+            "reuse_or_stop": "Reuse adequate receiving-use evidence; do not invoke observation when the current inquiry is already answered.",
+            "target": "OM.P16"
+          },
+          {
+            "condition": "The selected useful inquiry is to reconstruct a consequential route, event or shared-resource connection.",
+            "note": "Use route and event reconstruction when that result is needed.",
+            "relation_type": "continues_with",
+            "result": "The bounded operating question, required receiving result, consequential unknown and available accounts.",
+            "reuse_or_stop": "Reuse an adequate reconstruction; stop at the selected scope instead of extending to a complete enterprise model.",
+            "target": "OM.P15"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-SEVEN-BOOKS-2026-11-26",
+          "source:AOM-OPS-GUIDES-2026-11-26",
+          "source:AOM-R1R4-2026-11-26",
+          "https://github.com/ailev/FPF/blob/d325a051ac7b2bb37cd870f90b4ed8b2d0426e58/FPF-Spec.md?plain=1#L110526-L110971",
+          "source:AOM-user-design-input-2026-11-20"
+        ],
+        "title": "Select a Method and Prepare the Next Step",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.4.2",
+        "validation_refs": []
+      },
+      "path": "corpus/en/patterns/OM.P14-select-a-method-and-prepare-the-next-step.md"
+    },
+    {
+      "expected_body_sha256": "9387a8581d17aa230b66ae41449ebe6644f6cb55cc45a5b8e7038486e7c1fa1d",
+      "metadata": {
+        "applicability": "A team can describe its tasks but cannot connect them to a recipient's usable result or continuing service.\nAccounts, diagrams, tracker records or actual episodes disagree about a consequential route, resource or completion condition.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.P15",
+        "intended_use": "Recover the transformations, receiving conditions and shared provision needed to explain a bounded operating result or compare a change.",
+        "kind": "pattern",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "condition": "A material purpose or receiving-use gap prevents choosing the scope of the operating reconstruction.",
+            "note": "Reuse a sufficiently grounded question; invoke P13 only when a material purpose or receiving-use gap remains.",
+            "relation_type": "requires_result",
+            "result": "A sufficiently grounded operating question and intended receiving result.",
+            "reuse_or_stop": "Reuse sufficient current grounding; do not repeat qualification merely because a new diagram is proposed.",
+            "target": "OM.P13"
+          },
+          {
+            "condition": "The same bounded question concerns one supplied product entering actual receiving work, and a focused episode can settle it without a wider route reconstruction.",
+            "note": "Trace actual receiving use when that connection is unresolved rather than expanding the whole enterprise model.",
+            "relation_type": "offers_alternative",
+            "result": "A supported account of the product, receiving operation, material adaptations and result needed by that one question.",
+            "reuse_or_stop": "Choose the sufficient account for this question, including an existing one; P16 is not a substitute for an unresolved multi-operation resource arrangement.",
+            "target": "OM.P16"
+          },
+          {
+            "note": "Recovered configuration changes and return paths provide evidence for testing the proposed revalidation-loop explanation.",
+            "relation_type": "tests_hypothesis",
+            "target": "OM.M10"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-SEVEN-BOOKS-2026-11-26",
+          "source:AOM-OPS-GUIDES-2026-11-26",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/FPF-Spec.md?plain=1#L12266-L12452",
+          "source:AOM-R1R4-2026-11-26"
+        ],
+        "title": "Reconstruct the Operating Arrangement",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.3.2",
+        "validation_refs": []
+      },
+      "path": "corpus/en/patterns/OM.P15-reconstruct-the-operating-arrangement.md"
+    },
+    {
+      "expected_body_sha256": "0a71bfae6a8eeac6a57b6f6b508e5c4d8b6d97864153605bdb875567fe16316c",
+      "metadata": {
+        "applicability": "A product has been delivered or accepted but its use and adaptations remain consequentially unclear.\nRepeated downstream repair or inconsistent versions may arise between the supplied product and the conditions of use.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.P16",
+        "intended_use": "Establish how a recipient uses or adapts a supplied work product and what that implies for its fitness, hidden work and feedback arrangement.",
+        "kind": "pattern",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Compare uncontrolled drift with supported adaptation and other explanations of the receiving difficulty.",
+            "relation_type": "tests_hypothesis",
+            "target": "OM.M09"
+          },
+          {
+            "condition": "The receiving-use account identifies a material necessary continuation that remains unclaimed under the actual rule.",
+            "note": "Investigate responsibility through P12 only when a material continuation is unclaimed; actual use can already be observable without a new handoff inquiry.",
+            "relation_type": "continues_with",
+            "result": "The observed product/use, required continuation, transfer evidence and exact responsibility gap.",
+            "reuse_or_stop": "Stop at the use account when responsibility is already established; an observed adaptation alone is not orphaned work.",
+            "target": "OM.P12"
+          },
+          {
+            "condition": "The requested conclusion extends beyond inspected episodes to population use, independence or retention.",
+            "note": "Use P17 for a population or retention claim beyond the receiving episodes established here.",
+            "relation_type": "continues_with",
+            "result": "The inspected receiving episodes, practice version, observed outcomes and support conditions.",
+            "reuse_or_stop": "Stop at the supported episode claim when sufficient; reuse adequate population evidence without generalizing from one case.",
+            "target": "OM.P17"
+          }
+        ],
+        "source_refs": [
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6293-L6593",
+          "source:AOM-R1R4-2026-11-26"
+        ],
+        "title": "Trace a Work Product into Actual Use",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.1.2",
+        "validation_refs": []
+      },
+      "path": "corpus/en/patterns/OM.P16-trace-a-work-product-into-actual-use.md"
+    },
+    {
+      "expected_body_sha256": "b47a640fe8a6c830a0095061f78aac5e9fdd739421ad7f8a09ce618f55f5b527",
+      "metadata": {
+        "applicability": "A procedure, training session or rollout is being treated as evidence that a working practice is in use.\nA receiving team needs support, continuation or a narrower practice claim after handover, changed conditions or a failed eligible case.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.P17",
+        "intended_use": "Determine what a stated practitioner population actually selects, uses or retains under named conditions and prepare justified support or revision when requested.",
+        "kind": "pattern",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "condition": "The bounded adoption account leaves a requested decision to retain, revise, narrow or stop a practice change.",
+            "note": "Use P10 for a local practice-change decision when that is the question; a trial is not required for every current-use account.",
+            "relation_type": "continues_with",
+            "result": "The supported practice-use findings, failed or unknown branches and conditions relevant to a change comparison.",
+            "reuse_or_stop": "Stop at the current-use claim when it answers the request; reuse sufficient change evidence and do not impose a trial.",
+            "target": "OM.P10"
+          },
+          {
+            "condition": "The named adoption or support claim needs receiving episodes whose actual use is not yet established.",
+            "note": "Reuse adequate receiving-use episodes; obtain new observations only when the particular adoption claim needs them.",
+            "relation_type": "requires_result",
+            "result": "Identified receiving-use episodes with product/version, observed actions, adaptations, result and limits.",
+            "reuse_or_stop": "Reuse adequate episodes; collect new observations only for the particular unresolved population or support claim.",
+            "target": "OM.P16"
+          },
+          {
+            "note": "Compare the actual learning and support demand with current delivery to test whether shared scarce expertise prevents the proposed capability work.",
+            "relation_type": "tests_hypothesis",
+            "target": "OM.M11"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-OPS-GUIDES-2026-11-26",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6293-L6593",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/FPF-Spec.md?plain=1#L12266-L12452",
+          "source:AOM-R1R4-2026-11-26"
+        ],
+        "title": "Establish and Verify Practice Adoption",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.2.2",
+        "validation_refs": []
+      },
+      "path": "corpus/en/patterns/OM.P17-establish-and-verify-practice-adoption.md"
+    },
+    {
+      "expected_body_sha256": "35d3745c164b5d7e6af7b869b55f0e51f78cb9b6d3459ac25fcf089a491b189d",
+      "metadata": {
+        "applicability": "A defect, target miss, monitoring signal, service loss or incident needs interpretation and a possible operating response.\nA team may be treating process stability, output acceptance, restored service and prevention as one status.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.P18",
+        "intended_use": "Turn an interpretable observation into a supported operating conclusion and, when needed, a permitted action with explicit restart and follow-up conditions.",
+        "kind": "pattern",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Distinguish reactive correction of ordinary variation from a real change that needs investigation or protection.",
+            "relation_type": "tests_hypothesis",
+            "target": "OM.M12"
+          },
+          {
+            "note": "Recover whether changed work selection or reporting consequences affect the apparent signal.",
+            "relation_type": "tests_hypothesis",
+            "target": "OM.M13"
+          },
+          {
+            "condition": "Method choice or preparation of a request for a necessary professional contribution remains unresolved.",
+            "note": "Select a suitable method or prepare a request for a missing professional contribution when the present evidence cannot support the required decision.",
+            "relation_type": "requires_result",
+            "result": "A justified method recommendation or prepared request for a competent contribution, with inputs, intended product, receiving use and unresolved readiness explicit.",
+            "reuse_or_stop": "Reuse an adequate current selection or request; preparation does not establish that the professional contribution was delivered. Keep that missing result open and continue independently authorized protection.",
+            "target": "OM.P14"
+          },
+          {
+            "condition": "A required continuation remains unclaimed under the actual receiving rule.",
+            "note": "Pass the identified unclaimed continuation to handoff recovery; preserve valid queue ownership and original waiting.",
+            "relation_type": "continues_with",
+            "result": "Identified case/version, obligation, queue rule and transfer evidence.",
+            "reuse_or_stop": "Stop or reuse when adequate current responsibility is established.",
+            "target": "OM.P12"
+          },
+          {
+            "condition": "Ready operations compete for the same qualified window.",
+            "note": "Pass the established shared-window conflict to the feasibility check; retain autonomous intervals and required human occupation.",
+            "relation_type": "continues_with",
+            "result": "Operations, readiness, common resource, calendars and protected results.",
+            "reuse_or_stop": "Reuse an adequate schedule while its conditions hold.",
+            "target": "OM.P05"
+          },
+          {
+            "condition": "Current evidence changes the support for an accepted promise.",
+            "note": "Pass the qualified changed outlook and current promise to its reconciliation; notification alone does not revise the agreement.",
+            "relation_type": "continues_with",
+            "result": "Named scope, clock, evidence/model and current promise.",
+            "reuse_or_stop": "Stop at a supported bounded forecast if no commitment decision is requested.",
+            "target": "OM.P06"
+          },
+          {
+            "condition": "Observation meaning or coverage materially affects the conclusion.",
+            "note": "Pass the raw observation and exact interpretation gap to evidence qualification; retain independent protection and raw history.",
+            "relation_type": "continues_with",
+            "result": "Raw observation, source/time, proposed meaning and exact affected claim.",
+            "reuse_or_stop": "Reuse sufficient evidence; missing start need not block accepted-output count.",
+            "target": "OM.P02"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-SEVEN-BOOKS-2026-11-26",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5814-L6055",
+          "source:AOM-OPS-GUIDES-2026-11-26"
+        ],
+        "title": "Interpret Operating Signals and Choose a Response",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.2.2",
+        "validation_refs": []
+      },
+      "path": "corpus/en/patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md"
+    },
+    {
+      "expected_body_sha256": "e0c9f77c030f34cc5e1989a0475a96c6366f7df83e541879f15e409e0e309e95",
+      "metadata": {
+        "applicability": "Individually reasonable admission, service, improvement or financial decisions cannot coexist under the same resource and protection conditions.\nNew releases create future operating demand or a proposed reallocation moves burden to another commitment or recipient.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.P19",
+        "intended_use": "Resolve a bounded conflict among starts, continuing service, shared provision, reserves and accepted results across cases or horizons.",
+        "kind": "pattern",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "condition": "The cross-case choice depends on unresolved common-resource feasibility, reserve terms or displacement.",
+            "note": "Reuse checked common-resource sequences, reserve terms and bounds for the affected alternatives; obtain only the missing feasibility result and include each donor's displaced work.",
+            "relation_type": "requires_result",
+            "result": "Checked sequences, reserve terms or necessary bounds for the affected alternatives and each donor obligation.",
+            "reuse_or_stop": "Reuse adequate local accounts; obtain only the missing feasibility result and keep protected service explicit.",
+            "target": "OM.P05"
+          },
+          {
+            "condition": "The portfolio choice affects a delivery promise whose supported outlook or disposition is unresolved.",
+            "note": "Preserve the exact current promise and a qualified outlook where the choice changes delivery; a changed start or forecast does not revise the promise.",
+            "relation_type": "requires_result",
+            "result": "The exact current promise, qualified outlook and effective authority or unresolved commitment decision.",
+            "reuse_or_stop": "Reuse a current sufficient promise account; changing the portfolio start does not revise the promise automatically.",
+            "target": "OM.P06"
+          },
+          {
+            "condition": "Whole-period economics, indivisible expense, demand or dated funding can change the cross-case choice.",
+            "note": "Obtain a whole-period operating and dated-money comparison when it can change the choice; a ratio ranking cannot replace that result.",
+            "relation_type": "requires_result",
+            "result": "A qualified common-period operating and dated-money comparison for the feasible alternatives.",
+            "reuse_or_stop": "Reuse an adequate comparison; omit a new financial model when economics cannot change the bounded decision.",
+            "target": "OM.P09"
+          },
+          {
+            "condition": "The cross-case account identifies a current exception or protection question needing its own response.",
+            "note": "Route a current exception or required protection through its own evidence and authority; a portfolio comparison must not delay an already authorized response.",
+            "relation_type": "continues_with",
+            "result": "The affected service or result, interpretable signal, existing protection and actual authority conditions.",
+            "reuse_or_stop": "Use an already required authorized response directly; portfolio comparison must not delay it or repeat an adequate disposition.",
+            "target": "OM.P18"
+          },
+          {
+            "note": "Explains the cross-case reconciliation demonstrated by the constructed build/run case, including future-load conflict, transition cost, independent provision and the difference between a schedule and an executed commitment change.",
+            "relation_type": "explains",
+            "target": "OM.C03"
+          }
+        ],
+        "source_refs": [
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6056-L6292",
+          "source:TENDON-TAMEFLOW-2022",
+          "source:CIO-TAMEFLOW-2014",
+          "source:AOM-SEVEN-BOOKS-2026-11-26"
+        ],
+        "title": "Reconcile Portfolio Starts, Buffers and Operating Commitments",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.1.2",
+        "validation_refs": []
+      },
+      "path": "corpus/en/patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md"
+    },
+    {
+      "expected_body_sha256": "6d3c1c8c6432131ec8619ecb548afd9264ee9f155ba50d21bd5a8eb439e805c4",
+      "metadata": {
+        "applicability": "Refactoring, learning or tool improvement competes with continuing delivery or protection.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.T01",
+        "intended_use": "Compare current service and capability work that depend on the same scarce provision.",
+        "kind": "tradeoff",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "condition": "The local capability comparison exposes another service or future commitment that it cannot preserve by itself.",
+            "note": "Use the cross-case method when a local improvement or launch consumes another service's protection or future commitment window; reuse sufficient local arrangements.",
+            "relation_type": "continues_with",
+            "result": "The local alternatives, shared provision and specific cross-case service, reserve or commitment conflict.",
+            "reuse_or_stop": "Reuse sufficient local or integrated arrangements; stop without portfolio escalation when the comparison settles the choice.",
+            "target": "OM.P19"
+          },
+          {
+            "condition": "Demand, expense steps, avoided payments or cash timing can change the capability-work choice.",
+            "note": "Use a whole-period operating comparison when demand, expense steps or cash timing can change the choice.",
+            "relation_type": "requires_result",
+            "result": "A whole-period comparison linking feasible alternatives to relevant economic quantities and dated payments.",
+            "reuse_or_stop": "Reuse a sufficient current operating comparison; released salaried hours alone do not establish cash savings.",
+            "target": "OM.P09"
+          },
+          {
+            "note": "Use the candidate scarce-expertise mechanism when comparing continued delivery, bounded investment and additional qualified provision; establish its applicability before relying on it.",
+            "relation_type": "uses_model",
+            "target": "OM.M11"
+          },
+          {
+            "condition": "The comparison depends on a consequential unresolved receiving-work or shared-resource connection.",
+            "note": "Uses the consequential shared-resource and receiving-work account.",
+            "relation_type": "requires_result",
+            "result": "An adequate receiving-work and shared-resource account for current delivery and capability work.",
+            "reuse_or_stop": "Reuse the current adequate arrangement; recover only the connection that changes feasibility or consequence.",
+            "target": "OM.P15"
+          },
+          {
+            "condition": "A claimed capability gain depends on receiving practice whose use or support conditions are unresolved.",
+            "note": "Use an adoption account when the proposed capacity gain depends on receiving practice.",
+            "relation_type": "requires_result",
+            "result": "A qualified adoption or support account bounding the proposed gain for the relevant practitioners and conditions.",
+            "reuse_or_stop": "Reuse adequate practice evidence; leave a prospective gain conditional when the required claim is not yet established.",
+            "target": "OM.P17"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-SEVEN-BOOKS-2026-11-26",
+          "source:TENDON-TAMEFLOW-2022",
+          "source:CIO-TAMEFLOW-2014",
+          "source:AOM-OPS-GUIDES-2026-11-26",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4642-L4862",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180",
+          "source:AOM-R1R4-2026-11-26"
+        ],
+        "title": "Deliver Now or Invest in Future Capability",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.3.2",
+        "validation_refs": []
+      },
+      "path": "corpus/en/tradeoffs/deliver-now-or-invest-in-future-capability.md"
+    },
+    {
+      "expected_body_sha256": "c4968a62c2bee80e66b30a1e0bb0436dc639f7fbee261f259fa24b579a2ba37f",
+      "metadata": {
+        "applicability": "Oversight consumes scarce attention while local changes can affect shared systems or obligations.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.T02",
+        "intended_use": "Prepare a bounded comparison of local action and shared specialist oversight.",
+        "kind": "tradeoff",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "condition": "Comparing local action and oversight depends on unresolved shared dependencies, provision or actual decision authority.",
+            "note": "Recover shared dependencies and actual authority before comparing the changed route.",
+            "relation_type": "requires_result",
+            "result": "A bounded account of the relevant route, shared resources, receiving conditions and authority holders.",
+            "reuse_or_stop": "Reuse sufficient existing accounts and effective delegation; no duplicate approval or full enterprise reconstruction is required.",
+            "target": "OM.P15"
+          },
+          {
+            "note": "Distinguish professional suitability, full burden and readiness to proceed.",
+            "relation_type": "explains",
+            "target": "OM.P14"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-OPS-GUIDES-2026-11-26",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180",
+          "source:AOM-R1R4-2026-11-26"
+        ],
+        "title": "Local Autonomy or Shared Oversight",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.2.2",
+        "validation_refs": []
+      },
+      "path": "corpus/en/tradeoffs/local-autonomy-or-shared-oversight.md"
+    }
+  ]
+}

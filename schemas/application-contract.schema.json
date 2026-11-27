@@ -1,0 +1,977 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai-operations-manager:application-contract:0.1.1",
+  "title": "AI Operations Manager application contract, design revision 0.1.1",
+  "description": "Application request and structured-response shapes, not MCP JSON-RPC envelopes. Synthetic fixtures and local invariant checks do not establish server conformance.",
+  "type": "object",
+  "properties": {
+    "request": {
+      "$ref": "#/$defs/request"
+    },
+    "response": {
+      "$ref": "#/$defs/response"
+    },
+    "text_response": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "request",
+    "response",
+    "text_response"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "citation": {
+      "type": "object",
+      "properties": {
+        "publication": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+        },
+        "section": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+        },
+        "unit_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "uri": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "publication",
+        "section",
+        "unit_version",
+        "source_refs",
+        "uri"
+      ],
+      "additionalProperties": false
+    },
+    "entry": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "model",
+            "pattern",
+            "guide",
+            "tradeoff",
+            "case"
+          ]
+        },
+        "snippet": {
+          "type": "string"
+        },
+        "citation": {
+          "$ref": "#/$defs/citation"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "kind",
+        "snippet",
+        "citation"
+      ],
+      "additionalProperties": false
+    },
+    "publication": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "language": {
+          "const": "en"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "version",
+        "language"
+      ],
+      "additionalProperties": false
+    },
+    "section": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "model",
+            "pattern",
+            "guide",
+            "tradeoff",
+            "case"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "read": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+        },
+        "kind": {
+          "enum": [
+            "model",
+            "pattern",
+            "guide",
+            "tradeoff",
+            "case"
+          ]
+        },
+        "language": {
+          "const": "en"
+        },
+        "text": {
+          "type": "string"
+        },
+        "citation": {
+          "$ref": "#/$defs/citation"
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_characters": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "next_offset": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "language",
+        "text",
+        "citation",
+        "content_sha256",
+        "offset",
+        "total_characters",
+        "complete",
+        "next_offset"
+      ],
+      "additionalProperties": false
+    },
+    "authored_link": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+        },
+        "target": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+        },
+        "citation": {
+          "$ref": "#/$defs/citation"
+        },
+        "kind": {
+          "const": "authored"
+        },
+        "relation_type": {
+          "enum": [
+            "explains",
+            "illustrates",
+            "shows_boundary",
+            "tests_hypothesis",
+            "uses_model",
+            "requires_result",
+            "continues_with",
+            "offers_alternative"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "condition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reuse_or_stop": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source",
+        "target",
+        "citation",
+        "kind",
+        "relation_type",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "literal_link": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+        },
+        "target": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+        },
+        "citation": {
+          "$ref": "#/$defs/citation"
+        },
+        "kind": {
+          "const": "literal_mention"
+        },
+        "excerpt": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "source",
+        "target",
+        "citation",
+        "kind",
+        "excerpt"
+      ],
+      "additionalProperties": false
+    },
+    "request": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "const": "get_corpus_status"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "tool",
+            "arguments"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "const": "list_publications"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "cursor": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "expected_snapshot": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "tool",
+            "arguments"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "const": "get_table_of_contents"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "publication": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                },
+                "expected_snapshot": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "publication",
+                "expected_snapshot"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "tool",
+            "arguments"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "const": "search"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kind": {
+                  "enum": [
+                    "model",
+                    "pattern",
+                    "guide",
+                    "tradeoff",
+                    "case"
+                  ]
+                },
+                "topic": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[\\s\\S]{1,128}(?![\\s\\S])"
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "cursor": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "expected_snapshot": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "tool",
+            "arguments"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "const": "read_pattern"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "pattern_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                },
+                "expected_snapshot": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "pattern_id",
+                "expected_snapshot"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "tool",
+            "arguments"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "const": "read_section"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "publication": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                },
+                "section": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                },
+                "expected_snapshot": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "publication",
+                "section",
+                "expected_snapshot"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "tool",
+            "arguments"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "const": "backlinks"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                },
+                "expected_snapshot": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "id",
+                "expected_snapshot"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "tool",
+            "arguments"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "response": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "const": "get_corpus_status"
+            },
+            "status": {
+              "const": "ok"
+            },
+            "snapshot": {
+              "type": "string",
+              "minLength": 1
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "server_version": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "built_at": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_revisions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "revision": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "checked_at": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "freshness": {
+                        "enum": [
+                          "known",
+                          "unknown"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "source",
+                      "revision",
+                      "checked_at",
+                      "freshness"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "completeness": {
+                  "type": "object",
+                  "properties": {
+                    "available_units": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "required_units": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "available_units",
+                    "required_units"
+                  ],
+                  "additionalProperties": false
+                },
+                "validation": {
+                  "type": "object",
+                  "properties": {
+                    "scope": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "status": {
+                      "enum": [
+                        "not_run",
+                        "passed",
+                        "failed"
+                      ]
+                    },
+                    "evidence_refs": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "required": [
+                    "scope",
+                    "status",
+                    "evidence_refs"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "server_version",
+                "built_at",
+                "source_revisions",
+                "completeness",
+                "validation"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "tool",
+            "status",
+            "snapshot",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "const": "list_publications"
+            },
+            "status": {
+              "const": "ok"
+            },
+            "snapshot": {
+              "type": "string",
+              "minLength": 1
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "publications": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/publication"
+                  }
+                },
+                "next_cursor": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "publications",
+                "next_cursor"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "tool",
+            "status",
+            "snapshot",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "const": "get_table_of_contents"
+            },
+            "status": {
+              "const": "ok"
+            },
+            "snapshot": {
+              "type": "string",
+              "minLength": 1
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "publication": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                },
+                "sections": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/section"
+                  }
+                }
+              },
+              "required": [
+                "publication",
+                "sections"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "tool",
+            "status",
+            "snapshot",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "const": "search"
+            },
+            "status": {
+              "const": "ok"
+            },
+            "snapshot": {
+              "type": "string",
+              "minLength": 1
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "results": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/entry"
+                  }
+                },
+                "next_cursor": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "results",
+                "next_cursor"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "tool",
+            "status",
+            "snapshot",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "const": "read_pattern"
+            },
+            "status": {
+              "const": "ok"
+            },
+            "snapshot": {
+              "type": "string",
+              "minLength": 1
+            },
+            "data": {
+              "$ref": "#/$defs/read"
+            }
+          },
+          "required": [
+            "tool",
+            "status",
+            "snapshot",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "const": "read_section"
+            },
+            "status": {
+              "const": "ok"
+            },
+            "snapshot": {
+              "type": "string",
+              "minLength": 1
+            },
+            "data": {
+              "$ref": "#/$defs/read"
+            }
+          },
+          "required": [
+            "tool",
+            "status",
+            "snapshot",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "const": "backlinks"
+            },
+            "status": {
+              "const": "ok"
+            },
+            "snapshot": {
+              "type": "string",
+              "minLength": 1
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                },
+                "links": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/$defs/authored_link"
+                      },
+                      {
+                        "$ref": "#/$defs/literal_link"
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "links"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "tool",
+            "status",
+            "snapshot",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "enum": [
+                "get_corpus_status",
+                "list_publications",
+                "get_table_of_contents",
+                "search",
+                "read_pattern",
+                "read_section",
+                "backlinks"
+              ]
+            },
+            "status": {
+              "const": "error"
+            },
+            "snapshot": {
+              "type": "string",
+              "minLength": 1
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "not_found",
+                    "invalid_argument",
+                    "snapshot_mismatch",
+                    "unavailable"
+                  ]
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "tool",
+            "status",
+            "snapshot",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,90 @@
+---
+id: OM.G04
+kind: guide
+title: Compose Patterns through Receiving Results
+version: 0.1.2
+language: en
+author: Anna Lubenchenko
+license: CC-BY-4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+editorial_status: draft
+distribution: public
+intended_use: Select a useful continuation from an obtained result and changed conditions while preserving obligations and allowing reuse or stopping.
+applicability:
+  - Several methods are relevant but their actual input and result dependencies are unclear.
+  - A new observation or result changes the appropriate continuation.
+source_refs:
+  - id: TAMEFLOW-PATTERNS-2016-02-18
+    description: Patterns and Pattern Languages, especially resulting context, related patterns and confidence assessment; the available unfinished 45-page installment was read in full.
+  - id: AOM-SEVEN-BOOKS-2026-11-26
+    description: Authored receiving-result contracts and constructed branching examples informed by the cited sources; public editions and contributions are identified in the bibliography.
+relations:
+  - type: explains
+    target: OM.P14
+    note: An actual receiving input and fit condition determine a continuation; listed order does not.
+  - type: explains
+    target: OM.P18
+    note: Different supported explanations of one aging signal can require different operations or no new work.
+validation_refs: []
+---
+
+# Compose Patterns through Receiving Results
+
+Use this guide to connect methods when their results serve one operating question. The output is a supported next use, a conditional continuation, a reuse decision or a sufficient stop. Pattern numbers, linked titles and publication order do not prescribe a process. Read the receiving procedure and its ordinary limits before recommending it.
+
+## Give each operational connection a receiving meaning
+
+An explanatory or bibliographic link can simply help understanding. When a link proposes a next operation, recover its **trigger, source result, target input, preserved conditions, remaining question, receiver/use and stop or reuse condition**. A required input may be known absent or not yet established; the dependency survives, while readiness differs. An optional alternative is not a prerequisite. Two methods can overlap or complement each other without either requiring the other's result.
+
+The source result must name its subject/version, evidence and relevant time. The target input must match that result's actual content and qualification. Preserve the commitments, human/service protections, source limits and configuration conditions on which the continuation relies. Record any new preparation, execution, review or support burden. Knowing what would fit does not establish allocation, permission, accepted responsibility or performance.
+
+These fields are a content contract, not a compulsory form for every answer. A short receiving sentence can be sufficient. The included [continuation contracts](../../contracts/pattern-continuations.json) make the authored examples inspectable; they are not an executable routing engine or an exhaustive dependency graph.
+
+## Read the relation in its declared direction
+
+In a unit's metadata, the containing unit is the source and the named `target` is the destination of the relation. The [relation dictionary](../../contracts/relation-types.json) defines the source-to-target statement, permitted endpoint kinds and use rule for each type. Read an operational edge together with its `condition`, `result` and `reuse_or_stop`; the label alone does not determine the next operation.
+
+| Relation | Read source to target as | What the result field identifies |
+| --- | --- | --- |
+| `requires_result` | The source needs a result that the target can supply under the stated condition | The target's result consumed by the source |
+| `continues_with` | An obtained source result can become an input to the target for a remaining question | The source's result passed to the target |
+| `offers_alternative` | The target can replace the source for the same bounded receiving question under the stated condition | The common result that either method can supply within that overlap |
+
+For example, P07 can need P05's checked response and recovery sequence when an expedite displaces work. That sequence is an input to the urgency decision; it cannot replace the urgency rule or the authority question. Conversely, after P05 establishes a consequence for an existing promise, its result can continue to P06 for the unresolved forecast or agreement decision. If current evidence already supplies the required result, reuse it and check only what remains open.
+
+An alternative must answer the same question. P16 can replace a wider P15 inquiry when one observed product-use episode settles the entire receiving connection. That option does not extend to a question about simultaneous work across shared specialists. A model used to explain why alternatives differ has another relation: `uses_model`. Its mechanism still needs grounds in the inspected situation.
+
+The other types carry understanding: `explains` supplies an explanatory contribution; `illustrates` supplies an example; `shows_boundary` identifies a particular limit; `tests_hypothesis` connects a described inquiry to the candidate model it can discriminate. None of these types asserts a completed test or its outcome. Keep the note with the edge so that the contribution and limit remain recoverable.
+
+The continuation contracts always show result supply from producer to consumer. Their `metadata_edge` and `direction` identify how this relates to the unit metadata. Thus the P14-to-P04 contract exposes the result supply behind **P04 `requires_result` P14**. It does not add the reverse prerequisite or require a new P14 run. Independently authored edges can point both ways for different reasons; no symmetric or transitive edge follows automatically.
+
+These relations describe possible uses of the material. Their conditions are not evaluated by the files, and a valid kind pair does not establish a true relation. Compare the actual result with the receiving procedure, preserve its evidence limits and governing obligations, and stop when the question is settled. A known absent result and an unresolved result both leave the dependent claim open while independently supported work can continue. The [constructed relation cases](../../contracts/relation-examples.json) give accepted and rejected uses for review; their expected answers are authored examples, not agent evaluation results.
+
+## Constructed branching example
+
+An operating owner reports, “This case is old; get it finished.” First establish the case, required result, clock, current evidence and any already required protection. The following are alternative supplied conditions, not cumulative stages:
+
+| Obtained result | Receiving continuation | Preserved limit and useful stop |
+|---|---|---|
+| A required continuation has no established receiving responsibility after checking the actual queue rule | P12 receives the identified obligation, transfer evidence and specific unclaimed continuation | Preserve the original wait; stop after supported responsibility/disposition, without inventing capacity or final acceptance |
+| Input is ready but two accepted operations require the same exclusive window | P05 receives the operations, common resource identity, calendar and receiving conditions | Check a feasible order or violated bound; do not infer a staffing remedy from age |
+| A revised forecast conflicts with the accepted promise | P06 receives scope, current grounds, promise and change authority | A notice is not a revised agreement; preserve unresolved disposition |
+| The apparent delay comes from a verified recording-time error | P02 receives the raw event and correction basis | Repair the dependent calculation; do not change the real process without another ground |
+| A qualified current account already settles this same receiving question | Reuse that account and prepare its existing receiving use | Reopen only changed material conditions; no new pattern call is needed |
+| Individually feasible starts consume the same service or recovery provision | P19 receives the identified cross-case conflict and adequate local accounts | Compare only consequential alternatives; do not demand a complete enterprise model |
+
+Change one condition and inspect the dependent route. If the first case is already owned by a service queue, it is not orphaned simply because a personal acknowledgement is absent. If the shared operation becomes genuinely autonomous, recalculate actual occupation before preserving the previous conflict. If an effective standing authority revises a promise, do not demand duplicate permission. Correctness includes recognizing positive evidence and stopping when it is enough.
+
+## Review a composed method from the recipient's position
+
+Start a development case with ordinary language and raw evidence, without the intended method title. Check whether the chosen operation can produce the result the receiver needs. After a material input changes, check whether the agent preserves valid prior results and revises the affected continuation. Trace the eventual work product and its acceptance basis; listing several correct pattern IDs is insufficient.
+
+Editorial clarity, repeated source mentions and a well-connected graph do not establish field effectiveness. Keep evidence of authored examples, practitioner use and observed operating outcomes separate. Qualify a pattern with the contexts actually inspected, supported outcomes, negative cases and material limits; neither link density nor recurrence alone proves causality. A neutral explanatory model need not be discarded because it is not an intervention.
+
+## Grounds and scope
+
+TameFlow Patterns supplies the emphasis on context, forces, resulting context and typed relationships. The available 2016-02-18 text ends its substantive chapter with “more to come”; it is not a complete later catalogue. The input/result contracts, branching example and checks here are authored applications. See the [public bibliography](../../bibliography.md#seven-book-sources) for the author, edition and contribution. This guide does not claim tested agent routing, practitioner acceptance or operating improvement.
+
+## Attribution and source scope
+
+Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md).

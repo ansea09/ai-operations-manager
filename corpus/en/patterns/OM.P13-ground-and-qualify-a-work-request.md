@@ -1,0 +1,130 @@
+---
+id: OM.P13
+kind: pattern
+title: Ground and Qualify a Work Request
+version: 0.3.2
+language: en
+author: Anna Lubenchenko
+license: CC-BY-4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+editorial_status: draft
+distribution: public
+intended_use: Establish what warrants a work request and whether its formulation supports a justified next step.
+applicability:
+  - A request's purpose, evidence, intended change or consequential unknowns are unclear or contested.
+  - The practitioner needs to distinguish a sound inquiry from a premature implementation request.
+source_refs:
+  - id: AOM-OPS-GUIDES-2026-11-26
+    description: Internal design input for reconsidering continuing work; examples are constructed.
+  - id: AOM-R1R4-2026-11-26
+    description: Internal authored extension from discussion material; examples are constructed.
+  - id: FPF-PUR-d325a051
+    url: https://github.com/ailev/FPF/blob/d325a051ac7b2bb37cd870f90b4ed8b2d0426e58/FPF-Spec.md?plain=1#L110526-L110971
+  - id: AOM-user-design-input-2026-11-20
+    description: Request to check grounding, the problem being addressed, the work product and its receiving use before selecting a method and preparing work.
+relations:
+  - type: continues_with
+    target: OM.P14
+    note: Use P14 directly when the request is already grounded and the unresolved question is how to proceed.
+    condition: "The request is sufficiently grounded and the method or prepared next step remains unresolved."
+    result: "A qualified request, supported intended result, receiving use and consequential remaining uncertainty."
+    reuse_or_stop: "Use adequate current grounding directly without repeating P13; stop when no method-selection or preparation question remains."
+  - type: explains
+    target: OM.G01
+    note: Ground product characteristics in a relevant receiving use.
+validation_refs: []
+---
+
+# OM.P13 — Ground and Qualify a Work Request
+
+This is an authored draft for AI Operations Manager. Editorial review does not establish agent performance, independent practitioner validation or field effectiveness. It is available as a public source draft; this does not establish admission as validated runtime guidance.
+
+## Use this when
+
+A ticket says what to build but not why; participants name different problems; an investigation is rejected because its answer is unknown; or a polished brief has no identifiable receiving use. The question is whether the request supplies enough grounds for a particular next step, and which part needs repair if it does not.
+
+The first useful result is a qualified request: a bounded situation, its supported significance, the result being sought, the recipient or receiving decision, and the uncertainty that matters next. This is not a complete solution design, a method selection or permission to start work. Use [OM.P14](OM.P14-select-a-method-and-prepare-the-next-step.md) directly if a current adequate formulation already exists.
+
+## Mechanism and alternatives
+
+An unexplained means such as “introduce automated tests” can become an implementation commitment before anyone establishes which outcome it should change. Later disagreement over purpose, behavior or acceptance can produce discarded work, clarification and repeat checking. This is a possible mechanism, not proof that every return or delay was caused by poor task setting.
+
+A legitimate new condition may instead have arisen after sufficient preparation. A useful investigation can deliberately have an unknown cause or solution. Maintenance can preserve an accepted operating condition without promising a separately measured business uplift. An opportunity or applicable obligation can justify work without a demonstrated current failure. Keep these grounds explicit rather than inventing a problem to fit a form.
+
+## Minimum inputs
+
+- The request as made, its source and the current decision: investigate, compare options, prepare implementation or another bounded continuation.
+- The affected operation, people or service, relevant window and concrete examples or other available evidence.
+- The reason the situation matters: an applicable requirement, unwanted consequence, opportunity, accepted dependency or operating condition to preserve.
+- The intended recipient or receiving role, expected use, constraints and known consequential unknowns.
+
+These are questions to inspect, not mandatory fields that must all be complete before inquiry. Recover only missing information that can change a worthwhile next step. Mark an assumed recipient as proposed; a role label does not prove agreement or acceptance.
+
+## Procedure
+
+1. **Recover the situation and decision.** Identify what is happening or proposed, to whom, within which boundary, and what decision this request is meant to support now. Preserve the original wording when its interpretation is contested. A general complaint can justify a bounded inquiry without establishing a company-wide diagnosis.
+2. **Separate the claims.** Distinguish observations, participant reports, causal explanations, desired outcomes and proposed means. Link material claims to their source and time. “QA is slow,” “missing tests cause delay” and “automate checks” are different claims. Unknown and contradicted are different states; repeated assertions do not resolve either.
+3. **Establish the reason to act.** Name the criterion, obligation, opportunity or enabling dependency and why it applies here. For a claimed problem, establish the supported mismatch or consequence; do not infer a real failure merely because a pattern's problem frame sounds similar. If the basis is missing, state what would establish it. Do not invent revenue, urgency or a business KPI for a small necessary repair.
+4. **Define the change and its use.** State what should become different or remain protected, who needs that result, and how its adequacy would be recognized. Separate the eventual operating outcome from the immediate work product. For research, the product can be a comparison, evidence account or supported uncertainty boundary for a named decision; a positive finding is not a condition of valid completion.
+5. **Qualify the proposed means.** If the request already prescribes a solution, recover the reason it is necessary or treat it as a candidate. An established interface requirement may legitimately constrain the method. Otherwise preserve serious alternatives; do not silently replace the request with the practitioner's favorite solution.
+6. **Locate the consequential unknowns.** Ask which unknown blocks implementation, which can be resolved through the next inquiry, and which does not affect this decision. Identify the observation or answer that could change the continuation. Avoid expanding a local request into full enterprise analysis.
+7. **Return the bounded finding.** Preserve sufficient existing content and repair only the material gap. State which kind of next step the formulation supports, any remaining condition, who can resolve it and when to reconsider. If the finding is used later, keep it with the existing request rather than requiring a second ticket.
+
+## Return and dispositions
+
+Use a compact note, not a mandatory new form: **situation and basis → reason to act → intended result and recipient/use → proposed means and assumptions → consequential unknown → supported next step and boundary**. Cite existing material instead of copying it. Preserve the applicable acceptance condition or mark it unresolved.
+
+| Disposition | Meaning and next use |
+|---|---|
+| Sufficient for the named next step | The formulation supports that bounded continuation; proceed to method selection or reuse the existing method basis |
+| Sufficient for inquiry only | There is a worthwhile question and receiving decision, but no basis yet for the stronger implementation or causal claim |
+| Material clarification required | Name the precise missing or conflicting basis and an attainable clarification that could change the choice |
+| Reframe or reconsider | A consequential premise is contradicted, the proposed means has no established purpose, or no worthwhile continuation is supported; route any change to an existing obligation to its responsible decision holder |
+
+These findings do not admit work, allocate resources, cancel a commitment or claim the intended result has been obtained. OM.P01 supplies result/acceptance framing when that is the open question; OM.P02 qualifies evidence; OM.P04 handles operational readiness and admission. Use [OM.P12](OM.P12-reconcile-handoffs-and-recover-orphaned-work.md) when an existing necessary continuation may already be unclaimed, rather than assuming that naming a future recipient repairs it.
+
+## Constructed example: “introduce automated tests”
+
+A request prescribes automated tests and has an owner, estimate and checklist. It supplies no account of the repeated checks, their consequences or who will use the resulting capability. Those fields do not establish the problem. Return the specific gap: which checking burden or quality risk is being addressed, what supports that account, and what decision the evidence should inform. Do not invent a measured bottleneck or reject automation in principle.
+
+**Changed condition:** representative records and the service owner's account establish repeated manual checks, but their causes and the suitable intervention remain unresolved. The owner needs a choice between a small automation trial, better input preparation and retaining the current method. The request can be sufficient for comparison. A usable first product is an evidence-backed options note with burden, assumptions and limits; it need not already contain a proven implementation solution.
+
+**Short path:** a known broken test-data generator prevents an agreed check, and the expected behavior and recipient are clear. The existing evidence can suffice for a bounded repair. Do not require an independent business case or a full research study merely because the work enables another result.
+
+## Ground characteristics in a receiving scenario
+
+When a request names an abstract product such as a platform or method, recover a concrete receiving scenario before listing its required characteristics. Identify who uses the product, the action they need to perform, the relevant condition and what makes the result usable. A developer platform can be operated by deployment engineers; a role must come from the actual use, not the product name.
+
+In a constructed case, “improve the internal platform” has no selected use. The requester clarifies that an authorized operator must recover a deployment on a supported environment. Recover the required recovery outcome and applicable constraints before prescribing features or measures. A bounded investigation can establish which contribution is missing; it need not promise the engineering solution in advance.
+
+If a current scenario already supplies those grounds, reuse it. Preserve related context outside the ticket description, including the parent request or an accepted specification. A short technical contribution can have a sufficient nearby receiving use even when the wider business consequence is not measured. [From Team Work to Recipient Use](../overview/from-team-work-to-recipient-use.md) supplies this orientation; [OM.P15](OM.P15-reconstruct-the-operating-arrangement.md) is available when the consequential connection itself remains open.
+
+## Reconsider work that already continues
+
+Qualification can ask whether to keep doing work, not only whether to start a new request. Recover the result it currently supplies, its recipient, and any assurance, readiness or recovery condition it protects. A recurring report with no remaining decision use differs from an incident reserve that was not called upon this month. Absence of a direct customer deliverable or recent use does not establish that supporting work is unnecessary.
+
+When the grounds have changed, compare continuing, stopping, deferring, delegating and changing the method. Separate an unselected option from an accepted commitment and from work already performed. An option can be set aside without pretending it was admitted and aborted; changing accepted work requires the actual authority and any agreement governing that commitment. Existing local authority can suffice. Do not impose a new approval layer or infer cancellation permission from a request's age.
+
+Return the concrete disposition with its grounds, affected recipients and promises, preserved results and useful findings, required transition or hand-back, remaining obligations and condition for reconsideration. Until the required change takes effect, the existing obligation remains. Retain what actually occurred and its costs; a useful negative research finding can justify stopping implementation without making the inquiry wasted work.
+
+In a constructed example, the recipient confirms that a weekly report no longer informs a decision and no applicable control depends on it. If the responsible holder can stop it under current authority, the supported result is cessation with any necessary record preservation and notification route. If the same report supplies required evidence, that use must first be replaced or the obligation properly changed. Delegating it to another person does not remove its total burden. Use [OM.P14](OM.P14-select-a-method-and-prepare-the-next-step.md) to prepare the selected continuation or hand-back; compare consequential service and resource alternatives through [OM.P09](OM.P09-compare-service-and-fallback-options.md).
+
+## Trade-offs, stopping and recheck
+
+Clarification spends attention and delays work; premature commitment can spend much more on an irrelevant result. Scale the inquiry to the uncertainty, consequence and reversibility of the next decision. Stop when its formulation is sufficient. Keep an applicable emergency response available under its own rule; do not impose this review as a universal prerequisite for protection.
+
+Reopen the affected part when the operating condition, recipient/use, obligation, evidence, proposed means or required outcome changes. A new material requirement after admission must be distinguished from a gap that was already present at admission. A grounded request can still be lower priority or infeasible in the present resource window.
+
+## Checks and grounds
+
+The internal evaluation specification defines P13-A through P13-D and cross-cutting checks for formulation versus formatting, inquiry versus implementation, and changed grounds. These are planned checks, not passing results.
+
+The procedure is an AI Operations Manager design proposal from the user's requirement. It selectively uses the E.11.PUR distinctions between problem-frame fit and an actual problem, an expected and achieved result, current reusable grounds and repeated work, and recommendation and authorization. This does not claim to implement C.22.PFR or the complete FPF pattern-use protocol. E.11.PUR by Anatoly Levenchuk, FPF Library, was read in full through MCP FPF Tools at snapshot `20261119T222731Z-7829b2bb5a02c59d`, commit `d325a051ac7b2bb37cd870f90b4ed8b2d0426e58`; see the pinned source above and [licensing notice](https://github.com/ailev/FPF/blob/d325a051ac7b2bb37cd870f90b4ed8b2d0426e58/LICENSING.md). The examples are constructed, not newly observed enterprise incidents.
+
+Version 0.2.0 adds the bounded R1–R4 application above and links to the new drafts. The earlier source edition remains its historical basis; this extension does not requalify that source or establish agent, practitioner or field performance.
+
+Version 0.3.0 adds the reconsideration of continuing work, preserved results and actual commitment-change authority. This is an authored extension from internal design input, not evidence that any organization's work has been canceled or improved.
+
+## Attribution and source scope
+
+Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md). FPF sources are by Anatoly Levenchuk, FPF Library, under CC BY 4.0. This AOM adaptation adds operating instructions, explanations and constructed examples under the stated limits; it does not reproduce or implement every source method.

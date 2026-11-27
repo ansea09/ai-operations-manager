@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "version": "0.1.0",
+  "editorial_status": "draft",
+  "distribution": "internal_only",
+  "execution_status": "not_an_execution_engine",
+  "operational_fields": [
+    "condition",
+    "result",
+    "reuse_or_stop"
+  ],
+  "types": {
+    "explains": {
+      "source_to_target": "The source explains a mechanism or distinction needed to understand the target.",
+      "source_kinds": [
+        "model",
+        "pattern",
+        "guide",
+        "tradeoff"
+      ],
+      "target_kinds": [
+        "model",
+        "pattern",
+        "guide",
+        "tradeoff",
+        "case"
+      ],
+      "operational": false,
+      "use_rule": "Read the note to recover the explanatory contribution. The edge asserts neither a required input nor a performed check."
+    },
+    "illustrates": {
+      "source_to_target": "The source supplies an example of the target and the stated conditions under which it illustrates it.",
+      "source_kinds": [
+        "case",
+        "guide"
+      ],
+      "target_kinds": [
+        "model",
+        "pattern",
+        "guide",
+        "tradeoff",
+        "case"
+      ],
+      "operational": false,
+      "use_rule": "Preserve whether the example is constructed, reported or observed. An illustration supplies no independent efficacy or prevalence claim."
+    },
+    "shows_boundary": {
+      "source_to_target": "The source exposes a limit on a claim or use of the target.",
+      "source_kinds": [
+        "model",
+        "pattern",
+        "guide",
+        "tradeoff",
+        "case"
+      ],
+      "target_kinds": [
+        "model",
+        "pattern",
+        "guide",
+        "tradeoff",
+        "case"
+      ],
+      "operational": false,
+      "use_rule": "Apply the particular boundary in the note; do not interpret the edge as rejection of the whole target or as an operational predecessor."
+    },
+    "tests_hypothesis": {
+      "source_to_target": "The source describes an inquiry that can discriminate the candidate explanation in the target model.",
+      "source_kinds": [
+        "pattern"
+      ],
+      "target_kinds": [
+        "model"
+      ],
+      "operational": false,
+      "use_rule": "The edge connects a testing method to a hypothesis. It does not assert that a test was performed, that the hypothesis passed or that the model is already applicable."
+    },
+    "uses_model": {
+      "source_to_target": "The source uses the target as a candidate explanatory model for its stated question.",
+      "source_kinds": [
+        "pattern",
+        "guide",
+        "tradeoff"
+      ],
+      "target_kinds": [
+        "model"
+      ],
+      "operational": false,
+      "use_rule": "Check model applicability and rivals before relying on the explanation. Reading or citing a model does not establish the modeled mechanism in an enterprise."
+    },
+    "requires_result": {
+      "source_to_target": "Under the stated condition, the source consumes a result that the target can supply.",
+      "source_kinds": [
+        "pattern",
+        "guide",
+        "tradeoff"
+      ],
+      "target_kinds": [
+        "pattern"
+      ],
+      "operational": true,
+      "use_rule": "Read consumer to supplier. Establish or reuse the named result; execution of the target is not itself the requirement. A missing result leaves the dependent claim unresolved without blocking independent authorized work."
+    },
+    "continues_with": {
+      "source_to_target": "Under the stated condition, an obtained source result supplies an input to the target for a remaining question.",
+      "source_kinds": [
+        "pattern",
+        "guide",
+        "tradeoff"
+      ],
+      "target_kinds": [
+        "pattern",
+        "guide",
+        "tradeoff"
+      ],
+      "operational": true,
+      "use_rule": "Read producer to consumer. Check that the actual result fits the receiving input and limits. A qualified existing result may supply the input without reapplying the source; stop when no receiving question remains."
+    },
+    "offers_alternative": {
+      "source_to_target": "Under the stated condition, the target can replace the source for the same bounded receiving question and result.",
+      "source_kinds": [
+        "pattern",
+        "guide",
+        "tradeoff"
+      ],
+      "target_kinds": [
+        "pattern",
+        "guide",
+        "tradeoff"
+      ],
+      "operational": true,
+      "use_rule": "The condition and shared result identify the overlap. This directed authored option grants neither reverse substitution nor equivalence outside that overlap. A different question or a required input is not an alternative."
+    }
+  },
+  "common_rules": [
+    "The source of a frontmatter relation is the containing unit ID. The target is the explicitly named unit ID. Keep the type, direction and note together when displaying an edge.",
+    "Every relation has type, target and note. Operational relations additionally carry condition, result and reuse_or_stop. These are authored content statements, not evaluated predicates or proof that the condition holds.",
+    "For requires_result, result names the target result needed by the source. For continues_with, it names the source result consumed by the target. For offers_alternative, it names the common bounded result or question either method can satisfy.",
+    "A required result can be known absent or not yet established. Neither state removes the dependency, and neither establishes a failed target method. Reuse sufficient current evidence under its actual scope and conditions.",
+    "No relation is automatically symmetric or transitive. Do not infer an inverse edge, direct endpoint relation, mandatory execution order or permission to act. Separately authored opposite edges retain their different meanings.",
+    "The relation list is selective. A missing edge does not establish that no relation exists, and a present edge does not replace reading the target procedure and its limits.",
+    "Kind compatibility checks possible endpoint kinds, not semantic truth. Validate note, condition, result and direction against the actual source and target content.",
+    "A planned target may remain a documented gap while this corpus is internal. Its ID or an allowed target kind does not make its body available; dependent use must report the missing material.",
+    "Conditions, preserved obligations, evidence limits, authority and useful stop or reuse must survive an operational transition. A content relation supplies no allocation, accepted responsibility, permission or work-occurrence evidence.",
+    "An example or passing structural check is development evidence only. Pattern validation and field effectiveness remain separately evidenced."
+  ],
+  "continuation_mapping": {
+    "contract_direction": "source_result_to_target_input",
+    "metadata_edge_fields": [
+      "source",
+      "type",
+      "target"
+    ],
+    "direction_values": {
+      "source_result_to_target_input": "The contract source and target equal a continues_with metadata edge source and target.",
+      "target_result_to_source_input": "The contract supplier source equals the requires_result metadata target; the contract consumer target equals the metadata source."
+    },
+    "rule": "Each authored continuation contract names the metadata edge it instantiates or reversely exposes as result supply. The mapping does not create another metadata edge or prescribe a run order."
+  }
+}

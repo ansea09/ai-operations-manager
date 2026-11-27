@@ -1,0 +1,20 @@
+AI Operations Manager — scoped license notice
+
+Copyright (c) 2026 Anna Lubenchenko
+
+The owned software selected for the source package is licensed under the MIT
+License in LICENSES/MIT.txt. The owned corpus texts, narrative examples and
+public explanatory documentation selected for that package are licensed under
+Creative Commons Attribution 4.0 International in LICENSES/CC-BY-4.0.txt.
+
+LICENSING.md defines the scope, path rules and attribution instructions.
+package-manifest.json identifies the files in an exported source package.
+These are separate licenses for separate materials, not a choice of either
+license for every file. Third-party material retains its own terms; see
+THIRD_PARTY_NOTICES.md.
+
+This notice does not license an entire private authoring repository, its Git
+history, research sources, client information, recordings, transcripts,
+evaluation answers or internal reports. Such material is outside the source
+package and outside this grant. Follow LICENSING.md when reading this notice
+in a larger authoring checkout.
