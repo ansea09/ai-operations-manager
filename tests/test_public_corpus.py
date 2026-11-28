@@ -15,7 +15,7 @@ from aom.store import activate
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTION = ROOT / "selections/public.json"
-REVISION = "aom-0.4.2-search-entry"
+REVISION = "aom-0.5.0-server-guidance"
 SPEC = importlib.util.spec_from_file_location("prepare_public_selection_for_tests", ROOT / "scripts/prepare_public_selection.py")
 PREPARE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PREPARE)
@@ -43,9 +43,9 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
     def read(self, uid):
         return self.call("read_section", publication="AOM.Library", section=uid, expected_snapshot=self.snapshot)
 
-    def test_all_33_bodies_read_in_full_without_rewriting_frontmatter_or_status(self):
-        self.assertEqual(33, len(self.selection["units"]))
-        self.assertEqual(33, len(self.manifest["units"]))
+    def test_all_34_bodies_read_in_full_without_rewriting_frontmatter_or_status(self):
+        self.assertEqual(34, len(self.selection["units"]))
+        self.assertEqual(34, len(self.manifest["units"]))
         self.assertEqual("authored_public_preview_v1", self.manifest["content_identity"]["scope"])
         for unit in self.selection["units"]:
             meta = unit["metadata"]

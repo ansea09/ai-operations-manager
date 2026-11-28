@@ -12,14 +12,15 @@ from urllib.parse import urlencode
 from . import __version__
 from .common import AOMError
 from .library import Library
+from .guidance import BOOTSTRAP, EMPTY_SEARCH, response_guidance
 
 DESCRIPTIONS = {
     'get_corpus_status': 'Identify the current edition, source revisions and validation limits.',
     'list_publications': 'List publications available for discovery in this edition.',
     'get_table_of_contents': 'List readable sections in a publication of the expected edition.',
-    'search': 'Find candidate entry points. Read full material before using a method.',
-    'read_pattern': 'Read exact canonical pattern text; complete reading is the default.',
-    'read_section': 'Read exact canonical section text in the expected edition.',
+    'search': 'Find candidates using query (not q): short English literal words match with AND. Check kind/topic filters after no matches. Read full methods; an irrelevant hit is not evidence.',
+    'read_pattern': 'Read a pattern by pattern_id with expected_snapshot. Omit limit and offset for the full body. For portions copy next_offset to offset until null, preserving the snapshot.',
+    'read_section': 'Read a guide or other unit: publication, section and expected_snapshot are required. For the usage guide use AOM.Library and OM.G05. Omit limit and offset for full text; follow next_offset to offset for portions.',
     'backlinks': 'Distinguish authored typed relations from literal text mentions.',
 }
 
@@ -53,12 +54,12 @@ def make_mcp(library, *, public=False):
     _bound_sdk_diagnostics()
     mode = 'Public source preview.' if public else 'Local source preview.'
     server = Server('AI Operations Manager', version=__version__,
-                    instructions='English operations library. ' + mode + ' Search snippets are not complete methods. Read complete bodies and preserve applicability and evidence limits.')
+                    instructions='English operations library. ' + mode + ' ' + BOOTSTRAP)
     schema = json.loads((Path(__file__).resolve().parents[1] / 'schemas/application-contract.schema.json').read_text())
     definitions = []
     for branch in schema['$defs']['request']['oneOf']:
         name = branch['properties']['tool']['const']
-        definitions.append(types.Tool(name=name, description=DESCRIPTIONS[name],
+        definitions.append(types.Tool(name=name, description=DESCRIPTIONS[name] + '\n\n' + BOOTSTRAP,
             inputSchema=branch['properties']['arguments'],
             annotations=types.ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)))
 
@@ -75,8 +76,11 @@ def make_mcp(library, *, public=False):
             result = await anyio.to_thread.run_sync(library.call, {'tool': name, 'arguments': arguments})
         except Exception:
             return types.CallToolResult(content=[types.TextContent(type='text', text='Unsupported library operation.')], isError=True)
-        return types.CallToolResult(content=[types.TextContent(type='text', text=json.dumps(result, ensure_ascii=False))],
-                                    structuredContent=result, isError=result['status'] != 'ok')
+        content = [types.TextContent(type='text', text=json.dumps(result, ensure_ascii=False))]
+        hint = response_guidance(result)
+        if hint:
+            content.append(types.TextContent(type='text', text='Client retrieval guidance (not source text): ' + hint))
+        return types.CallToolResult(content=content, structuredContent=result, isError=result['status'] != 'ok')
     return server
 
 
@@ -154,7 +158,7 @@ def create_app(store, *, public=None):
         result = await invoke('search', args)
         if result['status'] != 'ok': return error(result)
         links = ''.join('<li><a href="/unit/' + escape(u['id']) + '?' + urlencode({'publication': u['citation']['publication'], 'snapshot': result['snapshot']}) + '">' + escape(u['title']) + '</a><p>' + escape(u['snippet']) + '</p></li>' for u in result['data']['results'])
-        content = '<h1>Search results</h1>' + ('<ul>' + links + '</ul>' if links else '<p>No matching entry.</p>')
+        content = '<h1>Search results</h1>' + ('<ul>' + links + '</ul>' if links else '<p>' + escape(EMPTY_SEARCH) + '</p>')
         cursor = result['data']['next_cursor']
         if cursor: content += '<a href="/search?' + escape(urlencode({'q': args['query'], 'cursor': cursor})) + '">Next page</a>'
         return page('Search', content, result['snapshot'])
@@ -171,8 +175,12 @@ def create_app(store, *, public=None):
             '<p>Test the connection by asking your client to call <code>get_corpus_status</code> '
             'and <code>list_publications</code>, then read a complete method. '
             'The current source preview contains draft methods; it does not establish their field effectiveness.</p>'
+            '<p>No skill installation is required. Ask your assistant: Use AI Operations Manager, read its usage guide, then help with my task.</p>'
+            '<p>Call <code>get_corpus_status</code>, then <code>read_section</code> with publication <code>AOM.Library</code>, section <code>OM.G05</code> and the returned <code>expected_snapshot</code>. '
+            'Omit reading limits for the complete guide; if a local subset lacks it, report that limit. '
+            'The server supplies instructions; whether the client loads and follows them must be checked in that client.</p>'
             '<p>Optional English client skill: <a href="https://github.com/ansea09/ai-operations-manager/blob/main/skills/operations-manager/SKILL.md">Operations Manager</a>. '
-            'Install the reviewed skill in your client separately; server updates do not update installed skills. '
+            'The optional skill points to the same server guide. Server updates do not replace installed skill files; refresh the client connection if tool descriptions are cached. '
             'For software search entry points, read the <a href="https://github.com/ansea09/ai-operations-manager/blob/main/corpus/en/overview/compose-patterns-through-receiving-results.md#software-search-entry-points">published G04 guide</a>; a local subset may not include it.</p>'
             '<p>The server uses no model API key. Your client model and this hosting service have separate costs.</p>', result['snapshot'])
 

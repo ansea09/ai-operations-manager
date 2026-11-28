@@ -1,8 +1,8 @@
 # Public source and deployment readiness
 
-Version 0.4.2 source verification and hosted deployment history · 28 November 2026.
+Version 0.5.0 candidate and earlier hosted deployment history · 28 November 2026.
 
-The [hosted preview](https://ai-operations-manager-e6nn.onrender.com/) runs on Render in Oregon, with one Starter instance and a 1 GB persistent disk. Its [MCP endpoint](https://ai-operations-manager-e6nn.onrender.com/mcp) serves the English library without authentication. The initial deployment used public commit `0ba550bfaec839a8ec3419ac95327bd5000886f9`; the checks below distinguish that live result from the 0.4.1 source update and the remaining operating checks.
+The [hosted preview](https://ai-operations-manager-e6nn.onrender.com/) runs on Render in Oregon, with one Starter instance and a 1 GB persistent disk. Its [MCP endpoint](https://ai-operations-manager-e6nn.onrender.com/mcp) serves the English library without authentication. The initial deployment used public commit `0ba550bfaec839a8ec3419ac95327bd5000886f9`; the checks below distinguish historical deployed revisions, the current source candidate and remaining operating checks.
 
 ## Provenance of the public repository
 
@@ -14,15 +14,15 @@ The import ZIP SHA-256 was `6f992c130c5a80ea9edb5355c2e7fd951cd9a9d374d7145eece1
 
 | Result | Evidence and boundary |
 | --- | --- |
-| Scoped open licensing | MIT code/configuration and CC BY 4.0 authored texts, with original third-party notices. Corpus remains 33 drafts plus eight planned, unavailable bodies. |
+| Scoped open licensing | MIT code/configuration and CC BY 4.0 authored texts, with original third-party notices. Corpus now contains 34 drafts plus eight planned, unavailable bodies. |
 | Anonymous public reading profile | Every library call admits the same verified public snapshot that supplies its result. An internal active snapshot is refused without revealing its identifier. No HTTP administration route was added. |
 | Bounded public ingress | Exact HTTPS origin/Host policy, duplicate-header rejection, input limits, aggregate token bucket and separate limits for active HTTP requests and actual worker execution. Application access logs are disabled. |
 | Persistent startup | First activation, unchanged restart, explicit compare-and-swap promotion and current operating dispositions are tested. A restart preserves the cursor key and policy. |
-| Local implementation checks | 198 tests passed with no skips on Python 3.13.5/macOS arm64, using MCP SDK 1.30.0 and the declared serving/authoring pins. This is implementation and transport evidence, not practitioner acceptance. |
+| Local implementation checks | 209 tests passed with no skips on Python 3.13.5/macOS arm64, using MCP SDK 1.30.0 and the declared serving/authoring pins. This is implementation and transport evidence, not practitioner acceptance. |
 | SDK advisory repair | The 1.26.0 advisory results were mapped to eight unique reports and the compatible 1.30.0 pin was installed and tested. Its exact OSV query returned no matches at the recorded check. [Detailed dependency record](dependency-review.json). |
 | Public package checks | Explicit path/hash/license list, local-link and generic credential/path checks, exact source-tree verification. Refresh updates only declared records; it does not admit new files by directory discovery. |
 | Render configuration | Blueprint validated against the official Render JSON Schema. Oregon, one smallest paid instance, persistent 1 GB disk and manual deployments. `AOM_PUBLIC_ORIGIN` references the same service's `RENDER_EXTERNAL_URL`; no manual hostname input is required. The existing service has this configuration; automatic code deployment and Blueprint auto-sync are off. |
-| Linux verification | [GitHub Actions](https://github.com/ansea09/ai-operations-manager/actions/workflows/ci.yml) installs the pins, checks the public package, runs the complete tests and builds/activates all 33 bodies. Inspect the actual result for the candidate Git commit; the workflow's existence is not a claim that a future run has passed. |
+| Linux verification | [GitHub Actions](https://github.com/ansea09/ai-operations-manager/actions/workflows/ci.yml) installs the pins, checks the public package, runs the complete tests and builds/activates all 34 bodies. Inspect the actual result for the candidate Git commit; the workflow's existence is not a claim that a future run has passed. |
 
 The public adapter was also exercised as a real local HTTP process, using the configured public Host and the official SDK. Complete canonical bodies were compared with their selected files. That checks the application boundary; it does not exercise public DNS, Render's ingress, a publicly trusted TLS certificate or an external end-user application.
 
@@ -69,6 +69,14 @@ The new reading edition is `aom-0.4.2-search-entry`, snapshot `55384320d025a4ee4
 
 Deploy this edition with `AOM_EXPECTED_CURRENT` set to the observed active snapshot, then clear the staged expectation after successful activation. The historical hosted checks above describe 0.4.1; the checks in this section establish the 0.4.2 source candidate. Confirm the deployed Git revision, health, current snapshot and complete reads on the actual host before treating deployment as complete.
 
+## Server-delivered usage guidance, 0.5.0
+
+[OM.G05: Using AI Operations Manager](../corpus/en/overview/using-ai-operations-manager.md) becomes the canonical usage guide. It preserves the client skill's receiving-question, full-reading, bounded search recovery, applicability, evidence and authority rules, and adds explicit MCP argument and continuation instructions. The selected corpus now has 34 draft bodies plus eight planned bodies. The optional skill becomes a small bootstrap to the same guide; no local skill is required to retrieve or apply it through the server.
+
+The implementation sends short startup guidance in initialization and the seven tool descriptions. Contextual hints accompany selected MCP responses as separate text content, leaving their structured application results unchanged. Full guidance remains a versioned corpus body, read through `read_section` after obtaining the active snapshot. The HTTP connection page describes the URL-only path and an explicit first-use prompt for clients that do not automatically retrieve the guide. This arrangement preserves the distinction between instructions delivered, instructions read and methods applied correctly.
+
+The candidate requires source/contract tests, complete guide retrieval through both transports, snapshot-change and search-recovery checks, and a recorded assistant session without the Operations Manager skill. Local tests and an author-run model trial must remain identified separately. They do not establish two-client interoperability, an independent A/B/C result or universal model compliance. Record actual candidate results and the deployed revision before marking this increment verified on Render.
+
 ## Remaining operating checks
 
 1. Exercise a second distinct end-user MCP client. SDK and native Codex results do not establish compatibility with every client.
@@ -82,3 +90,14 @@ The public reading layout is informed by [fpf.tools](https://fpf.tools/) and its
 The preparation used FPF's distinction between check results, permission and performed publication (A.21, source revision `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`, current cached context) and the complex 2.0 work protocol. Neither the public-source grant nor passing local tests is treated as acceptance of an untested hosted service. Full v1 content, A/B/C evaluation and independent methodological acceptance remain outside this deployment preview.
 
 © 2026 Anna Lubenchenko. [CC BY 4.0](../LICENSES/CC-BY-4.0.txt).
+
+
+### Local verification of the server-guidance candidate
+
+The complete suite passed **209 tests with no skips** using the pinned serving and authoring environment. Eight new SDK tests build and serve a source copy with the `skills/` directory absent. They check startup and tool-description routes to the guide, complete and partial canonical reads, HTTP and stdio, empty-search hints and recovery, old-snapshot rejection, changed-guide activation and rollback, missing-guide subsets, and the existing withdrawal/public-admission boundary. Structured results still equal the first JSON text block; contextual hints are separate MCP text content. Clients that consume only structured results can ignore those hints, so tool descriptions retain the guide route.
+
+A bounded author-run development trial loaded the guide through MCP before choosing methods for three constructed requests. It distinguished an owned review queue from lost work, accepted a sufficiently grounded linter repair, and kept reported test success separate from established receiving acceptance. No local Operations Manager skill was read. The surrounding Codex environment still supplied personal instructions and a skill catalogue; this is not an isolated external API baseline or proof of compatibility with every cloud client.
+
+The checks found and corrected two problems before release. G05 initially displaced the specialized G04 guide for `software search entry`; its recovery instruction now reads the known G04 directly, and the existing discovery regression passes. The development agent also exhausted search pages after finding adequate candidates; G05 now explains that a continuation cursor does not require exhausting the results. These changes preserve bounded search and source-reading obligations. Delivery of the text, observed behavior on these examples and field effectiveness remain separate claims.
+
+The candidate edition is `aom-0.5.0-server-guidance`, snapshot `abc5c37db6256889edecf814a809bcbe3dc326cb9c770f5fb2e3eab049e91802`. Corpus metadata remains draft/public with method validation `not_run`. Source licensing/privacy checks, relation checks, application contracts and the optional skill validator passed. Hosted deployment must still be tied to the actual Git revision and public HTTPS checks; the earlier hosted records above retain their historical scope.
