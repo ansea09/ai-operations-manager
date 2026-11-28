@@ -16,6 +16,28 @@ from .common import AOMError
 BODY_LIMIT = 65536
 URI_LIMIT = 8192
 HEADER_LIMIT = 16384
+MAX_PUBLIC_ORIGINS = 8
+
+
+def _validate_origin(origin):
+    parsed = urlsplit(origin)
+    host = parsed.hostname
+    port = parsed.port
+    if (parsed.scheme != 'https' or not host or parsed.username is not None
+            or parsed.password is not None or parsed.path or parsed.query or parsed.fragment
+            or not re.fullmatch(r'[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?', host)
+            or any(not part or len(part) > 63 or part.startswith('-') or part.endswith('-') for part in host.split('.'))
+            or len(host) > 253 or '*' in origin
+            or origin != 'https://' + host + (':' + str(port) if port is not None else '')
+            or (port is not None and not 1 <= port <= 65535)):
+        raise ValueError()
+
+
+def _authorities(origin):
+    parsed = urlsplit(origin)
+    if parsed.port in {None, 443}:
+        return (parsed.hostname, parsed.hostname + ':443')
+    return (parsed.hostname + ':' + str(parsed.port),)
 
 
 @dataclass(frozen=True)
@@ -25,21 +47,19 @@ class PublicHosting:
     burst: int = 60
     max_concurrent: int = 8
     receive_timeout: float = 10.0
+    additional_origins: tuple[str, ...] = ()
 
     def __post_init__(self):
         try:
-            parsed = urlsplit(self.origin)
-            host = parsed.hostname
-            port = parsed.port
-            if (parsed.scheme != 'https' or not host or parsed.username is not None
-                    or parsed.password is not None or parsed.path or parsed.query or parsed.fragment
-                    or not re.fullmatch(r'[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?', host)
-                    or any(not part or len(part) > 63 or part.startswith('-') or part.endswith('-') for part in host.split('.'))
-                    or len(host) > 253 or '*' in self.origin
-                    or self.origin != 'https://' + host + (':' + str(port) if port is not None else '')):
+            _validate_origin(self.origin)
+            if not isinstance(self.additional_origins, (tuple, list)):
                 raise ValueError()
-            if port is not None and not 1 <= port <= 65535:
+            for origin in self.additional_origins:
+                _validate_origin(origin)
+            origins = tuple(dict.fromkeys((self.origin, *self.additional_origins)))
+            if len(origins) > MAX_PUBLIC_ORIGINS:
                 raise ValueError()
+            object.__setattr__(self, 'additional_origins', origins[1:])
             for value in (self.rate_per_second, self.receive_timeout):
                 if type(value) not in {int, float} or not math.isfinite(value) or value <= 0:
                     raise ValueError()
@@ -48,19 +68,30 @@ class PublicHosting:
             if type(self.max_concurrent) is not int or not 1 <= self.max_concurrent <= 128:
                 raise ValueError()
         except (ValueError, TypeError, AttributeError):
-            raise AOMError('invalid_argument', 'Public hosting requires one exact HTTPS origin and positive bounded limits.') from None
+            raise AOMError('invalid_argument', 'Public hosting requires at most eight exact HTTPS origins and positive bounded limits.') from None
+
+    @property
+    def origins(self):
+        return (self.origin, *self.additional_origins)
 
     @property
     def hostname(self):
         return urlsplit(self.origin).hostname
 
     @property
+    def hostnames(self):
+        return tuple(dict.fromkeys(urlsplit(origin).hostname for origin in self.origins))
+
+    @property
     def authorities(self):
-        parsed = urlsplit(self.origin)
-        port = parsed.port or 443
-        if port == 443:
-            return (self.hostname, self.hostname + ':443')
-        return (self.hostname + ':' + str(port),)
+        return tuple(dict.fromkeys(authority for origin in self.origins for authority in _authorities(origin)))
+
+    def origin_for_authority(self, authority):
+        """Return only a configured origin; forwarded authority is never consulted."""
+        for origin in self.origins:
+            if authority.lower() in _authorities(origin):
+                return origin
+        raise AOMError('invalid_argument', 'Host is not allowed.')
 
 
 class TokenBucket:
@@ -116,7 +147,7 @@ class PublicBoundary:
             if len(host_values) != 1 or host_values[0].decode('ascii').lower() not in self.settings.authorities:
                 await reject('Host is not allowed.', 400)
                 return
-            if len(origins) > 1 or (origins and origins[0].decode('ascii') != self.settings.origin):
+            if len(origins) > 1 or (origins and origins[0].decode('ascii') not in self.settings.origins):
                 await reject('Origin is not allowed.', 403)
                 return
             if len(lengths) > 1 or (lengths and not re.fullmatch(rb'[0-9]{1,10}', lengths[0])):

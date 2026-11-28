@@ -102,7 +102,7 @@ def create_app(store, *, public=None):
     mcp = make_mcp(library, public=public is not None)
     manager = StreamableHTTPSessionManager(mcp, stateless=True, json_response=True,
         security_settings=TransportSecuritySettings(allowed_hosts=list(public.authorities) if public else ['127.0.0.1:*', 'localhost:*', '[::1]:*'],
-            allowed_origins=[public.origin] if public else ['http://127.0.0.1:*', 'http://localhost:*', 'http://[::1]:*']))
+            allowed_origins=list(public.origins) if public else ['http://127.0.0.1:*', 'http://localhost:*', 'http://[::1]:*']))
 
     _bound_sdk_diagnostics()
 
@@ -166,7 +166,7 @@ def create_app(store, *, public=None):
     async def connect(request):
         result = await invoke('get_corpus_status', {})
         if result['status'] != 'ok': return error(result)
-        endpoint = public.origin + '/mcp' if public else str(request.base_url).rstrip('/') + '/mcp'
+        endpoint = (public.origin_for_authority(request.headers['host']) if public else str(request.base_url).rstrip('/')) + '/mcp'
         return page('Connect to AI Operations Manager',
             '<h1>Connect your MCP client</h1><p>Use Streamable HTTP with this endpoint:</p><pre>' + escape(endpoint) + '</pre>'
             '<p>Authentication: none. The seven tools only read this English methods library. '
@@ -270,7 +270,7 @@ def create_app(store, *, public=None):
                 await self.inner(scope, replay, send)
             else:
                 await self.inner(scope, receive, send)
-    hosts = [public.hostname] if public else ['localhost', '127.0.0.1', '[::1]']
+    hosts = list(public.hostnames) if public else ['localhost', '127.0.0.1', '[::1]']
     wrapped = LocalBoundary(TrustedHostMiddleware(app, allowed_hosts=hosts))
     if public is not None:
         wrapped = PublicBoundary(wrapped, public)
@@ -279,14 +279,16 @@ def create_app(store, *, public=None):
     return wrapped
 
 
-def run_http(store, port=8080, *, public_origin=None, bind='127.0.0.1'):
+def run_http(store, port=8080, *, public_origin=None, additional_origins=(), bind='127.0.0.1'):
     import uvicorn
     if type(port) is not int or not 1 <= port <= 65535:
         raise AOMError('invalid_argument', 'Port is outside the local listening range.')
     from .hosting import PublicHosting
     if bind not in {'127.0.0.1', '0.0.0.0'} or (bind != '127.0.0.1' and public_origin is None):
         raise AOMError('invalid_argument', 'A non-loopback bind requires the explicit public profile.')
-    public = PublicHosting(public_origin) if public_origin is not None else None
+    if public_origin is None and additional_origins:
+        raise AOMError('invalid_argument', 'Additional origins require the explicit public profile.')
+    public = PublicHosting(public_origin, additional_origins=additional_origins) if public_origin is not None else None
     uvicorn.run(create_app(store, public=public), host=bind, port=port, access_log=False,
                 log_level='warning', proxy_headers=False, server_header=False, workers=1,
                 limit_concurrency=32 if public else None, timeout_keep_alive=5,

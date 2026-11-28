@@ -1,5 +1,6 @@
 """Public ingress tests use synthetic transport requests and local source drafts."""
 from contextlib import asynccontextmanager
+from dataclasses import FrozenInstanceError
 import asyncio
 import importlib.util
 import json
@@ -13,7 +14,7 @@ from unittest.mock import patch
 from aom.admission import record_disposition
 from aom.build import build
 from aom.common import AOMError
-from aom.hosting import PublicHosting, PublicBoundary, TokenBucket, HEADER_LIMIT, URI_LIMIT
+from aom.hosting import PublicHosting, PublicBoundary, TokenBucket, HEADER_LIMIT, URI_LIMIT, MAX_PUBLIC_ORIGINS
 from aom.library import Library
 from aom.snapshot import PUBLIC_SCOPE
 from aom.store import activate, active_snapshot
@@ -37,6 +38,42 @@ class HostingSettingsTests(unittest.TestCase):
                 PublicHosting(origin)
         self.assertEqual(('library.example', 'library.example:443'), PublicHosting('https://library.example').authorities)
         self.assertEqual(('library.example:8443',), PublicHosting('https://library.example:8443').authorities)
+
+    def test_additional_origins_are_validated_deduplicated_bounded_and_immutable(self):
+        aliases = ['https://alias.example', 'https://library.example', 'https://alias.example']
+        settings = PublicHosting('https://library.example', additional_origins=aliases)
+        aliases.append('https://unconfigured.example')
+        self.assertEqual(('https://alias.example',), settings.additional_origins)
+        self.assertEqual(('https://library.example', 'https://alias.example'), settings.origins)
+        self.assertEqual(('library.example', 'alias.example'), settings.hostnames)
+        self.assertEqual(('library.example', 'library.example:443', 'alias.example', 'alias.example:443'), settings.authorities)
+        with self.assertRaises(FrozenInstanceError):
+            settings.additional_origins = ()
+        invalid = ('http://alias.example', 'https://*.example', 'https://user@alias.example',
+                   'https://alias.example/', 'https://alias.example?x=1', 'https://Alias.example',
+                   'https://alias.example:0', 'https://alias.example:65536', 'https://alias.example:0443',
+                   'https://alias..example', 'https://alias.example\n', '', None)
+        for origin in invalid:
+            with self.subTest(origin=origin), self.assertRaises(AOMError):
+                PublicHosting(settings.origin, additional_origins=(origin,))
+        for aliases in ('https://alias.example', None, {'https://alias.example'}):
+            with self.subTest(aliases=aliases), self.assertRaises(AOMError):
+                PublicHosting(settings.origin, additional_origins=aliases)
+        aliases = tuple('https://alias' + str(i) + '.example' for i in range(MAX_PUBLIC_ORIGINS))
+        self.assertEqual(MAX_PUBLIC_ORIGINS, len(PublicHosting(settings.origin, additional_origins=aliases[:-1]).origins))
+        with self.assertRaises(AOMError):
+            PublicHosting(settings.origin, additional_origins=aliases)
+
+    def test_origin_lookup_preserves_configured_ports_and_rejects_unknown_authorities(self):
+        settings = PublicHosting('https://library.example', additional_origins=(
+            'https://library.example:443', 'https://library.example:8443', 'https://alias.example:9443'))
+        self.assertEqual(('library.example', 'library.example:443', 'library.example:8443', 'alias.example:9443'), settings.authorities)
+        self.assertEqual('https://library.example', settings.origin_for_authority('library.example:443'))
+        self.assertEqual('https://library.example:8443', settings.origin_for_authority('library.example:8443'))
+        self.assertEqual('https://alias.example:9443', settings.origin_for_authority('alias.example:9443'))
+        for authority in ('alias.example', 'alias.example:443', 'library.example:8444', 'evil.example'):
+            with self.subTest(authority=authority), self.assertRaises(AOMError):
+                settings.origin_for_authority(authority)
 
     def test_limits_cannot_be_nonfinite_unbounded_or_boolean(self):
         for kwargs in ({'rate_per_second': float('inf')}, {'rate_per_second': True},
@@ -65,8 +102,9 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
         self.settings = PublicHosting('https://library.example', burst=1000, rate_per_second=1000)
         self.app = create_app(self.store, public=self.settings)
 
-    def web(self, app=None):
-        return httpx.AsyncClient(transport=httpx.ASGITransport(app=app or self.app), base_url=self.settings.origin)
+    def web(self, app=None, origin=None, headers=None):
+        return httpx.AsyncClient(transport=httpx.ASGITransport(app=app or self.app),
+                                 base_url=origin or self.settings.origin, headers=headers)
 
     @asynccontextmanager
     async def session(self):
@@ -93,6 +131,78 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn('href="/unit/OM.G04', connection.text)
             self.assertEqual({'ready':True}, (await web.get('/healthz')).json())
             self.assertEqual(200, (await web.get('/privacy')).status_code)
+
+    async def test_both_public_addresses_serve_website_health_and_mcp(self):
+        primary = 'https://operationsmanagement.tools'
+        alias = 'https://ai-operations-manager-e6nn.onrender.com'
+        settings = PublicHosting(primary, additional_origins=(alias,), burst=1000, rate_per_second=1000)
+        app = create_app(self.store, public=settings)
+        async with app.router.lifespan_context(app):
+            for origin in settings.origins:
+                with self.subTest(origin=origin):
+                    async with self.web(app, origin, {'Origin': origin}) as http:
+                        home = await http.get('/'); self.assertEqual(200, home.status_code)
+                        self.assertIn('Public source preview', home.text)
+                        connection = await http.get('/connect', headers={
+                            'Forwarded': 'host=evil.example;proto=http', 'X-Forwarded-Host': 'evil.example',
+                            'X-Forwarded-Proto': 'http'})
+                        self.assertEqual(200, connection.status_code)
+                        self.assertIn('<pre>' + origin + '/mcp</pre>', connection.text)
+                        self.assertNotIn('evil.example', connection.text)
+                        self.assertEqual({'ready': True}, (await http.get('/healthz')).json())
+                        self.assertEqual(self.public, (await http.get('/status')).json()['snapshot'])
+                        async with streamable_http_client(origin+'/mcp', http_client=http) as (read, write, _):
+                            async with ClientSession(read, write) as client:
+                                initialized = await client.initialize()
+                                self.assertEqual('0.5.1', initialized.serverInfo.version)
+                                status = (await client.call_tool('get_corpus_status', {})).structuredContent
+                                self.assertEqual('ok', status['status']); self.assertEqual(self.public, status['snapshot'])
+                                result = (await client.call_tool('read_pattern', {'pattern_id': 'OM.P12', 'expected_snapshot': self.public})).structuredContent
+                                self.assertTrue(result['data']['complete'])
+
+    async def test_dual_origins_reject_spoofed_hosts_and_origins_for_health_and_mcp(self):
+        settings = PublicHosting(self.settings.origin, additional_origins=('https://alias.example',))
+        app = create_app(self.store, public=settings)
+        cases = [([('Host', 'evil.example'), ('X-Forwarded-Host', 'alias.example')], 400),
+                 ([('Host', 'evil.example'), ('Forwarded', 'host=alias.example;proto=https')], 400),
+                 ([('Host', 'alias.example.evil.example')], 400),
+                 ([('Host', 'www.alias.example')], 400),
+                 ([('Host', 'alias.example:8443')], 400),
+                 ([('Host', 'alias.example'), ('Host', 'library.example')], 400),
+                 ([('Origin', 'https://evil.example')], 403),
+                 ([('Origin', 'https://alias.example.evil.example')], 403),
+                 ([('Origin', 'https://alias.example:8443')], 403),
+                 ([('Origin', 'https://alias.example/')], 403),
+                 ([('Origin', 'null')], 403),
+                 ([('Origin', settings.origin), ('Origin', 'https://alias.example')], 403)]
+        async with self.web(app, 'https://alias.example') as http:
+            for headers, expected in cases:
+                for path in ('/healthz', '/mcp'):
+                    with self.subTest(headers=headers, path=path):
+                        self.assertEqual(expected, (await http.get(path, headers=headers)).status_code)
+            for origin in settings.origins:
+                self.assertEqual(200, (await http.get('/healthz', headers={'Origin': origin})).status_code)
+            self.assertEqual(200, (await http.get('/healthz')).status_code)
+            self.assertEqual(200, (await http.get('/healthz', headers={'Host': 'alias.example:443'})).status_code)
+
+    async def test_nondefault_ports_remain_isolated_for_website_health_and_mcp(self):
+        settings = PublicHosting('https://library.example:8443', additional_origins=('https://alias.example:9443',))
+        app = create_app(self.store, public=settings)
+        async with app.router.lifespan_context(app):
+            for origin in settings.origins:
+                async with self.web(app, origin, {'Origin': origin}) as http:
+                    connection = await http.get('/connect')
+                    self.assertIn('<pre>' + origin + '/mcp</pre>', connection.text)
+                    self.assertEqual(200, (await http.get('/healthz')).status_code)
+                    async with streamable_http_client(origin+'/mcp', http_client=http) as (read, write, _):
+                        async with ClientSession(read, write) as client:
+                            await client.initialize()
+                            self.assertEqual('ok', (await client.call_tool('get_corpus_status', {})).structuredContent['status'])
+                    for authority in ('library.example', 'library.example:443', 'alias.example', 'alias.example:443',
+                                      'library.example:9443', 'alias.example:8443'):
+                        with self.subTest(authority=authority):
+                            self.assertEqual(400, (await http.get('/healthz', headers={'Host': authority})).status_code)
+                    self.assertEqual(403, (await http.get('/healthz', headers={'Origin': 'https://alias.example'})).status_code)
 
     async def test_internal_promotion_blocks_all_public_reading_routes_and_tools(self):
         async with self.session() as client:
@@ -232,10 +342,13 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_non_loopback_bind_requires_explicit_public_profile(self):
         with self.assertRaises(AOMError):run_http(self.store,bind='0.0.0.0')
+        with self.assertRaises(AOMError):run_http(self.store,additional_origins=('https://alias.example',))
         with patch('uvicorn.run') as runner:
-            run_http(self.store,public_origin=self.settings.origin,bind='0.0.0.0')
+            run_http(self.store,public_origin=self.settings.origin,additional_origins=('https://alias.example',),bind='0.0.0.0')
         kwargs=runner.call_args.kwargs
         self.assertEqual('0.0.0.0',kwargs['host']); self.assertFalse(kwargs['access_log'])
         self.assertFalse(kwargs['proxy_headers']); self.assertEqual(32,kwargs['limit_concurrency'])
+        app = runner.call_args.args[0]
+        self.assertEqual((self.settings.origin, 'https://alias.example'), app.settings.origins)
 
 if __name__=='__main__':unittest.main()

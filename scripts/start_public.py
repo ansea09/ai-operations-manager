@@ -21,7 +21,12 @@ from aom.store import activate, status
 
 def configuration(env):
     origin = env.get('AOM_PUBLIC_ORIGIN', '')
-    PublicHosting(origin)
+    additional_text = env.get('AOM_ADDITIONAL_ORIGINS', '')
+    additional_origins = tuple(value.strip() for value in additional_text.split(',')) if additional_text else ()
+    render_origin = env.get('AOM_RENDER_ORIGIN', '')
+    if render_origin != '':
+        additional_origins += (render_origin,)
+    hosting = PublicHosting(origin, additional_origins=additional_origins)
     store = Path(env.get('AOM_STORE', ''))
     if not store.is_absolute():
         raise ValueError('AOM_STORE must be an absolute directory outside the source checkout.')
@@ -34,7 +39,7 @@ def configuration(env):
     expected = env.get('AOM_EXPECTED_CURRENT')
     if expected is not None and expected != 'none' and not re.fullmatch('[0-9a-f]{64}', expected):
         raise ValueError('AOM_EXPECTED_CURRENT must be none or a snapshot SHA-256.')
-    return store, origin, bind, int(port_text), expected
+    return store, origin, bind, int(port_text), expected, hosting.additional_origins
 
 
 def prepare(source, store, expected=None):
@@ -60,11 +65,11 @@ def prepare(source, store, expected=None):
 
 def main():
     try:
-        store, origin, bind, port, expected = configuration(os.environ)
+        store, origin, bind, port, expected, additional_origins = configuration(os.environ)
         snapshot = prepare(ROOT, store, expected)
         print(json.dumps({'status': 'public_source_prepared', 'snapshot': snapshot}), flush=True)
         from aom.server import run_http
-        run_http(store, port, public_origin=origin, bind=bind)
+        run_http(store, port, public_origin=origin, additional_origins=additional_origins, bind=bind)
         return 0
     except (AOMError, ValueError, OSError, TypeError, KeyError):
         # Never print paths, environment values, raw input, or an exception traceback.
