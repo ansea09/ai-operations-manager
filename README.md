@@ -2,7 +2,7 @@
 
 **Version 0.5.1 — deployment preview.** An open, read-only library of operations management methods, with an English corpus, a small HTML reader and Model Context Protocol (MCP) access. It helps a person or an MCP client inspect explanations, assumptions, examples and source references. Normal library operations use no LLM, model API key or enterprise connector.
 
-The selected corpus contains **34 draft units and 8 planned units**. Planned units are explicitly unavailable; the software does not invent their missing bodies. The authored methods and constructed examples are material for inspection and development. This preview makes no claim of v1 acceptance, successful LLM evaluation or validated management outcomes, and the hosted instance remains a preview. Read it at [the public library](https://ai-operations-manager-e6nn.onrender.com/) or use [the MCP connection instructions](https://ai-operations-manager-e6nn.onrender.com/connect). The source and deployment configurations are available in [the public repository](https://github.com/ansea09/ai-operations-manager).
+The selected corpus contains **34 draft units and 8 planned units**. Planned units are explicitly unavailable; the software does not invent their missing bodies. The authored methods and constructed examples are material for inspection and development. This preview makes no claim of v1 acceptance, successful LLM evaluation or validated management outcomes, and the hosted instance remains a preview. Read it at [the public library](https://operationsmanagement.tools/) or use [the MCP connection instructions](https://operationsmanagement.tools/connect). The source and deployment configurations are available in [the public repository](https://github.com/ansea09/ai-operations-manager).
 
 ## Install and run locally
 
@@ -37,9 +37,9 @@ Configure the same command and arguments in your client with the package root as
 
 ## Connect and use the server
 
-Connect a compatible MCP client to `https://ai-operations-manager-e6nn.onrender.com/mcp` using Streamable HTTP with no authentication. No separate skill installation is required. The server's initialization instructions and tool descriptions direct the assistant to [Using AI Operations Manager (OM.G05)](corpus/en/overview/using-ai-operations-manager.md), the canonical guide served with the corpus edition.
+Connect a compatible MCP client to `https://operationsmanagement.tools/mcp` using Streamable HTTP with no authentication. No separate skill installation is required. The server's initialization instructions and tool descriptions direct the assistant to [Using AI Operations Manager (OM.G05)](corpus/en/overview/using-ai-operations-manager.md), the canonical guide served with the corpus edition.
 
-The same service is configured for `https://operationsmanagement.tools/mcp`, while retaining the Render endpoint. Custom-domain availability requires DNS verification and a valid HTTPS certificate; check the [launch record](docs/launch-readiness.md) for the observed state. Each address serves the same corpus and server instructions, and its `/connect` page displays its own MCP URL.
+The existing endpoint `https://ai-operations-manager-e6nn.onrender.com/mcp` remains available. Both direct addresses passed real HTTPS and MCP checks on 29 November 2026; see the [launch record](docs/launch-readiness.md). They serve the same corpus and server instructions, and each `/connect` page displays its own MCP URL. Existing Render-URL connections can continue using that address.
 
 The assistant starts with `get_corpus_status`, then calls `read_section` with `publication: "AOM.Library"`, `section: "OM.G05"` and the returned top-level `snapshot` as `expected_snapshot`. It then searches for relevant methods and reads complete bodies before applying them. All seven existing tools retain their roles; the guide is an ordinary versioned library unit. Contextual MCP text also points to the next retrieval step after status, a successful empty search or selected errors; the structured application result remains distinct.
 
