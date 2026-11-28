@@ -572,5 +572,76 @@
       "skipped": 0,
       "runtime": "Python 3.13.5 / macOS arm64"
     }
+  },
+  "hosted_verification": {
+    "checked_at": "2026-11-28T16:38:02.982244+00:00",
+    "status": "passed",
+    "deployed_commit": "28414bc086423fd5077061de5189c4a13c90c75b",
+    "origin": "https://ai-operations-manager-e6nn.onrender.com",
+    "application_version": "0.4.1",
+    "snapshot": "6a6bc5a61e4a67026cdc78888bf03ba87385e37558620f584a59d49801b81fe9",
+    "deployment": "Manual deployment of the verified main commit on the existing Render service; dashboard reported Deploy succeeded|Live.",
+    "transport": "Public HTTPS and MCP SDK 1.30.0",
+    "tools": [
+      "backlinks",
+      "get_corpus_status",
+      "get_table_of_contents",
+      "list_publications",
+      "read_pattern",
+      "read_section",
+      "search"
+    ],
+    "routes": {
+      "/healthz": 200,
+      "/": 200,
+      "/connect": 200,
+      "/privacy": 200,
+      "/status": 200
+    },
+    "exact_query_comparisons": {
+      "count": 15,
+      "fields": [
+        "result_ids",
+        "first_result_snippet"
+      ],
+      "all_equal_to_local_cases": true
+    },
+    "canonical_reads": {
+      "count": 33,
+      "all_equal_to_recorded_digests_and_source_bytes": true
+    },
+    "native_client": {
+      "client": "Codex desktop native MCP tools",
+      "query": "method selection",
+      "before_first_id": "OM.P17",
+      "after_first_id": "OM.P14",
+      "after_snippet": "Method selection itself costs work. A routine, reversible repair with a known adequate procedure can use a short rationale and its existing acceptance route. Consequential, contested or later-reused decisions need enough retained basis…",
+      "snapshot": "6a6bc5a61e4a67026cdc78888bf03ba87385e37558620f584a59d49801b81fe9",
+      "old_cursor_error": {
+        "code": "invalid_argument",
+        "message": "The continuation cursor belongs to another request or serving-rule version."
+      },
+      "new_cursor_page_ids": [
+        "OM.P17",
+        "OM.P13",
+        "OM.P10"
+      ],
+      "next_step_first_id": "OM.P14",
+      "full_reads": [
+        {
+          "id": "OM.P13",
+          "complete": true,
+          "sha256": "677932323fde95c2c2eecc9ec819ef0e2bc4e3678eba64c4d8ec0b0373f60299"
+        },
+        {
+          "id": "OM.P14",
+          "complete": true,
+          "sha256": "bbe351633a4fc0d8ad60684ba7a1e4462aa9e19a607bc793dcca3b00c90e689f"
+        }
+      ]
+    },
+    "source_ci": "https://github.com/ansea09/ai-operations-manager/actions/runs/46165866041",
+    "source_ci_conclusion": "success",
+    "limits": "This verifies the deployed search regression and canonical reads, not a held-out relevance benchmark, load behavior, a second end-user client, or operational rollback/recovery."
   }
 }

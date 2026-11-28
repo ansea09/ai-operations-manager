@@ -51,12 +51,17 @@ Snippets omit front matter and headings, choose a paragraph with the greatest qu
 
 The corpus, index format and snapshot remain unchanged. Cursor rules advance from v2 to v3, so a pre-update continuation must restart discovery instead of silently continuing a different order. Full reads retain their original front matter and exact text. This is a bounded regression check on known public terminology, not a held-out relevance benchmark or evidence of management-method effectiveness.
 
+## Deployed search verification
+
+On 28 November 2026, Render successfully deployed public commit `28414bc086423fd5077061de5189c4a13c90c75b` from main. [The source CI run](https://github.com/ansea09/ai-operations-manager/actions/runs/46165866041) passed. The public MCP handshake reported application 0.4.1 and the unchanged snapshot above. All seven tools were discoverable; readiness, reader, connect, privacy and status routes returned HTTP 200.
+
+Through public HTTPS, all 15 query result orders and first excerpts exactly matched the recorded local results, and all 33 complete reads matched the canonical source bytes. Native Codex tools independently returned P14 first for both `method selection` and `next step`, read P13/P14 completely with matching digests, continued a new search cursor, and rejected the cursor captured before deployment with `invalid_argument`. The public HTML search also displayed P14 first with the method excerpt. The `hosted_verification` block in [the result record](search-relevance-check.json) preserves these checks and their limits. Later documentation-only commits do not change the exact runtime revision recorded here.
+
 ## Remaining operating checks
 
-1. Verify the 0.4.1 revision through the actual Render ingress after manual deployment; record the served version, unchanged snapshot, search order and excerpts.
-2. Exercise a second distinct end-user MCP client. SDK and native Codex results do not establish compatibility with every client.
-3. Check provider/proxy logs and retention, publish the operator's agreed contact, and exercise unsupported Host/Origin requests and the quota/health-check interaction on the actual host. Local rejection tests do not measure ingress behavior under load.
-4. Rehearse restart, an intended edition update, rollback and recovery from the persistent-store backup. Retain current withdrawal decisions. Disk-backed deployment includes an interruption; no zero-downtime or public availability claim is made.
+1. Exercise a second distinct end-user MCP client. SDK and native Codex results do not establish compatibility with every client.
+2. Check provider/proxy logs and retention, publish the operator's agreed contact, and exercise unsupported Host/Origin requests and the quota/health-check interaction on the actual host. Local rejection tests do not measure ingress behavior under load.
+3. Rehearse restart, an intended edition update, rollback and recovery from the persistent-store backup. Retain current withdrawal decisions. Disk-backed deployment includes an interruption; no zero-downtime or public availability claim is made.
 
 [The deployment guide](deployment.md) gives the concrete commands, settings, exceptions and VPS fallback. [The privacy notice](privacy.md) distinguishes application behavior from still-unverified provider practices. The app's 10-second body timer starts after ASGI headers exist; ingress must also control connection/slow-header behavior. Aggregate limits are not per-user fairness or DDoS protection, and worker capacity is not a hard CPU execution deadline.
 
