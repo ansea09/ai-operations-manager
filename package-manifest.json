@@ -424,8 +424,8 @@
     },
     {
       "path": "docs/launch-readiness.md",
-      "sha256": "b776bafbecc5adc1e2ee08a336c27bc3a7c3143f0b5e84ce9108fd3f25e0a59e",
-      "bytes": 19347,
+      "sha256": "01974e9933e1aae649511744f21404711ea9548e81e6fb8c2374ad9d11d1fd0f",
+      "bytes": 20197,
       "license": "CC-BY-4.0"
     },
     {
@@ -705,5 +705,5 @@
       "license": "MIT"
     }
   ],
-  "content_id": "1cb6f2bd1e683d68a6e5eefaae74c54255e568d5a3b95ca18a88eb6d1c8d1628"
+  "content_id": "30d70da96ec47f6606948e6c9d5606658ee8aed609c4aed3fb60ea3accb25db9"
 }
