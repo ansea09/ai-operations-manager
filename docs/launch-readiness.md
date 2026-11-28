@@ -87,6 +87,8 @@ The application changes to 0.5.1; the corpus remains `aom-0.5.0-server-guidance`
 
 At candidate preparation on 29 November 2026, the custom domain still resolved to GoDaddy parking addresses. Adding the domain in Render and passing local tests do not establish public availability. DNS verification, a trusted TLS certificate and real HTTPS/MCP checks on both addresses remain the domain-launch conditions. The [deployment guide](deployment.md#connect-the-custom-domain-without-replacing-the-render-address) records the settings and sequence.
 
+The existing service deployed public commit `be16184000a2ffd1a87596d3c3087cd558f7330f` on 29 November 2026 at 01:14 MSK (28 November at 22:14 UTC), after [PR #6](https://github.com/ansea09/ai-operations-manager/pull/6) and its [successful CI run](https://github.com/ansea09/ai-operations-manager/actions/runs/46195423422). Real HTTPS checks on the Render address passed: five routes returned 200, initialization reported 0.5.1, all seven tools exposed the guide route, and all 34 complete canonical bodies matched the reviewed source hashes. Search, HTTP-to-HTTPS, the address-specific connection page, rejection of an unknown Origin and resistance to forged forwarded-host headers passed. The corpus snapshot remained unchanged. This record establishes the Render deployment; custom-domain DNS/TLS acceptance is recorded separately when completed.
+
 ## Remaining operating checks
 
 1. Exercise a second distinct end-user MCP client. SDK and native Codex results do not establish compatibility with every client.
