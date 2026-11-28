@@ -412,8 +412,8 @@
     },
     {
       "path": "docs/launch-readiness.md",
-      "sha256": "98b7eec18f20edde822484220d728b17305ea31464e81b2071bdec7a4d59cf93",
-      "bytes": 9325,
+      "sha256": "5cc96de8c838645e3e076d1d73f225eebb3f03d087ea5a76afd7592411ad01f2",
+      "bytes": 10325,
       "license": "CC-BY-4.0"
     },
     {
@@ -424,8 +424,8 @@
     },
     {
       "path": "docs/search-relevance-check.json",
-      "sha256": "b59d048f983c9d8e148a362dbeb13c84ed53176c0de90f46f74e5104640a06fd",
-      "bytes": 16210,
+      "sha256": "bc9fc6e47bbade856d5f7afd2122fa6f8155bc0a6627a1a46a0fb1cc957e5449",
+      "bytes": 18884,
       "license": "MIT"
     },
     {
@@ -675,5 +675,5 @@
       "license": "MIT"
     }
   ],
-  "content_id": "4a1659252aa4ddc2a9d3e679300be85abe7ea3f5c0a8019ac10d59c02f9c0cf4"
+  "content_id": "92ef79efbaff749c913a6cd4ba245af6c36c0ed7b197746a3dbf2ea0c1d9c301"
 }
