@@ -57,10 +57,10 @@
       "sha256": "f5cfec7bb5f0589c821f0d31be750a7b9d0e1ed8394543ea74524fb78aba4d37"
     },
     {
-      "bytes": 8653,
+      "bytes": 8844,
       "license": "CC-BY-4.0",
       "path": "README.md",
-      "sha256": "fb5117e4a67f338ab0dc47cec5715baedfbfa8289ad0a5a5b3f0b2771fb4ebce"
+      "sha256": "cd632530cae8f08bf026c68e612299ceb5dce9e4959331f9299fb8b0630ce8a8"
     },
     {
       "bytes": 3909,
@@ -400,14 +400,14 @@
     },
     {
       "path": "docs/deployment.md",
-      "sha256": "5c494841737d29b5cc9b3d244a5c4177f5fa24c10ae6346712f5a8c6a5a8cff5",
-      "bytes": 14371,
+      "sha256": "7afe2f10c8bdb8e26a0408acc3c59dc78399ce6f13ebb1cdcb7639905486d74d",
+      "bytes": 15236,
       "license": "CC-BY-4.0"
     },
     {
       "path": "docs/launch-readiness.md",
-      "sha256": "0c33c49e6eeb4514b34feff44205e82ce0d904de5aa13fc12713f343dc37338f",
-      "bytes": 6599,
+      "sha256": "c6826401058fdc94a28e860e65d6493ac13563957ba9db8136ea5596102c968c",
+      "bytes": 6879,
       "license": "CC-BY-4.0"
     },
     {
@@ -490,8 +490,8 @@
     },
     {
       "path": "render.yaml",
-      "sha256": "be2d86746659fe0d98e90e8071b29f82315bb617feea328f1058915b554303b8",
-      "bytes": 984,
+      "sha256": "195ae4c3458b5f88b2e8805f2c4326b349d524769e2493257efb7100b7988607",
+      "bytes": 1153,
       "license": "MIT"
     },
     {
@@ -657,5 +657,5 @@
       "sha256": "9d4570d4216b7dd23ee3c74134ca251c5d1160abfe05d75e0227cec0bc1c3b6a"
     }
   ],
-  "content_id": "9f332a004005f0706d0d0a3f596e9a5f6fb555da9ffa8eff7f5d1cccaf785a7e"
+  "content_id": "65e18c3c7a29f83786673b74fef340d805e51c0a6064ea183e528f24e65d4fef"
 }

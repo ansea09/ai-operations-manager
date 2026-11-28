@@ -21,15 +21,15 @@ The import ZIP SHA-256 was `6f992c130c5a80ea9edb5355c2e7fd951cd9a9d374d7145eece1
 | Local implementation checks | 184 tests passed with no skips on Python 3.13.5/macOS arm64, using MCP SDK 1.30.0 and the declared serving/authoring pins. This is implementation and transport evidence, not practitioner acceptance. |
 | SDK advisory repair | The 1.26.0 advisory results were mapped to eight unique reports and the compatible 1.30.0 pin was installed and tested. Its exact OSV query returned no matches at the recorded check. [Detailed dependency record](dependency-review.json). |
 | Public package checks | Explicit path/hash/license list, local-link and generic credential/path checks, exact source-tree verification. Refresh updates only declared records; it does not admit new files by directory discovery. |
-| Render configuration | Blueprint validated against the official Render JSON Schema. One instance, persistent 1 GB disk, manual deployments and explicit public origin. No resource was created. |
+| Render configuration | Blueprint validated against the official Render JSON Schema. Oregon, one smallest paid instance, persistent 1 GB disk and manual deployments. `AOM_PUBLIC_ORIGIN` references the same service's `RENDER_EXTERNAL_URL`; no manual hostname input is required. No resource was created. |
 | Linux verification | [GitHub Actions](https://github.com/ansea09/ai-operations-manager/actions/workflows/ci.yml) installs the pins, checks the public package, runs the complete tests and builds/activates all 33 bodies. Inspect the actual result for the candidate Git commit; the workflow's existence is not a claim that a future run has passed. |
 
 The public adapter was also exercised as a real local HTTP process, using the configured public Host and the official SDK. Complete canonical bodies were compared with their selected files. That checks the application boundary; it does not exercise public DNS, Render's ingress, a publicly trusted TLS certificate or an external end-user application.
 
 ## Remaining conditions for the Render launch
 
-1. Select the concrete region, paid compute/disk plan and operating owner. The prepared [Blueprint](../render.yaml) is a proposed paid configuration, not an already accepted bill.
-2. Create the service only after that concrete provisioning action is authorized. Use its actual assigned `onrender.com` URL for `AOM_PUBLIC_ORIGIN`; a purchased domain is optional. Keep the persistent disk and one-process contract.
+1. The selected [Blueprint](../render.yaml) uses Oregon, one `starter` / `0.5c-512mb` paid instance and a 1 GB disk. Confirm the displayed charge and identify the operating owner before provisioning; no paid resource has been created.
+2. Create the service when provisioning is authorized. Verify that the Blueprint-resolved `AOM_PUBLIC_ORIGIN` matches its actual assigned `onrender.com` URL; a purchased domain is optional. Keep the persistent disk and one-process contract. A later custom domain requires replacing the Blueprint origin binding as described in the deployment guide.
 3. Record the exact deployed Git commit and snapshot. Test HTTPS, readiness, unsupported Host/Origin requests, the full corpus and planned-body responses through the real ingress.
 4. Test two distinct end-user MCP clients, including discovery, search, complete reading and snapshot reporting. Official-SDK tests are a separate kind of evidence.
 5. Check provider/proxy logs and retention, publish the actual operator contact and region, and exercise the quota/health-check interaction. `/healthz` shares capacity and can return 429/503 under load; the provider's response to those results needs measurement.

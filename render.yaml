@@ -1,13 +1,15 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Anna Lubenchenko
 # Template only: importing this Blueprint creates a PAID service and disk.
-# Choose the region, actual canonical origin and deployment revision first.
+# Selected: Oregon, smallest paid plan, one 1 GB disk.
+# First launch uses this service's assigned onrender.com HTTPS origin.
 previews:
   generation: 'off'
 services:
   - type: web
     name: ai-operations-manager
     runtime: python
+    region: oregon
     plan: starter
     numInstances: 1
     autoDeployTrigger: 'off'
@@ -32,4 +34,7 @@ services:
       - key: PORT
         value: '10000'
       - key: AOM_PUBLIC_ORIGIN
-        sync: false
+        fromService:
+          type: web
+          name: ai-operations-manager
+          envVarKey: RENDER_EXTERNAL_URL
