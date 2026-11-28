@@ -10,7 +10,7 @@ In an exported source package, [package-manifest.json](package-manifest.json) li
 
 | Included material | License |
 | --- | --- |
-| Owned Python code in `aom/`, `scripts/` and `tests/`; owned JSON schemas in `schemas/` | [MIT](LICENSES/MIT.txt) |
+| Owned Python code in `aom/`, `scripts/` and `tests/`; owned JSON schemas in `schemas/`; deployment configurations and workflow YAML | [MIT](LICENSES/MIT.txt) |
 | Owned machine contracts and synthetic machine fixtures in `contracts/` and `corpus/contracts/`; selection JSON, dependency inventory, package manifest and requirements files | [MIT](LICENSES/MIT.txt) |
 | Owned Markdown corpus bodies in `corpus/en/`, including constructed narrative cases | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
 | Owned narrative Markdown fixtures, wherever selected | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |

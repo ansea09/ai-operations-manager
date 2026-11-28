@@ -1,8 +1,7 @@
-"""Local-only website and official MCP SDK adapters over one shared reader.
+"""Website and MCP adapters with explicit local or public ingress profiles.
 
-Neither internal drafts nor source previews establish hosted-service acceptance. This entry point binds
-loopback, rejects foreign Host/Origin values, exposes no administration route,
-and does not log query strings. It is a receiving integration, not a public SLA.
+Public configuration serves only public-profile snapshots and preserves bounded
+request handling. Deployment and measured operating acceptance remain separate.
 """
 from contextlib import asynccontextmanager
 from html import escape
@@ -48,12 +47,13 @@ def _bound_sdk_diagnostics():
                 logger.addFilter(item)
 
 
-def make_mcp(library):
+def make_mcp(library, *, public=False):
     from mcp.server.lowlevel import Server
     import mcp.types as types
     _bound_sdk_diagnostics()
+    mode = 'Public source preview.' if public else 'Local source preview.'
     server = Server('AI Operations Manager', version=__version__,
-                    instructions='English operations library. Internal local preview. Search snippets are not complete methods. Read complete bodies and preserve applicability and evidence limits.')
+                    instructions='English operations library. ' + mode + ' Search snippets are not complete methods. Read complete bodies and preserve applicability and evidence limits.')
     schema = json.loads((Path(__file__).resolve().parents[1] / 'schemas/application-contract.schema.json').read_text())
     definitions = []
     for branch in schema['$defs']['request']['oneOf']:
@@ -73,14 +73,14 @@ def make_mcp(library):
         import anyio
         try:
             result = await anyio.to_thread.run_sync(library.call, {'tool': name, 'arguments': arguments})
-        except AOMError:
+        except Exception:
             return types.CallToolResult(content=[types.TextContent(type='text', text='Unsupported library operation.')], isError=True)
         return types.CallToolResult(content=[types.TextContent(type='text', text=json.dumps(result, ensure_ascii=False))],
                                     structuredContent=result, isError=result['status'] != 'ok')
     return server
 
 
-def create_app(store):
+def create_app(store, *, public=None):
     from mcp.server.streamable_http_manager import StreamableHTTPSessionManager
     from mcp.server.transport_security import TransportSecuritySettings
     from starlette.applications import Starlette
@@ -89,11 +89,16 @@ def create_app(store):
     from starlette.routing import Route
     from starlette.middleware.trustedhost import TrustedHostMiddleware
     import anyio
-    library = Library(Path(store))
-    mcp = make_mcp(library)
+    from .snapshot import PUBLIC_SCOPE
+    from .hosting import PublicHosting, PublicBoundary
+    if public is not None and not isinstance(public, PublicHosting):
+        raise AOMError('invalid_argument', 'Unsupported public hosting configuration.')
+    library = Library(Path(store), required_scope=PUBLIC_SCOPE if public is not None else None,
+                      worker_limit=public.max_concurrent if public is not None else None)
+    mcp = make_mcp(library, public=public is not None)
     manager = StreamableHTTPSessionManager(mcp, stateless=True, json_response=True,
-        security_settings=TransportSecuritySettings(allowed_hosts=['127.0.0.1:*', 'localhost:*', '[::1]:*'],
-            allowed_origins=['http://127.0.0.1:*', 'http://localhost:*', 'http://[::1]:*']))
+        security_settings=TransportSecuritySettings(allowed_hosts=list(public.authorities) if public else ['127.0.0.1:*', 'localhost:*', '[::1]:*'],
+            allowed_origins=[public.origin] if public else ['http://127.0.0.1:*', 'http://localhost:*', 'http://[::1]:*']))
 
     _bound_sdk_diagnostics()
 
@@ -109,7 +114,7 @@ def create_app(store):
     def page(title, content, snapshot='unavailable', status=200):
         body = ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
                 '<title>' + escape(title) + '</title><style>body{max-width:72rem;margin:2rem auto;padding:0 1rem;font:17px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere}input{font:inherit;width:65%}</style>'
-                '<body><nav><a href="/">AI Operations Manager</a> · Internal local preview</nav>'
+                '<body><nav><a href="/">AI Operations Manager</a> · ' + ('Public source preview' if public else 'Local source preview') + ' · <a href="/connect">Connect</a> · <a href="/privacy">Privacy</a></nav>'
                 '<form action="/search"><label>Find a method <input name="q" maxlength="512"></label><button>Search</button></form>'
                 '<p>Edition: <code>' + escape(snapshot) + '</code></p>' + content + '</body></html>')
         return HTMLResponse(body, status_code=status, headers={'Cache-Control': 'no-store', 'X-AOM-Snapshot': snapshot,
@@ -154,12 +159,46 @@ def create_app(store):
         if cursor: content += '<a href="/search?' + escape(urlencode({'q': args['query'], 'cursor': cursor})) + '">Next page</a>'
         return page('Search', content, result['snapshot'])
 
+    async def connect(request):
+        result = await invoke('get_corpus_status', {})
+        if result['status'] != 'ok': return error(result)
+        endpoint = public.origin + '/mcp' if public else str(request.base_url).rstrip('/') + '/mcp'
+        return page('Connect to AI Operations Manager',
+            '<h1>Connect your MCP client</h1><p>Use Streamable HTTP with this endpoint:</p><pre>' + escape(endpoint) + '</pre>'
+            '<p>Authentication: none. The seven tools only read this English methods library. '
+            'Your client sends tool arguments, including search terms, to this service. '
+            'Do not send client records, personal data or secrets.</p>'
+            '<p>Test the connection by asking your client to call <code>get_corpus_status</code> '
+            'and <code>list_publications</code>, then read a complete method. '
+            'The current source preview contains draft methods; it does not establish their field effectiveness.</p>'
+            '<p>The server uses no model API key. Your client model and this hosting service have separate costs.</p>', result['snapshot'])
+
+    async def privacy(request):
+        result = await invoke('get_corpus_status', {})
+        if result['status'] != 'ok': return error(result)
+        return page('Request privacy', '<h1>Request privacy</h1>'
+            '<p>The service receives search text and MCP arguments. Use general terms and constructed examples; '
+            'keep private enterprise records and secrets in your own environment.</p>'
+            '<p>The application does not save search text, request bodies or client IPs. '
+            'Its rate and concurrency controls use aggregate process memory. Diagnostic messages are bounded. '
+            'The hosting provider and reverse proxy can process connection metadata under their own settings and policies.</p>'
+            '<p>No analytics, user account or model provider is required by the application. '
+            'Before making a public instance available, its operator must publish the provider-specific logging, '
+            'retention and contact details. No provider-specific retention promise is made by this software preview.</p>', result['snapshot'])
+
+    async def health(request):
+        result = await invoke('get_corpus_status', {})
+        ready = result['status'] == 'ok'
+        return JSONResponse({'ready': ready}, status_code=200 if ready else 503,
+                            headers={'Cache-Control': 'no-store'})
+
     async def status(request):
         result = await invoke('get_corpus_status', {})
         return JSONResponse(result, status_code=200 if result['status'] == 'ok' else 503, headers={'Cache-Control': 'no-store'})
 
     app = Starlette(routes=[Route('/', home), Route('/publication/{publication}', contents), Route('/unit/{unit}', unit),
-        Route('/search', search), Route('/status', status), Route('/mcp', Transport(), methods=['GET', 'POST', 'DELETE'])], lifespan=lifespan)
+        Route('/search', search), Route('/status', status), Route('/healthz', health),
+        Route('/connect', connect), Route('/privacy', privacy), Route('/mcp', Transport(), methods=['GET', 'POST', 'DELETE'])], lifespan=lifespan)
     app.state.library = library
 
     class LocalBoundary:
@@ -169,7 +208,7 @@ def create_app(store):
                 from urllib.parse import urlsplit
                 headers = dict(scope.get('headers', []))
                 origin = headers.get(b'origin')
-                if origin:
+                if origin and public is None:
                     try:
                         parsed = urlsplit(origin.decode('ascii'))
                         valid = parsed.scheme == 'http' and parsed.hostname in {'localhost', '127.0.0.1', '::1'}
@@ -220,17 +259,27 @@ def create_app(store):
                 await self.inner(scope, replay, send)
             else:
                 await self.inner(scope, receive, send)
-    wrapped = LocalBoundary(TrustedHostMiddleware(app, allowed_hosts=['localhost', '127.0.0.1', '[::1]']))
+    hosts = [public.hostname] if public else ['localhost', '127.0.0.1', '[::1]']
+    wrapped = LocalBoundary(TrustedHostMiddleware(app, allowed_hosts=hosts))
+    if public is not None:
+        wrapped = PublicBoundary(wrapped, public)
     wrapped.state = app.state
     wrapped.router = app.router
     return wrapped
 
 
-def run_http(store, port=8080):
+def run_http(store, port=8080, *, public_origin=None, bind='127.0.0.1'):
     import uvicorn
     if type(port) is not int or not 1 <= port <= 65535:
         raise AOMError('invalid_argument', 'Port is outside the local listening range.')
-    uvicorn.run(create_app(store), host='127.0.0.1', port=port, access_log=False, log_level='warning')
+    from .hosting import PublicHosting
+    if bind not in {'127.0.0.1', '0.0.0.0'} or (bind != '127.0.0.1' and public_origin is None):
+        raise AOMError('invalid_argument', 'A non-loopback bind requires the explicit public profile.')
+    public = PublicHosting(public_origin) if public_origin is not None else None
+    uvicorn.run(create_app(store, public=public), host=bind, port=port, access_log=False,
+                log_level='warning', proxy_headers=False, server_header=False, workers=1,
+                limit_concurrency=32 if public else None, timeout_keep_alive=5,
+                h11_max_incomplete_event_size=16384)
 
 
 async def run_stdio(store):

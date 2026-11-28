@@ -2,12 +2,12 @@
   "schema_version": 1,
   "purpose": "Declared Python dependencies for the source-only preview; recipients install these packages themselves.",
   "recorded_at": "2026-11-27",
-  "package_version": "0.3.0-source-preview",
+  "package_version": "0.4.0-deployment-preview",
   "distribution": "source-only; no vendored third-party packages or interpreter",
   "requirements": [
     {
       "path": "requirements-serving.lock",
-      "sha256": "2b955318a2d4d2473a09d1a3e394f6f093438ffc5f926798ccad05b5b3a857d7"
+      "sha256": "bdadea257004522b4065aa8d28072540a1aeb9c3817e8345d7b4ec5857b2caf5"
     },
     {
       "path": "requirements-authoring.txt",
@@ -212,12 +212,12 @@
     },
     {
       "name": "mcp",
-      "version": "1.26.0",
+      "version": "1.30.0",
       "requirement_file": "requirements-serving.lock",
       "license_expression": "MIT",
-      "exact_version_metadata": "https://pypi.org/pypi/mcp/1.26.0/json",
+      "exact_version_metadata": "https://pypi.org/pypi/mcp/1.30.0/json",
       "upstream_sources": [
-        "https://pypi.org/pypi/mcp/1.26.0/json",
+        "https://pypi.org/pypi/mcp/1.30.0/json",
         "https://modelcontextprotocol.io",
         "https://github.com/modelcontextprotocol/python-sdk",
         "https://github.com/modelcontextprotocol/python-sdk/issues"

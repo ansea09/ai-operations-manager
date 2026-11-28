@@ -1,0 +1,179 @@
+"""Bounded anonymous HTTP ingress for a selected public source profile.
+
+The process-wide limits are local to one ASGI event loop/process. They protect
+resource use without recording client IPs. They are not fair per-user quotas,
+DDoS protection or a hard CPU execution deadline.
+"""
+from dataclasses import dataclass
+import logging
+import math
+import re
+import time
+from urllib.parse import urlsplit
+
+from .common import AOMError
+
+BODY_LIMIT = 65536
+URI_LIMIT = 8192
+HEADER_LIMIT = 16384
+
+
+@dataclass(frozen=True)
+class PublicHosting:
+    origin: str
+    rate_per_second: float = 20.0
+    burst: int = 60
+    max_concurrent: int = 8
+    receive_timeout: float = 10.0
+
+    def __post_init__(self):
+        try:
+            parsed = urlsplit(self.origin)
+            host = parsed.hostname
+            port = parsed.port
+            if (parsed.scheme != 'https' or not host or parsed.username is not None
+                    or parsed.password is not None or parsed.path or parsed.query or parsed.fragment
+                    or not re.fullmatch(r'[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?', host)
+                    or any(not part or len(part) > 63 or part.startswith('-') or part.endswith('-') for part in host.split('.'))
+                    or len(host) > 253 or '*' in self.origin
+                    or self.origin != 'https://' + host + (':' + str(port) if port is not None else '')):
+                raise ValueError()
+            if port is not None and not 1 <= port <= 65535:
+                raise ValueError()
+            for value in (self.rate_per_second, self.receive_timeout):
+                if type(value) not in {int, float} or not math.isfinite(value) or value <= 0:
+                    raise ValueError()
+            if type(self.burst) is not int or not 1 <= self.burst <= 10000:
+                raise ValueError()
+            if type(self.max_concurrent) is not int or not 1 <= self.max_concurrent <= 128:
+                raise ValueError()
+        except (ValueError, TypeError, AttributeError):
+            raise AOMError('invalid_argument', 'Public hosting requires one exact HTTPS origin and positive bounded limits.') from None
+
+    @property
+    def hostname(self):
+        return urlsplit(self.origin).hostname
+
+    @property
+    def authorities(self):
+        parsed = urlsplit(self.origin)
+        port = parsed.port or 443
+        if port == 443:
+            return (self.hostname, self.hostname + ':443')
+        return (self.hostname + ':' + str(port),)
+
+
+class TokenBucket:
+    """Single-event-loop bucket; no client identity or request content is stored."""
+    def __init__(self, rate, burst, clock=time.monotonic):
+        self.rate = rate
+        self.capacity = burst
+        self.tokens = float(burst)
+        self.clock = clock
+        self.last = clock()
+
+    def take(self):
+        now = self.clock()
+        self.tokens = min(self.capacity, self.tokens + max(0, now - self.last) * self.rate)
+        self.last = max(self.last, now)
+        if self.tokens < 1:
+            return False
+        self.tokens -= 1
+        return True
+
+
+class PublicBoundary:
+    def __init__(self, inner, settings):
+        self.inner = inner
+        self.settings = settings
+        self.bucket = TokenBucket(settings.rate_per_second, settings.burst)
+        self.active = 0
+
+    async def __call__(self, scope, receive, send):
+        if scope['type'] != 'http':
+            await self.inner(scope, receive, send)
+            return
+        from starlette.responses import PlainTextResponse
+        import anyio
+
+        async def reject(message, status, retry=False):
+            headers = {'Cache-Control': 'no-store'}
+            if retry:
+                headers['Retry-After'] = '1'
+            await PlainTextResponse(message, status_code=status, headers=headers)(scope, receive, send)
+
+        headers = scope.get('headers', [])
+        if sum(len(k) + len(v) + 4 for k, v in headers) > HEADER_LIMIT:
+            await reject('Request headers exceed the public limit.', 431)
+            return
+        if len(scope.get('raw_path', scope.get('path', '').encode())) + len(scope.get('query_string', b'')) > URI_LIMIT:
+            await reject('Request URI exceeds the public limit.', 414)
+            return
+        host_values = [v for k, v in headers if k.lower() == b'host']
+        origins = [v for k, v in headers if k.lower() == b'origin']
+        lengths = [v for k, v in headers if k.lower() == b'content-length']
+        try:
+            if len(host_values) != 1 or host_values[0].decode('ascii').lower() not in self.settings.authorities:
+                await reject('Host is not allowed.', 400)
+                return
+            if len(origins) > 1 or (origins and origins[0].decode('ascii') != self.settings.origin):
+                await reject('Origin is not allowed.', 403)
+                return
+            if len(lengths) > 1 or (lengths and not re.fullmatch(rb'[0-9]{1,10}', lengths[0])):
+                await reject('Invalid request length.', 400)
+                return
+        except UnicodeError:
+            await reject('Invalid request headers.', 400)
+            return
+        if lengths and int(lengths[0]) > BODY_LIMIT:
+            await reject('Request exceeds the public limit.', 413)
+            return
+        if self.active >= self.settings.max_concurrent:
+            await reject('The public service is busy. Retry later.', 503, True)
+            return
+        if not self.bucket.take():
+            await reject('The public request rate is exceeded. Retry later.', 429, True)
+            return
+        self.active += 1
+        started = False
+        async def bounded_send(message):
+            nonlocal started
+            if message['type'] == 'http.response.start':
+                started = True
+            await send(message)
+        try:
+            parts = []
+            size = 0
+            try:
+                with anyio.fail_after(self.settings.receive_timeout):
+                    while True:
+                        message = await receive()
+                        if message['type'] != 'http.request':
+                            return
+                        raw = message.get('body', b'')
+                        size += len(raw)
+                        if size > BODY_LIMIT:
+                            await reject('Request exceeds the public limit.', 413)
+                            return
+                        parts.append(raw)
+                        if not message.get('more_body', False):
+                            break
+            except TimeoutError:
+                await reject('Request body was not received in time.', 408)
+                return
+            body = b''.join(parts)
+            first = True
+            async def replay():
+                nonlocal first
+                if first:
+                    first = False
+                    return {'type': 'http.request', 'body': body, 'more_body': False}
+                return await receive()
+            await self.inner(scope, replay, bounded_send)
+        except Exception:
+            # Do not let request-derived exception details reach a server logger.
+            logging.getLogger('aom.hosting').warning('Public request failed.')
+            if not started:
+                await reject('The public service could not complete the request.', 503)
+        finally:
+            self.active -= 1

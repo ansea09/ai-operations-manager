@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Anna Lubenchenko
+# Dedicated Caddy instance. Replace aom.example.org in this file AND public.env.
+{
+    # Runtime errors can contain request details. Discard them in this template.
+    # No site-level log directive is enabled, so there is no access log.
+    log {
+        output discard
+    }
+    servers {
+        max_header_size 16KiB
+        timeouts {
+            read_header 5s
+            read_body 10s
+            idle 60s
+        }
+    }
+}
+
+aom.example.org {
+    request_body {
+        max_size 64KiB
+    }
+    # Preserve Host and streaming behavior. The backend accepts only its origin.
+    reverse_proxy 127.0.0.1:8080
+    handle_errors {
+        respond "Service unavailable." {err.status_code}
+    }
+}

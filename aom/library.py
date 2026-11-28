@@ -139,8 +139,12 @@ class Library:
     handle even if promotion or cache eviction occurs meanwhile.
     """
 
-    def __init__(self, store: Path):
+    def __init__(self, store: Path, *, required_scope=None, worker_limit=None):
         self.store = Path(store)
+        self.required_scope = required_scope
+        if worker_limit is not None and (type(worker_limit) is not int or not 1 <= worker_limit <= 128):
+            raise AOMError('invalid_argument', 'Invalid library worker limit.')
+        self._worker_slots = threading.BoundedSemaphore(worker_limit) if worker_limit is not None else None
         self._handles = OrderedDict()
         self._handles_lock = threading.Lock()
 
@@ -195,19 +199,41 @@ class Library:
                 handle.invalid_index_signature = None
 
     def call(self, request: dict) -> dict:
+        if type(request) is not dict or type(request.get("tool")) is not str or request["tool"] not in TOOLS:
+            _invalid("A supported application operation is required.")
+        if self._worker_slots is None:
+            return self._call(request)
+        # This slot belongs to the synchronous worker, not its awaiting request.
+        # Client cancellation must not release capacity while work is still running.
+        if not self._worker_slots.acquire(blocking=False):
+            return {'tool': request['tool'], 'status': 'error', 'snapshot': 'unavailable',
+                    'error': {'code': 'unavailable', 'message': 'The public library is busy. Retry later.'}}
+        try:
+            return self._call(request)
+        finally:
+            self._worker_slots.release()
+
+    def _call(self, request: dict) -> dict:
         # Unknown operations remain outside the known-operation response union.
         if type(request) is not dict or type(request.get("tool")) is not str or request["tool"] not in TOOLS:
             _invalid("A supported application operation is required.")
         tool = request["tool"]
         snapshot = "unavailable"
+        admitted = False
         try:
             _check_request(request)
             snapshot, directory = active_snapshot(self.store)
+            handle = self._handle(snapshot, directory)
+            if self.required_scope is not None and handle.manifest['content_identity']['scope'] != self.required_scope:
+                # Use the same resolved handle for admission and the response.
+                # Never reveal an internal edition's metadata through public ingress.
+                snapshot = 'unavailable'
+                raise AOMError('unavailable', 'The active edition is not admitted to this service.')
+            admitted = True
             policy = serving_policy(self.store, snapshot)
             if not policy["serve"] or (not policy["discover"] and tool in {
                     "list_publications", "get_table_of_contents", "search", "backlinks"}):
                 raise AOMError("unavailable", "The requested library operation is unavailable under the current disposition.")
-            handle = self._handle(snapshot, directory)
             args = request["arguments"]
             if args.get("expected_snapshot", snapshot) != snapshot:
                 raise AOMError("snapshot_mismatch", "The requested snapshot is not active.")
@@ -215,9 +241,13 @@ class Library:
             data = self._dispatch(tool, args, snapshot, directory, handle, position)
             return {"tool": tool, "status": "ok", "snapshot": snapshot, "data": deepcopy(data)}
         except AOMError as exc:
+            if self.required_scope is not None and not admitted:
+                snapshot = "unavailable"
             return {"tool": tool, "status": "error", "snapshot": snapshot,
                     "error": {"code": exc.code, "message": exc.message}}
         except (OSError, ValueError, KeyError, TypeError, sqlite3.Error, UnicodeError):
+            if self.required_scope is not None and not admitted:
+                snapshot = "unavailable"
             return {"tool": tool, "status": "error", "snapshot": snapshot,
                     "error": {"code": "unavailable", "message": "The active library data is unavailable."}}
 

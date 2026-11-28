@@ -2,9 +2,9 @@
 
 The project's MIT and CC BY 4.0 grants cover the selected owned work. Third-party materials retain the notices below and any item-specific notices. A bibliography entry is an acknowledgement of a source, not a claim that the source itself is distributed under the project's license.
 
-## MCP Python SDK 1.26.0
+## MCP Python SDK
 
-The adapters use the official [MCP Python SDK, version 1.26.0](https://github.com/modelcontextprotocol/python-sdk/tree/v1.26.0), distributed under MIT.
+The adapters use the official [MCP Python SDK, version 1.30.0](https://github.com/modelcontextprotocol/python-sdk/tree/v1.30.0), distributed under MIT.
 
 Copyright (c) 2024 Anthropic, PBC
 

@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-11-28T02:57:50.489785+00:00",
+  "purpose": "Known advisory check and compatible SDK update for the deployment preview",
+  "initial_packages_checked": 30,
+  "previous_mcp_pin": "1.26.0",
+  "initial_osv_rows": 11,
+  "unique_advisories": 8,
+  "current_mcp_pin": "1.30.0",
+  "current_exact_version_osv_result": {},
+  "advisories": [
+    {
+      "id": "GHSA-5h93-6whr-6q8j",
+      "aliases": [
+        "CVE-2026-116685"
+      ],
+      "fixed_1x": [
+        "1.30.0"
+      ],
+      "source": "https://github.com/modelcontextprotocol/python-sdk/security/advisories/GHSA-5h93-6whr-6q8j",
+      "feature": "HTTP client cross-origin redirect handling",
+      "configuration_note": "Client redirect behaviour changes: same-origin redirects only; configure the final endpoint directly."
+    },
+    {
+      "id": "GHSA-84m7-p3x7-pcfv",
+      "aliases": [
+        "CVE-2026-59951"
+      ],
+      "fixed_1x": [
+        "1.30.0"
+      ],
+      "source": "https://github.com/modelcontextprotocol/python-sdk/security/advisories/GHSA-84m7-p3x7-pcfv",
+      "feature": "Stateful Streamable HTTP session retention",
+      "configuration_note": "Keep stateless=True. If stateful sessions are introduced, size max_sessions, session_idle_timeout and request-body limits for the host."
+    },
+    {
+      "id": "GHSA-hvrp-rf83-w775",
+      "aliases": [
+        "CVE-2026-52870",
+        "PYSEC-2026-3481"
+      ],
+      "fixed_1x": [
+        "1.27.2"
+      ],
+      "source": "https://github.com/modelcontextprotocol/python-sdk/security/advisories/GHSA-hvrp-rf83-w775",
+      "feature": "Opt-in experimental task handlers",
+      "configuration_note": "Leave experimental tasks disabled unless ownership/isolation is designed and tested."
+    },
+    {
+      "id": "GHSA-jpw9-pfvf-9f58",
+      "aliases": [
+        "CVE-2026-52869",
+        "PYSEC-2026-3482"
+      ],
+      "fixed_1x": [
+        "1.27.2"
+      ],
+      "source": "https://github.com/modelcontextprotocol/python-sdk/security/advisories/GHSA-jpw9-pfvf-9f58",
+      "feature": "Authenticated stateful HTTP sessions",
+      "configuration_note": "If stateful authenticated service is later introduced, preserve authenticated principal binding and supply token subject when users share a client."
+    },
+    {
+      "id": "GHSA-qx49-fqc8-xw99",
+      "aliases": [
+        "CVE-2026-115563"
+      ],
+      "fixed_1x": [
+        "1.30.0"
+      ],
+      "source": "https://github.com/modelcontextprotocol/python-sdk/security/advisories/GHSA-qx49-fqc8-xw99",
+      "feature": "OAuth-enabled SDK clients",
+      "configuration_note": "Upgrade alone is insufficient for some clients: set issuer explicitly for unattended providers and clear or rebind pre-upgrade stored registrations before reuse."
+    },
+    {
+      "id": "GHSA-rwrf-2pqf-9j8j",
+      "aliases": [
+        "CVE-2026-116686"
+      ],
+      "fixed_1x": [
+        "1.30.0"
+      ],
+      "source": "https://github.com/modelcontextprotocol/python-sdk/security/advisories/GHSA-rwrf-2pqf-9j8j",
+      "feature": "SDK clients validating server output schemas with external references",
+      "configuration_note": "The fixed client rejects out-of-document output schema references and does not fetch them; in-document references remain supported."
+    },
+    {
+      "id": "GHSA-vj7q-gjh5-988w",
+      "aliases": [
+        "CVE-2026-59950",
+        "PYSEC-2026-3483"
+      ],
+      "fixed_1x": [
+        "1.28.1"
+      ],
+      "source": "https://github.com/modelcontextprotocol/python-sdk/security/advisories/GHSA-vj7q-gjh5-988w",
+      "feature": "Deprecated WebSocket server transport",
+      "configuration_note": "Do not introduce the deprecated transport. If used on1.x, upgrading alone does not enable protection: pass explicit TransportSecuritySettings."
+    },
+    {
+      "id": "GHSA-w4fh-qvv9-3v23",
+      "aliases": [
+        "CVE-2026-116684"
+      ],
+      "fixed_1x": [
+        "1.30.0"
+      ],
+      "source": "https://github.com/modelcontextprotocol/python-sdk/security/advisories/GHSA-w4fh-qvv9-3v23",
+      "feature": "SDK server bearer-token resource validation",
+      "configuration_note": "If bearer authentication is added, upgrade plus validate_token_resource=True and AccessToken.resource from the validated token audience are required; upgrading alone leaves the new check off."
+    }
+  ],
+  "license": {
+    "url": "https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/v1.30.0/LICENSE",
+    "bytes": 1071,
+    "sha256": "5e13dbbc1d120fc2a03cecde7c91424ae2d7de11b63d58ded2f4431e261ee50d",
+    "matches_existing_notice": true,
+    "instruction": "Preserve the MIT license bytes; update the runtime dependency/version evidence. If notices identify adapted v1.26 example provenance, keep that original provenance distinct from the new runtime pin."
+  },
+  "sources": {
+    "release": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v1.30.0",
+    "security_policy": "https://github.com/modelcontextprotocol/python-sdk/blob/main/SECURITY.md",
+    "pypi": "https://pypi.org/pypi/mcp/1.30.0/json",
+    "advisory_api": "https://api.osv.dev/v1/querybatch"
+  },
+  "limits": [
+    "OSV matches and their absence are bounded to the checked versions and time, not a guarantee of absence of vulnerabilities.",
+    "Optional OAuth client and token-verifier features are unused; enabling them requires the advisory-specific configuration as well as a patched dependency.",
+    "Version pins do not fix wheel hashes or replace review of a deployed platform."
+  ]
+}

@@ -1,0 +1,238 @@
+"""Public ingress tests use synthetic transport requests and local source drafts."""
+from contextlib import asynccontextmanager
+import asyncio
+import importlib.util
+import json
+import logging
+from pathlib import Path
+import tempfile
+import threading
+import unittest
+from unittest.mock import patch
+
+from aom.admission import record_disposition
+from aom.build import build
+from aom.common import AOMError
+from aom.hosting import PublicHosting, PublicBoundary, TokenBucket, HEADER_LIMIT, URI_LIMIT
+from aom.library import Library
+from aom.snapshot import PUBLIC_SCOPE
+from aom.store import activate, active_snapshot
+
+ROOT = Path(__file__).resolve().parents[1]
+SDK = importlib.util.find_spec('mcp') is not None and importlib.util.find_spec('httpx') is not None
+if SDK:
+    import httpx
+    from mcp import ClientSession
+    from mcp.client.streamable_http import streamable_http_client
+    from aom.server import create_app, run_http
+
+
+class HostingSettingsTests(unittest.TestCase):
+    def test_origin_is_exact_https_authority_without_wildcards_or_credentials(self):
+        for origin in ('http://library.example', 'https://*.example', 'https://user@library.example',
+                       'https://library.example/', 'https://library.example?q=1', 'https://library.example#x',
+                       'https://library.example:0', 'https://library.example:65536', 'https://Library.example',
+                       'https://bad..example', 'https://-bad.example', None):
+            with self.subTest(origin=origin), self.assertRaises(AOMError):
+                PublicHosting(origin)
+        self.assertEqual(('library.example', 'library.example:443'), PublicHosting('https://library.example').authorities)
+        self.assertEqual(('library.example:8443',), PublicHosting('https://library.example:8443').authorities)
+
+    def test_limits_cannot_be_nonfinite_unbounded_or_boolean(self):
+        for kwargs in ({'rate_per_second': float('inf')}, {'rate_per_second': True},
+                       {'receive_timeout': 0}, {'burst': 0}, {'max_concurrent': 129}):
+            with self.subTest(kwargs=kwargs), self.assertRaises(AOMError):
+                PublicHosting('https://library.example', **kwargs)
+
+    def test_bucket_has_bounded_burst_and_monotonic_refill(self):
+        clock = [1.0]
+        bucket = TokenBucket(2, 2, lambda: clock[0])
+        self.assertTrue(bucket.take()); self.assertTrue(bucket.take()); self.assertFalse(bucket.take())
+        clock[0] += .5
+        self.assertTrue(bucket.take()); self.assertFalse(bucket.take())
+        clock[0] -= 1
+        self.assertFalse(bucket.take())
+
+
+@unittest.skipUnless(SDK, 'Install serving dependencies to exercise public HTTP.')
+class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
+        self.store = Path(self.temp.name) / 'store'
+        self.public = build(ROOT, ROOT/'selections/public.json', self.store)['snapshot']
+        self.internal = build(ROOT/'examples/i1/s1', Path('selection.json'), self.store)['snapshot']
+        activate(self.store, self.public, None)
+        self.settings = PublicHosting('https://library.example', burst=1000, rate_per_second=1000)
+        self.app = create_app(self.store, public=self.settings)
+
+    def web(self, app=None):
+        return httpx.AsyncClient(transport=httpx.ASGITransport(app=app or self.app), base_url=self.settings.origin)
+
+    @asynccontextmanager
+    async def session(self):
+        async with self.app.router.lifespan_context(self.app):
+            async with self.web() as http:
+                async with streamable_http_client(self.settings.origin+'/mcp', http_client=http) as (read, write, _):
+                    async with ClientSession(read, write) as client:
+                        await client.initialize()
+                        yield client
+
+    async def test_public_client_reads_exact_body_without_authentication(self):
+        selection = json.loads((ROOT/'selections/public.json').read_text())
+        unit = next(x for x in selection['units'] if x['metadata']['id']=='OM.P12')
+        async with self.session() as client:
+            tools = await client.list_tools(); self.assertEqual(7, len(tools.tools))
+            result = (await client.call_tool('read_pattern', {'pattern_id':'OM.P12','expected_snapshot':self.public})).structuredContent
+            self.assertEqual('ok', result['status']); self.assertTrue(result['data']['complete'])
+            self.assertEqual((ROOT/unit['path']).read_bytes(), result['data']['text'].encode())
+        async with self.web() as web:
+            home = await web.get('/'); self.assertIn('Public source preview', home.text)
+            connection = await web.get('/connect'); self.assertIn('https://library.example/mcp', connection.text)
+            self.assertEqual({'ready':True}, (await web.get('/healthz')).json())
+            self.assertEqual(200, (await web.get('/privacy')).status_code)
+
+    async def test_internal_promotion_blocks_all_public_reading_routes_and_tools(self):
+        async with self.session() as client:
+            activate(self.store, self.internal, self.public)
+            result = (await client.call_tool('get_corpus_status', {})).structuredContent
+            self.assertEqual('unavailable', result['error']['code']); self.assertEqual('unavailable', result['snapshot'])
+            self.assertNotIn('FIX.', json.dumps(result))
+            async with self.web() as web:
+                for path in ('/', '/search?q=queue', '/status', '/healthz', '/connect', '/privacy'):
+                    with self.subTest(path=path):
+                        response = await web.get(path); self.assertEqual(503, response.status_code)
+                        self.assertNotIn(self.internal, response.text)
+            activate(self.store, self.public, self.internal, rollback=True)
+            result = (await client.call_tool('get_corpus_status', {})).structuredContent
+            self.assertEqual('ok', result['status'])
+
+    async def test_admission_and_read_use_one_resolved_snapshot(self):
+        library = Library(self.store, required_scope=PUBLIC_SCOPE)
+        original = library._handle
+        def resolving_then_switching(snapshot, directory):
+            handle = original(snapshot, directory)
+            activate(self.store, self.internal, self.public)
+            return handle
+        with patch.object(library, '_handle', side_effect=resolving_then_switching):
+            result = library.call({'tool':'list_publications','arguments':{}})
+        self.assertEqual('ok', result['status']); self.assertEqual(self.public, result['snapshot'])
+        self.assertNotIn('FIX.', json.dumps(result))
+        rejected = library.call({'tool':'list_publications','arguments':{}})
+        self.assertEqual('unavailable', rejected['snapshot']); self.assertEqual('error', rejected['status'])
+
+    async def test_host_origin_duplicates_and_forwarded_values_cannot_bypass_boundary(self):
+        cases = [([('Host','evil.example')],400),
+                 ([('Host','evil.example'),('X-Forwarded-Host','library.example')],400),
+                 ([('Host','library.example'),('Host','evil.example')],400),
+                 ([('Origin','https://evil.example')],403),
+                 ([('Origin','https://library.example/extra')],403),
+                 ([('Origin','https://user@library.example')],403),
+                 ([('Origin','null')],403),
+                 ([('Origin','https://library.example'),('Origin','https://evil.example')],403)]
+        async with self.web() as web:
+            for headers, status in cases:
+                with self.subTest(headers=headers):
+                    self.assertEqual(status, (await web.get('/healthz', headers=headers)).status_code)
+            self.assertEqual(200, (await web.get('/healthz', headers={'Origin':self.settings.origin})).status_code)
+            self.assertEqual(200, (await web.get('/healthz')).status_code)
+
+    async def test_body_header_and_uri_limits_and_admin_absence(self):
+        async with self.web() as web:
+            self.assertEqual(413, (await web.post('/mcp', content=b'x'*65537)).status_code)
+            self.assertEqual(431, (await web.get('/', headers={'X-Large':'x'*HEADER_LIMIT})).status_code)
+            self.assertEqual(414, (await web.get('/search?q='+'x'*URI_LIMIT)).status_code)
+            for path in ('/activate','/rollback','/disposition','/admin'):
+                with self.subTest(path=path):self.assertEqual(404,(await web.post(path,json={})).status_code)
+
+    async def test_global_rate_limit_returns_bounded_retry(self):
+        app = create_app(self.store, public=PublicHosting(self.settings.origin, burst=1, rate_per_second=.001))
+        async with self.web(app) as web:
+            self.assertEqual(200,(await web.get('/healthz')).status_code)
+            response = await web.get('/healthz'); self.assertEqual(429,response.status_code)
+            self.assertEqual('1',response.headers['Retry-After'])
+
+    async def test_slow_body_times_out_and_releases_slot(self):
+        app = create_app(self.store, public=PublicHosting(self.settings.origin, receive_timeout=.01))
+        async def slow():
+            await asyncio.sleep(.05)
+            yield b'{}'
+        async with self.web(app) as web:
+            self.assertEqual(408,(await web.post('/mcp',content=slow())).status_code)
+            self.assertEqual(200,(await web.get('/healthz')).status_code)
+        self.assertEqual(0,app.active)
+
+    async def test_concurrency_rejects_without_queuing_and_releases_slot(self):
+        entered=asyncio.Event(); release=asyncio.Event()
+        async def inner(scope,receive,send):
+            entered.set(); await release.wait()
+            await send({'type':'http.response.start','status':200,'headers':[]})
+            await send({'type':'http.response.body','body':b'ok'})
+        app=PublicBoundary(inner, PublicHosting(self.settings.origin,max_concurrent=1))
+        async with self.web(app) as web:
+            first=asyncio.create_task(web.get('/')); await entered.wait()
+            response=await web.get('/'); self.assertEqual(503,response.status_code)
+            release.set(); self.assertEqual(200,(await first).status_code)
+        self.assertEqual(0,app.active)
+
+    async def test_unexpected_tool_failure_does_not_reflect_or_log_input(self):
+        marker='PRIVATE_FAILURE_MARKER'
+        async with self.session() as client:
+            with patch.object(self.app.state.library,'call',side_effect=RuntimeError(marker)):
+                result=await client.call_tool('get_corpus_status',{})
+            self.assertTrue(result.isError); self.assertNotIn(marker,str(result))
+
+    async def test_worker_capacity_is_released_by_worker_completion(self):
+        library=Library(self.store,required_scope=PUBLIC_SCOPE,worker_limit=1)
+        entered=threading.Event(); release=threading.Event(); outcomes=[]
+        request={'tool':'get_corpus_status','arguments':{}}
+        def work(value):
+            entered.set(); release.wait(2)
+            return {'status':'completed'}
+        with patch.object(library,'_call',side_effect=work):
+            thread=threading.Thread(target=lambda:outcomes.append(library.call(request)))
+            thread.start()
+            try:
+                self.assertTrue(entered.wait(1))
+                busy=library.call(request)
+                self.assertEqual('unavailable',busy['error']['code'])
+                self.assertEqual([],outcomes)
+            finally:
+                release.set(); thread.join(2)
+            self.assertFalse(thread.is_alive())
+            self.assertEqual('completed',library.call(request)['status'])
+
+    async def test_private_operator_notes_are_not_public_status(self):
+        marker='PRIVATE_OPERATOR_NOTE'
+        record_disposition(self.store,self.public,'available',reason=marker,
+                           decision_ref=marker,expected_revision=0)
+        async with self.session() as client:
+            result=(await client.call_tool('get_corpus_status',{})).structuredContent
+            self.assertEqual('ok',result['status']); self.assertNotIn(marker,json.dumps(result))
+            self.assertNotIn('decision_ref',json.dumps(result))
+
+    async def test_unverified_internal_manifest_does_not_disclose_snapshot_identifier(self):
+        activate(self.store,self.internal,self.public)
+        (self.store/'snapshots'/self.internal/'manifest.json').unlink()
+        async with self.web() as web:
+            response=await web.get('/status')
+        self.assertEqual(503,response.status_code); self.assertNotIn(self.internal,response.text)
+        self.assertEqual('unavailable',response.json()['snapshot'])
+
+    async def test_unexpected_http_failure_has_bounded_diagnostics(self):
+        marker='PRIVATE_HTTP_FAILURE'
+        async def failing(scope,receive,send):raise RuntimeError(marker)
+        app=PublicBoundary(failing,self.settings)
+        with self.assertLogs('aom.hosting',level='WARNING') as captured:
+            async with self.web(app) as web:response=await web.get('/')
+        self.assertEqual(503,response.status_code); self.assertNotIn(marker,response.text)
+        self.assertNotIn(marker,str(captured.output)); self.assertTrue(all(r.exc_info is None for r in captured.records))
+
+    async def test_non_loopback_bind_requires_explicit_public_profile(self):
+        with self.assertRaises(AOMError):run_http(self.store,bind='0.0.0.0')
+        with patch('uvicorn.run') as runner:
+            run_http(self.store,public_origin=self.settings.origin,bind='0.0.0.0')
+        kwargs=runner.call_args.kwargs
+        self.assertEqual('0.0.0.0',kwargs['host']); self.assertFalse(kwargs['access_log'])
+        self.assertFalse(kwargs['proxy_headers']); self.assertEqual(32,kwargs['limit_concurrency'])
+
+if __name__=='__main__':unittest.main()

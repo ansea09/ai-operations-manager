@@ -1,12 +1,12 @@
 # AI Operations Manager
 
-**Version 0.3.0 — source preview.** A local, read-only library of operations management methods, with an English corpus, a small HTML reader and Model Context Protocol (MCP) access. It helps a person or an MCP client inspect explanations, assumptions, examples and source references. Normal library operations use no LLM, model API key or enterprise connector.
+**Version 0.4.0 — deployment preview.** An open, read-only library of operations management methods, with an English corpus, a small HTML reader and Model Context Protocol (MCP) access. It helps a person or an MCP client inspect explanations, assumptions, examples and source references. Normal library operations use no LLM, model API key or enterprise connector.
 
-The selected corpus contains **33 draft units and 8 planned units**. Planned units are explicitly unavailable; the software does not invent their missing bodies. The authored methods and constructed examples are material for inspection and development. This preview makes no claim of v1 acceptance, successful LLM evaluation or validated management outcomes, and it does not provide a hosted service.
+The selected corpus contains **33 draft units and 8 planned units**. Planned units are explicitly unavailable; the software does not invent their missing bodies. The authored methods and constructed examples are material for inspection and development. This preview makes no claim of v1 acceptance, successful LLM evaluation or validated management outcomes, and no maintained public endpoint has been announced yet. The source and deployment configurations are available in [the public repository](https://github.com/ansea09/ai-operations-manager).
 
 ## Install and run locally
 
-Use the extracted source-package directory as your working directory. Create the virtual environment and store in sibling directories, as shown below, so generated files remain outside the source package. The build requires the store and source directories not to overlap. The recorded environment is Python 3.13.5 on macOS arm64 with SQLite FTS5 and JSON1. HTTP and stdio use MCP Python SDK 1.26.0 and the exact serving pins; compatibility with every Python version or platform has not been established.
+Clone this repository or extract a reviewed source package, then use that directory as your working directory. Create the virtual environment and store in sibling directories, as shown below, so generated files remain outside the source package. The build requires the store and source directories not to overlap. The recorded environment is Python 3.13.5 on macOS arm64 with SQLite FTS5 and JSON1. HTTP and stdio use MCP Python SDK 1.30.0 and the exact serving pins; compatibility with every Python version or platform has not been established.
 
 ```bash
 python3 -m venv ../aom-preview-venv
@@ -25,7 +25,7 @@ python -B -m aom serve --store ../aom-preview-store --port 8080
 
 Replace `SNAPSHOT_FROM_BUILD` with the actual value; the placeholder is not a valid hash. `none` applies only to the first activation. For a later change, supply the current hash reported by `status`. Building a snapshot never activates it automatically.
 
-Open [the local reader](http://127.0.0.1:8080/). The MCP HTTP endpoint is [http://127.0.0.1:8080/mcp](http://127.0.0.1:8080/mcp), and [http://127.0.0.1:8080/status](http://127.0.0.1:8080/status) reports the application state. The server binds only to `127.0.0.1`. Keep it local: this preview supplies no public-host authentication, rate-limit service or remote deployment configuration. Stop the foreground process with Ctrl-C.
+Open [the local reader](http://127.0.0.1:8080/). The MCP HTTP endpoint is [http://127.0.0.1:8080/mcp](http://127.0.0.1:8080/mcp), and [http://127.0.0.1:8080/status](http://127.0.0.1:8080/status) reports the application state. This command binds only to `127.0.0.1` and uses the local profile. Public hosting requires the separate, explicit configuration below. Stop the foreground process with Ctrl-C.
 
 For an MCP client that launches a stdio process, use the package directory as the working directory and the virtual environment's Python executable:
 
@@ -34,6 +34,16 @@ For an MCP client that launches a stdio process, use the package directory as th
 ```
 
 Configure the same command and arguments in your client with the package root as its working directory. If the client cannot set that directory, use a launcher script that changes into the extracted package root before executing the command. This source preview is imported from that directory, so absolute interpreter and store paths alone do not replace the working-directory requirement. The library exposes read-only discovery, contents, search, full-text and backlink operations. Administration remains a local CLI action. The HTML reader displays escaped canonical Markdown; it does not execute embedded HTML.
+
+## Prepare an internet service
+
+Follow the [deployment guide](docs/deployment.md) for the selected managed Render service; a Linux VPS is documented as a portability fallback. Both use one English library: a website for people, `/connect` for connection information, `/mcp` for Streamable HTTP clients, `/status` for the source edition and `/healthz` for readiness. This arrangement takes the public reading model of [fpf.tools](https://fpf.tools/connect) as a reference; AI Operations Manager is an independent project.
+
+The explicit public profile admits only licensed public-preview snapshots on every reading request. It checks the configured HTTPS authority and browser Origin, limits request size, slow body receipt, concurrent work and aggregate request rate, and exposes no administrative HTTP commands. It does not require OAuth or an API key because all served material is public. Infrastructure administration still requires the operator's normal credentials.
+
+Configure `AOM_PUBLIC_ORIGIN`, an absolute `AOM_STORE` outside the checkout, and the ingress bind described in the guide; then run `python -B scripts/start_public.py`. Startup prepares the bundled public edition. A changed active edition requires `AOM_EXPECTED_CURRENT`; restarting never erases a withdrawal or silently replaces another edition. The service uses one process and a persistent store. Do not place an existing local/internal instance behind a public proxy.
+
+Read the [privacy boundary](docs/privacy.md) before sending queries. Client applications send tool arguments to the server; use public or generalized search terms. The library itself makes no model calls. Hosting, bandwidth and the client's chosen model remain separate costs. The [launch record](docs/launch-readiness.md) distinguishes completed source/implementation checks from the actual host, DNS, TLS and external-client checks still required.
 
 ## Inspect the edition and its sources
 
@@ -51,12 +61,13 @@ The optional authoring parser is needed by source checks, not by normal serving:
 
 ```bash
 python -m pip install -r requirements-authoring.txt
+python -B scripts/check_public_package.py
 python -B scripts/check_relations.py
 python -B scripts/check_engineering_contracts.py
 python -B -m unittest discover -s tests
 ```
 
-Run checks from the package root. A successful run verifies the exercised implementation and corpus contracts; it does not establish the practical effectiveness of a management method. See [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes.
+Run checks from the package root. GitHub Actions repeats the source, contract and runtime checks on Linux. The manifest is an explicit selection: after a reviewed change, update only the intended records and use `python -B scripts/check_public_package.py --refresh`; then verify without `--refresh`. It does not automatically add unselected files. A successful run verifies the exercised implementation and corpus contracts; it does not establish the practical effectiveness of a management method. See [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes.
 
 ## Reuse and dependencies
 

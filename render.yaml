@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Anna Lubenchenko
+# Template only: importing this Blueprint creates a PAID service and disk.
+# Choose the region, actual canonical origin and deployment revision first.
+previews:
+  generation: 'off'
+services:
+  - type: web
+    name: ai-operations-manager
+    runtime: python
+    plan: starter
+    numInstances: 1
+    autoDeployTrigger: 'off'
+    buildCommand: python -m pip install -r requirements-serving.lock
+    startCommand: python -B scripts/start_public.py
+    healthCheckPath: /healthz
+    disk:
+      name: aom-state
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: '3.13.5'
+      - key: PYTHONDONTWRITEBYTECODE
+        value: '1'
+      - key: PYTHONUNBUFFERED
+        value: '1'
+      - key: AOM_STORE
+        value: /var/data/aom-store
+      - key: AOM_BIND
+        value: 0.0.0.0
+      - key: PORT
+        value: '10000'
+      - key: AOM_PUBLIC_ORIGIN
+        sync: false

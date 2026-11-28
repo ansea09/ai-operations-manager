@@ -45,9 +45,13 @@ def main(argv=None):
     restore.add_argument("--destination", type=Path, required=True)
     restore.add_argument("--policy-store", type=Path, required=True)
     for name in ("serve", "stdio"):
-        adapter = commands.add_parser(name, help="Run a local library adapter; HTTP remains loopback only")
+        adapter = commands.add_parser(name, help="Run a library adapter; public HTTP requires explicit configuration")
         adapter.add_argument("--store", type=Path, required=True)
-        if name == "serve": adapter.add_argument("--port", type=int, default=8080)
+        if name == "serve":
+            adapter.add_argument("--port", type=int, default=8080)
+            adapter.add_argument("--public-origin", help="Exact HTTPS site origin; admits only public-profile snapshots")
+            adapter.add_argument("--bind", choices=("127.0.0.1", "0.0.0.0"), default="127.0.0.1",
+                                 help="Use 0.0.0.0 only for private managed ingress with --public-origin")
     args = parser.parse_args(argv)
     try:
         if args.command == "build":
@@ -76,7 +80,7 @@ def main(argv=None):
         elif args.command in {"serve", "stdio"}:
             try:
                 from .server import run_http, run_stdio
-                if args.command == "serve": run_http(args.store, args.port)
+                if args.command == "serve": run_http(args.store, args.port, public_origin=args.public_origin, bind=args.bind)
                 else:
                     import asyncio
                     asyncio.run(run_stdio(args.store))

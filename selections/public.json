@@ -19,11 +19,11 @@
     },
     {
       "path": "LICENSING.md",
-      "sha256": "c6dc3b66db467e46bd49a7aa21777f150757dc51edaa8148fd5dfb1203e6373a"
+      "sha256": "f5cfec7bb5f0589c821f0d31be750a7b9d0e1ed8394543ea74524fb78aba4d37"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "sha256": "05b066765bd1c6e5180d5a88bd9a3b048338503e8272c8238c55f5862e118772"
+      "sha256": "158f50e07fdb90f148625171d4a50a044d1abecb9cf90a8bea25076b2ed61c36"
     },
     {
       "path": "corpus/bibliography.md",
