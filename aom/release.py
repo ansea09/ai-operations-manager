@@ -26,8 +26,10 @@ from .snapshot import verify_snapshot, _json, PUBLIC_SCOPE
 FORMAT = 'aom-local-release-v1'
 RESTORE_FORMAT = 'aom-local-restoration-v1'
 MODULES = frozenset({'__init__', '__main__', 'common', 'constraints', 'profiles',
-                     'snapshot', 'build', 'library', 'store', 'admission', 'release', 'server'})
-REQUIRED_MODULES = MODULES - {'server'}
+                     'snapshot', 'build', 'library', 'search', 'store', 'admission', 'release', 'server'})
+# Older archived runtimes did not have the snippet helper. Include it when
+# packaging new sources without rejecting their valid pre-0.4.1 archives.
+REQUIRED_MODULES = MODULES - {'server', 'search'}
 SCHEMA_PATH = 'app/schemas/application-contract.schema.json'
 LOCK_PATH = 'app/requirements-serving.lock'
 DEFAULT_CONFIGURATION = {'host': '127.0.0.1', 'port': 8080,

@@ -1,0 +1,76 @@
+"""Literal search terms and bounded excerpts of canonical Markdown bodies.
+
+Snippets are discovery aids, not rewritten methods. Full reads keep their
+canonical bytes, including front matter, independent of this presentation.
+"""
+from __future__ import annotations
+
+import re
+import unicodedata
+
+SNIPPET_LIMIT = 240
+_WORDS = re.compile(r"[^\W_]+")
+_FRONT_MATTER = re.compile(r"\A\ufeff?[ \t]*---[ \t]*\r?\n.*?^[ \t]*---[ \t]*(?:\r?\n|\Z)", re.M | re.S)
+
+
+def search_terms(query):
+    """Deduplicate exact literal terms; SQLite retains its own token semantics."""
+    return list(dict.fromkeys(term.lower() for term in _WORDS.findall(query)))
+
+
+def _fold(word):
+    # Used only to locate an excerpt, never to broaden the SQL result set.
+    return "".join(c for c in unicodedata.normalize("NFD", word.casefold())
+                   if not unicodedata.combining(c))
+
+
+def _paragraphs(text):
+    text = _FRONT_MATTER.sub("", text, count=1)
+    lines, preferred = [], False
+    for line in text.splitlines():
+        heading = re.match(r"^\s{0,3}#{1,6}\s+(.+)", line)
+        if not line.strip() or heading or re.match(r"^\s*(```|~~~)", line):
+            if lines:
+                yield " ".join(lines), preferred
+                lines = []
+            if heading:
+                preferred = heading[1].strip().rstrip("#").strip().casefold() in {
+                    "use this when", "when to use", "applicability"}
+        else:
+            lines.append(line.strip())
+    if lines:
+        yield " ".join(lines), preferred
+
+
+def make_snippet(text, terms):
+    """Prefer a matching paragraph; fall back to applicability or first prose.
+
+    Whitespace is collapsed for display. Query terms rank paragraphs by distinct
+    coverage, with applicability as a tie-breaker. No invented summary is added.
+    Only a selected result's already verified canonical body is inspected.
+    """
+    wanted = {_fold(t) for t in terms}
+    best, best_hits, best_score = "", [], (-1, False)
+    for paragraph, preferred in _paragraphs(text):
+        hits = [(match.start(), match.end(), _fold(match[0]))
+                for match in _WORDS.finditer(paragraph) if _fold(match[0]) in wanted]
+        score = (len({hit[2] for hit in hits}), preferred)
+        if score > best_score:
+            best, best_hits, best_score = paragraph, hits, score
+    if len(best) <= SNIPPET_LIMIT:
+        return best
+    # Leave room for both ellipses and retain context before the first match.
+    width = SNIPPET_LIMIT - 2
+    # A match near the paragraph end still needs a useful amount of context.
+    start = min(max(0, (best_hits[0][0] if best_hits else 0) - 60),
+                len(best) - width)
+    if start:
+        boundary = best.find(" ", start, start + 60)
+        if boundary >= 0:
+            start = boundary + 1
+    end = min(len(best), start + width)
+    if end < len(best):
+        boundary = best.rfind(" ", start, end)
+        if boundary > start:
+            end = boundary
+    return ("…" if start else "") + best[start:end] + ("…" if end < len(best) else "")

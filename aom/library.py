@@ -23,6 +23,7 @@ from .admission import serving_policy
 from .common import AOMError, canonical_bytes, sha256_bytes
 from .constraints import IDENTIFIER, TOPIC_LIMIT
 from .snapshot import read_unit, verify_index, verify_snapshot
+from .search import make_snippet, search_terms
 from .store import active_snapshot, cursor_secret
 
 
@@ -37,7 +38,7 @@ CURSOR_LIMIT = 4096
 HANDLE_LIMIT = 2
 # Change this value when result ordering, filtering, or continuation semantics
 # change. Content identity alone cannot bind a cursor to serving-code behavior.
-CURSOR_RULES_VERSION = "aom-read-order-and-cursor-v2"
+CURSOR_RULES_VERSION = "aom-read-order-and-cursor-v3"
 PARAMETERS = {
     "get_corpus_status": (set(), set()),
     "list_publications": ({"cursor", "limit", "expected_snapshot"}, set()),
@@ -357,12 +358,13 @@ class Library:
     def _search(self, directory, units, args, snapshot, position):
         query = args["query"]
         values = []
+        terms = search_terms(query)
+        title_values = []
         if query in units:
             select = "SELECT u.id FROM units AS u WHERE u.id = ?"
             values.append(query)
             ordering = " ORDER BY u.id"
         else:
-            terms = re.findall(r"[^\W_]+", query)
             if not terms:
                 return {"results": [], "next_cursor": None}
             # Never interpret request text as FTS operators, SQL or paths.
@@ -370,7 +372,15 @@ class Library:
             select = ("SELECT u.id FROM search_index JOIN units AS u ON u.id = search_index.id "
                       "WHERE search_index MATCH ?")
             values.append(expression)
-            ordering = " ORDER BY bm25(search_index), u.id"
+            # Keep all matching/ranking in SQLite before paging. Title coverage
+            # makes a method about the request outrank incidental body mentions;
+            # BM25 and ID provide relevance and deterministic tie-breaking.
+            title_values = ['title : "' + term + '"' for term in terms]
+            coverage = " + ".join(
+                "CASE WHEN search_index.rowid IN (SELECT rowid FROM search_index "
+                "WHERE search_index MATCH ?) THEN 1 ELSE 0 END" for _ in terms)
+            ordering = (" ORDER BY (" + coverage + ") DESC, "
+                        "bm25(search_index, 0.0, 12.0, 1.0), u.id")
         if "kind" in args:
             select += " AND u.kind = ?"
             values.append(args["kind"])
@@ -384,7 +394,7 @@ class Library:
             # SQL may still scan/rank matching rows. Only at most limit + 1 IDs
             # cross into Python, and only this page's bodies become snippets.
             ids = [row[0] for row in connection.execute(
-                select + ordering + " LIMIT ? OFFSET ?", (*values, limit + 1, position))]
+                select + ordering + " LIMIT ? OFFSET ?", (*values, *title_values, limit + 1, position))]
         finally:
             connection.close()
         if position and not ids:
@@ -394,6 +404,7 @@ class Library:
             unit = units[uid]
             text = self._text(directory, unit)
             results.append({"id": uid, "kind": unit["kind"], "title": unit["title"],
-                            "snippet": text[:240], "citation": unit["citation"]})
+                            "snippet": make_snippet(text, [] if query in units else terms),
+                            "citation": unit["citation"]})
         return {"results": results, "next_cursor":
                 self._cursor("search", args, snapshot, position + limit) if len(ids) > limit else None}

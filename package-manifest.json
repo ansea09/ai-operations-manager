@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "package_version": "0.4.0-deployment-preview",
+  "package_version": "0.4.1-deployment-preview",
   "files": [
     {
       "path": ".github/workflows/ci.yml",
@@ -24,7 +24,7 @@
       "bytes": 17489,
       "license": "MIT",
       "path": "DEPENDENCIES.json",
-      "sha256": "f871f2b0cc3b5b8f9ef82758b9c52cb59239ba499385eeb93c949bba7eab916d"
+      "sha256": "960691817b578ea8bd1aaec275acdb14db27f78ea461ae86cb14b1d82bee59c0"
     },
     {
       "bytes": 1045,
@@ -57,10 +57,10 @@
       "sha256": "f5cfec7bb5f0589c821f0d31be750a7b9d0e1ed8394543ea74524fb78aba4d37"
     },
     {
-      "bytes": 8844,
+      "bytes": 9010,
       "license": "CC-BY-4.0",
       "path": "README.md",
-      "sha256": "cd632530cae8f08bf026c68e612299ceb5dce9e4959331f9299fb8b0630ce8a8"
+      "sha256": "67bd13099dc124e236e0f09b9c11c9215d81cd4b6b95e2a2115a9308dd5aa934"
     },
     {
       "bytes": 3909,
@@ -72,7 +72,7 @@
       "bytes": 106,
       "license": "MIT",
       "path": "aom/__init__.py",
-      "sha256": "1a07a95eaa211c69e0b8944721c44216fa4a5d400e0a43d1fa4f3a7bdd4b7c39"
+      "sha256": "d10baa8d0406d38644303e379795aded46866ca98315d62bd862156730a80ff1"
     },
     {
       "bytes": 6262,
@@ -111,10 +111,10 @@
       "license": "MIT"
     },
     {
-      "bytes": 21432,
+      "bytes": 22152,
       "license": "MIT",
       "path": "aom/library.py",
-      "sha256": "1313f6bdfd9c7413784595c23ad0685b11e40f9b0e042b72749a673123c61bff"
+      "sha256": "13bb295751c348c42f3785c15f7f4099267534662831a101596f7b553bafc04e"
     },
     {
       "bytes": 6216,
@@ -123,10 +123,16 @@
       "sha256": "604bf402ee4a64e02cf8e0fb6167988aa8bc6bbabcd28e1329d32eb186e37437"
     },
     {
-      "bytes": 23191,
+      "bytes": 23360,
       "license": "MIT",
       "path": "aom/release.py",
-      "sha256": "8aea021b55ef856b8a82124f8f6e944e146f87c99b56e6be736e93a932733533"
+      "sha256": "1226b3f0193a9c5da9a43d79cc4c0cc5c27d470830a02997f937566530f2e20b"
+    },
+    {
+      "path": "aom/search.py",
+      "sha256": "bbf4d43167d55b8572605bcf06f62ce5257ba00c8b88b9934947c5829395e287",
+      "bytes": 3053,
+      "license": "MIT"
     },
     {
       "bytes": 17794,
@@ -406,8 +412,8 @@
     },
     {
       "path": "docs/launch-readiness.md",
-      "sha256": "c6826401058fdc94a28e860e65d6493ac13563957ba9db8136ea5596102c968c",
-      "bytes": 6879,
+      "sha256": "98b7eec18f20edde822484220d728b17305ea31464e81b2071bdec7a4d59cf93",
+      "bytes": 9325,
       "license": "CC-BY-4.0"
     },
     {
@@ -415,6 +421,12 @@
       "sha256": "37e7c2eef8a73a127a0bfd708a2da59a918613c18257239ab172580cf5a68a32",
       "bytes": 2660,
       "license": "CC-BY-4.0"
+    },
+    {
+      "path": "docs/search-relevance-check.json",
+      "sha256": "b59d048f983c9d8e148a362dbeb13c84ed53176c0de90f46f74e5104640a06fd",
+      "bytes": 16210,
+      "license": "MIT"
     },
     {
       "bytes": 201,
@@ -655,7 +667,13 @@
       "license": "MIT",
       "path": "tests/test_relation_contracts.py",
       "sha256": "9d4570d4216b7dd23ee3c74134ca251c5d1160abfe05d75e0227cec0bc1c3b6a"
+    },
+    {
+      "path": "tests/test_search_relevance.py",
+      "sha256": "62e268faf1d380495ab82ac347a404a84926a9782b9151dbfd2eab2b5ed2e573",
+      "bytes": 8671,
+      "license": "MIT"
     }
   ],
-  "content_id": "65e18c3c7a29f83786673b74fef340d805e51c0a6064ea183e528f24e65d4fef"
+  "content_id": "4a1659252aa4ddc2a9d3e679300be85abe7ea3f5c0a8019ac10d59c02f9c0cf4"
 }

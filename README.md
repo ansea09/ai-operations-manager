@@ -1,8 +1,8 @@
 # AI Operations Manager
 
-**Version 0.4.0 — deployment preview.** An open, read-only library of operations management methods, with an English corpus, a small HTML reader and Model Context Protocol (MCP) access. It helps a person or an MCP client inspect explanations, assumptions, examples and source references. Normal library operations use no LLM, model API key or enterprise connector.
+**Version 0.4.1 — deployment preview.** An open, read-only library of operations management methods, with an English corpus, a small HTML reader and Model Context Protocol (MCP) access. It helps a person or an MCP client inspect explanations, assumptions, examples and source references. Normal library operations use no LLM, model API key or enterprise connector.
 
-The selected corpus contains **33 draft units and 8 planned units**. Planned units are explicitly unavailable; the software does not invent their missing bodies. The authored methods and constructed examples are material for inspection and development. This preview makes no claim of v1 acceptance, successful LLM evaluation or validated management outcomes, and no maintained public endpoint has been announced yet. The source and deployment configurations are available in [the public repository](https://github.com/ansea09/ai-operations-manager).
+The selected corpus contains **33 draft units and 8 planned units**. Planned units are explicitly unavailable; the software does not invent their missing bodies. The authored methods and constructed examples are material for inspection and development. This preview makes no claim of v1 acceptance, successful LLM evaluation or validated management outcomes, and the hosted instance remains a preview. Read it at [the public library](https://ai-operations-manager-e6nn.onrender.com/) or use [the MCP connection instructions](https://ai-operations-manager-e6nn.onrender.com/connect). The source and deployment configurations are available in [the public repository](https://github.com/ansea09/ai-operations-manager).
 
 ## Install and run locally
 

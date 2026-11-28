@@ -1,0 +1,576 @@
+{
+  "checked_at": "2026-11-28T16:33:44.385301+00:00",
+  "application_version": "0.4.1",
+  "baseline_commit": "0ba550bfaec839a8ec3419ac95327bd5000886f9",
+  "snapshot": "6a6bc5a61e4a67026cdc78888bf03ba87385e37558620f584a59d49801b81fe9",
+  "cursor_rules_version": "aom-read-order-and-cursor-v3",
+  "kind": "pattern",
+  "query_origin": "Constructed public English terminology; no client records or descriptions.",
+  "scope": "Local discovery regression on the fixed 33-unit public corpus; not a held-out semantic relevance benchmark or a management-method evaluation.",
+  "code_sha256": {
+    "aom/library.py": "13bb295751c348c42f3785c15f7f4099267534662831a101596f7b553bafc04e",
+    "aom/search.py": "bbf4d43167d55b8572605bcf06f62ce5257ba00c8b88b9934947c5829395e287",
+    "tests/test_search_relevance.py": "62e268faf1d380495ab82ac347a404a84926a9782b9151dbfd2eab2b5ed2e573",
+    "aom/release.py": "1226b3f0193a9c5da9a43d79cc4c0cc5c27d470830a02997f937566530f2e20b"
+  },
+  "cases": [
+    {
+      "query": "method selection",
+      "baseline_ids": [
+        "OM.P17",
+        "OM.P13",
+        "OM.P10",
+        "OM.P18",
+        "OM.P04",
+        "OM.P14",
+        "OM.P16",
+        "OM.P06",
+        "OM.P05"
+      ],
+      "result_ids": [
+        "OM.P14",
+        "OM.P17",
+        "OM.P13",
+        "OM.P10",
+        "OM.P18",
+        "OM.P04",
+        "OM.P16",
+        "OM.P06",
+        "OM.P05"
+      ],
+      "same_result_set": true,
+      "first_result_snippet": "Method selection itself costs work. A routine, reversible repair with a known adequate procedure can use a short rationale and its existing acceptance route. Consequential, contested or later-reused decisions need enough retained basis…"
+    },
+    {
+      "query": "task framing",
+      "baseline_ids": [
+        "OM.P13"
+      ],
+      "result_ids": [
+        "OM.P13"
+      ],
+      "same_result_set": true,
+      "first_result_snippet": "…it should change. Later disagreement over purpose, behavior or acceptance can produce discarded work, clarification and repeat checking. This is a possible mechanism, not proof that every return or delay was caused by poor task setting."
+    },
+    {
+      "query": "next step",
+      "baseline_ids": [
+        "OM.P13",
+        "OM.P12",
+        "OM.P16",
+        "OM.P14",
+        "OM.P04",
+        "OM.P17",
+        "OM.P11",
+        "OM.P15"
+      ],
+      "result_ids": [
+        "OM.P14",
+        "OM.P13",
+        "OM.P12",
+        "OM.P16",
+        "OM.P04",
+        "OM.P17",
+        "OM.P11",
+        "OM.P15"
+      ],
+      "same_result_set": true,
+      "first_result_snippet": "…needs, not mandatory lifecycle stages. Distinguish the next work product from the eventual operating benefit. 2. **Inspect a small set of serious approaches.** Read enough of each actual procedure to know its solution conditions, inputs,…"
+    },
+    {
+      "query": "method",
+      "baseline_ids": [
+        "OM.P14",
+        "OM.P04",
+        "OM.P13",
+        "OM.P17",
+        "OM.P10",
+        "OM.P18",
+        "OM.P15",
+        "OM.P07",
+        "OM.P16",
+        "OM.P11",
+        "OM.P19",
+        "OM.P02",
+        "OM.P09",
+        "OM.P12",
+        "OM.P06",
+        "OM.P05",
+        "OM.P03"
+      ],
+      "result_ids": [
+        "OM.P14",
+        "OM.P04",
+        "OM.P13",
+        "OM.P17",
+        "OM.P10",
+        "OM.P18",
+        "OM.P15",
+        "OM.P07",
+        "OM.P16",
+        "OM.P11",
+        "OM.P19",
+        "OM.P02",
+        "OM.P09",
+        "OM.P12",
+        "OM.P06",
+        "OM.P05",
+        "OM.P03"
+      ],
+      "same_result_set": true,
+      "first_result_snippet": "…clear, but “analyze,” “plan,” “implement” or a familiar method name does not tell the performer how to obtain the needed result. The question is which approach is justified now and how to prepare its first useful continuation, including…"
+    },
+    {
+      "query": "work request",
+      "baseline_ids": [
+        "OM.P13",
+        "OM.P12",
+        "OM.P11",
+        "OM.P07",
+        "OM.P14",
+        "OM.P04",
+        "OM.P18",
+        "OM.P19",
+        "OM.P15",
+        "OM.P06",
+        "OM.P09",
+        "OM.P10",
+        "OM.P17",
+        "OM.P02"
+      ],
+      "result_ids": [
+        "OM.P13",
+        "OM.P12",
+        "OM.P11",
+        "OM.P04",
+        "OM.P07",
+        "OM.P14",
+        "OM.P18",
+        "OM.P19",
+        "OM.P15",
+        "OM.P06",
+        "OM.P09",
+        "OM.P10",
+        "OM.P17",
+        "OM.P02"
+      ],
+      "same_result_set": true,
+      "first_result_snippet": "The first useful result is a qualified request: a bounded situation, its supported significance, the result being sought, the recipient or receiving decision, and the uncertainty that matters next. This is not a complete solution design,…"
+    },
+    {
+      "query": "work in progress",
+      "baseline_ids": [
+        "OM.P11"
+      ],
+      "result_ids": [
+        "OM.P11"
+      ],
+      "same_result_set": true,
+      "first_result_snippet": "…a necessary tool or environment changes without appearing in the work account, or useful completed work disappears from a report of product deliveries. The question is which consequential work is missing, what evidence establishes it,…"
+    },
+    {
+      "query": "capacity",
+      "baseline_ids": [
+        "OM.P11",
+        "OM.P05",
+        "OM.P19",
+        "OM.P12",
+        "OM.P09",
+        "OM.P04",
+        "OM.P03",
+        "OM.P15",
+        "OM.P16",
+        "OM.P18",
+        "OM.P17",
+        "OM.P06",
+        "OM.P14",
+        "OM.P07",
+        "OM.P10"
+      ],
+      "result_ids": [
+        "OM.P05",
+        "OM.P11",
+        "OM.P19",
+        "OM.P12",
+        "OM.P09",
+        "OM.P04",
+        "OM.P03",
+        "OM.P15",
+        "OM.P16",
+        "OM.P18",
+        "OM.P17",
+        "OM.P06",
+        "OM.P14",
+        "OM.P07",
+        "OM.P10"
+      ],
+      "same_result_set": true,
+      "first_result_snippet": "…A WIP limit controls the unfinished population inside a defined boundary; it does not create capacity or choose a competent performer. Selecting the next operation inside existing WIP and admitting a new item are separate decisions."
+    },
+    {
+      "query": "handoff",
+      "baseline_ids": [
+        "OM.P12",
+        "OM.P19",
+        "OM.P18",
+        "OM.P14",
+        "OM.P16",
+        "OM.P03",
+        "OM.P11",
+        "OM.P02",
+        "OM.P17",
+        "OM.P05"
+      ],
+      "result_ids": [
+        "OM.P12",
+        "OM.P19",
+        "OM.P18",
+        "OM.P14",
+        "OM.P16",
+        "OM.P03",
+        "OM.P11",
+        "OM.P02",
+        "OM.P17",
+        "OM.P05"
+      ],
+      "same_result_set": true,
+      "first_result_snippet": "The first useful result is a reconciled handoff account and an authorized recovery proposal, or a bounded conclusion that the work was not orphaned. The method can finish by correcting the representation; it need not create a new…"
+    },
+    {
+      "query": "expedite",
+      "baseline_ids": [
+        "OM.P07",
+        "OM.P11",
+        "OM.P06",
+        "OM.P18",
+        "OM.P05"
+      ],
+      "result_ids": [
+        "OM.P07",
+        "OM.P11",
+        "OM.P06",
+        "OM.P18",
+        "OM.P05"
+      ],
+      "same_result_set": true,
+      "first_result_snippet": "An incident lead, queue owner or service owner must decide whether an urgent request should take precedence, what can actually start and what existing work will lose its window. Return an immediate authorized response or a bounded…"
+    },
+    {
+      "query": "commitment",
+      "baseline_ids": [
+        "OM.P07",
+        "OM.P19",
+        "OM.P13",
+        "OM.P12",
+        "OM.P05",
+        "OM.P06",
+        "OM.P04",
+        "OM.P09",
+        "OM.P03",
+        "OM.P11",
+        "OM.P15",
+        "OM.P02",
+        "OM.P18",
+        "OM.P14"
+      ],
+      "result_ids": [
+        "OM.P07",
+        "OM.P19",
+        "OM.P13",
+        "OM.P12",
+        "OM.P05",
+        "OM.P06",
+        "OM.P04",
+        "OM.P09",
+        "OM.P03",
+        "OM.P11",
+        "OM.P15",
+        "OM.P02",
+        "OM.P18",
+        "OM.P14"
+      ],
+      "same_result_set": true,
+      "first_result_snippet": "…request should take precedence, what can actually start and what existing work will lose its window. Return an immediate authorized response or a bounded admission recommendation, with displacement, recovery and commitment consequences."
+    },
+    {
+      "query": "practice change",
+      "baseline_ids": [
+        "OM.P17",
+        "OM.P10",
+        "OM.P11",
+        "OM.P14",
+        "OM.P16",
+        "OM.P15",
+        "OM.P18"
+      ],
+      "result_ids": [
+        "OM.P10",
+        "OM.P17",
+        "OM.P11",
+        "OM.P14",
+        "OM.P16",
+        "OM.P15",
+        "OM.P18"
+      ],
+      "same_result_set": true,
+      "first_result_snippet": "A favorable result can follow the changed practice, a different workload, added coaching, more available QA time or selective reporting. An unchanged result can hide effects that the observation window or measurement could not detect.…"
+    },
+    {
+      "query": "risk",
+      "baseline_ids": [
+        "OM.P06",
+        "OM.P12",
+        "OM.P19",
+        "OM.P18",
+        "OM.P07",
+        "OM.P13",
+        "OM.P04",
+        "OM.P14",
+        "OM.P05"
+      ],
+      "result_ids": [
+        "OM.P06",
+        "OM.P12",
+        "OM.P19",
+        "OM.P18",
+        "OM.P07",
+        "OM.P13",
+        "OM.P04",
+        "OM.P14",
+        "OM.P05"
+      ],
+      "same_result_set": true,
+      "first_result_snippet": "…the requested claim exceeds the simple method below. - The authority for scope, resource and promise changes, affected obligations and the applicable risk/service requirement. Do not choose a risk tolerance on the recipient's behalf."
+    },
+    {
+      "query": "queue",
+      "baseline_ids": [
+        "OM.P12",
+        "OM.P03",
+        "OM.P05",
+        "OM.P07",
+        "OM.P18",
+        "OM.P19",
+        "OM.P04",
+        "OM.P11",
+        "OM.P15"
+      ],
+      "result_ids": [
+        "OM.P12",
+        "OM.P03",
+        "OM.P05",
+        "OM.P07",
+        "OM.P18",
+        "OM.P19",
+        "OM.P04",
+        "OM.P11",
+        "OM.P15"
+      ],
+      "same_result_set": true,
+      "first_result_snippet": "…action can remain unclaimed. Local completion and sending a message may make this gap less visible. Work then waits without the control that an owned queue would provide, even when a capable resource could perform the next action."
+    },
+    {
+      "query": "feedback",
+      "baseline_ids": [
+        "OM.P16",
+        "OM.P04",
+        "OM.P17",
+        "OM.P14"
+      ],
+      "result_ids": [
+        "OM.P16",
+        "OM.P04",
+        "OM.P17",
+        "OM.P14"
+      ],
+      "same_result_set": true,
+      "first_result_snippet": "…and an identified episode or available evidence. - Expected output, applicable acceptance or professional criteria, and relevant limits on observation/access. - Available effort for inquiry and for responding to any feedback it creates."
+    },
+    {
+      "query": "receiving use",
+      "baseline_ids": [
+        "OM.P16",
+        "OM.P17",
+        "OM.P14",
+        "OM.P04",
+        "OM.P11",
+        "OM.P15",
+        "OM.P13",
+        "OM.P12",
+        "OM.P10",
+        "OM.P02",
+        "OM.P19",
+        "OM.P18",
+        "OM.P09",
+        "OM.P05",
+        "OM.P03",
+        "OM.P06",
+        "OM.P07"
+      ],
+      "result_ids": [
+        "OM.P16",
+        "OM.P17",
+        "OM.P14",
+        "OM.P04",
+        "OM.P11",
+        "OM.P15",
+        "OM.P13",
+        "OM.P12",
+        "OM.P10",
+        "OM.P02",
+        "OM.P19",
+        "OM.P18",
+        "OM.P09",
+        "OM.P05",
+        "OM.P03",
+        "OM.P06",
+        "OM.P07"
+      ],
+      "same_result_set": true,
+      "first_result_snippet": "The first useful result is an account of one consequential receiving episode: which product/version was available, what the recipient tried to do, what they actually did, what changed along the way and what result is supported. Use…"
+    }
+  ],
+  "canonical_reads": [
+    {
+      "id": "OM.C01",
+      "sha256": "21eb91aa6fb6e08dc7c766a6f911d829e7c3af6865f12040be4c9b7ef9a7019b"
+    },
+    {
+      "id": "OM.C02",
+      "sha256": "e38d94042c505f4cc0dbf93a92484c77596ea68f8e6cec304f62a6588a5176f1"
+    },
+    {
+      "id": "OM.C03",
+      "sha256": "7a4d55a76b83c4d7f8446ceb4103cabb5e9e46d34a3842d6fb2abb6ce0aa0f9e"
+    },
+    {
+      "id": "OM.G01",
+      "sha256": "f7d80ba91a4d6e29febe6c27e0237fe3fa9c926fde3a8323c0e8405d81b5cf93"
+    },
+    {
+      "id": "OM.G02",
+      "sha256": "aad3650a32d8891df08613c98d8c69071bbb07c043050013378a1c7dcb096362"
+    },
+    {
+      "id": "OM.G03",
+      "sha256": "25787801e173c4b91dc76d90441ff820eb7b7838b857d7342b0014445df97fa7"
+    },
+    {
+      "id": "OM.G04",
+      "sha256": "49fc564facb30805be1ce7e3b0060bc3afb6adad84047403566c7536e438170e"
+    },
+    {
+      "id": "OM.M03",
+      "sha256": "f89d691a33f4c7d23f19d84dee3277f9cf79ee52c9e14a6f8928dd605da0ee79"
+    },
+    {
+      "id": "OM.M05",
+      "sha256": "e6415e10d2d5c049bdbfd6011dfe1e13e67091fdbe9d007e4a1f3a122f19519e"
+    },
+    {
+      "id": "OM.M09",
+      "sha256": "decd5d62b66c24085561e75827875054961be1472d6e19711ca9a58c8fc8152f"
+    },
+    {
+      "id": "OM.M10",
+      "sha256": "a1e1998f04b44d30ea81098c8dd112e97169f8d9b6b435feb2c9740a8e555840"
+    },
+    {
+      "id": "OM.M11",
+      "sha256": "50463e0fb12a30fc07ddb88836b1404f268b357341a74506effffb50130b4ae3"
+    },
+    {
+      "id": "OM.M12",
+      "sha256": "974bb7d2b9f92fd74ca0ef40c3563c976135f7f1910d0691e7822d8d26e9ee3f"
+    },
+    {
+      "id": "OM.M13",
+      "sha256": "126fbd5ff6b9fc583e6ae2a7bb4bc2193d1188bdc49a827dd6ca37c554952239"
+    },
+    {
+      "id": "OM.P02",
+      "sha256": "df3e0456c4bb9393d75a9a81853f16e8671fb0b85c75a6d6bd03080a613166d7"
+    },
+    {
+      "id": "OM.P03",
+      "sha256": "f3a108945a7305a924885f078166d06bd46983f05ef9f44067df97794a6791e2"
+    },
+    {
+      "id": "OM.P04",
+      "sha256": "48a8a4026d95561e1c927f01e4873c19d45a6578e1cb3aab25dba97a4de72613"
+    },
+    {
+      "id": "OM.P05",
+      "sha256": "51158d939b7fa44eefb622bc5ee88694ac1a0085422d013541d08174cfe9692f"
+    },
+    {
+      "id": "OM.P06",
+      "sha256": "40e1f70a82f0a86016ef8875c9e75c29e24da61464f9a04ed1b834eccd970d26"
+    },
+    {
+      "id": "OM.P07",
+      "sha256": "04da721cad41fb69688dbcd10303e73b27996f3c0f5e43170370aa9839102980"
+    },
+    {
+      "id": "OM.P09",
+      "sha256": "a14a838adc414d4fe3c3265b2a7fd4221df3158f61b97a83531b87c644e84af2"
+    },
+    {
+      "id": "OM.P10",
+      "sha256": "0c1b8531635c8f6ec3355e6c43111122af142e346ab20c3099e90cd8f0aa3f6b"
+    },
+    {
+      "id": "OM.P11",
+      "sha256": "d9788a4f2a09ec37b5f4b4cd01b48e29a4f6ce025e949488c8730d3ba1881d77"
+    },
+    {
+      "id": "OM.P12",
+      "sha256": "9eaa14fd49592cbabb272b0f679de22f5a269e99de8f42967b25b9204d34a7a9"
+    },
+    {
+      "id": "OM.P13",
+      "sha256": "677932323fde95c2c2eecc9ec819ef0e2bc4e3678eba64c4d8ec0b0373f60299"
+    },
+    {
+      "id": "OM.P14",
+      "sha256": "bbe351633a4fc0d8ad60684ba7a1e4462aa9e19a607bc793dcca3b00c90e689f"
+    },
+    {
+      "id": "OM.P15",
+      "sha256": "9387a8581d17aa230b66ae41449ebe6644f6cb55cc45a5b8e7038486e7c1fa1d"
+    },
+    {
+      "id": "OM.P16",
+      "sha256": "0a71bfae6a8eeac6a57b6f6b508e5c4d8b6d97864153605bdb875567fe16316c"
+    },
+    {
+      "id": "OM.P17",
+      "sha256": "b47a640fe8a6c830a0095061f78aac5e9fdd739421ad7f8a09ce618f55f5b527"
+    },
+    {
+      "id": "OM.P18",
+      "sha256": "35d3745c164b5d7e6af7b869b55f0e51f78cb9b6d3459ac25fcf089a491b189d"
+    },
+    {
+      "id": "OM.P19",
+      "sha256": "e0c9f77c030f34cc5e1989a0475a96c6366f7df83e541879f15e409e0e309e95"
+    },
+    {
+      "id": "OM.T01",
+      "sha256": "6d3c1c8c6432131ec8619ecb548afd9264ee9f155ba50d21bd5a8eb439e805c4"
+    },
+    {
+      "id": "OM.T02",
+      "sha256": "c4968a62c2bee80e66b30a1e0bb0436dc639f7fbee261f259fa24b579a2ba37f"
+    }
+  ],
+  "validation": {
+    "full_suite": {
+      "tests": 198,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "runtime": "Python 3.13.5 / macOS arm64"
+    }
+  }
+}

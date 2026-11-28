@@ -1,0 +1,165 @@
+"""Search behavior: public discovery tasks and independent constructed texts."""
+from copy import deepcopy
+import json
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from aom.build import build
+from aom.library import Library
+from aom.search import make_snippet
+from aom.store import activate
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class SearchRelevanceTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.temp.cleanup)
+        source = Path(cls.temp.name) / "source"
+        shutil.copytree(ROOT / "examples/i1/s1", source)
+        selection = json.loads((source / "selection.json").read_text())
+        prototype = selection["units"][0]
+        examples = {
+            "FIX.TITLE": ("Choose an approach", "Use this approach to investigate a rareterm."),
+            "FIX.BODY": ("Maintenance notes", "approach rareterm " * 40),
+            "FIX.BOTH": ("Repair widget safely", "Repair a widget following the agreed procedure."),
+            "FIX.ONE": ("Repair notes", "repair widget " * 40),
+            "FIX.ACCENT": ("Café operations", "Inspect the service under the agreed conditions."),
+            "FIX.ISTANBUL": ("Istanbul operations", "Inspect the service under the agreed conditions."),
+            "FIX.TIEA": ("Identical title", "An identical tieword example."),
+            "FIX.TIEB": ("Identical title", "An identical tieword example."),
+        }
+        for uid, (title, body) in examples.items():
+            unit = deepcopy(prototype)
+            unit["path"] = "corpus/en/" + uid + ".md"
+            unit["metadata"].update(id=uid, title=title, kind="pattern", relations=[])
+            (source / unit["path"]).write_text(body)
+            selection["units"].append(unit)
+        (source / "selection.json").write_text(json.dumps(selection))
+        cls.store = Path(cls.temp.name) / "store"
+        cls.manifest = build(source, Path("selection.json"), cls.store)
+        activate(cls.store, cls.manifest["snapshot"], None)
+        cls.library = Library(cls.store)
+
+    def search(self, query, **extra):
+        response = self.library.call({"tool": "search", "arguments": {"query": query, **extra}})
+        self.assertEqual("ok", response["status"], response)
+        return response["data"]
+
+    def ids(self, query, **extra):
+        return [r["id"] for r in self.search(query, **extra)["results"]]
+
+    def test_title_relevance_outweighs_repeated_incidental_body_mentions(self):
+        self.assertEqual(["FIX.TITLE", "FIX.BODY"], self.ids("approach rareterm"))
+
+    def test_more_distinct_title_matches_rank_first(self):
+        self.assertEqual(["FIX.BOTH", "FIX.ONE"], self.ids("repair widget"))
+
+    def test_repeated_case_variants_do_not_change_ranking(self):
+        self.assertEqual(self.ids("approach rareterm"), self.ids("APPROACH approach rareterm APPROACH"))
+
+    def test_sqlite_token_boundaries_and_diacritics_are_preserved(self):
+        self.assertEqual(["FIX.ACCENT"], self.ids("CAFE service"))
+        for query in ("Istanbul service", "İstanbul service"):
+            self.assertEqual(["FIX.ISTANBUL"], self.ids(query))
+        self.assertEqual([], self.ids("approaches rareterm"))
+        self.assertEqual([], self.ids("approach OR unmatchablezzzzword"))
+
+    def test_ties_remain_deterministic_across_pages(self):
+        first = self.search("tieword", limit=1)
+        second = self.search("tieword", limit=3, cursor=first["next_cursor"])
+        self.assertEqual(["FIX.TIEA", "FIX.TIEB"], [r["id"] for r in first["results"] + second["results"]])
+
+    def test_pre_change_cursor_cannot_continue_new_order(self):
+        with patch("aom.library.CURSOR_RULES_VERSION", "aom-read-order-and-cursor-v2"):
+            cursor = self.search("approach rareterm", limit=1)["next_cursor"]
+        result = self.library.call({"tool": "search", "arguments": {"query": "approach rareterm", "cursor": cursor}})
+        self.assertEqual("invalid_argument", result["error"]["code"])
+
+
+class SnippetTests(unittest.TestCase):
+    TEXT = ("---\nid: FIX.P01\nkeyword: metadataonly\nlicense: CC-BY-4.0\n---\n\n"
+            "# A method title\n\nThis is an authored draft.\n\n"
+            "## Use this when\n\nA receiver needs a usable result before proceeding.\n\n"
+            "## Procedure\n\nCheck the queue and preserve the receiver's acceptance condition.\n")
+
+    def test_query_selects_body_context_instead_of_yaml(self):
+        self.assertEqual("Check the queue and preserve the receiver's acceptance condition.",
+                         make_snippet(self.TEXT, ["queue"]))
+
+    def test_exact_id_or_metadata_only_hit_uses_applicability(self):
+        for terms in ([], ["metadataonly"]):
+            self.assertEqual("A receiver needs a usable result before proceeding.", make_snippet(self.TEXT, terms))
+
+    def test_late_match_has_context_and_is_bounded(self):
+        text = "# Example\n\n" + "Earlier context. " * 80 + "Inspect the bottleneck before acting. " + "Later context. " * 30
+        snippet = make_snippet(text, ["bottleneck"])
+        self.assertIn("bottleneck", snippet)
+        self.assertLessEqual(len(snippet), 240)
+        self.assertTrue(snippet.startswith("…"))
+        self.assertTrue(snippet.endswith("…"))
+
+    def test_final_word_match_keeps_context_instead_of_a_short_tail(self):
+        text = "Earlier context. " * 40 + "Inspect the bottleneck."
+        snippet = make_snippet(text, ["bottleneck"])
+        self.assertIn("Inspect the bottleneck.", snippet)
+        self.assertGreater(len(snippet), 180)
+        self.assertLessEqual(len(snippet), 240)
+        self.assertTrue(snippet.startswith("…"))
+        self.assertFalse(snippet.endswith("…"))
+
+    def test_case_and_diacritics_locate_original_text(self):
+        text = "# Example\n\nOpening statement.\n\nThe Café supplies a usable service."
+        self.assertEqual("The Café supplies a usable service.", make_snippet(text, ["cafe"]))
+
+    def test_plain_text_and_windows_frontmatter_are_supported(self):
+        self.assertEqual("Short plain text.", make_snippet("Short plain text.", []))
+        self.assertNotIn("metadataonly", make_snippet(self.TEXT.replace("\n", "\r\n"), ["metadataonly"]))
+        spaced = self.TEXT.replace("---\n", "  --- \n")
+        self.assertEqual("A receiver needs a usable result before proceeding.", make_snippet(spaced, ["metadataonly"]))
+
+
+class PublicSearchDiscoveryTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.temp.cleanup)
+        store = Path(cls.temp.name) / "store"
+        cls.manifest = build(ROOT, Path("selections/public.json"), store)
+        activate(store, cls.manifest["snapshot"], None)
+        cls.library = Library(store)
+
+    def test_named_discovery_tasks_retrieve_the_intended_entry_first(self):
+        cases = {"method selection": "OM.P14", "next step": "OM.P14",
+                 "task framing": "OM.P13", "work request": "OM.P13",
+                 "capacity": "OM.P05", "practice change": "OM.P10",
+                 "handoff": "OM.P12", "expedite": "OM.P07"}
+        for query, expected in cases.items():
+            with self.subTest(query=query):
+                response = self.library.call({"tool": "search", "arguments": {"query": query, "kind": "pattern", "limit": 5}})
+                self.assertEqual("ok", response["status"], response)
+                results = response["data"]["results"]
+                self.assertEqual(expected, results[0]["id"])
+                for row in results:
+                    self.assertTrue(row["snippet"])
+                    self.assertLessEqual(len(row["snippet"]), 240)
+                    self.assertFalse(row["snippet"].startswith("---"))
+                    self.assertNotIn("license: CC-BY-4.0", row["snippet"])
+
+    def test_exact_id_snippet_preserves_independent_complete_read(self):
+        snapshot = self.manifest["snapshot"]
+        result = self.library.call({"tool": "search", "arguments": {"query": "OM.P14"}})["data"]["results"][0]
+        full = self.library.call({"tool": "read_pattern", "arguments": {"pattern_id": "OM.P14", "expected_snapshot": snapshot}})["data"]
+        self.assertTrue(result["snippet"].startswith("The purpose is sufficiently clear"))
+        self.assertTrue(full["complete"])
+        self.assertTrue(full["text"].startswith("---\n"))
+        self.assertEqual((ROOT / "corpus/en/patterns/OM.P14-select-a-method-and-prepare-the-next-step.md").read_bytes(), full["text"].encode())
+
+
+if __name__ == "__main__":
+    unittest.main()
