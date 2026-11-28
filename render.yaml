@@ -2,7 +2,7 @@
 # Copyright (c) 2026 Anna Lubenchenko
 # Template only: importing this Blueprint creates a PAID service and disk.
 # Selected: Oregon, smallest paid plan, one 1 GB disk.
-# First launch uses this service's assigned onrender.com HTTPS origin.
+# The custom domain and assigned onrender.com address serve the same library.
 previews:
   generation: 'off'
 services:
@@ -13,6 +13,9 @@ services:
     plan: starter
     numInstances: 1
     autoDeployTrigger: 'off'
+    renderSubdomainPolicy: enabled
+    domains:
+      - operationsmanagement.tools
     buildCommand: python -m pip install -r requirements-serving.lock
     startCommand: python -B scripts/start_public.py
     healthCheckPath: /healthz
@@ -34,6 +37,10 @@ services:
       - key: PORT
         value: '10000'
       - key: AOM_PUBLIC_ORIGIN
+        value: https://operationsmanagement.tools
+      - key: AOM_ADDITIONAL_ORIGINS
+        value: https://www.operationsmanagement.tools
+      - key: AOM_RENDER_ORIGIN
         fromService:
           type: web
           name: ai-operations-manager

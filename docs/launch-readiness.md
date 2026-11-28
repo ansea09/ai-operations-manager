@@ -1,6 +1,6 @@
 # Public source and deployment readiness
 
-Version 0.5.0 candidate and earlier hosted deployment history · 28 November 2026.
+Version 0.5.1 custom-domain candidate and earlier hosted deployment history · 29 November 2026.
 
 The [hosted preview](https://ai-operations-manager-e6nn.onrender.com/) runs on Render in Oregon, with one Starter instance and a 1 GB persistent disk. Its [MCP endpoint](https://ai-operations-manager-e6nn.onrender.com/mcp) serves the English library without authentication. The initial deployment used public commit `0ba550bfaec839a8ec3419ac95327bd5000886f9`; the checks below distinguish historical deployed revisions, the current source candidate and remaining operating checks.
 
@@ -21,7 +21,7 @@ The import ZIP SHA-256 was `6f992c130c5a80ea9edb5355c2e7fd951cd9a9d374d7145eece1
 | Local implementation checks | 209 tests passed with no skips on Python 3.13.5/macOS arm64, using MCP SDK 1.30.0 and the declared serving/authoring pins. This is implementation and transport evidence, not practitioner acceptance. |
 | SDK advisory repair | The 1.26.0 advisory results were mapped to eight unique reports and the compatible 1.30.0 pin was installed and tested. Its exact OSV query returned no matches at the recorded check. [Detailed dependency record](dependency-review.json). |
 | Public package checks | Explicit path/hash/license list, local-link and generic credential/path checks, exact source-tree verification. Refresh updates only declared records; it does not admit new files by directory discovery. |
-| Render configuration | Blueprint validated against the official Render JSON Schema. Oregon, one smallest paid instance, persistent 1 GB disk and manual deployments. `AOM_PUBLIC_ORIGIN` references the same service's `RENDER_EXTERNAL_URL`; no manual hostname input is required. The existing service has this configuration; automatic code deployment and Blueprint auto-sync are off. |
+| Render configuration | Oregon, one smallest paid instance, persistent 1 GB disk and manual deployments. The 0.5.1 Blueprint declares the custom origin and derives its Render alias from the same service's `RENDER_EXTERNAL_URL`, with `renderSubdomainPolicy: enabled`. Actual deployment checks are recorded separately below. Automatic code deployment and Blueprint auto-sync are off. |
 | Linux verification | [GitHub Actions](https://github.com/ansea09/ai-operations-manager/actions/workflows/ci.yml) installs the pins, checks the public package, runs the complete tests and builds/activates all 34 bodies. Inspect the actual result for the candidate Git commit; the workflow's existence is not a claim that a future run has passed. |
 
 The public adapter was also exercised as a real local HTTP process, using the configured public Host and the official SDK. Complete canonical bodies were compared with their selected files. That checks the application boundary; it does not exercise public DNS, Render's ingress, a publicly trusted TLS certificate or an external end-user application.
@@ -76,6 +76,16 @@ Deploy this edition with `AOM_EXPECTED_CURRENT` set to the observed active snaps
 The implementation sends short startup guidance in initialization and the seven tool descriptions. Contextual hints accompany selected MCP responses as separate text content, leaving their structured application results unchanged. Full guidance remains a versioned corpus body, read through `read_section` after obtaining the active snapshot. The HTTP connection page describes the URL-only path and an explicit first-use prompt for clients that do not automatically retrieve the guide. This arrangement preserves the distinction between instructions delivered, instructions read and methods applied correctly.
 
 The candidate requires source/contract tests, complete guide retrieval through both transports, snapshot-change and search-recovery checks, and a recorded assistant session without the Operations Manager skill. Local tests and an author-run model trial must remain identified separately. They do not establish two-client interoperability, an independent A/B/C result or universal model compliance. Record actual candidate results and the deployed revision before marking this increment verified on Render.
+
+## Dual-domain hosting, 0.5.1
+
+The candidate configures `https://operationsmanagement.tools` and preserves `https://ai-operations-manager-e6nn.onrender.com` as an exact additional origin. The same bounded configuration supplies the application and MCP Host/Origin checks and the hostname middleware. It also admits the exact `www` origin for Render health probes; public `www` requests redirect at Render's ingress. `/connect` derives its MCP endpoint from the validated request Host; forwarded headers cannot substitute another origin. Both direct addresses use one process, one store and the same aggregate limits. The Blueprint keeps the Render subdomain enabled and resolves `AOM_RENDER_ORIGIN` from `RENDER_EXTERNAL_URL`.
+
+Local verification passed **219 tests with no skips**. Added checks cover both admitted hosts, complete MCP initialization/tool calls, the address displayed by `/connect`, invalid or unconfigured aliases, forged forwarded headers, default and explicit ports, deduplication and startup/CLI propagation. Source-package, relation and application-contract checks passed. Render's authenticated Blueprint validator returned `valid: true`; validation did not apply the Blueprint or provision another service.
+
+The application changes to 0.5.1; the corpus remains `aom-0.5.0-server-guidance`, snapshot `abc5c37db6256889edecf814a809bcbe3dc326cb9c770f5fb2e3eab049e91802`. A fresh build reproduced this snapshot, so this hosting change requires no edition promotion. Before the change, the hosted service ran 0.5.0 from public commit `3dc074fd7fb8f81a54a77f0010ccd80f6ad0b6a7`.
+
+At candidate preparation on 29 November 2026, the custom domain still resolved to GoDaddy parking addresses. Adding the domain in Render and passing local tests do not establish public availability. DNS verification, a trusted TLS certificate and real HTTPS/MCP checks on both addresses remain the domain-launch conditions. The [deployment guide](deployment.md#connect-the-custom-domain-without-replacing-the-render-address) records the settings and sequence.
 
 ## Remaining operating checks
 

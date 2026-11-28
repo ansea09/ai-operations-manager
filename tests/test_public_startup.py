@@ -52,6 +52,55 @@ class PublicStartupTests(unittest.TestCase):
         self.assertEqual(START.configuration(good)[2:4],('127.0.0.1',8080))
         for changes in ({'AOM_PUBLIC_ORIGIN':''},{'AOM_STORE':'relative'},{'AOM_BIND':'*'},{'PORT':'65536'},{'PORT':'1;bad'},{'AOM_EXPECTED_CURRENT':'bad'}):
             with self.subTest(changes=changes),self.assertRaises((ValueError,AOMError)):START.configuration({**good,**changes})
+    def test_additional_origins_configuration_is_explicit_and_rejects_empty_entries(self):
+        good={'AOM_PUBLIC_ORIGIN':'https://library.example.org','AOM_STORE':str(self.store)}
+        self.assertEqual((), START.configuration(good)[5])
+        self.assertEqual((), START.configuration({**good,'AOM_ADDITIONAL_ORIGINS':''})[5])
+        aliases=' https://alias.example.org, https://library.example.org,https://alias.example.org '
+        self.assertEqual(('https://alias.example.org',), START.configuration({**good,'AOM_ADDITIONAL_ORIGINS':aliases})[5])
+        for aliases in (' ', ',', 'https://alias.example.org,', ',https://alias.example.org',
+                        'https://alias.example.org,,https://second.example.org', 'http://alias.example.org',
+                        'https://*.example.org', 'https://alias.example.org/path'):
+            with self.subTest(aliases=aliases),self.assertRaises(AOMError):
+                START.configuration({**good,'AOM_ADDITIONAL_ORIGINS':aliases})
+    def test_startup_passes_validated_origins_to_http_server(self):
+        env={'AOM_PUBLIC_ORIGIN':'https://library.example.org','AOM_STORE':str(self.store),
+             'AOM_ADDITIONAL_ORIGINS':'https://alias.example.org','AOM_RENDER_ORIGIN':'https://library.onrender.com',
+             'AOM_BIND':'0.0.0.0','PORT':'9090'}
+        with patch.dict(START.os.environ,env,clear=True),patch.object(START,'prepare',return_value='a'*64),\
+             patch('aom.server.run_http') as run,patch('builtins.print'):
+            self.assertEqual(0,START.main())
+        run.assert_called_once_with(self.store,9090,public_origin=env['AOM_PUBLIC_ORIGIN'],
+                                    additional_origins=('https://alias.example.org','https://library.onrender.com'),bind='0.0.0.0')
+    def test_render_origin_is_explicit_single_validated_and_deduplicated(self):
+        good={'AOM_PUBLIC_ORIGIN':'https://operationsmanagement.tools','AOM_STORE':str(self.store),
+              'AOM_ADDITIONAL_ORIGINS':'https://www.operationsmanagement.tools',
+              'AOM_RENDER_ORIGIN':'https://ai-operations-manager-e6nn.onrender.com'}
+        self.assertEqual(('https://www.operationsmanagement.tools','https://ai-operations-manager-e6nn.onrender.com'),
+                         START.configuration(good)[5])
+        for duplicate in (good['AOM_PUBLIC_ORIGIN'],good['AOM_ADDITIONAL_ORIGINS']):
+            with self.subTest(duplicate=duplicate):
+                self.assertEqual(('https://www.operationsmanagement.tools',),
+                                 START.configuration({**good,'AOM_RENDER_ORIGIN':duplicate})[5])
+        for origin in ('http://library.onrender.com','https://*.onrender.com','https://user@library.onrender.com',
+                       'https://library.onrender.com/','https://library.onrender.com?x=1',
+                       'https://library.onrender.com,https://other.onrender.com',
+                       ' https://library.onrender.com','https://library.onrender.com ',None):
+            with self.subTest(origin=origin),self.assertRaises(AOMError):
+                START.configuration({**good,'AOM_RENDER_ORIGIN':origin})
+    def test_render_external_url_is_not_discovered_implicitly(self):
+        env={'AOM_PUBLIC_ORIGIN':'https://library.example.org','AOM_STORE':str(self.store),
+             'RENDER_EXTERNAL_URL':'https://library.onrender.com'}
+        self.assertEqual((),START.configuration(env)[5])
+        self.assertEqual((),START.configuration({**env,'AOM_RENDER_ORIGIN':''})[5])
+    def test_cli_passes_repeatable_additional_origins(self):
+        from aom.__main__ import main
+        with patch('aom.server.run_http') as run:
+            self.assertEqual(0,main(['serve','--store',str(self.store),'--public-origin','https://library.example.org',
+                                     '--additional-origin','https://alias.example.org',
+                                     '--additional-origin','https://second.example.org']))
+        run.assert_called_once_with(self.store,8080,public_origin='https://library.example.org',
+                                    additional_origins=['https://alias.example.org','https://second.example.org'],bind='127.0.0.1')
     def test_source_store_overlap_is_rejected(self):
         with self.assertRaises(AOMError):START.prepare(ROOT,ROOT/'should-not-be-created')
         self.assertFalse((ROOT/'should-not-be-created').exists())

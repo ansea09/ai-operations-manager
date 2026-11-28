@@ -50,6 +50,8 @@ def main(argv=None):
         if name == "serve":
             adapter.add_argument("--port", type=int, default=8080)
             adapter.add_argument("--public-origin", help="Exact HTTPS site origin; admits only public-profile snapshots")
+            adapter.add_argument("--additional-origin", action="append", default=[],
+                                 help="Additional exact HTTPS origin; repeat for each alias (at most eight origins total)")
             adapter.add_argument("--bind", choices=("127.0.0.1", "0.0.0.0"), default="127.0.0.1",
                                  help="Use 0.0.0.0 only for private managed ingress with --public-origin")
     args = parser.parse_args(argv)
@@ -80,7 +82,8 @@ def main(argv=None):
         elif args.command in {"serve", "stdio"}:
             try:
                 from .server import run_http, run_stdio
-                if args.command == "serve": run_http(args.store, args.port, public_origin=args.public_origin, bind=args.bind)
+                if args.command == "serve": run_http(args.store, args.port, public_origin=args.public_origin,
+                                                      additional_origins=args.additional_origin, bind=args.bind)
                 else:
                     import asyncio
                     asyncio.run(run_stdio(args.store))
