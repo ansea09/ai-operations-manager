@@ -151,6 +151,46 @@ class PublicSearchDiscoveryTests(unittest.TestCase):
                     self.assertFalse(row["snippet"].startswith("---"))
                     self.assertNotIn("license: CC-BY-4.0", row["snippet"])
 
+    def test_software_entry_queries_and_bounded_reformulations(self):
+        cases = json.loads((ROOT / "docs/search-entry-cases.json").read_text())
+        for case in cases["positive"]:
+            with self.subTest(query=case["query"]):
+                arguments = {"query": case["query"], "kind": case["kind"], "limit": 5,
+                             "expected_snapshot": self.manifest["snapshot"]}
+                response = self.library.call({"tool": "search", "arguments": arguments})
+                self.assertEqual("ok", response["status"], response)
+                candidates = [r["id"] for r in response["data"]["results"][:case["within_first"]]]
+                if case["expected_candidate"] not in candidates and case.get("reformulation"):
+                    arguments["query"] = case["reformulation"]
+                    response = self.library.call({"tool": "search", "arguments": arguments})
+                    self.assertEqual("ok", response["status"], response)
+                    candidates = [r["id"] for r in response["data"]["results"][:case["within_first"]]]
+                self.assertIn(case["expected_candidate"], candidates)
+
+    def test_entry_guidance_does_not_turn_and_search_into_semantic_expansion(self):
+        cases = json.loads((ROOT / "docs/search-entry-cases.json").read_text())
+        for query in cases["negative"]:
+            with self.subTest(query=query):
+                response = self.library.call({"tool": "search", "arguments": {"query": query, "limit": 5}})
+                self.assertEqual("ok", response["status"], response)
+                self.assertEqual([], response["data"]["results"])
+
+    def test_guide_filter_recovery_and_complete_canonical_text(self):
+        case = json.loads((ROOT / "docs/search-entry-cases.json").read_text())["guide"]
+        response = self.library.call({"tool": "search", "arguments": {"query": case["query"], "kind": "pattern"}})
+        self.assertEqual("ok", response["status"], response)
+        self.assertNotIn(case["expected_candidate"], [r["id"] for r in response["data"]["results"]])
+        response = self.library.call({"tool": "search", "arguments": {"query": case["query"], "kind": case["kind"]}})
+        self.assertEqual(case["expected_candidate"], response["data"]["results"][0]["id"])
+        response = self.library.call({"tool": "read_section", "arguments": {
+            "publication": "AOM.Library", "section": case["expected_candidate"],
+            "expected_snapshot": self.manifest["snapshot"]}})
+        self.assertEqual("ok", response["status"], response)
+        self.assertTrue(response["data"]["complete"])
+        self.assertIsNone(response["data"]["next_offset"])
+        self.assertEqual((ROOT / "corpus/en/overview/compose-patterns-through-receiving-results.md").read_text(),
+                         response["data"]["text"])
+
     def test_exact_id_snippet_preserves_independent_complete_read(self):
         snapshot = self.manifest["snapshot"]
         result = self.library.call({"tool": "search", "arguments": {"query": "OM.P14"}})["data"]["results"][0]
