@@ -35,14 +35,14 @@
       "id": "AOM.Library",
       "language": "en",
       "title": "AI Operations Manager Source Preview",
-      "version": "0.4.2-source-preview"
+      "version": "0.5.0-source-preview"
     }
   ],
   "scope": "authored_public_preview_v1",
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.4.2-search-entry"
+      "revision": "aom-0.5.0-server-guidance"
     }
   ],
   "unavailable_entries": [
@@ -419,6 +419,38 @@
         "validation_refs": []
       },
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
+    },
+    {
+      "expected_body_sha256": "ab6a99891a87150eb27f53a50e7256307e436118eaf9e0bdb603c466e1fe7b1e",
+      "metadata": {
+        "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "draft",
+        "id": "OM.G05",
+        "intended_use": "Use the MCP library to obtain an applicable method and a supported receiving result without installing a separate client skill.",
+        "kind": "guide",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Explains how to retrieve and use conditional navigation guidance while preserving the original operating question.",
+            "relation_type": "explains",
+            "target": "OM.G04"
+          }
+        ],
+        "source_refs": [
+          "https://github.com/ansea09/ai-operations-manager/blob/2bbbd804a4d722656b0a5149eb6681248c3e9989/skills/operations-manager/SKILL.md"
+        ],
+        "title": "Using AI Operations Manager",
+        "topics": [
+          "operations"
+        ],
+        "unit_version": "0.1.0",
+        "validation_refs": []
+      },
+      "path": "corpus/en/overview/using-ai-operations-manager.md"
     },
     {
       "expected_body_sha256": "f89d691a33f4c7d23f19d84dee3277f9cf79ee52c9e14a6f8928dd605da0ee79",

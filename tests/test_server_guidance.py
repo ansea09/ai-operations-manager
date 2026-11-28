@@ -1,0 +1,123 @@
+"""No-skill protocol checks; delivery is distinct from model behavior."""
+from contextlib import asynccontextmanager
+import importlib.util
+import json
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+import unittest
+from aom.admission import record_disposition
+from aom.build import build
+from aom.store import activate
+SDK = importlib.util.find_spec('mcp') is not None and importlib.util.find_spec('httpx') is not None
+if SDK:
+    import httpx
+    from mcp import ClientSession, StdioServerParameters
+    from mcp.client.stdio import stdio_client
+    from mcp.client.streamable_http import streamable_http_client
+    from aom.hosting import PublicHosting
+    from aom.server import create_app
+ROOT = Path(__file__).resolve().parents[1]
+
+@unittest.skipUnless(SDK, 'Install serving dependencies for actual no-skill transport checks.')
+class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name); self.source = self.root/'source'
+        shutil.copytree(ROOT, self.source, ignore=shutil.ignore_patterns('.git','skills','__pycache__'))
+        self.assertFalse((self.source/'skills').exists())
+        self.store = self.root/'store'
+        self.snapshot = build(self.source, Path('selections/public.json'), self.store)['snapshot']
+        activate(self.store, self.snapshot, None)
+        self.origin = 'https://library.example'
+        self.app = create_app(self.store, public=PublicHosting(self.origin, burst=1000, rate_per_second=1000))
+    @asynccontextmanager
+    async def session(self, app=None, origin=None):
+        app = app or self.app; origin = origin or self.origin
+        async with app.router.lifespan_context(app):
+            async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=origin) as http:
+                async with streamable_http_client(origin+'/mcp', http_client=http) as (read,write,_):
+                    async with ClientSession(read,write) as client:
+                        initialized = await client.initialize()
+                        yield client, initialized
+    def args(self):
+        return dict(publication='AOM.Library', section='OM.G05', expected_snapshot=self.snapshot)
+    def data(self, response):
+        self.assertEqual(response.structuredContent, json.loads(response.content[0].text))
+        return response.structuredContent
+    async def test_http_bootstrap_complete_read_without_skills(self):
+        async with self.session() as (client,init):
+            self.assertIn('OM.G05', init.instructions)
+            status = await client.call_tool('get_corpus_status', {})
+            self.assertEqual(self.snapshot, self.data(status)['snapshot'])
+            self.assertIn('Client retrieval guidance', status.content[1].text)
+            response = await client.call_tool('read_section', self.args()); data = self.data(response)['data']
+            self.assertEqual(1,len(response.content))
+            self.assertTrue(data['complete']); self.assertIsNone(data['next_offset'])
+            self.assertEqual((self.source/'corpus/en/overview/using-ai-operations-manager.md').read_bytes(),data['text'].encode())
+            self.assertEqual('not_run',self.data(status)['data']['validation']['status'])
+    async def test_tool_route_when_initialize_instructions_are_ignored(self):
+        async with self.session() as (client,_):
+            discovered = await client.list_tools(); self.assertEqual(7,len(discovered.tools))
+            for tool in discovered.tools:
+                self.assertIn('OM.G05',tool.description); self.assertIn('get_corpus_status',tool.description)
+                self.assertTrue(tool.annotations.readOnlyHint)
+            self.assertEqual('ok',self.data(await client.call_tool('read_section',self.args()))['status'])
+    async def test_empty_search_guidance_and_recovery(self):
+        async with self.session() as (client,_):
+            for query in ('zebrawidget948152','!!!'):
+                response = await client.call_tool('search',dict(query=query,expected_snapshot=self.snapshot))
+                result = self.data(response)
+                self.assertEqual('ok',result['status']); self.assertEqual([],result['data']['results'])
+                self.assertNotIn('guidance',result['data']); self.assertIn('shorter English query',response.content[1].text)
+                self.assertNotIn(query,response.content[1].text)
+            result = await client.call_tool('search',dict(query='work request',kind='pattern',expected_snapshot=self.snapshot))
+            self.assertIn('OM.P13',[x['id'] for x in self.data(result)['data']['results']]); self.assertEqual(1,len(result.content))
+            invalid = await client.call_tool('search',dict(query='work request',kind='invalid'))
+            self.assertTrue(invalid.isError); self.assertEqual(1,len(invalid.content))
+    async def test_partial_guide_reassembles_canonical_text(self):
+        async with self.session() as (client,_):
+            complete = self.data(await client.call_tool('read_section',self.args()))['data']
+            first = self.data(await client.call_tool('read_section',{**self.args(),'limit':173}))['data']
+            self.assertFalse(first['complete'])
+            last = self.data(await client.call_tool('read_section',{**self.args(),'offset':first['next_offset']}))['data']
+            self.assertTrue(last['complete']); self.assertEqual(complete['text'],first['text']+last['text'])
+    async def test_changed_guide_and_rollback(self):
+        from aom.common import sha256_bytes
+        guide = self.source/'corpus/en/overview/using-ai-operations-manager.md'; old = guide.read_bytes()
+        guide.write_bytes(old+b'\nSynthetic changed-edition marker.\n')
+        path = self.source/'selections/public.json'; selection = json.loads(path.read_text())
+        next(u for u in selection['units'] if u['metadata']['id']=='OM.G05')['expected_body_sha256'] = sha256_bytes(guide.read_bytes())
+        path.write_text(json.dumps(selection)); changed = build(self.source,Path('selections/public.json'),self.store)['snapshot']
+        async with self.session() as (client,_):
+            activate(self.store,changed,self.snapshot)
+            stale = await client.call_tool('read_section',self.args())
+            self.assertEqual('snapshot_mismatch',self.data(stale)['error']['code']); self.assertIn('discard the old cursor',stale.content[1].text)
+            current = self.data(await client.call_tool('get_corpus_status',{}))['snapshot']
+            fresh = self.data(await client.call_tool('read_section',{**self.args(),'expected_snapshot':current}))
+            self.assertIn('Synthetic changed-edition marker.',fresh['data']['text'])
+            activate(self.store,self.snapshot,changed,rollback=True)
+            self.assertEqual(old,self.data(await client.call_tool('read_section',self.args()))['data']['text'].encode())
+    async def test_withdrawal_and_public_admission(self):
+        async with self.session() as (client,_):
+            record_disposition(self.store,self.snapshot,'unavailable',reason='Synthetic test.',decision_ref='test:guide',expected_revision=0)
+            response = await client.call_tool('read_section',self.args())
+            self.assertEqual('unavailable',self.data(response)['error']['code']); self.assertIn('not an empty search',response.content[1].text)
+            internal = build(ROOT/'examples/i1/s1',Path('selection.json'),self.store)['snapshot']
+            activate(self.store,internal,self.snapshot)
+            blocked = await client.call_tool('get_corpus_status',{})
+            self.assertEqual('unavailable',self.data(blocked)['snapshot']); self.assertNotIn(internal,str(blocked)); self.assertNotIn('FIX.',str(blocked))
+    async def test_subset_missing_guide_is_explicit(self):
+        store = self.root/'subset'; snapshot = build(ROOT/'examples/i1/s1',Path('selection.json'),store)['snapshot']; activate(store,snapshot,None)
+        async with self.session(create_app(store),'http://localhost:8765') as (client,init):
+            self.assertIn('If this subset lacks the guide',init.instructions)
+            response = await client.call_tool('read_section',{**self.args(),'expected_snapshot':snapshot})
+            self.assertEqual('not_found',self.data(response)['error']['code'])
+            self.assertEqual('ok',self.data(await client.call_tool('read_pattern',dict(pattern_id='FIX.P01',expected_snapshot=snapshot)))['status'])
+    async def test_stdio_without_skill_directory(self):
+        params = StdioServerParameters(command=sys.executable,args=['-B','-m','aom','stdio','--store',str(self.store)],cwd=str(self.source))
+        async with stdio_client(params) as (read,write):
+            async with ClientSession(read,write) as client:
+                self.assertIn('OM.G05',(await client.initialize()).instructions)
+                self.assertTrue(self.data(await client.call_tool('read_section',self.args()))['data']['complete'])

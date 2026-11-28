@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Deploying the public reading service
 
-This guide prepares one public instance of the English operations library: a website, connection instructions and a read-only MCP endpoint. Render is the selected hosting route. The VPS examples remain a portability fallback for an operator who later chooses to maintain Linux. Oregon, the smallest paid instance and a 1 GB disk are selected. Confirm the actual charge and operating owner before provisioning; creating the service and accepting the live deployment are separate steps. The repository contains deployable configuration; it does not prove that a real host, certificate or external MCP client has been tested.
+This guide prepares one public instance of the English operations library: a website, connection instructions and a read-only MCP endpoint. Render is the selected hosting route. The VPS examples remain a portability fallback for an operator who later chooses to maintain Linux. Oregon, the smallest paid instance and a 1 GB disk are selected. Confirm the actual charge and operating owner before provisioning; creating the service and accepting the live deployment are separate steps. The repository contains deployable configuration; inspect the [launch record](launch-readiness.md) for checks actually performed on the hosted preview. Configuration alone does not prove that a new revision or client has been tested.
 
-Use one application process and one persistent store. The corpus remains a source preview with 33 draft bodies and eight planned bodies. Hosting the reader does not complete v1, run the A/B/C evaluation or validate a management method. The [license scope](../LICENSING.md) and [third-party notices](../THIRD_PARTY_NOTICES.md) remain applicable when serving the texts.
+Use one application process and one persistent store. The corpus remains a source preview with 34 draft bodies and eight planned bodies. Hosting the reader does not complete v1, run the A/B/C evaluation or validate a management method. The [license scope](../LICENSING.md) and [third-party notices](../THIRD_PARTY_NOTICES.md) remain applicable when serving the texts.
 
 ## Selected route and operating owner
 
@@ -80,6 +80,12 @@ sudo systemctl enable --now caddy
 
 The supplied systemd unit restarts failures with a bounded retry window. It runs one Python process. Review host compatibility with its hardening options and inspect service state after a restart. [systemd service behavior](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html).
 
+## Usage instructions and client updates
+
+OM.G05 is part of the selected corpus and follows the same build, snapshot admission, complete-reading and rollback rules as the methods. A deployment that changes this guide changes the reading edition. The short MCP initialization instruction and tool descriptions tell clients how to retrieve it; they do not require a new MCP tool or a local skill file. Keep the seven-tool schema discoverable and verify both startup instructions and full guide retrieval through public HTTPS.
+
+After deployment, refresh or reconnect clients that cache tool descriptions and start a new session if their existing context still holds the older guide. The optional skill only locates the server guide. Existing skill 0.1.0 installations retain their old embedded instructions until their owner replaces or removes them; a server deployment cannot modify client files. Clients that ignore the startup instruction can be asked explicitly to read OM.G05. Preserve that distinction in compatibility claims.
+
 ## Updates, withdrawal and recovery
 
 For either host, record the deployed public Git revision, active snapshot, dependency pins, origin and current store disposition before a change. Retain the previous reviewed code and dependencies. Stop or redeploy the single service in a maintenance window; do not run two bootstrap processes against the same store. For a changed bundled snapshot, set `AOM_EXPECTED_CURRENT` to the current hash and perform one intentional deployment. After success, clear that staged expectation so it does not serve as an implicit future promotion approval.
@@ -90,11 +96,11 @@ Back up the whole store while the process is stopped, including snapshots, activ
 
 ## Accept the actual public instance
 
-The preparation task has not executed these checks against a real host. Record the chosen operator and actual results before announcing the service:
+Use the [launch record](launch-readiness.md) to distinguish historical hosted checks from the candidate revision. Record the operator and actual results for changed behavior before accepting an updated instance:
 
 1. Verify the canonical HTTPS URL, certificate, HTTP-to-HTTPS behavior and absence of public access to the backend port. Confirm `/healthz`, `/status`, `/connect` and `/privacy` through the public ingress.
 2. Inspect the reported snapshot and source revision. Search for a known pattern, read its complete text, check source/license attribution and confirm that a planned body is unavailable. The instance must refuse an internal fixture if its active pointer is changed.
-3. Connect two distinct end-user MCP applications to `https://YOUR_HOST/mcp`; record their versions and actual discovery/search/full-read results. Official-SDK smoke tests alone do not establish this interoperability.
+3. Connect two distinct end-user MCP applications to `https://YOUR_HOST/mcp`; record their versions and actual discovery/search/full-read results. At least one acceptance session must have no Operations Manager skill loaded. Check that initialization and tool descriptions point to OM.G05, that the client actually reads that complete guide from the active snapshot, and that it applies a complete relevant method to an ordinary task without receiving preset search terms. Exercise a successful empty search, an irrelevant nonempty result and a changed-snapshot response separately. Record delivery of instructions and observed model behavior as different results. Official-SDK smoke tests alone do not establish this interoperability.
 4. Exercise the request limits and incorrect Host/Origin behavior using constructed inputs. Check that query strings, bodies and client addresses do not enter application or proxy logs, and inspect provider-level settings separately.
 5. Restart with the persistent store, then rehearse an approved public revision change and rollback. Verify that current withdrawal decisions survive and that interruption is understood.
 6. Publish the actual operator contact, provider, region, logging/retention terms and incident/recovery responsibility. Complete the instance-specific details described in [Request privacy](privacy.md).

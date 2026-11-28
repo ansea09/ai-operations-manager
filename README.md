@@ -1,8 +1,8 @@
 # AI Operations Manager
 
-**Version 0.4.2 — deployment preview.** An open, read-only library of operations management methods, with an English corpus, a small HTML reader and Model Context Protocol (MCP) access. It helps a person or an MCP client inspect explanations, assumptions, examples and source references. Normal library operations use no LLM, model API key or enterprise connector.
+**Version 0.5.0 — deployment preview.** An open, read-only library of operations management methods, with an English corpus, a small HTML reader and Model Context Protocol (MCP) access. It helps a person or an MCP client inspect explanations, assumptions, examples and source references. Normal library operations use no LLM, model API key or enterprise connector.
 
-The selected corpus contains **33 draft units and 8 planned units**. Planned units are explicitly unavailable; the software does not invent their missing bodies. The authored methods and constructed examples are material for inspection and development. This preview makes no claim of v1 acceptance, successful LLM evaluation or validated management outcomes, and the hosted instance remains a preview. Read it at [the public library](https://ai-operations-manager-e6nn.onrender.com/) or use [the MCP connection instructions](https://ai-operations-manager-e6nn.onrender.com/connect). The source and deployment configurations are available in [the public repository](https://github.com/ansea09/ai-operations-manager).
+The selected corpus contains **34 draft units and 8 planned units**. Planned units are explicitly unavailable; the software does not invent their missing bodies. The authored methods and constructed examples are material for inspection and development. This preview makes no claim of v1 acceptance, successful LLM evaluation or validated management outcomes, and the hosted instance remains a preview. Read it at [the public library](https://ai-operations-manager-e6nn.onrender.com/) or use [the MCP connection instructions](https://ai-operations-manager-e6nn.onrender.com/connect). The source and deployment configurations are available in [the public repository](https://github.com/ansea09/ai-operations-manager).
 
 ## Install and run locally
 
@@ -35,11 +35,21 @@ For an MCP client that launches a stdio process, use the package directory as th
 
 Configure the same command and arguments in your client with the package root as its working directory. If the client cannot set that directory, use a launcher script that changes into the extracted package root before executing the command. This source preview is imported from that directory, so absolute interpreter and store paths alone do not replace the working-directory requirement. The library exposes read-only discovery, contents, search, full-text and backlink operations. Administration remains a local CLI action. The HTML reader displays escaped canonical Markdown; it does not execute embedded HTML.
 
-## Use the client skill and search entry points
+## Connect and use the server
 
-The optional English [Operations Manager skill](skills/operations-manager/SKILL.md) guides a client through discovery, complete reading, conditional method use and recovery from empty searches. Copy the `skills/operations-manager/` folder into the skill directory supported by your client, then connect that client to the MCP endpoint separately. Installing the skill does not connect a server or grant access to enterprise tools. A server update does not replace an installed skill: copy the reviewed new skill version when updating the client.
+Connect a compatible MCP client to `https://ai-operations-manager-e6nn.onrender.com/mcp` using Streamable HTTP with no authentication. No separate skill installation is required. The server's initialization instructions and tool descriptions direct the assistant to [Using AI Operations Manager (OM.G05)](corpus/en/overview/using-ai-operations-manager.md), the canonical guide served with the corpus edition.
 
-For a software situation, read the [entry guide in G04](corpus/en/overview/compose-patterns-through-receiving-results.md#software-search-entry-points). Search terms are literal AND matches. Use a short general query; after an empty response, restate the operating question and check filters. For example, a pipeline failure may raise a `work request` question, while receiving a completed QA result may raise a `handoff` question. These are candidate routes, not diagnoses or technical repair instructions.
+The assistant starts with `get_corpus_status`, then calls `read_section` with `publication: "AOM.Library"`, `section: "OM.G05"` and the returned top-level `snapshot` as `expected_snapshot`. It then searches for relevant methods and reads complete bodies before applying them. All seven existing tools retain their roles; the guide is an ordinary versioned library unit. Contextual MCP text also points to the next retrieval step after status, a successful empty search or selected errors; the structured application result remains distinct.
+
+For a first conversation, use this connection check:
+
+> Use AI Operations Manager. Read its usage guide, then help assess the following request: [your request]. Explain what the available facts support, a suitable method, and the next useful work product.
+
+This prompt is a fallback when a client does not follow the server's startup guidance. Sending instructions over MCP does not establish that every client will load them or every model will follow them. Check the actual client's tool trace and answer; a transport test alone cannot establish that behavior. Use only generalized public terms in library calls and keep enterprise evidence in the authorized client context.
+
+The optional English [Operations Manager skill](skills/operations-manager/SKILL.md) is a short entry point to the same server guide. Install it only if your client supports skills and you want that invocation shortcut. It does not connect a server, grant enterprise access or carry a second copy of the method-use instructions. An existing installation of skill 0.1.0 still contains the older local instructions: replace it with the reviewed current skill to use the bootstrap-only form. Server deployment does not rewrite installed files.
+
+For a software situation, the [entry guide in G04](corpus/en/overview/compose-patterns-through-receiving-results.md#software-search-entry-points) offers conditional search routes. Search terms are literal AND matches. Use a short general query; after a successful empty response, preserve the question, shorten the query and check filters. An unrelated nonempty result also needs an applicability check. OM.G05 explains when to recover, use another source or stop; these routes do not diagnose a technical failure by themselves.
 
 ## Prepare an internet service
 
