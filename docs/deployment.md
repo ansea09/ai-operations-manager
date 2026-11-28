@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Deploying the public reading service
 
-This guide prepares one public instance of the English operations library: a website, connection instructions and a read-only MCP endpoint. Render is the selected hosting route. The VPS examples remain a portability fallback for an operator who later chooses to maintain Linux. The actual service configuration, charge and operating owner still need to be confirmed before creating a paid resource; assigning a hostname and accepting the live deployment are separate steps. The repository contains deployable configuration; it does not prove that a real host, certificate or external MCP client has been tested.
+This guide prepares one public instance of the English operations library: a website, connection instructions and a read-only MCP endpoint. Render is the selected hosting route. The VPS examples remain a portability fallback for an operator who later chooses to maintain Linux. Oregon, the smallest paid instance and a 1 GB disk are selected. Confirm the actual charge and operating owner before provisioning; creating the service and accepting the live deployment are separate steps. The repository contains deployable configuration; it does not prove that a real host, certificate or external MCP client has been tested.
 
 Use one application process and one persistent store. The corpus remains a source preview with 33 draft bodies and eight planned bodies. Hosting the reader does not complete v1, run the A/B/C evaluation or validate a management method. The [license scope](../LICENSING.md) and [third-party notices](../THIRD_PARTY_NOTICES.md) remain applicable when serving the texts.
 
@@ -12,7 +12,7 @@ Use one application process and one persistent store. The corpus remains a sourc
 | Paid Render service — selected | Managed runtime without assigning a Linux administrator. Someone must still own cost, deployments, the persistent store, incidents and privacy settings. | [render.yaml](../render.yaml) |
 | Linux VPS with Caddy and systemd — fallback | A named operator will maintain the OS, Python, TLS proxy, firewall, storage, backups and updates. This gives direct control over those settings. | [Caddyfile](../deploy/Caddyfile.example), [systemd unit](../deploy/aom.service.example), [environment file](../deploy/public.env.example) |
 
-Deploy the selected Render route once its concrete paid configuration is approved. The VPS files document a possible later move, not a second service to create. Review the actual recurring price, region, hostname and responsible operator before provisioning. The example host `aom.example.org` is a placeholder.
+The Render configuration selects Oregon, one smallest paid instance and a 1 GB disk. The VPS files document a possible later move, not a second service to create. Review the actual recurring price and responsible operator before provisioning. The first launch derives its hostname from Render; the example host `aom.example.org` used elsewhere is a placeholder.
 
 ## Runtime contract
 
@@ -20,7 +20,7 @@ Both templates run `python -B scripts/start_public.py` from the repository root 
 
 | Variable | Meaning |
 | --- | --- |
-| `AOM_PUBLIC_ORIGIN` | Required exact HTTPS origin, for example `https://aom.example.org`; no path, query or wildcard. Use the actual public host and port, if non-default. |
+| `AOM_PUBLIC_ORIGIN` | Required exact HTTPS origin; no path, query or wildcard. The Render Blueprint derives it from this service's `RENDER_EXTERNAL_URL`. Set it explicitly for a custom domain or VPS, for example `https://aom.example.org`. |
 | `AOM_STORE` | Required absolute persistent path outside the source checkout. |
 | `AOM_BIND` | `127.0.0.1` behind Caddy; `0.0.0.0` only behind the managed platform ingress. |
 | `PORT` | Backend port: 8080 in the VPS template, 10000 in the Render template. |
@@ -30,12 +30,14 @@ The public process checks the selected public profile on every request, includin
 
 ## Deploy on Render
 
-The [Blueprint](../render.yaml) selects `starter`, one instance, a 1 GB disk mounted at `/var/data`, manual code deployments and an operator-supplied public origin. The official schema still accepts `starter`; the current plan table calls the small paid tier `0.5c-512mb`. Confirm the displayed plan and price before creating it. `autoDeployTrigger: 'off'` disables automatic code deployments; `sync: false` prompts for the origin during initial Blueprint creation and does not update it on later syncs. [Blueprint reference](https://render.com/docs/blueprint-spec), [official JSON Schema](https://render.com/schema/render.yaml.json).
+The [Blueprint](../render.yaml) selects `oregon`, `starter`, one instance, a 1 GB disk mounted at `/var/data` and manual code deployments. The official schema still accepts `starter`; the current plan table calls the small paid tier `0.5c-512mb`. Confirm the displayed plan and price before creating it. `autoDeployTrigger: 'off'` disables automatic code deployments.
 
-1. Select the reviewed branch or commit containing these deployment changes in the [public repository](https://github.com/ansea09/ai-operations-manager). Choose a region explicitly in the reviewed Blueprint; the template leaves that deployment decision open.
-2. Review the paid compute and disk configuration, then create the service only after that concrete configuration and charge are approved. For the first deployment, use the assigned `onrender.com` HTTPS origin; purchasing a custom domain is unnecessary. Set `AOM_PUBLIC_ORIGIN` to that exact origin. Check the assigned service URL rather than guessing its name. Do not accept an initial deployment until the origin is correct.
+`AOM_PUBLIC_ORIGIN` references this same web service through `fromService`, with `envVarKey: RENDER_EXTERNAL_URL`. Render resolves the assigned `https://…onrender.com` address during Blueprint sync, so the operator does not need to guess or enter it at creation. This is a Blueprint-resolved value, not URL discovery by the application. Keep the reference's service name equal to the Blueprint service name if renaming it. [Self-referencing variables](https://render.com/docs/blueprint-spec#self-referencing-environment-variables), [built-in environment variables](https://render.com/docs/environment-variables), [official JSON Schema](https://render.com/schema/render.yaml.json).
+
+1. Select the reviewed branch or commit containing these deployment changes in the [public repository](https://github.com/ansea09/ai-operations-manager). Confirm that the creation preview uses Oregon. Render cannot change an existing service's region; moving later requires a new service and data migration. [Region changes](https://render.com/docs/regions).
+2. Review the paid compute and disk configuration, then create the service through the Blueprint. For the first deployment, use the automatically assigned `onrender.com` HTTPS origin; purchasing a custom domain is unnecessary. Verify that the resolved `AOM_PUBLIC_ORIGIN` matches the service URL displayed by Render before accepting the deployment.
 3. Keep the disk at `/var/data` and the store at `/var/data/aom-store`. The build command installs dependencies; the start command builds and activates the reading snapshot after the disk is mounted. `PYTHON_VERSION=3.13.5` selects the pinned runtime. [Python version setting](https://render.com/docs/python-version).
-4. Manually deploy the reviewed revision and run the acceptance steps below. If a custom domain is introduced later, configure its DNS and verification, update `AOM_PUBLIC_ORIGIN` to match, and repeat the host/health/client checks. Do not change only one side.
+4. Manually deploy the reviewed revision and run the acceptance steps below. If a custom domain is introduced later, replace the `AOM_PUBLIC_ORIGIN` `fromService` binding in the Blueprint with an explicit `value` containing the new HTTPS origin. Coordinate that change with DNS and domain verification, sync the Blueprint, deploy, and repeat the host/health/client checks. `RENDER_EXTERNAL_URL` remains the `onrender.com` address; changing only the Dashboard environment value is insufficient because a later Blueprint sync can restore the declared binding.
 
 Render forwards requests through its ingress to the configured port; the backend must bind to `0.0.0.0`. That backend port is not itself a public listener outside the platform. [Web-service binding](https://render.com/docs/web-services#port-binding).
 
