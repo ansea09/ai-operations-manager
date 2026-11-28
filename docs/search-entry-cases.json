@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "scope": "Authored public retrieval regressions; no client records and no held-out or field-effect claim.",
+  "positive": [
+    {
+      "query": "CI build failure",
+      "kind": "pattern",
+      "expected_candidate": "OM.P13",
+      "within_first": 3
+    },
+    {
+      "query": "UI label change",
+      "kind": "pattern",
+      "expected_candidate": "OM.P13",
+      "within_first": 3
+    },
+    {
+      "query": "integration contract",
+      "kind": "pattern",
+      "expected_candidate": "OM.P13",
+      "within_first": 3
+    },
+    {
+      "query": "QA result handoff",
+      "kind": "pattern",
+      "expected_candidate": "OM.P12",
+      "within_first": 3
+    },
+    {
+      "query": "build failure",
+      "kind": "pattern",
+      "expected_candidate": "OM.P13",
+      "within_first": 3
+    },
+    {
+      "query": "label change",
+      "kind": "pattern",
+      "expected_candidate": "OM.P13",
+      "within_first": 3
+    },
+    {
+      "query": "contract acceptance",
+      "kind": "pattern",
+      "expected_candidate": "OM.P13",
+      "within_first": 3
+    },
+    {
+      "query": "QA handoff",
+      "kind": "pattern",
+      "expected_candidate": "OM.P12",
+      "within_first": 3
+    },
+    {
+      "query": "pipeline timeout",
+      "kind": "pattern",
+      "expected_candidate": "OM.P13",
+      "within_first": 3,
+      "reformulation": "work request"
+    },
+    {
+      "query": "copy correction",
+      "kind": "pattern",
+      "expected_candidate": "OM.P13",
+      "within_first": 3,
+      "reformulation": "task framing"
+    },
+    {
+      "query": "API retry agreement",
+      "kind": "pattern",
+      "expected_candidate": "OM.P14",
+      "within_first": 3,
+      "reformulation": "method selection"
+    },
+    {
+      "query": "test signoff return",
+      "kind": "pattern",
+      "expected_candidate": "OM.P12",
+      "within_first": 3,
+      "reformulation": "handoff"
+    }
+  ],
+  "negative": [
+    "Kubernetes livenessProbe YAML",
+    "Cypress HTTP_PROXY flag",
+    "UI label change astrophotography"
+  ],
+  "guide": {
+    "query": "software search entry",
+    "kind": "guide",
+    "expected_candidate": "OM.G04"
+  }
+}

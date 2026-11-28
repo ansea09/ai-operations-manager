@@ -19,7 +19,7 @@
     },
     {
       "path": "LICENSING.md",
-      "sha256": "f5cfec7bb5f0589c821f0d31be750a7b9d0e1ed8394543ea74524fb78aba4d37"
+      "sha256": "39f5e1434626f26273f4c4c85046010bc706da3dbf315cf9fe26d008e1854073"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -35,14 +35,14 @@
       "id": "AOM.Library",
       "language": "en",
       "title": "AI Operations Manager Source Preview",
-      "version": "0.3.0-source-preview"
+      "version": "0.4.2-source-preview"
     }
   ],
   "scope": "authored_public_preview_v1",
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.3.0-source-preview"
+      "revision": "aom-0.4.2-search-entry"
     }
   ],
   "unavailable_entries": [
@@ -383,7 +383,7 @@
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
     },
     {
-      "expected_body_sha256": "49fc564facb30805be1ce7e3b0060bc3afb6adad84047403566c7536e438170e",
+      "expected_body_sha256": "4d6d7c1f79fd8b2e4393f81b214bf0bb5e429e6d1b8171bc48e07b387266e86c",
       "metadata": {
         "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.",
         "author": "Anna Lubenchenko",
@@ -415,7 +415,7 @@
         "topics": [
           "operations"
         ],
-        "unit_version": "0.1.2",
+        "unit_version": "0.2.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
@@ -1219,7 +1219,7 @@
       "path": "corpus/en/patterns/OM.P11-discover-and-account-for-invisible-work.md"
     },
     {
-      "expected_body_sha256": "9eaa14fd49592cbabb272b0f679de22f5a269e99de8f42967b25b9204d34a7a9",
+      "expected_body_sha256": "57bbf006576b244ee5109e7da8087c685e9be7f60b6ab03bf3262c104815f8cf",
       "metadata": {
         "applicability": "A request, completed contribution or expected acceptance has no reliable account of its next responsible step.\nThe practitioner can inspect the applicable handoff rule and evidence from the sending and receiving sides.",
         "author": "Anna Lubenchenko",
@@ -1259,13 +1259,13 @@
         "topics": [
           "operations"
         ],
-        "unit_version": "0.3.2",
+        "unit_version": "0.3.3",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md"
     },
     {
-      "expected_body_sha256": "677932323fde95c2c2eecc9ec819ef0e2bc4e3678eba64c4d8ec0b0373f60299",
+      "expected_body_sha256": "b68b19ee502f876515eb7f54c1bdf2a7d5d211af0e4df04d0b428fe57763e566",
       "metadata": {
         "applicability": "A request's purpose, evidence, intended change or consequential unknowns are unclear or contested.\nThe practitioner needs to distinguish a sound inquiry from a premature implementation request.",
         "author": "Anna Lubenchenko",
@@ -1302,7 +1302,7 @@
         "topics": [
           "operations"
         ],
-        "unit_version": "0.3.2",
+        "unit_version": "0.3.3",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P13-ground-and-qualify-a-work-request.md"

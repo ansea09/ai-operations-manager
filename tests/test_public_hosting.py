@@ -88,6 +88,9 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
         async with self.web() as web:
             home = await web.get('/'); self.assertIn('Public source preview', home.text)
             connection = await web.get('/connect'); self.assertIn('https://library.example/mcp', connection.text)
+            self.assertIn('/skills/operations-manager/SKILL.md', connection.text)
+            self.assertIn('https://github.com/ansea09/ai-operations-manager/blob/main/corpus/en/overview/compose-patterns-through-receiving-results.md#software-search-entry-points', connection.text)
+            self.assertNotIn('href="/unit/OM.G04', connection.text)
             self.assertEqual({'ready':True}, (await web.get('/healthz')).json())
             self.assertEqual(200, (await web.get('/privacy')).status_code)
 

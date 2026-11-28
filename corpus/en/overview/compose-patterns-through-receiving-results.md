@@ -2,7 +2,7 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.1.2
+version: 0.2.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -31,6 +31,23 @@ validation_refs: []
 # Compose Patterns through Receiving Results
 
 Use this guide to connect methods when their results serve one operating question. The output is a supported next use, a conditional continuation, a reuse decision or a sufficient stop. Pattern numbers, linked titles and publication order do not prescribe a process. Read the receiving procedure and its ordinary limits before recommending it.
+
+## Software search entry points
+
+Use these English entry points when a software-work situation is easier to name than its operating question. A matching phrase identifies a candidate to read. It does not establish a cause, an ownership gap or readiness to act. Keep the original request and its evidence in the client's own working context; send only generalized terms to the public library.
+
+| Observed situation | Question that can justify this route | Candidate and short query | Boundary or alternative |
+| --- | --- | --- | --- |
+| CI build failure; pipeline timeout; broken developer tooling | Is the repair request grounded in a concrete failure and the behavior to preserve? | P13: `work request` or `task framing` | An adequate repair can proceed through its known engineering procedure. For an unresolved choice of approach, consider P14: `method selection`. Build diagnosis and command syntax require the actual technical sources. |
+| UI label change; copy correction; unclear interface wording | Are location, intended meaning and the affected value clear enough for this small change? | P13: `task framing` | A short request can suffice. Use P14: `next step` only when the way forward remains open; do not invent research or revenue criteria. |
+| Integration contract; API retry agreement; conflicting acceptance criteria | Which behavior and contract version should implementation and checking use? | P13: `work request`; P14: `method selection` when choosing the continuation | Recover existing decisions and reusable checks first. An operating method does not select a technical endpoint or supply missing contractual authority. |
+| QA result handoff; test signoff return; completed review awaiting use | Does the earlier result cover the current version, and who owns the required continuation? | P14: `next step` for reuse; P12: `handoff` for receiving responsibility | A return can follow a new version or condition. An owned queue is not orphaned work, and a completed check is not final acceptance of every later result. |
+
+If the question is solely technical, such as the syntax of a compiler flag or a component API, use the relevant engineering documentation and source code. Finding one of these operating methods does not answer that question. Conversely, a technical setting does not make the operating question disappear when the request, choice or receiving action is unresolved.
+
+The library uses literal word matching: all query terms must match a candidate. It does not infer synonyms or silently run semantic expansion. After a successful empty search, restate the same receiving question with fewer general words; remove a restrictive `kind` filter when looking for guides as well as patterns. The queries in the table are options, not terms to concatenate into one long request. Read the selected full method and its ordinary limits. If no candidate fits, return the precise library gap rather than force a method choice. Errors or a changed snapshot require their own recovery; they are not empty results.
+
+These authored examples are navigation aids, not an exhaustive router or observations about a named enterprise. P13, P14 and P12 need not run in sequence. Reuse adequate grounding, established receiving responsibility and current results; stop when the user's bounded question is answered.
 
 ## Give each operational connection a receiving meaning
 

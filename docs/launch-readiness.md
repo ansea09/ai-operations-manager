@@ -1,6 +1,6 @@
 # Public source and deployment readiness
 
-Version 0.4.1 deployment preview · 28 November 2026.
+Version 0.4.2 source verification and hosted deployment history · 28 November 2026.
 
 The [hosted preview](https://ai-operations-manager-e6nn.onrender.com/) runs on Render in Oregon, with one Starter instance and a 1 GB persistent disk. Its [MCP endpoint](https://ai-operations-manager-e6nn.onrender.com/mcp) serves the English library without authentication. The initial deployment used public commit `0ba550bfaec839a8ec3419ac95327bd5000886f9`; the checks below distinguish that live result from the 0.4.1 source update and the remaining operating checks.
 
@@ -56,6 +56,18 @@ The corpus, index format and snapshot remain unchanged. Cursor rules advance fro
 On 28 November 2026, Render successfully deployed public commit `28414bc086423fd5077061de5189c4a13c90c75b` from main. [The source CI run](https://github.com/ansea09/ai-operations-manager/actions/runs/46165866041) passed. The public MCP handshake reported application 0.4.1 and the unchanged snapshot above. All seven tools were discoverable; readiness, reader, connect, privacy and status routes returned HTTP 200.
 
 Through public HTTPS, all 15 query result orders and first excerpts exactly matched the recorded local results, and all 33 complete reads matched the canonical source bytes. Native Codex tools independently returned P14 first for both `method selection` and `next step`, read P13/P14 completely with matching digests, continued a new search cursor, and rejected the cursor captured before deployment with `invalid_argument`. The public HTML search also displayed P14 first with the method excerpt. The `hosted_verification` block in [the result record](search-relevance-check.json) preserves these checks and their limits. Later documentation-only commits do not change the exact runtime revision recorded here.
+
+## English entry guidance and client skill, 0.4.2
+
+The source candidate adds conditional software entry points to P13 0.3.3 and P12 0.3.3, and a navigation table to G04 0.2.0. P14 remains 0.4.2. The [optional client skill](../skills/operations-manager/SKILL.md) is now included under CC BY 4.0; its empty-result rule preserves the question, shortens generalized English terms, checks filters and stops at a fitted full method or an explicit gap. `snapshot_mismatch` and other errors are separate from successful empty responses. A nonempty result still needs an applicability check. The server does not install or update a client skill automatically.
+
+The [public constructed cases](search-entry-cases.json) were fixed before the content edits. Eight of twelve routes find their intended candidate directly within the first three pattern results; three recover after a successful empty search, and one uses a reformulation after a nonempty result does not supply the intended candidate. The three literal negative queries remain empty. The first three previously empty queries—`CI build failure`, `UI label change`, `integration contract`—now find P13 first; `QA result handoff` finds P12 first. The existing named-method search regressions still pass. These are development regressions, not an undisclosed relevance benchmark or estimates for all user language.
+
+Local verification passed **201 tests without skips**, public file/hash/license checks, relation and application-contract checks, and skill structure validation. All 33 full reads matched canonical bytes. A separate same-effort agent used the skill on five constructed requests, recovered three empty searches, preserved small-repair/reuse boundaries, declined to substitute an operating method for technical syntax, and recovered from an actual old-snapshot error. Its two invalid read arguments were recorded and corrected; this is not an independent external evaluation.
+
+The new reading edition is `aom-0.4.2-search-entry`, snapshot `55384320d025a4ee4174b99492912caeea4b9afe67116107504b3c52aa75dd09`, still 33 drafts plus eight planned bodies. Search algorithm and cursor-rule version are unchanged. A local rehearsal rejected promotion without the expected old snapshot, then performed old → new → old → new and an unchanged restart while preserving cursor-signing state and operating dispositions. This is local recovery evidence, not a hosted rollback rehearsal.
+
+Deploy this edition with `AOM_EXPECTED_CURRENT` set to the observed active snapshot, then clear the staged expectation after successful activation. The historical hosted checks above describe 0.4.1; the checks in this section establish the 0.4.2 source candidate. Confirm the deployed Git revision, health, current snapshot and complete reads on the actual host before treating deployment as complete.
 
 ## Remaining operating checks
 

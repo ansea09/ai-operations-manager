@@ -2,7 +2,7 @@
 id: OM.P13
 kind: pattern
 title: Ground and Qualify a Work Request
-version: 0.3.2
+version: 0.3.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -44,6 +44,16 @@ This is an authored draft for AI Operations Manager. Editorial review does not e
 A ticket says what to build but not why; participants name different problems; an investigation is rejected because its answer is unknown; or a polished brief has no identifiable receiving use. The question is whether the request supplies enough grounds for a particular next step, and which part needs repair if it does not.
 
 The first useful result is a qualified request: a bounded situation, its supported significance, the result being sought, the recipient or receiving decision, and the uncertainty that matters next. This is not a complete solution design, a method selection or permission to start work. Use [OM.P14](OM.P14-select-a-method-and-prepare-the-next-step.md) directly if a current adequate formulation already exists.
+
+## Software search entry points
+
+A **CI build failure** or broken developer tool can raise a work-request question: which operation failed, what evidence supports the repair, and what required behavior must remain? A concrete symptom and acceptance condition can suffice for a bounded repair. This pattern does not diagnose the build failure or supply tool-specific commands.
+
+A **UI label change** can be a sufficient small request when the location, intended wording and meaning of the displayed value are clear. Check the consequential ambiguity; do not require a new business case for every copy edit. If the request is already adequate, use the known procedure or P14 for the unresolved method question.
+
+An **integration contract** or **contract acceptance** disagreement calls for P13 when the expected behavior, governing version or receiving criterion is missing or contested. Recover the current contract and existing decisions before demanding a new specification. This route does not choose an API endpoint, retry policy or technical implementation from a search match.
+
+These are conditional entry points. The [software search guide in G04](../overview/compose-patterns-through-receiving-results.md#software-search-entry-points) separates the observed situation from the operating question and the technical work that may still be needed.
 
 ## Mechanism and alternatives
 

@@ -171,6 +171,9 @@ def create_app(store, *, public=None):
             '<p>Test the connection by asking your client to call <code>get_corpus_status</code> '
             'and <code>list_publications</code>, then read a complete method. '
             'The current source preview contains draft methods; it does not establish their field effectiveness.</p>'
+            '<p>Optional English client skill: <a href="https://github.com/ansea09/ai-operations-manager/blob/main/skills/operations-manager/SKILL.md">Operations Manager</a>. '
+            'Install the reviewed skill in your client separately; server updates do not update installed skills. '
+            'For software search entry points, read the <a href="https://github.com/ansea09/ai-operations-manager/blob/main/corpus/en/overview/compose-patterns-through-receiving-results.md#software-search-entry-points">published G04 guide</a>; a local subset may not include it.</p>'
             '<p>The server uses no model API key. Your client model and this hosting service have separate costs.</p>', result['snapshot'])
 
     async def privacy(request):

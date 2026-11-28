@@ -2,7 +2,7 @@
 id: OM.P12
 kind: pattern
 title: Reconcile Handoffs and Recover Orphaned Work
-version: 0.3.2
+version: 0.3.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -49,6 +49,12 @@ A sender believes the next team has the work, but no responsible continuation ca
 The receiving question is which necessary continuation is unclaimed, merely unrecorded, explicitly queued, rejected, cancelled or already under way. A blank assignee or missing acceptance event is a signal to investigate, not a finding of lost work.
 
 The first useful result is a reconciled handoff account and an authorized recovery proposal, or a bounded conclusion that the work was not orphaned. The method can finish by correcting the representation; it need not create a new workflow or move every card.
+
+## Software search entry points
+
+A **QA result handoff**, a review awaiting a receiver, or a task returned after testing can raise the question of who owns the required continuation. For a **QA handoff**, compare the tested version, result, receiving rule and any later return before classifying the gap. A closed test record does not by itself accept a release; a later return does not by itself invalidate the earlier check. Use P14 when the open question is which result can be reused or what additional check is warranted, and P12 when responsibility for that continuation needs reconciliation.
+
+An owned service queue can establish responsibility without a personal acknowledgement. Missing comments or an empty assignee leave evidence unresolved; they do not prove orphaned work. Read the procedure below before applying this entry point. The [software search guide in G04](../overview/compose-patterns-through-receiving-results.md#software-search-entry-points) also provides alternative queries and scope limits.
 
 ## Mechanism and live alternatives
 
