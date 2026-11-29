@@ -163,6 +163,44 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                                 result = (await client.call_tool('read_pattern', {'pattern_id': 'OM.P12', 'expected_snapshot': self.public})).structuredContent
                                 self.assertTrue(result['data']['complete'])
 
+    async def test_mcp_endpoint_probes_on_both_paths(self):
+        allowed = {'GET', 'HEAD', 'POST', 'OPTIONS'}
+        async with self.web() as http:
+            for path in ('/mcp', '/mcp/'):
+                with self.subTest(path=path):
+                    head = await http.head(path)
+                    options = await http.options(path)
+                    self.assertEqual(200, head.status_code)
+                    self.assertEqual(204, options.status_code)
+                    self.assertEqual(allowed, set(options.headers['Allow'].split(', ')))
+                    for response in (head, options):
+                        self.assertEqual(b'', response.content)
+                        self.assertNotIn('Location', response.headers)
+                        self.assertNotIn('WWW-Authenticate', response.headers)
+                        self.assertNotIn('Access-Control-Allow-Origin', response.headers)
+                    for method in ('DELETE', 'PUT'):
+                        response = await http.request(method, path)
+                        self.assertEqual(405, response.status_code)
+                        self.assertEqual(allowed, set(response.headers['Allow'].split(', ')))
+                    for method in ('HEAD', 'OPTIONS'):
+                        rejected = await http.request(method, path, headers={'Origin': 'https://untrusted.example'})
+                        self.assertEqual(403, rejected.status_code)
+
+    async def test_mcp_trailing_slash_validates_and_serves_rpc_without_redirect(self):
+        async with self.app.router.lifespan_context(self.app):
+            async with self.web() as http:
+                # A client following redirects could hide a downgrade behind a TLS proxy.
+                self.assertFalse(http.follow_redirects)
+                invalid = await http.post('/mcp/', json={'private': 'invalid envelope'})
+                self.assertEqual(400, invalid.status_code)
+                self.assertEqual(-32600, invalid.json()['error']['code'])
+                async with streamable_http_client(self.settings.origin + '/mcp/', http_client=http) as (read, write, _):
+                    async with ClientSession(read, write) as client:
+                        await client.initialize()
+                        result = (await client.call_tool('get_corpus_status', {})).structuredContent
+                        self.assertEqual('ok', result['status'])
+                        self.assertEqual(self.public, result['snapshot'])
+
     async def test_privacy_is_available_during_corpus_failure_and_scoped_to_operator(self):
         primary = 'https://operationsmanagement.tools'
         alias = 'https://ai-operations-manager-e6nn.onrender.com'

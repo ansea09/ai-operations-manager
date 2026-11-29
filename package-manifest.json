@@ -141,10 +141,10 @@
       "license": "MIT"
     },
     {
-      "bytes": 22369,
+      "bytes": 23372,
       "license": "MIT",
       "path": "aom/server.py",
-      "sha256": "1d4b5d9c7555f1dacbba4bf848e5c2b5b5faa437b6d59c70cdf4b3030d8ee34b"
+      "sha256": "c393e6043e2f3ad454db24c69826c457cab7c5a642d8f96eae3cbdb6fe95fff5"
     },
     {
       "bytes": 20663,
@@ -664,8 +664,8 @@
     },
     {
       "path": "tests/test_public_hosting.py",
-      "sha256": "bac033f6ea82de559017dc1f60d459e8c07fd8f5f4a84e3a24a21c6264d42128",
-      "bytes": 24912,
+      "sha256": "81333abe1107a19b194e6b1c0dff4ad317bda6eea358232121103a5093773f23",
+      "bytes": 27392,
       "license": "MIT"
     },
     {
@@ -705,5 +705,5 @@
       "license": "MIT"
     }
   ],
-  "content_id": "ed4e36a871c9d4e057cb0e561950c9dba40a8145cca8b03f92ded282b7eec029"
+  "content_id": "e156985560f12ca01fe354d8ef8ae5fb13f917ea98493aa790575ad8ab47d5e5"
 }
