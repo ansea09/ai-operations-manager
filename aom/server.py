@@ -168,11 +168,41 @@ def create_app(store, *, public=None):
         result = await invoke('get_corpus_status', {})
         if result['status'] != 'ok': return error(result)
         endpoint = (public.origin_for_authority(request.headers['host']) if public else str(request.base_url).rstrip('/')) + '/mcp'
+        claude_guide = """
+            <h2 id="claude">Connect from claude.ai</h2>
+            <p><strong>On Claude Free, you have one custom connector slot.</strong> When it is in use,
+            Claude disables <strong>Add custom connector</strong>. If you decide to replace a connector,
+            save its URL and make sure you can sign in again. Removing it interrupts access to any
+            synced project files. To switch back after testing, remove AI Operations Manager and
+            add the original connector again.</p>
+            <ol>
+              <li>Sign in to Claude and open <a href="https://claude.ai/plugins">Plugins</a>.
+              Choose <strong>Add</strong>, then <strong>Add custom connector</strong>.</li>
+              <li>Enter <strong>AI Operations Manager</strong> as the name. Paste the full endpoint
+              shown above, including <code>/mcp</code>, into <strong>MCP server URL</strong>.
+              Select <strong>Continue</strong>.</li>
+              <li>Under <strong>Authentication</strong>, select <strong>No sign-in</strong>.
+              Claude may already have selected it and marked it <strong>Detected</strong>.
+              Leave <strong>Request headers</strong> empty and select <strong>Add</strong>.
+              The connector should show <strong>Connected</strong> and list
+              <code>get_corpus_status</code> under <strong>Read-only tools</strong>.</li>
+              <li>Open a new chat and send this prompt.
+              <blockquote>Use AI Operations Manager to call <code>get_corpus_status</code> with no
+              arguments. Show the active snapshot and the available and required unit counts.</blockquote>
+              If Claude asks for permission, choose <strong>Allow once</strong>.</li>
+              <li>Expand the tool activity in the chat and select <strong>Get corpus status</strong>.
+              Under <strong>Response</strong>, a successful call returns <code>"status": "ok"</code>,
+              a <code>snapshot</code> identifier and the <code>available_units</code> and
+              <code>required_units</code> counts under <code>data.completeness</code>.</li>
+            </ol>
+            <p><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Claude’s guide to custom connectors</a></p>
+            <h2>Use the library</h2>
+        """ if public else ''
         return page('Connect to AI Operations Manager',
             '<h1>Connect your MCP client</h1><p>Use Streamable HTTP with this endpoint:</p><pre>' + escape(endpoint) + '</pre>'
             '<p>Authentication: none. The seven tools only read this English methods library. '
             'Your client sends tool arguments, including search terms, to this service. '
-            'Do not send client records, personal data or secrets.</p>'
+            'Do not send client records, personal data or secrets.</p>' + claude_guide +
             '<p>Test the connection by asking your client to call <code>get_corpus_status</code> '
             'and <code>list_publications</code>, then read a complete method. '
             'The current source preview contains draft methods; it does not establish their field effectiveness.</p>'
