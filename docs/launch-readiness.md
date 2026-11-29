@@ -97,13 +97,19 @@ The subsequent official-SDK check passed through `https://operationsmanagement.t
 
 The separate `www` TLS check passed at 01:29 MSK: a normal HTTPS request to `https://www.operationsmanagement.tools/connect` returned 301 to the root-domain connection page, and following that redirect returned 200 with certificate verification enabled. This retained the existing `www` CNAME chain. Earlier TLS failures were preserved in the deployment evidence; no certificate checks were disabled. Chrome also opened the root-domain connection page and displayed the expected MCP endpoint and usage-guide instructions.
 
+## Privacy and recovery check, 29 November 2026
+
+Render listed a snapshot of the operating instance's 1 GB disk created on 28 November at 23:59:53 UTC. The operator verified the Hobby workspace plan, Starter instance in Oregon and log-stream lookups. The [privacy notice](privacy.md) records the scope of the seven-day log window and a public contact for general enquiries.
+
+An isolated rehearsal used two real public editions, a stopped store and an archive with 76 files. All bytes and file modes matched after recovery into an empty directory. A previous cursor continued correctly. The client verified all 34 current texts, 33 after a controlled edition rollback and 34 after returning to the current edition. The rehearsal also checked a damaged archive, stale predecessor and a newer policy preventing activation. The archive came from the rehearsal store. Render production-volume restore and elapsed time to recover from a regional incident remain unmeasured.
+
 ## Remaining operating checks
 
 1. Exercise a second distinct end-user MCP client. SDK and native Codex results do not establish compatibility with every client.
-2. Check provider/proxy logs and retention, publish the operator's agreed contact, and exercise unsupported Host/Origin requests and the quota/health-check interaction on the actual host. Local rejection tests do not measure ingress behavior under load.
-3. Rehearse restart, an intended edition update, rollback and recovery from the persistent-store backup. Retain current withdrawal decisions. Disk-backed deployment includes an interruption; no zero-downtime or public availability claim is made.
+2. Recheck the published contact and logging facts after a workspace or provider change. Exercise the quota/health-check interaction on the actual host. Local rejection tests do not measure ingress behavior under load.
+3. Verify recovery from a current, independently stored copy of the actual hosted store, including the latest withdrawal decisions. Disk-backed deployment includes an interruption; no zero-downtime or public availability claim is made.
 
-[The deployment guide](deployment.md) gives the concrete commands, settings, exceptions and VPS fallback. [The privacy notice](privacy.md) distinguishes application behavior from still-unverified provider practices. The app's 10-second body timer starts after ASGI headers exist; ingress must also control connection/slow-header behavior. Aggregate limits are not per-user fairness or DDoS protection, and worker capacity is not a hard CPU execution deadline.
+[The deployment guide](deployment.md) gives the concrete commands, settings, exceptions and VPS fallback. [The privacy notice](privacy.md) records application behavior, the inspected Render configuration and the limits of that inspection. The app's 10-second body timer starts after ASGI headers exist; ingress must also control connection/slow-header behavior. Aggregate limits are not per-user fairness or DDoS protection, and worker capacity is not a hard CPU execution deadline.
 
 The public reading layout is informed by [fpf.tools](https://fpf.tools/) and its [connection guide](https://fpf.tools/connect): English source texts, a human reader, a read-only MCP endpoint and source-edition visibility. AI Operations Manager is an independent project. Normal reading uses no OpenAI or other model API; client model usage and server hosting costs remain separate.
 

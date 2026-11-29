@@ -116,12 +116,13 @@ def create_app(store, *, public=None):
             yield
 
     def page(title, content, snapshot='unavailable', status=200):
+        edition = '<p>Edition: <code>' + escape(snapshot) + '</code></p>' if snapshot is not None else ''
         body = ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
                 '<title>' + escape(title) + '</title><style>body{max-width:72rem;margin:2rem auto;padding:0 1rem;font:17px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere}input{font:inherit;width:65%}</style>'
                 '<body><nav><a href="/">AI Operations Manager</a> · ' + ('Public source preview' if public else 'Local source preview') + ' · <a href="/connect">Connect</a> · <a href="/privacy">Privacy</a></nav>'
                 '<form action="/search"><label>Find a method <input name="q" maxlength="512"></label><button>Search</button></form>'
-                '<p>Edition: <code>' + escape(snapshot) + '</code></p>' + content + '</body></html>')
-        return HTMLResponse(body, status_code=status, headers={'Cache-Control': 'no-store', 'X-AOM-Snapshot': snapshot,
+                + edition + content + '</body></html>')
+        return HTMLResponse(body, status_code=status, headers={'Cache-Control': 'no-store', **({'X-AOM-Snapshot': snapshot} if snapshot is not None else {}),
             'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'", 'X-Content-Type-Options': 'nosniff'})
 
     async def invoke(tool, args):
@@ -184,18 +185,21 @@ def create_app(store, *, public=None):
             'For software search entry points, read the <a href="https://github.com/ansea09/ai-operations-manager/blob/main/corpus/en/overview/compose-patterns-through-receiving-results.md#software-search-entry-points">published G04 guide</a>; a local subset may not include it.</p>'
             '<p>The server uses no model API key. Your client model and this hosting service have separate costs.</p>', result['snapshot'])
 
+    # The operator notice is a trusted HTML fragment in the reviewed source package.
+    # Load it once, independently of the active corpus or its serving disposition.
+    managed_origins = {'https://operationsmanagement.tools', 'https://ai-operations-manager-e6nn.onrender.com'}
+    if public and public.origin in managed_origins:
+        privacy_text = (Path(__file__).resolve().parents[1] / 'docs/privacy.md').read_text(encoding='utf-8')
+    else:
+        privacy_text = (
+            '<h1>Request privacy</h1><p>Browser searches put the query in the URL. MCP clients send tool arguments '
+            'to this instance. Use general terms and keep private records and secrets in your own environment.</p>'
+            '<p>The application processes requests in memory, disables access logs and keeps aggregate rate counters. '
+            'Your client and hosting provider have their own data practices. Ask the operator of this instance '
+            'about hosting, log retention and confidential contact.</p>')
+
     async def privacy(request):
-        result = await invoke('get_corpus_status', {})
-        if result['status'] != 'ok': return error(result)
-        return page('Request privacy', '<h1>Request privacy</h1>'
-            '<p>The service receives search text and MCP arguments. Use general terms and constructed examples; '
-            'keep private enterprise records and secrets in your own environment.</p>'
-            '<p>The application does not save search text, request bodies or client IPs. '
-            'Its rate and concurrency controls use aggregate process memory. Diagnostic messages are bounded. '
-            'The hosting provider and reverse proxy can process connection metadata under their own settings and policies.</p>'
-            '<p>No analytics, user account or model provider is required by the application. '
-            'Before making a public instance available, its operator must publish the provider-specific logging, '
-            'retention and contact details. No provider-specific retention promise is made by this software preview.</p>', result['snapshot'])
+        return page('Request privacy', privacy_text, snapshot=None)
 
     async def health(request):
         result = await invoke('get_corpus_status', {})
