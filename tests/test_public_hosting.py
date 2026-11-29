@@ -160,6 +160,30 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                                 result = (await client.call_tool('read_pattern', {'pattern_id': 'OM.P12', 'expected_snapshot': self.public})).structuredContent
                                 self.assertTrue(result['data']['complete'])
 
+    async def test_privacy_is_available_during_corpus_failure_and_scoped_to_operator(self):
+        primary = 'https://operationsmanagement.tools'
+        alias = 'https://ai-operations-manager-e6nn.onrender.com'
+        settings = PublicHosting(primary, additional_origins=(alias,))
+        managed = create_app(self.store, public=settings)
+        notice = (ROOT / 'docs/privacy.md').read_text(encoding='utf-8')
+        activate(self.store, self.internal, self.public)
+        for origin in settings.origins:
+            async with self.web(managed, origin) as web:
+                self.assertEqual(503, (await web.get('/healthz')).status_code)
+                response = await web.get('/privacy')
+                self.assertEqual(200, response.status_code)
+                self.assertIn(notice, response.text)
+                self.assertIn('ai-operations-manager/issues', response.text)
+                self.assertNotIn('X-AOM-Snapshot', response.headers)
+                self.assertNotIn(self.internal, response.text)
+                self.assertEqual('no-store', response.headers['Cache-Control'])
+                self.assertEqual(403, (await web.get('/privacy', headers={'Origin':'https://unknown.example'})).status_code)
+        async with self.web(headers={'X-Forwarded-Host':'operationsmanagement.tools'}) as web:
+            response = await web.get('/privacy')
+            self.assertEqual(200, response.status_code)
+            self.assertIn('operator of this instance', response.text)
+            self.assertNotIn('Oregon', response.text)
+
     async def test_dual_origins_reject_spoofed_hosts_and_origins_for_health_and_mcp(self):
         settings = PublicHosting(self.settings.origin, additional_origins=('https://alias.example',))
         app = create_app(self.store, public=settings)
@@ -211,7 +235,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('unavailable', result['error']['code']); self.assertEqual('unavailable', result['snapshot'])
             self.assertNotIn('FIX.', json.dumps(result))
             async with self.web() as web:
-                for path in ('/', '/search?q=queue', '/status', '/healthz', '/connect', '/privacy'):
+                for path in ('/', '/search?q=queue', '/status', '/healthz', '/connect'):
                     with self.subTest(path=path):
                         response = await web.get(path); self.assertEqual(503, response.status_code)
                         self.assertNotIn(self.internal, response.text)

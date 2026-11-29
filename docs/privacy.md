@@ -1,20 +1,26 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
-# Request privacy
+<h1>Request privacy</h1>
 
-AI Operations Manager supplies public operations-method texts to browsers and MCP clients. The application has no user accounts, analytics integration or model API requirement. A search sends its text to the service; MCP calls send their arguments, such as a query, publication ID or unit ID. Use general terms and constructed examples. Keep client records, personal information, credentials and incident exports in your own environment.
+<p>This notice covers AI Operations Manager at <a href="https://operationsmanagement.tools">operationsmanagement.tools</a> and <a href="https://ai-operations-manager-e6nn.onrender.com">ai-operations-manager-e6nn.onrender.com</a>. Both addresses reach the same service. The configuration was checked on 29 November 2026.</p>
 
-## What the application keeps
+<h2>What you send</h2>
 
-The application does not persist search text, request bodies or client IP addresses. Access logging is disabled and request diagnostics use bounded generic messages. Rate and concurrency limits use aggregate process memory; they do not create per-IP identities or visitor histories. Requests still pass through process memory while being handled.
+<p>A website search puts the words you enter in the URL. That URL may remain in your browser history or in a link you share. An MCP client sends tool arguments, such as search terms, unit IDs and pagination cursors, in a request body. Use general terms. Keep personal information, client records, incident details and credentials in your own environment.</p>
 
-The persistent store contains published corpus snapshots, indexes, active-edition state, operator dispositions and the signing key for pagination cursors. It is operational state, not a query-history database. The application does not train a model or send requests to a model provider. An MCP client or its model provider has its own data handling, independent of this service.
+<h2>What the application keeps</h2>
 
-## Hosting and proxy records
+<p>The application handles requests in memory. It disables HTTP access logging, uses generic request diagnostics and counts traffic across the process to limit load. It does not persist search text, request bodies or visitor IP addresses. The service has no user accounts or analytics integration. It makes no model calls. Your MCP client and its model provider handle data under their own settings and policies.</p>
 
-These application properties do not establish that a deployed host retains no data. A hosting provider, TLS endpoint, reverse proxy, network service or operating system can process connection metadata under its own configuration and policies. The prepared Caddy template enables no access log and discards runtime log output; this reduces diagnostics and does not change the VPS provider's practices. Render's platform logging and retention have not been configured or verified by preparing its Blueprint.
+<p>The persistent disk holds published editions and indexes, the active edition and its history, operator decisions and a key used to sign pagination cursors. Render's encrypted daily snapshots cover this disk. Render keeps those snapshots in the same region for seven days. <a href="https://render.com/docs/disks#disk-snapshots">Render disk snapshots</a>.</p>
 
-Render is the selected provider for the planned managed deployment. The actual service hostname, region, provider retention settings and public operator contact have not yet been accepted or verified. Before opening an instance to users, its operator must publish those actual details at the instance's privacy location and verify that its logging settings match the notice. Do not interpret this source document as a provider-specific zero-retention promise.
+<h2>Hosting and logs</h2>
 
-For a source-code privacy issue, contact the project maintainers through the [public repository](https://github.com/ansea09/ai-operations-manager). Do not place private request contents in a public issue. Questions about an operated instance belong with its published operator contact; that contact must be established before launch.
+<p>Render hosts one Starter web-service instance with a 1 GB disk in Oregon, United States. Its network and TLS infrastructure handles connections to both addresses and can process connection metadata, including client IP addresses. The workspace uses the Hobby plan. Render documents seven days of retention for service logs in the service's region. The individual HTTP request log view in the Render dashboard requires a Pro workspace or higher. No external log stream was found in the workspace or service settings inspected on the date above. <a href="https://render.com/docs/logging">Render logging and retention</a>.</p>
 
-© 2026 Anna Lubenchenko. [CC BY 4.0](../LICENSES/CC-BY-4.0.txt).
+<p>The seven-day period describes the operator's Render service logs. Render's own security, network and account processing follows its <a href="https://render.com/privacy">privacy policy</a>. Other installations of this software have their own operators and hosting arrangements.</p>
+
+<h2>Contact the operator</h2>
+
+<p>Anna Lubenchenko maintains this instance. For a general privacy question or to request a confidential follow-up, open a <a href="https://github.com/ansea09/ai-operations-manager/issues">project issue</a> with a general subject only. Issues are public. Keep request contents, identifying details and secrets out of the issue.</p>
+
+<p>© 2026 Anna Lubenchenko. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
