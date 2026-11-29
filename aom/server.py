@@ -89,7 +89,7 @@ def create_app(store, *, public=None):
     from mcp.server.transport_security import TransportSecuritySettings
     from starlette.applications import Starlette
     from starlette.requests import Request
-    from starlette.responses import HTMLResponse, JSONResponse, PlainTextResponse
+    from starlette.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response
     from starlette.routing import Route
     from starlette.middleware.trustedhost import TrustedHostMiddleware
     import anyio
@@ -106,8 +106,21 @@ def create_app(store, *, public=None):
 
     _bound_sdk_diagnostics()
 
+    # This stateless endpoint never issues a session ID to terminate with DELETE.
+    mcp_methods = ('GET', 'HEAD', 'POST', 'OPTIONS')
+
     class Transport:
         async def __call__(self, scope, receive, send):
+            if scope['method'] == 'HEAD':
+                # Describe the GET stream without opening it or claiming a fixed length.
+                response = Response(media_type='text/event-stream', headers={'Cache-Control': 'no-store'})
+                del response.headers['Content-Length']
+                await response(scope, receive, send)
+                return
+            if scope['method'] == 'OPTIONS':
+                response = Response(status_code=204, headers={'Allow': ', '.join(mcp_methods)})
+                await response(scope, receive, send)
+                return
             await manager.handle_request(scope, receive, send)
 
     @asynccontextmanager
@@ -243,13 +256,17 @@ def create_app(store, *, public=None):
 
     app = Starlette(routes=[Route('/', home), Route('/publication/{publication}', contents), Route('/unit/{unit}', unit),
         Route('/search', search), Route('/status', status), Route('/healthz', health),
-        Route('/connect', connect), Route('/privacy', privacy), Route('/mcp', Transport(), methods=['GET', 'POST', 'DELETE'])], lifespan=lifespan)
+        Route('/connect', connect), Route('/privacy', privacy), Route('/mcp', Transport(), methods=mcp_methods)], lifespan=lifespan)
     app.state.library = library
 
     class LocalBoundary:
         def __init__(self, inner): self.inner = inner
         async def __call__(self, scope, receive, send):
             if scope['type'] == 'http':
+                # Render terminates TLS upstream. Serve both spellings directly so
+                # routing never constructs a redirect using the internal HTTP scheme.
+                if scope['path'] == '/mcp/':
+                    scope = dict(scope, path='/mcp', raw_path=b'/mcp')
                 from urllib.parse import urlsplit
                 headers = dict(scope.get('headers', []))
                 origin = headers.get(b'origin')
