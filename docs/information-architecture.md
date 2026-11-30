@@ -1,6 +1,6 @@
 # Finding and connecting operations methods
 
-Version 0.10.2 · 1 December 2026
+Version 0.11.0 · 1 December 2026
 
 ## Purpose and readers
 
@@ -64,6 +64,28 @@ The verification protects the following results:
 - Operating questions can enter through G04, follow a candidate to its full method and preserve the stated result, recipient and stop/reuse condition. A sufficient request or accepted queue must not be turned into a compulsory investigation.
 
 Tests for the access arrangement inspect these contributions directly. They retain the original operating question and distinguish retrieval, reading, navigation and an applied conclusion. The release checks cover the complete selected corpus and the new navigation contracts. The observed results are recorded below.
+
+## Search and recovery in 0.11.0
+
+The release keeps the literal AND candidate rule and changes the order within the eligible set. Results rank first by the number of distinct query terms matched in the title, then by whether any pair of distinct query terms occurs adjacently in either order, then by BM25 and unit ID. The adjacency signal is a yes/no tie-breaker; it does not count phrases, require the submitted word order or add candidates. Compact and full search use the same order. These lexical signals do not establish semantic relevance or make the first result an applicable method. The reader still checks the full method's question and conditions.
+
+Search execution accepts at most 512 Unicode characters and 32 raw word occurrences. The word counter uses sequences of Unicode alphanumeric characters, excludes underscores and counts repeated words before deduplication or SQLite tokenization. The separate intake ceiling is 4,096 characters. An otherwise valid, admitted request within that ceiling but over an execution limit returns `status: "error"`, `error.code: "invalid_argument"` and the actual top-level snapshot. `error.details` supplies the limits, received character and term counts, `reason: "query_limit_exceeded"` and `search_executed: false`. `error.recovery` retains the original query and active filters with `effective_query: null`, and offers explicit shorter queries or available question routes pinned to that snapshot. The server neither truncates the query nor runs a suggested request. Input above the intake ceiling receives the bounded generic validation error rather than an expanded recovery response.
+
+Every successful search using `topic: "software-operations"` includes `data.filter_context`, even when results are nonempty and no entry wording matches. This topic locates G09; the profile leads to applicable methods across other operating topics. The context offers the available G09 route and a `retry_without_profile_filter` request. That retry preserves the submitted query and kind, effective detail level and limit, and current snapshot; it drops the profile topic and cursor so the changed search starts at its first page. An execution-limit error can include `error.filter_context` and the available guide route, but it offers no repeat of the invalid query with the topic removed.
+
+The entry vocabulary is version 1.1.0 with seven groups. The new `missing-task-description` and `completion-evidence` groups supply bounded wording choices beside matching empty or nonempty queries. An absent description does not establish unreadiness when an accepted specification supplies the needed context; completed child tasks do not establish acceptance of the parent result. The vocabulary retains those boundaries and source sections. Its version and digest identify the serving resource separately from a corpus snapshot. Neither vocabulary help nor profile context changes the original query automatically.
+
+G05 now explains these search contracts. The release retains the seven tools, complete G05/G09 reading requirements, optional client skill, canonical method conditions, attribution, relations and snapshot/rollback semantics. It adds no model runtime, semantic retrieval, client records or private source material.
+
+Acceptance for 0.11.0 is planned to check the following before a verification result is recorded:
+
+- Literal eligibility remains unchanged while title coverage, pair adjacency, BM25 and ID determine the documented order; query-word reversal and compact/full pagination preserve the intended equivalence.
+- Execution-limit boundaries cover Unicode characters, repeated terms and underscores; rejected queries execute no search and return valid, bounded recovery or the generic intake error as appropriate.
+- Profile context appears on empty and nonempty filtered searches; its explicit retry preserves the other choices, drops the cursor and topic, and is absent for a rejected query.
+- New vocabulary examples and their boundary cases preserve the original query, route only to available sections and offer help without selecting a method or making a diagnosis.
+- The complete selected corpus still reads exactly after build, activation, rollback and reactivation; source, schema, contract and runtime checks cover the integrated release.
+
+This section records the changed behavior and acceptance scope. It does not report a completed 0.11.0 test run or hosted acceptance; the older results below retain their original release scope.
 
 ## Reading and discovery in 0.10.0
 

@@ -1,0 +1,209 @@
+"""HTTP and MCP expose rejected-query recovery without claiming an empty search."""
+from contextlib import asynccontextmanager
+from html.parser import HTMLParser
+import importlib.util
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from urllib.parse import parse_qs, urlsplit
+
+from aom.build import build
+from aom.store import activate
+from scripts.check_engineering_contracts import validate
+
+ROOT = Path(__file__).resolve().parents[1]
+SDK = importlib.util.find_spec('mcp') is not None and importlib.util.find_spec('httpx') is not None
+if SDK:
+    import httpx
+    from mcp import ClientSession
+    from mcp.client.streamable_http import streamable_http_client
+    from aom.hosting import PublicHosting
+    from aom.server import create_app
+
+
+class SearchHTML(HTMLParser):
+    def __init__(self, text):
+        super().__init__()
+        self.inputs = {}
+        self.selected = set()
+        self.links = []
+        self.cards = []
+        self.tags = []
+        self.feed(text)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        self.tags.append(tag)
+        if tag == 'input':
+            self.inputs[attrs.get('name')] = attrs
+        if tag == 'option' and 'selected' in attrs:
+            self.selected.add(attrs['value'])
+        if tag == 'a' and 'href' in attrs:
+            self.links.append(attrs['href'])
+        if tag == 'article' and 'data-unit' in attrs:
+            self.cards.append(attrs['data-unit'])
+
+
+@unittest.skipUnless(SDK, 'Install serving dependencies for HTTP and MCP recovery checks.')
+class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.temp.cleanup)
+        cls.store = Path(cls.temp.name) / 'store'
+        cls.snapshot = build(ROOT, Path('selections/public.json'), cls.store)['snapshot']
+        activate(cls.store, cls.snapshot, None)
+
+    def setUp(self):
+        self.origin = 'https://recovery.example'
+        self.app = create_app(self.store, public=PublicHosting(self.origin, burst=1000, rate_per_second=1000))
+
+    def web(self):
+        return httpx.AsyncClient(transport=httpx.ASGITransport(app=self.app), base_url=self.origin)
+
+    @asynccontextmanager
+    async def session(self):
+        async with self.app.router.lifespan_context(self.app):
+            async with self.web() as web:
+                async with streamable_http_client(self.origin + '/mcp', http_client=web) as (read, write, _):
+                    async with ClientSession(read, write) as client:
+                        await client.initialize()
+                        yield client
+
+    def assert_pinned_links(self, page):
+        for url in page.links:
+            target = urlsplit(url)
+            self.assertFalse(target.netloc, url)
+            self.assertFalse(target.scheme, url)
+            if target.path.startswith(('/search', '/unit/', '/publication/')):
+                self.assertEqual([self.snapshot], parse_qs(target.query).get('snapshot'), url)
+
+    async def test_character_and_term_rejections_keep_form_and_offer_shorter_requests(self):
+        queries = ['z' * 513, ' '.join(['work'] * 33)]
+        async with self.web() as web:
+            for query in queries:
+                with self.subTest(length=len(query)):
+                    response = await web.get('/search', params={
+                        'q': query, 'kind': 'pattern', 'topic': 'software-operations',
+                        'detail_level': 'full', 'limit': 3, 'snapshot': self.snapshot})
+                    self.assertEqual(400, response.status_code, response.text)
+                    self.assertEqual(self.snapshot, response.headers['X-AOM-Snapshot'])
+                    self.assertIn('Search was not run', response.text)
+                    self.assertIn('No search was run', response.text)
+                    self.assertNotIn('No materials matched', response.text)
+                    self.assertNotIn('No matches', response.text)
+                    page = SearchHTML(response.text)
+                    self.assertEqual(query, page.inputs['q']['value'])
+                    self.assertEqual('4096', page.inputs['q']['maxlength'])
+                    self.assertEqual({'pattern', 'software-operations'}, page.selected)
+                    self.assertEqual('full', page.inputs['detail_level']['value'])
+                    self.assertEqual('3', page.inputs['limit']['value'])
+                    self.assertEqual([], page.cards)
+                    self.assert_pinned_links(page)
+                    requests = [parse_qs(urlsplit(url).query) for url in page.links
+                                if urlsplit(url).path == '/search']
+                    self.assertTrue(requests)
+                    for params in requests:
+                        self.assertNotEqual([query], params['q'])
+                        self.assertNotIn('topic', params)
+                        self.assertNotIn('kind', params)
+                        self.assertEqual(['full'], params['detail_level'])
+                        self.assertEqual(['3'], params['limit'])
+                    choice = next(url for url in page.links if urlsplit(url).path == '/search')
+                    self.assertEqual(200, (await web.get(choice)).status_code)
+
+    async def test_rejected_query_is_escaped_and_oversized_input_stays_bounded(self):
+        query = ('\"><script>alert(1)</script> & missing task description ' * 12).strip()
+        async with self.web() as web:
+            rejected = await web.get('/search', params={'q': query, 'snapshot': self.snapshot})
+            self.assertEqual(400, rejected.status_code)
+            page = SearchHTML(rejected.text)
+            self.assertEqual(query, page.inputs['q']['value'])
+            self.assertNotIn('script', page.tags)
+            self.assertNotIn('onclick=', rejected.text)
+            self.assertIn('&lt;script&gt;', rejected.text)
+            self.assert_pinned_links(page)
+            oversized = await web.get('/search', params={'q': 'z' * 4097, 'snapshot': self.snapshot})
+            self.assertEqual(400, oversized.status_code)
+            self.assertNotIn('Choose a next search step', oversized.text)
+            self.assertNotIn('z' * 100, oversized.text)
+
+    async def test_rejection_preserves_a_valid_filter_missing_from_snapshot_facets(self):
+        async with self.web() as web:
+            response = await web.get('/search', params={
+                'q': 'z' * 513, 'topic': 'unlisted-topic', 'snapshot': self.snapshot})
+            self.assertEqual(400, response.status_code)
+            self.assertEqual({'unlisted-topic'}, SearchHTML(response.text).selected)
+
+    async def test_nonempty_profile_notice_precedes_results_and_preserves_other_choices(self):
+        async with self.web() as web:
+            response = await web.get('/search', params={
+                'q': 'work request', 'topic': 'software-operations', 'kind': 'guide',
+                'detail_level': 'full', 'limit': 1, 'snapshot': self.snapshot})
+            self.assertEqual(200, response.status_code, response.text)
+            page = SearchHTML(response.text)
+            self.assertTrue(page.cards)
+            self.assertLess(response.text.index('profile-context'), response.text.index('<article'))
+            self.assertIn('does not include every method', response.text)
+            retries = [url for url in page.links if urlsplit(url).path == '/search']
+            self.assertEqual(1, len(retries))
+            params = parse_qs(urlsplit(retries[0]).query)
+            self.assertEqual(['work request'], params['q'])
+            self.assertEqual(['guide'], params['kind'])
+            self.assertEqual(['full'], params['detail_level'])
+            self.assertEqual(['1'], params['limit'])
+            self.assertNotIn('topic', params)
+            self.assertNotIn('cursor', params)
+            self.assert_pinned_links(page)
+            retried = await web.get(retries[0])
+            self.assertEqual(200, retried.status_code)
+            self.assertNotIn('profile-context', retried.text)
+
+    async def test_nonempty_wording_hints_precede_literal_candidates(self):
+        async with self.web() as web:
+            response = await web.get('/search', params={
+                'q': 'parent task completion evidence', 'snapshot': self.snapshot})
+            self.assertEqual(200, response.status_code)
+            page = SearchHTML(response.text)
+            self.assertTrue(page.cards)
+            self.assertNotIn('OM.P14', page.cards)
+            self.assertLess(response.text.index('Choose a next search step'), response.text.index('<article'))
+            self.assertIn('completion evidence', response.text)
+            self.assertIn('acceptance condition', response.text)
+
+    async def test_mcp_exposes_bounds_and_typed_recovery_guidance(self):
+        async with self.session() as client:
+            tools = await client.list_tools()
+            search = next(tool for tool in tools.tools if tool.name == 'search')
+            for text in ('512', '32', '4096', 'error.recovery', 'data.filter_context'):
+                self.assertIn(text, search.description)
+            query_schema = search.inputSchema['properties']['query']
+            self.assertEqual([], validate('z' * 4096, query_schema, {}))
+            self.assertTrue(validate('z' * 4097, query_schema, {}))
+            query = 'z' * 513
+            response = await client.call_tool('search', {
+                'query': query, 'topic': 'software-operations', 'expected_snapshot': self.snapshot})
+            self.assertTrue(response.isError)
+            result = response.structuredContent
+            self.assertEqual(result, json.loads(response.content[0].text))
+            self.assertEqual(self.snapshot, result['snapshot'])
+            self.assertEqual('query_limit_exceeded', result['error']['details']['reason'])
+            self.assertFalse(result['error']['details']['search_executed'])
+            self.assertIsNone(result['error']['recovery']['effective_query'])
+            self.assertEqual(2, len(response.content))
+            hint = response.content[1].text
+            self.assertIn('no search was run', hint)
+            self.assertIn('error.recovery', hint)
+            self.assertNotIn('No matches', hint)
+            self.assertNotIn(query, hint)
+            normal = await client.call_tool('search', {
+                'query': 'work request', 'topic': 'software-operations', 'expected_snapshot': self.snapshot})
+            self.assertFalse(normal.isError)
+            self.assertTrue(normal.structuredContent['data']['results'])
+            self.assertIn('data.filter_context', normal.content[1].text)
+            self.assertNotIn('No matches', normal.content[1].text)
+
+
+if __name__ == '__main__':
+    unittest.main()

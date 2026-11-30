@@ -512,7 +512,9 @@
               "properties": {
                 "query": {
                   "type": "string",
-                  "minLength": 1
+                  "minLength": 1,
+                  "pattern": "^[\\s\\S]{1,4096}(?![\\s\\S])",
+                  "description": "Literal AND search executes at most 512 characters and 32 Unicode alphanumeric term occurrences (underscore separates terms). Inputs up to 4096 characters receive actionable recovery when over these execution limits; longer inputs are rejected without echo."
                 },
                 "kind": {
                   "enum": [
@@ -958,6 +960,9 @@
                 },
                 "recovery": {
                   "$ref": "#/$defs/search_recovery"
+                },
+                "filter_context": {
+                  "$ref": "#/$defs/profile_filter_context"
                 }
               },
               "required": [
@@ -1120,6 +1125,56 @@
               "required": [
                 "code",
                 "message"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "tool",
+            "status",
+            "snapshot",
+            "error"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "const": "search"
+            },
+            "status": {
+              "const": "error"
+            },
+            "snapshot": {
+              "type": "string",
+              "minLength": 1
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "const": "invalid_argument"
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "details": {
+                  "$ref": "#/$defs/query_limit_details"
+                },
+                "recovery": {
+                  "$ref": "#/$defs/rejected_search_recovery"
+                },
+                "filter_context": {
+                  "$ref": "#/$defs/profile_filter_context"
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "details",
+                "recovery"
               ],
               "additionalProperties": false
             }
@@ -1380,6 +1435,15 @@
                 "compact",
                 "full"
               ]
+            },
+            "kind": {
+              "enum": [
+                "model",
+                "pattern",
+                "guide",
+                "tradeoff",
+                "case"
+              ]
             }
           },
           "required": [
@@ -1515,6 +1579,27 @@
             "request"
           ],
           "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "retry_without_profile_filter"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "request": {
+              "$ref": "#/$defs/recovery_search_request"
+            }
+          },
+          "required": [
+            "kind",
+            "label",
+            "request"
+          ],
+          "additionalProperties": false
         }
       ]
     },
@@ -1643,6 +1728,214 @@
         "entry_mode",
         "entry_terms",
         "suggestions"
+      ],
+      "additionalProperties": false
+    },
+    "rejected_search_recovery": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "const": "query_limit_exceeded"
+        },
+        "original_query": {
+          "type": "string",
+          "minLength": 1
+        },
+        "effective_query": {
+          "type": "null"
+        },
+        "active_filters": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "model",
+                "pattern",
+                "guide",
+                "tradeoff",
+                "case"
+              ]
+            },
+            "topic": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[\\s\\S]{1,128}(?![\\s\\S])"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "notice": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dictionary": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+            },
+            "binding": {
+              "const": "serving_release"
+            },
+            "source_path": {
+              "const": "corpus/en/contracts/search-entry-terms.json"
+            }
+          },
+          "required": [
+            "version",
+            "sha256",
+            "binding",
+            "source_path"
+          ],
+          "additionalProperties": false
+        },
+        "entry_mode": {
+          "enum": [
+            "matched_wording",
+            "examples_to_choose_if_relevant"
+          ]
+        },
+        "entry_terms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "definition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "boundary": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_sections": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "definition",
+              "boundary",
+              "source_sections"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "suggestions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/recovery_suggestion"
+          }
+        }
+      },
+      "required": [
+        "reason",
+        "original_query",
+        "effective_query",
+        "active_filters",
+        "notice",
+        "dictionary",
+        "entry_mode",
+        "entry_terms",
+        "suggestions"
+      ],
+      "additionalProperties": false
+    },
+    "profile_filter_context": {
+      "type": "object",
+      "properties": {
+        "topic": {
+          "const": "software-operations"
+        },
+        "role": {
+          "const": "profile_locator"
+        },
+        "notice": {
+          "type": "string",
+          "minLength": 1
+        },
+        "suggestions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/recovery_suggestion"
+          }
+        }
+      },
+      "required": [
+        "topic",
+        "role",
+        "notice",
+        "suggestions"
+      ],
+      "additionalProperties": false
+    },
+    "query_limit_details": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "const": "query_limit_exceeded"
+        },
+        "search_executed": {
+          "const": false
+        },
+        "limits": {
+          "type": "object",
+          "properties": {
+            "max_characters": {
+              "const": 512
+            },
+            "max_terms": {
+              "const": 32
+            },
+            "max_input_characters": {
+              "const": 4096
+            }
+          },
+          "required": [
+            "max_characters",
+            "max_terms",
+            "max_input_characters"
+          ],
+          "additionalProperties": false
+        },
+        "received": {
+          "type": "object",
+          "properties": {
+            "characters": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "terms": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "characters",
+            "terms"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "reason",
+        "search_executed",
+        "limits",
+        "received"
       ],
       "additionalProperties": false
     }
