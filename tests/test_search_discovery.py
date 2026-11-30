@@ -1,0 +1,168 @@
+"""Search recovery preserves literal results and offers bounded authored choices."""
+import json
+from copy import deepcopy
+from pathlib import Path
+import tempfile
+import unittest
+
+from aom.build import build
+from aom.discovery import DICTIONARY_PATH, recovery_needed
+from aom.library import Library
+from aom.store import activate
+from scripts.check_engineering_contracts import validate, schema_support
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class SearchDiscoveryTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.temp.cleanup)
+        store = Path(cls.temp.name) / "store"
+        cls.snapshot = build(ROOT, Path("selections/public.json"), store)["snapshot"]
+        activate(store, cls.snapshot, None)
+        cls.library = Library(store, public_origin="https://library.example")
+
+    def search(self, query, **arguments):
+        response = self.library.call({"tool": "search", "arguments": {
+            "query": query, "expected_snapshot": self.snapshot, **arguments}})
+        self.assertEqual("ok", response["status"], response)
+        return response["data"]
+
+    def test_filter_recovery_preserves_query_snapshot_and_display_choice(self):
+        data = self.search("QA", kind="pattern", topic="software-operations", detail_level="full", limit=3)
+        self.assertEqual([], data["results"])
+        recovery = data["recovery"]
+        self.assertEqual("QA", recovery["original_query"])
+        self.assertEqual("QA", recovery["effective_query"])
+        self.assertEqual({"kind": "pattern", "topic": "software-operations"}, recovery["active_filters"])
+        retry = next(row for row in recovery["suggestions"] if row["kind"] == "retry_without_filters")
+        self.assertEqual({"tool": "search", "arguments": {"query": "QA", "limit": 3,
+                         "detail_level": "full", "expected_snapshot": self.snapshot}}, retry["request"])
+        response = self.library.call(retry["request"])
+        self.assertEqual("ok", response["status"], response)
+        self.assertTrue(response["data"]["results"])
+
+    def test_successful_empty_queries_include_actionable_pinned_routes(self):
+        for query in ("unmatchablezzzzword", "почему задачи застревают", "???"):
+            with self.subTest(query=query):
+                data = self.search(query)
+                self.assertEqual([], data["results"])
+                self.assertIsNone(data["next_cursor"])
+                self.assertEqual("compact", data["detail_level"])
+                recovery = data["recovery"]
+                self.assertEqual(query, recovery["effective_query"])
+                self.assertEqual({}, recovery["active_filters"])
+                self.assertEqual("no_literal_matches", recovery["reason"])
+                routes = [row for row in recovery["suggestions"] if row["kind"] == "question_route"]
+                self.assertEqual({"OM.G04:operating-questions", "OM.G09:choose-the-method"},
+                                 {row["section"] for row in routes})
+                for row in routes:
+                    self.assertEqual(self.snapshot, row["request"]["arguments"]["expected_snapshot"])
+                    response = self.library.call(row["request"])
+                    self.assertEqual("ok", response["status"], response)
+                    self.assertTrue(response["data"]["complete"])
+                self.assertIn("neither the absence", recovery["notice"])
+                self.assertEqual("examples_to_choose_if_relevant", recovery["entry_mode"])
+
+    def test_handover_hints_do_not_expand_nonempty_literal_results(self):
+        original = self.search("handover")
+        alternative = self.search("handoff")
+        self.assertTrue(original["results"])
+        recovery = original["recovery"]
+        self.assertEqual("handover", recovery["original_query"])
+        self.assertEqual("handover", recovery["effective_query"])
+        self.assertEqual("entry_wording_help", recovery["reason"])
+        self.assertNotEqual([row["id"] for row in original["results"]],
+                            [row["id"] for row in alternative["results"]])
+        hints = [row for row in recovery["suggestions"] if row["kind"] == "english_query"]
+        self.assertIn("handoff", [row["query"] for row in hints])
+        self.assertIn("not universally required", recovery["entry_terms"][0]["boundary"])
+        self.assertFalse(any(row["kind"] == "retry_without_filters" for row in recovery["suggestions"]))
+
+    def test_entry_matching_is_bounded_and_word_based(self):
+        self.assertTrue(recovery_needed("HAND OVER", empty=False))
+        self.assertFalse(recovery_needed("handoverish", empty=False))
+        data = self.search("handover qa vague request tooling repair lead time", topic="software-operations")
+        self.assertEqual([], data["results"])
+        self.assertLessEqual(len(data["recovery"]["entry_terms"]), 2)
+        self.assertLessEqual(len(data["recovery"]["suggestions"]), 7)
+        self.assertEqual("serving_release", data["recovery"]["dictionary"]["binding"])
+
+    def test_compact_search_retains_selection_fields_and_full_read_path(self):
+        compact = self.search("work request", limit=3)
+        full = self.search("work request", limit=3, detail_level="full")
+        self.assertEqual([row["id"] for row in full["results"]], [row["id"] for row in compact["results"]])
+        self.assertLess(len(json.dumps(compact)), len(json.dumps(full)))
+        for small, large in zip(compact["results"], full["results"]):
+            self.assertEqual(small["citation"], large["citation"])
+            self.assertIn("snapshot=" + self.snapshot, small["citation"]["url"])
+            self.assertEqual(small["snippet"], large["snippet"])
+            for key in ("id", "title", "kind", "publication", "unit_version", "intended_use", "applicability", "topics"):
+                self.assertEqual(small["unit"][key], large["unit"][key])
+            self.assertEqual(small["unit"]["relation_count"], len(large["unit"]["relations"]))
+            self.assertEqual(small["unit"]["source_count"], len(large["unit"]["source_refs"]))
+            self.assertIn("source_path", small["unit"])
+            self.assertNotIn("resolved_sources", small["unit"])
+
+    def test_dictionary_has_grounded_definitions_and_boundary_examples(self):
+        dictionary = json.loads(DICTIONARY_PATH.read_text())
+        self.assertTrue(dictionary["definition"])
+        self.assertTrue(dictionary["maintenance_rule"])
+        self.assertLessEqual(len(dictionary["entries"]), 8)
+        for entry in dictionary["entries"]:
+            for field in ("definition", "boundary", "ordinary_example", "boundary_example"):
+                self.assertTrue(entry[field])
+            self.assertLessEqual(len(entry["queries"]), 2)
+            for section in entry["source_sections"]:
+                response = self.library.call({"tool": "read_section", "arguments": {
+                    "publication": "AOM.Library", "section": section, "expected_snapshot": self.snapshot}})
+                self.assertEqual("ok", response["status"], response)
+
+    def test_schema_admits_actual_compact_full_empty_and_wording_responses(self):
+        schema = json.loads((ROOT / "schemas/application-contract.schema.json").read_text())
+        self.assertEqual([], schema_support(schema))
+        cases = [
+            {"query": "work request"},
+            {"query": "work request", "detail_level": "full"},
+            {"query": "QA", "kind": "pattern", "topic": "software-operations"},
+            {"query": "handover"},
+        ]
+        for args in cases:
+            with self.subTest(args=args):
+                request = {"tool": "search", "arguments": {"expected_snapshot": self.snapshot, **args}}
+                response = self.library.call(request)
+                self.assertEqual("ok", response["status"], response)
+                self.assertEqual([], validate(request, schema["$defs"]["request"], schema))
+                self.assertEqual([], validate(response, schema["$defs"]["response"], schema))
+                for suggestion in response["data"].get("recovery", {}).get("suggestions", []):
+                    followup = suggestion["request"]
+                    self.assertEqual(self.snapshot, followup["arguments"]["expected_snapshot"])
+                    self.assertEqual([], validate(followup, schema["$defs"]["request"], schema))
+                    result = self.library.call(followup)
+                    self.assertEqual("ok", result["status"], result)
+                    self.assertEqual([], validate(result, schema["$defs"]["response"], schema))
+
+    def test_schema_rejects_invalid_detail_and_untyped_recovery_requests(self):
+        schema = json.loads((ROOT / "schemas/application-contract.schema.json").read_text())
+        request = {"tool": "search", "arguments": {"query": "QA", "kind": "pattern",
+                   "topic": "software-operations", "expected_snapshot": self.snapshot}}
+        response = self.library.call(request)
+        mutations = [
+            lambda value: value["data"].update(detail_level="brief"),
+            lambda value: value["data"]["recovery"].update(active_filters=[]),
+            lambda value: value["data"]["recovery"]["dictionary"].update(sha256="invalid"),
+            lambda value: value["data"]["recovery"]["suggestions"][0]["request"].update(tool="read_pattern"),
+            lambda value: value["data"]["recovery"]["suggestions"][0]["request"]["arguments"].pop("expected_snapshot"),
+        ]
+        for mutate in mutations:
+            changed = deepcopy(response)
+            mutate(changed)
+            self.assertTrue(validate(changed, schema["$defs"]["response"], schema))
+        request["arguments"]["detail_level"] = "brief"
+        self.assertTrue(validate(request, schema["$defs"]["request"], schema))
+
+
+if __name__ == "__main__":
+    unittest.main()

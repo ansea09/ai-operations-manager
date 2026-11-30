@@ -153,9 +153,19 @@ class NavigationRuntimeTests(unittest.TestCase):
         data = self.call('search', query='needle')['data']
         self.assertEqual('FIX.P01', data['results'][0]['unit']['id'])
         self.assertEqual('FIX.P01:first', data['results'][0]['matching_section']['id'])
+        self.assertEqual('compact', data['detail_level'])
+        self.assertNotIn('relations', data['results'][0]['unit'])
         detail = self.call('get_table_of_contents', publication='FIX.LIBRARY',
                            unit='FIX.P01', expected_snapshot=self.snapshot)['data']['unit']
-        self.assertEqual(detail, data['results'][0]['unit'])
+        full = self.call('search', query='needle', detail_level='full')['data']
+        self.assertEqual('full', full['detail_level'])
+        self.assertEqual(detail, full['results'][0]['unit'])
+        for field in ('id', 'kind', 'title', 'snippet', 'citation', 'matching_section'):
+            self.assertEqual(data['results'][0][field], full['results'][0][field])
+        for field in ('intended_use', 'applicability', 'topics', 'unit_version'):
+            self.assertEqual(detail[field], data['results'][0]['unit'][field])
+        self.assertEqual(len(detail['relations']), data['results'][0]['unit']['relation_count'])
+        self.assertEqual(len(detail['source_refs']), data['results'][0]['unit']['source_count'])
         links = self.call('backlinks', id='FIX.P01', expected_snapshot=self.snapshot)['data']
         self.assertEqual('FIX.M01', links['outgoing'][0]['target'])
 

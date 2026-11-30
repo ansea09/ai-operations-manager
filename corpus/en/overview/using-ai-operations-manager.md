@@ -2,7 +2,7 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.4.0
+version: 0.5.0
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -44,7 +44,7 @@ The server supplies a short startup instruction and tool descriptions that point
 
 Use the JSON fields declared by each tool. `search` takes `query`, not `q`; copy full IDs from results. `read_section` requires both `publication` and `section`. A response wraps its result in `data` and reports its edition in top-level `snapshot`. For subsequent connected calls that accept it, pass that edition in `expected_snapshot`. The MCP adapter can also return a separate text hint after the JSON content for startup, a successful empty search or an error. Read that hint alongside the structured result; it does not replace the response status, error code or source text.
 
-Read further search or catalogue pages only when needed to find an adequate candidate or answer a coverage question; a cursor does not require exhausting the results. For needed search or publication pagination, copy `data.next_cursor` into `cursor`, preserve the query and filters, and keep `expected_snapshot`. Stop when `next_cursor` is `null`. For a deliberately limited reading, copy `data.next_offset` into `offset`, keep the selected ID, limit and edition, and concatenate successive portions until `next_offset` is `null`. `complete: true` on the final portion does not recover a missed earlier portion. A tool response saved in full has not necessarily been read in full by the assistant. If the client truncates a response, obtain the missing portions before claiming a complete reading.
+Read further search or catalogue pages only when needed to find an adequate candidate or answer a coverage question; a cursor does not require exhausting the results. For needed search or publication pagination, copy `data.next_cursor` into `cursor`, preserve the query, filters and `detail_level`, and keep `expected_snapshot`. Stop when `next_cursor` is `null`. For a deliberately limited reading, copy `data.next_offset` into `offset`, keep the selected ID, limit and edition, and concatenate successive portions until `next_offset` is `null`. `complete: true` on the final portion does not recover a missed earlier portion. A tool response saved in full has not necessarily been read in full by the assistant. If the client truncates a response, obtain the missing portions before claiming a complete reading.
 
 <a id="OM.G05:choose-the-operating-profile"></a>
 ## Choose the operating profile
@@ -59,6 +59,8 @@ A title such as “Delivery Manager” occurs in several industries. When the wo
 Call `get_table_of_contents(publication="AOM.Library", expected_snapshot=<current snapshot>)` for the publication's compact material cards and topic facets. Use each card's purpose, applicability, kind and topics to choose a candidate. A kind names the text's contribution: guide, model, pattern, tradeoff or case. A topic groups operating questions, and one unit can contribute to several topics. Neither catalogue order nor a shared topic prescribes an execution sequence.
 
 For the subject overview, read [G06: Operations Management — Purpose and Architecture](operations-management-purpose-and-architecture.md). For a term whose meaning affects the decision, use [G07: Operations Concepts and Distinctions](../concepts/operations-concepts-and-distinctions.md). [G04](compose-patterns-through-receiving-results.md) routes operating situations to conditional candidate methods. [G08: Public Sources and Attribution](../../bibliography.md) identifies source editions, contributions and exact source identifiers.
+
+Search also defaults to `detail_level: "compact"`. Its cards preserve purpose, applicability, source path, relation/source counts, the source excerpt and any matching-section locator. Request `detail_level: "full"` only when the detailed records for those results are needed, or request one selected unit through the catalogue. The query, literal matching and ranking are the same in both modes; changing the detail level requires restarting pagination.
 
 The compact catalogue retains each material's identity, purpose, applicability, topics and counts of authored relations and source references. It omits detailed relation records and source citations; omission does not mean that they are absent. To obtain a selected material's full card with relation conditions, source references, resolved source entries and subsections, add `unit: "OM.P13"`, for example, to `get_table_of_contents` with the same publication and snapshot. Use a returned card ID rather than fetching details for the whole catalogue. Full `read_pattern` and `read_section` responses also retain these details. Copy a returned section ID into `read_section.section`. An ID such as `OM.P13:procedure` identifies an authored section within P13; the full unit remains `OM.P13`. Do not infer an ID from a heading's current wording. Omit `limit` and `offset` for the complete selected text.
 
@@ -79,6 +81,8 @@ Relations and `backlinks` help find a useful next result. A `requires_result` ed
 ## Recover a successful empty search
 
 The search uses literal words with AND matching; adding terms can exclude a useful candidate. It does not infer synonyms. A timeout, permission error, unavailable service or `snapshot_mismatch` response is a failed request, not a successful empty result. Resolve the reported failure or disclose it; for a changed snapshot, obtain the current edition and restart affected discovery instead of carrying an old cursor forward.
+
+An empty successful search includes `data.recovery`: the original query, active filters and explicit next requests pinned to the same snapshot. Choose a relevant action rather than execute every suggestion. A retry without filters retains the query. English wording suggestions come from a small authored vocabulary; they may also appear beside nonempty results when the query matches that vocabulary. They never change the submitted query or establish a diagnosis. Their dictionary version and digest identify a serving-release resource separately from the corpus snapshot. G04/G09 routes appear only when their sections exist in that snapshot. The profile locator selects G09 alone; follow it to methods across operating topics.
 
 After an `ok` response with no results:
 

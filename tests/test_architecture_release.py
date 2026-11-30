@@ -16,7 +16,7 @@ from unittest.mock import patch
 from aom.admission import record_disposition, policy_record
 from aom.build import build
 from aom.common import AOMError, canonical_bytes, sha256_bytes
-from aom.release import (MODULES, pack_release, verify_release, restore_release,
+from aom.release import (MODULES, MODULE_RESOURCES, pack_release, verify_release, restore_release,
                          _publish_new)
 from aom.store import activate
 
@@ -38,6 +38,10 @@ class LocalReleaseTests(unittest.TestCase):
             path = ROOT / 'aom' / (module + '.py')
             if path.exists():
                 shutil.copyfile(path, self.source / 'aom' / path.name)
+                for resource in MODULE_RESOURCES.get(module, ()):
+                    destination = self.source / resource
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(ROOT / resource, destination)
         shutil.copyfile(ROOT / 'schemas/application-contract.schema.json', self.source / 'schemas/application-contract.schema.json')
         (self.source / 'aom/__init__.py').write_text('__version__ = "0.2.0-archived-test"\n')
         self.manifest = build(ROOT / 'examples/i1/s1', Path('selection.json'), self.store)
@@ -94,8 +98,11 @@ class LocalReleaseTests(unittest.TestCase):
     def test_current_archive_contains_exact_runtime_dependency_closure(self):
         record = self.pack()
         files = record['identity']['files']
-        for module in ('navigation', 'hosting'):
+        for module in ('navigation', 'hosting', 'discovery', 'reading'):
             self.assertIn(f'app/aom/{module}.py', files)
+        resource = 'corpus/en/contracts/search-entry-terms.json'
+        self.assertIn('app/' + resource, files)
+        self.assertEqual((self.source / resource).read_bytes(), (self.bundle / 'app' / resource).read_bytes())
         for relative in files:
             if not relative.startswith('app/aom/') or not relative.endswith('.py'):
                 continue
@@ -106,6 +113,32 @@ class LocalReleaseTests(unittest.TestCase):
                 if isinstance(node, ast.ImportFrom) and node.level == 1 and node.module:
                     dependency = f'app/aom/{node.module.split(".")[0]}.py'
                     self.assertIn(dependency, files, f'{relative} imports missing {dependency}')
+
+    def test_pack_rejects_missing_runtime_helper_or_resource(self):
+        for relative in ('aom/discovery.py', 'aom/reading.py', 'corpus/en/contracts/search-entry-terms.json'):
+            path = self.source / relative
+            original = path.read_bytes()
+            path.unlink()
+            try:
+                with self.subTest(relative=relative), self.assertRaises(AOMError):
+                    self.pack()
+                self.assertFalse(self.bundle.exists())
+            finally:
+                path.write_bytes(original)
+
+    def test_restored_search_uses_archived_discovery_code_and_dictionary(self):
+        record = self.pack()
+        restore_release(self.bundle, self.destination, self.store)
+        # The restored subprocess has a separate cwd and no PYTHONPATH; source
+        # resources cannot accidentally satisfy a missing archive dependency.
+        for query in ('queue', 'unmatchablezzzzword'):
+            response = self.call_restored({'tool': 'search', 'arguments': {
+                'query': query, 'expected_snapshot': self.snapshot}})
+            self.assertEqual('ok', response['status'], response)
+            self.assertEqual('compact', response['data']['detail_level'])
+        dictionary = response['data']['recovery']['dictionary']
+        self.assertEqual(record['identity']['files']['app/' + dictionary['source_path']], dictionary['sha256'])
+        self.assertEqual([], response['data']['results'])
 
     def test_restored_archived_code_reads_exact_bytes_with_new_key(self):
         record = self.pack(configuration={'port': 8123})

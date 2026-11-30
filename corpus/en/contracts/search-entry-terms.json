@@ -1,0 +1,65 @@
+{
+  "schema_version": "aom-search-entry-terms-v1",
+  "dictionary_version": "1.0.0",
+  "definition": "An entry term is a reader's wording that can lead to an authored operating question. It is a discovery aid, not a synonym assertion, diagnosis, or instruction to apply a method.",
+  "maintenance_rule": "An editor adds or changes an entry only with an observed wording problem, an available authored source section, an ordinary example, a boundary example, and a regression check. Keep the list small; review terminology with changes to its source sections. Do not add private case text.",
+  "matching_rule": "Match complete case-insensitive word sequences in the original query. Show at most two matching entries and two short English queries per entry. Never change the submitted query or combine suggestions with its search terms automatically.",
+  "empty_result_rule": "Zero literal matches describe this query and its filters in this edition. They establish neither the absence of a useful method nor a cause of the operating problem. Offer explicit recovery choices; the reader decides whether a route or term fits.",
+  "default_entry_ids": ["work-request", "handover"],
+  "routes": [
+    {"section": "OM.G04:operating-questions", "label": "Browse operating questions"},
+    {"section": "OM.G09:choose-the-method", "label": "Choose a method for software operations"}
+  ],
+  "entries": [
+    {
+      "id": "handover",
+      "input_terms": ["handover", "hand over", "signoff", "sign off"],
+      "definition": "A result may need a named receiving responsibility and a usable continuation.",
+      "boundary": "An owned queue or an existing agreement may already settle receiving responsibility; a separate acceptance event is not universally required.",
+      "queries": ["handoff", "next step"],
+      "source_sections": ["OM.G04:operating-questions", "OM.G04:software-search-entry-points", "OM.G09:choose-the-method"],
+      "ordinary_example": "A completed review has no identified receiver for the next required action.",
+      "boundary_example": "Completed work is already in an owned queue under an agreed continuation policy."
+    },
+    {
+      "id": "work-request",
+      "input_terms": ["task statement", "task definition", "unclear task", "vague request"],
+      "definition": "The request may need an explicit problem, purpose, receiving use, or expected result before selecting an approach.",
+      "boundary": "A short request can be sufficient when its relevant agreements and context are already available; length is not a quality test.",
+      "queries": ["work request", "task framing"],
+      "source_sections": ["OM.G04:operating-questions", "OM.G04:software-search-entry-points", "OM.G09:choose-the-method"],
+      "ordinary_example": "A request names a new tool without explaining the problem or who will use the result.",
+      "boundary_example": "A concise correction points to a stable specification and a known receiving use."
+    },
+    {
+      "id": "lead-time",
+      "input_terms": ["lead time", "delivery late", "late delivery", "delivery delay"],
+      "definition": "A delivery concern can require measurement, constraint discrimination, or a forecast and agreement.",
+      "boundary": "A late item alone does not identify a bottleneck; a date request and a causal investigation can require different methods.",
+      "queries": ["lead time", "forecast"],
+      "source_sections": ["OM.G04:operating-questions", "OM.G09:choose-the-method"],
+      "ordinary_example": "Delivery dates are being missed and the operating question has not yet distinguished causes from commitments.",
+      "boundary_example": "A team needs a date estimate without proposing a change to its flow."
+    },
+    {
+      "id": "tooling-work",
+      "input_terms": ["developer tooling", "tooling repair", "build failure", "pipeline timeout", "invisible work"],
+      "definition": "Tooling, support, or review may consume capacity without being represented in the operating arrangement.",
+      "boundary": "A technical fault still needs technical diagnosis; an operating method does not identify its technical cause.",
+      "queries": ["invisible work", "work request"],
+      "source_sections": ["OM.G04:operating-questions", "OM.G04:software-search-entry-points", "OM.G09:choose-the-method"],
+      "ordinary_example": "Repeated tooling repair consumes time that is absent from the team's work picture.",
+      "boundary_example": "A known pipeline fault has a clear repair procedure and adequate receiving criteria."
+    },
+    {
+      "id": "quality-review",
+      "input_terms": ["qa", "test signoff", "test sign off", "completed review"],
+      "definition": "Quality or review wording may refer to the task, reuse of a completed result, or receiving responsibility.",
+      "boundary": "QA is not a diagnosis or a single method. A software profile locates guidance; it is not a topic filter covering every relevant method.",
+      "queries": ["next step", "handoff"],
+      "source_sections": ["OM.G04:software-search-entry-points", "OM.G09:choose-the-method"],
+      "ordinary_example": "A completed test result does not identify the next required action or its receiver.",
+      "boundary_example": "A quality signal needs interpretation before anyone chooses an intervention."
+    }
+  ]
+}
