@@ -311,8 +311,8 @@
     {
       "path": "corpus/en/overview/software-operations.md",
       "license": "CC-BY-4.0",
-      "sha256": "81493557a031fbccdb4a420e8b2b38c87448f2b82d72bb97fe3253184b6bcca4",
-      "bytes": 16628
+      "sha256": "00d6a96af98367dea04ab1735c4e697e309c2be68c4fc5c68a68673c59a6c05d",
+      "bytes": 17401
     },
     {
       "path": "corpus/en/overview/using-ai-operations-manager.md",
@@ -460,8 +460,8 @@
     },
     {
       "path": "docs/deployment.md",
-      "sha256": "79362a2271c0e75620eea4aec57acf3074343256e5b00bfd2c2d96f6b195463d",
-      "bytes": 23539,
+      "sha256": "3cfe2e341749939c693a1e143409193b18c61aab961d10ae6761cebc8eb8018d",
+      "bytes": 26311,
       "license": "CC-BY-4.0"
     },
     {
@@ -642,7 +642,7 @@
       "bytes": 108045,
       "license": "MIT",
       "path": "selections/public.json",
-      "sha256": "eb28d824976b2994db64287ec55943677fc0c8b42ea794279a851ec9e3c6a380"
+      "sha256": "f2707e8ffaa05255eb5e0da82a672d19ad24d21e74fee8824a3ad9828109ef6a"
     },
     {
       "path": "skills/operations-manager/SKILL.md",
@@ -796,10 +796,10 @@
     },
     {
       "path": "tests/test_server_guidance.py",
-      "sha256": "75271cea1777fdb82b5c7604793187776ef43e80dedfc8bcecd771f0ba8cc994",
-      "bytes": 20692,
+      "sha256": "de27e50c8f7fbd7616bb917b9d9fa883c1601fe1ad5e911f4faa88f74c39d641",
+      "bytes": 21460,
       "license": "MIT"
     }
   ],
-  "content_id": "24ccd41c974c761e11c96556f2ee4c0e5554061784289b5bafc8a80b354848ee"
+  "content_id": "a772445282a1b9989a593ddc7cf2def795b2b62cfb0568850eebdcfe152b6484"
 }

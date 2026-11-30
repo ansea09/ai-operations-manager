@@ -204,6 +204,17 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                                 'compare the stored aggregate, the value sent and the displayed value'):
                 self.assertIn(instruction, text)
 
+            # Both actions must reach the client on the branch where every test step matched.
+            branch = next(paragraph for paragraph in text.split('\n\n')
+                          if paragraph.startswith('**If the defect does not reproduce**'))
+            for instruction in ('conditions and results of the control run',
+                                'expected and observed values at each step',
+                                'comparable evidence from the original affected batch',
+                                'request its identifier', 'source events and counter readings',
+                                'Keep the defect open'):
+                with self.subTest(instruction=instruction):
+                    self.assertIn(instruction, branch)
+
     async def test_general_route_survives_an_unavailable_software_profile(self):
         selection = json.loads((self.source / 'selections/public.json').read_text())
         profile = next(unit for unit in selection['units'] if unit['metadata']['id'] == 'OM.G09')
