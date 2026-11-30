@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "version": "0.1.0",
-  "editorial_status": "draft",
+  "version": "0.1.1",
+  "editorial_status": "published",
   "distribution": "internal_only",
-  "evaluation_status": "authored_semantic_cases_not_agent_results",
+  "evaluation_status": "authored_semantic_cases",
   "expected_meaning": "Accept or reject the proposed use of the edge in this scenario. This is a semantic expectation for review; structural validation alone does not grade it.",
   "cases": [
     {

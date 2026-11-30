@@ -2,12 +2,12 @@
 id: OM.G03
 kind: guide
 title: Read Flow Charts and Test the Explanation
-version: 0.1.2
+version: 0.1.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Use a relevant flow view to identify and test an operating explanation without treating chart shape as a cause or an automatic instruction to intervene.
 applicability:
@@ -49,7 +49,7 @@ validation_refs: []
 
 Use a chart when it helps an operating owner answer a particular question: what is still waiting, whether accepted output stopped, or which change needs explanation. A chart organizes observations. It does not identify a bottleneck, explain a tail or authorize a priority change by its shape alone.
 
-Start from the existing adequate view. If a few events or a known resource window already settle the decision, use them directly. This guide does not require a dashboard, every chart below or a new monitoring project. Its examples are constructed teaching data, not validated classifiers or field evidence.
+Start from the existing adequate view. If a few events or a known resource window already settle the decision, use them directly. This guide does not require a dashboard, every chart below or a new monitoring project. Its examples are constructed teaching data.
 
 ## Select the view for the question
 
@@ -135,11 +135,11 @@ Return **question → chart construction and coverage → literal observation �
 
 Stop when the requested conclusion is supported and any required response has its next usable step. Drawing more charts consumes attention and can create spurious inquiries. Reopen after a changed event meaning, population, workflow, observation cadence, baseline, useful response window or new evidence that alters an affected explanation.
 
-## Grounds and evaluation limits
+## Grounds and checks
 
-The chart vocabulary comes from the specified chapters of Vacanti and Vacanti/Seele, read in full within the two books. Their diagrams were used to check meaning; none is reproduced here. The small source tables, routing procedure and examples are authored. They are open development material, not independent evaluation data.
+The chart vocabulary comes from the specified chapters of Vacanti and Vacanti/Seele, read in full within the two books. Their diagrams were used to check meaning; none is reproduced here. The small source tables, routing procedure and examples are authored. They are open development material.
 
-OPS.15.1 by Anatoly Levenchuk was read in full through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`; see its pinned source and [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). It supports the measurement constructions, not a universal shape-to-cause detector. Development checks vary initial cohorts, delayed entry, real acceptance batches, returned visits, multiplicity and current response windows. A correctly drawn figure does not establish a correct diagnosis, passed agent evaluation or operating improvement.
+OPS.15.1 by Anatoly Levenchuk was read in full through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`; see its pinned source and [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). It supports the measurement constructions, not a universal shape-to-cause detector. Development checks vary initial cohorts, delayed entry, real acceptance batches, returned visits, multiplicity and current response windows. A correctly drawn figure does not establish a correct diagnosis or operating improvement.
 
 ## Attribution and source scope
 

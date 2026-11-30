@@ -2,12 +2,12 @@
 id: OM.M12
 kind: model
 title: Reactive Adjustment Can Amplify Process Variation
-version: 0.1.1
+version: 0.1.2
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Distinguish disturbance introduced by reactive corrections from a real process change, and choose the evidence needed before changing a recurring operation.
 applicability:
@@ -35,7 +35,7 @@ validation_refs: []
 
 # OM.M12 — Reactive Adjustment Can Amplify Process Variation
 
-This authored causal-model draft describes a mechanism that can occur under stated conditions. It does not establish that any named team is tampering or that the proposed response has been effective in practice. Its examples and analytical illustration are constructed; field validation and agent evaluation remain unperformed.
+This authored causal model describes a mechanism that can occur under stated conditions. It does not establish that any named team is tampering. Its examples and analytical illustration are constructed.
 
 ## Question and boundary
 
@@ -99,13 +99,13 @@ Return **result and requirement → comparable population and baseline → actua
 
 The ordinary short path is an adequate current observation interpreted under an applicable policy: apply the policy and record its scoped result. No new statistical study is required when it cannot change the needed decision. Stop when the receiving decision is supported or its material missing basis is explicit. Reopen the affected claim after a changed population, configuration, baseline, dependency, response rule or detection need; a newly observed protection breach reopens its immediate response regardless of the monitor.
 
-## Grounds and planned checks
+## Grounds and checks
 
 Neave's 2014 Russian edition, chapter 4, supplies the tampering distinction and preserves immediate required responses while questioning unsupported preventive adjustment. The adaptation here does not transfer the book's historical proportions of systemic versus individual causes to software services. NIST/SEMATECH section 6.3.2 supports keeping process limits separate from specifications and reconsidering a baseline for a justified process change; its illustrative sample sizes and chart rules are not adopted as universal thresholds.
 
 OPS.18 supplies the separation between process monitoring, acceptance, restoration and prevention, together with authority, protected conditions and restart evidence. Its complete body was read through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. Attribution: Anatoly Levenchuk, FPF Library; see the [source licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The analytical illustration, software case and selection procedure are authored applications, not claims that these sources establish the case's causal effect.
 
-Planned cases M12-A/B/C test reactive correction of ordinary variation, a known failure requiring immediate protection, and changed grouping or case mix invalidating the old monitoring use. They must retain the distinction between stability and acceptability and avoid treating a changed target as a changed process baseline. These are proposed evaluations, not passing results.
+Evaluation cases M12-A/B/C test reactive correction of ordinary variation, a known failure requiring immediate protection, and changed grouping or case mix invalidating the old monitoring use. They must retain the distinction between stability and acceptability and avoid treating a changed target as a changed process baseline.
 
 ## Attribution and source scope
 

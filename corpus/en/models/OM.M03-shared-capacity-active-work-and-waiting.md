@@ -2,13 +2,13 @@
 id: OM.M03
 kind: model
 title: Shared Capacity, Active Work and Waiting
-version: 0.1.2
+version: 0.1.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 updated: 2026-11-27
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Explain how several work demands compete for the same qualified provision and distinguish actual occupation, reserved availability, waiting and future demand.
 applicability:
@@ -40,7 +40,7 @@ validation_refs: []
 
 Use this model when a queue owner or service owner needs to explain why apparently sufficient resources do not support the required result. One specialist may prepare requirements, review code, respond to incidents and support deployed services. Naming those functions in different plans does not give each plan another specialist. Conversely, a task waiting for an external input need not occupy that specialist throughout its recorded duration.
 
-This is an authored model draft. Its constructed examples explain conditional mechanisms; they do not establish a diagnosis of an enterprise, an effective staffing rule or a measured intervention effect.
+This is an authored model. Its constructed examples explain conditional mechanisms; they do not establish a diagnosis of an enterprise, an effective staffing rule or a measured intervention effect.
 
 ## Boundary and quantities
 
@@ -108,13 +108,13 @@ Return a compact account of **result/window → actual resource → current and 
 
 Observation and schedule maintenance consume provision too. Stop at the resolution needed for the current decision, preserve sufficient unchanged accounts, and reopen affected claims after changed mix, readiness, resource identity, qualification, calendar, return behavior or service obligation. A corrected plan establishes a better account; it does not establish that the operation has changed.
 
-## Grounds and evaluation limits
+## Grounds and checks
 
 TameFlow contributes the future-workload perspective and the distinction between productive, protective and excess capacity. Its illustrative gains, universal constraint claims and equation of item waiting with reclaimed effort are not adopted. The CIO guide contributes the conditional accumulation of operating demand after release. The [public bibliography](../../bibliography.md#seven-book-sources) identifies the editions, contributions and transfer limits.
 
 OPS.19 by Anatoly Levenchuk supplies preservation of distinct work, measures, horizons and protection conditions in a cross-case decision. Its complete body was read through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, source commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`; see the pinned source and [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). This model is an authored application, not an implementation of every dependency.
 
-Development cases must distinguish continuous occupation from waiting, joint from independent provision, future demand from ready work, and an actual deficit from a failed ordering. The [portfolio case C03](../cases/OM.C03-portfolio-starts-and-operating-load.md) develops the post-launch branch. These are teaching and evaluation requirements; no passing agent or field result is asserted.
+Development cases must distinguish continuous occupation from waiting, joint from independent provision, future demand from ready work, and an actual deficit from a failed ordering. The [portfolio case C03](../cases/OM.C03-portfolio-starts-and-operating-load.md) develops the post-launch branch.
 
 ## Attribution and source scope
 

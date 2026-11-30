@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "purpose": "Declared Python dependencies for the source-only preview; recipients install these packages themselves.",
+  "purpose": "Declared Python dependencies for the source package; recipients install these packages themselves.",
   "recorded_at": "2026-11-27",
   "package_version": "0.4.2",
   "distribution": "source-only; no vendored third-party packages or interpreter",

@@ -1,10 +1,10 @@
 # Contributing
 
-This source preview is maintained by Anna Lubenchenko. A useful contribution makes a method easier to apply, corrects a supported error, or improves the local reading software while preserving the distinction between a draft explanation and a validated result.
+This library is maintained by Anna Lubenchenko. A useful contribution makes a method easier to apply, corrects a supported error, or improves the local reading software while preserving the distinction between an authored explanation and a validated result.
 
 ## Prepare a change
 
-Describe the problem, the changed behavior or explanation, and how you checked it. For a corpus change, identify the affected unit, the conditions under which the rule applies, and its source or reasoning. Keep draft status and constructed-example labels unless there is evidence for a different status. Update the bibliography and source references when the change uses another work.
+Describe the problem, the changed behavior or explanation, and how you checked it. For a corpus change, identify the affected unit, the conditions under which the rule applies, and its source or reasoning. Keep publication status separate from validation evidence. Preserve constructed-example labels and evidence limits; add validation claims only when supported by actual evidence. Update the bibliography and source references when the change uses another work.
 
 Include only material you have the right to contribute. Exclude confidential or identifiable client information, private messages, recordings, transcripts, source-book copies and other people's unpublished material. A real situation does not become a public example merely by removing its company name. If rights or confidentiality are uncertain, discuss the issue without attaching the restricted material.
 
@@ -22,4 +22,4 @@ This statement is a contribution attestation, not a copyright assignment. Filing
 
 ## Report an issue or rights concern
 
-Use the channel through which you received this preview to reach the maintainer; this package does not advertise a hosted issue tracker or dedicated reporting endpoint. For a reproducible defect, include the package content ID, Python version, command and relevant error, without secrets or private input. For a source or rights concern, identify the file or unit, the source and the requested correction. The maintainer can then inspect the actual edition and decide whether to correct it or stop serving it.
+Use the channel through which you received this package to reach the maintainer; this package does not advertise a hosted issue tracker or dedicated reporting endpoint. For a reproducible defect, include the package content ID, Python version, command and relevant error, without secrets or private input. For a source or rights concern, identify the file or unit, the source and the requested correction. The maintainer can then inspect the actual edition and decide whether to correct it or stop serving it.

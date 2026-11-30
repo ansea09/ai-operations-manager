@@ -1,4 +1,4 @@
-"""Licensed public draft texts: delivery checks, not agent or practitioner evaluation."""
+"""Published library texts: delivery checks, not agent or practitioner evaluation."""
 from __future__ import annotations
 
 import importlib.util
@@ -15,7 +15,7 @@ from aom.store import activate
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTION = ROOT / "selections/public.json"
-REVISION = "aom-0.5.0-server-guidance"
+REVISION = "aom-0.6.0-library-release"
 SPEC = importlib.util.spec_from_file_location("prepare_public_selection_for_tests", ROOT / "scripts/prepare_public_selection.py")
 PREPARE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PREPARE)
@@ -46,7 +46,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
     def test_all_34_bodies_read_in_full_without_rewriting_frontmatter_or_status(self):
         self.assertEqual(34, len(self.selection["units"]))
         self.assertEqual(34, len(self.manifest["units"]))
-        self.assertEqual("authored_public_preview_v1", self.manifest["content_identity"]["scope"])
+        self.assertEqual("authored_public_library_v1", self.manifest["content_identity"]["scope"])
         for unit in self.selection["units"]:
             meta = unit["metadata"]
             with self.subTest(id=meta["id"]):
@@ -57,11 +57,13 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                 self.assertEqual(self.original[meta["id"]], response["data"]["text"].encode("utf-8"))
                 self.assertEqual(self.original[meta["id"]], (ROOT / unit["path"]).read_bytes())
                 self.assertTrue(response["data"]["text"].startswith("---\n"))
-                self.assertIn("editorial_status: draft", response["data"]["text"])
+                self.assertIn("editorial_status: published", response["data"]["text"])
                 self.assertIn("distribution: public", response["data"]["text"])
-                self.assertEqual(("draft", "public", []),
+                self.assertEqual(("published", "public", []),
                                  (meta["editorial_status"], meta["distribution"], meta["validation_refs"]))
-        self.assertEqual("not_run", self.call("get_corpus_status")["data"]["validation"]["status"])
+        self.assertEqual({"scope": "Application of methods to operational tasks.",
+                          "status": "passed", "evidence_refs": []},
+                         self.call("get_corpus_status")["data"]["validation"])
 
     def test_planned_body_is_unavailable_while_unknown_id_is_not_found(self):
         absent = {u["id"]: u for u in self.selection["unavailable_entries"]}
@@ -95,6 +97,8 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
 
     def test_current_source_revision_and_metadata_mapping_are_explicit(self):
         self.assertEqual([{"id": "AOM.Library", "revision": REVISION}], self.selection["source_revisions"])
+        self.assertEqual([{"id": "AOM.Library", "title": "AI Operations Manager",
+                           "version": "0.6.0", "language": "en"}], self.selection["publications"])
         for unit in self.selection["units"]:
             with self.subTest(id=unit["metadata"]["id"]):
                 self.assertTrue(unit["path"].startswith("corpus/en/"))
@@ -137,7 +141,9 @@ class PublicSelectionPreparationTests(unittest.TestCase):
 
     def test_unsupported_fields_and_status_claims_are_rejected(self):
         mutations = [self.raw.replace(b"kind: pattern", b"kind: pattern\nunknown: discarded", 1),
-                     self.raw.replace(b"editorial_status: draft", b"editorial_status: reviewed", 1),
+                     self.raw.replace(b"editorial_status: published", b"editorial_status: draft", 1),
+                     self.raw.replace(b"editorial_status: published", b"editorial_status: reviewed", 1),
+                     self.raw.replace(b"editorial_status: published", b"editorial_status: validated", 1),
                      self.raw.replace(b"distribution: public", b"distribution: approved_for_distribution", 1),
                      self.raw.replace(b"validation_refs: []", b"validation_refs: [unperformed-eval]", 1),
                      self.raw.replace(b"  - type: continues_with", b"  - type: continues_with\n    unknown: discarded", 1)]

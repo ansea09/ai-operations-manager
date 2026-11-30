@@ -1,6 +1,6 @@
 """Explicit source admission adapters; never imported by the serving reader.
 
-JSON sidecars select exact UTF-8 Markdown bodies. The public source-preview
+JSON sidecars select exact UTF-8 Markdown bodies. The public-library
 adapter verifies pinned body and licensing-file bytes; this does not publish
 anything, admit a hosted service or establish method validation.
 """
@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 from .common import canonical_bytes, sha256_bytes
 from .snapshot import (SELECTION_VERSION, AUTHORED_SELECTION_VERSION,
-    PUBLIC_SELECTION_VERSION, PUBLIC_SCOPE,
+    PUBLIC_SELECTION_VERSION, PUBLIC_SCOPES,
     _fail, _text, _relative_file, _publication, _metadata, _unavailable_entries,
     _relation_endpoints, _license_files, HASH)
 
@@ -32,7 +32,7 @@ def selection_identity(selection, source_root: Path):
     if not isinstance(selection, dict):
         _fail("Selection shape is invalid.")
     scope = selection.get("scope")
-    if scope == PUBLIC_SCOPE:
+    if scope in PUBLIC_SCOPES:
         fields.update({"unavailable_entries", "license_files"})
         expected_version = PUBLIC_SELECTION_VERSION
     elif scope == "authored_internal_v1":
@@ -44,7 +44,7 @@ def selection_identity(selection, source_root: Path):
         _fail("Unsupported source admission profile.")
     if set(selection) != fields or selection["format_version"] != expected_version:
         _fail("Selection shape or version is invalid.")
-    if scope == PUBLIC_SCOPE:
+    if scope in PUBLIC_SCOPES:
         _license_files(selection["license_files"])
         for reference in selection["license_files"]:
             raw = _relative_file(source_root, reference["path"]).read_bytes()
@@ -70,7 +70,7 @@ def selection_identity(selection, source_root: Path):
         _fail("An empty selection is not a usable snapshot.")
     entries, bodies, ids, paths = [], {}, set(), set()
     for selected in selection["units"]:
-        selected_fields = {"path", "metadata"} | ({"expected_body_sha256"} if scope == PUBLIC_SCOPE else set())
+        selected_fields = {"path", "metadata"} | ({"expected_body_sha256"} if scope in PUBLIC_SCOPES else set())
         if not isinstance(selected, dict) or set(selected) != selected_fields:
             _fail("Selected entry shape is invalid.")
         meta, relative = selected["metadata"], selected["path"]
@@ -82,7 +82,7 @@ def selection_identity(selection, source_root: Path):
             _fail("Duplicate unit identifier or source path.")
         ids.add(meta["id"]); paths.add(relative)
         raw = path.read_bytes()
-        if scope == PUBLIC_SCOPE:
+        if scope in PUBLIC_SCOPES:
             expected = selected["expected_body_sha256"]
             if not isinstance(expected, str) or HASH.fullmatch(expected) is None or sha256_bytes(raw) != expected:
                 _fail("Public source body changed after the reviewed selection.")
@@ -104,8 +104,8 @@ def selection_identity(selection, source_root: Path):
                 "publications": sorted(pubs, key=lambda p: p["id"]),
                 "source_revisions": sorted(revisions, key=lambda p: p["id"]),
                 "admitted_entries": sorted(entries, key=lambda e: (e["id"], e["path"]))}
-    if scope in {"authored_internal_v1", PUBLIC_SCOPE}:
+    if scope == "authored_internal_v1" or scope in PUBLIC_SCOPES:
         identity["unavailable_entries"] = sorted(unavailable, key=lambda e: e["id"])
-    if scope == PUBLIC_SCOPE:
+    if scope in PUBLIC_SCOPES:
         identity["license_files"] = [dict(row) for row in sorted(selection["license_files"], key=lambda row: row["path"])]
     return identity, bodies

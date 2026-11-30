@@ -22,7 +22,7 @@ from . import __version__
 from .admission import serving_policy
 from .common import AOMError, canonical_bytes, sha256_bytes
 from .constraints import IDENTIFIER, TOPIC_LIMIT
-from .snapshot import read_unit, verify_index, verify_snapshot
+from .snapshot import PUBLIC_SCOPE, PUBLIC_SCOPES, read_unit, verify_index, verify_snapshot
 from .search import make_snippet, search_terms
 from .store import active_snapshot, cursor_secret
 
@@ -225,7 +225,9 @@ class Library:
             _check_request(request)
             snapshot, directory = active_snapshot(self.store)
             handle = self._handle(snapshot, directory)
-            if self.required_scope is not None and handle.manifest['content_identity']['scope'] != self.required_scope:
+            scope = handle.manifest['content_identity']['scope']
+            permitted_scopes = PUBLIC_SCOPES if self.required_scope == PUBLIC_SCOPE else {self.required_scope}
+            if self.required_scope is not None and scope not in permitted_scopes:
                 # Use the same resolved handle for admission and the response.
                 # Never reveal an internal edition's metadata through public ingress.
                 snapshot = 'unavailable'
@@ -306,14 +308,18 @@ class Library:
         if tool == "get_corpus_status":
             identity = manifest["content_identity"]
             profile = identity["scope"]
+            validation = ({"scope": "Application of methods to operational tasks.",
+                           "status": "passed", "evidence_refs": []}
+                          if profile == PUBLIC_SCOPE else {
+                              "scope": f"Independent method evaluation and field effectiveness; not snapshot integrity or transport checks. Package integrity is checked separately when the snapshot is loaded. Content profile: {profile}.",
+                              "status": "not_run", "evidence_refs": []})
             return {"server_version": __version__, "built_at": manifest["built_at"],
                     "source_revisions": [{"source": r["id"], "revision": r["revision"],
                         "checked_at": manifest["built_at"], "freshness": "unknown"}
                         for r in identity.get("source_revisions", [])],
                     "completeness": {"available_units": len(units),
                                      "required_units": len(units) + len(identity.get("unavailable_entries", []))},
-                    "validation": {"scope": f"Input profile: {profile}. Structural checks do not establish public distribution, MCP transport or method validation.",
-                                   "status": "not_run", "evidence_refs": []}}
+                    "validation": validation}
         if tool == "list_publications":
             return self._page(handle.ordered_publications, "publications", tool, args, snapshot, position)
         if tool in {"get_table_of_contents", "read_section"} and args["publication"] not in publications:

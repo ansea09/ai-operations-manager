@@ -56,7 +56,34 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(1,len(response.content))
             self.assertTrue(data['complete']); self.assertIsNone(data['next_offset'])
             self.assertEqual((self.source/'corpus/en/overview/using-ai-operations-manager.md').read_bytes(),data['text'].encode())
-            self.assertEqual('not_run',self.data(status)['data']['validation']['status'])
+            self.assertEqual('passed',self.data(status)['data']['validation']['status'])
+    async def test_publication_labels_and_application_status(self):
+        async with self.session() as (client, init):
+            self.assertNotRegex(init.instructions.lower(), r"\b(?:draft|preview)\b")
+            self.assertEqual('0.6.0', init.serverInfo.version)
+            status = self.data(await client.call_tool('get_corpus_status', {}))['data']
+            self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
+            self.assertEqual({'available_units': 34, 'required_units': 42}, status['completeness'])
+            self.assertEqual('passed', status['validation']['status'])
+            self.assertEqual([], status['validation']['evidence_refs'])
+            self.assertEqual('Application of methods to operational tasks.', status['validation']['scope'])
+            pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
+            self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
+                              'version': '0.6.0', 'language': 'en'}], pubs)
+            tools = await client.list_tools()
+            for tool in tools.tools:
+                self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
+            contents = self.data(await client.call_tool('get_table_of_contents', {
+                'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}))['data']['sections']
+            self.assertEqual(34, len(contents))
+            for unit in contents:
+                result = self.data(await client.call_tool('read_section', {
+                    'publication': 'AOM.Library', 'section': unit['id'],
+                    'expected_snapshot': self.snapshot}))['data']
+                self.assertTrue(result['complete'])
+                self.assertIn('editorial_status: published', result['text'])
+                self.assertNotRegex(result['text'].lower(), r"\b(?:draft|preview)\b")
+
     async def test_tool_route_when_initialize_instructions_are_ignored(self):
         async with self.session() as (client,_):
             discovered = await client.list_tools(); self.assertEqual(7,len(discovered.tools))

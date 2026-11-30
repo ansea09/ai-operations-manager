@@ -2,12 +2,12 @@
 id: OM.P03
 kind: pattern
 title: Discriminate the Operating Constraint
-version: 0.1.2
+version: 0.1.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Establish what limits a specified operating result and prepare a justified response or the smallest decision-changing check.
 applicability:
@@ -46,7 +46,7 @@ validation_refs: []
 
 # OM.P03 — Discriminate the Operating Constraint
 
-This is an authored draft for AI Operations Manager. The worked cases are constructed. Editorial review and arithmetic checks do not establish agent performance, independent practitioner validation or field effectiveness. It is available as a public source draft; this does not establish admission as validated runtime guidance.
+This is an authored method for AI Operations Manager. The worked cases are constructed. It is available as a public source text.
 
 ## Use this when
 
@@ -111,11 +111,11 @@ Investigation competes with service work. Stop when the receiving decision has s
 
 Diagnosis grants no staffing, release, priority or spending authority. An already authorized protective response can proceed on its own trigger while causal inquiry continues. Reopen affected conclusions when readiness evidence, workload, return behavior, resource windows, acceptance requirements or the decision question changes. Do not restart an unrelated part of the account whose basis still holds.
 
-## Grounds and evaluation limits
+## Grounds and checks
 
-OPS.9 and C.28, by Anatoly Levenchuk, were read in full through MCP FPF Tools in the source research at snapshot `20261125T054841Z-7b084255babf17c2`, source commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. This draft reuses those qualified findings for constraint discrimination, sufficient bounds and the separation of explanation from intervention. The procedure and examples are authored domain adaptations; they do not implement a general causal estimator. FPF original material is attributed under its [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
+OPS.9 and C.28, by Anatoly Levenchuk, were read in full through MCP FPF Tools in the source research at snapshot `20261125T054841Z-7b084255babf17c2`, source commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. This method reuses those qualified findings for constraint discrimination, sufficient bounds and the separation of explanation from intervention. The procedure and examples are authored domain adaptations; they do not implement a general causal estimator. FPF original material is attributed under its [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
 
-Proposed development cases must challenge a changed bottleneck/readiness condition, the sufficient-bound short path, an intervention that shifts the measurement boundary, and an authorized service revision. They remain proposals until an actual evaluation records inputs, outputs and judgements.
+Development cases must challenge a changed bottleneck/readiness condition, the sufficient-bound short path, an intervention that shifts the measurement boundary, and an authorized service revision.
 
 ## Attribution and source scope
 

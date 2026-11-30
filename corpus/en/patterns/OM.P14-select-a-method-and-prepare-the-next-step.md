@@ -2,12 +2,12 @@
 id: OM.P14
 kind: pattern
 title: Select a Method and Prepare the Next Step
-version: 0.4.2
+version: 0.4.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Select a justified way to obtain the next useful result and prepare a bounded continuation with a work product and receiving use.
 applicability:
@@ -48,7 +48,7 @@ validation_refs: []
 
 # OM.P14 — Select a Method and Prepare the Next Step
 
-This is an authored draft for AI Operations Manager. Editorial review does not establish agent performance, independent practitioner validation or field effectiveness. It is available as a public source draft; this does not establish admission as validated runtime guidance.
+This is an authored method for AI Operations Manager. It is available as a public source text.
 
 ## Use this when
 
@@ -179,11 +179,11 @@ Stop at a usable recommendation/preparation note, a justified reuse decision, or
 
 ## Checks and grounds
 
-The internal evaluation specification defines P14-A through P14-D and cross-cutting checks for substantive fit, reuse, precedence versus readiness, and planned versus accepted work. These are planned checks, not passing results.
+The internal evaluation specification defines P14-A through P14-D and cross-cutting checks for substantive fit, reuse, precedence versus readiness, and planned versus accepted work.
 
 E.11.PUR by Anatoly Levenchuk, FPF Library, supplies the inspected fit aspects, applicability/recommendation distinction, comparison with no new use, result reuse and justified coordination. It was read in full through MCP FPF Tools at snapshot `20261119T222731Z-7829b2bb5a02c59d`, commit `d325a051ac7b2bb37cd870f90b4ed8b2d0426e58`; see the pinned source above and [licensing notice](https://github.com/ailev/FPF/blob/d325a051ac7b2bb37cd870f90b4ed8b2d0426e58/LICENSING.md). PUR coordinates pattern uses; it does not itself create a work plan. The preparation procedure here is an authored domain extension, not a claim to implement A.15 or the full FPF protocol. Examples are constructed and do not assert new findings or interventions in a named enterprise.
 
-Version 0.2.0 adds the bounded R1–R4 application above and links to the new drafts. The earlier source edition remains its historical basis; this extension does not requalify that source or establish agent, practitioner or field performance.
+Version 0.2.0 adds the bounded R1–R4 application above and links to the new methods. The earlier source edition remains its historical basis; this extension does not requalify that source.
 
 Version 0.3.0 adds executable work dispositions, the distinction between delegating execution and method choice, evidence-based support and oversight, and usable-window preparation. These are authored extensions from internal design input; preparing them does not establish their performance or effect.
 

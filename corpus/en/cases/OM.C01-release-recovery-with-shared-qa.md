@@ -2,12 +2,12 @@
 id: OM.C01
 kind: case
 title: Release Recovery with Shared QA
-version: 0.1.1
+version: 0.1.2
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Follow a constructed operating question from raw records to a checked feasible sequence, a changed-condition decision and a receiving work product.
 applicability:

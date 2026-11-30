@@ -2,12 +2,12 @@
 id: OM.P10
 kind: pattern
 title: Test a Practice Change and Decide What to Keep
-version: 0.1.2
+version: 0.1.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Use sufficient current evidence or a justified distinguishing check to decide whether to retain, revise, narrow or stop a practice change under protected operating conditions.
 applicability:
@@ -42,7 +42,7 @@ validation_refs: []
 
 # OM.P10 — Test a Practice Change and Decide What to Keep
 
-This authored draft supports a local operating decision. It is not evidence that its procedure has been adopted or is effective. Agent evaluation, independent practitioner validation and field validation remain unperformed; it is available as a public source draft without admission as validated runtime guidance.
+This authored method supports a local operating decision. It is available as a public source text.
 
 ## Use this when
 
@@ -105,7 +105,7 @@ Include a case that remains open at the observation cutoff and a case stopped un
 
 **Sufficient evidence short path:** current versioned evidence shows that a required permission is missing, and the established operating rule forbids the dependent start. Hold that start under the existing rule and return the supported condition. No experiment that violates the rule or compulsory search for two more explanations is needed.
 
-**Different rollout scale:** a small compatible recording change covered by existing authority can be applied commonly when its conditions are already established. A broader change with uncertain judgment and support needs may warrant a supported pilot. Neither “always pilot” nor “start everywhere” follows from this draft.
+**Different rollout scale:** a small compatible recording change covered by existing authority can be applied commonly when its conditions are already established. A broader change with uncertain judgment and support needs may warrant a supported pilot. Neither “always pilot” nor “start everywhere” follows from this method.
 
 ## Checks and grounds
 

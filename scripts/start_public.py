@@ -46,7 +46,7 @@ def prepare(source, store, expected=None):
     source, store = Path(source).resolve(), Path(store)
     selected = json.loads((source / 'selections/public.json').read_text())
     if selected.get('scope') != PUBLIC_SCOPE:
-        raise ValueError('The startup selection must use the explicit public preview profile.')
+        raise ValueError('The startup selection must use the explicit public library profile.')
     manifest = build(source, Path('selections/public.json'), store)
     snapshot = manifest['snapshot']
     current_state = status(store)['state']

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare a licensed draft selection from an explicit path plan; never publish it.
+"""Prepare a licensed library selection from an explicit path plan; never deploy it.
 
 Install requirements-authoring.txt only to regenerate selection metadata. The
 checked-in JSON selection builds with the standard-library runtime alone.
@@ -19,10 +19,10 @@ for directory in (ROOT, ROOT/'scripts'):
 from prepare_internal_selection import parse_metadata as _parse, mapped_metadata, selection_bytes, text
 from aom.common import AOMError, sha256_bytes
 from aom.profiles import selection_identity
-from aom.snapshot import PUBLIC_SCOPE, PUBLIC_SELECTION_VERSION, PUBLIC_LICENSE_PATHS, _relative_file, _json
+from aom.snapshot import PUBLIC_SCOPE, PUBLIC_SCOPES, PUBLIC_SELECTION_VERSION, PUBLIC_LICENSE_PATHS, _relative_file, _json
 
-PUBLICATION = {'id':'AOM.Library','title':'AI Operations Manager Source Preview',
-               'version':'0.5.0-source-preview','language':'en'}
+PUBLICATION = {'id':'AOM.Library','title':'AI Operations Manager',
+               'version':'0.6.0','language':'en'}
 
 
 def parse_metadata(raw):
@@ -40,7 +40,7 @@ def prepare_selection(source_root, source_revision, *, ids=None, all_units=False
     if not isinstance(declared,dict):raise ValueError('Plan must be a JSON object.')
     if set(declared)=={'schema_version','purpose','unit_paths','unavailable_entries'} and declared['schema_version']==1:
         paths=declared['unit_paths']
-    elif declared.get('scope')==PUBLIC_SCOPE:
+    elif declared.get('scope') in PUBLIC_SCOPES:
         paths=[u['path'] for u in declared['units']]
     else:
         raise ValueError('Unsupported explicit corpus plan.')
@@ -98,7 +98,7 @@ def main(argv=None):
         with tempfile.NamedTemporaryFile(dir=output.parent,prefix='.selection-',delete=False) as f:
             temporary=Path(f.name);f.write(selection_bytes(result))
         os.replace(temporary,output);temporary=None
-        print(json.dumps({'status':'prepared_public_source_preview','units':len(result['units']),
+        print(json.dumps({'status':'prepared_public_library','units':len(result['units']),
                           'planned_or_unavailable':len(result['unavailable_entries']),'hosted_service_accepted':False}))
         return 0
     except (AOMError,OSError,ValueError,KeyError,TypeError,UnicodeError) as exc:

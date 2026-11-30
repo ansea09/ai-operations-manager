@@ -21,7 +21,7 @@ import sys
 import tempfile
 
 from .common import AOMError, canonical_bytes, sha256_bytes
-from .snapshot import verify_snapshot, _json, PUBLIC_SCOPE
+from .snapshot import verify_snapshot, _json, PUBLIC_SCOPES
 
 FORMAT = 'aom-local-release-v1'
 RESTORE_FORMAT = 'aom-local-restoration-v1'
@@ -237,8 +237,8 @@ def pack_release(store, snapshot, destination, source_root, configuration=None):
             policy_state = policy_record(store)
             folder = _snapshot_path(store, snapshot)
             manifest = verify_snapshot(folder)
-            if manifest['content_identity']['scope'] == PUBLIC_SCOPE:
-                _fail('Public source previews cannot use the internal recovery format: it omits required licensing and attribution assets. Preserve the complete source package instead.')
+            if manifest['content_identity']['scope'] in PUBLIC_SCOPES:
+                _fail('Public libraries cannot use the internal recovery format: it omits required licensing and attribution assets. Preserve the complete source package instead.')
             files = _source_files(source) | _snapshot_files(folder, manifest)
             identity = _identity(files, manifest, settings)
             record = {'format_version': FORMAT,
@@ -294,8 +294,8 @@ def _snapshot_envelope(raw_files, identity):
     for field in ('schema_version', 'scope', 'index_rules_version', 'delivery_rules_version'):
         if not isinstance(manifest['content_identity'].get(field), str) or not manifest['content_identity'][field]:
             _fail('Archived snapshot version tuple is incomplete.')
-    if manifest['content_identity']['scope'] == PUBLIC_SCOPE:
-        _fail('The internal recovery format cannot carry public source previews without their licensing assets.')
+    if manifest['content_identity']['scope'] in PUBLIC_SCOPES:
+        _fail('The internal recovery format cannot carry public libraries without their licensing assets.')
     artifacts = manifest['artifacts']
     if type(artifacts) is not dict:
         _fail('Archived snapshot artifact inventory is invalid.')
