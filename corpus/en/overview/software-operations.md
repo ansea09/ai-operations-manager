@@ -2,7 +2,7 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.2.3
+version: 0.2.4
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -78,10 +78,29 @@ Read the selected material in full. Several rows may describe the same ticket. C
 | **What problem are we solving, and what can start?** | When the receiving decision or intended behaviour is unclear, use [P13](../patterns/OM.P13-ground-and-qualify-a-work-request.md) to obtain the clarification that changes the work. With the purpose established, [P14](../patterns/OM.P14-select-a-method-and-prepare-the-next-step.md) prepares a method, inputs, next action, work product and recipient. Use [P04](../patterns/OM.P04-prepare-and-admit-work-proportionately.md) if permission and readiness to start remain open. |
 | **Can we promise this release or admit another project?** | Identify remaining work, the shared reviewer or environment, protected support time and the actual calendar. Distinguish selection for the plan, admission to a staffed slot and observed start. [P05](../patterns/OM.P05-protect-shared-capacity-and-control-release.md) compares feasible sequences and identifies what a new start would displace. [P06](../patterns/OM.P06-reconcile-scope-forecast-and-promise.md) returns a forecast with its scope and assumptions to the person who can make or revise the promise. Use [P19](../patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md) when several initiatives draw on the same service or recovery provision. |
 | **What is delaying delivery?** | Reconstruct one request through its actual operations and waiting periods. [P03](../patterns/OM.P03-discriminate-the-operating-constraint.md) tests competing explanations. If the clue is a chart or status count, use [P02](../patterns/OM.P02-qualify-the-evidence.md) to check the unit, entry and exit events, and clock before using it to change staffing or admission. |
+| **Why does a displayed count move in the wrong direction?** | Use the [counter check](#OM.G09:check-counter-meaning) to compare the named quantity and the work remaining against the same events. Include the distinguishing step in the investigation prepared with [P14](../patterns/OM.P14-select-a-method-and-prepare-the-next-step.md). |
 | **Did the work reach its next owner?** | With [P12](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md), trace sending, receipt, the rule assigning responsibility and the next required operation. A staffed queue may already own the continuation. If it is unclaimed, identify the actual receiving route and retain the original waiting time. |
 | **Where did engineering time go?** | With [P11](../patterns/OM.P11-discover-and-account-for-invisible-work.md), trace tooling, environment repair, support or review to the work it enabled. Reconcile time already charged elsewhere. If an investment competes with today's service, [T01](../tradeoffs/deliver-now-or-invest-in-future-capability.md) compares present protection, transition cost and the conditions under which the capability can free usable time. |
 | **Can QA evidence support this release?** | Identify the build or candidate, affected interfaces, environment, tested criteria and intended audience. [M10](../models/OM.M10-configuration-churn-and-revalidation-loops.md) explains how a changed dependency can invalidate a previous check. Reuse the checks that still apply and hand the specific uncovered condition to its existing recipient. |
 | **How should we respond to a production signal?** | Establish the affected users, episode and service obligation. Use the agreed protection procedure within the responder’s authority. Confirm restoration for the affected users. If rollback is proposed, ask the engineering owner which code, stored data and external effects the procedure can actually restore. [P09](../patterns/OM.P09-compare-service-and-fallback-options.md) compares fallback coverage and recovery conditions. [P18](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md) tests what the signal supports and what observation would justify further change. Account for displaced delivery work if response consumes shared capacity. |
+
+<a id="OM.G09:check-counter-meaning"></a>
+## Which quantity is the counter showing?
+
+When a counter labelled “Accepted” starts at the plan and falls as work is processed, test whether it shows the number of items remaining. The label states the intended meaning. Direction alone cannot establish what the software counted. Give QA two predictions to compare with the actual display, alongside the source events for one identified batch on one build. Take the first reading before any event, then record each known outcome, including a rejection. Put the predictions and the observed values in the handoff to the engineer.
+
+**Constructed example.** An import has four files. Each file gets one final outcome; a rejected file finishes processing. Here is what three different quantities predict for the same events:
+
+| Event | Accepted so far | Remaining to process | Plan minus accepted |
+| --- | ---: | ---: | ---: |
+| Before the first file | 0 | 4 | 4 |
+| Accept file A | 1 | 3 | 3 |
+| Reject file B | 1 | 2 | 3 |
+| Accept file C | 2 | 1 | 2 |
+
+Write down which meaning of “remaining” the process uses. A rejection that can return for another attempt may still be outstanding. Use the actual rule for retries and count unique items at the same cutoff. Keep observations from different batches separate. A final total or a pair of screen values cannot establish the outcomes of individual items.
+
+If the source events match the known actions and the display follows one of the remaining series across the distinguishing steps, trace which field the screen receives and how the view maps or labels it. If the event record already disagrees with the known action, give the owner the first missing, duplicated or misclassified event. If the events are right and neither series fits, compare the stored aggregate, the value sent and the displayed value at the first divergence. Verify the correction against the intended quantity before, during and after processing on the candidate build.
 
 <a id="OM.G09:use-the-evidence-and-stop"></a>
 ## Use the evidence and stop when the recipient can act
@@ -93,4 +112,4 @@ For a report of a failed export, the next useful product may be smaller still. U
 <a id="OM.G09:attribution"></a>
 ## Attribution and source scope
 
-Anna Lubenchenko authored this English application guide. Its treatment of scope, cross-tool evidence and acceptance draws on her Software Operations profile. The public source entry is `source:SOURCE-SOFTWARE-OPERATIONS-PROFILE` in [OM.G08](../../bibliography.md). Each linked AOM material identifies its own methodological sources. The timetable and export examples are constructed. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+Anna Lubenchenko authored this English application guide. Its treatment of scope, cross-tool evidence and acceptance draws on her Software Operations profile. The public source entry is `source:SOURCE-SOFTWARE-OPERATIONS-PROFILE` in [OM.G08](../../bibliography.md). Each linked AOM material identifies its own methodological sources. The timetable, import and export examples are constructed. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
