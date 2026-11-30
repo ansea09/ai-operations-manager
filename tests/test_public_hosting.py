@@ -186,6 +186,54 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                         rejected = await http.request(method, path, headers={'Origin': 'https://untrusted.example'})
                         self.assertEqual(403, rejected.status_code)
 
+    async def test_discover_and_connect_with_only_a_domain(self):
+        import re
+        settings = PublicHosting(self.settings.origin, additional_origins=('https://alias.example:9443',))
+        app = create_app(self.store, public=settings)
+        async with app.router.lifespan_context(app):
+            for origin in settings.origins:
+                async with self.web(app, origin, {'X-Forwarded-Host': 'untrusted.example'}) as http:
+                    home = await http.get('/')
+                    self.assertIn('<h1>Operations methods library</h1>', home.text)
+                    self.assertIn('Accept', home.headers['vary'])
+                    catalog_path = re.fullmatch(r'<([^>]+)>; rel="ai-catalog"', home.headers['link'])[1]
+                    self.assertIn(f'rel="ai-catalog" href="{catalog_path}"', home.text)
+                    catalog = await http.get(catalog_path)
+                    self.assertEqual('application/ai-catalog+json', catalog.headers['content-type'])
+                    entry, = catalog.json()['entries']
+                    self.assertEqual('application/mcp-server-card+json', entry['type'])
+                    remote, = entry['data']['remotes']
+                    self.assertEqual({'type': 'streamable-http', 'url': origin + '/mcp'}, remote)
+                    guide = await http.get('/llms.txt')
+                    self.assertIn(remote['url'], guide.text)
+                    for url in (origin + '/', remote['url']):
+                        async with streamable_http_client(url, http_client=http) as (read, write, _):
+                            async with ClientSession(read, write) as client:
+                                initialized = await client.initialize()
+                                self.assertEqual(initialized.serverInfo.version, entry['data']['version'])
+                                result = (await client.call_tool('get_corpus_status', {})).structuredContent
+                                self.assertEqual('ok', result['status'])
+                                self.assertEqual(self.public, result['snapshot'])
+
+    async def test_root_keeps_reading_and_transport_boundaries(self):
+        async with self.web() as http:
+            for accept, media in (
+                ('*/*', 'text/html'), ('text/html,text/event-stream', 'text/html'),
+                ('text/event-stream;q=0', 'text/html'), ('text/event-stream', 'text/event-stream'),
+                ('text/html;q=0.1, text/event-stream;q=0.8', 'text/event-stream'),
+            ):
+                with self.subTest(accept=accept):
+                    response = await http.head('/', headers={'Accept': accept})
+                    self.assertEqual(200, response.status_code)
+                    self.assertIn(media, response.headers['content-type'])
+                    self.assertIn('Accept', response.headers['vary'])
+            self.assertEqual(204, (await http.options('/')).status_code)
+            invalid = await http.post('/', json={'private': 'invalid envelope'})
+            self.assertEqual(400, invalid.status_code)
+            self.assertEqual(-32600, invalid.json()['error']['code'])
+            self.assertEqual(403, (await http.post('/', headers={'Origin': 'https://untrusted.example'})).status_code)
+            self.assertEqual(413, (await http.post('/', content=b'x'*65537)).status_code)
+
     async def test_mcp_trailing_slash_validates_and_serves_rpc_without_redirect(self):
         async with self.app.router.lifespan_context(self.app):
             async with self.web() as http:

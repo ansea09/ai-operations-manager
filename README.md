@@ -37,7 +37,7 @@ Configure the same command and arguments in your client with the package root as
 
 ## Connect and use the server
 
-Connect a compatible MCP client to `https://operationsmanagement.tools/mcp` using Streamable HTTP with no authentication. No separate skill installation is required. The server's initialization instructions and tool descriptions direct the assistant to [Using AI Operations Manager (OM.G05)](corpus/en/overview/using-ai-operations-manager.md), the canonical guide served with the corpus edition.
+Open `https://operationsmanagement.tools/` to read the library, or give the same address to a Streamable HTTP MCP client. Choose **No sign-in** if the client asks. An agent starting from the homepage can follow the `ai-catalog` link to the Server Card and use the URL in `remotes`. A client that sends MCP requests directly to the site address can connect there as well. After connecting, call `get_corpus_status` with no arguments. The server's instructions direct the assistant to [Using AI Operations Manager (OM.G05)](corpus/en/overview/using-ai-operations-manager.md).
 
 The existing endpoint `https://ai-operations-manager-e6nn.onrender.com/mcp` remains available. Both direct addresses passed real HTTPS and MCP checks on 29 November 2026; see the [launch record](docs/launch-readiness.md). They serve the same corpus and server instructions, and each `/connect` page displays its own MCP URL. Existing Render-URL connections can continue using that address.
 
