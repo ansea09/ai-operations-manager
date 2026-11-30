@@ -126,6 +126,8 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
         async with self.web() as web:
             home = await web.get('/'); self.assertIn('Public methods library', home.text)
             connection = await web.get('/connect'); self.assertIn('https://library.example/mcp', connection.text)
+            self.assertIn('https://library.example/healthz', connection.text)
+            self.assertNotIn('ai-operations-manager-e6nn.onrender.com/healthz', connection.text)
             self.assertNotRegex((home.text + connection.text).lower(), r'\b(?:draft|preview)\b')
             self.assertIn('/skills/operations-manager/SKILL.md', connection.text)
             self.assertIn('https://github.com/ansea09/ai-operations-manager/blob/main/corpus/en/overview/compose-patterns-through-receiving-results.md#software-search-entry-points', connection.text)
@@ -149,6 +151,13 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                             'X-Forwarded-Proto': 'http'})
                         self.assertEqual(200, connection.status_code)
                         self.assertIn('<pre>' + origin + '/mcp</pre>', connection.text)
+                        codex_section = connection.text.split('<h2 id="codex">', 1)[1].split('<h2', 1)[0]
+                        prompt = codex_section.split('<pre>', 1)[1].split('</pre>', 1)[0]
+                        self.assertIn('Connect to AI Operations Manager at ' + origin + '/', prompt)
+                        self.assertIn('discover the MCP endpoint', prompt)
+                        self.assertIn('get_corpus_status with no arguments', prompt)
+                        self.assertIn(primary + '/healthz', prompt)
+                        self.assertIn(alias + '/healthz', prompt)
                         self.assertIn('id="claude"', connection.text)
                         self.assertIn('No sign-in', connection.text)
                         self.assertIn('get_corpus_status', connection.text)
