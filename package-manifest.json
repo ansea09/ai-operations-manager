@@ -292,7 +292,7 @@
     },
     {
       "path": "corpus/en/overview/using-ai-operations-manager.md",
-      "sha256": "64ba33a98df12f620533db59cfc8449b962057d3b31cfdc837a757fc2870ca36",
+      "sha256": "d4002961bcd1ae451667b57f2fb8b713fadd8debb3bce1d7d6bb20e88163432d",
       "bytes": 13460,
       "license": "CC-BY-4.0"
     },
@@ -442,8 +442,8 @@
     },
     {
       "path": "docs/information-architecture.md",
-      "sha256": "29f10efe3bf81e7e1a750a434f0770236b61f945c4d542e9e8c6b0c33e453fae",
-      "bytes": 15346,
+      "sha256": "6697c383a452ea4ad635be4eaa44c7eed2be043f47079d94f68c3b3cbff40e90",
+      "bytes": 15605,
       "license": "CC-BY-4.0"
     },
     {
@@ -612,7 +612,7 @@
       "bytes": 105638,
       "license": "MIT",
       "path": "selections/public.json",
-      "sha256": "c5c08c8aad03e5cfd017cb578667bc9d0df1bee3f1dabbcf813a02f3f338e36d"
+      "sha256": "1f56e08554429af69b9e3a7fc982e07d86e5aa696ef357ec2ea2b53e899917e6"
     },
     {
       "path": "skills/operations-manager/SKILL.md",
@@ -741,5 +741,5 @@
       "license": "MIT"
     }
   ],
-  "content_id": "7cad4b3832654923ed748631da72726941ca7f5f8c5b73316c6baea8e812c235"
+  "content_id": "ab04a77fdf8409775d845ea066de95f74ee9d6d1a481c22476a41c83592bf14c"
 }

@@ -70,7 +70,7 @@ On the same 0.7.0 snapshot and public origin, the complete structured catalogue 
 
 The full local suite passed 253 tests. An additional assertion checks that a search result retains the same detailed card as a selected-unit request; all 11 navigation tests passed after that assertion. The source check still resolves all source identifiers, and hosting tests preserve authored relative links, sections and attribution. No dependency was added.
 
-The new runtime read all 37 bodies exactly on the previous edition, the new edition, rollback and reactivation. Requests pinned to the preceding snapshot were rejected after promotion. The new content snapshot is `09942bd5c7f71f8ce202f9e6e8038fa318b0f88b3b7ce18d4c6c62293c7312ff`; G05 now explains compact discovery and selected-unit detail. This verifies the changed delivery contract; deployment and an observed client application are separate checks.
+The new runtime read all 37 bodies exactly on the previous edition, the new edition, rollback and reactivation. Requests pinned to the preceding snapshot were rejected after promotion. The initial content snapshot was `09942bd5c7f71f8ce202f9e6e8038fa318b0f88b3b7ce18d4c6c62293c7312ff`. A subsequent editorial correction aligned G05's attribution footer with its 0.3.0 frontmatter version; the content snapshot is now `03fac820ef746505fec52cb5423b916a4e19387404e1feadb16567177ee931c9`. G05 explains compact discovery and selected-unit detail, with unchanged instructions across that footer correction. This verifies the changed delivery contract; deployment and an observed client application are separate checks.
 
 ## Verification of the preceding 0.7.0 release
 

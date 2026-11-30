@@ -97,4 +97,4 @@ State the supported conclusion with the grounds and calculations that matter, th
 
 The server is read-only. This guide does not authorize writes to corporate systems or intervention in operations. Preserve each returned editorial and distribution status.
 
-Authored usage instructions: Anna Lubenchenko, AI Operations Manager, CC BY 4.0. Guide version 0.2.0, incorporating the Operations Manager client skill 0.1.0 and the library navigation instructions. Source: https://github.com/ansea09/ai-operations-manager. License: https://creativecommons.org/licenses/by/4.0/.
+Authored usage instructions: Anna Lubenchenko, AI Operations Manager, CC BY 4.0. Guide version 0.3.0, incorporating the Operations Manager client skill 0.1.0 and the library navigation instructions. Source: https://github.com/ansea09/ai-operations-manager. License: https://creativecommons.org/licenses/by/4.0/.
