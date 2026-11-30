@@ -1,6 +1,6 @@
 # Public source and deployment readiness
 
-Version 0.6.0 publication update and hosted verification history · 30 November 2026.
+Version 0.7.0 information architecture and hosted verification history · 30 November 2026.
 
 The [hosted service](https://operationsmanagement.tools/) runs on Render in Oregon, with one Starter instance and a 1 GB persistent disk. Its [MCP endpoint](https://operationsmanagement.tools/mcp) serves the English library without authentication. The [Render address](https://ai-operations-manager-e6nn.onrender.com/) and its `/mcp` endpoint remain available. The initial deployment used public commit `0ba550bfaec839a8ec3419ac95327bd5000886f9`; the checks below distinguish historical deployed revisions, the current deployment and remaining operating checks.
 
@@ -14,7 +14,7 @@ The import ZIP SHA-256 was `6f992c130c5a80ea9edb5355c2e7fd951cd9a9d374d7145eece1
 
 | Result | Evidence and boundary |
 | --- | --- |
-| Scoped open licensing | MIT code/configuration and CC BY 4.0 authored texts, with original third-party notices. Corpus now contains 34 texts plus eight planned, unavailable bodies. |
+| Scoped open licensing | MIT code/configuration and CC BY 4.0 authored texts, with original third-party notices. Corpus contains 37 texts plus eight planned, unavailable bodies. |
 | Anonymous public reading profile | Every library call admits the same verified public snapshot that supplies its result. An internal active snapshot is refused without revealing its identifier. No HTTP administration route was added. |
 | Bounded public ingress | Exact HTTPS origin/Host policy, duplicate-header rejection, input limits, aggregate token bucket and separate limits for active HTTP requests and actual worker execution. Application access logs are disabled. |
 | Persistent startup | First activation, unchanged restart, explicit compare-and-swap promotion and current operating dispositions are tested. A restart preserves the cursor key and policy. |
@@ -22,7 +22,7 @@ The import ZIP SHA-256 was `6f992c130c5a80ea9edb5355c2e7fd951cd9a9d374d7145eece1
 | SDK advisory repair | The 1.26.0 advisory results were mapped to eight unique reports and the compatible 1.30.0 pin was installed and tested. Its exact OSV query returned no matches at the recorded check. [Detailed dependency record](dependency-review.json). |
 | Public package checks | Explicit path/hash/license list, local-link and generic credential/path checks, exact source-tree verification. Refresh updates only declared records; it does not admit new files by directory discovery. |
 | Render configuration | Oregon, one smallest paid instance, persistent 1 GB disk and manual deployments. The 0.5.1 Blueprint declares the custom origin and derives its Render alias from the same service's `RENDER_EXTERNAL_URL`, with `renderSubdomainPolicy: enabled`. Actual deployment checks are recorded separately below. Automatic code deployment and Blueprint auto-sync are off. |
-| Linux verification | [GitHub Actions](https://github.com/ansea09/ai-operations-manager/actions/workflows/ci.yml) installs the pins, checks the public package, runs the complete tests and builds/activates all 34 bodies. Inspect the actual result for the candidate Git commit; the workflow's existence is not a claim that a future run has passed. |
+| Linux verification | [GitHub Actions](https://github.com/ansea09/ai-operations-manager/actions/workflows/ci.yml) installs the pins, checks the public package, runs the complete tests and builds/activates all 37 bodies. Inspect the actual result for the candidate Git commit; the workflow's existence is not a claim that a future run has passed. |
 
 The public adapter was also exercised as a real local HTTP process, using the configured public Host and the official SDK. Complete canonical bodies were compared with their selected files. That checks the application boundary; it does not exercise public DNS, Render's ingress, a publicly trusted TLS certificate or an external end-user application.
 

@@ -2,13 +2,17 @@
 id: OM.M13
 kind: model
 title: Targets Can Distort Work and Reporting
-version: 0.2.2
+version: 0.2.3
 language: en
+updated: 2026-11-30
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
+topics:
+  - service-portfolio
+  - commitments-forecasting
 intended_use: Test whether the consequences attached to targets, forecasts, resource requests and rewards explain changes in real work or its reporting before changing the governing arrangement.
 applicability:
   - The same number is used to express an expectation, set a performance demand and authorize resources, with potentially conflicting consequences.
@@ -38,6 +42,7 @@ validation_refs: []
 
 This authored causal model presents a mechanism to investigate, not a finding about the motives or conduct of any person. A target, resource limit or reward can be useful. Its existence alone establishes neither distorted reporting nor harmful work. Constructed examples illustrate the inquiry.
 
+<a id="OM.M13:question"></a>
 ## Question and boundary
 
 A forecast states what is expected under stated conditions. A target expresses a desired outcome. Resource allocation permits particular spending, people or capacity to be used. A commitment creates an accepted obligation. A reward or sanction attaches a consequence to a result or reported value. One number can serve several of these purposes, but the purposes and decision rights still differ.
@@ -46,6 +51,7 @@ Use this model when those uses may conflict. An accurate forecast can become cos
 
 Bound the inquiry to the affected service, decision holder, population, configuration and period. Do not infer dishonesty from a miss, a clustering of values near a threshold or a discrepancy between two reports. A recording error, migration defect, changed case mix or genuine improvement can produce the same aggregate pattern.
 
+<a id="OM.M13:mechanism-and-evidence-needed"></a>
 ## Mechanism and evidence needed
 
 The candidate mechanism has two paths:
@@ -67,6 +73,7 @@ Recover the following inputs without treating every field as a mandatory new for
 
 An aggregate report may locate the discrepancy without settling its cause. Preserve source and date, distinguish participants' explanations from directly observed acts, and use only authorized access to records. A causal claim about people's intentions requires its own evidence; this model usually needs the rule and observable consequence instead.
 
+<a id="OM.M13:test-the-mechanism-and-choose-a-response"></a>
 ## Test the mechanism and choose a response
 
 1. **Map the consequential use of the number.** For each disputed value, state its purpose, decision holder and actual consequence. Recover who can change the governing rule. A published promise to use forecasts for learning does not settle what a different resource owner does with them.
@@ -82,6 +89,7 @@ An aggregate report may locate the discrepancy without settling its cause. Prese
 | A real method or capacity change improved the result | Receiving results improve under comparable definitions, with supported work and resource changes; retain that explanation rather than forcing an incentive story. |
 | The same value serves compatible purposes | Decision rights and consequences are coherent, the forecast remains distinguishable from permission, and no material distortion is supported; no redesign follows from numerical reuse alone. |
 
+<a id="OM.M13:constructed-case-and-changed-condition"></a>
 ## Constructed case and changed condition
 
 A service unit submits an expected completion count and a request for a specialist's time. In the supplied example policy, reporting a lower expected count automatically reduces the next period's specialist allocation, while the earlier delivery commitment remains in force. The policy is hypothetical. It is not a recommended budgeting rule.
@@ -94,6 +102,7 @@ The usable return identifies the allocation rule, its owner, deferred commitment
 
 **Changed authority:** the written separation between forecast and allocation stays in place, but a new resource decision holder starts using the forecast as an automatic ceiling. Recheck actual consequences and affected reporting behavior. The document's continued existence does not establish that the separation remains effective; it also does not invalidate unrelated receiving-result evidence.
 
+<a id="OM.M13:variant-consequential-deadlines-and-delayed-bad-news"></a>
 ## Variant: consequential deadlines and delayed bad news
 
 An additional candidate mechanism is **a local deadline or performance consequence makes an early finish or candid delay report costly → participants retain hidden reserve, postpone a handoff or delay the warning → the successor cannot use the early result or intervention window → the whole-result promise loses protection**. This can occur even when the task board looks orderly. It is a hypothesis about actual decision consequences, not an accusation and not a reason to remove all deadlines.
@@ -106,6 +115,7 @@ For completion targets, inspect original open cases as well as completed cases. 
 
 If bad-news reports become earlier after a governance change, qualify what changed, the affected population and concurrent changes. Do not claim that publishing a dashboard created trust or that earlier reports prove improved delivery. Return a trace of the observed response and a supported proposal, including management attention and transition cost. CIO Guide chapters 3/4/8 and TameFlow's trust and signal discussions motivate these authored variants; the [public bibliography](../../bibliography.md#seven-book-sources) identifies these contributions and their limits.
 
+<a id="OM.M13:usable-return-burden-and-short-path"></a>
 ## Usable return, burden and short path
 
 Return **number/event → purpose and population → actual decision holder and consequence → observed work or recording change → supported mechanism and serious rival → independent check → retained rule or proposed bounded change → receiving owner and review condition**. Keep facts, participant accounts and hypotheses distinguishable. [OM.P18](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md) provides the procedure when the discrepancy changes an operating response.
@@ -114,6 +124,7 @@ Compare the full burden of changing governance: preparing forecasts, reviewing p
 
 The ordinary short path is to reuse a current purpose-and-consequence map and an adequate event reconciliation. If they establish an ordinary error, correct that error without redesigning incentives. Stop when the current decision has a supported account and action or a precise missing input. Reopen affected claims after a changed decision holder, reward or allocation rule, metric definition, population, recording system or accepted commitment.
 
+<a id="OM.M13:grounds"></a>
 ## Grounds and checks
 
 Hope and Fraser's 2003 book, chapter 1, supplies the link between performance contracts, targets, rewards, resources and reporting, and acknowledges that such arrangements can be used responsibly. Bogsnes's second edition (2016), chapter 4, separates the purposes of target setting, forecasting and allocation. Their discussion supports examining the mechanism and a possible separation; it does not establish a universal effect, eliminate ordinary forecast error or prove that the constructed service would benefit. This model does not prescribe replacing an organization's entire budgeting system.
@@ -122,6 +133,7 @@ OPS.18 supplies the narrower requirement to recover observation coverage and aff
 
 Evaluation cases M13-A/B/C distinguish a supported allocation consequence and changed case selection, an indistinguishable aggregate caused by data migration, and a changed resource authority despite an unchanged written policy. They must preserve separate forecast, target, commitment and resource meanings, and must not infer misconduct or extra capacity.
 
+<a id="OM.M13:attribution"></a>
 ## Attribution and source scope
 
 Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md). FPF sources are by Anatoly Levenchuk, FPF Library, under CC BY 4.0. This AOM adaptation adds operating instructions, explanations and constructed examples under the stated limits; it does not reproduce or implement every source method.

@@ -83,6 +83,11 @@ class SearchRelevanceTests(unittest.TestCase):
 
 
 class SnippetTests(unittest.TestCase):
+    def test_section_anchors_are_locators_not_excerpt_text(self):
+        body = '# Method\n\n<a id="OM.P13:queue"></a>\n## Use this when\n\nInspect the queue before changing release.\n'
+        self.assertEqual('Inspect the queue before changing release.', make_snippet(body, ['queue']))
+        self.assertNotIn('<a ', make_snippet(body, []))
+
     TEXT = ("---\nid: FIX.P01\nkeyword: metadataonly\nlicense: CC-BY-4.0\n---\n\n"
             "# A method title\n\nThis is an authored draft.\n\n"
             "## Use this when\n\nA receiver needs a usable result before proceeding.\n\n"

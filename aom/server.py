@@ -7,7 +7,9 @@ from contextlib import asynccontextmanager
 from html import escape
 import json
 from pathlib import Path
-from urllib.parse import urlencode
+import posixpath
+import re
+from urllib.parse import quote, unquote, urlencode, urlsplit
 
 from . import __version__
 from .common import AOMError
@@ -17,11 +19,11 @@ from .guidance import BOOTSTRAP, EMPTY_SEARCH, response_guidance
 DESCRIPTIONS = {
     'get_corpus_status': 'Identify the current edition, source revisions and validation limits.',
     'list_publications': 'List publications available for discovery in this edition.',
-    'get_table_of_contents': 'List readable sections in a publication of the expected edition.',
+    'get_table_of_contents': 'Discover unit cards, topics and kinds in a publication. Supply unit to list its addressable subsections. Keep expected_snapshot for connected reads.',
     'search': 'Find candidates using query (not q): short English literal words match with AND. Check kind/topic filters after no matches. Read full methods; an irrelevant hit is not evidence.',
     'read_pattern': 'Read a pattern by pattern_id with expected_snapshot. Omit limit and offset for the full body. For portions copy next_offset to offset until null, preserving the snapshot.',
-    'read_section': 'Read a guide or other unit: publication, section and expected_snapshot are required. For the usage guide use AOM.Library and OM.G05. Omit limit and offset for full text; follow next_offset to offset for portions.',
-    'backlinks': 'Distinguish authored typed relations from literal text mentions.',
+    'read_section': 'Read a complete unit or an authored subsection address: publication, section and expected_snapshot are required. Optional through includes the ending subsection within the same unit. For the usage guide use AOM.Library and OM.G05. Omit limit and offset for full selected text; follow next_offset to offset for portions and retain the selection.',
+    'backlinks': 'Find incoming mentions and authored relations, plus outgoing authored connections. Retain their condition, receiving result and reuse or stop boundary.',
 }
 
 
@@ -121,7 +123,8 @@ def create_app(store, *, public=None):
     if public is not None and not isinstance(public, PublicHosting):
         raise AOMError('invalid_argument', 'Unsupported public hosting configuration.')
     library = Library(Path(store), required_scope=PUBLIC_SCOPE if public is not None else None,
-                      worker_limit=public.max_concurrent if public is not None else None)
+                      worker_limit=public.max_concurrent if public is not None else None,
+                      public_origin=public.origin if public is not None else None)
     mcp = make_mcp(library, public=public is not None)
     manager = StreamableHTTPSessionManager(mcp, stateless=True, json_response=True,
         security_settings=TransportSecuritySettings(allowed_hosts=list(public.authorities) if public else ['127.0.0.1:*', 'localhost:*', '[::1]:*'],
@@ -152,13 +155,16 @@ def create_app(store, *, public=None):
         async with manager.run():
             yield
 
-    def page(title, content, snapshot='unavailable', status=200):
+    def page(title, content, snapshot='unavailable', status=200, *, search_form=None):
         edition = '<p>Edition: <code>' + escape(snapshot) + '</code></p>' if snapshot is not None else ''
+        if search_form is None:
+            search_form = ('<form action="/search"><label>Find a method '
+                           '<input name="q" maxlength="512"></label><button>Search</button></form>')
         body = ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
                 f'<link rel="ai-catalog" href="{catalog_path}" type="application/ai-catalog+json">'
-                '<title>' + escape(title) + '</title><style>body{max-width:72rem;margin:2rem auto;padding:0 1rem;font:17px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere}input{font:inherit;width:65%}</style>'
+                '<title>' + escape(title) + '</title><style>body{max-width:72rem;margin:2rem auto;padding:0 1rem;font:17px/1.55 system-ui;color:#202830}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6f7;padding:1rem}input,select,button{font:inherit}input{max-width:100%;width:26rem}form{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;margin:1.2rem 0}label{display:block}article{border:1px solid #c9d4da;border-radius:.5rem;padding:1rem;margin:1rem 0}article h2,article h3{margin-top:0}.meta{font-size:.9rem;color:#465762}.entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem}.entries article{margin:0}.topics{display:flex;flex-wrap:wrap;gap:.5rem 1rem;list-style:none;padding:0}dt{font-weight:600}dd{margin:0 0 .7rem}details{margin:.6rem 0}a{overflow-wrap:anywhere}code{overflow-wrap:anywhere}</style>'
                 '<body><nav><a href="/">AI Operations Manager</a> · ' + ('Public methods library' if public else 'Local methods library') + ' · <a href="/connect">Connect</a> · <a href="/privacy">Privacy</a></nav>'
-                '<form action="/search"><label>Find a method <input name="q" maxlength="512"></label><button>Search</button></form>'
+                + search_form
                 + edition + content + '</body></html>')
         return HTMLResponse(body, status_code=status, headers={'Cache-Control': 'no-store', **({'X-AOM-Snapshot': snapshot} if snapshot is not None else {}),
             'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'", 'X-Content-Type-Options': 'nosniff'})
@@ -170,6 +176,132 @@ def create_app(store, *, public=None):
         code = result['error']['code']
         status = 409 if code == 'snapshot_mismatch' else 404 if code == 'not_found' else 400 if code == 'invalid_argument' else 503
         return page('Library response', '<p>' + escape(result['error']['message']) + '</p>', result['snapshot'], status)
+
+    def unit_url(uid, publication, snapshot, through=None):
+        args = {'publication': publication, 'snapshot': snapshot}
+        if through is not None:
+            args['through'] = through
+        return '/unit/' + quote(uid, safe=':._-') + '?' + urlencode(args)
+
+    def contents_url(publication, snapshot, **filters):
+        return '/publication/' + quote(publication, safe='._-') + '?' + urlencode({'snapshot': snapshot, **filters})
+
+    def anchor(url, label):
+        return '<a href="' + escape(url, quote=True) + '">' + escape(label) + '</a>'
+
+    def external_url(value):
+        if not isinstance(value, str) or any(ord(char) < 32 for char in value):
+            return None
+        try:
+            parsed = urlsplit(value)
+            return value if parsed.scheme in {'https', 'http'} and parsed.netloc else None
+        except ValueError:
+            return None
+
+    def topic_name(value):
+        return value.replace('-', ' ').capitalize()
+
+    def filter_form(facets, snapshot, *, query='', kind='', topic=''):
+        def options(rows, selected, label):
+            return '<option value="">' + label + '</option>' + ''.join(
+                '<option value="' + escape(row['value'], quote=True) + '"' +
+                (' selected' if row['value'] == selected else '') + '>' +
+                escape(topic_name(row['value'])) + ' (' + str(row['count']) + ')</option>' for row in rows)
+        return ('<form action="/search"><label>Find a method <input name="q" maxlength="512" value="' +
+                escape(query, quote=True) + '"></label><label>Material type <select name="kind">' +
+                options(facets.get('kinds', []), kind, 'All types') + '</select></label>' +
+                '<label>Topic <select name="topic">' + options(facets.get('topics', []), topic, 'All topics') +
+                '</select></label><input type="hidden" name="snapshot" value="' + escape(snapshot, quote=True) +
+                '"><button>Search</button></form>')
+
+    def card_html(card, snapshot, *, level=2, linked=True):
+        uid, title = card['id'], card['title']
+        publication = card['publication']
+        heading = anchor(unit_url(uid, publication, snapshot), title) if linked else escape(title)
+        topics = ' · '.join(anchor(contents_url(publication, snapshot, topic=topic), topic_name(topic))
+                            for topic in card.get('topics', []))
+        content = ('<article data-unit="' + escape(uid, quote=True) + '"><h' + str(level) + '>' + heading +
+                   '</h' + str(level) + '><p class="meta"><code>' + escape(uid) + '</code> · ' +
+                   escape(card['kind']) + (' · ' + topics if topics else '') + '</p>')
+        if card.get('intended_use'):
+            content += '<p>' + escape(card['intended_use']) + '</p>'
+        if card.get('applicability'):
+            content += ('<details><summary>When this material is useful</summary><p>' +
+                        escape(card['applicability']).replace('\n', '<br>') + '</p></details>')
+        return content + '</article>'
+
+    def relationships(card, snapshot):
+        rows = card.get('relations', [])
+        if not rows:
+            return ''
+        names = {'requires_result': 'Needs a result from', 'continues_with': 'Can continue with',
+                 'offers_alternative': 'Offers an alternative to', 'explains': 'Explains',
+                 'illustrates': 'Illustrates', 'shows_boundary': 'Shows a boundary of',
+                 'tests_hypothesis': 'Tests a hypothesis from', 'uses_model': 'Uses the model'}
+        content = '<h2>Connected contributions</h2><p>Follow a connection when its condition matters to the result you need.</p><dl>'
+        for row in rows:
+            content += ('<dt>' + escape(names.get(row['relation_type'], row['relation_type'])) + ' ' +
+                        anchor(unit_url(row['target'], card['publication'], snapshot), row['target']) + '</dt><dd>' +
+                        escape(row['note']))
+            for key, label in [('condition', 'When'), ('result', 'Needed result'), ('reuse_or_stop', 'Reuse or stop')]:
+                if row.get(key):
+                    content += '<p><strong>' + label + ':</strong> ' + escape(row[key]) + '</p>'
+            content += '</dd>'
+        return content + '</dl>'
+
+    def sources(card, snapshot):
+        rows = card.get('resolved_sources', [])
+        content = '<h2>Sources and attribution</h2><ul>'
+        for row in rows:
+            label = row['reference']
+            url = external_url(row.get('url'))
+            if row.get('kind') == 'catalogue' and row.get('section') and row.get('publication'):
+                url = unit_url(row['section'], row['publication'], snapshot)
+            content += '<li>' + (anchor(url, label) if url else escape(label)) + '</li>'
+        content += '</ul>'
+        catalogue = card.get('source_catalogue')
+        if catalogue:
+            content += '<p>' + anchor(unit_url(catalogue['section'], catalogue['publication'], snapshot),
+                                     'Read the public bibliography and source contributions') + '</p>'
+        return content if rows or catalogue else ''
+
+    def section_navigation(rows, publication, snapshot):
+        if not rows:
+            return ''
+        return '<h2>Sections in this material</h2><ul>' + ''.join(
+            '<li>' + anchor(unit_url(row['id'], publication, snapshot), row['title']) +
+            ' <code>' + escape(row['id']) + '</code></li>' for row in rows) + '</ul>'
+
+    def document_links(text, card, catalogue, snapshot):
+        """Make source-authored links usable without interpreting arbitrary HTML."""
+        source_path = card.get('citation', {}).get('source_path')
+        if not source_path:
+            return ''
+        paths = {row.get('citation', {}).get('source_path'): row for row in catalogue}
+        links, seen = [], set()
+        for match in re.finditer(r'(?<!!)\[([^\]\n]+)\]\(([^\s)]+)\)', text):
+            label, destination = match.groups()
+            url = external_url(destination)
+            if url is None:
+                try:
+                    parsed = urlsplit(destination)
+                except ValueError:
+                    continue
+                if parsed.scheme or parsed.netloc:
+                    continue
+                target_path = posixpath.normpath(posixpath.join(posixpath.dirname(source_path), unquote(parsed.path))) if parsed.path else source_path
+                target = paths.get(target_path)
+                if target is None:
+                    continue
+                section = unquote(parsed.fragment)
+                # An ordinary Markdown heading slug is not an authored section ID.
+                # Preserve access to the containing complete source in that case.
+                section = section if section.startswith(target['id'] + ':') else target['id']
+                url = unit_url(section, target['publication'], snapshot)
+            if url not in seen:
+                seen.add(url)
+                links.append('<li>' + anchor(url, label) + '</li>')
+        return '<details><summary>Links from this text</summary><ul>' + ''.join(links) + '</ul></details>' if links else ''
 
     def site_origin(request):
         if public:
@@ -202,36 +334,135 @@ def create_app(store, *, public=None):
     async def home(request: Request):
         result = await invoke('list_publications', {})
         if result['status'] != 'ok': return error(result)
-        links = ''.join('<li><a href="/publication/' + escape(p['id']) + '?' + urlencode({'snapshot': result['snapshot']}) + '">' + escape(p['title']) + '</a></li>' for p in result['data']['publications'])
-        return page('AI Operations Manager', '<h1>Operations methods library</h1><ul>' + links + '</ul>'
-            '<p><a href="/connect">Connect your assistant</a> with this site address. '
-            '<a href="/llms.txt">Connection details for agents</a></p>',
-            result['snapshot'])
+        snapshot = result['snapshot']
+        publications = result['data']['publications']
+        publication = next((row['id'] for row in publications if row['id'] == 'AOM.Library'), publications[0]['id'])
+        catalogue = await invoke('get_table_of_contents', {'publication': publication, 'expected_snapshot': snapshot})
+        if catalogue['status'] != 'ok': return error(catalogue)
+        cards = {row['id']: row for row in catalogue['data']['sections']}
+        entries = [('OM.G06', 'Understand the operating manager’s work'),
+                   ('OM.G04', 'Start with an operating question'), ('OM.G07', 'Find a concept or distinction'),
+                   ('OM.G05', 'Use the library with an assistant'), ('OM.G08', 'Read the sources and attribution')]
+        content = ('<h1>Operations methods library</h1>'
+                   '<p>Connect operating commitments, work, shared resources and the result a recipient can use. '
+                   'Find a method for the question in front of you, read its conditions and choose a sufficient next result.</p>'
+                   '<h2>Start with your work</h2><div class="entries">')
+        for uid, label in entries:
+            if uid in cards:
+                content += '<article><h3>' + anchor(unit_url(uid, publication, snapshot), label) + '</h3><p>' + escape(cards[uid]['intended_use']) + '</p></article>'
+        content += '</div><h2>Explore by topic</h2><ul class="topics">'
+        facets = catalogue['data'].get('facets', {})
+        for row in facets.get('topics', []):
+            content += '<li>' + anchor(contents_url(publication, snapshot, topic=row['value']),
+                                      topic_name(row['value']) + ' (' + str(row['count']) + ')') + '</li>'
+        content += '</ul><h2>Publications</h2><ul>' + ''.join(
+            '<li>' + anchor(contents_url(row['id'], snapshot), row['title']) + '</li>' for row in publications) + '</ul>'
+        content += ('<p><a href="/connect">Connect your assistant</a> with this site address. '
+                    '<a href="/llms.txt">Connection details for agents</a></p>')
+        return page('AI Operations Manager', content, snapshot, search_form=filter_form(facets, snapshot))
 
     async def contents(request: Request):
         pub = request.path_params['publication']
         result = await invoke('get_table_of_contents', {'publication': pub, 'expected_snapshot': request.query_params.get('snapshot', '')})
         if result['status'] != 'ok': return error(result)
-        links = ''.join('<li><a href="/unit/' + escape(u['id']) + '?' + urlencode({'publication': pub, 'snapshot': result['snapshot']}) + '">' + escape(u['title']) + '</a></li>' for u in result['data']['sections'])
-        return page('Contents', '<h1>Contents</h1><ul>' + links + '</ul>', result['snapshot'])
+        snapshot = result['snapshot']
+        data = result['data']
+        kind, topic = request.query_params.get('kind', ''), request.query_params.get('topic', '')
+        facets = data.get('facets', {})
+        for value, name in ((kind, 'kinds'), (topic, 'topics')):
+            if value and value not in {row['value'] for row in facets.get(name, [])}:
+                return page('Library response', '<p>Unknown catalogue filter.</p>', snapshot, 400)
+        rows = [row for row in data['sections'] if (not kind or row['kind'] == kind) and (not topic or topic in row.get('topics', []))]
+        content = '<h1>Contents</h1><p>Choose by topic or material type. The catalogue order is not an execution sequence.</p>'
+        content += '<p>' + anchor(contents_url(pub, snapshot), 'All materials') + '</p><ul class="topics">'
+        for row in facets.get('topics', []):
+            content += '<li>' + anchor(contents_url(pub, snapshot, topic=row['value']), topic_name(row['value']) + ' (' + str(row['count']) + ')') + '</li>'
+        content += '</ul><p>Material types: ' + ' · '.join(
+            anchor(contents_url(pub, snapshot, kind=row['value'], **({'topic': topic} if topic else {})),
+                   topic_name(row['value'])) for row in facets.get('kinds', [])) + '</p>'
+        content += '<p>' + str(len(rows)) + ' materials' + (' · ' + escape(topic_name(topic)) if topic else '') + '</p>'
+        for category in ('guide', 'model', 'pattern', 'tradeoff', 'case'):
+            members = [row for row in rows if row['kind'] == category]
+            if members:
+                content += '<section><h2>' + escape({'guide': 'Guides and references', 'model': 'Causal models',
+                    'pattern': 'Methods', 'tradeoff': 'Trade-offs', 'case': 'Worked cases'}[category]) + '</h2>'
+                content += ''.join(card_html(row, snapshot, level=3) for row in members) + '</section>'
+        return page('Contents', content, snapshot, search_form=filter_form(facets, snapshot, kind=kind, topic=topic))
 
     async def unit(request: Request):
-        result = await invoke('read_section', {'publication': request.query_params.get('publication', ''),
-            'section': request.path_params['unit'], 'expected_snapshot': request.query_params.get('snapshot', '')})
+        args = {'publication': request.query_params.get('publication', ''),
+            'section': request.path_params['unit'], 'expected_snapshot': request.query_params.get('snapshot', '')}
+        if 'through' in request.query_params:
+            args['through'] = request.query_params['through']
+        result = await invoke('read_section', args)
         if result['status'] != 'ok': return error(result)
-        data = result['data']
-        return page(data['id'], '<h1>' + escape(data['id']) + '</h1><pre id="canonical-text">' + escape(data['text']) + '</pre><p>Content SHA-256: <code>' + data['content_sha256'] + '</code></p>', result['snapshot'])
+        data, snapshot = result['data'], result['snapshot']
+        card = data['unit']
+        toc = await invoke('get_table_of_contents', {'publication': args['publication'], 'unit': card['id'], 'expected_snapshot': snapshot})
+        catalogue = (await invoke('get_table_of_contents', {'publication': args['publication'], 'expected_snapshot': snapshot})
+                     if toc['status'] == 'ok' else toc)
+        navigation_available = catalogue['status'] == 'ok'
+        if not navigation_available:
+            if catalogue['error']['code'] != 'unavailable': return error(catalogue)
+            # Discovery may be withdrawn while known material remains readable.
+            # Recheck the read so full withdrawal or an edition change cannot be
+            # hidden by treating an unavailable catalogue as optional navigation.
+            result = await invoke('read_section', args)
+            if result['status'] != 'ok': return error(result)
+            data, snapshot = result['data'], result['snapshot']
+            card = data['unit']
+        content = '<h1>' + escape(card['title']) + '</h1>' + card_html(card, snapshot, linked=False)
+        content += '<p>'
+        if navigation_available:
+            content += anchor(contents_url(args['publication'], snapshot), 'Browse the catalogue') + ' · '
+        content += anchor(unit_url(card['id'], args['publication'], snapshot), 'Read the complete material') + '</p>'
+        if args['section'] != card['id'] or 'through' in args:
+            content += '<p><strong>Selected section:</strong> <code>' + escape(args['section']) + '</code>'
+            if 'through' in args:
+                content += ' through <code>' + escape(args['through']) + '</code>'
+            content += '</p><p>' + escape(data['reading_context']['notice']) + '</p>'
+        if navigation_available:
+            content += section_navigation(toc['data']['sections'], args['publication'], snapshot)
+            content += document_links(data['text'], card, catalogue['data']['sections'], snapshot)
+        content += '<h2>Source text</h2><pre id="canonical-text">' + escape(data['text']) + '</pre>'
+        content += relationships(card, snapshot) + sources(card, snapshot)
+        content += '<p>Content SHA-256: <code>' + escape(data['content_sha256']) + '</code></p>'
+        return page(card['title'], content, snapshot,
+                    search_form=filter_form(catalogue['data'].get('facets', {}), snapshot) if navigation_available else '')
 
     async def search(request: Request):
         args = {'query': request.query_params.get('q', ''), 'limit': 20}
         if 'cursor' in request.query_params: args['cursor'] = request.query_params['cursor']
+        for name in ('kind', 'topic'):
+            if request.query_params.get(name):
+                args[name] = request.query_params[name]
+        if request.query_params.get('snapshot'):
+            args['expected_snapshot'] = request.query_params['snapshot']
         result = await invoke('search', args)
         if result['status'] != 'ok': return error(result)
-        links = ''.join('<li><a href="/unit/' + escape(u['id']) + '?' + urlencode({'publication': u['citation']['publication'], 'snapshot': result['snapshot']}) + '">' + escape(u['title']) + '</a><p>' + escape(u['snippet']) + '</p></li>' for u in result['data']['results'])
-        content = '<h1>Search results</h1>' + ('<ul>' + links + '</ul>' if links else '<p>' + escape(EMPTY_SEARCH) + '</p>')
+        snapshot = result['snapshot']
+        publications = await invoke('list_publications', {'expected_snapshot': snapshot})
+        if publications['status'] != 'ok': return error(publications)
+        publication = next((row['id'] for row in publications['data']['publications'] if row['id'] == 'AOM.Library'), publications['data']['publications'][0]['id'])
+        catalogue = await invoke('get_table_of_contents', {'publication': publication, 'expected_snapshot': snapshot})
+        if catalogue['status'] != 'ok': return error(catalogue)
+        content = '<h1>Search results</h1><p>Search uses English literal terms with AND matching. Read the candidate’s conditions before applying it.</p>'
+        for row in result['data']['results']:
+            content += card_html(row['unit'], snapshot)
+            content += '<blockquote>' + escape(row['snippet']) + '</blockquote>'
+            matching = row.get('matching_section')
+            if matching:
+                content += '<p>' + anchor(unit_url(matching.get('section', matching.get('id', '')), row['citation']['publication'], snapshot), 'Read the matching section') + '</p>'
+        if not result['data']['results']:
+            content += '<p>' + escape(EMPTY_SEARCH) + '</p>'
+        content += '<p>' + anchor(contents_url(publication, snapshot), 'Browse available topics and materials') + '</p>'
         cursor = result['data']['next_cursor']
-        if cursor: content += '<a href="/search?' + escape(urlencode({'q': args['query'], 'cursor': cursor})) + '">Next page</a>'
-        return page('Search', content, result['snapshot'])
+        if cursor:
+            parameters = {'q': args['query'], 'cursor': cursor, 'snapshot': snapshot}
+            parameters.update({name: args[name] for name in ('kind', 'topic') if name in args})
+            content += anchor('/search?' + urlencode(parameters), 'Next page')
+        return page('Search', content, snapshot, search_form=filter_form(catalogue['data'].get('facets', {}), snapshot,
+                    query=args['query'], kind=args.get('kind', ''), topic=args.get('topic', '')))
 
     managed_origins = ('https://operationsmanagement.tools', 'https://ai-operations-manager-e6nn.onrender.com')
 
@@ -312,7 +543,7 @@ def create_app(store, *, public=None):
             'The server supplies instructions; whether the client loads and follows them must be checked in that client.</p>'
             '<p>Optional English client skill: <a href="https://github.com/ansea09/ai-operations-manager/blob/main/skills/operations-manager/SKILL.md">Operations Manager</a>. '
             'The optional skill points to the same server guide. Server updates do not replace installed skill files; refresh the client connection if tool descriptions are cached. '
-            'For software search entry points, read the <a href="https://github.com/ansea09/ai-operations-manager/blob/main/corpus/en/overview/compose-patterns-through-receiving-results.md#software-search-entry-points">published G04 guide</a>; a local subset may not include it.</p>'
+            'For operating-question routes, read the <a href="https://github.com/ansea09/ai-operations-manager/blob/main/corpus/en/overview/compose-patterns-through-receiving-results.md">published G04 guide</a>; a local subset may not include it.</p>'
             '<p>The server uses no model API key. Your client model and this hosting service have separate costs.</p>'
             '<details><summary>Explicit MCP endpoint</summary><pre>' + escape(origin) + '/mcp</pre></details>',
             result['snapshot'])

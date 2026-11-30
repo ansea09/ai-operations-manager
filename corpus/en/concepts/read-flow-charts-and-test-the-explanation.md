@@ -2,13 +2,17 @@
 id: OM.G03
 kind: guide
 title: Read Flow Charts and Test the Explanation
-version: 0.1.3
+version: 0.1.4
 language: en
+updated: 2026-11-30
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
+topics:
+  - flow-capacity
+  - service-portfolio
 intended_use: Use a relevant flow view to identify and test an operating explanation without treating chart shape as a cause or an automatic instruction to intervene.
 applicability:
   - A cumulative flow, cycle-time, aging or throughput chart is being used to explain delay or justify a change.
@@ -51,6 +55,7 @@ Use a chart when it helps an operating owner answer a particular question: what 
 
 Start from the existing adequate view. If a few events or a known resource window already settle the decision, use them directly. This guide does not require a dashboard, every chart below or a new monitoring project. Its examples are constructed teaching data.
 
+<a id="OM.G03:select-the-view-for-the-question"></a>
 ## Select the view for the question
 
 Before interpreting a consequential shape, recover the counted subject, entry and exit events, clock, population, as-of time or observation window, and known coverage gaps. [OM.P02](../patterns/OM.P02-qualify-the-evidence.md) supplies that account when it is missing. A change to any of these can change the chart even if service behavior is unchanged.
@@ -68,6 +73,7 @@ A WIP snapshot counts units present at one time. Mean WIP is the population-time
 
 Multi-stage charts need particular care when work returns. Count visits or preserve case episodes under a stated projection; do not delete original transitions merely to force monotone stage curves. If the route does not fit the projection, use a simpler event or state-population view and name what it represents. A horizontal gap between cumulative curves is not automatically the exact mean residence of an arbitrary completion cohort. Use paired events when the exact quantity matters.
 
+<a id="OM.G03:move-from-a-shape-to-a-supported-action"></a>
 ## Move from a shape to a supported action
 
 1. **Describe the observation without naming its cause.** For example: “The accepted-output curve was flat for three covered days while seven cases remained open.” A red band or a slope adjective alone is too ambiguous for a consequential decision.
@@ -76,6 +82,7 @@ Multi-stage charts need particular care when work returns. Count visits or prese
 4. **Choose the smallest discriminating check.** Inspect actual versus recorded times, a ready-work event, the relevant resource window, a subgroup or the initial cohort. Reuse adequate evidence instead of collecting a second dashboard.
 5. **Return the supported conclusion and continuation.** Use [OM.P03](../patterns/OM.P03-discriminate-the-operating-constraint.md) for a still-open limiting-mechanism question and [OM.P18](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md) for the applicable response. State remaining uncertainty, displaced work and when a later observation could change the decision.
 
+<a id="OM.G03:patterns-worth-checking"></a>
 ## Patterns worth checking
 
 | Observed form | Live explanations to consider when consequential | A useful distinguishing check |
@@ -90,6 +97,7 @@ Multi-stage charts need particular care when work returns. Count visits or prese
 
 The table supplies candidate checks, not automatic classifications. Several explanations can coexist. A supported service failure can require protection while its causal contribution remains unresolved.
 
+<a id="OM.G03:constructed-example-a-triangle-without-evidence-of-worsening"></a>
 ## Constructed example: a triangle without evidence of worsening
 
 Five cases enter the chosen process at time zero and complete at times 1, 2, 3, 4 and 5. There are no other cases in this example. Continuous elapsed residence therefore equals completion time:
@@ -106,6 +114,7 @@ Plotting completion time against residence gives a rising diagonal. These data e
 
 The next check depends on the question. To explain the diagonal, the start cohort is already sufficient. To decide how to help an open case, obtain its next required operation and available response. To compare performance over time, obtain a comparable population and boundary. Do not add all three investigations automatically.
 
+<a id="OM.G03:constructed-example-a-staircase-from-reporting"></a>
 ## Constructed example: a staircase from reporting
 
 Four independent results are accepted at times 1, 2, 3 and 4. All four are entered into the tracker at time 4. The supplied matching acceptance records are complete and establish the earlier occurrence times.
@@ -119,6 +128,7 @@ Four independent results are accepted at times 1, 2, 3 and 4. All four are enter
 
 The entry-time curve has one step. The receiving account shows four separate acceptance times. Repair the chart's event meaning and expose the recording delay; these inputs do not support changing the receiving batch policy. If the earlier records instead establish only production completion and actual acceptance occurs jointly at time 4, the service conclusion changes. The same tracker staircase then cannot establish earlier availability to recipients.
 
+<a id="OM.G03:keep-distribution-time-order-and-reference-lines-distinct"></a>
 ## Keep distribution, time order and reference lines distinct
 
 The sequences `[1, 1, 4, 4]` and `[1, 4, 1, 4]` have the same duration frequencies and mean. Their time order differs. This small example does not prove a shift in either process; it shows why a histogram alone cannot answer a question about when behavior changed. Retain time order or a relevant regime label when that distinction matters.
@@ -129,18 +139,21 @@ In an aging view, a historical completed-duration line is a reference for review
 
 A service requirement and a process-monitoring limit also have different meanings. Do not draw ordinary mean-plus-sigma lines on an unqualified series and call them assurance. Do not conclude that all control charts are invalid because durations are skewed. Use an applicable monitoring design and response rule through [OM.P18](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md); [OM.M12](../models/OM.M12-tampering-amplifies-process-variation.md) addresses disturbance from unsupported repeated adjustment.
 
+<a id="OM.G03:return-stop-and-reopen"></a>
 ## Return, stop and reopen
 
 Return **question → chart construction and coverage → literal observation → consequential explanations → discriminating evidence → supported conclusion/action or precise gap**. Keep the small underlying table and settings when they are needed to reproduce a consequential view. The chart can be omitted from the final answer if the corresponding numbers and explanation communicate the result more clearly.
 
 Stop when the requested conclusion is supported and any required response has its next usable step. Drawing more charts consumes attention and can create spurious inquiries. Reopen after a changed event meaning, population, workflow, observation cadence, baseline, useful response window or new evidence that alters an affected explanation.
 
+<a id="OM.G03:grounds"></a>
 ## Grounds and checks
 
 The chart vocabulary comes from the specified chapters of Vacanti and Vacanti/Seele, read in full within the two books. Their diagrams were used to check meaning; none is reproduced here. The small source tables, routing procedure and examples are authored. They are open development material.
 
 OPS.15.1 by Anatoly Levenchuk was read in full through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`; see its pinned source and [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). It supports the measurement constructions, not a universal shape-to-cause detector. Development checks vary initial cohorts, delayed entry, real acceptance batches, returned visits, multiplicity and current response windows. A correctly drawn figure does not establish a correct diagnosis or operating improvement.
 
+<a id="OM.G03:attribution"></a>
 ## Attribution and source scope
 
 Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md). FPF sources are by Anatoly Levenchuk, FPF Library, under CC BY 4.0. This AOM adaptation adds operating instructions, explanations and constructed examples under the stated limits; it does not reproduce or implement every source method.

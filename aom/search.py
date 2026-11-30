@@ -28,6 +28,8 @@ def _paragraphs(text):
     text = _FRONT_MATTER.sub("", text, count=1)
     lines, preferred = [], False
     for line in text.splitlines():
+        if re.fullmatch(r'\s*<a id="[A-Za-z][A-Za-z0-9._:-]*"></a>\s*', line):
+            continue
         heading = re.match(r"^\s{0,3}#{1,6}\s+(.+)", line)
         if not line.strip() or heading or re.match(r"^\s*(```|~~~)", line):
             if lines:

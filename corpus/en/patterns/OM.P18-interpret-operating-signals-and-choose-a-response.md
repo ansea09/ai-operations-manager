@@ -2,13 +2,17 @@
 id: OM.P18
 kind: pattern
 title: Interpret Operating Signals and Choose a Response
-version: 0.2.3
+version: 0.2.4
 language: en
+updated: 2026-11-30
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
+topics:
+  - service-portfolio
+  - flow-capacity
 intended_use: Turn an interpretable observation into a supported operating conclusion and, when needed, a permitted action with explicit restart and follow-up conditions.
 applicability:
   - A defect, target miss, monitoring signal, service loss or incident needs interpretation and a possible operating response.
@@ -64,18 +68,21 @@ validation_refs: []
 
 This authored method helps an operating owner connect evidence to a decision. It does not supply a universal statistical monitor, acceptance plan, incident policy or authority to act. Its examples are constructed.
 
+<a id="OM.P18:use"></a>
 ## Use this when
 
 A dashboard turns red, a result fails a requirement, a process appears to change or an incident has been contained. Before deciding what follows, identify the question. A chart can support investigation of a process; it does not accept a particular output. A passed acceptance check does not establish long-term reliability. Restoring service can be justified before the cause is known, while preventing recurrence can require further evidence.
 
 Use the existing qualified method and current policy when they already settle the question. The first useful product may be a short statement of the affected result, evidence, permitted response and conditions for continuation. Do not require an enterprise model or a new control chart for a known failure with an already required response.
 
+<a id="OM.P18:inputs"></a>
 ## Minimum inputs and authority
 
 Recover the result or service at risk, its requirement, population or configuration and relevant interval. Obtain the observation with its definitions, coverage, source and time. Recover the applicable response rule and the actual authority for containment, acceptance, restoration and restart; these decisions may belong to different roles. Identify protected service, human and other independent conditions, and the capability and access the response requires.
 
 For recurring variation, obtain the suitable baseline, observation model and monitoring rule. For a particular output, obtain its acceptance criteria and required evidence. For recovery, obtain the restart condition. If the input is missing, return the specific dependent conclusion that remains unsupported and the professional contribution or decision needed. A missing statistical qualification does not cancel an independently supported obligation to protect affected output.
 
+<a id="OM.P18:procedure"></a>
 ## Procedure
 
 1. **Name the result and check for an immediate required response.** Identify what the recipient cannot obtain or what requirement may be violated. Apply an already authorized protective response when its observed condition holds. Preserve the affected scope and evidence, then continue only the diagnosis or recovery work still needed. An urgent label does not confer competence, access or authority on a new performer.
@@ -87,6 +94,7 @@ For recurring variation, obtain the suitable baseline, observation model and mon
 7. **Verify the receiving result and restart separately.** Establish the current restart condition at the affected scope using the required tests, working configuration, live service observations, acceptance or professional result. Obtain the authorization the rule actually requires. A new reporting window, empty incident queue or single favorable monitoring point does not by itself establish restoration. Completion of a preventive change, permission to restart and evidence about later recurrence are separate results.
 8. **Return the decision and direct the remaining observation.** Name the supported conclusion, evidence, scope and any action or missing input. Select follow-up that can detect the relevant failure or change in time for a useful response, with its owner, review condition and continuing service load. A large isolated departure, persistent small drift and rapid incident can require different observation methods. Stop additional collection when it no longer serves a decision, required claim, protection or recovery.
 
+<a id="OM.P18:match-the-evidence-to-the-response"></a>
 ## Match the evidence to the response
 
 | Question | Evidence needed | What the result can support |
@@ -99,6 +107,7 @@ For recurring variation, obtain the suitable baseline, observation model and mon
 
 For a monitoring design, establish the changes worth detecting, useful detection time, false-signal and missed-loss consequences, data collection burden and executable response rule. Changing sample size, seasonality, clustering, dependence or rare events can make a familiar chart unsuitable. Reuse a qualified design or obtain the needed specialist contribution; do not paste ordinary chart limits onto a different data model. This procedure does not prescribe a universal sample count, threshold, significance level or guaranteed detection probability.
 
+<a id="OM.P18:result"></a>
 ## Usable product and ordinary short path
 
 The existing incident record, operating account or brief decision note can hold the result:
@@ -107,6 +116,7 @@ The existing incident record, operating account or brief decision note can hold 
 
 For a known condition covered by an applicable policy, verify that condition, apply the permitted action and check its required result. This is the ordinary short path. Do not investigate every conceivable cause when the available evidence already settles the action and no stronger claim is needed. If the request is only an assessment, a supported scoped conclusion can complete it without recommending an intervention.
 
+<a id="OM.P18:constructed-example-service-loss-and-restart"></a>
 ## Constructed example: service loss and restart
 
 The following numbers and policy are hypothetical inputs, not proposed defaults. A service objective allows at most 1% unsuccessful eligible requests in the stated reporting window. Eligibility and success are measured at the recipient's boundary. The complete account contains 20,000 eligible requests and 300 unsuccessful requests. The supplied local policy pauses discretionary feature releases when the allowance is exceeded, permits specified urgent restoration under the incident authority, and requires verification of the failing user path plus the policy's live observation condition before the service owner can authorize resumption.
@@ -119,6 +129,7 @@ Suppose the evidence supports returning to a qualified earlier configuration. Co
 
 **Different evidence branch:** if the current problem is one known unacceptable output and its standing rule requires a hold, hold that output immediately. Do not wait for the reporting window or develop a process chart to authorize a response already required by that evidence.
 
+<a id="OM.P18:alternatives-stopping-and-recheck"></a>
 ## Alternatives, stopping and recheck
 
 Monitoring and investigation consume work and can delay service or generate false alarms. A rapid direct correction can protect the current result while leaving a wider explanation unresolved. A reusable method change may protect future cases but requires implementation, qualification, support and maintenance. Compare these full burdens, missed-loss exposure and actual continuing service. Reuse observations already obtained for an independent acceptance or protection duty; additional monitoring need not duplicate that work.
@@ -127,6 +138,7 @@ Stop when the requested conclusion is supported and any required response has a 
 
 Reopen only affected claims after changed definitions, population, baseline, dependence, configuration, failure modes, authority, commitments or protection rules. New evidence of a known failure can require immediate response even when a previous monitor remains unchanged. Preserve independently sufficient findings and protections while reconsidering dependent conclusions.
 
+<a id="OM.P18:variant-review-aging-work-and-choose-the-next-intervention"></a>
 ## Variant: Review Aging Work and Choose the Next Intervention
 
 Use this variant when an unfinished result may lose its useful delivery or response window. A favorable chart of completed durations can coexist with old unfinished cases. Review the original receiving result and waiting origin, not just time in the current column. Obtain the current cutoff, boundary and clock through [OM.P02](OM.P02-qualify-the-evidence.md); a recording correction must remain distinguishable from a change in work.
@@ -143,6 +155,7 @@ The usable product is **case/result → original wait and current age → blocke
 
 For a suitable duration model, remaining time is conditional on still being unfinished: `P(T > a+r | T > a) = P(T > a+r) / P(T > a)`, for `r >= 0`, with a positive denominator and consistent equality convention. An empirical conditional fraction is not a calibrated probability for this case. Beyond the observed tail, absent denominator support is unknown; it does not mean that completion is impossible. Do not subtract age from an old percentile and retain its coverage.
 
+<a id="OM.P18:distinguish-reserve-signals-and-information-failures"></a>
 ## Distinguish reserve signals and information failures
 
 A full ready-work buffer can protect tomorrow's resource from starvation while an old mandatory prerequisite makes a delivery promise infeasible. A large time reserve can coexist with an empty ready buffer. Recover the protected result, unit, eligible work, consumption/replenishment events, baseline version and action holder before selecting a response. [OM.P05](OM.P05-protect-shared-capacity-and-control-release.md) describes the operating account. The same color can accompany an improving or worsening trajectory; check the observation time and freshness before choosing urgency. Repeated red signals can indicate real load, an unsuitable reserve, changed scope or poor observation; color does not select the cause. Preserve the original baseline when recalibrating and compare the cost of false and late signals.
@@ -151,12 +164,14 @@ Trace a consequential warning through observation, communication, receipt where 
 
 This variant draws on TameFlow chapter 17, AAM chapters 9/12, WWIBD chapter 3, Kanban chapters 1–3 and Flow Metrics for Scrum Teams chapters 4/7. The [public bibliography](../../bibliography.md#seven-book-sources) identifies the editions, qualified contributions and numerical distinctions used here. These additions and their development fixtures are authored methods.
 
+<a id="OM.P18:grounds"></a>
 ## Grounds and checks
 
 This procedure is an authored application of OPS.18 by Anatoly Levenchuk, FPF Library. Its complete body was read through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`; the pinned source appears above. See the [source licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The local input/output format, service arithmetic and examples are constructed for this corpus. The pattern does not claim to implement every OPS dependency or supply the domain's statistical, acceptance or restoration qualification.
 
 Evaluation cases P18-A/B/C/D cover the supplied service-policy calculation and restart evidence; a stable process with unacceptable output; changed grouping or coverage invalidating a monitor; and a correction supported by two unresolved causes. They must keep independent protections active, use the actual policy, distinguish restoration from prevention, and permit the ordinary short path.
 
+<a id="OM.P18:attribution"></a>
 ## Attribution and source scope
 
 Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md). FPF sources are by Anatoly Levenchuk, FPF Library, under CC BY 4.0. This AOM adaptation adds operating instructions, explanations and constructed examples under the stated limits; it does not reproduce or implement every source method.

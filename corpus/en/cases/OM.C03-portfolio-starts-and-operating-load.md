@@ -2,14 +2,18 @@
 id: OM.C03
 kind: case
 title: Portfolio Build, Run and Protected Capacity
-version: 0.1.2
+version: 0.1.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-11-27
+updated: 2026-11-30
 editorial_status: published
 distribution: public
+topics:
+  - service-portfolio
+  - practice-capability
+  - flow-capacity
 intended_use: Follow a post-launch service obligation through future workload, a capacity bound, a qualified handoff and checked alternative schedules.
 applicability:
   - New delivery creates continuing demand on the same specialist needed by accepted future build work.
@@ -39,6 +43,7 @@ validation_refs: []
 
 This is a constructed teaching case, not an enterprise observation, performed trial or hidden evaluation fixture. All quantities, methods, windows, capabilities and authority conditions below are hypothetical inputs. An estimated or scheduled hour is not reported as an observed hour. The case asks what remains feasible after a release adds continuing service work to the same expert who owes the next build result.
 
+<a id="OM.C03:the-account-received-by-the-manager"></a>
 ## The account received by the manager
 
 The portfolio owner says: “The launch succeeded. The expert still has a twenty-hour build allocation, and the new package needs eighteen hours. Start it on Monday.” The build queue is empty at the Friday planning cutoff; package Q's prepared input will be available Monday at 13:00 under the supplied scenario. Q is already committed for acceptance by the following Friday at 16:00.
@@ -58,6 +63,7 @@ The other supplied facts are:
 
 The forty-hour total is an effective calendar assumption for this teaching example, not a universal working-week or utilization target. The four-hour reserve is supplied by this scenario's policy, not recommended as ten percent for other operations. No overtime or absent qualified substitute is added implicitly.
 
+<a id="OM.C03:first-correction-the-new-launch-changes-the-next-week-s-demand"></a>
 ## First correction: the new launch changes the next week's demand
 
 Q is not yet ready at the cutoff, but its future claim is already material. The empty ready queue says nothing about that obligation. [OM.M03](../models/OM.M03-shared-capacity-active-work-and-waiting.md) keeps actual ready work separate from prospective demand. The new service occupies windows formerly available for Q:
@@ -70,6 +76,7 @@ Without the new run duty, a baseline sequence would have been possible. Engineer
 
 The [P19](../patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md) question is how to preserve continuing service, protection and the recipient's obligation through an actual alternative. Raising Q's priority, filling the ready queue or changing its internal forecast date does not resolve that question.
 
+<a id="OM.C03:alternative-a-prepare-a-supported-handoff"></a>
 ## Alternative A: prepare a supported handoff
 
 A proposed contributor R could take the six-hour run duty after qualification. The supplied transition method requires four hours of joint E–R training and a supervised qualification exercise; all assessment work is included in those four hours under this example's supplied method. Its result must establish R's competence for this scope, and access must also be current. Training attendance alone does not establish a successful qualification result. Until qualification and the receiving arrangement are established, E retains the new run work.
@@ -96,6 +103,7 @@ Existing run service retains its original morning windows. Engineering totals `4
 
 This is a feasible continuing arrangement for the supplied later week. It is not evidence that qualification occurred, that Q was accepted, or that the original promise was repaired on time. There is no additional unallocated E time beyond the specified protection. A new E task or longer review reopens this schedule; protected reserve cannot be silently reused to absorb it.
 
+<a id="OM.C03:alternative-b-independent-qualified-provision-is-already-available"></a>
 ## Alternative B: independent qualified provision is already available
 
 Change one premise: R already has supported competence, access and accepted responsibility for the six-hour run duty, with the Tuesday–Thursday 12:00–14:00 windows independently available. The method requires no E training, review or continuing supervision for this scope. The service holder can make the handoff effective before Tuesday under the existing rule.
@@ -104,18 +112,21 @@ Under these explicit conditions the new run duty consumes R's provision rather t
 
 Check R's donor obligations before relying on independence. If R must perform another protected task in those same windows, the premise fails. If only a name or training plan is supplied, competence and availability remain unresolved. Conversely, adequate current evidence permits reuse without another ceremonial training programme.
 
+<a id="OM.C03:alternatives-that-do-not-yet-settle-the-choice"></a>
 ## Alternatives that do not yet settle the choice
 
 Borrowing four protected hours is excluded by the supplied reserve rule. An authorized change to that rule would require its own protection basis; an empty incident log does not provide one. Dropping four hours of Q has no supported acceptance basis in this case. A smaller independently useful result could be compared only if its actual scope and terms are established. Buying additional provision is conditional on qualified availability, price, funding, access and the window it supplies.
 
 The schedules establish feasibility under assumptions, not economic preference. Compensation, purchases, demand, transition expense and payment dates have not been supplied. [OM.P09](../patterns/OM.P09-compare-service-and-fallback-options.md) would compare them if they can change the decision. Salaried hours released for build are not automatically a cash saving, and a resource-hour ranking does not waive Q's promise.
 
+<a id="OM.C03:a-changed-acceptance-or-support-condition-reopens-the-result"></a>
 ## A changed acceptance or support condition reopens the result
 
 If O's only acceptance window moves to Friday 12:00–13:00, the handoff schedule above no longer demonstrates feasibility. Before Friday it has completed fourteen engineering hours; the three remaining engineering hours cannot precede that window under the supplied calendars. Inspect another qualified sequence or an authorized acceptance change. The favorable weekly total of eighteen is insufficient.
 
 If the new launch instead retires an old six-hour service duty using the same required windows and no additional transition, its net E demand may be zero. Reconcile the actual removed duty and current obligations; do not add six merely because a release occurred. If new support is merely forecast and not yet observed, retain that scenario status and the uptake condition in any commitment based on it.
 
+<a id="OM.C03:receiving-product-and-follow-through"></a>
 ## Receiving product and follow-through
 
 Return the scoped conflict, the four-hour original deficit, the transition's ten-hour build limit, the later qualified-handoff witness, and the independently qualified current alternative. Name each missing qualification, handoff or promise decision and what may already proceed under current authority. The service holder receives the handoff proposal; the commitment holder receives the changed outlook and remedy options; the resource owner receives the actual schedules and protected windows.
@@ -124,6 +135,7 @@ If authorized action follows, verify qualification, accepted responsibility, cha
 
 The [public bibliography](../../bibliography.md#seven-book-sources) identifies the TameFlow/CIO contributions: prospective workload, build-to-run demand and protection. OPS.19 supplies cross-case reconciliation under actual authority; the case adapts those contributions under its supplied assumptions. The arithmetic and schedules are authored examples for M03/M11/P05/P19, not empirical evidence for their effectiveness. All variants are open development material and must remain outside an independent held-out set.
 
+<a id="OM.C03:attribution"></a>
 ## Attribution and source scope
 
 Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md). FPF sources are by Anatoly Levenchuk, FPF Library, under CC BY 4.0. This AOM adaptation adds operating instructions, explanations and constructed examples under the stated limits; it does not reproduce or implement every source method.

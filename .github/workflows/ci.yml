@@ -48,7 +48,7 @@ jobs:
           from pathlib import Path
           directory = Path(os.environ['RUNNER_TEMP'])
           manifest = json.loads((directory / 'aom-build.json').read_text())
-          assert len(manifest['units']) == 34
+          assert len(manifest['units']) == 37
           assert manifest['content_identity']['scope'] == 'authored_public_library_v1'
           subprocess.run([sys.executable, '-B', '-m', 'aom', 'activate', '--store', str(directory / 'aom-store'),
                           '--snapshot', manifest['snapshot'], '--expected-current', 'none'], check=True)

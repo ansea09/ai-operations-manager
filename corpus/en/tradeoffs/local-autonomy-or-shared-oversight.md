@@ -2,13 +2,17 @@
 id: OM.T02
 kind: tradeoff
 title: Local Autonomy or Shared Oversight
-version: 0.2.3
+version: 0.2.4
 language: en
+updated: 2026-11-30
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
+topics:
+  - practice-capability
+  - handoffs-acceptance
 intended_use: Prepare a bounded comparison of local action and shared specialist oversight.
 applicability:
   - Oversight consumes scarce attention while local changes can affect shared systems or obligations.
@@ -45,6 +49,7 @@ Start with a particular change and the consequences that make oversight relevant
 
 In a constructed example, an isolated test-data generator can be changed under an existing local rule. If it begins writing production data used by other teams, the isolation premise fails. Reopen the affected engineering and authority questions. A familiar tool name and an unchanged organization chart do not preserve the earlier permission.
 
+<a id="OM.T02:establish-what-is-delegated"></a>
 ## Establish what is delegated
 
 Specify whether the receiver is to execute a known procedure, select a method within given limits, or obtain a result through inquiry and adaptation. Record which decisions are actually transferred, which constraints or professional methods remain binding and where consultation is needed. Competence to perform a supplied check does not itself establish competence to select or design it. Responsibility for an outcome cannot supply absent skill, time, tools or authority.
@@ -63,6 +68,7 @@ This choice aid adapts OPS.11.1's distinction between route, resource and author
 
 Version 0.2.0 adds the delegated-scope and support branches from internal design input. It does not change the organization's authority or establish practitioner competence through this text alone.
 
+<a id="OM.T02:attribution"></a>
 ## Attribution and source scope
 
 Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md). FPF sources are by Anatoly Levenchuk, FPF Library, under CC BY 4.0. This AOM adaptation adds operating instructions, explanations and constructed examples under the stated limits; it does not reproduce or implement every source method.

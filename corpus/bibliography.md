@@ -1,13 +1,33 @@
 ---
+id: OM.G08
+kind: guide
 title: Public Sources and Attribution
-version: 0.1.1
+version: 0.2.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
-updated: 2026-11-27
+updated: 2026-11-30
+topics:
+  - library-use
+intended_use: Resolve an AOM source identifier to its author, edition, contribution and public source locator while preserving attribution and the source's scope.
+applicability:
+  - A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.
+  - An author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.
+source_refs:
+  - id: AOM-PUBLIC-CORPUS-0.6.0
+    url: https://github.com/ansea09/ai-operations-manager/tree/4bc12265587cc9211f33f42cc89224844e6a7102/corpus
+    description: Anna Lubenchenko, AI Operations Manager public corpus, release 0.6.0; source references and authored contribution accounts retained in this bibliography.
+relations:
+  - type: explains
+    target: OM.G06
+    note: Identifies the source works and editions underlying the library's authored operating synthesis.
+  - type: explains
+    target: OM.G07
+    note: Identifies source contributions while the concept index points to the AOM methods that use them.
+validation_refs: []
 ---
 
 # Public Sources and Attribution
@@ -16,45 +36,171 @@ This bibliography identifies the sources behind the English AI Operations Manage
 
 Anna Lubenchenko's original AOM text is licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). That credit applies to the newly authored AOM expression, explanations and constructed examples. The source authors below retain credit for their work. The AOM license does not license third-party books, course text, illustrations, recordings, participant contributions or client information. Those source materials are not included in this package. `distribution: public` permits distribution of the selected source texts; `editorial_status: published` records their release as authored text.
 
+<a id="OM.G08:seven-book-sources"></a>
 ## Seven-book sources
 
 These are the editions used in the authoring work. The available texts of these seven editions were read in full; this does not claim a complete later edition or verification of every illustration, source anecdote or reported effect.
 
-| Author and title | Edition and relevant sections | Contribution used in AOM |
-| --- | --- | --- |
-| Steve Tendon, *The Book of TameFlow* | 17 January 2022; chapters 3–4 and 6; chapter 8, especially pp. 127–133; chapters 9, 11 and 13; chapter 12, pp. 195–204; chapter 14, pp. 226–230; chapter 15, pp. 242–244; chapters 16–17 | M03/M11/P19 distinguish active work, prospective workload and later operating demand. P04/P05/T01 use preparation and the distinction between productive, protective and excess capacity. P05/P06/P18/P19 preserve different buffer purposes and actual response windows. M13/P18 examine consequences of reporting and responses. Fixed ratios, promised gains and universal constraint rules are not adopted. |
-| Steve Tendon, *TameFlow Patterns: How to Design Organizations that Flow* | 18 February 2016; the available unfinished 45-page installment; chapter 1, *Patterns and Pattern Languages*, especially pp. 3–9 and 19–33 | G04 uses context, forces, resulting context, related patterns and confidence assessment to motivate conditional composition. Its receiving-result contracts and branching examples are authored AOM additions. The brief phrase “more to come” marks the source's unfinished boundary; this edition is not a complete later practice catalogue. |
-| Michael Hannan, Wolfram Müller and Hilbert Robinson, *The CIO's Guide to Breakthrough Project Portfolio Performance: Applying the Best of Critical Chain, Agile, and Lean* | First printing, 2014; chapter 2, including *When IT Is the System Constraint*; chapters 3–4, 6 and 8 | M03/M11/P19/T01 and constructed case C03 use the conditional build-to-run demand mechanism, project staggering and portfolio protection. M13/P18 consider timely decisions and the consequences of early or adverse reports. Source-reported improvements do not become AOM effect estimates; forced common deadlines and blanket prohibitions on changing commitments are not adopted. |
-| Daniel S. Vacanti, *Actionable Agile Metrics for Predictability* | Title-page version 23 March 2015; the supplied EPUB separately records 15 August 2015 and a 24 December 2015 modification date. Chapters 2, 4–6, 9–13 and 14–17 | P02/M05/G03/C02 use event populations, observation boundaries, cumulative flow, duration distributions and completion bias. P18 uses aging work and flow debt to prepare a response. P05/P06 use qualified pull and forecasting contributions. Reported Siemens outcomes do not establish an isolated WIP effect. |
-| Daniel S. Vacanti, *When Will It Be Done?* | 29 July 2018; chapters 3, 5–6, 8–11 and 14 | P06 distinguishes count/date questions, calendar and sampling assumptions, unfinished paths and forecast adequacy. P02/M05/G03/P18 use compatible observations and aging work. AOM's numeric examples are constructed and calculated separately; book anecdotes are not independent calibration data. |
-| Daniel Vacanti, Prateek Singh and Colleen Johnson, *The Kanban Pocket Guide: What No One Has Told You About Kanban Could Kill You* | 19 August 2022; chapters 1–4, 6 and 8; Appendix A | P15 uses a sufficient Definition of Workflow, including boundaries, transition rules and relevant policies. P04/P14 use bounded feedback opportunities; P18 uses aging work. P02/M05 use explicit measurement boundaries. No universal WIP limit, state count, cadence or service expectation is inferred. |
-| Daniel Vacanti and Will Seele, *Flow Metrics for Scrum Teams* | Leanpub edition, 10 August 2022; chapters 1–2, 4–10, especially chapter 5, *Sprint Planning, Part I*, and chapter 7, *The Daily Scrum* | P02/M05/G03 use measurement definitions, aging and retrospective chart interpretation. P04/P14 use slicing for earlier usable feedback while preserving mandatory outcomes and review cost. P06 qualifies forecast predicates and age checkpoints; P15 uses workflow records. EPUB sections are identified by chapter, without invented printed-page numbers. |
+<a id="OM.G08:TENDON-TAMEFLOW-2022"></a>
+### The Book of TameFlow
+
+Steve Tendon, *The Book of TameFlow*.
+
+**Edition and sections:** 17 January 2022; chapters 3–4 and 6; chapter 8, especially pp. 127–133; chapters 9, 11 and 13; chapter 12, pp. 195–204; chapter 14, pp. 226–230; chapter 15, pp. 242–244; chapters 16–17
+
+**Contribution used in AOM:** M03/M11/P19 distinguish active work, prospective workload and later operating demand. P04/P05/T01 use preparation and the distinction between productive, protective and excess capacity. P05/P06/P18/P19 preserve different buffer purposes and actual response windows. M13/P18 examine consequences of reporting and responses. Fixed ratios, promised gains and universal constraint rules are not adopted.
+
+<a id="OM.G08:TAMEFLOW-PATTERNS-2016-02-18"></a>
+### TameFlow Patterns
+
+Steve Tendon, *TameFlow Patterns: How to Design Organizations that Flow*.
+
+**Edition and sections:** 18 February 2016; the available unfinished 45-page installment; chapter 1, *Patterns and Pattern Languages*, especially pp. 3–9 and 19–33
+
+**Contribution used in AOM:** G04 uses context, forces, resulting context, related patterns and confidence assessment to motivate conditional composition. Its receiving-result contracts and branching examples are authored AOM additions. The brief phrase “more to come” marks the source's unfinished boundary; this edition is not a complete later practice catalogue.
+
+<a id="OM.G08:CIO-TAMEFLOW-2014"></a>
+### The CIO's Guide to Breakthrough Project Portfolio Performance
+
+Michael Hannan, Wolfram Müller and Hilbert Robinson, *The CIO's Guide to Breakthrough Project Portfolio Performance: Applying the Best of Critical Chain, Agile, and Lean*.
+
+**Edition and sections:** First printing, 2014; chapter 2, including *When IT Is the System Constraint*; chapters 3–4, 6 and 8
+
+**Contribution used in AOM:** M03/M11/P19/T01 and constructed case C03 use the conditional build-to-run demand mechanism, project staggering and portfolio protection. M13/P18 consider timely decisions and the consequences of early or adverse reports. Source-reported improvements do not become AOM effect estimates; forced common deadlines and blanket prohibitions on changing commitments are not adopted.
+
+<a id="OM.G08:Vacanti-ActionableAgile-2015"></a>
+### Actionable Agile Metrics for Predictability
+
+Daniel S. Vacanti, *Actionable Agile Metrics for Predictability*.
+
+**Edition and sections:** Title-page version 23 March 2015; the supplied EPUB separately records 15 August 2015 and a 24 December 2015 modification date. Chapters 2, 4–6, 9–13 and 14–17
+
+**Contribution used in AOM:** P02/M05/G03/C02 use event populations, observation boundaries, cumulative flow, duration distributions and completion bias. P18 uses aging work and flow debt to prepare a response. P05/P06 use qualified pull and forecasting contributions. Reported Siemens outcomes do not establish an isolated WIP effect.
+
+<a id="OM.G08:Vacanti-WhenWillItBeDone-2018"></a>
+### When Will It Be Done?
+
+Daniel S. Vacanti, *When Will It Be Done?*.
+
+**Edition and sections:** 29 July 2018; chapters 3, 5–6, 8–11 and 14
+
+**Contribution used in AOM:** P06 distinguishes count/date questions, calendar and sampling assumptions, unfinished paths and forecast adequacy. P02/M05/G03/P18 use compatible observations and aging work. AOM's numeric examples are constructed and calculated separately; book anecdotes are not independent calibration data.
+
+<a id="OM.G08:kanban-pocket-guide-2022"></a>
+### The Kanban Pocket Guide
+
+Daniel Vacanti, Prateek Singh and Colleen Johnson, *The Kanban Pocket Guide: What No One Has Told You About Kanban Could Kill You*.
+
+**Edition and sections:** 19 August 2022; chapters 1–4, 6 and 8; Appendix A
+
+**Contribution used in AOM:** P15 uses a sufficient Definition of Workflow, including boundaries, transition rules and relevant policies. P04/P14 use bounded feedback opportunities; P18 uses aging work. P02/M05 use explicit measurement boundaries. No universal WIP limit, state count, cadence or service expectation is inferred.
+
+<a id="OM.G08:Vacanti-Seele-FlowMetrics-2022"></a>
+### Flow Metrics for Scrum Teams
+
+Daniel Vacanti and Will Seele, *Flow Metrics for Scrum Teams*.
+
+**Edition and sections:** Leanpub edition, 10 August 2022; chapters 1–2, 4–10, especially chapter 5, *Sprint Planning, Part I*, and chapter 7, *The Daily Scrum*
+
+**Contribution used in AOM:** P02/M05/G03 use measurement definitions, aging and retrospective chart interpretation. P04/P14 use slicing for earlier usable feedback while preserving mandatory outcomes and review cost. P06 qualifies forecast predicates and age checkpoints; P15 uses workflow records. EPUB sections are identified by chapter, without invented printed-page numbers.
+
 
 The source contributions above retain several important limits. Reducing internal WIP can move waiting upstream without increasing accepted output or reducing a recipient's original wait. Work-item counts do not establish resource demand. More simulation draws do not repair unsuitable observations or a bad forecasting model. Buffer colors, fixed percentages, minimum sample counts, equal-size items and one-item-per-developer rules are not universal AOM requirements.
 
 Several numerical distinctions in P06 were checked independently during authoring. A date bound uses `P(completion date <= d)`; a minimum count uses `P(count >= k)`. Age is cutoff minus start under the declared clock. A ratio of aggregate active time to elapsed time does not alone determine a duration percentile. For continuous exchangeable observations with almost surely distinct ranks, the unconditional probability that the next value falls between the minimum and maximum of eleven previous values is `10/12`, not 90%. This statement does not supply a general sample-size threshold or calibration claim. The corpus keeps its independently calculated examples and explicit assumptions instead of transferring an unsupported numerical promise from a source.
 
+<a id="OM.G08:flow-resource-and-economic-sources"></a>
 ## Flow, resource and economic sources
 
 The authoring work used selected sections of these sources, rather than claiming complete readings of all the books. Their contribution remains attributed when AOM supplies its own application, example or boundary check.
 
-| Author and title | Edition and relevant sections | Contribution used in AOM |
-| --- | --- | --- |
-| Christoph Roser, [*All About Pull Production: Designing, Implementing, and Maintaining Kanban, CONWIP, and other Pull Systems in Lean Production*](https://www.allaboutlean.com/books/all-about-pull-production/) | AllAboutLean.com Publishing, first edition, version 1.00, 3 April 2021; chapter 6, CONWIP, and selected workload-control and card-return sections | P05 retains the distinctions between permission to release, actual available capacity, controlled workload and the event returning a permission. The AOM explanation is independently written; no book text, figures or raw source file are distributed. The source notice names 1 January 2052 as the earliest future CC BY-SA 4.0 date for that edition. It is not treated as a present open-license grant. |
-| Edward S. Pound, Jeffrey H. Bell and Mark L. Spearman, *Factory Physics for Managers* | 2014; chapter 4, *Practical Math for Managers*, and selected cycle-time, CONWIP and batching sections | P03/P05 distinguish demand on a qualified resource, cycle-time components, production batches and transfer batches. Queue length or longest elapsed stage alone does not identify the operating constraint. |
-| Wallace J. Hopp and Mark L. Spearman, *Factory Physics* | Third edition, 2008; Waveland reissue, 2011; selected matching/assembly and waiting-time discussion | P03/P05 distinguish waiting for a required match or join from occupation of a scarce resource. The software applications and schedule illustrations are AOM constructions, not copied manufacturing datasets. |
-| Eli Schragenheim, Henry Camp and Rocco Surace, *Throughput Economics: Making Good Management Decisions* | First edition, Routledge/Productivity Press, 2019; chapter 2, *A Conceptual, Yet Natural, Way to Make Decisions*, and the discussion of throughput per constraint unit and its conditions, pp. 41–42 | P09/T01 compare an entire operating period, including competing demand, capacity, existing obligations and expense steps. A local contribution-per-hour ranking does not settle a changed arrangement when another resource or an indivisible expense also binds. |
-| Steven M. Bragg, *Throughput Accounting: A Guide to Constraint Management* | Wiley, 2007; *Throughput and Traditional Cost Accounting Concepts*, especially *The Treatment of Direct Labor*, pp. 52–53 | P09/T01 distinguish released salaried hours from an actually avoided payment and require a whole-arrangement comparison. AOM's constructed calculations do not establish accounting recognition, tax treatment or financing authority. |
+<a id="OM.G08:Roser-Pull-2021"></a>
+### All About Pull Production
 
+Christoph Roser, [*All About Pull Production: Designing, Implementing, and Maintaining Kanban, CONWIP, and other Pull Systems in Lean Production*](https://www.allaboutlean.com/books/all-about-pull-production/).
+
+**Edition and sections:** AllAboutLean.com Publishing, first edition, version 1.00, 3 April 2021; chapter 6, CONWIP, and selected workload-control and card-return sections
+
+**Contribution used in AOM:** P05 retains the distinctions between permission to release, actual available capacity, controlled workload and the event returning a permission. The AOM explanation is independently written; no book text, figures or raw source file are distributed. The source notice names 1 January 2052 as the earliest future CC BY-SA 4.0 date for that edition. It is not treated as a present open-license grant.
+
+<a id="OM.G08:Pound-Bell-Spearman-2014"></a>
+### Factory Physics for Managers
+
+Edward S. Pound, Jeffrey H. Bell and Mark L. Spearman, *Factory Physics for Managers*.
+
+**Edition and sections:** 2014; chapter 4, *Practical Math for Managers*, and selected cycle-time, CONWIP and batching sections
+
+**Contribution used in AOM:** P03/P05 distinguish demand on a qualified resource, cycle-time components, production batches and transfer batches. Queue length or longest elapsed stage alone does not identify the operating constraint.
+
+<a id="OM.G08:factory-physics-2008"></a>
+### Factory Physics
+
+Wallace J. Hopp and Mark L. Spearman, *Factory Physics*.
+
+**Edition and sections:** Third edition, 2008; Waveland reissue, 2011; selected matching/assembly and waiting-time discussion
+
+**Contribution used in AOM:** P03/P05 distinguish waiting for a required match or join from occupation of a scarce resource. The software applications and schedule illustrations are AOM constructions, not copied manufacturing datasets.
+
+<a id="OM.G08:throughput-economics-2019"></a>
+### Throughput Economics
+
+Eli Schragenheim, Henry Camp and Rocco Surace, *Throughput Economics: Making Good Management Decisions*.
+
+**Edition and sections:** First edition, Routledge/Productivity Press, 2019; chapter 2, *A Conceptual, Yet Natural, Way to Make Decisions*, and the discussion of throughput per constraint unit and its conditions, pp. 41–42
+
+**Contribution used in AOM:** P09/T01 compare an entire operating period, including competing demand, capacity, existing obligations and expense steps. A local contribution-per-hour ranking does not settle a changed arrangement when another resource or an indivisible expense also binds.
+
+<a id="OM.G08:throughput-accounting-2007"></a>
+### Throughput Accounting
+
+Steven M. Bragg, *Throughput Accounting: A Guide to Constraint Management*.
+
+**Edition and sections:** Wiley, 2007; *Throughput and Traditional Cost Accounting Concepts*, especially *The Treatment of Direct Labor*, pp. 52–53
+
+**Contribution used in AOM:** P09/T01 distinguish released salaried hours from an actually avoided payment and require a whole-arrangement comparison. AOM's constructed calculations do not establish accounting recognition, tax treatment or financing authority.
+
+
+<a id="OM.G08:variation-targets-and-reporting"></a>
 ## Variation, targets and reporting
 
-| Author and title | Edition and relevant sections | Contribution used in AOM |
-| --- | --- | --- |
-| Henry R. Neave, *Organization as a System* | Russian edition, Alpina Publisher, 2014; ISBN 978-5-9614-3317-3; chapter 4, pp. 144–146 and 149–152 | M12 distinguishes disturbance introduced by reactive adjustment, required immediate responses, and process limits versus requirements. Its analytical doubling of variance holds only under the supplied additive, independent, immediate-response assumptions. A well-designed controller or a correction of a real fault can instead reduce variation. |
-| NIST/SEMATECH, [*e-Handbook of Statistical Methods*, §6.3.2, Variables Control Charts](https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm) | Section consulted 26 November 2026 | M12/P18 preserve the distinction between control limits and specification limits and require a suitable basis for changing the monitoring baseline. Statistical stability does not establish acceptability; an authorized protective response need not await a statistical signal. |
-| Jeremy Hope and Robin Fraser, *Beyond Budgeting: How Managers Can Break Free from the Annual Performance Trap* | Harvard Business School Press, 2003; chapter 1, pp. 9–13; ISBN 978-1-57851-866-1 | M13 examines consequences of fixed performance contracts, resource statements and reporting, retaining the authors' responsible-use qualification. A target's existence is not proof of distortion or dishonesty. |
-| Bjarte Bogsnes, *Implementing Beyond Budgeting: Unlocking the Performance Potential* | Second edition, Wiley, 2016; chapter 4, pp. 139–142; ISBN 978-1-119-15247-7 | M13 distinguishes the purposes of targets, forecasts and resource allocation. The unit's competing explanations and constructed reporting variants do not establish participants' motives. |
+<a id="OM.G08:NEAVE-2014-CH4"></a>
+### Organization as a System
 
+Henry R. Neave, *Organization as a System*.
+
+**Edition and sections:** Russian edition, Alpina Publisher, 2014; ISBN 978-5-9614-3317-3; chapter 4, pp. 144–146 and 149–152
+
+**Contribution used in AOM:** M12 distinguishes disturbance introduced by reactive adjustment, required immediate responses, and process limits versus requirements. Its analytical doubling of variance holds only under the supplied additive, independent, immediate-response assumptions. A well-designed controller or a correction of a real fault can instead reduce variation.
+
+<a id="OM.G08:NIST-SEMATECH-6.3.2"></a>
+### NIST/SEMATECH e-Handbook of Statistical Methods
+
+NIST/SEMATECH, [*e-Handbook of Statistical Methods*, §6.3.2, Variables Control Charts](https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm).
+
+**Edition and sections:** Section consulted 26 November 2026
+
+**Contribution used in AOM:** M12/P18 preserve the distinction between control limits and specification limits and require a suitable basis for changing the monitoring baseline. Statistical stability does not establish acceptability; an authorized protective response need not await a statistical signal.
+
+<a id="OM.G08:HOPE-FRASER-2003-CH1"></a>
+### Beyond Budgeting
+
+Jeremy Hope and Robin Fraser, *Beyond Budgeting: How Managers Can Break Free from the Annual Performance Trap*.
+
+**Edition and sections:** Harvard Business School Press, 2003; chapter 1, pp. 9–13; ISBN 978-1-57851-866-1
+
+**Contribution used in AOM:** M13 examines consequences of fixed performance contracts, resource statements and reporting, retaining the authors' responsible-use qualification. A target's existence is not proof of distortion or dishonesty.
+
+<a id="OM.G08:BOGSNES-2016-CH4"></a>
+### Implementing Beyond Budgeting
+
+Bjarte Bogsnes, *Implementing Beyond Budgeting: Unlocking the Performance Potential*.
+
+**Edition and sections:** Second edition, Wiley, 2016; chapter 4, pp. 139–142; ISBN 978-1-119-15247-7
+
+**Contribution used in AOM:** M13 distinguishes the purposes of targets, forecasts and resource allocation. The unit's competing explanations and constructed reporting variants do not establish participants' motives.
+
+
+<a id="OM.G08:fpf-and-operations-management-principles"></a>
 ## FPF and Operations Management Principles
 
 **Author: Anatoly Levenchuk, FPF Library. License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).** The [pinned source licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md) documents the source terms. The AOM units preserve their exact source-edition URLs; a later bibliography does not silently update the edition on which an earlier unit relied.
@@ -65,6 +211,7 @@ P11/P12 retain their separately pinned OPS.15.1 edition at `6888fbeafda36109c237
 
 **Changes made in AOM:** the units turn selected source distinctions into English operating instructions, explanations, decision aids, receiving-result contracts and constructed examples. They add software/service conditions, counterexamples and explicit evidence limits. They do not reproduce the complete source methods, implement every dependency, imply endorsement by the FPF author or establish successful practice through citation alone.
 
+<a id="OM.G08:authored-examples-and-private-design-input"></a>
 ## Authored examples and private design input
 
 C01, C02 and C03 are constructed teaching cases. Their quantities, actors, calendars, receiving rules and changed conditions are supplied assumptions. They are not renamed customer cases or measurements of an enterprise. Book anecdotes and private discussion accounts are not presented as independently verified effects. These examples and their descendants are development material, so reusing them does not create an independent held-out evaluation.
@@ -72,3 +219,152 @@ C01, C02 and C03 are constructed teaching cases. Their quantities, actors, calen
 The source-family identifiers `AOM-SEVEN-BOOKS-2026-11-26`, `AOM-OPS-GUIDES-2026-11-26`, `AOM-R1R4-2026-11-26` and `AOM-user-design-input-2026-11-20` record authoring lineage. The seven-book contribution is described above. The other identifiers record design questions informed by selected guides, private discussions or the owner's requirements; they are not public evidence datasets or licenses for another participant's expression. The package contains the newly authored AOM explanations and constructed cases, with their public methodological sources credited separately. It excludes raw course text, source books, discussion transcripts, participant quotations, client facts and private source locators.
 
 The current source texts remain open to editorial and empirical correction. Arithmetic checks, source attribution, distribution permission, agent evaluation, practitioner acceptance and an observed operating effect answer different questions; none is claimed solely because the others are present.
+
+<a id="OM.G08:source-identifiers-and-exact-editions"></a>
+## Source identifiers and exact editions
+
+A reference written as `source:<ID>` resolves to the section `OM.G08:<ID>`. Book identifiers above already name their corresponding entries. The entries below identify the remaining source families and pinned publications; preserve an identifier exactly when requesting it through MCP.
+
+<a id="OM.G08:AOM-CLIENT-SKILL-0.1.0"></a>
+### Operations Manager client skill 0.1.0
+
+Anna Lubenchenko, Operations Manager client skill 0.1.0, AI Operations Manager. Its authored method-use instructions were transferred to G05 so that the server supplies the canonical guidance. The optional client skill is a connection shortcut.
+
+[Public source and retained edition](https://github.com/ansea09/ai-operations-manager/blob/2bbbd804a4d722656b0a5149eb6681248c3e9989/skills/operations-manager/SKILL.md).
+
+<a id="OM.G08:AOM-CONTENT-ARCHITECTURE-2026-11-30"></a>
+### AOM content architecture and concept index
+
+Anna Lubenchenko, AI Operations Manager, 30 November 2026. Authored synthesis connecting the existing operating methods, causal models, trade-offs and receiving-result guidance in G06 and G07. The entries in those guides point back to the full AOM units; this synthesis does not change their source editions or replace their procedures.
+
+<a id="OM.G08:AOM-OPS-GUIDES-2026-11-26"></a>
+### AOM operating-guide synthesis
+
+Anna Lubenchenko, AI Operations Manager, 26 November 2026. Authored operating-guide synthesis covering evidence, receiving work, shared resources, signals and operating choices. The public FPF and book entries identify the methodological source contributions; the AOM units supply their own procedures and constructed examples.
+
+<a id="OM.G08:AOM-PUBLIC-CORPUS-0.6.0"></a>
+### AI Operations Manager public corpus 0.6.0
+
+Anna Lubenchenko, AI Operations Manager, public release 0.6.0, CC BY 4.0 for authored corpus text. The source references and contribution accounts in that corpus are the basis retained by this bibliography.
+
+[Public source and retained edition](https://github.com/ansea09/ai-operations-manager/tree/4bc12265587cc9211f33f42cc89224844e6a7102/corpus).
+
+<a id="OM.G08:AOM-R1R4-2026-11-26"></a>
+### AOM R1–R4 design synthesis
+
+Anna Lubenchenko, AI Operations Manager, 26 November 2026. Identifier for the authored R1–R4 design synthesis used in the receiving-work, practice, capability and task-setting material. Its published contribution consists of the AOM explanations and constructed examples identified in the referencing units.
+
+<a id="OM.G08:AOM-SEVEN-BOOKS-2026-11-26"></a>
+### AOM integration of the seven-book sources
+
+Anna Lubenchenko, AI Operations Manager, 26 November 2026. Authored integration of the seven editions identified in the seven-book section of this bibliography. The identifier connects the resulting operating explanations, examples and receiving-result contracts to that source family; the individual books retain their authors and edition-specific contributions.
+
+<a id="OM.G08:AOM-user-design-input-2026-11-20"></a>
+### AOM work-request and continuation requirements
+
+Anna Lubenchenko, AI Operations Manager design requirements, 20 November 2026. The requirements distinguish invisible work, an unclaimed necessary continuation, a grounded task formulation and preparation of a method with its next work product and recipient. P11–P14 contain the resulting authored methods.
+
+<a id="OM.G08:FPF-A3.2.DE-423f9d3"></a>
+### FPF A.3.2.DE — a description for its intended use
+
+Anatoly Levenchuk, FPF Library, CC BY 4.0. FPF A.3.2.DE — a description for its intended use supplies the source contribution named by the referencing AOM unit. The pinned publication link preserves the source commit and line range; a later edition does not silently replace that authoring basis.
+
+[Public source and retained edition](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/FPF-Spec.md?plain=1#L12266-L12452).
+
+<a id="OM.G08:FPF-C28-423f9d3"></a>
+### FPF C.28 — causal questions and support
+
+Anatoly Levenchuk, FPF Library, CC BY 4.0. FPF C.28 — causal questions and support supplies the source contribution named by the referencing AOM unit. The pinned publication link preserves the source commit and line range; a later edition does not silently replace that authoring basis.
+
+[Public source and retained edition](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/FPF-Spec.md?plain=1#L71242-L72027).
+
+<a id="OM.G08:FPF-OPS-15-1-6888fbea"></a>
+### OPS.15.1 — operating quantities and evidence, retained edition
+
+Anatoly Levenchuk, FPF Library, CC BY 4.0. OPS.15.1 — operating quantities and evidence, retained edition supplies the source contribution named by the referencing AOM unit. The pinned publication link preserves the source commit and line range; a later edition does not silently replace that authoring basis.
+
+[Public source and retained edition](https://github.com/ailev/FPF/blob/6888fbeafda36109c23755ae3bf8869c82d9cfc0/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5057-L5265).
+
+<a id="OM.G08:FPF-OPS102-423f9d3"></a>
+### OPS.10.2 — shared-resource and release arrangement
+
+Anatoly Levenchuk, FPF Library, CC BY 4.0. OPS.10.2 — shared-resource and release arrangement supplies the source contribution named by the referencing AOM unit. The pinned publication link preserves the source commit and line range; a later edition does not silently replace that authoring basis.
+
+[Public source and retained edition](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3433-L3696).
+
+<a id="OM.G08:FPF-OPS11.1-423f9d3"></a>
+### OPS.11.1 — operating arrangements
+
+Anatoly Levenchuk, FPF Library, CC BY 4.0. OPS.11.1 — operating arrangements supplies the source contribution named by the referencing AOM unit. The pinned publication link preserves the source commit and line range; a later edition does not silently replace that authoring basis.
+
+[Public source and retained edition](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180).
+
+<a id="OM.G08:FPF-OPS13-423f9d3"></a>
+### OPS.13 — scope, forecasts and commitments
+
+Anatoly Levenchuk, FPF Library, CC BY 4.0. OPS.13 — scope, forecasts and commitments supplies the source contribution named by the referencing AOM unit. The pinned publication link preserves the source commit and line range; a later edition does not silently replace that authoring basis.
+
+[Public source and retained edition](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4413-L4639).
+
+<a id="OM.G08:FPF-OPS14-423f9d3"></a>
+### OPS.14 — operating comparison
+
+Anatoly Levenchuk, FPF Library, CC BY 4.0. OPS.14 — operating comparison supplies the source contribution named by the referencing AOM unit. The pinned publication link preserves the source commit and line range; a later edition does not silently replace that authoring basis.
+
+[Public source and retained edition](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4642-L4862).
+
+<a id="OM.G08:FPF-OPS15.1-423f9d3"></a>
+### OPS.15.1 — operating quantities and evidence
+
+Anatoly Levenchuk, FPF Library, CC BY 4.0. OPS.15.1 — operating quantities and evidence supplies the source contribution named by the referencing AOM unit. The pinned publication link preserves the source commit and line range; a later edition does not silently replace that authoring basis.
+
+[Public source and retained edition](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5066-L5274).
+
+<a id="OM.G08:FPF-OPS16-423f9d3"></a>
+### OPS.16 — practice-change trials
+
+Anatoly Levenchuk, FPF Library, CC BY 4.0. OPS.16 — practice-change trials supplies the source contribution named by the referencing AOM unit. The pinned publication link preserves the source commit and line range; a later edition does not silently replace that authoring basis.
+
+[Public source and retained edition](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5277-L5566).
+
+<a id="OM.G08:FPF-OPS18-423f9d3"></a>
+### OPS.18 — signal interpretation
+
+Anatoly Levenchuk, FPF Library, CC BY 4.0. OPS.18 — signal interpretation supplies the source contribution named by the referencing AOM unit. The pinned publication link preserves the source commit and line range; a later edition does not silently replace that authoring basis.
+
+[Public source and retained edition](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5814-L6055).
+
+<a id="OM.G08:FPF-OPS19-423f9d3"></a>
+### OPS.19 — cross-case reconciliation
+
+Anatoly Levenchuk, FPF Library, CC BY 4.0. OPS.19 — cross-case reconciliation supplies the source contribution named by the referencing AOM unit. The pinned publication link preserves the source commit and line range; a later edition does not silently replace that authoring basis.
+
+[Public source and retained edition](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6056-L6292).
+
+<a id="OM.G08:FPF-OPS20-423f9d3"></a>
+### OPS.20 — receiving practice
+
+Anatoly Levenchuk, FPF Library, CC BY 4.0. OPS.20 — receiving practice supplies the source contribution named by the referencing AOM unit. The pinned publication link preserves the source commit and line range; a later edition does not silently replace that authoring basis.
+
+[Public source and retained edition](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6293-L6593).
+
+<a id="OM.G08:FPF-OPS7-423f9d3"></a>
+### OPS.7 — urgency and displacement
+
+Anatoly Levenchuk, FPF Library, CC BY 4.0. OPS.7 — urgency and displacement supplies the source contribution named by the referencing AOM unit. The pinned publication link preserves the source commit and line range; a later edition does not silently replace that authoring basis.
+
+[Public source and retained edition](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L1968-L2170).
+
+<a id="OM.G08:FPF-OPS9-423f9d3"></a>
+### OPS.9 — constraint inquiry
+
+Anatoly Levenchuk, FPF Library, CC BY 4.0. OPS.9 — constraint inquiry supplies the source contribution named by the referencing AOM unit. The pinned publication link preserves the source commit and line range; a later edition does not silently replace that authoring basis.
+
+[Public source and retained edition](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L2787-L3006).
+
+<a id="OM.G08:FPF-PUR-d325a051"></a>
+### FPF E.11.PUR — pattern-use reasoning
+
+Anatoly Levenchuk, FPF Library, CC BY 4.0. FPF E.11.PUR — pattern-use reasoning supplies the source contribution named by the referencing AOM unit. The pinned publication link preserves the source commit and line range; a later edition does not silently replace that authoring basis.
+
+[Public source and retained edition](https://github.com/ailev/FPF/blob/d325a051ac7b2bb37cd870f90b4ed8b2d0426e58/FPF-Spec.md?plain=1#L110526-L110971).

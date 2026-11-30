@@ -2,13 +2,16 @@
 id: OM.P13
 kind: pattern
 title: Ground and Qualify a Work Request
-version: 0.3.4
+version: 0.3.5
 language: en
+updated: 2026-11-30
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
+topics:
+  - work-requests
 intended_use: Establish what warrants a work request and whether its formulation supports a justified next step.
 applicability:
   - A request's purpose, evidence, intended change or consequential unknowns are unclear or contested.
@@ -39,12 +42,14 @@ validation_refs: []
 
 This is an authored method for AI Operations Manager. It is available as a public source text.
 
+<a id="OM.P13:use"></a>
 ## Use this when
 
 A ticket says what to build but not why; participants name different problems; an investigation is rejected because its answer is unknown; or a polished brief has no identifiable receiving use. The question is whether the request supplies enough grounds for a particular next step, and which part needs repair if it does not.
 
 The first useful result is a qualified request: a bounded situation, its supported significance, the result being sought, the recipient or receiving decision, and the uncertainty that matters next. This is not a complete solution design, a method selection or permission to start work. Use [OM.P14](OM.P14-select-a-method-and-prepare-the-next-step.md) directly if a current adequate formulation already exists.
 
+<a id="OM.P13:software-search-entry-points"></a>
 ## Software search entry points
 
 A **CI build failure** or broken developer tool can raise a work-request question: which operation failed, what evidence supports the repair, and what required behavior must remain? A concrete symptom and acceptance condition can suffice for a bounded repair. This pattern does not diagnose the build failure or supply tool-specific commands.
@@ -55,12 +60,14 @@ An **integration contract** or **contract acceptance** disagreement calls for P1
 
 These are conditional entry points. The [software search guide in G04](../overview/compose-patterns-through-receiving-results.md#software-search-entry-points) separates the observed situation from the operating question and the technical work that may still be needed.
 
+<a id="OM.P13:mechanism"></a>
 ## Mechanism and alternatives
 
 An unexplained means such as “introduce automated tests” can become an implementation commitment before anyone establishes which outcome it should change. Later disagreement over purpose, behavior or acceptance can produce discarded work, clarification and repeat checking. This is a possible mechanism, not proof that every return or delay was caused by poor task setting.
 
 A legitimate new condition may instead have arisen after sufficient preparation. A useful investigation can deliberately have an unknown cause or solution. Maintenance can preserve an accepted operating condition without promising a separately measured business uplift. An opportunity or applicable obligation can justify work without a demonstrated current failure. Keep these grounds explicit rather than inventing a problem to fit a form.
 
+<a id="OM.P13:inputs"></a>
 ## Minimum inputs
 
 - The request as made, its source and the current decision: investigate, compare options, prepare implementation or another bounded continuation.
@@ -70,6 +77,7 @@ A legitimate new condition may instead have arisen after sufficient preparation.
 
 These are questions to inspect, not mandatory fields that must all be complete before inquiry. Recover only missing information that can change a worthwhile next step. Mark an assumed recipient as proposed; a role label does not prove agreement or acceptance.
 
+<a id="OM.P13:procedure"></a>
 ## Procedure
 
 1. **Recover the situation and decision.** Identify what is happening or proposed, to whom, within which boundary, and what decision this request is meant to support now. Preserve the original wording when its interpretation is contested. A general complaint can justify a bounded inquiry without establishing a company-wide diagnosis.
@@ -80,6 +88,7 @@ These are questions to inspect, not mandatory fields that must all be complete b
 6. **Locate the consequential unknowns.** Ask which unknown blocks implementation, which can be resolved through the next inquiry, and which does not affect this decision. Identify the observation or answer that could change the continuation. Avoid expanding a local request into full enterprise analysis.
 7. **Return the bounded finding.** Preserve sufficient existing content and repair only the material gap. State which kind of next step the formulation supports, any remaining condition, who can resolve it and when to reconsider. If the finding is used later, keep it with the existing request rather than requiring a second ticket.
 
+<a id="OM.P13:result"></a>
 ## Return and dispositions
 
 Use a compact note, not a mandatory new form: **situation and basis → reason to act → intended result and recipient/use → proposed means and assumptions → consequential unknown → supported next step and boundary**. Cite existing material instead of copying it. Preserve the applicable acceptance condition or mark it unresolved.
@@ -91,8 +100,9 @@ Use a compact note, not a mandatory new form: **situation and basis → reason t
 | Material clarification required | Name the precise missing or conflicting basis and an attainable clarification that could change the choice |
 | Reframe or reconsider | A consequential premise is contradicted, the proposed means has no established purpose, or no worthwhile continuation is supported; route any change to an existing obligation to its responsible decision holder |
 
-These findings do not admit work, allocate resources, cancel a commitment or claim the intended result has been obtained. OM.P01 supplies result/acceptance framing when that is the open question; OM.P02 qualifies evidence; OM.P04 handles operational readiness and admission. Use [OM.P12](OM.P12-reconcile-handoffs-and-recover-orphaned-work.md) when an existing necessary continuation may already be unclaimed, rather than assuming that naming a future recipient repairs it.
+These findings do not admit work, allocate resources, cancel a commitment or claim the intended result has been obtained. When result or acceptance framing remains open, use the receiving-use account in [OM.G01](../overview/from-team-work-to-recipient-use.md) and the work-product distinctions in [OM.G07](../concepts/operations-concepts-and-distinctions.md); OM.P02 qualifies evidence; OM.P04 handles operational readiness and admission. Use [OM.P12](OM.P12-reconcile-handoffs-and-recover-orphaned-work.md) when an existing necessary continuation may already be unclaimed, rather than assuming that naming a future recipient repairs it.
 
+<a id="OM.P13:constructed-example-introduce-automated-tests"></a>
 ## Constructed example: “introduce automated tests”
 
 A request prescribes automated tests and has an owner, estimate and checklist. It supplies no account of the repeated checks, their consequences or who will use the resulting capability. Those fields do not establish the problem. Return the specific gap: which checking burden or quality risk is being addressed, what supports that account, and what decision the evidence should inform. Do not invent a measured bottleneck or reject automation in principle.
@@ -101,6 +111,7 @@ A request prescribes automated tests and has an owner, estimate and checklist. I
 
 **Short path:** a known broken test-data generator prevents an agreed check, and the expected behavior and recipient are clear. The existing evidence can suffice for a bounded repair. Do not require an independent business case or a full research study merely because the work enables another result.
 
+<a id="OM.P13:ground-characteristics-in-a-receiving-scenario"></a>
 ## Ground characteristics in a receiving scenario
 
 When a request names an abstract product such as a platform or method, recover a concrete receiving scenario before listing its required characteristics. Identify who uses the product, the action they need to perform, the relevant condition and what makes the result usable. A developer platform can be operated by deployment engineers; a role must come from the actual use, not the product name.
@@ -109,6 +120,7 @@ In a constructed case, “improve the internal platform” has no selected use. 
 
 If a current scenario already supplies those grounds, reuse it. Preserve related context outside the ticket description, including the parent request or an accepted specification. A short technical contribution can have a sufficient nearby receiving use even when the wider business consequence is not measured. [From Team Work to Recipient Use](../overview/from-team-work-to-recipient-use.md) supplies this orientation; [OM.P15](OM.P15-reconstruct-the-operating-arrangement.md) is available when the consequential connection itself remains open.
 
+<a id="OM.P13:reconsider-work-that-already-continues"></a>
 ## Reconsider work that already continues
 
 Qualification can ask whether to keep doing work, not only whether to start a new request. Recover the result it currently supplies, its recipient, and any assurance, readiness or recovery condition it protects. A recurring report with no remaining decision use differs from an incident reserve that was not called upon this month. Absence of a direct customer deliverable or recent use does not establish that supporting work is unnecessary.
@@ -119,12 +131,14 @@ Return the concrete disposition with its grounds, affected recipients and promis
 
 In a constructed example, the recipient confirms that a weekly report no longer informs a decision and no applicable control depends on it. If the responsible holder can stop it under current authority, the supported result is cessation with any necessary record preservation and notification route. If the same report supplies required evidence, that use must first be replaced or the obligation properly changed. Delegating it to another person does not remove its total burden. Use [OM.P14](OM.P14-select-a-method-and-prepare-the-next-step.md) to prepare the selected continuation or hand-back; compare consequential service and resource alternatives through [OM.P09](OM.P09-compare-service-and-fallback-options.md).
 
+<a id="OM.P13:trade-offs-stopping-and-recheck"></a>
 ## Trade-offs, stopping and recheck
 
 Clarification spends attention and delays work; premature commitment can spend much more on an irrelevant result. Scale the inquiry to the uncertainty, consequence and reversibility of the next decision. Stop when its formulation is sufficient. Keep an applicable emergency response available under its own rule; do not impose this review as a universal prerequisite for protection.
 
 Reopen the affected part when the operating condition, recipient/use, obligation, evidence, proposed means or required outcome changes. A new material requirement after admission must be distinguished from a gap that was already present at admission. A grounded request can still be lower priority or infeasible in the present resource window.
 
+<a id="OM.P13:grounds"></a>
 ## Checks and grounds
 
 The internal evaluation specification defines P13-A through P13-D and cross-cutting checks for formulation versus formatting, inquiry versus implementation, and changed grounds.
@@ -135,6 +149,7 @@ Version 0.2.0 adds the bounded R1–R4 application above and links to the new me
 
 Version 0.3.0 adds the reconsideration of continuing work, preserved results and actual commitment-change authority. This is an authored extension from internal design input, not evidence that any organization's work has been canceled or improved.
 
+<a id="OM.P13:attribution"></a>
 ## Attribution and source scope
 
 Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md). FPF sources are by Anatoly Levenchuk, FPF Library, under CC BY 4.0. This AOM adaptation adds operating instructions, explanations and constructed examples under the stated limits; it does not reproduce or implement every source method.

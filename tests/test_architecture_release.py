@@ -1,5 +1,6 @@
 """Local release/restore regressions using disposable internal synthetic data."""
 from __future__ import annotations
+import ast
 from copy import deepcopy
 import fcntl
 import json
@@ -90,6 +91,22 @@ class LocalReleaseTests(unittest.TestCase):
         self.assertEqual(0, first['policy_observation']['revision'])
         self.assertEqual(1, second['policy_observation']['revision'])
 
+    def test_current_archive_contains_exact_runtime_dependency_closure(self):
+        record = self.pack()
+        files = record['identity']['files']
+        for module in ('navigation', 'hosting'):
+            self.assertIn(f'app/aom/{module}.py', files)
+        for relative in files:
+            if not relative.startswith('app/aom/') or not relative.endswith('.py'):
+                continue
+            archived = (self.bundle / relative).read_bytes()
+            self.assertEqual((self.source / relative.removeprefix('app/')).read_bytes(), archived)
+            # Include lazy imports: CLI restoration and HTTP serving share this archive.
+            for node in ast.walk(ast.parse(archived)):
+                if isinstance(node, ast.ImportFrom) and node.level == 1 and node.module:
+                    dependency = f'app/aom/{node.module.split(".")[0]}.py'
+                    self.assertIn(dependency, files, f'{relative} imports missing {dependency}')
+
     def test_restored_archived_code_reads_exact_bytes_with_new_key(self):
         record = self.pack(configuration={'port': 8123})
         before = {p.relative_to(self.bundle).as_posix(): p.read_bytes() for p in self.bundle.rglob('*') if p.is_file()}
@@ -97,6 +114,10 @@ class LocalReleaseTests(unittest.TestCase):
         self.assertEqual('restored', result['status'])
         self.assertEqual(record['release_id'], result['release_id'])
         self.assertEqual(record['identity']['code_identity'], result['code_identity'])
+        for relative in record['identity']['files']:
+            if relative.startswith('app/'):
+                self.assertEqual((self.bundle / relative).read_bytes(),
+                                 (self.destination / relative).read_bytes(), relative)
         self.assertEqual(self.snapshot, result['active_snapshot'])
         self.assertEqual(8123, json.loads((self.destination / 'settings.json').read_text())['port'])
         self.assertNotEqual((self.store / '.cursor-key').read_bytes(), (self.destination / 'store/.cursor-key').read_bytes())

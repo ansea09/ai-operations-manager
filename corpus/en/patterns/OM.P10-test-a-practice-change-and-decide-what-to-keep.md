@@ -2,13 +2,16 @@
 id: OM.P10
 kind: pattern
 title: Test a Practice Change and Decide What to Keep
-version: 0.1.3
+version: 0.1.4
 language: en
+updated: 2026-11-30
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
+topics:
+  - practice-capability
 intended_use: Use sufficient current evidence or a justified distinguishing check to decide whether to retain, revise, narrow or stop a practice change under protected operating conditions.
 applicability:
   - A proposed change needs a bounded comparison with current practice and a decision about its intended use.
@@ -44,18 +47,21 @@ validation_refs: []
 
 This authored method supports a local operating decision. It is available as a public source text.
 
+<a id="OM.P10:use"></a>
 ## Use this when
 
 A change to preparation, routing, tooling or review is expected to improve service, yet the current grounds do not establish what should continue. The useful result is a decision for a named use, with the evidence and conditions that support it. That can be a sufficient assessment of existing work; a new pilot is not a compulsory stage.
 
 Keep the established practice and its relied-on description distinct from a provisional candidate. A candidate can be described, compared, revised or set aside while its reusable scope remains unsettled. Naming it “version 2,” publishing an instruction or scheduling a trial establishes no performed work or accepted method. This procedure does not supply missing professional qualification or formal method-admission rules.
 
+<a id="OM.P10:mechanism"></a>
 ## Mechanism and alternatives
 
 A favorable result can follow the changed practice, a different workload, added coaching, more available QA time or selective reporting. An unchanged result can hide effects that the observation window or measurement could not detect. More records do not resolve the question if every record is compatible with the live explanations. A useful check distinguishes an uncertainty that can change the receiving decision at a justified cost.
 
 Compare retaining current practice, changing one condition, accepting a bounded package of changes, narrowing use, using a local variant, stopping the proposal or obtaining a further observation. A package can be the proper operating choice without identifying each component's individual effect. A supported resource bound or a known failed required condition can settle a choice without a statistical experiment.
 
+<a id="OM.P10:inputs"></a>
 ## Minimum inputs
 
 - The named practice or candidate account, edition, operating use, decision holder and current alternative.
@@ -65,6 +71,7 @@ Compare retaining current practice, changing one condition, accepting a bounded 
 
 These are decision inputs, not mandatory new tracker fields. Reuse a sufficient current account. If a new trial was separately commissioned, account for the agreed work or an authorized change to that commission even when an assessment can already finish.
 
+<a id="OM.P10:procedure"></a>
 ## Procedure
 
 1. **Fix the question and status.** Name the receiving decision, eligible work family, period, result and practice/candidate version. Distinguish “what happened?”, “what would changing this condition do?” and a claim about what would have happened without it. A diagnosis of delay does not itself prove an intervention's effect. Preserve uncertainty about a candidate's identity or scope.
@@ -77,12 +84,14 @@ These are decision inputs, not mandatory new tracker fields. Reuse a sufficient 
 8. **Interpret and decide within the supported scope.** Compare observations with the predictions and unchanged alternative, including burden and side effects. Distinguish an observed difference, a supported causal effect, a failed condition and an unresolved result. “No effect detected” does not establish “no effect” when exposure or sensitivity is insufficient. Return retain, revise, narrow/branch, stop or a justified further check for an established practice. For a provisional candidate, return the supported account revision, comparison or stop without claiming method adoption.
 9. **Separate local choice from deployment.** Check whether the intended receiving population has the pilot's competence, support, resource windows, authority and service conditions. A selected capable volunteer team with a coach does not establish unaided use by an unselected team. Preserve unaffected evidence and reopen only changed conditions. An operating recommendation does not grant rollout permission; a later adoption or retention claim uses [OM.P17](OM.P17-establish-and-verify-practice-adoption.md).
 
+<a id="OM.P10:result"></a>
 ## Return and stopping
 
 Before a justified new check, a compact existing note can hold **question/status → alternatives and distinguishing predictions → units/comparison/result → feasible work and protections → interpretation and stopping rules → receiving decision**. Afterwards, return **actual occurrences and departures → observations, missing and unfinished cases → supported decision and exact scope → limits, authority and recheck trigger**. These are useful distinctions, not two compulsory documents.
 
 Stop when current evidence settles the bounded decision, an applicable protection or authority condition fails, the agreed effort boundary is reached, or additional observations no longer offer a worthwhile distinction. Stopping for lack of evidence returns an unresolved claim. It does not turn the preferred explanation into a fact. Preserve useful work products, actual costs, negative findings and any required fallback or hand-back.
 
+<a id="OM.P10:constructed-example-a-readiness-change-and-shared-qa"></a>
 ## Constructed example: a readiness change and shared QA
 
 A service team proposes checking inputs earlier because release cases repeatedly return for clarification. The operating choice is whether to retain the current route, introduce an earlier preparation check or revise another part of the arrangement. The proposed check is still a candidate. The team has not established that missing inputs explain all delay.
@@ -107,12 +116,14 @@ Include a case that remains open at the observation cutoff and a case stopped un
 
 **Different rollout scale:** a small compatible recording change covered by existing authority can be applied commonly when its conditions are already established. A broader change with uncertain judgment and support needs may warrant a supported pilot. Neither “always pilot” nor “start everywhere” follows from this method.
 
+<a id="OM.P10:grounds"></a>
 ## Checks and grounds
 
 Evaluation should distinguish current sufficient evidence from compulsory experimentation, independent cases from repeated rows, shared-resource interference from independent groups, missing outcomes from successful completion, prospective decisions from post-hoc selection, and assisted use from supported transfer. The constructed case demonstrates the intended reasoning, not an experimental finding.
 
 OPS.16 by Anatoly Levenchuk, FPF Library, was read in full through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. It supplies current-evidence reuse, candidate-status preservation, prospective trial work, separate occurrence/result evidence, protection and bounded operating decisions. See the pinned source above and [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The distinguishing-check and deployment branches are authored applications from internal design input. They do not claim to implement the full causal-inference, method-admission or organizational-change methods.
 
+<a id="OM.P10:attribution"></a>
 ## Attribution and source scope
 
 Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md). FPF sources are by Anatoly Levenchuk, FPF Library, under CC BY 4.0. This AOM adaptation adds operating instructions, explanations and constructed examples under the stated limits; it does not reproduce or implement every source method.

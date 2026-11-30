@@ -2,13 +2,17 @@
 id: OM.P02
 kind: pattern
 title: Qualify the Evidence
-version: 0.1.3
+version: 0.1.4
 language: en
+updated: 2026-11-30
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
+topics:
+  - flow-capacity
+  - commitments-forecasting
 intended_use: Establish what an operating record, account or calculation supports for the receiving question, and return a usable conclusion, bound or precise evidence gap.
 applicability:
   - An operating decision depends on records whose meaning, coverage, timing or applicability is uncertain.
@@ -51,12 +55,14 @@ Use this method when an operating owner, analyst or reviewing agent needs to kno
 
 This is an authored method. Its examples illustrate reasoning and calculation. The method does not authorize changing source records, accepting a product or making a service commitment.
 
+<a id="OM.P02:establish-the-claim-before-collecting-more-records"></a>
 ## Establish the claim before collecting more records
 
 Name the receiving question, subject, relevant version or population and time scope. “A check was performed,” “this candidate passed,” “the recipient accepted the result,” “the process improved” and “the next release will finish on Friday” need different evidence. A historical interview may establish what a participant reported at that time without establishing the present condition. A valid local completion can be sufficient for its own criterion even when later deployment or use remains open.
 
 Recover the current observations and their origin, the applicable meaning of the labels and fields, the reporting or extraction interval, and any material gaps. Identify who can explain the work event or provide a missing professional judgment. Access to a tracker does not supply that judgment automatically. Use authorized sources and collect only the detail that can affect the requested result.
 
+<a id="OM.P02:procedure"></a>
 ## Procedure
 
 1. **Separate the statement from its proposed support.** Record the claim in terms the recipient needs. Distinguish direct observation, participant account, interpretation, assumed scenario, calculation, forecast and accepted decision. These can support one another, but one cannot silently become another. If the question is already settled by adequate current evidence, return that result.
@@ -67,10 +73,12 @@ Recover the current observations and their origin, the applicable meaning of the
 6. **Resolve the discrepancy to the necessary depth.** If two sources disagree, locate the consequential difference: event meaning, subject identity, time, eligibility, duplication, observation delay or a genuine conflicting account. Use a discriminating record when it can change the conclusion. Correct the derived account within authority, retain the earlier basis and reassess dependent claims. If the conflict cannot be resolved, give the supported alternatives or bounds rather than selecting the more convenient source.
 7. **Return the claim with its usable limit.** State what is established, for which subject and interval, from what evidence and construction. Name what remains unsupported and whether it matters to the decision. If another observation is needed, identify the particular missing result and its receiving use; do not end with “collect more data.” Reuse independently sufficient findings while reopening only the conclusions affected by new evidence.
 
+<a id="OM.P02:variant-reconstruct-flow-metrics-from-events"></a>
 ## Variant: Reconstruct Flow Metrics from Events
 
 Use this variant when waiting, unfinished work or accepted output affects the decision. Start with one consequential case; a small table can be enough. It is not a requirement to build an event platform or calculate every available metric.
 
+<a id="OM.P02:choose-the-population-and-preserve-its-meaning"></a>
 ### Choose the population and preserve its meaning
 
 Define the counted subject and the events that put it into and take it out of the selected population. A customer case, work item, service visit and tracker record can have different identities. A returned case may require another visit while its original customer obligation remains open. A cancelled case leaves one population without producing an accepted result. When cases split or merge, retain the relationship and state the changed counting unit before using a balance equation.
@@ -79,6 +87,7 @@ Choose the boundary for the recipient's question. Internal admission-to-completi
 
 Retain the observations needed to reconstruct consequential claims, with corrections and the interpretation version. If a tool clears a downstream date after a return, preserve or recover the underlying occurrence where the question depends on it. Derive a revised visit or workflow projection; do not silently overwrite the evidence for an earlier claim. This preservation approach is an authored application, not an instruction in the books to erase history, and it remains subject to the applicable access and retention policy.
 
+<a id="OM.P02:construct-intervals-and-counts-under-one-clock"></a>
 ### Construct intervals and counts under one clock
 
 For the continuous elapsed-time convention used here, a case entering at `a` and leaving at `d` is present when `a <= t < d`. A departure at the as-of time has therefore left the snapshot population. Define the corresponding event interval when counting departures; endpoint choices can matter for discrete event counts even though they do not change an integral's area.
@@ -104,6 +113,7 @@ Separate accepted output from cancellations and other exits. Count a successful 
 
 Resource use requires another construction. For one resource's occupied fraction, combine overlapping occupation intervals by taking their union; repeated descriptions of one machine cycle do not multiply its use. Summing distinct resources gives resource-hours. Summing each part's residence gives part-hours. These quantities cannot substitute for one another.
 
+<a id="OM.P02:aggregate-and-select-the-useful-view"></a>
 ### Aggregate and select the useful view
 
 Construct a throughput series over the declared calendar. Assign zero only when coverage establishes no eligible accepted output; mark an unobserved period unknown. A completed-residence distribution uses its declared completion cohort. An aging list contains the still-open population at the specified as-of time. Return both when a completed-only account could conceal waiting relevant to the decision.
@@ -112,6 +122,7 @@ A cumulative entry/exit view can reconstruct WIP under the balance above. A mult
 
 For a common fixed population over an empty-to-empty interval, its population-time area equals the sum of all departed episodes' residence times. With departures present, mean population equals departure rate multiplied by their mean residence. The rate is accepted-output throughput only if every departure is a qualifying acceptance. On an arbitrary cut window, completed residence times generally omit initially present or unfinished exposure; do not force the completed-only shortcut to equal the window average. Zero departures give no completed mean, rather than a mean of zero. [OM.C02](../cases/OM.C02-reconstructing-a-flow-from-events.md) works this calculation and its changed conditions.
 
+<a id="OM.P02:result"></a>
 ## Return and ordinary short path
 
 The existing decision note or operating account can contain:
@@ -120,6 +131,7 @@ The existing decision note or operating account can contain:
 
 For a routine acceptance question with matching current evidence, verify the applicable criterion and scope, state that limited result and stop. For a known gap that does not change the receiving decision, preserve the gap without delaying the supported result. A weak basis for a forecast does not invalidate an independently observed completion.
 
+<a id="OM.P02:constructed-examples-and-counterexamples"></a>
 ## Constructed examples and counterexamples
 
 **A record is late.** A tracker says a check finished at 18:00. The matching instrument record establishes successful completion for the required candidate at 15:00, while 18:00 is the entry time. Use 15:00 for the established work event and retain the recording delay. This does not establish customer acceptance if a later review is required. If the instrument record concerns another candidate, it no longer resolves this claim.
@@ -128,18 +140,21 @@ For a routine acceptance question with matching current evidence, verify the app
 
 **An interval settles one question.** Work began at hour 2, was still underway at hour 6 and is known completed by hour 9. Its duration is greater than four and at most seven hours under these observations. A seven-hour duration limit is met; a five-hour limit remains unresolved. An exact endpoint matters only if the receiving decision needs it. Do not choose the midpoint and call it observed.
 
+<a id="OM.P02:burden-stopping-and-reopening"></a>
 ## Burden, stopping and reopening
 
 Reconciling sources, interviewing participants and instrumenting missing events consume work. Compare that burden with the decision consequence and any required assurance; reuse adequate records and stop when the scoped conclusion is supported. Missing evidence can justify an unresolved answer, while an independent protective duty may still require action under [OM.P18](OM.P18-interpret-operating-signals-and-choose-a-response.md).
 
 Reopen affected conclusions when the unit, population, completion rule, configuration, observation procedure, source coverage, clock or relevant period changes. A repaired export does not prove that the operating process changed. A newly established failure does not wait for a full data cleanup before an already required protective response.
 
+<a id="OM.P02:grounds"></a>
 ## Grounds and checks
 
 OPS.15.1 by Anatoly Levenchuk was read in full through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. It supplies the event, interval, population and observation-window constructions; see the pinned source and its [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The broader source-qualification procedure and local work product are authored applications for this corpus.
 
 Vacanti's chapters 2-5 and 16 and Vacanti/Seele's chapters 1-2 and 10 supply flow definitions, timestamp practices and the need to preserve measurement boundaries. The [public bibliography](../../bibliography.md#seven-book-sources) identifies the source editions and their differences. Their advice to reset downstream dates is qualified here through derived episodes and preserved evidence; it is not adopted as permission to erase raw history. The examples are constructed. Development checks cover recording delay, another candidate, unknown coverage, missing starts, open intervals, returns, cancellation and changed counting units.
 
+<a id="OM.P02:attribution"></a>
 ## Attribution and source scope
 
 Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md). FPF sources are by Anatoly Levenchuk, FPF Library, under CC BY 4.0. This AOM adaptation adds operating instructions, explanations and constructed examples under the stated limits; it does not reproduce or implement every source method.

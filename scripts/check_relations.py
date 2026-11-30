@@ -89,7 +89,11 @@ def validate_relations(units, planned_kinds, dictionary, contracts):
 
 def check(root):
     errors=[];units={}
-    for path in sorted((root/'corpus/en').rglob('*.md')):
+    paths = list((root/'corpus/en').rglob('*.md'))
+    bibliography = root/'corpus/bibliography.md'
+    if bibliography.is_file() and re.search(r'^id: OM\.G08$', bibliography.read_text(), re.M):
+        paths.append(bibliography)
+    for path in sorted(paths):
         meta=path.read_text().split('\n---\n',1)[0]
         fields=dict(re.findall(r'^([a-z_]+):[ \t]*(.*)$',meta,re.M))
         try:

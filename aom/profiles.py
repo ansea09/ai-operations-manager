@@ -8,6 +8,7 @@ from __future__ import annotations
 from pathlib import Path
 import re
 from .common import canonical_bytes, sha256_bytes
+from .navigation import parse_sections
 from .snapshot import (SELECTION_VERSION, AUTHORED_SELECTION_VERSION,
     PUBLIC_SELECTION_VERSION, PUBLIC_SCOPES,
     _fail, _text, _relative_file, _publication, _metadata, _unavailable_entries,
@@ -75,7 +76,8 @@ def selection_identity(selection, source_root: Path):
             _fail("Selected entry shape is invalid.")
         meta, relative = selected["metadata"], selected["path"]
         _admit_metadata(meta, pub_ids, scope)
-        path = _relative_file(source_root, relative, ("corpus", "en"))
+        bibliography = scope in PUBLIC_SCOPES and relative == "corpus/bibliography.md" and meta["id"] == "OM.G08"
+        path = _relative_file(source_root, relative, None if bibliography else ("corpus", "en"))
         if path.suffix != ".md":
             _fail("Only Markdown bodies are supported by this adapter.")
         if meta["id"] in ids or relative in paths:
@@ -91,6 +93,7 @@ def selection_identity(selection, source_root: Path):
             _fail("Selected body is empty or contains a null character.")
         if scope == "synthetic_i1" and re.search(r"[\u0400-\u04ff]", body):
             _fail("Fixture body violates the English text profile.")
+        parse_sections(body, meta["id"])
         bodies[meta["id"]] = raw
         entries.append({"id": meta["id"], "path": relative, "metadata": meta,
                         "metadata_sha256": sha256_bytes(canonical_bytes(meta)),

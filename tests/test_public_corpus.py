@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -12,10 +13,12 @@ import unittest
 from aom.build import build
 from aom.library import Library
 from aom.store import activate
+from aom.common import sha256_bytes
+from scripts.check_engineering_contracts import validate, schema_support
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTION = ROOT / "selections/public.json"
-REVISION = "aom-0.6.0-library-release"
+REVISION = "aom-0.7.0-information-architecture"
 SPEC = importlib.util.spec_from_file_location("prepare_public_selection_for_tests", ROOT / "scripts/prepare_public_selection.py")
 PREPARE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PREPARE)
@@ -43,9 +46,86 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
     def read(self, uid):
         return self.call("read_section", publication="AOM.Library", section=uid, expected_snapshot=self.snapshot)
 
-    def test_all_34_bodies_read_in_full_without_rewriting_frontmatter_or_status(self):
-        self.assertEqual(34, len(self.selection["units"]))
-        self.assertEqual(34, len(self.manifest["units"]))
+    def test_public_navigation_responses_conform_to_the_application_schema(self):
+        schema = json.loads((ROOT/'schemas/application-contract.schema.json').read_text())
+        self.assertEqual([], schema_support(schema))
+        library = Library(self.store, public_origin='https://library.example')
+        common = dict(publication='AOM.Library', expected_snapshot=self.snapshot)
+        sections = library.call({'tool':'get_table_of_contents', 'arguments':dict(common, unit='OM.P13')})['data']['sections']
+        requests = [
+            ('get_table_of_contents', common),
+            ('get_table_of_contents', dict(common, unit='OM.P13')),
+            ('read_section', dict(common, section=sections[0]['id'], through=sections[1]['id'])),
+            ('search', dict(query='handoff', expected_snapshot=self.snapshot)),
+            ('backlinks', dict(id='OM.P13', expected_snapshot=self.snapshot))]
+        for tool, arguments in requests:
+            with self.subTest(tool=tool, unit=arguments.get('unit')):
+                request = {'tool':tool, 'arguments':arguments}
+                self.assertEqual([], validate(request, schema['$defs']['request'], schema))
+                response = library.call(request)
+                self.assertEqual('ok', response['status'])
+                self.assertEqual([], validate(response, schema['$defs']['response'], schema))
+
+    def test_every_authored_subsection_resolves_to_exact_canonical_positions(self):
+        count = 0
+        for uid, raw in self.original.items():
+            text = raw.decode('utf-8')
+            parts = self.call('get_table_of_contents', publication='AOM.Library', unit=uid,
+                              expected_snapshot=self.snapshot)['data']['sections']
+            self.assertTrue(parts, uid)
+            for part in parts:
+                data = self.read(part['id'])['data']; span = data['source_range']
+                self.assertEqual(text[span['start_character']:span['end_character']], data['text'])
+                self.assertEqual(sha256_bytes(data['text'].encode()), data['selection_sha256'])
+                self.assertEqual(sha256_bytes(raw), data['content_sha256'])
+                self.assertEqual(uid, data['parent_unit'])
+                self.assertEqual(uid, data['reading_context']['full_unit']['section'])
+                self.assertEqual(text.count('\n', 0, span['start_character']) + 1, span['line_start'])
+                count += 1
+        self.assertEqual(365, count)
+
+    def test_every_source_identifier_resolves_to_the_single_bibliography(self):
+        cards = self.call('get_table_of_contents', publication='AOM.Library', expected_snapshot=self.snapshot)['data']['sections']
+        references = set()
+        for card in cards:
+            for source in card['resolved_sources']:
+                if source['reference'].startswith('source:'):
+                    self.assertEqual('catalogue', source['kind'], source)
+                    self.assertEqual('OM.G08:' + source['reference'][7:], source['section'])
+                    self.assertEqual(self.snapshot, source['expected_snapshot'])
+                    self.assertEqual('ok', self.read(source['section'])['status'])
+                    references.add(source['reference'])
+        self.assertEqual(16, len(references))
+        # The other source IDs retain direct public URLs in admitted metadata.
+        # Their authored IDs also remain individually addressable in the catalogue.
+        authored = {ref for raw in self.original.values()
+                    for ref in re.findall(r"^  - id: (.+)$", raw.decode('utf-8').split('---', 2)[1], re.M)}
+        self.assertEqual(34, len(authored))
+        for reference in authored:
+            self.assertEqual('ok', self.read('OM.G08:' + reference)['status'], reference)
+
+    def test_topic_filtering_precedes_pagination_and_is_independent_of_kind(self):
+        def ids(**filters):
+            result = []; cursor = None
+            while True:
+                args = dict(query='work', limit=3, expected_snapshot=self.snapshot, **filters)
+                if cursor: args['cursor'] = cursor
+                response = self.call('search', **args)
+                self.assertEqual('ok', response['status'])
+                result.extend(row['id'] for row in response['data']['results'])
+                cursor = response['data']['next_cursor']
+                if cursor is None: return result
+        all_ids = ids()
+        metadata = {u['metadata']['id']:u['metadata'] for u in self.selection['units']}
+        for topic in sorted({t for m in metadata.values() for t in m['topics']}):
+            with self.subTest(topic=topic):
+                self.assertEqual([uid for uid in all_ids if topic in metadata[uid]['topics']], ids(topic=topic))
+                self.assertEqual([uid for uid in all_ids if topic in metadata[uid]['topics'] and metadata[uid]['kind']=='pattern'],
+                                 ids(topic=topic, kind='pattern'))
+
+    def test_all_37_bodies_read_in_full_without_rewriting_frontmatter_or_status(self):
+        self.assertEqual(37, len(self.selection["units"]))
+        self.assertEqual(37, len(self.manifest["units"]))
         self.assertEqual("authored_public_library_v1", self.manifest["content_identity"]["scope"])
         for unit in self.selection["units"]:
             meta = unit["metadata"]
@@ -98,11 +178,12 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
     def test_current_source_revision_and_metadata_mapping_are_explicit(self):
         self.assertEqual([{"id": "AOM.Library", "revision": REVISION}], self.selection["source_revisions"])
         self.assertEqual([{"id": "AOM.Library", "title": "AI Operations Manager",
-                           "version": "0.6.0", "language": "en"}], self.selection["publications"])
+                           "version": "0.7.0", "language": "en"}], self.selection["publications"])
         for unit in self.selection["units"]:
             with self.subTest(id=unit["metadata"]["id"]):
-                self.assertTrue(unit["path"].startswith("corpus/en/"))
-                self.assertEqual(["operations"], unit["metadata"]["topics"])
+                self.assertTrue(unit["path"].startswith("corpus/en/") or (unit["metadata"]["id"] == "OM.G08" and unit["path"] == "corpus/bibliography.md"))
+                self.assertTrue(unit["metadata"]["topics"])
+                self.assertTrue(set(unit["metadata"]["topics"]) <= {"work-requests", "flow-capacity", "commitments-forecasting", "handoffs-acceptance", "practice-capability", "service-portfolio", "library-use"})
                 self.assertTrue(all(s.startswith(("source:", "https://")) for s in unit["metadata"]["source_refs"]))
                 self.assertEqual(16, len(unit["metadata"]))
 

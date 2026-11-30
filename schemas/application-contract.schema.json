@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:ai-operations-manager:application-contract:0.1.1",
   "title": "AI Operations Manager application contract, design revision 0.1.1",
-  "description": "Application request and structured-response shapes, not MCP JSON-RPC envelopes. Synthetic fixtures and local invariant checks do not establish server conformance.",
+  "description": "Application request and structured-response shapes, not MCP JSON-RPC envelopes. Synthetic fixtures and local invariant checks do not establish server conformance. Version 0.7 adds catalogue cards, authored topic facets, explicit section addresses and ranges, source locators and reading context; existing request fields and full-unit reads remain valid.",
   "type": "object",
   "properties": {
     "request": {
@@ -32,7 +32,7 @@
         },
         "section": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
         },
         "unit_version": {
           "type": "string",
@@ -48,6 +48,30 @@
         "uri": {
           "type": "string",
           "minLength": 1
+        },
+        "source_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "snapshot": {
+          "type": "string",
+          "minLength": 1
+        },
+        "line_start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "through": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
         }
       },
       "required": [
@@ -84,6 +108,12 @@
         },
         "citation": {
           "$ref": "#/$defs/citation"
+        },
+        "unit": {
+          "$ref": "#/$defs/section"
+        },
+        "matching_section": {
+          "$ref": "#/$defs/subsection"
         }
       },
       "required": [
@@ -141,6 +171,53 @@
             "tradeoff",
             "case"
           ]
+        },
+        "intended_use": {
+          "type": "string",
+          "minLength": 1
+        },
+        "applicability": {
+          "type": "string",
+          "minLength": 1
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/authored_link"
+          }
+        },
+        "citation": {
+          "$ref": "#/$defs/citation"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "resolved_sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source_locator"
+          }
+        },
+        "source_catalogue": {
+          "$ref": "#/$defs/locator"
+        },
+        "publication": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+        },
+        "unit_version": {
+          "type": "string"
         }
       },
       "required": [
@@ -155,7 +232,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
         },
         "kind": {
           "enum": [
@@ -200,6 +277,27 @@
               "type": "null"
             }
           ]
+        },
+        "unit": {
+          "$ref": "#/$defs/section"
+        },
+        "section": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+        },
+        "parent_unit": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+        },
+        "selection_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "source_range": {
+          "$ref": "#/$defs/source_range"
+        },
+        "reading_context": {
+          "$ref": "#/$defs/reading_context"
         }
       },
       "required": [
@@ -372,6 +470,10 @@
                 "expected_snapshot": {
                   "type": "string",
                   "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
                 }
               },
               "required": [
@@ -493,7 +595,7 @@
                 },
                 "section": {
                   "type": "string",
-                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
                 },
                 "expected_snapshot": {
                   "type": "string",
@@ -506,6 +608,10 @@
                 "limit": {
                   "type": "integer",
                   "minimum": 1
+                },
+                "through": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
                 }
               },
               "required": [
@@ -752,8 +858,24 @@
                 "sections": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/$defs/section"
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/section"
+                      },
+                      {
+                        "$ref": "#/$defs/subsection"
+                      }
+                    ]
                   }
+                },
+                "facets": {
+                  "$ref": "#/$defs/facets"
+                },
+                "unit": {
+                  "$ref": "#/$defs/section"
+                },
+                "source_catalogue": {
+                  "$ref": "#/$defs/locator"
                 }
               },
               "required": [
@@ -902,6 +1024,12 @@
                       }
                     ]
                   }
+                },
+                "outgoing": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/authored_link"
+                  }
                 }
               },
               "required": [
@@ -972,6 +1100,226 @@
           "additionalProperties": false
         }
       ]
+    },
+    "locator": {
+      "type": "object",
+      "properties": {
+        "publication": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+        },
+        "section": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+        },
+        "expected_snapshot": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "publication",
+        "section",
+        "expected_snapshot"
+      ],
+      "additionalProperties": false
+    },
+    "source_locator": {
+      "type": "object",
+      "properties": {
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "external",
+            "catalogue",
+            "unresolved"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publication": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+        },
+        "section": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+        },
+        "citation": {
+          "$ref": "#/$defs/citation"
+        },
+        "expected_snapshot": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "reference",
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "subsection": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "level": {
+          "type": "integer",
+          "enum": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "parent_unit": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+        },
+        "citation": {
+          "$ref": "#/$defs/citation"
+        }
+      },
+      "required": [
+        "id",
+        "key",
+        "title",
+        "level",
+        "parent_unit",
+        "citation"
+      ],
+      "additionalProperties": false
+    },
+    "facets": {
+      "type": "object",
+      "properties": {
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "minLength": 1
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "value",
+              "count"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "kinds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "enum": [
+                  "model",
+                  "pattern",
+                  "guide",
+                  "tradeoff",
+                  "case"
+                ]
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "value",
+              "count"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "topics",
+        "kinds"
+      ],
+      "additionalProperties": false
+    },
+    "source_range": {
+      "type": "object",
+      "properties": {
+        "start_character": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_character": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line_start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_end": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "start_character",
+        "end_character",
+        "line_start",
+        "line_end"
+      ],
+      "additionalProperties": false
+    },
+    "reading_context": {
+      "type": "object",
+      "properties": {
+        "full_unit": {
+          "$ref": "#/$defs/locator"
+        },
+        "intended_use": {
+          "type": "string",
+          "minLength": 1
+        },
+        "applicability": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notice": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "full_unit",
+        "intended_use",
+        "applicability",
+        "notice"
+      ],
+      "additionalProperties": false
     }
   }
 }

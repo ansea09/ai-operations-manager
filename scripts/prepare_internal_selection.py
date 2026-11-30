@@ -19,6 +19,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from aom.common import AOMError
+from aom.constraints import valid_topic
 from aom.profiles import selection_identity
 from aom.snapshot import KINDS
 
@@ -78,7 +79,7 @@ def parse_metadata(raw, *, public=False):
     except yaml.YAMLError as exc:
         raise ValueError("Unsupported or malformed YAML frontmatter.") from exc
     required = REQUIRED_FIELDS | ({"author", "license", "license_url"} if public else set())
-    if not isinstance(meta, dict) or not required <= set(meta) or set(meta) - required - {"updated"}:
+    if not isinstance(meta, dict) or not required <= set(meta) or set(meta) - required - {"updated", "topics"}:
         fail("Unsupported or missing authored metadata field.")
     for key in required - {"applicability", "source_refs", "validation_refs", "relations"}:
         if not text(meta[key]):
@@ -95,6 +96,10 @@ def parse_metadata(raw, *, public=False):
         fail("The preserved updated field must be a date or a non-empty string.")
     if not isinstance(meta["applicability"], list) or not meta["applicability"] or not all(text(x) for x in meta["applicability"]):
         fail("Applicability must be a non-empty list of strings.")
+    if "topics" in meta and (not isinstance(meta["topics"], list) or not meta["topics"]
+            or not all(valid_topic(value) for value in meta["topics"])
+            or len(set(meta["topics"])) != len(meta["topics"])):
+        fail("Authored topics must be unique non-empty strings within the shared bound.")
     refs = meta["source_refs"]
     if not isinstance(refs, list) or not refs:
         fail("Source references must be a non-empty list.")
@@ -119,7 +124,7 @@ def mapped_metadata(meta):
             "publication": PUBLICATION["id"], "unit_version": meta["version"],
             "language": meta["language"], "editorial_status": meta["editorial_status"],
             "distribution": meta["distribution"], "intended_use": meta["intended_use"],
-            "applicability": "\n".join(meta["applicability"]), "topics": ["operations"],
+            "applicability": "\n".join(meta["applicability"]), "topics": list(meta.get("topics", ["operations"])),
             "source_refs": [ref.get("url", "source:" + ref["id"]) for ref in meta["source_refs"]],
             "validation_refs": list(meta["validation_refs"]),
             "relations": [{("relation_type" if k == "type" else k): v for k, v in r.items()}

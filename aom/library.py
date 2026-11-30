@@ -13,6 +13,7 @@ import hashlib
 import hmac
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 import re
 import sqlite3
 import stat
@@ -21,10 +22,12 @@ import threading
 from . import __version__
 from .admission import serving_policy
 from .common import AOMError, canonical_bytes, sha256_bytes
-from .constraints import IDENTIFIER, TOPIC_LIMIT
+from .constraints import IDENTIFIER, SECTION_IDENTIFIER, valid_topic
 from .snapshot import PUBLIC_SCOPE, PUBLIC_SCOPES, read_unit, verify_index, verify_snapshot
 from .search import make_snippet, search_terms
 from .store import active_snapshot, cursor_secret
+from .navigation import (parse_sections, select_text, source_range, citation,
+                         source_locator, matching_section, external_url, prose_start)
 
 
 TOOLS = {"get_corpus_status", "list_publications", "get_table_of_contents",
@@ -42,13 +45,13 @@ CURSOR_RULES_VERSION = "aom-read-order-and-cursor-v3"
 PARAMETERS = {
     "get_corpus_status": (set(), set()),
     "list_publications": ({"cursor", "limit", "expected_snapshot"}, set()),
-    "get_table_of_contents": ({"publication", "expected_snapshot"},
+    "get_table_of_contents": ({"publication", "expected_snapshot", "unit"},
                               {"publication", "expected_snapshot"}),
     "search": ({"query", "kind", "topic", "limit", "cursor", "expected_snapshot"},
                {"query"}),
     "read_pattern": ({"pattern_id", "expected_snapshot", "offset", "limit"},
                      {"pattern_id", "expected_snapshot"}),
-    "read_section": ({"publication", "section", "expected_snapshot", "offset", "limit"},
+    "read_section": ({"publication", "section", "expected_snapshot", "offset", "limit", "through"},
                      {"publication", "section", "expected_snapshot"}),
     "backlinks": ({"id", "expected_snapshot"}, {"id", "expected_snapshot"}),
 }
@@ -76,14 +79,17 @@ def _check_request(request):
                 _invalid("Requested limit exceeds the documented application bound.")
         elif type(value) is not str or not value:
             _invalid()
-        elif name in {"id", "section", "pattern_id", "publication"}:
+        elif name in {"section", "through"}:
+            if SECTION_IDENTIFIER.fullmatch(value) is None:
+                _invalid("Invalid section identifier.")
+        elif name in {"id", "unit", "pattern_id", "publication"}:
             if IDENTIFIER.fullmatch(value) is None:
                 _invalid("Invalid identifier.")
         elif name == "kind" and value not in KINDS:
             _invalid()
         elif name == "cursor" and len(value) > CURSOR_LIMIT:
             _invalid("Invalid continuation cursor.")
-        elif name == "topic" and len(value) > TOPIC_LIMIT:
+        elif name == "topic" and not valid_topic(value):
             _invalid()
         elif name == "expected_snapshot" and len(value) > 128:
             _invalid()
@@ -123,6 +129,7 @@ class _SnapshotHandle:
         self.invalid_index_signature = invalid_index_signature
         self.index_lock = threading.Lock()
         self.units = {u["id"]: u for u in manifest["units"]}
+        self.entries = {entry["id"]: entry for entry in manifest["content_identity"]["admitted_entries"]}
         self.unavailable = {u["id"]: u for u in manifest["content_identity"].get("unavailable_entries", [])}
         self.publications = {p["id"]: p for p in manifest["publications"]}
         self.ordered_publications = sorted(self.publications.values(), key=lambda p: p["id"])
@@ -140,9 +147,14 @@ class Library:
     handle even if promotion or cache eviction occurs meanwhile.
     """
 
-    def __init__(self, store: Path, *, required_scope=None, worker_limit=None):
+    def __init__(self, store: Path, *, required_scope=None, worker_limit=None, public_origin=None):
         self.store = Path(store)
         self.required_scope = required_scope
+        if public_origin is not None:
+            parsed = urlsplit(public_origin)
+            if parsed.scheme not in {"http", "https"} or not parsed.netloc or parsed.username or parsed.password or parsed.path not in {"", "/"} or parsed.query or parsed.fragment:
+                raise AOMError("invalid_argument", "A public origin must be an HTTP(S) origin.")
+        self.public_origin = public_origin.rstrip("/") if public_origin is not None else None
         if worker_limit is not None and (type(worker_limit) is not int or not 1 <= worker_limit <= 128):
             raise AOMError('invalid_argument', 'Invalid library worker limit.')
         self._worker_slots = threading.BoundedSemaphore(worker_limit) if worker_limit is not None else None
@@ -303,6 +315,50 @@ class Library:
     def _text(directory, unit):
         return read_unit(directory, unit)
 
+    def _citation(self, unit, handle, snapshot, *, section=None, through=None, span=None):
+        return citation(unit, handle.entries[unit['id']], snapshot, origin=self.public_origin,
+                        section=section, through=through, span=span)
+
+    def _catalogue(self, directory, handle, snapshot):
+        unit = handle.units.get('OM.G08')
+        if unit is None:
+            return None
+        text = self._text(directory, unit)
+        sections = {s['id']: s for s in parse_sections(text, unit['id'])}
+        return {'unit': unit, 'text': text, 'sections': sections,
+                'locator': source_locator(unit, snapshot, origin=self.public_origin)}
+
+    def _card(self, unit, handle, snapshot, catalogue=None):
+        metadata = handle.entries[unit['id']]['metadata']
+        ref = self._citation(unit, handle, snapshot)
+        card = {key: metadata[key] for key in ('id', 'title', 'kind', 'publication',
+                'unit_version', 'intended_use', 'applicability', 'topics', 'source_refs')}
+        card['citation'] = ref
+        card['relations'] = [dict(relation, citation=ref) for relation in unit['relations']]
+        resolved = []
+        for reference in metadata['source_refs']:
+            row = {'reference': reference, 'kind': 'unresolved'}
+            if external_url(reference):
+                row.update(kind='external', url=reference)
+            elif catalogue and reference.startswith('source:'):
+                section = 'OM.G08:' + reference[len('source:'):]
+                found = catalogue['sections'].get(section)
+                if found:
+                    locator = source_locator(catalogue['unit'], snapshot, section, self.public_origin)
+                    span = source_range(catalogue['text'], found['start'], found['end'])
+                    row.update(kind='catalogue', **locator,
+                               citation=self._citation(catalogue['unit'], handle, snapshot, section=section, span=span))
+            resolved.append(row)
+        card['resolved_sources'] = resolved
+        if catalogue:
+            card['source_catalogue'] = catalogue['locator']
+        return card
+
+    def _section_entry(self, section, text, unit, handle, snapshot):
+        return {key: section[key] for key in ('id', 'key', 'title', 'level', 'parent_unit')} | {
+            'citation': self._citation(unit, handle, snapshot, section=section['id'],
+                                      span=source_range(text, section['start'], section['end']))}
+
     def _dispatch(self, tool, args, snapshot, directory, handle, position):
         manifest, units, publications = handle.manifest, handle.units, handle.publications
         if tool == "get_corpus_status":
@@ -324,12 +380,39 @@ class Library:
             return self._page(handle.ordered_publications, "publications", tool, args, snapshot, position)
         if tool in {"get_table_of_contents", "read_section"} and args["publication"] not in publications:
             raise AOMError("not_found", "Publication not found.")
+        catalogue = self._catalogue(directory, handle, snapshot)
         if tool == "get_table_of_contents":
-            return {"publication": args["publication"], "sections": handle.sections[args["publication"]]}
+            publication = args['publication']
+            if 'unit' in args:
+                uid = args['unit']
+                unit = units.get(uid)
+                if unit is None:
+                    code = 'unavailable' if uid in handle.unavailable else 'not_found'
+                    raise AOMError(code, 'Unit is not available in this edition.')
+                if unit['publication'] != publication:
+                    raise AOMError('not_found', 'Unit not found in the publication.')
+                text = self._text(directory, unit)
+                return {'publication': publication, 'unit': self._card(unit, handle, snapshot, catalogue),
+                        'sections': [self._section_entry(section, text, unit, handle, snapshot)
+                                     for section in parse_sections(text, uid)]}
+            cards = [self._card(unit, handle, snapshot, catalogue)
+                     for unit in sorted(units.values(), key=lambda unit: unit['id']) if unit['publication'] == publication]
+            topics, kinds = {}, {}
+            for card in cards:
+                kinds[card['kind']] = kinds.get(card['kind'], 0) + 1
+                for topic in card['topics']:
+                    topics[topic] = topics.get(topic, 0) + 1
+            result = {'publication': publication, 'sections': cards,
+                      'facets': {'topics': [{'value': value, 'count': count} for value, count in sorted(topics.items())],
+                                 'kinds': [{'value': value, 'count': count} for value, count in sorted(kinds.items())]}}
+            if catalogue:
+                result['source_catalogue'] = catalogue['locator']
+            return result
         if tool == "search":
             self._checked_index(directory, handle)
-            return self._search(directory, units, args, snapshot, position)
-        uid = args.get("pattern_id", args.get("section", args.get("id")))
+            return self._search(directory, units, args, snapshot, position, handle, catalogue)
+        selected = args.get("pattern_id", args.get("section", args.get("id")))
+        uid = selected.split(':', 1)[0] if tool == 'read_section' else selected
         unit = units.get(uid)
         if unit is None and uid in handle.unavailable and tool in {"read_pattern", "read_section"}:
             raise AOMError("unavailable", "The known unit is planned or currently unavailable.")
@@ -337,31 +420,44 @@ class Library:
                 tool == "read_section" and unit["publication"] != args["publication"]):
             raise AOMError("not_found", "Unit not found.")
         if tool in {"read_pattern", "read_section"}:
-            text = self._text(directory, unit)
+            original = self._text(directory, unit)
+            text, span = select_text(original, uid, selected, args.get('through'))
             offset = args.get("offset", 0)
             if offset > len(text):
-                _invalid("Read offset exceeds the canonical content length.")
+                _invalid("Read offset exceeds the selected content length.")
             end = min(offset + args.get("limit", len(text)), len(text))
-            return {"id": uid, "kind": unit["kind"], "language": "en", "text": text[offset:end],
-                    "citation": unit["citation"], "content_sha256": unit["text_sha256"],
+            metadata = handle.entries[uid]['metadata']
+            return {"id": selected, "kind": unit["kind"], "language": "en", "text": text[offset:end],
+                    "citation": self._citation(unit, handle, snapshot, section=selected,
+                                               through=args.get('through'), span=span),
+                    "content_sha256": unit["text_sha256"],
                     "offset": offset, "total_characters": len(text), "complete": end == len(text),
-                    "next_offset": None if end == len(text) else end}
-        # Literal backlinks intentionally inspect corpus bodies. This operation
-        # remains corpus-sized; it is not covered by the paged-search work bound.
+                    "next_offset": None if end == len(text) else end,
+                    'parent_unit': uid, 'section': selected, 'selection_sha256': sha256_bytes(text.encode('utf-8')),
+                    'source_range': span, 'unit': self._card(unit, handle, snapshot, catalogue),
+                    'reading_context': {
+                        'full_unit': {'publication': unit['publication'], 'section': uid, 'expected_snapshot': snapshot},
+                        'intended_use': metadata['intended_use'], 'applicability': metadata['applicability'],
+                        'notice': 'A selected section is a reading view. Recover the full method and its relevant conditions before applying it.'}}
+        # Literal mentions exclude YAML metadata; authored relations have their
+        # own kind and must not be duplicated solely by frontmatter targets.
         links = []
         mention = re.compile(r"(?<![A-Za-z0-9._-])" + re.escape(uid) + r"(?![A-Za-z0-9._-])")
         for source in sorted(units.values(), key=lambda u: u["id"]):
-            links.extend(link for link in source["relations"] if link["target"] == uid)
+            links.extend(dict(link, citation=self._citation(source, handle, snapshot))
+                         for link in source["relations"] if link["target"] == uid)
             if source["id"] == uid:
                 continue
             text = self._text(directory, source)
-            found = mention.search(text)
+            found = mention.search(text, prose_start(text))
             if found:
-                links.append({"source": source["id"], "target": uid, "citation": source["citation"],
+                links.append({"source": source["id"], "target": uid,
+                              "citation": self._citation(source, handle, snapshot),
                               "kind": "literal_mention", "excerpt": text[max(0, found.start()-50):found.end()+80]})
-        return {"id": uid, "links": links}
+        outgoing = [dict(link, citation=self._citation(unit, handle, snapshot)) for link in unit['relations']] if unit else []
+        return {"id": uid, "links": links, 'outgoing': outgoing}
 
-    def _search(self, directory, units, args, snapshot, position):
+    def _search(self, directory, units, args, snapshot, position, handle, catalogue):
         query = args["query"]
         values = []
         terms = search_terms(query)
@@ -409,8 +505,13 @@ class Library:
         for uid in ids[:limit]:
             unit = units[uid]
             text = self._text(directory, unit)
-            results.append({"id": uid, "kind": unit["kind"], "title": unit["title"],
-                            "snippet": make_snippet(text, [] if query in units else terms),
-                            "citation": unit["citation"]})
+            snippet = make_snippet(text, [] if query in units else terms)
+            result = {"id": uid, "kind": unit["kind"], "title": unit["title"],
+                      "snippet": snippet, "citation": self._citation(unit, handle, snapshot),
+                      'unit': self._card(unit, handle, snapshot, catalogue)}
+            section = matching_section(text, snippet, parse_sections(text, uid))
+            if section:
+                result['matching_section'] = self._section_entry(section, text, unit, handle, snapshot)
+            results.append(result)
         return {"results": results, "next_cursor":
                 self._cursor("search", args, snapshot, position + limit) if len(ids) > limit else None}

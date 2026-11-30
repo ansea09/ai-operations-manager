@@ -2,13 +2,18 @@
 id: OM.C01
 kind: case
 title: Release Recovery with Shared QA
-version: 0.1.2
+version: 0.1.3
 language: en
+updated: 2026-11-30
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
+topics:
+  - flow-capacity
+  - commitments-forecasting
+  - handoffs-acceptance
 intended_use: Follow a constructed operating question from raw records to a checked feasible sequence, a changed-condition decision and a receiving work product.
 applicability:
   - Verification, unattended build work and acceptance share consequential dependencies and resource windows.
@@ -36,6 +41,7 @@ validation_refs: []
 
 This is a constructed teaching case, not an enterprise observation, executed trial or hidden evaluation fixture. All times, durations, availability and receiving rules below are supplied assumptions. The question is whether the R2 candidate can complete the required acceptance by noon, while preserving an existing obligation. No estimated duration is silently converted into an observed event.
 
+<a id="OM.C01:raw-account"></a>
 ## Raw account
 
 A manager says: “The release card is in QA again. QA must be our bottleneck. Put the release first and promise noon.” The tracker has one release card and a separate review card. The following evidence and planning premises are available:
@@ -53,12 +59,14 @@ A manager says: “The release card is in QA again. QA must be our bottleneck. P
 
 The record supports yesterday's failed R1 check and a proposed R2 route. It does not establish that R2 has passed, that either result has been accepted or that Q limits the whole enterprise. If any premise is actually unknown, keep that premise unresolved instead of borrowing certainty from this teaching case.
 
+<a id="OM.C01:reconstruct-the-consequential-operations"></a>
 ## Reconstruct the consequential operations
 
 Use [P15](../patterns/OM.P15-reconstruct-the-operating-arrangement.md) to separate the product versions, the performed R1 attempt and the planned R2 work. V → B → A is a dependency chain; O is independent except for sharing Q. Q is one resource, even if two team plans each list the person. The owner supplies an additional joint contribution, not a substitute verifier. A 60-minute build is elapsed processing time and service occupation, not 60 minutes of Q work under the stated premises.
 
 Use [P03](../patterns/OM.P03-discriminate-the-operating-constraint.md) only for the question still open. “In QA again” leaves different explanations: an affected check legitimately repeats after a changed candidate, an earlier input was inadequate, or qualified provision is insufficient in a relevant window. The supplied facts settle the bounded scheduling question below; they do not settle the history's causal contribution or establish a universal staffing remedy. More data are unnecessary for this conditional schedule, but would be needed for those stronger claims.
 
+<a id="OM.C01:construct-and-check-an-answer"></a>
 ## Construct and check an answer
 
 Q demand is 90 + 60 + 30 = 180 minutes, exactly the three-hour window. That necessary load bound does not establish feasibility: precedence, uninterrupted duration and the owner's window still matter. [P05](../patterns/OM.P05-protect-shared-capacity-and-control-release.md) yields this witness:
@@ -73,6 +81,7 @@ The sequence preserves both obligations and fits every stated dependency and cal
 
 The supported conclusion is: “There is a feasible sequence under the supplied conditions. Reserve and authorize it under the applicable arrangement, retain the affected verification and matching acceptance, and expose its lack of time margin.” [P06](../patterns/OM.P06-reconcile-scope-forecast-and-promise.md) prevents converting that conclusion into a confidence percentage or a promise made by an unauthorized agent. If the governing arrangement has already allocated these slots and authorized this commitment, reuse that evidence rather than demanding duplicate approval.
 
+<a id="OM.C01:a-changed-condition-changes-the-decision"></a>
 ## A changed condition changes the decision
 
 At 08:50 an additional protected incident check is reported. It requires 30 minutes of Q before noon and cannot be combined with any existing operation. Now Q demand is 210 minutes against 180 available. This is a violated necessary bound for preserving all four operations in that window, not a failed heuristic. Reordering alone cannot repair the 30-minute shortfall.
@@ -81,6 +90,7 @@ Use [P07](../patterns/OM.P07-admit-an-expedite-and-account-for-displacement.md) 
 
 If actual protection is already authorized, do not delay it for an ordinary backlog ceremony. Account for its work and resulting displacement under that rule. If a pre-existing estimate already included this check, the additional-demand premise would be false: reconcile the occurrence instead of adding it again.
 
+<a id="OM.C01:work-product-and-follow-through"></a>
 ## Work product and follow-through
 
 Return a short decision note with the exact candidate/result, the premises, the checked baseline schedule, the changed-condition shortfall, any still-conditional alternative and the responsible receiving decision. The scheduler receives a proposed allocation; the commitment owner receives the effect on accepted obligations. Neither receipt proves that the schedule was executed.
@@ -89,6 +99,7 @@ During execution retain actual start/finish and failure events, candidate identi
 
 After the work, close only the claim the evidence supports: a performed check, a successfully built candidate or acceptance under the specified rule. Deployment, receiving use and operating effect require their own evidence. Freed attention during an unattended build is a scheduling possibility; it is not automatically a cash saving or additional accepted output.
 
+<a id="OM.C01:attribution"></a>
 ## Attribution and source scope
 
 Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md).

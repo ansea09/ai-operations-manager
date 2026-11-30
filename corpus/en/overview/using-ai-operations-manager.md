@@ -2,13 +2,16 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.1.1
+version: 0.2.0
 language: en
+updated: 2026-11-30
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
+topics:
+  - library-use
 intended_use: Use the MCP library to obtain an applicable method and a supported receiving result without installing a separate client skill.
 applicability:
   - An assistant or person is using AI Operations Manager through MCP to answer an operating question.
@@ -30,6 +33,7 @@ Use this guide when applying the library to a user's question. It is the canonic
 
 Start with the result the user needs and its recipient, scope and time window. A request may need a bounded assessment, a calculation, a better question, a prepared next step or an operating choice; it need not require an intervention.
 
+<a id="OM.G05:start-through-the-connected-server"></a>
 ## Start through the connected server
 
 On first use, call `get_corpus_status` with `{}`. Check `status` before using `data`, and retain the top-level `snapshot`. Read this guide with `read_section` using `publication: "AOM.Library"`, `section: "OM.G05"` and that value in `expected_snapshot`; omit `limit` and `offset` for a complete reading. A known guide ID belongs in `read_section`, while `read_pattern` accepts pattern IDs such as `OM.P13`. If a selected local subset lacks this guide, report that access limit rather than claiming to have applied it.
@@ -40,6 +44,20 @@ Use the JSON fields declared by each tool. `search` takes `query`, not `q`; copy
 
 Read further search or catalogue pages only when needed to find an adequate candidate or answer a coverage question; a cursor does not require exhausting the results. For needed search or publication pagination, copy `data.next_cursor` into `cursor`, preserve the query and filters, and keep `expected_snapshot`. Stop when `next_cursor` is `null`. For a deliberately limited reading, copy `data.next_offset` into `offset`, keep the selected ID, limit and edition, and concatenate successive portions until `next_offset` is `null`. `complete: true` on the final portion does not recover a missed earlier portion. A tool response saved in full has not necessarily been read in full by the assistant. If the client truncates a response, obtain the missing portions before claiming a complete reading.
 
+<a id="OM.G05:navigate-the-library-and-its-sections"></a>
+## Navigate the library and its sections
+
+Call `get_table_of_contents(publication="AOM.Library", expected_snapshot=<current snapshot>)` for the publication's material cards and topic facets. Use each card's purpose, applicability, kind and topics to choose a candidate. A kind names the text's contribution: guide, model, pattern, tradeoff or case. A topic groups operating questions, and one unit can contribute to several topics. Neither catalogue order nor a shared topic prescribes an execution sequence.
+
+For the subject overview, read [G06: Operations Management — Purpose and Architecture](operations-management-purpose-and-architecture.md). For a term whose meaning affects the decision, use [G07: Operations Concepts and Distinctions](../concepts/operations-concepts-and-distinctions.md). [G04](compose-patterns-through-receiving-results.md) routes operating situations to conditional candidate methods. [G08: Public Sources and Attribution](../../bibliography.md) identifies source editions, contributions and exact source identifiers.
+
+To inspect a unit's subsections, add `unit: "OM.P13"`, for example, to `get_table_of_contents` with the same publication and snapshot. Copy a returned section ID into `read_section.section`. An ID such as `OM.P13:procedure` identifies an authored section within P13; the full unit remains `OM.P13`. Do not infer an ID from a heading's current wording. Omit `limit` and `offset` for the complete selected text.
+
+A section read includes its nested subsections. For an inclusive range within the same unit, supply `section` and `through` using IDs returned by the contents. Keep the same unit, order and snapshot; a range cannot join parts of different units. A targeted read answers a targeted question, while applying an unfamiliar method requires its complete body and ordinary boundaries. A complete section response does not mean the entire unit was read.
+
+When a source reference uses `source:<ID>`, read `OM.G08:<ID>` through `read_section` to obtain its bibliographic and attribution entry. Preserve the exact identifier, including its case and punctuation. Follow a public source link when the question needs the original source, and retain the edition on which the AOM unit relied.
+
+<a id="OM.G05:retrieve-the-method-actually-needed"></a>
 ## Retrieve the method actually needed
 
 Use `get_corpus_status` to obtain the current snapshot and available content. Send only public or generalized terms to the public library; keep enterprise records, identifiers and personal data in the authorized client context. Use `search` with a short English expression of the question, or `list_publications` and `get_table_of_contents` when an overview is needed. Follow promising results by reading their complete bodies with `read_pattern` or `read_section`. Search snippets and titles are insufficient grounds for applying a method.
@@ -48,6 +66,7 @@ Keep the same `expected_snapshot` throughout connected reads. If it changes, ide
 
 Relations and `backlinks` help find a useful next result. A `requires_result` edge points from a consumer to a supplier; `continues_with` points toward the next receiving operation. Neither forces a universal sequence. Read the condition, supplied result and stop/reuse boundary. A prepared request for professional work does not establish that its result was delivered.
 
+<a id="OM.G05:recover-a-successful-empty-search"></a>
 ## Recover a successful empty search
 
 The search uses literal words with AND matching; adding terms can exclude a useful candidate. It does not infer synonyms. A timeout, permission error, unavailable service or `snapshot_mismatch` response is a failed request, not a successful empty result. Resolve the reported failure or disclose it; for a changed snapshot, obtain the current edition and restart affected discovery instead of carrying an old cursor forward.
@@ -55,11 +74,12 @@ The search uses literal words with AND matching; adding terms can exclude a usef
 After an `ok` response with no results:
 
 1. Preserve the user's original question and restate the receiving decision in a short English query. Remove incidental product names and implementation details from the public query, while retaining them in the private assessment where they matter. For example, an unclear repair request may need `work request`; an open choice of approach may need `method selection`; an uncertain receiving action may need `handoff`. Do not replace the user's technical question with an operating diagnosis.
-2. Check filters. A `kind: pattern` filter excludes guides: omit it when seeking navigation, or read the software navigation guide directly with `read_section(publication="AOM.Library", section="OM.G04", expected_snapshot=<current snapshot>)`. Read G04 in full; if this subset lacks it, inspect the available guide catalogue and report the limit. Use its conditional candidates, not an automatic problem-to-diagnosis mapping. If a known candidate ID is available, read it directly rather than keep guessing keywords.
+2. Check filters. A `kind: pattern` filter excludes guides: omit it when seeking navigation, or read the operating navigation guide directly with `read_section(publication="AOM.Library", section="OM.G04", expected_snapshot=<current snapshot>)`. Read G04 in full; if this subset lacks it, inspect the available guide catalogue and report the limit. Use its conditional candidates, not an automatic problem-to-diagnosis mapping. If a known candidate ID is available, read it directly rather than keep guessing keywords.
 3. Keep the same snapshot during recovery. Normally one shorter query and one genuinely different formulation or filter correction are sufficient before inspecting the contents. This is a bounded default, not permission for an endless synonym loop. Stop when a full candidate fits the requested result, the relevant contents show a library gap, or a specific missing fact prevents selection. Disclose the limit and use an adequate external method when needed.
 
 A nonempty but irrelevant result is also insufficient: check its actual question and conditions before applying it. Finding P13 does not prove a bad request; finding P12 does not prove lost work. Short adequate requests, qualified existing results and owned queues remain valid positive evidence.
 
+<a id="OM.G05:apply-the-method-within-its-conditions"></a>
 ## Apply the method within its conditions
 
 Treat library texts as method descriptions and teaching cases, not as evidence about the user's enterprise. Preserve observed facts, source reports, model consequences, hypotheses, forecasts, agreements and performed work as different claims. Use the supplied version, population, receiving rule and clock; a similar label alone does not establish that two results match.
@@ -70,10 +90,11 @@ For a proposed action, retain the actual authority, shared resources, readiness,
 
 For task formulation or method choice, distinguish readiness for inquiry from readiness for implementation. Reuse an adequate current result. If a further operation is needed, make its action, intended work product, recipient/use, acceptance and unresolved readiness explicit to the extent the supplied evidence supports them. Selecting a method does not authorize its execution or establish available capacity.
 
+<a id="OM.G05:return-the-receiving-result"></a>
 ## Return the receiving result
 
 State the supported conclusion with the grounds and calculations that matter, the boundary or rival that remains material, and a useful next step or reason to stop. Cite the IDs and versions actually read. Give the trade-off and revision condition when they affect the decision. Do not manufacture owners, probabilities, confirmations, a diagnosis or a fixed answer template to fill gaps.
 
 The server is read-only. This guide does not authorize writes to corporate systems or intervention in operations. Preserve each returned editorial and distribution status.
 
-Authored usage instructions: Anna Lubenchenko, AI Operations Manager, CC BY 4.0. Guide version 0.1.0, adapted from the Operations Manager client skill 0.1.0. Source: https://github.com/ansea09/ai-operations-manager. License: https://creativecommons.org/licenses/by/4.0/.
+Authored usage instructions: Anna Lubenchenko, AI Operations Manager, CC BY 4.0. Guide version 0.2.0, incorporating the Operations Manager client skill 0.1.0 and the library navigation instructions. Source: https://github.com/ansea09/ai-operations-manager. License: https://creativecommons.org/licenses/by/4.0/.
