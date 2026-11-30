@@ -2,7 +2,7 @@
 id: OM.P15
 kind: pattern
 title: Reconstruct the Operating Arrangement
-version: 0.3.4
+version: 0.3.5
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -45,7 +45,6 @@ relations:
   - type: tests_hypothesis
     target: OM.M10
     note: Recovered configuration changes and return paths provide evidence for testing the proposed revalidation-loop explanation.
-validation_refs: []
 ---
 
 # OM.P15 — Reconstruct the Operating Arrangement
@@ -116,7 +115,7 @@ For a forecast question, pass the receiving result, necessary scope, actual coun
 
 In a constructed case a specialist has three available hours split into a two-hour and a one-hour window. A required uninterrupted three-hour operation does not fit even though its total demand equals the available time. If an established method allows a valid checkpoint with no extra setup and all receiving conditions remain met, the split windows may become usable; record that actual method and check the resulting sequence. A different specialist with an unused calendar does not help without the required competence, access and authority.
 
-The [release-recovery case](../cases/OM.C01-release-recovery-with-shared-qa.md) follows raw events through this account to a bounded decision. It is a constructed teaching example, not enterprise evidence or an executed benchmark.
+The [release-recovery case](../cases/OM.C01-release-recovery-with-shared-qa.md) follows raw events through this account to a bounded decision. It is a constructed teaching case.
 
 <a id="OM.P15:a-sufficient-definition-of-workflow"></a>
 ## A sufficient Definition of Workflow
@@ -141,7 +140,7 @@ Reopen the affected account after a changed receiving condition, route, resource
 
 OPS.11.1 by Anatoly Levenchuk, FPF Library, supplies receiving-result construction, route/resource distinctions, shared-participant reconciliation, sufficient detail and conditional comparison. A.3.2.DE supplies the description-use discipline: expose operations, inputs, reasons and stops needed by the receiver. Their complete bodies were read through MCP FPF Tools in snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`; pinned sources appear above. See the [source licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
 
-The reconstruction procedure and example are an authored application, not a claim to implement all OPS.11.1 dependencies. The private design input identifies a source family, not verified operating evidence for a public case. Evaluation scenarios must test reconstruction from raw accounts, shared resources, legitimate compact reuse and a materially changed receiving condition.
+The reconstruction procedure and example are an authored application, not a claim to implement all OPS.11.1 dependencies. The source-family identifier records the design input for the constructed example. Evaluation scenarios must test reconstruction from raw accounts, shared resources, legitimate compact reuse and a materially changed receiving condition.
 
 <a id="OM.P15:attribution"></a>
 ## Attribution and source scope

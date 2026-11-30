@@ -2,7 +2,7 @@
 id: OM.G03
 kind: guide
 title: Read Flow Charts and Test the Explanation
-version: 0.1.4
+version: 0.1.5
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -46,7 +46,6 @@ relations:
   - type: illustrates
     target: OM.M05
     note: Selection, recording delay and changed boundaries can change a chart without the claimed service change.
-validation_refs: []
 ---
 
 # OM.G03 — Read Flow Charts and Test the Explanation

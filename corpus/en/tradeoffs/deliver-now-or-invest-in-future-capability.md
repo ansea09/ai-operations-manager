@@ -2,7 +2,7 @@
 id: OM.T01
 kind: tradeoff
 title: Deliver Now or Invest in Future Capability
-version: 0.3.4
+version: 0.3.5
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -59,7 +59,6 @@ relations:
     condition: "A claimed capability gain depends on receiving practice whose use or support conditions are unresolved."
     result: "A qualified adoption or support account bounding the proposed gain for the relevant practitioners and conditions."
     reuse_or_stop: "Reuse adequate practice evidence; leave a prospective gain conditional when the required claim is not yet established."
-validation_refs: []
 ---
 
 # Deliver Now or Invest in Future Capability

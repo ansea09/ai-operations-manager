@@ -145,6 +145,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                 self.assertEqual(self.original[meta["id"]], response["data"]["text"].encode("utf-8"))
                 self.assertEqual(self.original[meta["id"]], (ROOT / unit["path"]).read_bytes())
                 self.assertTrue(response["data"]["text"].startswith("---\n"))
+                self.assertNotIn("validation_refs:", response["data"]["text"].split("---", 2)[1])
                 self.assertIn("editorial_status: published", response["data"]["text"])
                 self.assertIn("distribution: public", response["data"]["text"])
                 self.assertEqual(("published", "public", []),
@@ -228,13 +229,17 @@ class PublicSelectionPreparationTests(unittest.TestCase):
             with self.subTest(raw=raw[:50]), self.assertRaisesRegex(ValueError, "Duplicate YAML key"):
                 PREPARE.parse_metadata(raw)
 
+    def test_legacy_public_frontmatter_normalizes_to_the_current_metadata(self):
+        legacy = self.raw.replace(b"kind: pattern", b"kind: pattern\nvalidation_refs: []", 1)
+        self.assertEqual(PREPARE.parse_metadata(self.raw), PREPARE.parse_metadata(legacy))
+
     def test_unsupported_fields_and_status_claims_are_rejected(self):
         mutations = [self.raw.replace(b"kind: pattern", b"kind: pattern\nunknown: discarded", 1),
                      self.raw.replace(b"editorial_status: published", b"editorial_status: draft", 1),
                      self.raw.replace(b"editorial_status: published", b"editorial_status: reviewed", 1),
                      self.raw.replace(b"editorial_status: published", b"editorial_status: validated", 1),
                      self.raw.replace(b"distribution: public", b"distribution: approved_for_distribution", 1),
-                     self.raw.replace(b"validation_refs: []", b"validation_refs: [unperformed-eval]", 1),
+                     self.raw.replace(b"kind: pattern", b"kind: pattern\nvalidation_refs: [unperformed-eval]", 1),
                      self.raw.replace(b"  - type: continues_with", b"  - type: continues_with\n    unknown: discarded", 1)]
         for raw in mutations:
             with self.subTest(raw=raw[:50]), self.assertRaises(ValueError):

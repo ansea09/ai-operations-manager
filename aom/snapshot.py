@@ -121,7 +121,7 @@ def _metadata(row, publication_ids, scope="synthetic_i1"):
         if (row["distribution"] != "public" or row["editorial_status"] != editorial_status
                 or row["validation_refs"] != [] or row["license"] != "CC-BY-4.0"
                 or row["author"] != "Anna Lubenchenko"):
-            _fail(f"This public profile requires attributed CC BY 4.0 {editorial_status} material without validation claims.")
+            _fail(f"Public material must meet the {editorial_status} profile requirements for attribution, license and evidence metadata.")
     elif row["distribution"] != "internal_only" or row["editorial_status"] not in {"draft", "reviewed"}:
         _fail("This snapshot profile accepts internal material only.")
     for field in ("source_refs", "validation_refs"):

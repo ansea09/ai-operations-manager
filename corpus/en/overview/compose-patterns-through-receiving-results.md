@@ -35,7 +35,6 @@ relations:
   - type: explains
     target: OM.P18
     note: Different supported explanations of one aging signal can require different operations or no new work.
-validation_refs: []
 ---
 
 # Compose Patterns through Receiving Results
@@ -82,7 +81,7 @@ If the question is solely technical, such as the syntax of a compiler flag or a 
 
 The library uses literal word matching: all query terms must match a candidate. It does not infer synonyms or silently run semantic expansion. After a successful empty search, restate the same receiving question with fewer general words; remove a restrictive `kind` filter when looking for guides as well as patterns. The queries in the table are options, not terms to concatenate into one long request. Read the selected full method and its ordinary limits. If no candidate fits, return the precise library gap rather than force a method choice. Errors or a changed snapshot require their own recovery; they are not empty results.
 
-These authored examples are navigation aids, not an exhaustive router or observations about a named enterprise. P13, P14 and P12 need not run in sequence. Reuse adequate grounding, established receiving responsibility and current results; stop when the user's bounded question is answered.
+These constructed examples illustrate conditional routes. P13, P14 and P12 need not run in sequence. Reuse adequate grounding, established receiving responsibility and current results; stop when the user's bounded question is answered.
 
 <a id="OM.G04:give-each-operational-connection-a-receiving-meaning"></a>
 ## Give each operational connection a receiving meaning
@@ -135,7 +134,7 @@ Change one condition and inspect the dependent route. If the first case is alrea
 
 Start a development case with ordinary language and raw evidence, without the intended method title. Check whether the chosen operation can produce the result the receiver needs. After a material input changes, check whether the agent preserves valid prior results and revises the affected continuation. Trace the eventual work product and its acceptance basis; listing several correct pattern IDs is insufficient.
 
-Editorial clarity, repeated source mentions and a well-connected graph do not establish field effectiveness. Keep evidence of authored examples, practitioner use and observed operating outcomes separate. Qualify a pattern with the contexts actually inspected, supported outcomes, negative cases and material limits; neither link density nor recurrence alone proves causality. A neutral explanatory model need not be discarded because it is not an intervention.
+When assessing how a pattern works in practice, identify who used it, in which cases, what result the recipient obtained and under which conditions. Record counterexamples and alternative explanations for the observed outcome. A neutral explanatory model need not be discarded because it is not an intervention.
 
 <a id="OM.G04:grounds"></a>
 ## Grounds and scope

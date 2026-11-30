@@ -2,7 +2,7 @@
 id: OM.P09
 kind: pattern
 title: Compare Service and Fallback Options
-version: 0.1.4
+version: 0.1.5
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -21,7 +21,7 @@ source_refs:
   - id: FPF-OPS14-423f9d3
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4642-L4862
   - id: AOM-OPS-GUIDES-2026-11-26
-    description: Internal design input for the operating comparison and constructed cases; no observed enterprise benefit is asserted.
+    description: Internal design input for the operating comparison and constructed cases.
 relations:
   - type: requires_result
     target: OM.P05
@@ -38,7 +38,6 @@ relations:
     condition: "A material uncertainty left by the operating comparison warrants a justified distinguishing check."
     result: "The compared alternatives, unresolved decision-changing assumption and protected operating conditions."
     reuse_or_stop: "Use the adequate existing comparison when it settles the choice; no trial is compulsory."
-validation_refs: []
 ---
 
 # OM.P09 — Compare Service and Fallback Options
@@ -114,7 +113,7 @@ Suppose 1,000 is available on day 1 after current obligations have been funded, 
 <a id="OM.P09:grounds"></a>
 ## Checks and grounds
 
-Evaluate the common-period comparison, shared-resource and commitment constraints, expense steps, avoidability and early funding separately. The example arithmetic can be checked under its stated assumptions; it does not establish an operating benefit in an enterprise.
+Evaluate the common-period comparison, shared-resource and commitment constraints, expense steps, avoidability and early funding separately. Use the supplied assumptions to check the arithmetic of each alternative.
 
 OPS.14 by Anatoly Levenchuk, FPF Library, was read in full through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. It supplies the bounded alternatives, quantity distinctions, incremental account, horizon and funding conditions. See the pinned source above and [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The procedure and example are an authored operating application; they do not replace specialist finance, accounting or investment appraisal.
 

@@ -2,7 +2,7 @@
 id: OM.P18
 kind: pattern
 title: Interpret Operating Signals and Choose a Response
-version: 0.2.4
+version: 0.2.5
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -61,7 +61,6 @@ relations:
     condition: "Observation meaning or coverage materially affects the conclusion."
     result: "Raw observation, source/time, proposed meaning and exact affected claim."
     reuse_or_stop: "Reuse sufficient evidence; missing start need not block accepted-output count."
-validation_refs: []
 ---
 
 # OM.P18 — Interpret Operating Signals and Choose a Response

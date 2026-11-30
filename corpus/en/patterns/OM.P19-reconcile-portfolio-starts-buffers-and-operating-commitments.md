@@ -2,7 +2,7 @@
 id: OM.P19
 kind: pattern
 title: Reconcile Portfolio Starts, Buffers and Operating Commitments
-version: 0.1.4
+version: 0.1.5
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -56,7 +56,6 @@ relations:
   - type: explains
     target: OM.C03
     note: Explains the cross-case reconciliation demonstrated by the constructed build/run case, including future-load conflict, transition cost, independent provision and the difference between a schedule and an executed commitment change.
-validation_refs: []
 ---
 
 # OM.P19 — Reconcile Portfolio Starts, Buffers and Operating Commitments
@@ -145,7 +144,7 @@ OPS.19 by Anatoly Levenchuk supplies the cross-case operating decision, preserva
 
 The books contribute future workload, build/run coupling, separate buffer purposes and timely executive decisions. Their numerical promises, universal constraint rules, forced common deadlines and blanket bans on changing commitments are not adopted. The [public bibliography](../../bibliography.md#seven-book-sources) identifies the editions, contributions and transfer limits. A dashboard alone does not create trust; actual responses, authority and conditions for reporting concerns matter independently.
 
-Development cases must vary future load at identical current queues, donor loss, protected versus excess availability, transition versus steady-state capacity, real versus artificial joins, and qualified independent provision. Include sufficient positive continuations, supported refusals and exact unresolved returns. Book-derived and teaching cases belong to development; none is an independent held-out validation or an observed enterprise effect.
+Development cases must vary future load at identical current queues, donor loss, protected versus excess availability, transition versus steady-state capacity, real versus artificial joins, and qualified independent provision. Include sufficient positive continuations, supported refusals and exact unresolved returns.
 
 <a id="OM.P19:attribution"></a>
 ## Attribution and source scope

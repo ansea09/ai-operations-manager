@@ -17,7 +17,7 @@ from .library import Library
 from .guidance import BOOTSTRAP, EMPTY_SEARCH, response_guidance
 
 DESCRIPTIONS = {
-    'get_corpus_status': 'Identify the current edition, source revisions and validation limits.',
+    'get_corpus_status': 'Identify the current edition, source revisions and corpus coverage.',
     'list_publications': 'List publications available for discovery in this edition.',
     'get_table_of_contents': 'Discover compact unit cards, topics and kinds in a publication. Counts summarize omitted detail. Supply unit with a returned card id to obtain its full authored relations, source references, resolved sources and addressable subsections. Keep expected_snapshot for connected reads; omitted details in the compact catalogue are not absent relationships or sources.',
     'search': 'Find candidates using query (not q): short English literal words match with AND. Check kind/topic filters after no matches. Read full methods; an irrelevant hit is not evidence.',

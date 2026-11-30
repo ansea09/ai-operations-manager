@@ -2,7 +2,7 @@
 id: OM.P17
 kind: pattern
 title: Establish and Verify Practice Adoption
-version: 0.2.4
+version: 0.2.5
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -42,7 +42,6 @@ relations:
   - type: tests_hypothesis
     target: OM.M11
     note: Compare the actual learning and support demand with current delivery to test whether shared scarce expertise prevents the proposed capability work.
-validation_refs: []
 ---
 
 # OM.P17 — Establish and Verify Practice Adoption
@@ -151,7 +150,7 @@ Preserve beneficial supported use while investigating an affected failure. Wider
 
 OPS.20 by Anatoly Levenchuk, FPF Library, supplies the bounded population, support and cultural-claim distinctions, explanation comparison, proportionate inquiry and separate action/result evidence. A.3.2.DE supplies use-specific instruction construction and the distinction between applying a supplied rule and learning to construct or choose one. Both were read completely through MCP FPF Tools in snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`; pinned sources appear above. See the [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
 
-This is an authored application for the library's declared operating profile, not an implementation of every cultural or organization-change method in FPF. The private design input is not evidence of the constructed example's occurrence. Evaluation should distinguish publication from use, assisted from independently demonstrated performance, a receiving-support failure from a skill gap, and sufficient current evidence from an unjustified additional intervention.
+This is an authored application for the library's declared operating profile, not an implementation of every cultural or organization-change method in FPF. Private design input informed the constructed example. Evaluation should distinguish publication from use, assisted from independently demonstrated performance, a receiving-support failure from a skill gap, and sufficient current evidence from an unjustified additional intervention.
 
 Version 0.2.0 adds the embedded-control check and support changes tied to the actual delegated scope. It preserves the earlier source basis.
 

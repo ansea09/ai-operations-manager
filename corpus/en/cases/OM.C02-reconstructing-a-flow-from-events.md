@@ -2,7 +2,7 @@
 id: OM.C02
 kind: case
 title: Reconstructing a Flow from Events
-version: 0.1.3
+version: 0.1.4
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -36,12 +36,11 @@ relations:
   - type: shows_boundary
     target: OM.P06
     note: An exact historical quantity does not determine the unfinished case's remaining time or a delivery probability.
-validation_refs: []
 ---
 
 # OM.C02 — Reconstructing a Flow from Events
 
-This is a constructed teaching case. Its observations and acceptance rules are supplied assumptions, not telemetry from an enterprise or a hidden evaluation fixture. It shows how an analyst can answer a bounded operating question without treating every completed-case statistic as a description of the open flow.
+This is a constructed teaching case. Its observations and acceptance rules are supplied assumptions. It shows how an analyst can answer a bounded operating question without treating every completed-case statistic as a description of the open flow.
 
 A service owner asks at hour 5: “Our report says average cycle time is one hour. Does that describe our current work, and can we use it to tell A's recipient when the result will arrive?” The owner needs a truthful waiting account and a useful next step. A cause of delay or a completion probability is not supplied by the records below.
 
@@ -179,7 +178,7 @@ The same window area does not establish the same completion state. Do not set an
 
 The analyst returns the receiving question, boundary and clock, the source events available at the decision time, the interval/count construction, the compatible values and the precise unsupported implication. The changed variants remain separately labelled ledgers. Preserve the particular account used for a consequential decision so a later update does not silently rewrite what was known.
 
-The arithmetic and examples are authored applications of OPS.15.1 by Anatoly Levenchuk, read in full through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`; see the pinned source and its [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The case supplies no active service times, resource calendars, causal attribution or calibrated forecast. Its numerical checks cannot establish those missing results or stand in for independent agent evaluation.
+The arithmetic and examples are authored applications of OPS.15.1 by Anatoly Levenchuk, read in full through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`; see the pinned source and its [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The case supplies no active service times, resource calendars, causal attribution or calibrated forecast. Those questions require additional inputs.
 
 <a id="OM.C02:attribution"></a>
 ## Attribution and source scope

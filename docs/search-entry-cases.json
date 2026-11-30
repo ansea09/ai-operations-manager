@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "Authored public retrieval regressions; no client records and no held-out or field-effect claim.",
+  "scope": "Constructed public queries with expected retrieval, recovery and no-match results.",
   "positive": [
     {
       "query": "CI build failure",

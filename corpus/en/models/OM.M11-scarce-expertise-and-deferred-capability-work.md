@@ -2,7 +2,7 @@
 id: OM.M11
 kind: model
 title: Scarce Expertise and Deferred Capability Work
-version: 0.3.4
+version: 0.3.5
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -43,7 +43,6 @@ relations:
   - type: shows_boundary
     target: OM.P17
     note: Training and a published procedure do not establish usable receiving capability or retained practice.
-validation_refs: []
 ---
 
 # OM.M11 — Scarce Expertise and Deferred Capability Work
@@ -146,7 +145,7 @@ OPS.11.1 supplies shared-resource reconciliation, qualified alternatives, transi
 
 Evaluation cases M11-A/B/C distinguish conflict on required joint provision, warranted deferral for protected work and changed independent provision. They must preserve the difference between promised and demonstrated future capability.
 
-Version 0.3.0 (26 November 2026) adds the conditional accumulation of post-launch run work and the distinction between transition and continuing handoff costs. The [public bibliography](../../bibliography.md#seven-book-sources) identifies the CIO and TameFlow editions, contributions and limits. Additional development branches must test a net-zero replacement duty, missing handoff qualification and an already qualified independent alternative. The extension establishes no enterprise support-load estimate.
+Version 0.3.0 (26 November 2026) adds the conditional accumulation of post-launch run work and the distinction between transition and continuing handoff costs. The [public bibliography](../../bibliography.md#seven-book-sources) identifies the CIO and TameFlow editions, contributions and limits. Additional development branches must test a net-zero replacement duty, missing handoff qualification and an already qualified independent alternative.
 
 <a id="OM.M11:attribution"></a>
 ## Attribution and source scope

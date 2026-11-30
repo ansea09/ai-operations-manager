@@ -2,7 +2,7 @@
 id: OM.G07
 kind: guide
 title: Operations Concepts and Distinctions
-version: 0.1.0
+version: 0.1.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -26,7 +26,6 @@ relations:
   - type: explains
     target: OM.P15
     note: Separates the subjects, resources, quantities and transitions used in a consequential operating account.
-validation_refs: []
 ---
 
 # Operations Concepts and Distinctions

@@ -61,7 +61,7 @@ For a first conversation, use this connection check:
 
 > Use AI Operations Manager. Read its usage guide, then help assess the following request: [your request]. Explain what the available facts support, a suitable method, and the next useful work product.
 
-This prompt is a fallback when a client does not follow the server's startup guidance. Sending instructions over MCP does not establish that every client will load them or every model will follow them. Check the actual client's tool trace and answer; a transport test alone cannot establish that behavior. Use only generalized public terms in library calls and keep enterprise evidence in the authorized client context.
+This prompt is a fallback when a client does not follow the server's startup guidance. Check the client’s tool trace for a complete guide and method read, then check how the answer uses the method. Use only generalized public terms in library calls and keep enterprise evidence in the authorized client context.
 
 The optional English [Operations Manager skill](skills/operations-manager/SKILL.md) is a short entry point to the same server guide. Install it only if your client supports skills and you want that invocation shortcut. It does not connect a server, grant enterprise access or carry a second copy of the method-use instructions. An existing installation of skill 0.1.0 still contains the older local instructions: replace it with the reviewed current skill to use the bootstrap-only form. Server deployment does not rewrite installed files.
 
@@ -99,7 +99,7 @@ python -B scripts/check_engineering_contracts.py
 python -B -m unittest discover -s tests
 ```
 
-Run checks from the package root. GitHub Actions repeats the source, contract and runtime checks on Linux. The manifest is an explicit selection: after a reviewed change, update only the intended records and use `python -B scripts/check_public_package.py --refresh`; then verify without `--refresh`. It does not automatically add unselected files. A successful run verifies the exercised implementation and corpus contracts; it does not establish the practical effectiveness of a management method. See [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes.
+Run checks from the package root. GitHub Actions repeats the source, contract and runtime checks on Linux. The manifest is an explicit selection: after a reviewed change, update only the intended records and use `python -B scripts/check_public_package.py --refresh`; then verify without `--refresh`. It does not automatically add unselected files. A successful run verifies the selected package files, corpus contracts and tested server behavior. See [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes.
 
 ## Reuse and dependencies
 

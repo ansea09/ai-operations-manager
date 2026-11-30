@@ -2,7 +2,7 @@
 id: OM.G06
 kind: guide
 title: Operations Management — Purpose and Architecture
-version: 0.1.0
+version: 0.1.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -33,7 +33,6 @@ relations:
   - type: explains
     target: OM.P15
     note: Explains why consequential routes, receiving conditions and actual shared provision must agree.
-validation_refs: []
 ---
 
 # Operations Management — Purpose and Architecture

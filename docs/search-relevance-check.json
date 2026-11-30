@@ -6,7 +6,7 @@
   "cursor_rules_version": "aom-read-order-and-cursor-v3",
   "kind": "pattern",
   "query_origin": "Constructed public English terminology; no client records or descriptions.",
-  "scope": "Local discovery regression on the fixed 33-unit public corpus; not a held-out semantic relevance benchmark or a management-method evaluation.",
+  "scope": "Local comparison of result order and excerpts for 15 fixed queries against the 33-unit public corpus.",
   "code_sha256": {
     "aom/library.py": "13bb295751c348c42f3785c15f7f4099267534662831a101596f7b553bafc04e",
     "aom/search.py": "bbf4d43167d55b8572605bcf06f62ce5257ba00c8b88b9934947c5829395e287",
@@ -642,6 +642,6 @@
     },
     "source_ci": "https://github.com/ansea09/ai-operations-manager/actions/runs/46165866041",
     "source_ci_conclusion": "success",
-    "limits": "This verifies the deployed search regression and canonical reads, not a held-out relevance benchmark, load behavior, a second end-user client, or operational rollback/recovery."
+    "limits": "This check covers result order and first excerpts for the 15 recorded queries and full-text digests for all 33 units in the deployed snapshot."
   }
 }

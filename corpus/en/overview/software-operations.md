@@ -33,7 +33,6 @@ relations:
   - type: explains
     target: OM.P19
     note: Places project starts and release demand alongside continuing service obligations on shared resources.
-validation_refs: []
 ---
 
 # Software Operations

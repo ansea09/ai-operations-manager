@@ -21,7 +21,7 @@ def _admit_metadata(row, publication_ids, scope):
         if not re.fullmatch(r"FIX\.[A-Za-z0-9._-]+", row["id"]):
             _fail("I1 accepts only synthetic FIX identifiers.")
         if row["editorial_status"] != "draft" or row["source_refs"] != ["fixture:original-synthetic-text"] or row["validation_refs"] != []:
-            _fail("I1 metadata must remain a synthetic draft without external validation claims.")
+            _fail("I1 metadata must match the synthetic fixture profile.")
         if re.search(r"[\u0400-\u04ff]", canonical_bytes(row).decode("utf-8")):
             _fail("Fixture metadata violates the English text profile.")
         if any(not r["target"].startswith("FIX.") for r in row["relations"]):

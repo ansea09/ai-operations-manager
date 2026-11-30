@@ -2,7 +2,7 @@
 id: OM.P11
 kind: pattern
 title: Discover and Account for Invisible Work
-version: 0.3.4
+version: 0.3.5
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -46,7 +46,6 @@ relations:
     condition: "Accounting for practice-support work requires a qualification of the receiving capability or support claim."
     result: "A bounded practice-use and support account for the relevant population, cases, time and conditions."
     reuse_or_stop: "Reuse an adequate support account; do not require a new adoption programme for an already supported work contribution."
-validation_refs: []
 ---
 
 # OM.P11 — Discover and Account for Invisible Work

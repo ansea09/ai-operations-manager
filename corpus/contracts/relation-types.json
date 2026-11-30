@@ -42,7 +42,7 @@
         "case"
       ],
       "operational": false,
-      "use_rule": "Preserve whether the example is constructed, reported or observed. An illustration supplies no independent efficacy or prevalence claim."
+      "use_rule": "Identify whether the example is constructed, reported or observed. For an observed result, preserve the conditions and what the observer recorded."
     },
     "shows_boundary": {
       "source_to_target": "The source exposes a limit on a claim or use of the target.",
@@ -141,7 +141,7 @@
     "Kind compatibility checks possible endpoint kinds, not semantic truth. Validate note, condition, result and direction against the actual source and target content.",
     "A planned target may remain a documented gap while this corpus is internal. Its ID or an allowed target kind does not make its body available; dependent use must report the missing material.",
     "Conditions, preserved obligations, evidence limits, authority and useful stop or reuse must survive an operational transition. A content relation supplies no allocation, accepted responsibility, permission or work-occurrence evidence.",
-    "An example or passing structural check is development evidence only. Pattern validation and field effectiveness remain separately evidenced."
+    "When reporting a check, identify what was inspected and the observed result. For example, a structural check can confirm that a relation points to a unit in the catalogue."
   ],
   "continuation_mapping": {
     "contract_direction": "source_result_to_target_input",

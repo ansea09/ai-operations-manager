@@ -2,7 +2,7 @@
 id: OM.P07
 kind: pattern
 title: Admit an Expedite and Account for Displacement
-version: 0.1.4
+version: 0.1.5
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -45,7 +45,6 @@ relations:
     condition: "The urgency or displacement decision depends on consequential work omitted from the current account."
     result: "A bounded reconciliation of omitted work, its origin, existing accounting and affected resource demand."
     reuse_or_stop: "Reuse an adequate work account; omission alone does not establish urgency or require a full time-accounting exercise."
-validation_refs: []
 ---
 
 # OM.P07 — Admit an Expedite and Account for Displacement
