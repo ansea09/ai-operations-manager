@@ -60,7 +60,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_publication_labels_and_application_status(self):
         async with self.session() as (client, init):
             self.assertNotRegex(init.instructions.lower(), r"\b(?:draft|preview)\b")
-            self.assertEqual('0.9.2', init.serverInfo.version)
+            self.assertEqual('0.9.3', init.serverInfo.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
             self.assertEqual({'available_units': 38, 'required_units': 46}, status['completeness'])
@@ -69,7 +69,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('Application of methods to operational tasks.', status['validation']['scope'])
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
             self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
-                              'version': '0.9.2', 'language': 'en'}], pubs)
+                              'version': '0.9.3', 'language': 'en'}], pubs)
             tools = await client.list_tools()
             for tool in tools.tools:
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
@@ -153,6 +153,26 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 with self.subTest(phrase=phrase):
                     self.assertIn(phrase, text)
 
+    async def test_software_profile_serves_scoped_handoff_and_real_dependency(self):
+        async with self.session() as (client, _):
+            args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}
+            section = 'OM.G09:handoff-within-scope'
+            contents = self.data(await client.call_tool('get_table_of_contents', {
+                **args, 'unit': 'OM.G09'}))['data']
+            entry = next(item for item in contents['sections'] if item['id'] == section)
+            result = self.data(await client.call_tool('read_section', {**args, 'section': section}))['data']
+            self.assertTrue(result['complete'])
+            self.assertEqual(entry['citation'], result['citation'])
+            self.assertEqual({**args, 'section': 'OM.G09'}, result['reading_context']['full_unit'])
+            for distinction in ('what exactly can the recipient no longer do',
+                                'Leave adjacent questions out of the handoff criteria',
+                                "both the message to the requester and the team's work product",
+                                'the designer can take the example and prepare a proof',
+                                'before the designer can select the final size',
+                                'can still measure the available space'):
+                with self.subTest(distinction=distinction):
+                    self.assertIn(distinction, result['text'])
+
     async def test_general_route_survives_an_unavailable_software_profile(self):
         selection = json.loads((self.source / 'selections/public.json').read_text())
         profile = next(unit for unit in selection['units'] if unit['metadata']['id'] == 'OM.G09')
@@ -171,7 +191,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(snapshot, status['snapshot'])
             catalogue = self.data(await client.call_tool('get_table_of_contents', args))['data']
             self.assertNotIn('OM.G09', {unit['id'] for unit in catalogue['sections']})
-            for section in ('OM.G09', 'OM.G09:check-action-and-agreement'):
+            for section in ('OM.G09', 'OM.G09:check-action-and-agreement', 'OM.G09:handoff-within-scope'):
                 missing = self.data(await client.call_tool('read_section', {**args, 'section': section}))
                 self.assertEqual('unavailable', missing['error']['code'])
             for uid in ('OM.G05', 'OM.G04'):

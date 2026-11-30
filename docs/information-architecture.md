@@ -1,6 +1,6 @@
 # Finding and connecting operations methods
 
-Version 0.9.2 · 30 November 2026
+Version 0.9.3 · 30 November 2026
 
 ## Purpose and readers
 
