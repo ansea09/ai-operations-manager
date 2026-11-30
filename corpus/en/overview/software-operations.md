@@ -2,7 +2,7 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.2.5
+version: 0.2.6
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -87,20 +87,20 @@ Read the selected material in full. Several rows may describe the same ticket. C
 <a id="OM.G09:check-counter-meaning"></a>
 ## Which quantity is the counter showing?
 
-When a counter labelled “Accepted” starts at the plan and falls as work is processed, test whether it shows the number of items remaining. The label states the intended meaning. Direction alone cannot establish what the software counted. Give QA two predictions to compare with the actual display, alongside the source events for one identified batch on one build. Take the first reading before any event, then record each known outcome, including a rejection. Put the predictions and the observed values in the handoff to the engineer.
+When a counter labelled “Accepted” starts at the plan and falls as work is processed, test whether it shows the number of items remaining. The label states the intended meaning. Direction alone cannot establish what the software counted. Give QA two predictions to compare with the actual display, alongside the source events for one identified batch on one build. Take the first reading before any event, then record each known outcome, including a rejection. If the report involves two displayed counts, such as “Accepted” and “Rejected”, ask QA to record both actual readings before the first event and after every event, even when one count stays unchanged. Put these two observed columns next to the predictions and source event IDs in the engineer's copy. The previous row supplies the before reading for the next event.
 
-**Constructed example.** An import has four files. Each file gets one final outcome; a rejected file finishes processing. Here is what three different quantities predict for the same events:
+**Constructed example.** An import has four files. Each file gets one final outcome; a rejected file finishes processing. These are expected values for the same events. QA fills in the actual display readings during the run.
 
-| Event | Accepted so far | Remaining to process | Plan minus accepted |
-| --- | ---: | ---: | ---: |
-| Before the first file | 0 | 4 | 4 |
-| Accept file A | 1 | 3 | 3 |
-| Reject file B | 1 | 2 | 3 |
-| Accept file C | 2 | 1 | 2 |
+| Event | Accepted so far | Rejected so far | Remaining to process | Plan minus accepted |
+| --- | ---: | ---: | ---: | ---: |
+| Before the first file | 0 | 0 | 4 | 4 |
+| Accept file A | 1 | 0 | 3 | 3 |
+| Reject file B | 1 | 1 | 2 | 3 |
+| Accept file C | 2 | 1 | 1 | 2 |
 
 Write down which meaning of “remaining” the process uses. A rejection that can return for another attempt may still be outstanding. Use the actual rule for retries and count unique items at the same cutoff. Keep observations from different batches separate. A final total or a pair of screen values cannot establish the outcomes of individual items.
 
-If the source events match the known actions and the display follows one of the remaining series across the distinguishing steps, trace which field the screen receives and how the view maps or labels it. If the event record already disagrees with the known action, give the owner the first missing, duplicated or misclassified event. If the events are right and neither series fits, compare the stored aggregate, the value sent and the displayed value at the first divergence.
+At the first discrepancy, follow that item from the known action to the recorded event, the stored aggregate, the named field in the service response and the displayed value. Do this even when the screen exactly matches the remaining count: an incorrect aggregate can produce the same number. If the event is missing, duplicated or misclassified, give the event owner that first incorrect transition. If the events are right but the aggregate or service field is already wrong, give the owner of the summary the last correct and first incorrect values. If the service sends the correct counts but the screen displays the remaining field as accepted, give the interface owner the field names, values and labels for that step.
 
 **If the defect does not reproduce**, give QA two actions in the handoff. First, keep the conditions and results of the control run: build, environment, test batch, sequence of events, and expected and observed values at each step. Second, ask the person who reported the defect for comparable evidence from the original affected batch. For a shipment, request its identifier, the terminal build or time of receipt, and the source events and counter readings around the reported discrepancy. If the reporter has only a shipment ID and a time, the engineer can use them to locate the relevant records. Give the engineer the control trace and the request for the original evidence together. Keep the defect open while the two runs are compared.
 
