@@ -1,4 +1,4 @@
-"""Public ingress tests use synthetic transport requests and local source drafts."""
+"""Public ingress tests use synthetic transport requests and published library content."""
 from contextlib import asynccontextmanager
 from dataclasses import FrozenInstanceError
 import asyncio
@@ -124,10 +124,11 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('ok', result['status']); self.assertTrue(result['data']['complete'])
             self.assertEqual((ROOT/unit['path']).read_bytes(), result['data']['text'].encode())
         async with self.web() as web:
-            home = await web.get('/'); self.assertIn('Public source preview', home.text)
+            home = await web.get('/'); self.assertIn('Public methods library', home.text)
             connection = await web.get('/connect'); self.assertIn('https://library.example/mcp', connection.text)
             self.assertIn('https://library.example/healthz', connection.text)
             self.assertNotIn('ai-operations-manager-e6nn.onrender.com/healthz', connection.text)
+            self.assertNotRegex((home.text + connection.text).lower(), r'\b(?:draft|preview)\b')
             self.assertIn('/skills/operations-manager/SKILL.md', connection.text)
             self.assertIn('https://github.com/ansea09/ai-operations-manager/blob/main/corpus/en/overview/compose-patterns-through-receiving-results.md#software-search-entry-points', connection.text)
             self.assertNotIn('href="/unit/OM.G04', connection.text)
@@ -144,7 +145,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                 with self.subTest(origin=origin):
                     async with self.web(app, origin, {'Origin': origin}) as http:
                         home = await http.get('/'); self.assertEqual(200, home.status_code)
-                        self.assertIn('Public source preview', home.text)
+                        self.assertIn('Public methods library', home.text)
                         connection = await http.get('/connect', headers={
                             'Forwarded': 'host=evil.example;proto=http', 'X-Forwarded-Host': 'evil.example',
                             'X-Forwarded-Proto': 'http'})
@@ -166,7 +167,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                         async with streamable_http_client(origin+'/mcp', http_client=http) as (read, write, _):
                             async with ClientSession(read, write) as client:
                                 initialized = await client.initialize()
-                                self.assertEqual('0.5.1', initialized.serverInfo.version)
+                                self.assertEqual('0.6.0', initialized.serverInfo.version)
                                 status = (await client.call_tool('get_corpus_status', {})).structuredContent
                                 self.assertEqual('ok', status['status']); self.assertEqual(self.public, status['snapshot'])
                                 result = (await client.call_tool('read_pattern', {'pattern_id': 'OM.P12', 'expected_snapshot': self.public})).structuredContent

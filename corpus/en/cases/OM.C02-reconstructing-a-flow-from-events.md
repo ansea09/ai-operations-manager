@@ -2,12 +2,12 @@
 id: OM.C02
 kind: case
 title: Reconstructing a Flow from Events
-version: 0.1.1
+version: 0.1.2
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Follow a constructed event ledger into compatible flow quantities, explain the completed-only shortcut's failure at a cutoff, and preserve meaning after cancellation, return or splitting.
 applicability:

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "checked_at": "2026-11-28T02:57:50.489785+00:00",
-  "purpose": "Known advisory check and compatible SDK update for the deployment preview",
+  "purpose": "Known advisory check and compatible SDK update for the deployment",
   "initial_packages_checked": 30,
   "previous_mcp_pin": "1.26.0",
   "initial_osv_rows": 11,

@@ -2,12 +2,12 @@
 id: OM.P07
 kind: pattern
 title: Admit an Expedite and Account for Displacement
-version: 0.1.2
+version: 0.1.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Resolve an urgent work claim under the applicable rule while accounting for actual capability, displaced work, recovery and affected commitments.
 applicability:
@@ -46,7 +46,7 @@ validation_refs: []
 
 # OM.P07 — Admit an Expedite and Account for Displacement
 
-This is an authored draft for AI Operations Manager. Examples are constructed. Editorial review does not establish agent performance, independent practitioner validation or field effectiveness. It is available as a public source draft; this does not establish admission as validated runtime guidance.
+This is an authored method for AI Operations Manager. Examples are constructed. It is available as a public source text.
 
 ## Use this when
 
@@ -118,11 +118,11 @@ Stop when the immediate decision is supported and the response/remaining continu
 
 Reopen on a changed consequence, lost input/access, resource conflict, failed remedy, remaining work, new acceptance window or changed governing terms. Route an adverse observation immediately when waiting for the scheduled review would lose the remaining response opportunity.
 
-## Grounds and evaluation limits
+## Grounds and checks
 
 OPS.7 and OPS.13, by Anatoly Levenchuk, were read in full through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, source commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. This method adapts their consequence, authority, response-timing and commitment distinctions. The displacement calculation is constructed, and no actual incident or customer agreement is asserted. FPF attribution follows its [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
 
-Proposed development cases must vary existing protective authority, actual capability, WIP/interruption conditions and the authority to revise displaced promises. They are not completed validations.
+Development cases must vary existing protective authority, actual capability, WIP/interruption conditions and the authority to revise displaced promises.
 
 ## Attribution and source scope
 

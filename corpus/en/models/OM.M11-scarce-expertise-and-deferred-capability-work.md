@@ -2,13 +2,13 @@
 id: OM.M11
 kind: model
 title: Scarce Expertise and Deferred Capability Work
-version: 0.3.2
+version: 0.3.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 updated: 2026-11-27
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Explain when present delivery and work intended to expand future capability compete for the same scarce qualified provision, and compare feasible bounded alternatives.
 applicability:
@@ -44,7 +44,7 @@ validation_refs: []
 
 # OM.M11 — Scarce Expertise and Deferred Capability Work
 
-This is an authored causal-model draft. Its feedback mechanism is a candidate explanation for a specified operation and horizon. A plausible capability improvement is not established future capacity, and this draft does not demonstrate that an intervention works in an enterprise.
+This is an authored causal model. Its feedback mechanism is a candidate explanation for a specified operation and horizon. A plausible capability improvement is not established future capacity.
 
 ## Question and boundary
 
@@ -119,7 +119,7 @@ A successful trial can justify the branch it tested. Estimating a continuing gai
 
 ## Useful return, stopping and recheck
 
-Return **current result and protected obligations → actual shared provision → current and transition demand → supported feasibility finding → proposed capability and missing evidence → serious alternatives → bounded next product, resource condition and review trigger**. Use [OM.P15](../patterns/OM.P15-reconstruct-the-operating-arrangement.md) for the common resource account, [OM.P11](../patterns/OM.P11-discover-and-account-for-invisible-work.md) for omitted support work and [OM.P17](../patterns/OM.P17-establish-and-verify-practice-adoption.md) for receiving practice. [OM.P05](../patterns/OM.P05-protect-shared-capacity-and-control-release.md) and [OM.P10](../patterns/OM.P10-test-a-practice-change-and-decide-what-to-keep.md) now provide draft procedures for capacity regulation and a practice-change decision. Their presence does not make a trial ready or its outcome known.
+Return **current result and protected obligations → actual shared provision → current and transition demand → supported feasibility finding → proposed capability and missing evidence → serious alternatives → bounded next product, resource condition and review trigger**. Use [OM.P15](../patterns/OM.P15-reconstruct-the-operating-arrangement.md) for the common resource account, [OM.P11](../patterns/OM.P11-discover-and-account-for-invisible-work.md) for omitted support work and [OM.P17](../patterns/OM.P17-establish-and-verify-practice-adoption.md) for receiving practice. [OM.P05](../patterns/OM.P05-protect-shared-capacity-and-control-release.md) and [OM.P10](../patterns/OM.P10-test-a-practice-change-and-decide-what-to-keep.md) now provide procedures for capacity regulation and a practice-change decision. Their presence does not make a trial ready or its outcome known.
 
 Stop at a supported choice or a precise missing contribution. Do not require an enterprise-wide staffing model for a sufficient local bound. Reopen affected conclusions when qualification, joint-work requirements, resource windows, protected demand, receiving support or evidence for the proposed benefit changes.
 
@@ -127,13 +127,13 @@ Stop at a supported choice or a precise missing contribution. Do not require an 
 
 A different contributor can change the shared-demand account only for the work and decisions they can actually perform under the receiving conditions. Executing an established procedure and choosing a suitable method are different assignments. Include any required coaching, review, access and retained specialist judgment in the same calendar. A succession plan or a name in a tool supplies none of those contributions by itself. A qualified contributor with adequate current evidence can be used without repeating a training programme.
 
-## Grounds and planned checks
+## Grounds and checks
 
-OPS.11.1 supplies shared-resource reconciliation, qualified alternatives, transition work and construction of feasible arrangements. OPS.20 supplies the separation of publication, training, receiving performance and retention under stated support. These methods were read through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, source commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. The feedback hypothesis and numerical example here are authored applications, not a full implementation or field validation of those methods. Attribution: Anatoly Levenchuk, FPF Library; see the [source licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
+OPS.11.1 supplies shared-resource reconciliation, qualified alternatives, transition work and construction of feasible arrangements. OPS.20 supplies the separation of publication, training, receiving performance and retention under stated support. These methods were read through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, source commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. The feedback hypothesis and numerical example here are authored applications, not a full implementation of those methods. Attribution: Anatoly Levenchuk, FPF Library; see the [source licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
 
-Planned cases M11-A/B/C distinguish conflict on required joint provision, warranted deferral for protected work and changed independent provision. They must preserve the difference between promised and demonstrated future capability. The evaluation has not been executed.
+Evaluation cases M11-A/B/C distinguish conflict on required joint provision, warranted deferral for protected work and changed independent provision. They must preserve the difference between promised and demonstrated future capability.
 
-Version 0.3.0 (26 November 2026) adds the conditional accumulation of post-launch run work and the distinction between transition and continuing handoff costs. The [public bibliography](../../bibliography.md#seven-book-sources) identifies the CIO and TameFlow editions, contributions and limits. Additional development branches must test a net-zero replacement duty, missing handoff qualification and an already qualified independent alternative. The extension establishes no enterprise support-load estimate or completed evaluation.
+Version 0.3.0 (26 November 2026) adds the conditional accumulation of post-launch run work and the distinction between transition and continuing handoff costs. The [public bibliography](../../bibliography.md#seven-book-sources) identifies the CIO and TameFlow editions, contributions and limits. Additional development branches must test a net-zero replacement duty, missing handoff qualification and an already qualified independent alternative. The extension establishes no enterprise support-load estimate.
 
 ## Attribution and source scope
 

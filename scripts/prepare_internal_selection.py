@@ -86,11 +86,11 @@ def parse_metadata(raw, *, public=False):
     if not meta["id"].startswith("OM.") or meta["kind"] not in KINDS:
         fail("Only known English OM unit kinds are supported.")
     if (meta["language"], meta["editorial_status"], meta["distribution"], meta["validation_refs"]) != (
-            "en", "draft", "public" if public else "internal_only", []):
-        fail("The selected profile accepts only English drafts with its declared distribution and no validation claims.")
+            "en", "published" if public else "draft", "public" if public else "internal_only", []):
+        fail("The selected profile requires its declared English editorial status and distribution without validation claims.")
     if public and (meta["author"], meta["license"], meta["license_url"]) != (
             "Anna Lubenchenko", "CC-BY-4.0", "https://creativecommons.org/licenses/by/4.0/"):
-        fail("Public source-preview attribution or license is unsupported.")
+        fail("Public-library attribution or license is unsupported.")
     if "updated" in meta and not (type(meta["updated"]) is date or text(meta["updated"])):
         fail("The preserved updated field must be a date or a non-empty string.")
     if not isinstance(meta["applicability"], list) or not meta["applicability"] or not all(text(x) for x in meta["applicability"]):

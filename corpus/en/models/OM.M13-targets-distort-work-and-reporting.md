@@ -2,12 +2,12 @@
 id: OM.M13
 kind: model
 title: Targets Can Distort Work and Reporting
-version: 0.2.1
+version: 0.2.2
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Test whether the consequences attached to targets, forecasts, resource requests and rewards explain changes in real work or its reporting before changing the governing arrangement.
 applicability:
@@ -36,7 +36,7 @@ validation_refs: []
 
 # OM.M13 — Targets Can Distort Work and Reporting
 
-This authored causal-model draft presents a mechanism to investigate, not a finding about the motives or conduct of any person. A target, resource limit or reward can be useful. Its existence alone establishes neither distorted reporting nor harmful work. Constructed examples illustrate the inquiry; field effectiveness and agent reliability have not been validated.
+This authored causal model presents a mechanism to investigate, not a finding about the motives or conduct of any person. A target, resource limit or reward can be useful. Its existence alone establishes neither distorted reporting nor harmful work. Constructed examples illustrate the inquiry.
 
 ## Question and boundary
 
@@ -114,13 +114,13 @@ Compare the full burden of changing governance: preparing forecasts, reviewing p
 
 The ordinary short path is to reuse a current purpose-and-consequence map and an adequate event reconciliation. If they establish an ordinary error, correct that error without redesigning incentives. Stop when the current decision has a supported account and action or a precise missing input. Reopen affected claims after a changed decision holder, reward or allocation rule, metric definition, population, recording system or accepted commitment.
 
-## Grounds and planned checks
+## Grounds and checks
 
-Hope and Fraser's 2003 book, chapter 1, supplies the link between performance contracts, targets, rewards, resources and reporting, and acknowledges that such arrangements can be used responsibly. Bogsnes's second edition (2016), chapter 4, separates the purposes of target setting, forecasting and allocation. Their discussion supports examining the mechanism and a possible separation; it does not establish a universal effect, eliminate ordinary forecast error or prove that the constructed service would benefit. This draft does not prescribe replacing an organization's entire budgeting system.
+Hope and Fraser's 2003 book, chapter 1, supplies the link between performance contracts, targets, rewards, resources and reporting, and acknowledges that such arrangements can be used responsibly. Bogsnes's second edition (2016), chapter 4, separates the purposes of target setting, forecasting and allocation. Their discussion supports examining the mechanism and a possible separation; it does not establish a universal effect, eliminate ordinary forecast error or prove that the constructed service would benefit. This model does not prescribe replacing an organization's entire budgeting system.
 
 OPS.18 supplies the narrower requirement to recover observation coverage and affected populations before interpreting an apparent service improvement, and to retain protected conditions in the response. Its complete body was read through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. Attribution: Anatoly Levenchuk, FPF Library; see the [source licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The combined causal model and constructed cases are authored applications; OPS.18 is not presented as a general theory of incentives.
 
-Planned cases M13-A/B/C distinguish a supported allocation consequence and changed case selection, an indistinguishable aggregate caused by data migration, and a changed resource authority despite an unchanged written policy. They must preserve separate forecast, target, commitment and resource meanings, and must not infer misconduct or extra capacity. These are proposed evaluations, not passing results.
+Evaluation cases M13-A/B/C distinguish a supported allocation consequence and changed case selection, an indistinguishable aggregate caused by data migration, and a changed resource authority despite an unchanged written policy. They must preserve separate forecast, target, commitment and resource meanings, and must not infer misconduct or extra capacity.
 
 ## Attribution and source scope
 

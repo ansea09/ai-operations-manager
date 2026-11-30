@@ -1,8 +1,8 @@
 # Public source and deployment readiness
 
-Version 0.5.1 hosted deployment and verification history · 29 November 2026.
+Version 0.6.0 publication update and hosted verification history · 30 November 2026.
 
-The [hosted preview](https://operationsmanagement.tools/) runs on Render in Oregon, with one Starter instance and a 1 GB persistent disk. Its [MCP endpoint](https://operationsmanagement.tools/mcp) serves the English library without authentication. The [Render address](https://ai-operations-manager-e6nn.onrender.com/) and its `/mcp` endpoint remain available. The initial deployment used public commit `0ba550bfaec839a8ec3419ac95327bd5000886f9`; the checks below distinguish historical deployed revisions, the current deployment and remaining operating checks.
+The [hosted service](https://operationsmanagement.tools/) runs on Render in Oregon, with one Starter instance and a 1 GB persistent disk. Its [MCP endpoint](https://operationsmanagement.tools/mcp) serves the English library without authentication. The [Render address](https://ai-operations-manager-e6nn.onrender.com/) and its `/mcp` endpoint remain available. The initial deployment used public commit `0ba550bfaec839a8ec3419ac95327bd5000886f9`; the checks below distinguish historical deployed revisions, the current deployment and remaining operating checks.
 
 ## Provenance of the public repository
 
@@ -14,7 +14,7 @@ The import ZIP SHA-256 was `6f992c130c5a80ea9edb5355c2e7fd951cd9a9d374d7145eece1
 
 | Result | Evidence and boundary |
 | --- | --- |
-| Scoped open licensing | MIT code/configuration and CC BY 4.0 authored texts, with original third-party notices. Corpus now contains 34 drafts plus eight planned, unavailable bodies. |
+| Scoped open licensing | MIT code/configuration and CC BY 4.0 authored texts, with original third-party notices. Corpus now contains 34 texts plus eight planned, unavailable bodies. |
 | Anonymous public reading profile | Every library call admits the same verified public snapshot that supplies its result. An internal active snapshot is refused without revealing its identifier. No HTTP administration route was added. |
 | Bounded public ingress | Exact HTTPS origin/Host policy, duplicate-header rejection, input limits, aggregate token bucket and separate limits for active HTTP requests and actual worker execution. Application access logs are disabled. |
 | Persistent startup | First activation, unchanged restart, explicit compare-and-swap promotion and current operating dispositions are tested. A restart preserves the cursor key and policy. |
@@ -26,7 +26,7 @@ The import ZIP SHA-256 was `6f992c130c5a80ea9edb5355c2e7fd951cd9a9d374d7145eece1
 
 The public adapter was also exercised as a real local HTTP process, using the configured public Host and the official SDK. Complete canonical bodies were compared with their selected files. That checks the application boundary; it does not exercise public DNS, Render's ingress, a publicly trusted TLS certificate or an external end-user application.
 
-## Hosted preview and client evidence
+## Hosted service and client evidence
 
 On 28 November 2026, the actual public HTTPS ingress passed readiness and reader/connect/privacy/status checks. An official MCP SDK client discovered all seven tools, searched the library and read all 33 canonical bodies byte-for-byte. A planned body returned unavailable and an unknown ID returned not found. The snapshot was `6a6bc5a61e4a67026cdc78888bf03ba87385e37558620f584a59d49801b81fe9`.
 
@@ -65,13 +65,13 @@ The [public constructed cases](search-entry-cases.json) were fixed before the co
 
 Local verification passed **201 tests without skips**, public file/hash/license checks, relation and application-contract checks, and skill structure validation. All 33 full reads matched canonical bytes. A separate same-effort agent used the skill on five constructed requests, recovered three empty searches, preserved small-repair/reuse boundaries, declined to substitute an operating method for technical syntax, and recovered from an actual old-snapshot error. Its two invalid read arguments were recorded and corrected; this is not an independent external evaluation.
 
-The new reading edition is `aom-0.4.2-search-entry`, snapshot `55384320d025a4ee4174b99492912caeea4b9afe67116107504b3c52aa75dd09`, still 33 drafts plus eight planned bodies. Search algorithm and cursor-rule version are unchanged. A local rehearsal rejected promotion without the expected old snapshot, then performed old → new → old → new and an unchanged restart while preserving cursor-signing state and operating dispositions. This is local recovery evidence, not a hosted rollback rehearsal.
+The new reading edition is `aom-0.4.2-search-entry`, snapshot `55384320d025a4ee4174b99492912caeea4b9afe67116107504b3c52aa75dd09`, still 33 texts plus eight planned bodies. Search algorithm and cursor-rule version are unchanged. A local rehearsal rejected promotion without the expected old snapshot, then performed old → new → old → new and an unchanged restart while preserving cursor-signing state and operating dispositions. This is local recovery evidence, not a hosted rollback rehearsal.
 
 Deploy this edition with `AOM_EXPECTED_CURRENT` set to the observed active snapshot, then clear the staged expectation after successful activation. The historical hosted checks above describe 0.4.1; the checks in this section establish the 0.4.2 source candidate. Confirm the deployed Git revision, health, current snapshot and complete reads on the actual host before treating deployment as complete.
 
 ## Server-delivered usage guidance, 0.5.0
 
-[OM.G05: Using AI Operations Manager](../corpus/en/overview/using-ai-operations-manager.md) becomes the canonical usage guide. It preserves the client skill's receiving-question, full-reading, bounded search recovery, applicability, evidence and authority rules, and adds explicit MCP argument and continuation instructions. The selected corpus now has 34 draft bodies plus eight planned bodies. The optional skill becomes a small bootstrap to the same guide; no local skill is required to retrieve or apply it through the server.
+[OM.G05: Using AI Operations Manager](../corpus/en/overview/using-ai-operations-manager.md) becomes the canonical usage guide. It preserves the client skill's receiving-question, full-reading, bounded search recovery, applicability, evidence and authority rules, and adds explicit MCP argument and continuation instructions. The selected corpus now has 34 texts plus eight planned bodies. The optional skill becomes a small bootstrap to the same guide; no local skill is required to retrieve or apply it through the server.
 
 The implementation sends short startup guidance in initialization and the seven tool descriptions. Contextual hints accompany selected MCP responses as separate text content, leaving their structured application results unchanged. Full guidance remains a versioned corpus body, read through `read_section` after obtaining the active snapshot. The HTTP connection page describes the URL-only path and an explicit first-use prompt for clients that do not automatically retrieve the guide. This arrangement preserves the distinction between instructions delivered, instructions read and methods applied correctly.
 
@@ -113,7 +113,7 @@ An isolated rehearsal used two real public editions, a stopped store and an arch
 
 The public reading layout is informed by [fpf.tools](https://fpf.tools/) and its [connection guide](https://fpf.tools/connect): English source texts, a human reader, a read-only MCP endpoint and source-edition visibility. AI Operations Manager is an independent project. Normal reading uses no OpenAI or other model API; client model usage and server hosting costs remain separate.
 
-The preparation used FPF's distinction between check results, permission and performed publication (A.21, source revision `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`, current cached context) and the complex 2.0 work protocol. Neither the public-source grant nor passing local tests is treated as acceptance of an untested hosted service. Full v1 content, A/B/C evaluation and independent methodological acceptance remain outside this deployment preview.
+The preparation used FPF's distinction between check results, permission and performed publication (A.21, source revision `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`, current cached context) and the complex 2.0 work protocol.
 
 © 2026 Anna Lubenchenko. [CC BY 4.0](../LICENSES/CC-BY-4.0.txt).
 
@@ -126,4 +126,4 @@ A bounded author-run development trial loaded the guide through MCP before choos
 
 The checks found and corrected two problems before release. G05 initially displaced the specialized G04 guide for `software search entry`; its recovery instruction now reads the known G04 directly, and the existing discovery regression passes. The development agent also exhausted search pages after finding adequate candidates; G05 now explains that a continuation cursor does not require exhausting the results. These changes preserve bounded search and source-reading obligations. Delivery of the text, observed behavior on these examples and field effectiveness remain separate claims.
 
-The candidate edition is `aom-0.5.0-server-guidance`, snapshot `abc5c37db6256889edecf814a809bcbe3dc326cb9c770f5fb2e3eab049e91802`. Corpus metadata remains draft/public with method validation `not_run`. Source licensing/privacy checks, relation checks, application contracts and the optional skill validator passed. Hosted deployment must still be tied to the actual Git revision and public HTTPS checks; the earlier hosted records above retain their historical scope.
+The candidate edition is `aom-0.5.0-server-guidance`, snapshot `abc5c37db6256889edecf814a809bcbe3dc326cb9c770f5fb2e3eab049e91802`. Source licensing/privacy checks, relation checks, application contracts and the optional skill validator passed. Hosted deployment must still be tied to the actual Git revision and public HTTPS checks; the earlier hosted records above retain their historical scope.

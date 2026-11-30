@@ -74,7 +74,7 @@ def make_mcp(library, *, public=False):
     from mcp.server.lowlevel import Server
     import mcp.types as types
     _bound_sdk_diagnostics()
-    mode = 'Public source preview.' if public else 'Local source preview.'
+    mode = 'Public methods library.' if public else 'Local methods library.'
     server = Server('AI Operations Manager', version=__version__,
                     instructions='English operations library. ' + mode + ' ' + BOOTSTRAP)
     schema = json.loads((Path(__file__).resolve().parents[1] / 'schemas/application-contract.schema.json').read_text())
@@ -157,7 +157,7 @@ def create_app(store, *, public=None):
         body = ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
                 f'<link rel="ai-catalog" href="{catalog_path}" type="application/ai-catalog+json">'
                 '<title>' + escape(title) + '</title><style>body{max-width:72rem;margin:2rem auto;padding:0 1rem;font:17px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere}input{font:inherit;width:65%}</style>'
-                '<body><nav><a href="/">AI Operations Manager</a> · ' + ('Public source preview' if public else 'Local source preview') + ' · <a href="/connect">Connect</a> · <a href="/privacy">Privacy</a></nav>'
+                '<body><nav><a href="/">AI Operations Manager</a> · ' + ('Public methods library' if public else 'Local methods library') + ' · <a href="/connect">Connect</a> · <a href="/privacy">Privacy</a></nav>'
                 '<form action="/search"><label>Find a method <input name="q" maxlength="512"></label><button>Search</button></form>'
                 + edition + content + '</body></html>')
         return HTMLResponse(body, status_code=status, headers={'Cache-Control': 'no-store', **({'X-AOM-Snapshot': snapshot} if snapshot is not None else {}),
@@ -291,7 +291,7 @@ def create_app(store, *, public=None):
             '<h2>Use the library</h2>'
             '<p>Test the connection by asking your client to call <code>get_corpus_status</code> '
             'and <code>list_publications</code>, then read a complete method. '
-            'The current source preview contains draft methods; it does not establish their field effectiveness.</p>'
+            'Use each method with the evidence and applicability conditions stated in its text.</p>'
             '<p>No skill installation is required. Ask your assistant: Use AI Operations Manager, read its usage guide, then help with my task.</p>'
             '<p>Call <code>get_corpus_status</code>, then <code>read_section</code> with publication <code>AOM.Library</code>, section <code>OM.G05</code> and the returned <code>expected_snapshot</code>. '
             'Omit reading limits for the complete guide; if a local subset lacks it, report that limit. '

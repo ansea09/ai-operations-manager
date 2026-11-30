@@ -2,13 +2,13 @@
 id: OM.C03
 kind: case
 title: Portfolio Build, Run and Protected Capacity
-version: 0.1.1
+version: 0.1.2
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 updated: 2026-11-27
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Follow a post-launch service obligation through future workload, a capacity bound, a qualified handoff and checked alternative schedules.
 applicability:

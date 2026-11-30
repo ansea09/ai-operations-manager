@@ -2,13 +2,13 @@
 id: OM.T01
 kind: tradeoff
 title: Deliver Now or Invest in Future Capability
-version: 0.3.2
+version: 0.3.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 updated: 2026-11-27
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Compare current service and capability work that depend on the same scarce provision.
 applicability:
@@ -101,11 +101,11 @@ In the [constructed portfolio case](../cases/OM.C03-portfolio-starts-and-operati
 
 Compare the actual alternatives over the relevant periods: keep current service, prepare a bounded transfer, add qualified provision, retire a superseded duty, or revise a commitment under its authority. Keep the receiving service and protection intact while comparing financial consequences through P09. A future benefit can justify an investment, but its proposed schedule and uncertainty must remain visible to the owner of the displaced present result. [OM.P19](../patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md) returns that cross-case choice when one local comparison cannot settle it.
 
-OPS.11.1 supplies shared-resource reconciliation and comparison of an operating arrangement; this authored choice aid does not replace financial appraisal. Source: Anatoly Levenchuk, FPF Library, MCP snapshot `20261125T054841Z-7b084255babf17c2`, pinned above; [licensing](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). No field benefit is established by this draft.
+OPS.11.1 supplies shared-resource reconciliation and comparison of an operating arrangement; this authored choice aid does not replace financial appraisal. Source: Anatoly Levenchuk, FPF Library, MCP snapshot `20261125T054841Z-7b084255babf17c2`, pinned above; [licensing](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
 
 Version 0.2.0 adds the common-period economic branch using OPS.14, read in full through MCP at the same snapshot and commit, and authored constructed examples. Their arithmetic does not establish the demand or realized benefit of an enterprise change.
 
-Version 0.3.0 (26 November 2026) adds protected versus available preparation windows, input currentness, and transition versus recurring run demand. The [public bibliography](../../bibliography.md#seven-book-sources) identifies the source editions and bounded contributions. Testing these branches remains required; the additional prose is not evidence of benefit or independent practitioner validation.
+Version 0.3.0 (26 November 2026) adds protected versus available preparation windows, input currentness, and transition versus recurring run demand. The [public bibliography](../../bibliography.md#seven-book-sources) identifies the source editions and bounded contributions.
 
 ## Attribution and source scope
 

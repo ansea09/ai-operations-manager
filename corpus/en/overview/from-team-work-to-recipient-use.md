@@ -2,12 +2,12 @@
 id: OM.G01
 kind: guide
 title: From Team Work to Recipient Use
-version: 0.2.2
+version: 0.2.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Connect a team's contribution to the receiving work before choosing an operating diagnosis or change.
 applicability:
@@ -74,7 +74,7 @@ The functional location identifies the needed operation, while an actual person,
 
 ## Grounds and limits
 
-This authored guide adapts the receiving-result and consequential-detail distinctions of OPS.11.1 by Anatoly Levenchuk, FPF Library, read through MCP at snapshot `20261125T054841Z-7b084255babf17c2`; see the pinned source and its [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The example is constructed. This draft has no independent practitioner or field validation.
+This authored guide adapts the receiving-result and consequential-detail distinctions of OPS.11.1 by Anatoly Levenchuk, FPF Library, read through MCP at snapshot `20261125T054841Z-7b084255babf17c2`; see the pinned source and its [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The example is constructed.
 
 ## Attribution and source scope
 

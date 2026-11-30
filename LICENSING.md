@@ -35,7 +35,7 @@ A practical attribution for a copied or adapted unit is:
 
 > Anna Lubenchenko, *AI Operations Manager*, [unit ID and title], source-package content ID [value from package-manifest.json], CC BY 4.0. Source: [the actual source location, when available]. Changes: [describe your changes, or state that the text is unchanged]. Retain the unit's additional source credits.
 
-Replace the bracketed fields with the actual values. A package content ID identifies an edition; it is not itself a downloadable public location. This preview does not promise a hosted archive. Keeping the source package with the attribution makes its exact edition recoverable locally.
+Replace the bracketed fields with the actual values. A package content ID identifies an edition; it is not itself a downloadable public location. This package does not promise a hosted archive. Keeping the source package with the attribution makes its exact edition recoverable locally.
 
 CC BY 4.0 does not require a derivative to use the same license, but it does require compliance with the original attribution conditions and prohibits adding restrictions that prevent recipients from exercising the licensed rights. Neither project attribution nor a source citation implies endorsement. Patent, trademark, privacy and personality rights are outside the CC grant as specified in the legal code.
 
@@ -45,4 +45,4 @@ The [bibliography](corpus/bibliography.md) identifies sources used in the author
 
 A maintainer may correct a unit or stop distributing an edition. This does not revoke a compliant recipient's existing open license. Local availability and operating dispositions control what an instance serves; they do not amend MIT or CC BY 4.0.
 
-For a rights question, contact the maintainer, Anna Lubenchenko, through the channel from which you obtained the package. Identify the package content ID, file or unit, relevant source and requested correction. No dedicated public reporting endpoint is advertised by this local preview.
+For a rights question, contact the maintainer, Anna Lubenchenko, through the channel from which you obtained the package. Identify the package content ID, file or unit, relevant source and requested correction. No dedicated public reporting endpoint is advertised by this document.

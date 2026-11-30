@@ -2,12 +2,12 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.2.0
+version: 0.2.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Select a useful continuation from an obtained result and changed conditions while preserving obligations and allowing reuse or stopping.
 applicability:
@@ -75,7 +75,7 @@ The other types carry understanding: `explains` supplies an explanatory contribu
 
 The continuation contracts always show result supply from producer to consumer. Their `metadata_edge` and `direction` identify how this relates to the unit metadata. Thus the P14-to-P04 contract exposes the result supply behind **P04 `requires_result` P14**. It does not add the reverse prerequisite or require a new P14 run. Independently authored edges can point both ways for different reasons; no symmetric or transitive edge follows automatically.
 
-These relations describe possible uses of the material. Their conditions are not evaluated by the files, and a valid kind pair does not establish a true relation. Compare the actual result with the receiving procedure, preserve its evidence limits and governing obligations, and stop when the question is settled. A known absent result and an unresolved result both leave the dependent claim open while independently supported work can continue. The [constructed relation cases](../../contracts/relation-examples.json) give accepted and rejected uses for review; their expected answers are authored examples, not agent evaluation results.
+These relations describe possible uses of the material. Their conditions are not evaluated by the files, and a valid kind pair does not establish a true relation. Compare the actual result with the receiving procedure, preserve its evidence limits and governing obligations, and stop when the question is settled. A known absent result and an unresolved result both leave the dependent claim open while independently supported work can continue. The [constructed relation cases](../../contracts/relation-examples.json) give accepted and rejected uses for review; their expected answers are authored examples.
 
 ## Constructed branching example
 
@@ -100,7 +100,7 @@ Editorial clarity, repeated source mentions and a well-connected graph do not es
 
 ## Grounds and scope
 
-TameFlow Patterns supplies the emphasis on context, forces, resulting context and typed relationships. The available 2016-02-18 text ends its substantive chapter with “more to come”; it is not a complete later catalogue. The input/result contracts, branching example and checks here are authored applications. See the [public bibliography](../../bibliography.md#seven-book-sources) for the author, edition and contribution. This guide does not claim tested agent routing, practitioner acceptance or operating improvement.
+TameFlow Patterns supplies the emphasis on context, forces, resulting context and typed relationships. The available 2016-02-18 text ends its substantive chapter with “more to come”; it is not a complete later catalogue. The input/result contracts, branching example and checks here are authored applications. See the [public bibliography](../../bibliography.md#seven-book-sources) for the author, edition and contribution.
 
 ## Attribution and source scope
 

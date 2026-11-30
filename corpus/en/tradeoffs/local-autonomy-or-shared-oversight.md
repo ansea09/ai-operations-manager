@@ -2,12 +2,12 @@
 id: OM.T02
 kind: tradeoff
 title: Local Autonomy or Shared Oversight
-version: 0.2.2
+version: 0.2.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Prepare a bounded comparison of local action and shared specialist oversight.
 applicability:
@@ -59,7 +59,7 @@ Choose a change in oversight from evidence about the delegated work. A first suc
 
 Return a proposal specifying the permitted scope already established, the missing specialist or authority contribution, the affected result and the trigger for escalation or reconsideration. Fewer reviewers does not imply a better arrangement, and universal review can itself consume the provision needed for consequential cases.
 
-This draft adapts OPS.11.1's distinction between route, resource and authority changes. Source: Anatoly Levenchuk, FPF Library, read through MCP at snapshot `20261125T054841Z-7b084255babf17c2`; pinned source above and [licensing](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The example is constructed; no validated universal oversight threshold is asserted.
+This choice aid adapts OPS.11.1's distinction between route, resource and authority changes. Source: Anatoly Levenchuk, FPF Library, read through MCP at snapshot `20261125T054841Z-7b084255babf17c2`; pinned source above and [licensing](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The example is constructed; no validated universal oversight threshold is asserted.
 
 Version 0.2.0 adds the delegated-scope and support branches from internal design input. It does not change the organization's authority or establish practitioner competence through this text alone.
 

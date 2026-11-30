@@ -2,12 +2,12 @@
 id: OM.P18
 kind: pattern
 title: Interpret Operating Signals and Choose a Response
-version: 0.2.2
+version: 0.2.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Turn an interpretable observation into a supported operating conclusion and, when needed, a permitted action with explicit restart and follow-up conditions.
 applicability:
@@ -62,7 +62,7 @@ validation_refs: []
 
 # OM.P18 — Interpret Operating Signals and Choose a Response
 
-This authored draft helps an operating owner connect evidence to a decision. It does not supply a universal statistical monitor, acceptance plan, incident policy or authority to act. Its constructed examples and proposed evaluation cases do not establish field effectiveness or agent reliability.
+This authored method helps an operating owner connect evidence to a decision. It does not supply a universal statistical monitor, acceptance plan, incident policy or authority to act. Its examples are constructed.
 
 ## Use this when
 
@@ -149,13 +149,13 @@ A full ready-work buffer can protect tomorrow's resource from starvation while a
 
 Trace a consequential warning through observation, communication, receipt where required, decision, action and receiving result. The actual response to bad news can affect whether future warnings arrive promptly; [OM.M13](../models/OM.M13-targets-distort-work-and-reporting.md) supplies a hypothesis to test. A dashboard, published openness policy or completed meeting does not establish trust, available help or prevention.
 
-This variant draws on TameFlow chapter 17, AAM chapters 9/12, WWIBD chapter 3, Kanban chapters 1–3 and Flow Metrics for Scrum Teams chapters 4/7. The [public bibliography](../../bibliography.md#seven-book-sources) identifies the editions, qualified contributions and numerical distinctions used here. These additions and their development fixtures are authored methods; agent and field outcomes remain untested.
+This variant draws on TameFlow chapter 17, AAM chapters 9/12, WWIBD chapter 3, Kanban chapters 1–3 and Flow Metrics for Scrum Teams chapters 4/7. The [public bibliography](../../bibliography.md#seven-book-sources) identifies the editions, qualified contributions and numerical distinctions used here. These additions and their development fixtures are authored methods.
 
-## Grounds and planned checks
+## Grounds and checks
 
 This procedure is an authored application of OPS.18 by Anatoly Levenchuk, FPF Library. Its complete body was read through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`; the pinned source appears above. See the [source licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The local input/output format, service arithmetic and examples are constructed for this corpus. The pattern does not claim to implement every OPS dependency or supply the domain's statistical, acceptance or restoration qualification.
 
-Planned cases P18-A/B/C/D cover the supplied service-policy calculation and restart evidence; a stable process with unacceptable output; changed grouping or coverage invalidating a monitor; and a correction supported by two unresolved causes. They must keep independent protections active, use the actual policy, distinguish restoration from prevention, and permit the ordinary short path. Writing the cases does not mean they have passed.
+Evaluation cases P18-A/B/C/D cover the supplied service-policy calculation and restart evidence; a stable process with unacceptable output; changed grouping or coverage invalidating a monitor; and a correction supported by two unresolved causes. They must keep independent protections active, use the actual policy, distinguish restoration from prevention, and permit the ordinary short path.
 
 ## Attribution and source scope
 

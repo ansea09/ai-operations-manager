@@ -2,12 +2,12 @@
 id: OM.P17
 kind: pattern
 title: Establish and Verify Practice Adoption
-version: 0.2.2
+version: 0.2.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Determine what a stated practitioner population actually selects, uses or retains under named conditions and prepare justified support or revision when requested.
 applicability:
@@ -43,7 +43,7 @@ validation_refs: []
 
 # OM.P17 — Establish and Verify Practice Adoption
 
-This authored draft helps qualify a practice claim and, when requested, prepare a justified change in its support. It does not establish that its own method is adopted or effective. Independent practitioner validation, agent evaluation and field effectiveness remain untested; it is available as a public source draft without admission as validated runtime guidance.
+This authored method helps qualify a practice claim and, when requested, prepare a justified change in its support. It is available as a public source text.
 
 ## Use this when
 
@@ -136,9 +136,9 @@ Preserve beneficial supported use while investigating an affected failure. Wider
 
 OPS.20 by Anatoly Levenchuk, FPF Library, supplies the bounded population, support and cultural-claim distinctions, explanation comparison, proportionate inquiry and separate action/result evidence. A.3.2.DE supplies use-specific instruction construction and the distinction between applying a supplied rule and learning to construct or choose one. Both were read completely through MCP FPF Tools in snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`; pinned sources appear above. See the [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
 
-This is an authored application for the library's declared operating profile, not an implementation of every cultural or organization-change method in FPF. The private design input is not evidence of the constructed example's occurrence. Evaluation should distinguish publication from use, assisted from independently demonstrated performance, a receiving-support failure from a skill gap, and sufficient current evidence from an unjustified additional intervention. Evaluation and field validation remain to be performed.
+This is an authored application for the library's declared operating profile, not an implementation of every cultural or organization-change method in FPF. The private design input is not evidence of the constructed example's occurrence. Evaluation should distinguish publication from use, assisted from independently demonstrated performance, a receiving-support failure from a skill gap, and sufficient current evidence from an unjustified additional intervention.
 
-Version 0.2.0 adds the embedded-control check and support changes tied to the actual delegated scope. It preserves the earlier source basis and unvalidated status.
+Version 0.2.0 adds the embedded-control check and support changes tied to the actual delegated scope. It preserves the earlier source basis.
 
 ## Attribution and source scope
 

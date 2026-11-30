@@ -2,13 +2,13 @@
 id: OM.P19
 kind: pattern
 title: Reconcile Portfolio Starts, Buffers and Operating Commitments
-version: 0.1.2
+version: 0.1.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 updated: 2026-11-27
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Resolve a bounded conflict among starts, continuing service, shared provision, reserves and accepted results across cases or horizons.
 applicability:
@@ -59,7 +59,7 @@ validation_refs: []
 
 Use this method when a portfolio, service or resource owner must reconcile decisions that are individually reasonable but collectively incompatible. A team can have permission to launch, a support owner can have an obligation to sustain the result, and the next project can already hold the same specialist's future window. Resolving that conflict requires an operating choice across those scopes.
 
-Return a short supported reconfiguration, bounded continuation, justified refusal or unresolved decision. This authored draft does not supply authority to change an enterprise. Its teaching case and procedures remain unvalidated by agent or field evaluation.
+Return a short supported reconfiguration, bounded continuation, justified refusal or unresolved decision. This authored method does not supply authority to change an enterprise.
 
 ## Enter only for the unresolved cross-case question
 
@@ -127,7 +127,7 @@ A support handoff eventually leaves only two expert-hours of continuing review, 
 
 **Short path:** an existing portfolio arrangement already accounts for the same support demand, qualified windows, acceptance and protection. Reuse it and apply the current admission rule. Rebuilding a network diagram adds no decision value.
 
-## Grounds and evaluation limits
+## Grounds and checks
 
 OPS.19 by Anatoly Levenchuk supplies the cross-case operating decision, preservation of distinct work and measures, materially different arrangements, protection, authority and truthful unresolved outcomes. Its complete body was read through MCP in the pinned snapshot above; see the [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The named portfolio procedure and case are authored applications rather than a claim to implement every OPS dependency.
 
