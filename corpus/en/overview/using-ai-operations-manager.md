@@ -2,12 +2,12 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.1.0
+version: 0.1.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Use the MCP library to obtain an applicable method and a supported receiving result without installing a separate client skill.
 applicability:
@@ -42,7 +42,7 @@ Read further search or catalogue pages only when needed to find an adequate cand
 
 ## Retrieve the method actually needed
 
-Use `get_corpus_status` to obtain the current snapshot and its availability and validation limits. Send only public or generalized terms to the public library; keep enterprise records, identifiers and personal data in the authorized client context. Use `search` with a short English expression of the question, or `list_publications` and `get_table_of_contents` when an overview is needed. Follow promising results by reading their complete bodies with `read_pattern` or `read_section`. Search snippets and titles are insufficient grounds for applying a method.
+Use `get_corpus_status` to obtain the current snapshot and available content. Send only public or generalized terms to the public library; keep enterprise records, identifiers and personal data in the authorized client context. Use `search` with a short English expression of the question, or `list_publications` and `get_table_of_contents` when an overview is needed. Follow promising results by reading their complete bodies with `read_pattern` or `read_section`. Search snippets and titles are insufficient grounds for applying a method.
 
 Keep the same `expected_snapshot` throughout connected reads. If it changes, identify the affected basis before combining results. A missing planned unit is unavailable; do not pretend its body was read. An empty search result does not prove that a cause or a useful method is absent. Use the bounded recovery below. Return the supported answer and identify the material missing contribution if the library remains insufficient.
 
@@ -74,6 +74,6 @@ For task formulation or method choice, distinguish readiness for inquiry from re
 
 State the supported conclusion with the grounds and calculations that matter, the boundary or rival that remains material, and a useful next step or reason to stop. Cite the IDs and versions actually read. Give the trade-off and revision condition when they affect the decision. Do not manufacture owners, probabilities, confirmations, a diagnosis or a fixed answer template to fill gaps.
 
-The server is read-only. This guide does not authorize writes to corporate systems or intervention in operations. Preserve each returned editorial, distribution and validation status; public availability does not establish validation, and a good answer or passing teaching example does not demonstrate adoption or operating effectiveness.
+The server is read-only. This guide does not authorize writes to corporate systems or intervention in operations. Preserve each returned editorial and distribution status.
 
 Authored usage instructions: Anna Lubenchenko, AI Operations Manager, CC BY 4.0. Guide version 0.1.0, adapted from the Operations Manager client skill 0.1.0. Source: https://github.com/ansea09/ai-operations-manager. License: https://creativecommons.org/licenses/by/4.0/.

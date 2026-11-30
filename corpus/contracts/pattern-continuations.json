@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "editorial_status": "draft",
+  "editorial_status": "published",
   "distribution": "internal_only",
   "execution_status": "not_an_execution_engine",
   "contracts": [
@@ -119,6 +119,6 @@
       "direction": "source_result_to_target_input"
     }
   ],
-  "version": "0.1.1",
+  "version": "0.1.2",
   "relation_dictionary": "relation-types.json"
 }

@@ -2,12 +2,12 @@
 id: OM.M05
 kind: model
 title: Records, Acceptance and Metric Distortion
-version: 0.1.1
+version: 0.1.2
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Explain and test how changes in records, boundaries, selected completions or counting units can change an operating metric without the corresponding change in the receiving result.
 applicability:
@@ -43,7 +43,7 @@ validation_refs: []
 
 A completion count rises, cycle time falls or a handoff turns green. Before interpreting this as improved service, establish what was counted and what the recipient actually obtained. This model describes several ways in which a metric and the receiving result can diverge. It does not presume that the records are false or that anyone intended to distort them.
 
-The model is an authored draft. Its constructed examples establish their stated arithmetic and possible mechanisms, not their prevalence in an organization or a proven effect of the proposed correction.
+The model is an authored explanation. Its constructed examples establish their stated arithmetic and possible mechanisms, not their prevalence in an organization or a proven effect of the proposed correction.
 
 ## Subject, variables and boundary
 
@@ -122,13 +122,13 @@ Reconciliation, instrumentation and additional checking consume capacity. Compar
 
 Stop when the current decision has sufficient evidence or the precise dependent claim remains unresolved. Reopen after changes to the unit, split/merge rule, completion boundary, product version, selection window, observation procedure, acceptance rule or actual continuation. Keep valid unaffected evidence rather than restarting the entire account.
 
-## Grounds and evaluation limits
+## Grounds and checks
 
 OPS.15.1 by Anatoly Levenchuk was read in full through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`; see the pinned source and [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). Its measurement constructions support the event and population distinctions. The causal paths, inquiry and examples here are authored applications.
 
 Vacanti's discussion of flow debt and clearing old work informs the completion-cohort example; Vacanti/Seele connects aging work with completed metrics and warns against treating a favorable chart as sufficient explanation. The sources do not establish a universal relation between completed cycle time, staffing needs and customer value. The reported Siemens case has a narrower completion boundary and concurrent changes; no percentage from it is an expected effect here.
 
-Proposed development checks distinguish actual acceptance from a late record, one shared occurrence from several results, split records from changed output, recovery of old work from real deterioration, and a missing acknowledgement from missing responsibility. The constructed cases are open teaching material, not independent evaluation or field evidence.
+Development checks distinguish actual acceptance from a late record, one shared occurrence from several results, split records from changed output, recovery of old work from real deterioration, and a missing acknowledgement from missing responsibility. The constructed cases are open teaching material, not independent evaluation or field evidence.
 
 ## Attribution and source scope
 

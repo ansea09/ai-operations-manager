@@ -2,13 +2,13 @@
 id: OM.P04
 kind: pattern
 title: Prepare and Admit Work Proportionately
-version: 0.1.2
+version: 0.1.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 updated: 2026-11-27
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Prepare the next useful operation and make or propose a bounded admission decision using current inputs, qualified provision, receiving conditions and actual authority.
 applicability:
@@ -53,7 +53,7 @@ validation_refs: []
 
 Use this method when a queue owner or authorized practitioner must decide whether a particular operation may start, what must first be prepared, or which smaller useful continuation fits the available conditions. The result is an admission decision under an existing rule, a conditional proposal, or a precise return for missing preparation. A suitable method, a funded initiative and a populated ticket each leave this question open until the relevant operating conditions are established.
 
-This is an authored draft. Its examples are constructed, its local policies are supplied assumptions, and its effectiveness has not been established by agent or field evaluation.
+This is an authored method. Its examples are constructed, and its local policies are supplied assumptions.
 
 ## Minimum inputs and short path
 
@@ -120,13 +120,13 @@ Return **next operation and product/version → inputs and method basis → qual
 
 Stop once the start or exact missing contribution is settled. Do not expand a routine admission into an enterprise redesign. Reopen affected conditions after an input/version change, expired access, lost window, changed protected demand, unsuitable feedback, changed receiving use or revised commitment. If preparation is abandoned, preserve useful products and findings, actual costs, remaining duties and any required hand-back. A recorded admission is not evidence of execution.
 
-## Grounds and planned checks
+## Grounds and checks
 
 TameFlow supplies right-sized full-kitting, preparation using actual excess capacity and the distinction between target scope and permanently fixed scope. Its no-cost rhetoric, fixed ratios and universal restrictions on scope changes are not adopted. This authored procedure connects those contributions to the existing AOM request, method, capacity and commitment distinctions. The [public bibliography](../../bibliography.md#seven-book-sources) identifies the source editions, contributions and limits; the procedure is not a claim that the books establish this implementation's effectiveness.
 
 Vacanti and Seele's chapter 7 informs the three ways to generate a candidate slice. Its contribution is a practical search for earlier useful feedback, not evidence that every acceptance criterion is an independently usable or releasable product.
 
-Development cases must vary a missing versus existing review slot, independent versus protected availability, stale versus current preparation, legitimate inquiry with an unknown answer, and a usable slice versus a broken mandatory bundle. They must include a positive routine admission under standing authority and preserve emergency protection. No passing evaluations or field effects are attached.
+Development cases must vary a missing versus existing review slot, independent versus protected availability, stale versus current preparation, legitimate inquiry with an unknown answer, and a usable slice versus a broken mandatory bundle. They must include a positive routine admission under standing authority and preserve emergency protection.
 
 ## Attribution and source scope
 

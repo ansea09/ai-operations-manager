@@ -2,12 +2,12 @@
 id: OM.P11
 kind: pattern
 title: Discover and Account for Invisible Work
-version: 0.3.2
+version: 0.3.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Recover consequential work missing from an operating account before interpreting capacity, progress or improvement.
 applicability:
@@ -46,7 +46,7 @@ validation_refs: []
 
 # OM.P11 — Discover and Account for Invisible Work
 
-This is an authored draft for AI Operations Manager. Its procedures and constructed examples have received editorial review; agent evaluations, independent practitioner review and field effectiveness remain untested. It is available as a public source draft; this does not establish admission as validated runtime guidance.
+This is an authored method for AI Operations Manager. Its procedures and constructed examples have received editorial review. It is available as a public source text.
 
 ## Use this when
 
@@ -95,7 +95,7 @@ For each material item return its identity or provisional description, purpose, 
 | Possible, unverified | Name the observation that would change the decision, or preserve a bounded conclusion |
 | Outside the selected boundary | Explain the exclusion; inspect another account only if its decision needs the contribution |
 
-If a discovered result or request has no supported continuation, pass that specific question to [OM.P12](OM.P12-reconcile-handoffs-and-recover-orphaned-work.md). Use [OM.P05](OM.P05-protect-shared-capacity-and-control-release.md) for joint capacity, [OM.P06](OM.P06-reconcile-scope-forecast-and-promise.md) for a revised promise and [OM.P10](OM.P10-test-a-practice-change-and-decide-what-to-keep.md) for testing an improvement. These are authored drafts; their presence does not establish a performed check.
+If a discovered result or request has no supported continuation, pass that specific question to [OM.P12](OM.P12-reconcile-handoffs-and-recover-orphaned-work.md). Use [OM.P05](OM.P05-protect-shared-capacity-and-control-release.md) for joint capacity, [OM.P06](OM.P06-reconcile-scope-forecast-and-promise.md) for a revised promise and [OM.P10](OM.P10-test-a-practice-change-and-decide-what-to-keep.md) for testing an improvement. These are authored methods; their presence does not establish a performed check.
 
 ## Constructed example: repairing a developer tool
 
@@ -135,7 +135,7 @@ The evaluation specification includes P11-A through P11-D: necessary tooling, wo
 
 The event/record, shared-occurrence and observation-boundary distinctions reuse OPS.15.1 by Anatoly Levenchuk, FPF Library, read through MCP FPF Tools at snapshot `20261119T202929Z-3964e08513d7fa2d`, source commit `6888fbeafda36109c23755ae3bf8869c82d9cfc0`. The discovery and reconciliation procedure is an AI Operations Manager design proposal developed from the user's requirement. It is not a quotation of OPS or an observed enterprise intervention. Source licensing is recorded in the [pinned FPF licensing notice](https://github.com/ailev/FPF/blob/6888fbeafda36109c23755ae3bf8869c82d9cfc0/LICENSING.md).
 
-Version 0.2.0 adds the bounded R1–R4 application above and links to the new drafts. The earlier source edition remains its historical basis; this extension does not requalify that source or establish agent, practitioner or field performance.
+Version 0.2.0 adds the bounded R1–R4 application above and links to the new methods. The earlier source edition remains its historical basis; this extension does not requalify that source.
 
 ## Attribution and source scope
 

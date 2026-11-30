@@ -2,13 +2,13 @@
 id: OM.P05
 kind: pattern
 title: Protect Shared Capacity and Control Release
-version: 0.2.2
+version: 0.2.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 updated: 2026-11-27
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Construct a feasible use of shared capacity and an explicit release rule while retaining returns, protected service and affected commitments.
 applicability:
@@ -58,7 +58,7 @@ validation_refs: []
 
 # OM.P05 — Protect Shared Capacity and Control Release
 
-This is an authored draft for AI Operations Manager. Examples are constructed. A feasible example and editorial review do not establish agent performance, independent practitioner validation or field effectiveness. It is available as a public source draft; this does not establish admission as validated runtime guidance.
+This is an authored method for AI Operations Manager. Examples are constructed. It is available as a public source text.
 
 ## Use this when
 
@@ -188,11 +188,11 @@ Stop at the feasible continuation, established impossibility or exact remaining 
 
 Reopen affected operations and shared-resource neighbours when a duration basis, ready time, return, capability, calendar, interruption rule, mix, batch arrangement or acceptance event changes. Preserve useful unaffected results. Observe the original waiting population as well as internal flow, so an apparent improvement is not merely a moved boundary.
 
-## Grounds and evaluation limits
+## Grounds and checks
 
-OPS.10.2, by Anatoly Levenchuk, was fully read through MCP FPF Tools in source research at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. This draft reuses its qualified scheduling result. The selected book sections support the control and batching distinctions; the calculations and software/service examples here are authored adaptations, not reported field outcomes. FPF attribution follows its [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
+OPS.10.2, by Anatoly Levenchuk, was fully read through MCP FPF Tools in source research at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. This method reuses its qualified scheduling result. The selected book sections support the control and batching distinctions; the calculations and software/service examples here are authored adaptations, not reported field outcomes. FPF attribution follows its [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
 
-Proposed development cases must vary operation order, calendar continuity, permit/return events and production-versus-transfer batching. No passing agent evaluation or effective operating WIP limit is claimed.
+Development cases must vary operation order, calendar continuity, permit/return events and production-versus-transfer batching.
 
 Version 0.2.0 (26 November 2026) adds explicit buffer operating fields, a replay separating ready-input protection from acceptance risk, future resource visits and a qualified comparison of recovery routes. The [public bibliography](../../bibliography.md) identifies the sources and rejected universal claims, including the retained Roser, Factory Physics and TameFlow contributions. New development branches must vary buffer eligibility, shared margin, missing access, donor interruption and independent qualified provision. The authored examples do not establish that swarming, a particular buffer size or portfolio reallocation is effective in an enterprise.
 

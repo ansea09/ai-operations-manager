@@ -2,12 +2,12 @@
 id: OM.P02
 kind: pattern
 title: Qualify the Evidence
-version: 0.1.2
+version: 0.1.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Establish what an operating record, account or calculation supports for the receiving question, and return a usable conclusion, bound or precise evidence gap.
 applicability:
@@ -49,7 +49,7 @@ validation_refs: []
 
 Use this method when an operating owner, analyst or reviewing agent needs to know what the available evidence actually establishes. The result is a supported statement for a defined question, with any material limit and the next necessary contribution. A new data collection exercise is optional: an adequate existing record, a useful bound or an explicit unresolved conclusion can finish the inquiry.
 
-This is an authored draft. Its examples illustrate reasoning and calculation; they do not establish agent reliability or field effectiveness. The method does not authorize changing source records, accepting a product or making a service commitment.
+This is an authored method. Its examples illustrate reasoning and calculation. The method does not authorize changing source records, accepting a product or making a service commitment.
 
 ## Establish the claim before collecting more records
 
@@ -134,11 +134,11 @@ Reconciling sources, interviewing participants and instrumenting missing events 
 
 Reopen affected conclusions when the unit, population, completion rule, configuration, observation procedure, source coverage, clock or relevant period changes. A repaired export does not prove that the operating process changed. A newly established failure does not wait for a full data cleanup before an already required protective response.
 
-## Grounds and evaluation limits
+## Grounds and checks
 
 OPS.15.1 by Anatoly Levenchuk was read in full through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. It supplies the event, interval, population and observation-window constructions; see the pinned source and its [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The broader source-qualification procedure and local work product are authored applications for this corpus.
 
-Vacanti's chapters 2-5 and 16 and Vacanti/Seele's chapters 1-2 and 10 supply flow definitions, timestamp practices and the need to preserve measurement boundaries. The [public bibliography](../../bibliography.md#seven-book-sources) identifies the source editions and their differences. Their advice to reset downstream dates is qualified here through derived episodes and preserved evidence; it is not adopted as permission to erase raw history. The examples are constructed. Development checks cover recording delay, another candidate, unknown coverage, missing starts, open intervals, returns, cancellation and changed counting units. Arithmetic or editorial checks are not independent agent evaluation or field validation.
+Vacanti's chapters 2-5 and 16 and Vacanti/Seele's chapters 1-2 and 10 supply flow definitions, timestamp practices and the need to preserve measurement boundaries. The [public bibliography](../../bibliography.md#seven-book-sources) identifies the source editions and their differences. Their advice to reset downstream dates is qualified here through derived episodes and preserved evidence; it is not adopted as permission to erase raw history. The examples are constructed. Development checks cover recording delay, another candidate, unknown coverage, missing starts, open intervals, returns, cancellation and changed counting units.
 
 ## Attribution and source scope
 

@@ -2,12 +2,12 @@
 id: OM.P09
 kind: pattern
 title: Compare Service and Fallback Options
-version: 0.1.2
+version: 0.1.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Compare feasible service alternatives over one relevant period, including shared resources, commitments, changed payments and fallback conditions.
 applicability:
@@ -39,7 +39,7 @@ validation_refs: []
 
 # OM.P09 — Compare Service and Fallback Options
 
-This authored draft supports a bounded operating choice. It has not established agent performance, independent practitioner validation or field effectiveness and has not been admitted as validated runtime guidance. It is available as a public source draft.
+This authored method supports a bounded operating choice. It is available as a public source text.
 
 ## Use this when
 
@@ -103,7 +103,7 @@ Suppose 1,000 is available on day 1 after current obligations have been funded, 
 
 ## Checks and grounds
 
-Evaluate the common-period comparison, shared-resource and commitment constraints, expense steps, avoidability and early funding separately. The example arithmetic can be checked; it cannot validate agent use, independent practitioner use or operating benefit.
+Evaluate the common-period comparison, shared-resource and commitment constraints, expense steps, avoidability and early funding separately. The example arithmetic can be checked under its stated assumptions; it does not establish an operating benefit in an enterprise.
 
 OPS.14 by Anatoly Levenchuk, FPF Library, was read in full through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. It supplies the bounded alternatives, quantity distinctions, incremental account, horizon and funding conditions. See the pinned source above and [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The procedure and example are an authored operating application; they do not replace specialist finance, accounting or investment appraisal.
 

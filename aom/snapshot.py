@@ -3,7 +3,8 @@
 This module checks package consistency, not an author's admission decision.
 It neither imports source adapters nor grants permission for public release.
 Supported envelopes include synthetic I1, internal English drafts and licensed
-public source previews. A source preview is not a hosted-service admission.
+public libraries, including archived public previews. Editorial publication is
+separate from method validation and hosted-service admission.
 """
 from __future__ import annotations
 from contextlib import closing
@@ -21,7 +22,9 @@ AUTHORED_SELECTION_VERSION = "aom-internal-selection-v1"
 AUTHORED_SNAPSHOT_VERSION = "aom-snapshot-v2"
 PUBLIC_SELECTION_VERSION = "aom-public-selection-v1"
 PUBLIC_SNAPSHOT_VERSION = "aom-snapshot-v3"
-PUBLIC_SCOPE = "authored_public_preview_v1"
+PUBLIC_SCOPE = "authored_public_library_v1"
+LEGACY_PUBLIC_SCOPE = "authored_public_preview_v1"
+PUBLIC_SCOPES = frozenset({PUBLIC_SCOPE, LEGACY_PUBLIC_SCOPE})
 PUBLIC_LICENSE_PATHS = frozenset({"LICENSE", "LICENSING.md", "THIRD_PARTY_NOTICES.md",
                                 "LICENSES/MIT.txt", "LICENSES/CC-BY-4.0.txt",
                                 "LICENSES/MCP-Python-SDK-MIT.txt",
@@ -30,6 +33,7 @@ SUPPORTED_ENVELOPES = {
     ("synthetic_i1", SELECTION_VERSION): SNAPSHOT_VERSION,
     ("authored_internal_v1", AUTHORED_SELECTION_VERSION): AUTHORED_SNAPSHOT_VERSION,
     (PUBLIC_SCOPE, PUBLIC_SELECTION_VERSION): PUBLIC_SNAPSHOT_VERSION,
+    (LEGACY_PUBLIC_SCOPE, PUBLIC_SELECTION_VERSION): PUBLIC_SNAPSHOT_VERSION,
 }
 HASH = re.compile(r"[0-9a-f]{64}\Z")
 KINDS = {"model", "pattern", "guide", "tradeoff", "case"}
@@ -102,7 +106,7 @@ def _publication(row):
 
 def _metadata(row, publication_ids, scope="synthetic_i1"):
     """Validate the delivery shape, without any source-profile authoring gate."""
-    fields = METADATA_FIELDS | ({"license", "author"} if scope == PUBLIC_SCOPE else set())
+    fields = METADATA_FIELDS | ({"license", "author"} if scope in PUBLIC_SCOPES else set())
     if not isinstance(row, dict) or set(row) != fields:
         _fail("Unit metadata shape is invalid.")
     if not valid_identifier(row["id"]):
@@ -111,11 +115,12 @@ def _metadata(row, publication_ids, scope="synthetic_i1"):
         _fail("Unknown content kind or publication.")
     if row["language"] != "en":
         _fail("Supported snapshots contain English material only.")
-    if scope == PUBLIC_SCOPE:
-        if (row["distribution"] != "public" or row["editorial_status"] != "draft"
+    if scope in PUBLIC_SCOPES:
+        editorial_status = "published" if scope == PUBLIC_SCOPE else "draft"
+        if (row["distribution"] != "public" or row["editorial_status"] != editorial_status
                 or row["validation_refs"] != [] or row["license"] != "CC-BY-4.0"
                 or row["author"] != "Anna Lubenchenko"):
-            _fail("Public source previews require attributed CC BY 4.0 drafts without validation claims.")
+            _fail(f"This public profile requires attributed CC BY 4.0 {editorial_status} material without validation claims.")
     elif row["distribution"] != "internal_only" or row["editorial_status"] not in {"draft", "reviewed"}:
         _fail("This snapshot profile accepts internal material only.")
     for field in ("source_refs", "validation_refs"):
@@ -160,7 +165,7 @@ def _license_files(rows):
             _fail("Public source license reference is invalid or duplicated.")
         paths.add(row["path"])
     if paths != PUBLIC_LICENSE_PATHS:
-        _fail("Public source previews require the complete software/content licensing pair and attribution files.")
+        _fail("Public libraries require the complete software/content licensing pair and attribution files.")
 
 
 def _unavailable_entries(rows, included_ids):
@@ -229,9 +234,9 @@ def _verify_manifest(snapshot_dir):
     if not isinstance(identity, dict):
         _fail("Snapshot identity shape is unsupported.", "unavailable")
     envelope = (identity.get("scope"), identity.get("schema_version"))
-    if envelope[0] in {"authored_internal_v1", PUBLIC_SCOPE}:
+    if envelope[0] == "authored_internal_v1" or envelope[0] in PUBLIC_SCOPES:
         identity_fields.add("unavailable_entries")
-    if envelope[0] == PUBLIC_SCOPE:
+    if envelope[0] in PUBLIC_SCOPES:
         identity_fields.add("license_files")
     if set(identity) != identity_fields or SUPPORTED_ENVELOPES.get(envelope) != manifest["format_version"]:
         _fail("Snapshot format, content scope or schema is unsupported.", "unavailable")
@@ -242,7 +247,7 @@ def _verify_manifest(snapshot_dir):
         _fail("Snapshot directory and identity disagree.", "unavailable")
     if identity["canonicalization_rule"] != "aom-content-json-v1" or identity["index_rules_version"] != "sqlite-fts5-unicode61-v1" or identity["delivery_rules_version"] != "aom-exact-codepoints-v1":
         _fail("Snapshot rule versions are unsupported.", "unavailable")
-    if envelope[0] == PUBLIC_SCOPE:
+    if envelope[0] in PUBLIC_SCOPES:
         _license_files(identity["license_files"])
         if identity["license_files"] != sorted(identity["license_files"], key=lambda row: row["path"]):
             _fail("Public source license references are not canonical.", "unavailable")

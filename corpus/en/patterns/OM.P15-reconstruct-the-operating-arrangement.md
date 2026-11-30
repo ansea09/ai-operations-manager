@@ -2,12 +2,12 @@
 id: OM.P15
 kind: pattern
 title: Reconstruct the Operating Arrangement
-version: 0.3.2
+version: 0.3.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Recover the transformations, receiving conditions and shared provision needed to explain a bounded operating result or compare a change.
 applicability:
@@ -45,7 +45,7 @@ validation_refs: []
 
 # OM.P15 — Reconstruct the Operating Arrangement
 
-This authored draft supplies a way to build a bounded account of work. Its description and constructed examples do not establish field effectiveness, agent performance or admission as validated runtime guidance. It is available as a public source draft.
+This authored method supplies a way to build a bounded account of work. It is available as a public source text.
 
 ## Use this when
 
@@ -126,7 +126,7 @@ Reopen the affected account after a changed receiving condition, route, resource
 
 OPS.11.1 by Anatoly Levenchuk, FPF Library, supplies receiving-result construction, route/resource distinctions, shared-participant reconciliation, sufficient detail and conditional comparison. A.3.2.DE supplies the description-use discipline: expose operations, inputs, reasons and stops needed by the receiver. Their complete bodies were read through MCP FPF Tools in snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`; pinned sources appear above. See the [source licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
 
-The reconstruction procedure and example are an authored application, not a claim to implement all OPS.11.1 dependencies. The private design input identifies a source family, not verified operating evidence for a public case. Evaluation scenarios must test reconstruction from raw accounts, shared resources, legitimate compact reuse and a materially changed receiving condition. They are planned tests, not passing results.
+The reconstruction procedure and example are an authored application, not a claim to implement all OPS.11.1 dependencies. The private design input identifies a source family, not verified operating evidence for a public case. Evaluation scenarios must test reconstruction from raw accounts, shared resources, legitimate compact reuse and a materially changed receiving condition.
 
 ## Attribution and source scope
 

@@ -2,12 +2,12 @@
 id: OM.P06
 kind: pattern
 title: Reconcile Scope, Forecast and Promise
-version: 0.2.2
+version: 0.2.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Produce a reproducible forecast or bounded scenario for the required result and connect it to an authorized service decision.
 applicability:
@@ -47,7 +47,7 @@ validation_refs: []
 
 # OM.P06 — Reconcile Scope, Forecast and Promise
 
-This is an authored draft for AI Operations Manager. The example is synthetic and checks the calculation, not the accuracy of a real service forecast. Editorial review does not establish agent performance, independent practitioner validation or field effectiveness. It is available as a public source draft; this does not establish admission as validated runtime guidance.
+This is an authored method for AI Operations Manager. The example is synthetic and checks the calculation, not the accuracy of a real service forecast. It is available as a public source text.
 
 ## Use this when
 
@@ -146,7 +146,7 @@ To check these examples without a separate fixture set, retain the supplied even
 - Apply the actual future calendar before interpreting the result. The closed weekend produces zero under the supplied calendar; the open-weekday variant and the two block examples test how changing the sampler changes the conditional calculation.
 - Replace one known zero day with unknown observation coverage. The former four-value input is then unsupported; silently removing that day or calling it zero must not pass the evidence check.
 
-These checks establish arithmetic and consistency with the supplied assumptions only. They do not establish agent performance, independent forecast calibration or field effectiveness. Those claims require their own evidence.
+These checks establish arithmetic and consistency with the supplied assumptions only. They do not establish independent forecast calibration.
 
 ## Backtest limitation, costs and reopening
 
@@ -156,11 +156,11 @@ Data repair, repeated forecasts and reviews consume the same capacity used for d
 
 Reopen when the required bundle, accepted-result unit, remaining scope, readiness, calendar, staffing/access, work mix, return policy, priority or observed prediction behavior changes. Retain the original forecast and promise so later evaluation can reconstruct what was known and agreed. Uncertainty does not forbid a useful bounded commitment, but its governing terms and authority must establish how that uncertainty is handled.
 
-## Grounds and evaluation limits
+## Grounds and checks
 
-OPS.13, by Anatoly Levenchuk, was read in full through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. Its service and authority conditions remain distinct from the selected Vacanti/Seele forecasting contribution. The event-normalization, exact example and backtest procedure are authored applications; no book case is claimed as independent validation of this draft. FPF attribution follows its [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
+OPS.13, by Anatoly Levenchuk, was read in full through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. Its service and authority conditions remain distinct from the selected Vacanti/Seele forecasting contribution. The event-normalization, exact example and backtest procedure are authored applications. FPF attribution follows its [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
 
-Proposed development cases must vary zero versus unknown coverage, a future calendar/regime, aggregate count versus a mandatory bundle, and authority to revise a promise. None has a passing evaluation result attached here.
+Development cases must vary zero versus unknown coverage, a future calendar/regime, aggregate count versus a mandatory bundle, and authority to revise a promise.
 
 ## Attribution and source scope
 

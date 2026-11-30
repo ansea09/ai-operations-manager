@@ -2,12 +2,12 @@
 id: OM.M09
 kind: model
 title: Method-to-Use Drift
-version: 0.1.1
+version: 0.1.2
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Explain and discriminate a consequential mismatch between a supplied way of working and its actual use before changing the product, method or feedback arrangement.
 applicability:
@@ -34,7 +34,7 @@ validation_refs: []
 
 # OM.M09 — Method-to-Use Drift
 
-This is an authored causal-model draft. Its mechanism is a hypothesis to test in a bounded operation, not a demonstrated cause in a named enterprise. The constructed examples support inspection of the explanation; they do not establish field effectiveness or agent reliability.
+This is an authored causal model. Its mechanism is a hypothesis to test in a bounded operation, not a demonstrated cause in a named enterprise. The constructed examples support inspection of the explanation.
 
 ## Question and boundary
 
@@ -92,11 +92,11 @@ Return **product/version and receiving use → supported discrepancy or supporte
 
 Stop when the supported account answers the receiving decision. Do not require observation of every user before making a bounded repair. Reopen affected claims after a changed product, receiving configuration, allowed variant, support arrangement or material new failure.
 
-## Grounds and planned checks
+## Grounds and checks
 
 OPS.11.1 supplies the connection from receiving result to required work, inputs, shared resources and model boundaries. OPS.20 separates access, receiving enactment and retained practice; A.3.2.DE explains how descriptions must expose the operations needed for a named use. These contributions were read through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, source commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. The causal chain and constructed case here are an authored application, not a claim to reproduce those methods in full. Attribution: Anatoly Levenchuk, FPF Library; see the [source licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
 
-Planned evaluation cases M09-A/B/C distinguish unreturned consequential adaptation, supported local variation and changed receiving conditions. They must also preserve unknown effort and the difference between delivery and use. Defining these checks does not mean they have passed.
+Evaluation cases M09-A/B/C distinguish unreturned consequential adaptation, supported local variation and changed receiving conditions. They must also preserve unknown effort and the difference between delivery and use.
 
 ## Attribution and source scope
 

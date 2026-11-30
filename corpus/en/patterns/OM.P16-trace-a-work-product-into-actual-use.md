@@ -2,12 +2,12 @@
 id: OM.P16
 kind: pattern
 title: Trace a Work Product into Actual Use
-version: 0.1.2
+version: 0.1.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Establish how a recipient uses or adapts a supplied work product and what that implies for its fitness, hidden work and feedback arrangement.
 applicability:
@@ -41,7 +41,7 @@ validation_refs: []
 
 # OM.P16 — Trace a Work Product into Actual Use
 
-This authored draft describes a bounded inquiry into receiving use. Its examples are constructed; field effectiveness, agent performance and independent practitioner validation remain untested. It is available as a public source draft; this does not establish admission as validated runtime guidance.
+This authored method describes a bounded inquiry into receiving use. Its examples are constructed. It is available as a public source text.
 
 ## Use this when
 
@@ -102,7 +102,7 @@ Reopen the affected finding after a new product edition, receiving configuration
 
 OPS.11.1 by Anatoly Levenchuk, FPF Library, supplies the receiving-result and consequential-connection basis. OPS.20 supplies distinctions between a carrier, receiving work, support conditions and stronger population or retention claims. Both were read in full through MCP FPF Tools in snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`; see pinned sources above and the [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
 
-The inquiry and feedback procedure is an authored domain application. The private design input is not a field validation or permission to distribute transcripts. Evaluation should distinguish receiving use from delivery, defective drift from controlled adaptation, worthwhile field inquiry from unnecessary repetition, and collection volume from available feedback-processing capacity. These checks are proposed, not executed agent evaluations.
+The inquiry and feedback procedure is an authored domain application. The private design input is not permission to distribute transcripts. Evaluation should distinguish receiving use from delivery, defective drift from controlled adaptation, worthwhile field inquiry from unnecessary repetition, and collection volume from available feedback-processing capacity.
 
 ## Attribution and source scope
 

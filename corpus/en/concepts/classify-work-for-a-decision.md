@@ -2,12 +2,12 @@
 id: OM.G02
 kind: guide
 title: Classify Work for a Decision
-version: 0.2.1
+version: 0.2.2
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-editorial_status: draft
+editorial_status: published
 distribution: public
 intended_use: Choose only the work distinctions needed for routing, priority, resource allocation or forecasting.
 applicability:
@@ -70,7 +70,7 @@ The same ten hours outside an initial plan can have different continuations. A r
 
 ## Return and check
 
-Return the decision, selected class meanings, examples, actions they change, unresolved cases and the condition for revision. A small table can suffice. Recheck when the route, capabilities, commitments, counting policy or receiving use changes. This authored draft and its examples are not a validated classification for a particular enterprise.
+Return the decision, selected class meanings, examples, actions they change, unresolved cases and the condition for revision. A small table can suffice. Recheck when the route, capabilities, commitments, counting policy or receiving use changes.
 
 Version 0.2.0 adds origins of unplanned work only where they change the receiving decision. The distinctions and examples are authored design input; they do not establish occurrence frequencies or a capacity reserve.
 

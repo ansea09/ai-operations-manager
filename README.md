@@ -1,26 +1,26 @@
 # AI Operations Manager
 
-**Version 0.5.1 — deployment preview.** An open, read-only library of operations management methods, with an English corpus, a small HTML reader and Model Context Protocol (MCP) access. It helps a person or an MCP client inspect explanations, assumptions, examples and source references. Normal library operations use no LLM, model API key or enterprise connector.
+**Version 0.6.0.** An open, read-only library of operations management methods, with an English corpus, a small HTML reader and Model Context Protocol (MCP) access. It helps a person or an MCP client inspect explanations, assumptions, examples and source references. Normal library operations use no LLM, model API key or enterprise connector.
 
-The selected corpus contains **34 draft units and 8 planned units**. Planned units are explicitly unavailable; the software does not invent their missing bodies. The authored methods and constructed examples are material for inspection and development. This preview makes no claim of v1 acceptance, successful LLM evaluation or validated management outcomes, and the hosted instance remains a preview. Read it at [the public library](https://operationsmanagement.tools/) or use [the MCP connection instructions](https://operationsmanagement.tools/connect). The source and deployment configurations are available in [the public repository](https://github.com/ansea09/ai-operations-manager).
+The library contains **34 published units and 8 planned units**. Planned units are explicitly unavailable; the software does not invent their missing bodies. The authored methods explain how to investigate operating situations, assess evidence and prepare the next useful result. Constructed examples illustrate their application. Read it at [the public library](https://operationsmanagement.tools/) or use [the MCP connection instructions](https://operationsmanagement.tools/connect). The source and deployment configurations are available in [the public repository](https://github.com/ansea09/ai-operations-manager).
 
 ## Install and run locally
 
 Clone this repository or extract a reviewed source package, then use that directory as your working directory. Create the virtual environment and store in sibling directories, as shown below, so generated files remain outside the source package. The build requires the store and source directories not to overlap. The recorded environment is Python 3.13.5 on macOS arm64 with SQLite FTS5 and JSON1. HTTP and stdio use MCP Python SDK 1.30.0 and the exact serving pins; compatibility with every Python version or platform has not been established.
 
 ```bash
-python3 -m venv ../aom-preview-venv
-source ../aom-preview-venv/bin/activate
+python3 -m venv ../aom-venv
+source ../aom-venv/bin/activate
 python -m pip install -r requirements-serving.lock
-python -B -m aom build --source-root . --selection selections/public.json --store ../aom-preview-store
+python -B -m aom build --source-root . --selection selections/public.json --store ../aom-store
 ```
 
 The build checks the selected inputs and creates a content-addressed snapshot. Copy its reported snapshot hash into the activation command:
 
 ```bash
-python -B -m aom activate --store ../aom-preview-store --snapshot SNAPSHOT_FROM_BUILD --expected-current none
-python -B -m aom status --store ../aom-preview-store
-python -B -m aom serve --store ../aom-preview-store --port 8080
+python -B -m aom activate --store ../aom-store --snapshot SNAPSHOT_FROM_BUILD --expected-current none
+python -B -m aom status --store ../aom-store
+python -B -m aom serve --store ../aom-store --port 8080
 ```
 
 Replace `SNAPSHOT_FROM_BUILD` with the actual value; the placeholder is not a valid hash. `none` applies only to the first activation. For a later change, supply the current hash reported by `status`. Building a snapshot never activates it automatically.
@@ -30,10 +30,10 @@ Open [the local reader](http://127.0.0.1:8080/). The MCP HTTP endpoint is [http:
 For an MCP client that launches a stdio process, use the package directory as the working directory and the virtual environment's Python executable:
 
 ```bash
-../aom-preview-venv/bin/python -B -m aom stdio --store ../aom-preview-store
+../aom-venv/bin/python -B -m aom stdio --store ../aom-store
 ```
 
-Configure the same command and arguments in your client with the package root as its working directory. If the client cannot set that directory, use a launcher script that changes into the extracted package root before executing the command. This source preview is imported from that directory, so absolute interpreter and store paths alone do not replace the working-directory requirement. The library exposes read-only discovery, contents, search, full-text and backlink operations. Administration remains a local CLI action. The HTML reader displays escaped canonical Markdown; it does not execute embedded HTML.
+Configure the same command and arguments in your client with the package root as its working directory. If the client cannot set that directory, use a launcher script that changes into the extracted package root before executing the command. The source package is imported from that directory, so absolute interpreter and store paths alone do not replace the working-directory requirement. The library exposes read-only discovery, contents, search, full-text and backlink operations. Administration remains a local CLI action. The HTML reader displays escaped canonical Markdown; it does not execute embedded HTML.
 
 ## Connect and use the server
 
@@ -57,7 +57,7 @@ For a software situation, the [entry guide in G04](corpus/en/overview/compose-pa
 
 Follow the [deployment guide](docs/deployment.md) for the selected managed Render service; a Linux VPS is documented as a portability fallback. Both use one English library: a website for people, `/connect` for connection information, `/mcp` for Streamable HTTP clients, `/status` for the source edition and `/healthz` for readiness. This arrangement takes the public reading model of [fpf.tools](https://fpf.tools/connect) as a reference; AI Operations Manager is an independent project.
 
-The explicit public profile admits only licensed public-preview snapshots on every reading request. It checks the configured HTTPS authority and browser Origin, limits request size, slow body receipt, concurrent work and aggregate request rate, and exposes no administrative HTTP commands. It does not require OAuth or an API key because all served material is public. Infrastructure administration still requires the operator's normal credentials.
+The explicit public profile admits only licensed public-library snapshots on every reading request. It checks the configured HTTPS authority and browser Origin, limits request size, slow body receipt, concurrent work and aggregate request rate, and exposes no administrative HTTP commands. It does not require OAuth or an API key because all served material is public. Infrastructure administration still requires the operator's normal credentials.
 
 The Render Blueprint selects Oregon, sets `AOM_PUBLIC_ORIGIN=https://operationsmanagement.tools` and derives the alias in `AOM_RENDER_ORIGIN` from the service's assigned `RENDER_EXTERNAL_URL`. It also allows the exact `www` hostname for provider health checks, keeps the Render subdomain enabled and sets the persistent store and ingress bind. For manual hosting, configure `AOM_PUBLIC_ORIGIN`, optional comma-separated exact HTTPS aliases in `AOM_ADDITIONAL_ORIGINS`, an absolute `AOM_STORE` outside the checkout, and the ingress bind described in the guide; then run `python -B scripts/start_public.py`. Startup prepares the bundled public edition. A changed active edition requires `AOM_EXPECTED_CURRENT`; restarting never erases a withdrawal or silently replaces another edition. The service uses one process and a persistent store. Do not place an existing local/internal instance behind a public proxy.
 
@@ -67,11 +67,11 @@ Read the [privacy boundary](docs/privacy.md) before sending queries. Client appl
 
 [package-manifest.json](package-manifest.json) records the files, SHA-256 digests, licenses and `content_id` of the source package. A built snapshot has its own identity, which accompanies library responses. These identities serve different purposes: the package identifies the delivered sources, while the snapshot identifies the selected reading edition.
 
-Read the [bibliography](corpus/bibliography.md) alongside each unit's source references. It distinguishes authored explanations from the source works on which they draw. The package contains the selected corpus and its notices, not the private library, book copies, client records or internal evaluation answers. Draft status is preserved independently of permission to distribute the source package.
+Read the [bibliography](corpus/bibliography.md) alongside each unit's source references. It distinguishes authored explanations from the source works on which they draw. The package contains the selected corpus and its notices, not the private library, book copies, client records or internal evaluation answers.
 
 Keep the exact source archive and manifest when you need to reproduce this edition. Rebuild and activate from those sources using the commands above. The local `rollback` command can reactivate a previously activated snapshot when you supply the current hash as `--expected-current` and the earlier hash as `--snapshot`. It checks the target and its current operating disposition.
 
-The older `pack-release`, `verify-release` and `restore-release` commands concern internal recovery bundles. `pack-release` rejects public-preview snapshots because that bundle format does not carry the public package's licensing and attribution material. Use the source archive and checked-in selection to rebuild this preview.
+The older `pack-release`, `verify-release` and `restore-release` commands concern internal recovery bundles. `pack-release` rejects public-library snapshots because that bundle format does not carry the public package's licensing and attribution material. Use the source archive and checked-in selection to rebuild this library edition.
 
 ## Check a change
 
