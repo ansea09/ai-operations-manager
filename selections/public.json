@@ -35,14 +35,14 @@
       "id": "AOM.Library",
       "language": "en",
       "title": "AI Operations Manager",
-      "version": "0.9.1"
+      "version": "0.9.2"
     }
   ],
   "scope": "authored_public_library_v1",
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.9.1-software-conditions"
+      "revision": "aom-0.9.2-software-decisions"
     }
   ],
   "unavailable_entries": [
@@ -594,7 +594,7 @@
       "path": "corpus/bibliography.md"
     },
     {
-      "expected_body_sha256": "be3f22f043d2738e290f2aa330819e80a88cea5d07d9930919753bb72401085e",
+      "expected_body_sha256": "d732106aba643b17535d2851f31a1a9bf6eb6949397c80f76497d0f79f04b956",
       "metadata": {
         "applicability": "A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.\nThe case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.",
         "author": "Anna Lubenchenko",
@@ -636,7 +636,7 @@
           "software-operations",
           "library-use"
         ],
-        "unit_version": "0.2.0",
+        "unit_version": "0.2.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-operations.md"
