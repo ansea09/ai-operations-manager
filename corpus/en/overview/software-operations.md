@@ -2,7 +2,7 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.2.1
+version: 0.2.2
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -56,6 +56,15 @@ Before calling work blocked, identify the action or decision that depends on the
 In team decisions and customer updates, keep a proposed relationship conditional until there is evidence that the person authorised to settle it has done so. Here, “As agreed, the pilot will include both” would turn a sketch into a promise. Give the pilot lead the proof and ask, “Would you accept the timetable on its own for the pilot, or do you need to review it with the map?” Read the proposed customer message on its own. Even a question can imply a choice the customer has yet to make. Leave each live option open in the actual wording. If the lead has already confirmed joint acceptance in the pilot brief, cite that decision and say directly that both items are required for pilot acceptance.
 
 Carry the open decision into the work product and its completion criteria. If two rules can apply in the same situation, a separate example for each rule leaves the overlap unresolved. Ask the authorised person what happens to the existing behaviour when the proposed rule applies: is it kept as well, replaced, or governed by a different condition? Record the answer and its source against that shared situation. Until settled, mark that row open in both the acceptance record and the message to the recipient. Ask only about relationships that could change this decision.
+
+<a id="OM.G09:handoff-within-scope"></a>
+## When can this request go to the team?
+
+A request can describe several workflows to explain where one change belongs. Start with the behaviour requested, who will use it, and what the receiving team needs to do next. Ask for a concrete example if the team still lacks an in-scope fact. For each other question, ask yourself: if it stays unanswered, what exactly can the recipient no longer do on this request, and what evidence establishes that dependency? A mention of a neighbouring workflow establishes context. It does not assign the team work on it.
+
+Once the recipient can act on the agreed scope, hand over the example and the evidence they need. Leave adjacent questions out of the handoff criteria. If a follow-up is useful, label it optional and keep it separate in both the message to the requester and the team's work product. There is no need to obtain a decision to exclude work the requester never included. If someone later requests a wider change, capture who authorised it and revisit the affected decision.
+
+**Constructed example.** A station asks for larger departure times on its printed timetable and mentions that travellers also consult a stop map. Once the station lead has identified the hard-to-read line and the reading distance, the designer can take the example and prepare a proof. Asking the lead whether the map should also be redesigned would add a decision the designer does not need. The answer changes if a signed print specification requires a shared type size on the timetable and map. In that case the print owner must provide the map's minimum type size before the designer can select the final size. The designer can still measure the available space while waiting.
 
 <a id="OM.G09:choose-the-method"></a>
 ## Choose the method by the decision due now

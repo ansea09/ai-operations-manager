@@ -22,7 +22,7 @@ from aom.profiles import selection_identity
 from aom.snapshot import PUBLIC_SCOPE, PUBLIC_SCOPES, PUBLIC_SELECTION_VERSION, PUBLIC_LICENSE_PATHS, _relative_file, _json
 
 PUBLICATION = {'id':'AOM.Library','title':'AI Operations Manager',
-               'version':'0.9.2','language':'en'}
+               'version':'0.9.3','language':'en'}
 
 
 def parse_metadata(raw):
