@@ -22,10 +22,11 @@ import threading
 from . import __version__
 from .admission import serving_policy
 from .common import AOMError, canonical_bytes, sha256_bytes
-from .constraints import IDENTIFIER, SECTION_IDENTIFIER, valid_topic
+from .constraints import (IDENTIFIER, SECTION_IDENTIFIER, valid_topic, QUERY_LIMIT,
+                          TOKEN_LIMIT, QUERY_INPUT_LIMIT, query_limit_details)
 from .snapshot import PUBLIC_SCOPE, PUBLIC_SCOPES, read_unit, verify_index, verify_snapshot
-from .search import make_snippet, search_terms
-from .discovery import recovery_needed, search_recovery
+from .search import make_snippet, search_phrase_query, search_terms
+from .discovery import recovery_needed, search_recovery, profile_filter_context
 from .store import active_snapshot, cursor_secret
 from .navigation import (parse_sections, select_text, source_range, citation,
                          source_locator, matching_section, external_url, prose_start)
@@ -36,13 +37,11 @@ TOOLS = {"get_corpus_status", "list_publications", "get_table_of_contents",
 KINDS = {"model", "pattern", "guide", "tradeoff", "case"}
 PAGE_LIMIT = 1000
 READ_LIMIT = 1_000_000
-QUERY_LIMIT = 512
-TOKEN_LIMIT = 32
 CURSOR_LIMIT = 4096
 HANDLE_LIMIT = 2
 # Change this value when result ordering, filtering, or continuation semantics
 # change. Content identity alone cannot bind a cursor to serving-code behavior.
-CURSOR_RULES_VERSION = "aom-read-order-and-cursor-v4"
+CURSOR_RULES_VERSION = "aom-read-order-and-cursor-v5"
 PARAMETERS = {
     "get_corpus_status": (set(), set()),
     "list_publications": ({"cursor", "limit", "expected_snapshot"}, set()),
@@ -97,10 +96,8 @@ def _check_request(request):
         elif name == "expected_snapshot" and len(value) > 128:
             _invalid()
         elif name == "query":
-            if len(value) > QUERY_LIMIT or not value.strip():
-                _invalid("Search query is empty or exceeds the documented application bound.")
-            if len(re.findall(r"[^\W_]+", value)) > TOKEN_LIMIT:
-                _invalid("Search query has too many terms.")
+            if len(value) > QUERY_INPUT_LIMIT or not value.strip():
+                _invalid("Search query must contain text and at most 4096 characters. Search execution accepts at most 512 characters and 32 terms.")
         if isinstance(value, str):
             try:
                 value.encode("utf-8")
@@ -256,6 +253,17 @@ class Library:
             if args.get("expected_snapshot", snapshot) != snapshot:
                 raise AOMError("snapshot_mismatch", "The requested snapshot is not active.")
             position = self._position(tool, args, snapshot)
+            if tool == "search" and (details := query_limit_details(args["query"])):
+                sections = self._discovery_sections(directory, handle)
+                error = {"code": "invalid_argument",
+                         "message": "Search was not executed. Use at most 512 characters and 32 terms; choose an offered shorter query or a question route.",
+                         "details": details,
+                         "recovery": search_recovery(args, snapshot, empty=True,
+                                                     available_sections=sections, rejected=True)}
+                context = profile_filter_context(args, snapshot, available_sections=sections, rejected=True)
+                if context:
+                    error["filter_context"] = context
+                return {"tool": tool, "status": "error", "snapshot": snapshot, "error": error}
             data = self._dispatch(tool, args, snapshot, directory, handle, position)
             return {"tool": tool, "status": "ok", "snapshot": snapshot, "data": deepcopy(data)}
         except AOMError as exc:
@@ -476,8 +484,10 @@ class Library:
     def _search(self, directory, units, args, snapshot, position, handle, catalogue):
         query = args["query"]
         values = []
-        terms = search_terms(query)
-        title_values = []
+        # Canonical term order also avoids floating-point BM25 summation
+        # differences when the same literal AND request is reordered.
+        terms = sorted(search_terms(query))
+        ranking_values = []
         if query in units:
             select = "SELECT u.id FROM units AS u WHERE u.id = ?"
             values.append(query)
@@ -492,15 +502,23 @@ class Library:
             select = ("SELECT u.id FROM search_index JOIN units AS u ON u.id = search_index.id "
                       "WHERE search_index MATCH ?")
             values.append(expression)
-            # Keep all matching/ranking in SQLite before paging. Title coverage
-            # makes a method about the request outrank incidental body mentions;
-            # BM25 and ID provide relevance and deterministic tie-breaking.
-            title_values = ['title : "' + term + '"' for term in terms]
-            coverage = " + ".join(
-                "CASE WHEN search_index.rowid IN (SELECT rowid FROM search_index "
-                "WHERE search_index MATCH ?) THEN 1 ELSE 0 END" for _ in terms)
-            ordering = (" ORDER BY (" + coverage + ") DESC, "
-                        "bm25(search_index, 0.0, 12.0, 1.0), u.id")
+            # Keep matching/ranking in SQLite before paging. Distinct title
+            # coverage remains strongest. A literal adjacent pair then favors
+            # connected concepts over scattered mentions, with no kind or ID
+            # preference. These extra MATCHes only rank the original AND set.
+            # BM25 and ID retain relevance and deterministic tie-breaking.
+            ranking = []
+            phrase_query = search_phrase_query(terms)
+            for expressions in (['title : "' + term + '"' for term in terms],
+                                [phrase_query] if phrase_query else []):
+                if expressions:
+                    coverage = " + ".join(
+                        "CASE WHEN search_index.rowid IN (SELECT rowid FROM search_index "
+                        "WHERE search_index MATCH ?) THEN 1 ELSE 0 END" for _ in expressions)
+                    ranking.append("(" + coverage + ") DESC")
+                    ranking_values.extend(expressions)
+            ordering = " ORDER BY " + ", ".join(
+                [*ranking, "bm25(search_index, 0.0, 12.0, 1.0)", "u.id"])
         if "kind" in args:
             select += " AND u.kind = ?"
             values.append(args["kind"])
@@ -514,7 +532,7 @@ class Library:
             # SQL may still scan/rank matching rows. Only at most limit + 1 IDs
             # cross into Python, and only this page's bodies become snippets.
             ids = [row[0] for row in connection.execute(
-                select + ordering + " LIMIT ? OFFSET ?", (*values, *title_values, limit + 1, position))]
+                select + ordering + " LIMIT ? OFFSET ?", (*values, *ranking_values, limit + 1, position))]
         finally:
             connection.close()
         if position and not ids:
@@ -536,18 +554,26 @@ class Library:
         cursor = self._cursor("search", args, snapshot, position + limit) if len(ids) > limit else None
         return self._search_result(directory, handle, args, snapshot, results, cursor)
 
+    def _discovery_sections(self, directory, handle):
+        # Verify authored route availability in this admitted immutable edition.
+        sections = set()
+        for uid in ("OM.G04", "OM.G09"):
+            unit = handle.units.get(uid)
+            if unit and unit["publication"] == "AOM.Library":
+                sections.update(section["id"] for section in
+                                parse_sections(self._text(directory, unit), uid))
+        return sections
+
     def _search_result(self, directory, handle, args, snapshot, results, cursor):
         data = {"detail_level": args.get("detail_level", "compact"),
                 "results": results, "next_cursor": cursor}
-        if recovery_needed(args["query"], empty=not results):
-            # A release's entry vocabulary is serving guidance. Route only to
-            # authored sections actually present in this immutable edition.
-            sections = set()
-            for uid in ("OM.G04", "OM.G09"):
-                unit = handle.units.get(uid)
-                if unit and unit["publication"] == "AOM.Library":
-                    sections.update(section["id"] for section in
-                                    parse_sections(self._text(directory, unit), uid))
-            data["recovery"] = search_recovery(args, snapshot, empty=not results,
-                                               available_sections=sections)
+        needs_recovery = recovery_needed(args["query"], empty=not results)
+        if needs_recovery or args.get("topic") == "software-operations":
+            sections = self._discovery_sections(directory, handle)
+            if needs_recovery:
+                data["recovery"] = search_recovery(args, snapshot, empty=not results,
+                                                   available_sections=sections)
+            context = profile_filter_context(args, snapshot, available_sections=sections)
+            if context:
+                data["filter_context"] = context
         return data

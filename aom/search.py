@@ -1,10 +1,11 @@
-"""Literal search terms and bounded excerpts of canonical Markdown bodies.
+"""Literal search terms, phrase ranking and canonical Markdown excerpts.
 
 Snippets are discovery aids, not rewritten methods. Full reads keep their
 canonical bytes, including front matter, independent of this presentation.
 """
 from __future__ import annotations
 
+from itertools import combinations
 import re
 import unicodedata
 
@@ -16,6 +17,19 @@ _FRONT_MATTER = re.compile(r"\A\ufeff?[ \t]*---[ \t]*\r?\n.*?^[ \t]*---[ \t]*(?:
 def search_terms(query):
     """Deduplicate exact literal terms; SQLite retains its own token semantics."""
     return list(dict.fromkeys(term.lower() for term in _WORDS.findall(query)))
+
+
+def search_phrase_query(terms):
+    """Any adjacent literal pair is ranking evidence, never an extra candidate.
+
+    The terms have already been tokenized and deduplicated by search_terms.
+    NEAR(..., 0) recognizes adjacency in either order using SQLite's token
+    semantics. All unordered pairs make the signal invariant to AND-term order.
+    A single MATCH checks the alternatives, bounded by the request's 32 terms
+    (496 pairs), without transferring candidate bodies to Python.
+    """
+    return " OR ".join('NEAR("' + left + '" "' + right + '", 0)'
+                       for left, right in combinations(sorted(terms), 2))
 
 
 def _fold(word):

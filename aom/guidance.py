@@ -24,16 +24,39 @@ EMPTY_SEARCH = (
     'A search hit is a candidate, not a diagnosis. Keep the response snapshot for connected reads.'
 )
 
+PROFILE_FILTER = (
+    'The software-operations topic is a profile locator, not a list of every method applicable to software work. '
+    'Inspect data.filter_context for the available guide route and an optional repeat without that topic; '
+    'the repeat retains the query and other search choices.'
+)
+
+REJECTED_SEARCH = (
+    'The query was rejected before literal search; no search was run. This is not a zero-match result. '
+    'Search accepts at most 512 characters and 32 terms for execution, within a 4096-character input boundary. '
+    'Inspect error.details for the limits and received counts, and error.recovery for pinned optional shorter '
+    'English queries and available question routes. Keep the original question in the client; choose an alternative '
+    'explicitly instead of repeating the same invalid query without filters. If error.filter_context is present, '
+    'its profile notice still applies. No wording choice selects a method or establishes a cause.'
+)
+
 
 def response_guidance(result):
     """Bounded navigation; no caller text or source text is copied into a hint."""
     if result.get('status') == 'ok':
         if result.get('tool') == 'get_corpus_status':
             return BOOTSTRAP
-        if result.get('tool') == 'search' and not result['data']['results']:
-            return EMPTY_SEARCH
+        if result.get('tool') == 'search':
+            hints = []
+            if result['data'].get('filter_context'):
+                hints.append(PROFILE_FILTER)
+            if not result['data']['results']:
+                hints.append(EMPTY_SEARCH)
+            return ' '.join(hints) or None
         return None
     code = result.get('error', {}).get('code')
+    if (result.get('tool') == 'search' and code == 'invalid_argument'
+            and result['error'].get('details', {}).get('reason') == 'query_limit_exceeded'):
+        return REJECTED_SEARCH
     if code == 'snapshot_mismatch':
         return ('The edition changed. Call get_corpus_status, discard the old cursor, '
                 'and restart affected discovery and readings with the returned snapshot. '

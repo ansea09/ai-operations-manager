@@ -1,5 +1,6 @@
 """Search behavior: public discovery tasks and independent constructed texts."""
 from copy import deepcopy
+from itertools import permutations
 import json
 from pathlib import Path
 import shutil
@@ -33,11 +34,18 @@ class SearchRelevanceTests(unittest.TestCase):
             "FIX.ISTANBUL": ("Istanbul operations", "Inspect the service under the agreed conditions."),
             "FIX.TIEA": ("Identical title", "An identical tieword example."),
             "FIX.TIEB": ("Identical title", "An identical tieword example."),
+            "FIX.CONNECTED": ("Inspection manual", "Inspect the harbor amber outcome.\n\n" + "Background context. " * 80),
+            "FIX.SCATTERED": ("Operating notes", ("harbor " + "separate " * 8 + "amber " + "separate " * 8 + "outcome. Further discussion. ") * 20),
+            "FIX.HARBOR": ("Harbor inspection", "Inspect amber; then review the outcome."),
+            "FIX.INCOMPLETE": ("Another manual", "harbor amber"),
+            "FIX.LONG": ("Limit fixture", " ".join("token%02d" % n for n in range(32))),
         }
         for uid, (title, body) in examples.items():
             unit = deepcopy(prototype)
             unit["path"] = "corpus/en/" + uid + ".md"
             unit["metadata"].update(id=uid, title=title, kind="pattern", relations=[])
+            if uid == "FIX.CONNECTED":
+                unit["metadata"].update(kind="guide", topics=["phrase-fixture"])
             (source / unit["path"]).write_text(body)
             selection["units"].append(unit)
         (source / "selection.json").write_text(json.dumps(selection))
@@ -60,6 +68,45 @@ class SearchRelevanceTests(unittest.TestCase):
     def test_more_distinct_title_matches_rank_first(self):
         self.assertEqual(["FIX.BOTH", "FIX.ONE"], self.ids("repair widget"))
 
+    def test_connected_terms_beat_repeated_scattered_mentions_after_title_matches(self):
+        self.assertEqual(["FIX.HARBOR", "FIX.CONNECTED", "FIX.SCATTERED"],
+                         self.ids("harbor amber outcome"))
+        # Phrase evidence must not add a document missing another AND term.
+        self.assertNotIn("FIX.INCOMPLETE", self.ids("harbor amber outcome"))
+
+    def test_and_term_order_case_and_repetition_do_not_change_phrase_ranking(self):
+        expected = self.ids("harbor amber outcome")
+        for terms in permutations(["harbor", "amber", "outcome"]):
+            self.assertEqual(expected, self.ids(" ".join(terms)))
+        self.assertEqual(expected, self.ids("AMBER harbor amber OUTCOME harbor"))
+
+    def test_phrase_ranking_preserves_filters_exact_ids_and_paging(self):
+        self.assertEqual(["FIX.HARBOR", "FIX.SCATTERED"],
+                         self.ids("harbor amber outcome", kind="pattern"))
+        self.assertEqual(["FIX.CONNECTED"],
+                         self.ids("harbor amber outcome", topic="phrase-fixture"))
+        self.assertEqual(["FIX.CONNECTED"], self.ids("FIX.CONNECTED"))
+        self.assertEqual([], self.ids("FIX.CONNECTED", kind="pattern"))
+        expected = self.ids("harbor amber outcome")
+        result, cursor = [], None
+        for _ in expected:
+            arguments = {"limit": 1}
+            if cursor:
+                arguments["cursor"] = cursor
+            with patch.object(self.library, "_text", wraps=self.library._text) as read:
+                page = self.search("harbor amber outcome", **arguments)
+            # Ranking reads no canonical bodies beyond the selected page.
+            self.assertEqual(1, read.call_count)
+            result.extend(row["id"] for row in page["results"])
+            cursor = page["next_cursor"]
+        self.assertEqual(expected, result)
+        self.assertIsNone(cursor)
+
+    def test_phrase_query_supports_the_maximum_term_count(self):
+        terms = ["token%02d" % n for n in range(32)]
+        self.assertEqual(["FIX.LONG"], self.ids(" ".join(terms)))
+        self.assertEqual(["FIX.LONG"], self.ids(" ".join(reversed(terms))))
+
     def test_repeated_case_variants_do_not_change_ranking(self):
         self.assertEqual(self.ids("approach rareterm"), self.ids("APPROACH approach rareterm APPROACH"))
 
@@ -76,7 +123,7 @@ class SearchRelevanceTests(unittest.TestCase):
         self.assertEqual(["FIX.TIEA", "FIX.TIEB"], [r["id"] for r in first["results"] + second["results"]])
 
     def test_pre_change_cursor_cannot_continue_new_order(self):
-        with patch("aom.library.CURSOR_RULES_VERSION", "aom-read-order-and-cursor-v2"):
+        with patch("aom.library.CURSOR_RULES_VERSION", "aom-read-order-and-cursor-v4"):
             cursor = self.search("approach rareterm", limit=1)["next_cursor"]
         result = self.library.call({"tool": "search", "arguments": {"query": "approach rareterm", "cursor": cursor}})
         self.assertEqual("invalid_argument", result["error"]["code"])
@@ -177,6 +224,46 @@ class PublicSearchDiscoveryTests(unittest.TestCase):
                     self.assertLessEqual(len(row["snippet"]), 240)
                     self.assertFalse(row["snippet"].startswith("---"))
                     self.assertNotIn("license: CC-BY-4.0", row["snippet"])
+
+    def test_unfiltered_public_queries_retain_useful_first_candidates(self):
+        cases = {
+            "completion evidence": "OM.P14", "task completion evidence": "OM.P14",
+            "resource window": "OM.P14", "QA result handoff": "OM.P12",
+            "contract acceptance": "OM.P13", "work request missing": "OM.P13",
+            "readiness admission": "OM.P04", "service fallback": "OM.P09",
+            "capacity": "OM.P05", "practice adoption": "OM.P17",
+        }
+        for query, expected in cases.items():
+            with self.subTest(query=query):
+                response = self.library.call({"tool": "search", "arguments": {"query": query, "limit": 3}})
+                self.assertEqual("ok", response["status"], response)
+                ids = [row["id"] for row in response["data"]["results"]]
+                self.assertIn(expected, ids)
+                reversed_query = " ".join(reversed(query.split()))
+                reversed_response = self.library.call({"tool": "search", "arguments": {"query": reversed_query, "limit": 3}})
+                self.assertEqual(ids, [row["id"] for row in reversed_response["data"]["results"]])
+
+    def test_usage_examples_do_not_displace_operating_candidates(self):
+        # A usage-guide example once became the first hit for both questions.
+        # Keep such examples in the serving vocabulary, outside canonical G05.
+        for query in ("missing task description", "parent task completion evidence"):
+            response = self.library.call({"tool": "search", "arguments": {"query": query, "limit": 3}})
+            self.assertEqual("ok", response["status"], response)
+            self.assertNotIn("OM.G05", [row["id"] for row in response["data"]["results"]])
+            self.assertEqual("entry_wording_help", response["data"]["recovery"]["reason"])
+
+    def test_ranking_cannot_supply_absent_terms_or_infer_semantic_fit(self):
+        response = self.library.call({"tool": "search", "arguments": {
+            "query": "parent task completion evidence", "limit": 100}})
+        self.assertEqual("ok", response["status"], response)
+        ids = [row["id"] for row in response["data"]["results"]]
+        self.assertIn("OM.P13", ids)
+        self.assertNotIn("OM.P14", ids)  # The public P14 text does not contain "parent".
+        response = self.library.call({"tool": "search", "arguments": {
+            "query": "missing task description", "limit": 100}})
+        self.assertEqual("ok", response["status"], response)
+        # P13 does match, but its scattered terms do not warrant a lexical boost.
+        self.assertIn("OM.P13", [row["id"] for row in response["data"]["results"]])
 
     def test_software_entry_queries_and_bounded_reformulations(self):
         cases = json.loads((ROOT / "docs/search-entry-cases.json").read_text())

@@ -22,3 +22,20 @@ def valid_topic(value):
 
 def valid_section_identifier(value):
     return isinstance(value, str) and SECTION_IDENTIFIER.fullmatch(value) is not None
+
+
+QUERY_LIMIT = 512
+TOKEN_LIMIT = 32
+QUERY_INPUT_LIMIT = 4096
+QUERY_INPUT_SCHEMA_PATTERN = r"^[\s\S]{1,4096}(?![\s\S])"
+
+
+def query_limit_details(query):
+    """Count input occurrences, before deduplication or SQLite tokenization."""
+    received = {"characters": len(query), "terms": len(re.findall(r"[^\W_]+", query))}
+    if received["characters"] <= QUERY_LIMIT and received["terms"] <= TOKEN_LIMIT:
+        return None
+    return {"reason": "query_limit_exceeded", "search_executed": False,
+            "limits": {"max_characters": QUERY_LIMIT, "max_terms": TOKEN_LIMIT,
+                       "max_input_characters": QUERY_INPUT_LIMIT},
+            "received": received}

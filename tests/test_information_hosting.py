@@ -193,12 +193,13 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertFalse(page.card_ids)
             clear = [url for url in page.links if urlsplit(url).path == '/search'
                      and parse_qs(urlsplit(url).query).get('q') == ['QA']]
-            self.assertEqual(1, len(clear))
-            cleared = parse_qs(urlsplit(clear[0]).query)
+            self.assertEqual(2, len(clear))
+            clear_all = next(url for url in clear if 'kind' not in parse_qs(urlsplit(url).query))
+            cleared = parse_qs(urlsplit(clear_all).query)
             self.assertNotIn('topic', cleared)
             self.assertNotIn('kind', cleared)
             self.assertEqual([self.snapshot], cleared['snapshot'])
-            retry = self.html(await web.get(clear[0]))
+            retry = self.html(await web.get(clear_all))
             self.assertTrue(retry.card_ids)
             for sid in ('OM.G04:operating-questions', 'OM.G09:choose-the-method'):
                 self.assertTrue(any(urlsplit(url).path == '/unit/' + sid for url in page.links))

@@ -2,9 +2,9 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.5.0
+version: 0.6.0
 language: en
-updated: 2026-11-30
+updated: 2026-12-01
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -78,11 +78,15 @@ Keep the same `expected_snapshot` throughout connected reads. If it changes, ide
 Relations and `backlinks` help find a useful next result. A `requires_result` edge points from a consumer to a supplier; `continues_with` points toward the next receiving operation. Neither forces a universal sequence. Read the condition, supplied result and stop/reuse boundary. A prepared request for professional work does not establish that its result was delivered.
 
 <a id="OM.G05:recover-a-successful-empty-search"></a>
-## Recover a successful empty search
+## Recover an empty, restricted or rejected search
 
-The search uses literal words with AND matching; adding terms can exclude a useful candidate. It does not infer synonyms. A timeout, permission error, unavailable service or `snapshot_mismatch` response is a failed request, not a successful empty result. Resolve the reported failure or disclose it; for a changed snapshot, obtain the current edition and restart affected discovery instead of carrying an old cursor forward.
+The search uses literal words with AND matching; adding terms can exclude a useful candidate. Within that eligible set, results rank by distinct query terms in the title, then by the presence of any adjacent pair of query terms in either order, then by BM25 and unit ID. The pair signal is yes/no: it does not require the order in which you wrote the terms. Search does not infer synonyms, and its order does not establish that the first result fits the operating question. A timeout, permission error, unavailable service or `snapshot_mismatch` response is a failed request, not a successful empty result. Resolve the reported failure or disclose it; for a changed snapshot, obtain the current edition and restart affected discovery instead of carrying an old cursor forward.
 
-An empty successful search includes `data.recovery`: the original query, active filters and explicit next requests pinned to the same snapshot. Choose a relevant action rather than execute every suggestion. A retry without filters retains the query. English wording suggestions come from a small authored vocabulary; they may also appear beside nonempty results when the query matches that vocabulary. They never change the submitted query or establish a diagnosis. Their dictionary version and digest identify a serving-release resource separately from the corpus snapshot. G04/G09 routes appear only when their sections exist in that snapshot. The profile locator selects G09 alone; follow it to methods across operating topics.
+An empty successful search includes `data.recovery`: the original query, active filters and explicit next requests pinned to the same snapshot. Choose a relevant action rather than execute every suggestion. A retry without filters retains the query. English wording suggestions come from a small authored vocabulary; they may also appear beside nonempty results when the query matches that vocabulary. They never change the submitted query or establish a diagnosis. Their dictionary version and digest identify a serving-release resource separately from the corpus snapshot. G04/G09 routes appear only when their sections exist in that snapshot.
+
+When a search uses `topic: "software-operations"`, inspect `data.filter_context` even if it returns results. The topic selects the G09 profile alone; follow that profile to methods across operating topics. The context supplies the available G09 route and an explicit `retry_without_profile_filter` request. That request keeps the query, kind, effective `detail_level`, limit and snapshot, and removes the topic and cursor. Use it when the profile filter excludes the methods you need. Changing the filter starts a new search, so an earlier cursor cannot be carried forward.
+
+Keep an executed query within 512 Unicode characters and 32 raw alphanumeric word occurrences. The count uses sequences of Unicode letters and numbers, with underscores as separators; repeated words count toward the limit before search deduplicates them. The intake ceiling is 4,096 characters. For an otherwise valid request within that ceiling but over an execution limit, the server returns `invalid_argument` with the actual top-level snapshot. `error.details` reports the limits, received counts and `search_executed: false`. `error.recovery` preserves the original query with `effective_query: null` and provides optional shorter queries or available question routes pinned to that snapshot. Select a relevant request or formulate a shorter query explicitly; the server does not truncate or execute it for you. `error.filter_context`, when present, explains the profile and may offer its guide route, but does not repeat the invalid query without the topic. Input above 4,096 characters receives a bounded generic validation error. Reduce that input before retrying.
 
 After an `ok` response with no results:
 

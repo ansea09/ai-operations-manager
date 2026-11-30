@@ -19,7 +19,7 @@ DESCRIPTIONS = {
     'get_corpus_status': 'Identify the current edition, source revisions and corpus coverage.',
     'list_publications': 'List publications available for discovery in this edition.',
     'get_table_of_contents': 'Discover compact unit cards, topics and kinds in a publication. Counts summarize omitted detail. Supply unit with a returned card id to obtain its full authored relations, source references, resolved sources and addressable subsections. Keep expected_snapshot for connected reads; omitted details in the compact catalogue are not absent relationships or sources.',
-    'search': 'Find compact candidates using query (not q): short English literal words match with AND. detail_level defaults to compact; request full for complete candidate metadata, or use get_table_of_contents with a selected unit. Recovery suggestions are explicit choices; the original query is never silently rewritten. Check kind/topic filters after no matches. Read full methods; an irrelevant hit is not evidence.',
+    'search': 'Find compact candidates using query (not q): short English literal words match with AND. Execution is limited to 512 characters and 32 terms; the input boundary is 4096 characters. An over-limit query within that boundary returns invalid_argument with error.details and error.recovery; no literal search was run. data.filter_context explains that software-operations locates a profile guide, not every software-applicable method, even when results are nonempty. detail_level defaults to compact; request full for complete candidate metadata, or use get_table_of_contents with a selected unit. Recovery suggestions are explicit choices; the original query is never silently rewritten. Check kind/topic filters after no matches. Read full methods; an irrelevant hit is not evidence.',
     'read_pattern': 'Read a pattern by pattern_id with expected_snapshot. Omit limit and offset for the full body. For portions copy next_offset to offset until null, preserving the snapshot.',
     'read_section': 'Read a complete unit or an authored subsection address: publication, section and expected_snapshot are required. Optional through includes the ending subsection within the same unit. For the usage guide use AOM.Library and OM.G05. Omit limit and offset for full selected text; follow next_offset to offset for portions and retain the selection.',
     'backlinks': 'Find incoming mentions and authored relations, plus outgoing authored connections. Retain their condition, receiving result and reuse or stop boundary.',
@@ -158,7 +158,7 @@ def create_app(store, *, public=None):
         edition = '<p>Edition: <code>' + escape(snapshot) + '</code></p>' if snapshot is not None else ''
         if search_form is None:
             search_form = ('<form action="/search"><label>Find a method '
-                           '<input name="q" maxlength="512"></label><button>Search</button></form>')
+                           '<input name="q" maxlength="4096"></label><button>Search</button></form>')
         body = ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
                 f'<link rel="ai-catalog" href="{catalog_path}" type="application/ai-catalog+json">'
                 '<title>' + escape(title) + '</title><style>body{max-width:72rem;margin:2rem auto;padding:0 1rem;font:17px/1.55 system-ui;color:#202830}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6f7;padding:1rem}input,select,button{font:inherit}input{max-width:100%;width:26rem}form{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;margin:1.2rem 0}label{display:block}article{border:1px solid #c9d4da;border-radius:.5rem;padding:1rem;margin:1rem 0}article h2,article h3{margin-top:0}.meta{font-size:.9rem;color:#465762}.entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem}.entries article{margin:0}.topics{display:flex;flex-wrap:wrap;gap:.5rem 1rem;list-style:none;padding:0}dt{font-weight:600}dd{margin:0 0 .7rem}details{margin:.6rem 0}a{overflow-wrap:anywhere}code{overflow-wrap:anywhere}.reading-body{overflow-wrap:anywhere}.reading-body table{display:block;overflow-x:auto;border-collapse:collapse;margin:1rem 0}.reading-body th,.reading-body td{border:1px solid #c9d4da;padding:.6rem;vertical-align:top;min-width:10rem}.reading-body th{text-align:left;background:#f4f6f7}.reading-body h2,.reading-body h3{margin-top:1.8rem}.question-routes{border-left:4px solid #53727e;padding-left:1rem}.recovery{background:#f4f6f7;padding:1rem}</style>'
@@ -185,18 +185,24 @@ def create_app(store, *, public=None):
     def topic_name(value):
         return 'Software Operations profile' if value == 'software-operations' else value.replace('-', ' ').capitalize()
 
-    def filter_form(facets, snapshot, *, query='', kind='', topic=''):
+    def filter_form(facets, snapshot, *, query='', kind='', topic='', detail_level='compact', limit=20):
         def options(rows, selected, label):
-            return '<option value="">' + label + '</option>' + ''.join(
+            current = ('<option value="' + escape(selected, quote=True) + '" selected>' +
+                       escape(topic_name(selected)) + '</option>') if selected and all(
+                           row['value'] != selected for row in rows) else ''
+            return '<option value="">' + label + '</option>' + current + ''.join(
                 '<option value="' + escape(row['value'], quote=True) + '"' +
                 (' selected' if row['value'] == selected else '') + '>' +
                 escape(topic_name(row['value'])) + ' (' + str(row['count']) + ')</option>' for row in rows)
-        return ('<form action="/search"><label>Find a method <input name="q" maxlength="512" value="' +
+        return ('<form action="/search"><label>Find a method <input name="q" maxlength="4096" value="' +
                 escape(query, quote=True) + '"></label><label>Material type <select name="kind">' +
                 options(facets.get('kinds', []), kind, 'All types') + '</select></label>' +
                 '<label>Operating topic or profile <select name="topic">' + options(facets.get('topics', []), topic, 'All topics and profiles') +
                 '</select></label><input type="hidden" name="snapshot" value="' + escape(snapshot, quote=True) +
-                '"><button>Search</button></form><p class="meta">The Software Operations profile filter locates its guide. '
+                '"><input type="hidden" name="detail_level" value="' + escape(detail_level, quote=True) +
+                '"><input type="hidden" name="limit" value="' + escape(str(limit), quote=True) +
+                '"><button>Search</button></form><p class="meta">Search runs with at most 512 characters and 32 terms. '
+                'The Software Operations profile filter locates its guide. '
                 'Choose an operating topic to find methods across material types.</p>')
 
     def card_html(card, snapshot, *, level=2, linked=True):
@@ -280,23 +286,33 @@ def create_app(store, *, public=None):
         return ('<nav class="question-routes" aria-label="Operating questions"><p>' +
                 ' · '.join(links) + '</p></nav>') if links else ''
 
-    def search_recovery(data, snapshot):
-        recovery = data.get('recovery')
-        if not recovery:
-            return ''
+    def search_suggestions(suggestions, snapshot):
         links = []
-        for row in recovery['suggestions']:
+        for row in suggestions:
             args = row['request']['arguments']
             if row['request']['tool'] == 'search':
                 url = '/search?' + urlencode({'q': args['query'], 'snapshot': snapshot,
-                                              **{k: args[k] for k in ('kind', 'topic', 'detail_level') if k in args}})
+                                              **{k: args[k] for k in ('kind', 'topic', 'detail_level', 'limit') if k in args}})
             elif row['request']['tool'] == 'read_section':
                 url = unit_url(args['section'], args['publication'], snapshot)
             else:
                 continue
             links.append('<li>' + anchor(url, row['label']) + '</li>')
+        return '<ul>' + ''.join(links) + '</ul>' if links else ''
+
+    def search_filter_context(data, snapshot):
+        context = data.get('filter_context')
+        if not context:
+            return ''
+        return ('<aside class="recovery profile-context"><h2>About the software profile filter</h2><p>' +
+                escape(context['notice']) + '</p>' + search_suggestions(context['suggestions'], snapshot) + '</aside>')
+
+    def search_recovery(data, snapshot):
+        recovery = data.get('recovery')
+        if not recovery:
+            return ''
         content = '<aside class="recovery"><h2>Choose a next search step</h2><p>' + escape(recovery['notice']) + '</p>'
-        content += '<ul>' + ''.join(links) + '</ul>'
+        content += search_suggestions(recovery['suggestions'], snapshot)
         for entry in recovery['entry_terms']:
             content += '<p>' + escape(entry['definition']) + ' <strong>Boundary:</strong> ' + escape(entry['boundary']) + '</p>'
         return content + '</aside>'
@@ -450,6 +466,11 @@ def create_app(store, *, public=None):
     async def search(request: Request):
         args = {'query': request.query_params.get('q', ''), 'limit': 20,
                 'detail_level': request.query_params.get('detail_level', 'compact')}
+        if 'limit' in request.query_params:
+            try:
+                args['limit'] = int(request.query_params['limit'])
+            except ValueError:
+                args['limit'] = None
         if 'cursor' in request.query_params: args['cursor'] = request.query_params['cursor']
         for name in ('kind', 'topic'):
             if request.query_params.get(name):
@@ -457,33 +478,49 @@ def create_app(store, *, public=None):
         if request.query_params.get('snapshot'):
             args['expected_snapshot'] = request.query_params['snapshot']
         result = await invoke('search', args)
-        if result['status'] != 'ok': return error(result)
+        rejected = (result['status'] == 'error' and
+                    result['error'].get('details', {}).get('reason') == 'query_limit_exceeded' and
+                    'recovery' in result['error'])
+        if result['status'] != 'ok' and not rejected: return error(result)
         snapshot = result['snapshot']
         publications = await invoke('list_publications', {'expected_snapshot': snapshot})
         if publications['status'] != 'ok': return error(publications)
         publication = next((row['id'] for row in publications['data']['publications'] if row['id'] == 'AOM.Library'), publications['data']['publications'][0]['id'])
         catalogue = await invoke('get_table_of_contents', {'publication': publication, 'expected_snapshot': snapshot})
         if catalogue['status'] != 'ok': return error(catalogue)
-        content = '<h1>Search results</h1><p>Search uses English literal terms with AND matching. Read the candidate’s conditions before applying it.</p>'
-        for row in result['data']['results']:
+        data = result['error'] if rejected else result['data']
+        if rejected:
+            limits, received = data['details']['limits'], data['details']['received']
+            content = ('<h1>Search was not run</h1><p>' + escape(data['message']) + '</p><p>' +
+                       'Search allows at most ' + escape(str(limits['max_characters'])) + ' characters and ' +
+                       escape(str(limits['max_terms'])) + ' terms. This query contains ' +
+                       escape(str(received['characters'])) + ' characters and ' + escape(str(received['terms'])) +
+                       ' terms. Choose a shorter query or one of the available routes below.</p>')
+        else:
+            content = '<h1>Search results</h1><p>Search uses English literal terms with AND matching. Read the candidate’s conditions before applying it.</p>'
+        content += search_filter_context(data, snapshot)
+        content += search_recovery(data, snapshot)
+        for row in data.get('results', []):
             content += card_html(row['unit'], snapshot)
             content += '<blockquote>' + escape(row['snippet']) + '</blockquote>'
             matching = row.get('matching_section')
             if matching:
                 content += '<p>' + anchor(unit_url(matching.get('section', matching.get('id', '')), row['citation']['publication'], snapshot), 'Read the matching section') + '</p>'
-        if not result['data']['results']:
+        if not rejected and not data['results']:
             content += ('<p>No materials matched these literal words and filters. This does not establish '
                         'that a useful method is absent. Choose a shorter English query, clear filters '
-                        'or follow an operating question below. Read the selected method before applying it.</p>')
-        content += search_recovery(result['data'], snapshot)
+                        'or follow an available operating question. Read the selected method before applying it.</p>')
         content += '<p>' + anchor(contents_url(publication, snapshot), 'Browse available topics and materials') + '</p>'
-        cursor = result['data']['next_cursor']
+        cursor = data.get('next_cursor')
         if cursor:
-            parameters = {'q': args['query'], 'cursor': cursor, 'snapshot': snapshot, 'detail_level': args['detail_level']}
+            parameters = {'q': args['query'], 'cursor': cursor, 'snapshot': snapshot,
+                          'detail_level': args['detail_level'], 'limit': args['limit']}
             parameters.update({name: args[name] for name in ('kind', 'topic') if name in args})
             content += anchor('/search?' + urlencode(parameters), 'Next page')
-        return page('Search', content, snapshot, search_form=filter_form(catalogue['data'].get('facets', {}), snapshot,
-                    query=args['query'], kind=args.get('kind', ''), topic=args.get('topic', '')))
+        return page('Search', content, snapshot, status=400 if rejected else 200,
+                    search_form=filter_form(catalogue['data'].get('facets', {}), snapshot,
+                    query=args['query'], kind=args.get('kind', ''), topic=args.get('topic', ''),
+                    detail_level=args['detail_level'], limit=args['limit']))
 
     managed_origins = ('https://operationsmanagement.tools', 'https://ai-operations-manager-e6nn.onrender.com')
 
