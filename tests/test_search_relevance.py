@@ -243,6 +243,15 @@ class PublicSearchDiscoveryTests(unittest.TestCase):
                 reversed_response = self.library.call({"tool": "search", "arguments": {"query": reversed_query, "limit": 3}})
                 self.assertEqual(ids, [row["id"] for row in reversed_response["data"]["results"]])
 
+    def test_usage_examples_do_not_displace_operating_candidates(self):
+        # A usage-guide example once became the first hit for both questions.
+        # Keep such examples in the serving vocabulary, outside canonical G05.
+        for query in ("missing task description", "parent task completion evidence"):
+            response = self.library.call({"tool": "search", "arguments": {"query": query, "limit": 3}})
+            self.assertEqual("ok", response["status"], response)
+            self.assertNotIn("OM.G05", [row["id"] for row in response["data"]["results"]])
+            self.assertEqual("entry_wording_help", response["data"]["recovery"]["reason"])
+
     def test_ranking_cannot_supply_absent_terms_or_infer_semantic_fit(self):
         response = self.library.call({"tool": "search", "arguments": {
             "query": "parent task completion evidence", "limit": 100}})
