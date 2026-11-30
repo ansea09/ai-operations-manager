@@ -2,7 +2,7 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.2.4
+version: 0.2.5
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -100,7 +100,11 @@ When a counter labelled “Accepted” starts at the plan and falls as work is p
 
 Write down which meaning of “remaining” the process uses. A rejection that can return for another attempt may still be outstanding. Use the actual rule for retries and count unique items at the same cutoff. Keep observations from different batches separate. A final total or a pair of screen values cannot establish the outcomes of individual items.
 
-If the source events match the known actions and the display follows one of the remaining series across the distinguishing steps, trace which field the screen receives and how the view maps or labels it. If the event record already disagrees with the known action, give the owner the first missing, duplicated or misclassified event. If the events are right and neither series fits, compare the stored aggregate, the value sent and the displayed value at the first divergence. Verify the correction against the intended quantity before, during and after processing on the candidate build.
+If the source events match the known actions and the display follows one of the remaining series across the distinguishing steps, trace which field the screen receives and how the view maps or labels it. If the event record already disagrees with the known action, give the owner the first missing, duplicated or misclassified event. If the events are right and neither series fits, compare the stored aggregate, the value sent and the displayed value at the first divergence.
+
+**If the defect does not reproduce**, give QA two actions in the handoff. First, keep the conditions and results of the control run: build, environment, test batch, sequence of events, and expected and observed values at each step. Second, ask the person who reported the defect for comparable evidence from the original affected batch. For a shipment, request its identifier, the terminal build or time of receipt, and the source events and counter readings around the reported discrepancy. If the reporter has only a shipment ID and a time, the engineer can use them to locate the relevant records. Give the engineer the control trace and the request for the original evidence together. Keep the defect open while the two runs are compared.
+
+Once a discrepancy has been located and corrected, verify the intended quantity before, during and after processing on the candidate build.
 
 <a id="OM.G09:use-the-evidence-and-stop"></a>
 ## Use the evidence and stop when the recipient can act

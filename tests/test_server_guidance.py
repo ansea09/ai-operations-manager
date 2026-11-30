@@ -60,7 +60,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_publication_labels_and_application_status(self):
         async with self.session() as (client, init):
             self.assertNotRegex(init.instructions.lower(), r"\b(?:draft|preview)\b")
-            self.assertEqual('0.10.2', init.serverInfo.version)
+            self.assertEqual('0.10.3', init.serverInfo.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
             self.assertEqual({'available_units': 38, 'required_units': 46}, status['completeness'])
@@ -69,7 +69,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('Application of methods to operational tasks.', status['validation']['scope'])
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
             self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
-                              'version': '0.10.2', 'language': 'en'}], pubs)
+                              'version': '0.10.3', 'language': 'en'}], pubs)
             tools = await client.list_tools()
             for tool in tools.tools:
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
@@ -203,6 +203,17 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             for instruction in ('alongside the source events', 'the first missing, duplicated or misclassified event',
                                 'compare the stored aggregate, the value sent and the displayed value'):
                 self.assertIn(instruction, text)
+
+            # Both actions must reach the client on the branch where every test step matched.
+            branch = next(paragraph for paragraph in text.split('\n\n')
+                          if paragraph.startswith('**If the defect does not reproduce**'))
+            for instruction in ('conditions and results of the control run',
+                                'expected and observed values at each step',
+                                'comparable evidence from the original affected batch',
+                                'request its identifier', 'source events and counter readings',
+                                'Keep the defect open'):
+                with self.subTest(instruction=instruction):
+                    self.assertIn(instruction, branch)
 
     async def test_general_route_survives_an_unavailable_software_profile(self):
         selection = json.loads((self.source / 'selections/public.json').read_text())
