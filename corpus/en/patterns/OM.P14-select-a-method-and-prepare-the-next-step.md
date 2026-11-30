@@ -2,13 +2,17 @@
 id: OM.P14
 kind: pattern
 title: Select a Method and Prepare the Next Step
-version: 0.4.3
+version: 0.4.4
 language: en
+updated: 2026-11-30
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
+topics:
+  - work-requests
+  - practice-capability
 intended_use: Select a justified way to obtain the next useful result and prepare a bounded continuation with a work product and receiving use.
 applicability:
   - A sufficiently grounded request leaves the method or actionable next step unresolved.
@@ -50,6 +54,7 @@ validation_refs: []
 
 This is an authored method for AI Operations Manager. It is available as a public source text.
 
+<a id="OM.P14:use"></a>
 ## Use this when
 
 The purpose is sufficiently clear, but “analyze,” “plan,” “implement” or a familiar method name does not tell the performer how to obtain the needed result. The question is which approach is justified now and how to prepare its first useful continuation, including a product someone can use.
@@ -58,12 +63,14 @@ The output is a method recommendation and a bounded preparation note, with readi
 
 Use [OM.P13](OM.P13-ground-and-qualify-a-work-request.md) only when a consequential grounding gap remains. Do not repeat qualification or research whose current result already answers this question.
 
+<a id="OM.P14:mechanism"></a>
 ## Mechanism and alternatives
 
 A method chosen by familiarity can produce an artifact that does not resolve the receiving decision. A suitable method can still fail when its required input or capability is absent. A useful product can wait unused when its receiving role, acceptance condition or transfer path was never prepared. These mechanisms differ from lack of execution capacity and from a legitimate later change of direction.
 
 The serious alternatives can include another method, a narrower inquiry, reuse of a current result, direct continuation, stopping, deferral or delegation. An additional analysis is justified only when its likely receiving value warrants its full burden. This comparison cannot silently waive an existing obligation.
 
+<a id="OM.P14:inputs"></a>
 ## Minimum inputs
 
 - The qualified request, current question and sufficiently bounded intended result.
@@ -74,6 +81,7 @@ The serious alternatives can include another method, a narrower inquiry, reuse o
 
 Unknown availability does not necessarily invalidate an approach, but it prevents claiming unconditional readiness. Do not invent a method body, resource slot, recipient agreement or deadline to make the plan look complete.
 
+<a id="OM.P14:procedure"></a>
 ## Procedure
 
 1. **Name the immediate result question.** Decide whether the current need is to establish facts, discriminate explanations, compare options, design behavior, implement a known change or verify a result. These are possible needs, not mandatory lifecycle stages. Distinguish the next work product from the eventual operating benefit.
@@ -85,6 +93,7 @@ Unknown availability does not necessarily invalidate an approach, but it prevent
 7. **Set the stop and review boundary.** State when the product is sufficient, when to stop or change approach, and what evidence could change the next decision. A bounded inquiry may end with a supported unresolved answer; it must still show what was checked and why the answer has that limit. If budget or a protected condition is reached first, return the limitation rather than fabricate completion.
 8. **Return and route.** Provide the recommendation and preparation note with the evidence for each readiness claim. OM.P04 checks operational readiness/admission; OM.P05 checks shared capacity. This library use changes no assignments or corporate records. If actual necessary continuation is unclaimed, use [OM.P12](OM.P12-reconcile-handoffs-and-recover-orphaned-work.md) to reconcile the handoff; planning it does not establish accepted responsibility or accepted results.
 
+<a id="OM.P14:result"></a>
 ## Return and dispositions
 
 Return **current question → selected approach and inspected grounds → serious alternative and full burden → next operation with inputs/capability → product and completion evidence → recipient/use/acceptance route → dependencies, unresolved readiness and authority → stop/recheck condition**. An existing adequate note can carry this information; a new form is optional.
@@ -99,6 +108,7 @@ Return **current question → selected approach and inspected grounds → seriou
 
 The output should let a performer explain what to do next and let a receiver explain what will be usable. An unresolved recipient is a visible limit, not a reason to invent one. A nominal owner is not a resource allocation. A future acceptance criterion is not an acceptance event.
 
+<a id="OM.P14:constructed-example-selecting-the-next-check"></a>
 ## Constructed example: selecting the next check
 
 A grounded request asks what drives repeat checking before a service release. The cause is unresolved; versioned return records and participant access are available. Candidate approaches are a bounded reconstruction of return reasons and immediate automation of a selected check. The first has inspected steps for relating each return to the input version and reason; automation assumes a stable, selected check and a justified benefit that are not yet established.
@@ -119,6 +129,7 @@ A concrete preparation note for this constructed case can be brief:
 
 **Availability boundary:** an otherwise suitable inspection requires a qualified reviewer with no available slot. The method choice can remain justified, but execution is conditional. Resolve allocation, a suitable alternative or timing; assigning the reviewer in prose does not make the work ready.
 
+<a id="OM.P14:choose-an-inquiry-by-the-result-it-can-supply"></a>
 ## Choose an inquiry by the result it can supply
 
 The approaches below are concrete candidates for an unresolved question, not compulsory stages. Read the selected procedure and retain its conditions before preparing work.
@@ -133,6 +144,7 @@ The approaches below are concrete candidates for an unresolved question, not com
 
 For example, if a feedback form is proposed before the team knows which adaptations recipients make, a feasible walkthrough can produce the needed account first. Include participant time, review and follow-up. If sufficient current use evidence already exists, reuse it instead. [Classify Work for a Decision](../concepts/classify-work-for-a-decision.md) similarly limits classifications to distinctions that change this choice.
 
+<a id="OM.P14:prepare-stopping-deferral-or-delegation-as-real-continuations"></a>
 ## Prepare stopping, deferral or delegation as real continuations
 
 First confirm why the current work is still needed, including assurance and recovery uses; [OM.P13](OM.P13-ground-and-qualify-a-work-request.md) supplies that inquiry when its grounds are open. Compare leaving it in place, stopping, deferring, delegating or changing the method. For accepted or started work, identify the actual right to change the commitment, affected recipients, remaining support, preservation of useful results and the work required to make a safe hand-back. An unchanged obligation stays in force until its authorized revision takes effect.
@@ -151,6 +163,7 @@ A title, assignment or nominal ownership proves none of those capabilities or pe
 
 The handoff should make the first reviewable result, receiving agreement under the applicable rule, unresolved decisions, and grounds for retaining, reducing or increasing oversight explicit. Count both the receiver's work and the coach/reviewer's work in the same resource arrangement. Evidence of competent execution of a supplied method does not establish competence to choose or construct that method. [OM.P17](OM.P17-establish-and-verify-practice-adoption.md) can qualify the intended support or independence claim; [Local Autonomy or Shared Oversight](../tradeoffs/local-autonomy-or-shared-oversight.md) compares the oversight alternatives.
 
+<a id="OM.P14:fit-the-next-result-to-a-usable-window"></a>
 ## Fit the next result to a usable window
 
 When continuity affects feasibility, compare the operation with actual available windows, not only summed hours. Use relevant prior executions or a supported estimate for obtaining inputs, setup, the operation, checking and preserving its result. Distinguish active attention, autonomous processing and external waiting; establish when a person must remain available and what can be interrupted without losing necessary work.
@@ -159,6 +172,7 @@ If the next useful result does not fit, compare a larger suitable window, qualif
 
 For example, two separate 30-minute windows do not supply a required continuous hour. Conversely, an hour of autonomous processing can permit other work if its brief operator interventions and applicable protection are covered. An already authorized incident response remains available. A provisional window estimate stays conditional until actual allocation and support are established.
 
+<a id="OM.P14:variant-slice-work-for-earlier-usable-feedback"></a>
 ## Variant: Slice Work for Earlier Usable Feedback
 
 When a whole result is too large for a useful feedback or resource window, compare a smaller accepted scenario, criterion, recipient use or testable assumption. Recover the original mandatory result first. For each candidate slice state **original outcome → earlier product → immediate receiver/use → acceptance evidence → still-required remainder → shared work and dependencies → usable window → next decision**. Include setup, verification, handoff and retained integration work. A smaller record alone does not create an earlier useful result.
@@ -171,12 +185,14 @@ Pass the selected slice to [OM.P04](OM.P04-prepare-and-admit-work-proportionatel
 
 This authored variant draws on Flow Metrics for Scrum Teams chapters 5–8, Kanban Pocket Guide chapter 3 and TameFlow chapter 12; the [public bibliography](../../bibliography.md#seven-book-sources) records the editions and qualifications that preserve the distinction between an outcome bundle and a fixed immutable scope.
 
+<a id="OM.P14:trade-offs-stopping-and-recheck"></a>
 ## Trade-offs, stopping and recheck
 
 Method selection itself costs work. A routine, reversible repair with a known adequate procedure can use a short rationale and its existing acceptance route. Consequential, contested or later-reused decisions need enough retained basis to replay the choice, not a dossier for every candidate merely for symmetry.
 
 Stop at a usable recommendation/preparation note, a justified reuse decision, or the precise condition blocking a useful continuation. Recheck only affected parts when the question, source assumptions, method conditions, result version, capability/access, receiving use or resource arrangement changes. A better-looking plan is not evidence of performed work or improved operating outcomes.
 
+<a id="OM.P14:grounds"></a>
 ## Checks and grounds
 
 The internal evaluation specification defines P14-A through P14-D and cross-cutting checks for substantive fit, reuse, precedence versus readiness, and planned versus accepted work.
@@ -187,6 +203,7 @@ Version 0.2.0 adds the bounded R1–R4 application above and links to the new me
 
 Version 0.3.0 adds executable work dispositions, the distinction between delegating execution and method choice, evidence-based support and oversight, and usable-window preparation. These are authored extensions from internal design input; preparing them does not establish their performance or effect.
 
+<a id="OM.P14:attribution"></a>
 ## Attribution and source scope
 
 Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md). FPF sources are by Anatoly Levenchuk, FPF Library, under CC BY 4.0. This AOM adaptation adds operating instructions, explanations and constructed examples under the stated limits; it does not reproduce or implement every source method.

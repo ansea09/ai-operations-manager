@@ -2,13 +2,17 @@
 id: OM.P06
 kind: pattern
 title: Reconcile Scope, Forecast and Promise
-version: 0.2.3
+version: 0.2.4
 language: en
+updated: 2026-11-30
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
+topics:
+  - commitments-forecasting
+  - flow-capacity
 intended_use: Produce a reproducible forecast or bounded scenario for the required result and connect it to an authorized service decision.
 applicability:
   - A proposed date or scope needs support from remaining work, calendars and a suitable history or scenario.
@@ -49,12 +53,14 @@ validation_refs: []
 
 This is an authored method for AI Operations Manager. The example is synthetic and checks the calculation, not the accuracy of a real service forecast. It is available as a public source text.
 
+<a id="OM.P06:use"></a>
 ## Use this when
 
 A service owner or recipient needs to know what can be offered by a date, when a specified result may be available, or which existing promise needs attention. Return the supported forecast or scenario, its scope and uncertainty, and a concrete service disposition or decision proposal.
 
 Keep three statements separate. A target says what the parties want. A forecast estimates an outcome under a model and conditions. A commitment records what authorized parties undertake for a recipient under the governing terms. A tracker date or a model percentile supplies neither agreement nor authority.
 
+<a id="OM.P06:inputs"></a>
 ## Minimum inputs and capability
 
 - The required result and acceptance event, recipient, current promise/target, relevant calendar, as-of time and required decision. Name any mandatory specific items, integration, external approval and final acceptance.
@@ -64,6 +70,7 @@ Keep three statements separate. A target says what the parties want. A forecast 
 - A practitioner able to reconstruct the series and execute/check the selected calculation, with access and time for it. Obtain statistical or domain capability where the requested claim exceeds the simple method below.
 - The authority for scope, resource and promise changes, affected obligations and the applicable risk/service requirement. Do not choose a risk tolerance on the recipient's behalf.
 
+<a id="OM.P06:procedure"></a>
 ## Procedure
 
 1. **Define the forecasted outcome and remaining scope.** Choose “at least N accepted units by H,” “date when all specified required items are accepted,” or another exact receiving question. Keep local completion, acceptance and availability separate where they occur at different boundaries. Preserve the original obligation until a valid revision takes effect.
@@ -77,12 +84,14 @@ Keep three statements separate. A target says what the parties want. A forecast 
 9. **Prepare or make the service decision under its authority.** Present feasible options: preserve, narrow, move the date, supply an available resource, refuse the new request or resolve a specific missing result. Include effects on existing recipients and required conditions/actions. If the holder already has authority under standing terms, no new ceremonial approval is required. If agreement is required, the forecast and recommendation remain proposals until that agreement is established; an internal replan does not release the earlier obligation.
 10. **Set an actionable review condition.** Work backward from the last useful response time, including detection, routing/decision, resource availability and recovery/acceptance. Recompute only affected forecasts when the basis changes. If no remaining response can preserve the promise, return that consequence and supported alternatives now instead of scheduling a review after the useful window.
 
+<a id="OM.P06:result"></a>
 ## Return and sufficient short path
 
 Give the decision holder **required scope and accepted-result boundary → current terms → source series or bounded schedule → calculation and model conditions → forecast/scenario and calibration limits → feasible service options → authorized disposition or outstanding decision → review condition**. The data and settings can be an attachment to the existing service record; a new reporting system is optional.
 
 For a known small job fitting an already supported service arrangement, confirm its scope, slot and governing terms and stop. For insufficient data, a supported deterministic alternative or explicit unresolved answer is a complete result for the bounded inquiry. “Unknown” is preferable to a fabricated probability.
 
+<a id="OM.P06:constructed-example-events-to-an-exact-resampling-calculation"></a>
 ## Constructed example: events to an exact resampling calculation
 
 The illustrative service counts independently accepted work products under one completion rule. The event extract is complete for four business days; records for unsuccessful attempts are retained but do not count as accepted output. The toy model assumes the same regime, enough ready eligible demand, no material serial dependence and no future outage. Four observations do not establish those assumptions or predictive calibration for a real team.
@@ -118,6 +127,7 @@ The service owner receives this illustrative calculation with its weak historica
 
 **Counterexample — mandatory bundle:** X and Y must both be integrated and accepted together. X's external input cannot arrive before Tuesday and the only final acceptance window is Wednesday. Two unrelated acceptances by Monday do not fulfill this bundle. Return the Wednesday-or-later bound under those conditions, then construct the remaining route; do not attach the aggregate 68.75% or 89.0625% to it.
 
+<a id="OM.P06:constructed-example-a-known-calendar-and-a-selected-sampler"></a>
 ## Constructed example: a known calendar and a selected sampler
 
 A second toy service has complete accepted-output observations for one selected calendar week. The counts refer to the same accepted-result rule and include genuine zero days:
@@ -148,6 +158,7 @@ To check these examples without a separate fixture set, retain the supplied even
 
 These checks establish arithmetic and consistency with the supplied assumptions only. They do not establish independent forecast calibration.
 
+<a id="OM.P06:backtest-limitation-costs-and-reopening"></a>
 ## Backtest limitation, costs and reopening
 
 The four-day example has no demonstrated out-of-sample accuracy and is deliberately too small to warrant a service assurance. Its arithmetic can be verified; forecasting adequacy remains unestablished. There is no universal minimum sample size, history length or probability level that repairs an unsuitable population or boundary.
@@ -156,12 +167,14 @@ Data repair, repeated forecasts and reviews consume the same capacity used for d
 
 Reopen when the required bundle, accepted-result unit, remaining scope, readiness, calendar, staffing/access, work mix, return policy, priority or observed prediction behavior changes. Retain the original forecast and promise so later evaluation can reconstruct what was known and agreed. Uncertainty does not forbid a useful bounded commitment, but its governing terms and authority must establish how that uncertainty is handled.
 
+<a id="OM.P06:grounds"></a>
 ## Grounds and checks
 
 OPS.13, by Anatoly Levenchuk, was read in full through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. Its service and authority conditions remain distinct from the selected Vacanti/Seele forecasting contribution. The event-normalization, exact example and backtest procedure are authored applications. FPF attribution follows its [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
 
 Development cases must vary zero versus unknown coverage, a future calendar/regime, aggregate count versus a mandatory bundle, and authority to revise a promise.
 
+<a id="OM.P06:attribution"></a>
 ## Attribution and source scope
 
 Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md). FPF sources are by Anatoly Levenchuk, FPF Library, under CC BY 4.0. This AOM adaptation adds operating instructions, explanations and constructed examples under the stated limits; it does not reproduce or implement every source method.

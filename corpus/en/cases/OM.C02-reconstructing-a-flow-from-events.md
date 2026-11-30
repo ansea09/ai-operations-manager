@@ -2,13 +2,17 @@
 id: OM.C02
 kind: case
 title: Reconstructing a Flow from Events
-version: 0.1.2
+version: 0.1.3
 language: en
+updated: 2026-11-30
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
+topics:
+  - flow-capacity
+  - handoffs-acceptance
 intended_use: Follow a constructed event ledger into compatible flow quantities, explain the completed-only shortcut's failure at a cutoff, and preserve meaning after cancellation, return or splitting.
 applicability:
   - A completed-duration report is being used to describe all work or to infer the state of an unfinished case.
@@ -41,6 +45,7 @@ This is a constructed teaching case. Its observations and acceptance rules are s
 
 A service owner asks at hour 5: “Our report says average cycle time is one hour. Does that describe our current work, and can we use it to tell A's recipient when the result will arrive?” The owner needs a truthful waiting account and a useful next step. A cause of delay or a completion probability is not supplied by the records below.
 
+<a id="OM.C02:define-the-result-and-the-available-events"></a>
 ## Define the result and the available events
 
 The service counts three distinct cases, A, B and C. Each case enters on admission and leaves when its own specified result is accepted. There is no cancellation, return, split, missing event or other case in the baseline. All times are continuous elapsed hours on one clock. Event times equal recording times here. Accepted completion means the receiving criterion stated for each case is met; no later deployment or use claim is included.
@@ -58,6 +63,7 @@ A case is in WIP when `entry <= t < acceptance`. The snapshot is taken just afte
 
 At hour 5 the analyst must not use A's later acceptance. A is known to have remained open from hour 0 through the cutoff. Later, at hour 10, the account can be extended with its actual acceptance event. [OM.P02](../patterns/OM.P02-qualify-the-evidence.md) keeps those two evidence states separate.
 
+<a id="OM.C02:answer-the-hour-5-question"></a>
 ## Answer the hour-5 question
 
 Two cases have been accepted: B spent one hour in the system and C spent one hour. Their completed mean is correctly one hour. A is still present and has age five hours; its full residence remains unresolved at this decision time.
@@ -89,6 +95,7 @@ Return this scoped answer:
 
 The useful continuation may be direct work under [OM.P05](../patterns/OM.P05-protect-shared-capacity-and-control-release.md), recovery of an unaccepted continuation under [OM.P12](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md), or a forecast through [OM.P06](../patterns/OM.P06-reconcile-scope-forecast-and-promise.md). None is chosen solely because A is the oldest case. A single chart does not establish a bottleneck or authorize an expedite.
 
+<a id="OM.C02:extend-the-account-after-a-is-accepted"></a>
 ## Extend the account after A is accepted
 
 At hour 10, matching evidence establishes A's acceptance. The full residences are now A=10, B=1 and C=1 hours. The area over the empty-to-empty observation is `10 + 1 + 1 = 12` case-hours. Mean WIP is `12 / 10 = 1.2`, accepted throughput is `3 / 10 = 0.3` cases per hour, and mean residence is `12 / 3 = 4` hours. The compatible product is `0.3 × 4 = 1.2` cases.
@@ -108,6 +115,7 @@ The cumulative account supplies another check:
 
 The hour-5 completed scatterplot contains `(3,1)` and `(5,1)`, with completion time first. Its aging view contains A at age 5. At hour 10 the completed view adds `(10,10)` and the open population is empty. Average completed duration rose from one to four hours while A stopped waiting. [OM.M05](../models/OM.M05-records-acceptance-and-metric-distortion.md) prevents interpreting this cohort change alone as a newly slower operation.
 
+<a id="OM.C02:reproduce-the-baseline-arithmetic"></a>
 ## Reproduce the baseline arithmetic
 
 The following small calculation uses the final ledger for retrospective checking. Every calculation at cutoff 5 excludes A's future completion from the completed cohort and clips its observed exposure at the cutoff. Using the later file in this illustration does not authorize supplying later evidence to an actual historical forecast.
@@ -132,6 +140,7 @@ for cutoff in (5, 10):
 
 Expected rows are `5, 1, 7, 7/5, 1, 2/5` and `10, 0, 12, 6/5, 4, 3/10`. This deliberately small program checks the stated construction; it is not a general event-log importer, censoring estimator or queueing simulation.
 
+<a id="OM.C02:changed-condition-1-a-is-cancelled-instead"></a>
 ## Changed condition 1: A is cancelled instead
 
 This is a separate alternative ledger. Replace A's acceptance at hour 10 with a cancellation exit at hour 6; keep all other baseline events and the same 0-to-10 window. There is no acceptance of A at hour 10 in this variant.
@@ -140,6 +149,7 @@ A contributes six case-hours, B one and C one. Total area is eight and mean WIP 
 
 Record cancellation under its actual meaning. It can reduce active WIP without delivering A's intended result. Whether the original obligation was validly ended, replaced or remains outstanding requires the governing disposition; a tracker cancellation alone does not settle it.
 
+<a id="OM.C02:changed-condition-2-an-internal-done-status-is-reopened"></a>
 ## Changed condition 2: an internal Done status is reopened
 
 This variant retains A's baseline admission at hour 0 and actual receiving acceptance at hour 10. Add an internal check reported Done at hour 6 and a failed receiving check that returns it to work at hour 7. The chosen receiving criterion was never met at hour 6. The two additional events describe work attempts within the same unfinished case.
@@ -148,6 +158,7 @@ A's selected-boundary residence remains ten hours and its customer-level populat
 
 If a different case was genuinely accepted and later reopened under a new service episode, that would require a different account: retain the valid earlier acceptance, the new entry and the relation to the original case. Count episodes for an episode question and original cases for a case question. If later evidence invalidates the earlier acceptance, preserve that correction and revise the affected claims rather than silently recoding a successful historical event. Those alternatives are not assumptions of the present variant.
 
+<a id="OM.C02:changed-condition-3-the-tracker-splits-a"></a>
 ## Changed condition 3: the tracker splits A
 
 This variant also retains the original customer-level admission at 0 and acceptance at 10. At hour 4 the tracker replaces A with child records A1 and A2, completed at hours 8 and 10 respectively. The supplied receiving rule still requires both children before the original A result can be accepted. B and C retain their baseline events.
@@ -156,18 +167,21 @@ The original case population still consists of A, B and C, with the same baselin
 
 This split may help organize work, but the records alone do not establish earlier usable feedback or increased capacity. If A1 could instead be independently accepted as a useful result, recover that changed receiving criterion, remaining obligation and population before comparing output. Do not assume that all children inherit independent value merely because they have IDs.
 
+<a id="OM.C02:changed-evidence-a-is-still-open-at-hour-10"></a>
 ## Changed evidence: A is still open at hour 10
 
 This is an evidence alternative, not the accepted baseline at hour 10. Retain A's entry at 0 and B/C's events, but replace the observation of A's hour-10 acceptance with a reliable observation that it is still open. Its known exposure to the cutoff is ten hours, so the area is still 12 and mean WIP still 1.2. The WIP snapshot is now one, accepted count is two, completed mean is one, and A's full duration remains unresolved.
 
 The same window area does not establish the same completion state. Do not set an unknown endpoint equal to the cutoff or borrow the baseline's four-hour full-cohort mean. If the observation does not even establish A's continuing presence, qualify that missing contribution instead of assuming it.
 
+<a id="OM.C02:work-product-and-limits"></a>
 ## Work product and limits
 
 The analyst returns the receiving question, boundary and clock, the source events available at the decision time, the interval/count construction, the compatible values and the precise unsupported implication. The changed variants remain separately labelled ledgers. Preserve the particular account used for a consequential decision so a later update does not silently rewrite what was known.
 
 The arithmetic and examples are authored applications of OPS.15.1 by Anatoly Levenchuk, read in full through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`; see the pinned source and its [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The case supplies no active service times, resource calendars, causal attribution or calibrated forecast. Its numerical checks cannot establish those missing results or stand in for independent agent evaluation.
 
+<a id="OM.C02:attribution"></a>
 ## Attribution and source scope
 
 Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md). FPF sources are by Anatoly Levenchuk, FPF Library, under CC BY 4.0. This AOM adaptation adds operating instructions, explanations and constructed examples under the stated limits; it does not reproduce or implement every source method.

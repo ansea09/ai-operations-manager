@@ -2,14 +2,17 @@
 id: OM.P04
 kind: pattern
 title: Prepare and Admit Work Proportionately
-version: 0.1.3
+version: 0.1.4
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-11-27
+updated: 2026-11-30
 editorial_status: published
 distribution: public
+topics:
+  - work-requests
+  - flow-capacity
 intended_use: Prepare the next useful operation and make or propose a bounded admission decision using current inputs, qualified provision, receiving conditions and actual authority.
 applicability:
   - A grounded request and suitable method need an operational readiness or start decision.
@@ -55,12 +58,14 @@ Use this method when a queue owner or authorized practitioner must decide whethe
 
 This is an authored method. Its examples are constructed, and its local policies are supplied assumptions.
 
+<a id="OM.P04:inputs"></a>
 ## Minimum inputs and short path
 
 Recover the current receiving result, the next operation and its method, the product/version to be acted on, indispensable inputs, necessary competence/access, usable resource window, relevant dependencies, acceptance or next-use conditions and the governing admission rule. Preserve existing commitments and independent protection. A current adequate preparation note from [OM.P14](OM.P14-select-a-method-and-prepare-the-next-step.md) can supply much of this account.
 
 For a familiar small repair, ready inputs, a suitable available window and an applicable standing rule can settle the decision directly. Apply that rule and check the resulting work. There is no required ceremony, percentage of analysis or universal Definition of Ready. An authorized immediate protective response follows its own rule; this method does not delay it for ordinary backlog preparation.
 
+<a id="OM.P04:procedure"></a>
 ## Procedure
 
 1. **State the exact admission question.** Identify the case, version, next operation, intended product and receiving use. Separate selection of an option, an accepted commitment, admission into a controlled population and actual start. Establish which of these the current authority can decide.
@@ -72,6 +77,7 @@ For a familiar small repair, ready inputs, a suitable available window and an ap
 7. **Apply the actual admission and exception rule.** Record the controlled boundary, eligibility, permit or workload effect, current inputs/provision, responsible holder and disposition. Use standing delegated authority when it suffices. If an unresolved condition prevents an unconditional start, name the dependent operation and permitted independent work. A request for a missing input does not establish that it has been supplied.
 8. **Verify the next event and retain the continuation.** On execution, preserve actual start, result/version, required checks and transfer evidence. Preparation completion does not establish later acceptance or benefit. Keep remaining work, original waiting origin, current obligation and the condition that would stop, recall or reopen the operation.
 
+<a id="OM.P04:admit-preparation-as-work"></a>
 ## Admit preparation as work
 
 Preparation can reduce avoidable late questions and returns. It also consumes attention, tools and review, and can produce decisions or artifacts that become stale before use. Control that demand at the resolution needed for the next start.
@@ -84,6 +90,7 @@ Keep the prepared version, its dependencies and any material expiry or review tr
 
 If gathering missing knowledge needs substantial research, a prototype or a specialist trial, prepare that as a separate bounded inquiry with its own effort, inputs, receiving decision and stopping condition. It is not free incidental work merely because it precedes implementation. An adequate negative finding can complete the inquiry and justify stopping implementation under the relevant authority.
 
+<a id="OM.P04:slice-work-for-earlier-usable-feedback"></a>
 ## Slice work for earlier usable feedback
 
 A smaller piece helps when its result can be used or can change a receiving decision earlier. Splitting a ticket without changing the route, feedback or usable result can add coordination while leaving the same wait. Begin with the intended use rather than a preferred story size.
@@ -96,6 +103,7 @@ To generate candidates, start with one independently checkable acceptance criter
 4. Check the current conditions and terms. Fit the slice into real windows, keep necessary protection and determine whether changing the promised outcome requires agreement. Earlier feedback is an anticipated benefit, not a realized result or permission to drop essential scope.
 5. Return the slice, receiving decision, acceptance evidence, residual obligation and review trigger. If new information changes the worthwhile outcome, prepare the authorized scope/forecast revision through [OM.P06](OM.P06-reconcile-scope-forecast-and-promise.md); retain the original terms until that revision takes effect.
 
+<a id="OM.P04:constructed-example-preparation-fits-only-after-its-review-is-counted"></a>
 ## Constructed example: preparation fits only after its review is counted
 
 A developer has a two-hour window and current access to prepare test data for tomorrow's acceptance check. The supplied method needs 90 minutes of development and 30 minutes of the only qualified reviewer's attention. The reviewer has no suitable window before the check. The data need that review before use under the supplied rule.
@@ -106,6 +114,7 @@ The developer's window establishes only part of readiness. Return the missing re
 
 **Protection branch:** the developer's two-hour window is reserved for a response that may be required within ten minutes. This preparation has a minimum safe hand-back time of twenty minutes, and the standing rule does not permit weakening response. It cannot borrow that window. Unused time in a record does not establish excess capacity.
 
+<a id="OM.P04:constructed-example-an-inquiry-slice-and-an-indivisible-release"></a>
 ## Constructed example: an inquiry slice and an indivisible release
 
 A release requires both a payment operation and a verified reversal path. The team proposes dropping reversal to fit the week. The supplied acceptance terms require both; that smaller release is inadmissible under unchanged terms.
@@ -114,12 +123,14 @@ An unresolved interface question can, however, be investigated earlier using a s
 
 **Changed condition:** an authorized recipient now accepts a genuinely independent nonpayment reporting subset, with its own adequate assurance and support. Compare and prepare that subset under the revised scope. The mere existence of separately named child cards would not establish independent use.
 
+<a id="OM.P04:result"></a>
 ## Return, stopping and reopening
 
 Return **next operation and product/version → inputs and method basis → qualified window and protections → receiving use/acceptance → preparation or slice selected → admitted, held or conditional disposition → actual authority → residual work and recall/review condition**. The existing work account can carry this information.
 
 Stop once the start or exact missing contribution is settled. Do not expand a routine admission into an enterprise redesign. Reopen affected conditions after an input/version change, expired access, lost window, changed protected demand, unsuitable feedback, changed receiving use or revised commitment. If preparation is abandoned, preserve useful products and findings, actual costs, remaining duties and any required hand-back. A recorded admission is not evidence of execution.
 
+<a id="OM.P04:grounds"></a>
 ## Grounds and checks
 
 TameFlow supplies right-sized full-kitting, preparation using actual excess capacity and the distinction between target scope and permanently fixed scope. Its no-cost rhetoric, fixed ratios and universal restrictions on scope changes are not adopted. This authored procedure connects those contributions to the existing AOM request, method, capacity and commitment distinctions. The [public bibliography](../../bibliography.md#seven-book-sources) identifies the source editions, contributions and limits; the procedure is not a claim that the books establish this implementation's effectiveness.
@@ -128,6 +139,7 @@ Vacanti and Seele's chapter 7 informs the three ways to generate a candidate sli
 
 Development cases must vary a missing versus existing review slot, independent versus protected availability, stale versus current preparation, legitimate inquiry with an unknown answer, and a usable slice versus a broken mandatory bundle. They must include a positive routine admission under standing authority and preserve emergency protection.
 
+<a id="OM.P04:attribution"></a>
 ## Attribution and source scope
 
 Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md).

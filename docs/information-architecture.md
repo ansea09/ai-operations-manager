@@ -1,0 +1,96 @@
+# Finding and connecting operations methods
+
+Version 0.7.0 · 30 November 2026
+
+## Purpose and readers
+
+The library helps a person or assistant move from an operating question to an applicable contribution: an explanation, a comparison, a qualified request, a next step or a work product that someone can use. A reader may know a method's name, recognize a recurring situation or only know the result that is missing. The information architecture supports these different starting points while retaining one canonical text for each material.
+
+Operations managers use the subject overview and question routes to select a useful contribution. Readers checking a distinction can open the concept index and the supplying method. MCP clients can discover the same cards, topic values, section addresses and relations. Contributors maintain the authored texts and their explicit metadata; the builder derives the catalogue and search representation from those sources.
+
+## One publication, several ways to enter
+
+`AOM.Library` remains the publication. It contains 37 readable units: 17 patterns, seven causal models, eight guides, three cases and two trade-off accounts. Eight separately declared planned units remain unavailable. Existing unit IDs continue to identify the same contributions.
+
+| Entry | Contribution |
+| --- | --- |
+| [OM.G06: Purpose and Architecture](../corpus/en/overview/operations-management-purpose-and-architecture.md) | Explains the work of the operations manager and how results, commitments, flow, resources, trade-offs and development fit together. |
+| [OM.G04: Compose Patterns through Receiving Results](../corpus/en/overview/compose-patterns-through-receiving-results.md) | Connects a working question to conditional candidates, the result needed next and a sufficient stopping point. |
+| [OM.G07: Operations Concepts and Distinctions](../corpus/en/concepts/operations-concepts-and-distinctions.md) | Locates definitions and distinctions whose interpretation can change an operating decision. |
+| [OM.G08: Public Sources and Attribution](../corpus/bibliography.md) | Resolves source identifiers to their public bibliographic or attribution entries. |
+| [OM.G05: Using AI Operations Manager](../corpus/en/overview/using-ai-operations-manager.md) | Explains edition selection, discovery, complete reading, search recovery and method use through MCP. |
+
+A topic is independent of a material's kind. The authored topic vocabulary is `work-requests`, `flow-capacity`, `commitments-forecasting`, `handoffs-acceptance`, `practice-capability`, `service-portfolio` and `library-use`. A unit can contribute to several topics. The catalogue reports the values and counts available in the selected edition, so clients can discover filters without guessing them.
+
+Question routes are conditional. An old task can be waiting in an accepted queue, lack an accepted recipient, have a changed commitment or have an unreliable record. Those situations require different contributions. A sufficient existing result can finish the inquiry. The route does not infer a diagnosis from a matching title or impose a universal sequence of patterns.
+
+## Canonical texts and derived views
+
+Each source body is selected explicitly and bound to an immutable snapshot by its exact bytes and metadata. Cards use the admitted `intended_use`, `applicability`, `topics`, source references and typed relations. They support discovery; full text supplies the method and its conditions. Search continues to use literal English AND matching and returns source excerpts rather than generated summaries. A matching-section locator is supplied only when the excerpt can be located in an explicitly addressed source section.
+
+The source bibliography has one canonical body at `corpus/bibliography.md`. The selection admits that exact public path as OM.G08 and continues to bind it as a licensing/attribution asset. This exception does not admit arbitrary files outside `corpus/en`. The website and MCP expose the same bibliography; no second prose copy is maintained.
+
+Source references with public URLs retain those destinations. A `source:ID` can be resolved to its explicit `OM.G08:ID` entry. A subset without the bibliography preserves the unresolved reference and its access limit. It does not substitute a different source or invent an entry.
+
+## Addresses and reading boundaries
+
+Unit IDs retain their existing meaning. Authored anchors immediately before Markdown headings give important sections stable addresses of the form `OM.P13:section-name`. The address is written in the source; moving a section or changing its heading does not require renaming it. Contributors preserve existing anchors or provide a deliberate alias when an address still refers to the same contribution.
+
+`get_table_of_contents` without a unit returns catalogue cards and topic/kind facets. Supplying `unit` returns the addressable sections of that material. `read_section` accepts the full unit ID or a discovered section ID. Its optional `through` endpoint includes the ending section and its children and must belong to the same unit. A reversed or cross-unit range is rejected. A missing address is not silently redirected to a similarly named heading.
+
+Selected text is an exact substring of the canonical body. The original `content_sha256` identifies the whole unit; `selection_sha256` identifies the selected text. The source range and citation identify its position. `offset` and `next_offset` count Unicode characters relative to the selected text. `source_range.start_character` and `source_range.end_character` locate that selection in the complete canonical unit, using zero-based, end-exclusive positions. A fragment response also identifies the full unit, intended use and applicability. These locators help recover necessary conditions; they do not establish that every fragment can be applied independently.
+
+The website provides safe links to unit and section readings, the source catalogue and connected materials. Canonical Markdown remains escaped source text; embedded HTML and scripts are not executed. HTTP citations name the configured public origin and selected snapshot rather than trusting a forwarded hostname.
+
+## Relations describe different contributions
+
+The relation vocabulary distinguishes explanation, examples, boundaries, hypothesis checks, use of a model, required results, continuations and alternatives. Operational edges retain their condition, supplied result and reuse or stopping rule. `requires_result` points from the consuming method to the supplier. `continues_with` points toward a possible next receiving operation. Neither is an unconditional schedule.
+
+Cards and full readings expose outgoing authored relations. Backlinks retain incoming authored relations separately from literal mentions and provide outgoing navigation as well. A literal occurrence of an ID is not evidence of a prerequisite. A group of catalogue entries is not a composed method merely because the entries share a topic.
+
+## Compatibility and verification
+
+The seven MCP operations and existing required arguments are retained. Catalogue and reading responses add navigation information. Old full-unit reads preserve their bytes, hashes and continuation semantics. The runtime continues to read archived snapshots; old sources without authored topics retain their recorded topic metadata, and material without explicit anchors remains readable as a whole. New source preparation uses authored topics rather than assigning every unit the same label.
+
+The verification protects the following results:
+
+- Every selected full body reads exactly, including after a snapshot switch and rollback.
+- Topic filtering narrows the intended set before pagination; type and topic remain independent.
+- Cards agree with admitted metadata, and section locators resolve to canonical text without losing their parent unit or edition.
+- Section ranges preserve nested headings, Unicode, continuation boundaries and source hashes; malformed, missing, cross-unit and stale requests fail explicitly.
+- Every local source identifier in the published selection resolves through the bibliography. Source URLs and authored relation conditions remain recoverable.
+- Human navigation uses the same snapshot as MCP, escapes source text and does not convert external or malformed links into trusted local routes.
+- Operating questions can enter through G04, follow a candidate to its full method and preserve the stated result, recipient and stop/reuse condition. A sufficient request or accepted queue must not be turned into a compulsory investigation.
+
+Tests for the access arrangement inspect these contributions directly. They retain the original operating question and distinguish retrieval, reading, navigation and an applied conclusion. The release checks cover the complete selected corpus and the new navigation contracts. The observed results are recorded below.
+
+## Release verification
+
+The full local suite passed 253 tests. The relation check covered 37 units, 116 authored edges and eight relation kinds; the contract examples covered seven operations and 29 exchanges. The public package contains 124 explicitly selected, hashed and licensed files. No dependency was added.
+
+Additional corpus checks read all 37 bodies byte for byte, resolved all 365 authored section addresses to their canonical character positions and verified all 34 authored source identifiers against OM.G08. Sixteen admitted references use `source:ID` locators; the remaining source references retain public URLs. Public-origin catalogue, section catalogue, ranged read, search and backlinks responses pass the application schema. Topic filtering was checked before pagination and independently of material kind.
+
+A migration rehearsal used the preceding public corpus and the new corpus: 34 old bodies → 37 new bodies → rollback to 34 old bodies → 37 new bodies again. Every complete body matched its source at each step; a request for the previous snapshot was rejected after each switch. The snapshots were `0287b5fe12af907873be1c44931589cdbc10c063e68e0b77c6700f11ba18037b` and `8f23a0dc4b6602069b644db9d6e4ee703a2f7cce484dc6f7e78665da3dd50f61`.
+
+Integration testing found and corrected three classes of defect: incomplete response-schema extensions, missing runtime modules in recovery archives, and a new catalogue dependency that prevented an otherwise permitted direct read. The resulting regressions check full source recovery, archive module closure, discovery withdrawal and complete withdrawal separately.
+
+An editorial review followed six constructed questions from G04 to their complete supplying methods. It checked the following receiving results and boundaries:
+
+| Question | Main contribution | Product and stopping condition |
+| --- | --- | --- |
+| The request already specifies an adequate next action | P13; P14 only if method choice remains open | Reuse the sufficient request and known procedure; no compulsory new business case or investigation. |
+| No personal acknowledgement, but an established service queue owns the continuation | P12 | Reconciled responsibility under the actual queue rule; no unsupported lost-work claim. |
+| Two checks need four exclusive hours within three available hours | M03 and P05 | A demonstrated infeasibility under the stated windows; P06 only for a resulting promise decision. |
+| The forecast moved while the accepted date did not | P06 | The forecast, retained commitment, feasible alternatives and the decision belonging to the actual authority. |
+| A developer-tool repair is invisible but already included in the feature estimate | P11 | A visible contribution linked to the existing load account, without adding the same hours twice. |
+| One adverse observation does not distinguish a causal explanation | P18, with G03/P02 where measurement is unresolved | A bounded interpretation and justified response or continued observation; independently warranted protective action remains available. |
+
+This was an editorial route review. It verifies that the navigation preserves the methods' supplied conditions and useful stopping points. Retrieval and exact reading are checked separately by the executable tests.
+
+## Design grounds
+
+This design follows the distinction between publication assembly and semantic relationships in [FPF Library Reference:6](https://fpf.tools/Library.Reference:6), the connection between publications and whole-language explanations in [Reference:11](https://fpf.tools/Library.Reference:11), complementary discovery in [KCAE.INDEX](https://fpf.tools/KCAE.INDEX), sufficient source delivery in [KCAE.DELIVER](https://fpf.tools/KCAE.DELIVER) and useful-result evaluation in [KCAE.EVAL](https://fpf.tools/KCAE.EVAL). The compared FPF edition is source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`, served as snapshot `20261126T210836Z-2911a9cddef818df`.
+
+These grounds do not require another Suite, embeddings or duplicate publications. The implementation uses the distinctions needed by this operations library while retaining its own model, pattern, guide, case and trade-off forms.
+
+© 2026 Anna Lubenchenko. [CC BY 4.0](../LICENSES/CC-BY-4.0.txt).

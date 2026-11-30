@@ -15,7 +15,7 @@ EMPTY_SEARCH = (
     'No matches in this successful search. This does not establish that a method or cause is absent. '
     'Preserve the original question; try a shorter English query and check kind/topic filters. '
     'Use one genuinely different formulation or inspect contents instead of looping over synonyms. '
-    'For software navigation, look for OM.G04 in the catalogue and read it if available. '
+    'For operating-question routes, look for OM.G04 in the catalogue and read it if available. Use catalogue topics and unit cards to find an adequate candidate. '
     'A search hit is a candidate, not a diagnosis. Keep the response snapshot for connected reads.'
 )
 

@@ -1,0 +1,202 @@
+"""Reader routes expose one canonical corpus through useful, safe navigation."""
+from copy import deepcopy
+from html.parser import HTMLParser
+import importlib.util
+import json
+from pathlib import Path
+import re
+import tempfile
+import unittest
+from unittest.mock import patch
+from urllib.parse import parse_qs, urlsplit
+
+from aom.build import build
+from aom.hosting import PublicHosting
+from aom.store import activate
+
+ROOT = Path(__file__).resolve().parents[1]
+SDK = importlib.util.find_spec('mcp') is not None and importlib.util.find_spec('httpx') is not None
+if SDK:
+    import httpx
+    from aom.server import create_app
+
+
+class ReaderHTML(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+        self.card_ids = []
+        self.canonical = []
+        self.in_canonical = False
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'a' and 'href' in attrs:
+            self.links.append(attrs['href'])
+        if tag == 'article' and 'data-unit' in attrs:
+            self.card_ids.append(attrs['data-unit'])
+        if tag == 'pre' and attrs.get('id') == 'canonical-text':
+            self.in_canonical = True
+
+    def handle_endtag(self, tag):
+        if tag == 'pre':
+            self.in_canonical = False
+
+    def handle_data(self, data):
+        if self.in_canonical:
+            self.canonical.append(data)
+
+
+@unittest.skipUnless(SDK, 'Install serving dependencies for reader routes.')
+class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.store = Path(self.temp.name) / 'store'
+        self.snapshot = build(ROOT, Path('selections/public.json'), self.store)['snapshot']
+        activate(self.store, self.snapshot, None)
+        self.settings = PublicHosting('https://reader.example', burst=1000, rate_per_second=1000)
+        self.app = create_app(self.store, public=self.settings)
+        self.selection = json.loads((ROOT / 'selections/public.json').read_text())
+        self.units = {unit['metadata']['id']: unit for unit in self.selection['units']}
+
+    def web(self):
+        return httpx.AsyncClient(transport=httpx.ASGITransport(app=self.app), base_url=self.settings.origin)
+
+    def params(self, **extra):
+        return {'publication': 'AOM.Library', 'snapshot': self.snapshot, **extra}
+
+    def html(self, response):
+        self.assertEqual(200, response.status_code, response.text)
+        self.assertEqual(self.snapshot, response.headers['X-AOM-Snapshot'])
+        parser = ReaderHTML()
+        parser.feed(response.text)
+        return parser
+
+    def source(self, uid):
+        return (ROOT / self.units[uid]['path']).read_text()
+
+    async def test_home_offers_all_entry_guides_and_real_topic_facets(self):
+        async with self.web() as web:
+            response = await web.get('/')
+        page = self.html(response)
+        for uid in ('OM.G04', 'OM.G05', 'OM.G06', 'OM.G07', 'OM.G08'):
+            self.assertTrue(any(urlsplit(url).path == '/unit/' + uid for url in page.links), uid)
+        for topic in ('work-requests', 'flow-capacity', 'commitments-forecasting',
+                      'handoffs-acceptance', 'practice-capability', 'service-portfolio', 'library-use'):
+            self.assertTrue(any(parse_qs(urlsplit(url).query).get('topic') == [topic] for url in page.links), topic)
+        self.assertIn('name="kind"', response.text)
+        self.assertIn('name="topic"', response.text)
+        self.assertNotRegex(response.text.lower(), r'\b(?:draft|preview)\b')
+
+    async def test_catalogue_type_and_topic_are_independent_filters(self):
+        async with self.web() as web:
+            requests = self.html(await web.get('/publication/AOM.Library', params=self.params(topic='work-requests')))
+            models = self.html(await web.get('/publication/AOM.Library', params=self.params(kind='model')))
+            self.assertIn('OM.P13', requests.card_ids)
+            self.assertIn('OM.P14', requests.card_ids)
+            self.assertNotIn('OM.M03', requests.card_ids)
+            self.assertIn('OM.M03', models.card_ids)
+            self.assertNotIn('OM.P13', models.card_ids)
+            for args in ({'topic': 'unknown-topic'}, {'kind': 'unknown-kind'}):
+                invalid = await web.get('/publication/AOM.Library', params=self.params(**args))
+                self.assertEqual(400, invalid.status_code)
+                self.assertIn('Unknown catalogue filter', invalid.text)
+
+    async def test_complete_read_preserves_source_and_exposes_sections_relations_sources(self):
+        async with self.web() as web:
+            response = await web.get('/unit/OM.P13', params=self.params())
+            page = self.html(response)
+            self.assertEqual(self.source('OM.P13'), ''.join(page.canonical))
+            sections = [url for url in page.links if urlsplit(url).path.startswith('/unit/OM.P13:')]
+            self.assertTrue(sections)
+            self.assertIn('Connected contributions', response.text)
+            self.assertIn('Needed result:', response.text)
+            self.assertIn('Reuse or stop:', response.text)
+            self.assertIn('Sources and attribution', response.text)
+            self.assertTrue(any(urlsplit(url).path.startswith('/unit/OM.G08') for url in page.links))
+            selected = self.html(await web.get(sections[0]))
+            selected_text = ''.join(selected.canonical)
+            self.assertIn(selected_text, self.source('OM.P13'))
+            self.assertNotEqual(selected_text, self.source('OM.P13'))
+            self.assertTrue(any(urlsplit(url).path == '/unit/OM.P13' for url in selected.links))
+
+    async def test_subsection_range_preserves_named_selection_and_current_edition(self):
+        keys = re.findall(r'<a id="(OM.P13:[A-Za-z0-9._-]+)"></a>', self.source('OM.P13'))
+        self.assertGreaterEqual(len(keys), 2)
+        async with self.web() as web:
+            response = await web.get('/unit/' + keys[0], params=self.params(through=keys[1]))
+            page = self.html(response)
+            self.assertIn('through <code>' + keys[1], response.text)
+            self.assertIn(''.join(page.canonical), self.source('OM.P13'))
+            for url in page.links:
+                if urlsplit(url).path.startswith(('/unit/', '/publication/')):
+                    self.assertEqual([self.snapshot], parse_qs(urlsplit(url).query)['snapshot'])
+
+    async def test_relative_bibliography_and_guide_links_resolve_to_canonical_units(self):
+        async with self.web() as web:
+            response = await web.get('/unit/OM.G04', params=self.params())
+            page = self.html(response)
+            self.assertIn('Links from this text', response.text)
+            bibliography = [url for url in page.links if urlsplit(url).path == '/unit/OM.G08']
+            self.assertTrue(bibliography)
+            source_page = self.html(await web.get(bibliography[0]))
+            self.assertEqual(self.source('OM.G08'), ''.join(source_page.canonical))
+            self.assertFalse(any('/../' in url or url.endswith('.md') for url in page.links if url.startswith('/')))
+
+    async def test_filtered_search_and_continuation_keep_the_query_and_snapshot(self):
+        async with self.web() as web:
+            filtered = await web.get('/search', params={'q': 'work request', 'kind': 'pattern',
+                'topic': 'work-requests', 'snapshot': self.snapshot})
+            selected = self.html(filtered)
+            self.assertIn('OM.P13', selected.card_ids)
+            self.assertNotIn('OM.M03', selected.card_ids)
+            self.assertIn('value="pattern" selected', filtered.text)
+            self.assertIn('value="work-requests" selected', filtered.text)
+            page = self.html(await web.get('/search', params={'q': 'work', 'snapshot': self.snapshot}))
+            next_links = [url for url in page.links if parse_qs(urlsplit(url).query).get('cursor')]
+            self.assertEqual(1, len(next_links))
+            query = parse_qs(urlsplit(next_links[0]).query)
+            self.assertEqual(['work'], query['q'])
+            self.assertEqual([self.snapshot], query['snapshot'])
+            following = self.html(await web.get(next_links[0]))
+            self.assertTrue(following.card_ids)
+            self.assertFalse(set(page.card_ids) & set(following.card_ids))
+
+    async def test_reading_routes_reject_a_stale_snapshot(self):
+        async with self.web() as web:
+            for path, args in (
+                ('/publication/AOM.Library', {'snapshot': '0' * 64}),
+                ('/unit/OM.G06', self.params(snapshot='0' * 64)),
+                ('/search', {'q': 'work', 'snapshot': '0' * 64}),
+            ):
+                with self.subTest(path=path):
+                    response = await web.get(path, params=args)
+                    self.assertEqual(409, response.status_code)
+                    self.assertNotIn('canonical-text', response.text)
+
+    async def test_cards_relations_and_sources_cannot_inject_active_markup(self):
+        original = self.app.state.library.call
+        marker = '<svg onload="alert(1)">'
+        def injected(request):
+            result = deepcopy(original(request))
+            if request['tool'] == 'read_section' and result['status'] == 'ok':
+                card = result['data']['unit']
+                card['title'] = marker
+                card['intended_use'] = marker
+                card['resolved_sources'] = [{'reference': marker, 'kind': 'external', 'url': 'javascript:alert(1)'}]
+                for relation in card['relations']:
+                    relation['note'] = marker
+            return result
+        with patch.object(self.app.state.library, 'call', side_effect=injected):
+            async with self.web() as web:
+                response = await web.get('/unit/OM.P13', params=self.params())
+        self.html(response)
+        self.assertNotIn('<svg', response.text)
+        self.assertNotIn('href="javascript:', response.text)
+        self.assertIn('&lt;svg', response.text)
+        self.assertIn("default-src 'none'", response.headers['Content-Security-Policy'])
+
+
+if __name__ == '__main__':
+    unittest.main()

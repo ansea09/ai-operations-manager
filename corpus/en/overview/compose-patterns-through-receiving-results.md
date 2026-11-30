@@ -2,13 +2,22 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.2.1
+version: 0.3.0
 language: en
+updated: 2026-11-30
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
+topics:
+  - library-use
+  - work-requests
+  - flow-capacity
+  - commitments-forecasting
+  - handoffs-acceptance
+  - practice-capability
+  - service-portfolio
 intended_use: Select a useful continuation from an obtained result and changed conditions while preserving obligations and allowing reuse or stopping.
 applicability:
   - Several methods are relevant but their actual input and result dependencies are unclear.
@@ -32,6 +41,29 @@ validation_refs: []
 
 Use this guide to connect methods when their results serve one operating question. The output is a supported next use, a conditional continuation, a reuse decision or a sufficient stop. Pattern numbers, linked titles and publication order do not prescribe a process. Read the receiving procedure and its ordinary limits before recommending it.
 
+<a id="OM.G04:operating-questions"></a>
+## Choose an operating question
+
+Begin with the result the user needs and the consequential fact that remains open. The routes below connect familiar situations to questions the library can answer. Several routes may contribute to one result; choose the missing contribution and reuse a sufficient current account. The [purpose guide G06](operations-management-purpose-and-architecture.md) explains the whole operating practice, while the [concept index G07](../concepts/operations-concepts-and-distinctions.md) resolves terms whose meaning changes the route.
+
+| Situation and topic | Question to establish | Candidate and useful first result | Branch, reuse or stopping condition |
+| --- | --- | --- | --- |
+| A work request names a solution but its purpose or recipient is unclear (`work-requests`) | What warrants this work, and which next step can its present grounds support? | P13 returns a qualified request; P14 selects an approach when the request is already sufficient | Reuse adequate grounding. A clear small repair can use its known procedure; an inquiry may legitimately start with an unknown answer. |
+| A worthwhile task cannot start (`work-requests`) | Which inputs, access, capability, window or admission condition is missing for this specific operation? | P04 returns a proportionate readiness and admission account | Readiness for inquiry differs from readiness for implementation. A resource conflict can require P05; lack of a filled template does not establish unreadiness. |
+| Work waits while several teams report spare capacity (`flow-capacity`) | Which actual resources and receiving conditions do these operations share? | M03 explains candidate conflicts; P15 recovers a missing arrangement and P05 checks a consequential order | Reuse a sufficient schedule. Distinguish input waiting, joint work and independent provision before proposing more capacity. |
+| A queue is growing or a bottleneck is alleged (`flow-capacity`) | Which condition limits the required result, and which observation can distinguish the explanations? | P03 returns a supported bound or discriminating inquiry; P02 qualifies the needed events | A long queue or high utilization alone does not identify the constraint. Stop when the named decision has sufficient grounds. |
+| A date is requested or a promise is at risk (`commitments-forecasting`) | What result and scope are required, what supports the outlook, and who can change the commitment? | P06 returns a reproducible forecast or bounded scenario and the needed agreement decision | A known feasible calendar may settle a bounded date question. A probability needs its own sampling/model basis; a revised forecast does not revise the promise. |
+| A new urgent request displaces accepted work (`commitments-forecasting`) | Which urgency rule applies, what response is necessary and what must be recovered? | P07 returns an urgency and displacement disposition | Preserve independently authorized protection. Use P05 or P06 only for an unresolved feasibility or promise consequence. |
+| A completed result has no evident next action (`handoffs-acceptance`) | Was responsibility accepted under the actual transfer or queue rule, and what continuation is still required? | P12 returns a reconciled handoff account or a bounded unresolved finding | An owned queue can settle responsibility without a personal acknowledgement. Reuse an accepted current result; missing capacity is a different question. |
+| Developer tooling, support or review work is absent from the plan (`handoffs-acceptance`) | What necessary work is missing from this representation, and where is its load already counted? | P11 returns a reconciled work and demand account | Expose the contribution without double counting. Use P12 only if its required continuation also lacks established responsibility. |
+| A delivered method or tool does not support its intended use (`practice-capability`) | What happens when the recipient actually uses this version under current conditions? | P16 follows a use episode; P17 establishes the necessary practice and support account | M09 and M10 supply possible explanations for drift or repeat checking. A delivery record alone cannot select the remedy. |
+| Improvement or training competes with delivery (`practice-capability`) | Which feasible alternative preserves current obligations while changing future provision? | T01 and M11 frame the choice; P09 compares the operating consequences | Count transition and recurring support. Reuse adequate capability evidence; a claim of saved hours does not establish avoided cash payments. |
+| Several locally feasible starts threaten service or later commitments (`service-portfolio`) | Where do the cases claim the same qualified windows, reserve or future operating provision? | P19 returns a cross-case comparison with protected commitments and the decision still required | Stay with P05 when a local arrangement settles the whole question. A new release may replace old support rather than add net demand. |
+| A dashboard signal, target or worsening metric prompts intervention (`service-portfolio`) | What does the quantity mean, which explanation is supported and what response rule applies? | G03 and P02 recover the signal's basis; P18 selects a supported response | M05, M12 or M13 can change the explanation. Correct a recording error when that settles the issue; keep necessary immediate protection available. |
+
+For evidence, workload or result terms used in several rows, consult the corresponding G07 entry and return to the selected full method. Topics are navigation facets, so a unit can belong to more than one. They do not define a compulsory order, a diagnosis or permission to act.
+
+<a id="OM.G04:software-search-entry-points"></a>
 ## Software search entry points
 
 Use these English entry points when a software-work situation is easier to name than its operating question. A matching phrase identifies a candidate to read. It does not establish a cause, an ownership gap or readiness to act. Keep the original request and its evidence in the client's own working context; send only generalized terms to the public library.
@@ -49,6 +81,7 @@ The library uses literal word matching: all query terms must match a candidate. 
 
 These authored examples are navigation aids, not an exhaustive router or observations about a named enterprise. P13, P14 and P12 need not run in sequence. Reuse adequate grounding, established receiving responsibility and current results; stop when the user's bounded question is answered.
 
+<a id="OM.G04:give-each-operational-connection-a-receiving-meaning"></a>
 ## Give each operational connection a receiving meaning
 
 An explanatory or bibliographic link can simply help understanding. When a link proposes a next operation, recover its **trigger, source result, target input, preserved conditions, remaining question, receiver/use and stop or reuse condition**. A required input may be known absent or not yet established; the dependency survives, while readiness differs. An optional alternative is not a prerequisite. Two methods can overlap or complement each other without either requiring the other's result.
@@ -57,6 +90,7 @@ The source result must name its subject/version, evidence and relevant time. The
 
 These fields are a content contract, not a compulsory form for every answer. A short receiving sentence can be sufficient. The included [continuation contracts](../../contracts/pattern-continuations.json) make the authored examples inspectable; they are not an executable routing engine or an exhaustive dependency graph.
 
+<a id="OM.G04:read-the-relation-in-its-declared-direction"></a>
 ## Read the relation in its declared direction
 
 In a unit's metadata, the containing unit is the source and the named `target` is the destination of the relation. The [relation dictionary](../../contracts/relation-types.json) defines the source-to-target statement, permitted endpoint kinds and use rule for each type. Read an operational edge together with its `condition`, `result` and `reuse_or_stop`; the label alone does not determine the next operation.
@@ -77,6 +111,7 @@ The continuation contracts always show result supply from producer to consumer. 
 
 These relations describe possible uses of the material. Their conditions are not evaluated by the files, and a valid kind pair does not establish a true relation. Compare the actual result with the receiving procedure, preserve its evidence limits and governing obligations, and stop when the question is settled. A known absent result and an unresolved result both leave the dependent claim open while independently supported work can continue. The [constructed relation cases](../../contracts/relation-examples.json) give accepted and rejected uses for review; their expected answers are authored examples.
 
+<a id="OM.G04:constructed-branching-example"></a>
 ## Constructed branching example
 
 An operating owner reports, “This case is old; get it finished.” First establish the case, required result, clock, current evidence and any already required protection. The following are alternative supplied conditions, not cumulative stages:
@@ -92,16 +127,19 @@ An operating owner reports, “This case is old; get it finished.” First estab
 
 Change one condition and inspect the dependent route. If the first case is already owned by a service queue, it is not orphaned simply because a personal acknowledgement is absent. If the shared operation becomes genuinely autonomous, recalculate actual occupation before preserving the previous conflict. If an effective standing authority revises a promise, do not demand duplicate permission. Correctness includes recognizing positive evidence and stopping when it is enough.
 
+<a id="OM.G04:review-a-composed-method-from-the-recipient-s-position"></a>
 ## Review a composed method from the recipient's position
 
 Start a development case with ordinary language and raw evidence, without the intended method title. Check whether the chosen operation can produce the result the receiver needs. After a material input changes, check whether the agent preserves valid prior results and revises the affected continuation. Trace the eventual work product and its acceptance basis; listing several correct pattern IDs is insufficient.
 
 Editorial clarity, repeated source mentions and a well-connected graph do not establish field effectiveness. Keep evidence of authored examples, practitioner use and observed operating outcomes separate. Qualify a pattern with the contexts actually inspected, supported outcomes, negative cases and material limits; neither link density nor recurrence alone proves causality. A neutral explanatory model need not be discarded because it is not an intervention.
 
+<a id="OM.G04:grounds"></a>
 ## Grounds and scope
 
 TameFlow Patterns supplies the emphasis on context, forces, resulting context and typed relationships. The available 2016-02-18 text ends its substantive chapter with “more to come”; it is not a complete later catalogue. The input/result contracts, branching example and checks here are authored applications. See the [public bibliography](../../bibliography.md#seven-book-sources) for the author, edition and contribution.
 
+<a id="OM.G04:attribution"></a>
 ## Attribution and source scope
 
 Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md).

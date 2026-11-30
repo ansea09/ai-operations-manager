@@ -185,7 +185,15 @@ class LibraryRuntimeTests(unittest.TestCase):
         self.assertTrue(authored, "The fixture must exercise authored relationships.")
         source, expected = authored[0]
         result = self.call("backlinks", id=expected["target"], expected_snapshot=self.snapshot)["data"]
-        self.assertIn(expected, result["links"])
+        actual = next(link for link in result["links"] if link["kind"] == "authored"
+                      and link["source"] == expected["source"]
+                      and link["relation_type"] == expected["relation_type"])
+        self.assertEqual({k: v for k, v in expected.items() if k != "citation"},
+                         {k: v for k, v in actual.items() if k != "citation"})
+        for field, value in expected["citation"].items():
+            self.assertEqual(value, actual["citation"][field])
+        self.assertEqual(self.snapshot, actual["citation"]["snapshot"])
+        self.assertEqual("corpus/en/" + source["id"] + ".md", actual["citation"]["source_path"])
         for link in result["links"]:
             self.assertEqual(expected["target"], link["target"])
             if link["kind"] == "literal_mention":

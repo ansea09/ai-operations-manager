@@ -15,6 +15,7 @@ import sqlite3
 from urllib.parse import quote
 from .common import AOMError, canonical_bytes, sha256_bytes
 from .constraints import valid_identifier, valid_topic
+from .navigation import parse_sections
 
 SELECTION_VERSION = "aom-i1-selection-v1"
 SNAPSHOT_VERSION = "aom-i1-snapshot-v1"
@@ -276,7 +277,8 @@ def _verify_manifest(snapshot_dir):
             _fail("Snapshot entry shape is invalid.", "unavailable")
         _metadata(entry["metadata"], pub_ids, identity["scope"])
         relative = PurePosixPath(entry["path"])
-        if relative.parts[:2] != ("corpus", "en") or ".." in relative.parts or str(relative) != entry["path"] or "\\" in entry["path"] or relative.suffix != ".md":
+        bibliography = identity["scope"] in PUBLIC_SCOPES and entry["path"] == "corpus/bibliography.md" and entry["id"] == "OM.G08"
+        if (relative.parts[:2] != ("corpus", "en") and not bibliography) or ".." in relative.parts or str(relative) != entry["path"] or "\\" in entry["path"] or relative.suffix != ".md":
             _fail("Snapshot source locator is invalid.", "unavailable")
         if entry["id"] != entry["metadata"]["id"] or entry["id"] in ids or entry["path"] in paths:
             _fail("Snapshot identifiers are inconsistent.", "unavailable")
@@ -323,6 +325,7 @@ def _read_unit(folder, unit):
     body = raw.decode("utf-8")
     if not body.strip() or "\x00" in body:
         _fail("Canonical text is invalid.", "unavailable")
+    parse_sections(body, unit["id"])
     return body
 
 

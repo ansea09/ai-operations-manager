@@ -2,13 +2,16 @@
 id: OM.P12
 kind: pattern
 title: Reconcile Handoffs and Recover Orphaned Work
-version: 0.3.4
+version: 0.3.5
 language: en
+updated: 2026-11-30
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
+topics:
+  - handoffs-acceptance
 intended_use: Find necessary continuations without established responsibility and restore a supported next step.
 applicability:
   - A request, completed contribution or expected acceptance has no reliable account of its next responsible step.
@@ -42,6 +45,7 @@ validation_refs: []
 
 This is an authored method for AI Operations Manager. It specifies a diagnostic and recovery procedure. It is available as a public source text.
 
+<a id="OM.P12:use"></a>
 ## Use this when
 
 A sender believes the next team has the work, but no responsible continuation can be established; a result is complete locally but nobody has taken responsibility for checking or using it; or a customer commitment has no visible path from one contribution to the next.
@@ -50,12 +54,14 @@ The receiving question is which necessary continuation is unclaimed, merely unre
 
 The first useful result is a reconciled handoff account and an authorized recovery proposal, or a bounded conclusion that the work was not orphaned. The method can finish by correcting the representation; it need not create a new workflow or move every card.
 
+<a id="OM.P12:software-search-entry-points"></a>
 ## Software search entry points
 
 A **QA result handoff**, a review awaiting a receiver, or a task returned after testing can raise the question of who owns the required continuation. For a **QA handoff**, compare the tested version, result, receiving rule and any later return before classifying the gap. A closed test record does not by itself accept a release; a later return does not by itself invalidate the earlier check. Use P14 when the open question is which result can be reused or what additional check is warranted, and P12 when responsibility for that continuation needs reconciliation.
 
 An owned service queue can establish responsibility without a personal acknowledgement. Missing comments or an empty assignee leave evidence unresolved; they do not prove orphaned work. Read the procedure below before applying this entry point. The [software search guide in G04](../overview/compose-patterns-through-receiving-results.md#software-search-entry-points) also provides alternative queries and scope limits.
 
+<a id="OM.P12:mechanism"></a>
 ## Mechanism and live alternatives
 
 When each side assumes the other owns the next step, a necessary action can remain unclaimed. Local completion and sending a message may make this gap less visible. Work then waits without the control that an owned queue would provide, even when a capable resource could perform the next action.
@@ -64,6 +70,7 @@ An alternative is that responsibility was accepted through an established servic
 
 For this pattern, an orphaned continuation is a required next action for which the applicable arrangement and checked evidence do not establish a responsible continuation, with the scope of that finding stated. When the evidence is insufficient to distinguish an ownership gap from an unrecorded acceptance, return unresolved rather than confirmed loss.
 
+<a id="OM.P12:distinguish-the-events"></a>
 ## Distinguish the events
 
 | Event or condition | What it can establish | What it does not establish by itself |
@@ -77,6 +84,7 @@ For this pattern, an orphaned continuation is a required next action for which t
 
 These distinctions do not prescribe six mandatory tracker statuses or a new manual acknowledgement for every step. An existing queue or atomic transaction can establish several events when its actual rule and evidence support that interpretation. One performer can retain responsibility across actions without handing work to themselves. Final-result acceptance may also create a further obligation, such as deployment or support; follow it only when it belongs to the required result.
 
+<a id="OM.P12:inputs"></a>
 ## Minimum inputs
 
 - The required result or outstanding commitment, affected case and original waiting origin.
@@ -86,6 +94,7 @@ These distinctions do not prescribe six mandatory tracker statuses or a new manu
 
 Do not derive the complete population only from active tickets. Reconcile relevant commitments, completed contributions awaiting use, review requests, support messages and owned queues at the selected boundary. Use the smallest scope that can answer the question; an uncovered part stays an evidence limit.
 
+<a id="OM.P12:procedure"></a>
 ## Procedure
 
 1. **Define the expected continuation.** Identify what result still requires an action, why it is required, and which conditions or cancellation decision would remove that requirement. Retain case identity, the relevant version and the customer's original waiting origin.
@@ -96,6 +105,7 @@ Do not derive the complete population only from active tickets. Reconcile releva
 6. **Recover under the existing authority.** Propose the smallest repair: reconcile the record; resend the precise missing artifact; have the appropriate service accept or explicitly decline the next action; return incomplete inputs; or route an unresolved responsibility decision to its actual authority. Preserve prior work and history. Recheck artifact currency, other obligations and resource feasibility before recommending a restart. The diagnostic agent does not assign people or start work by naming them.
 7. **Verify the repair at its own boundary.** Confirm the applicable acceptance of responsibility and the supported next step, or preserve the explicit refusal/unresolved decision. If work later occurs, verify its result separately. Do not report sending a reminder as recovered flow, and do not reset waiting age when a new record is created.
 
+<a id="OM.P12:result"></a>
 ## Return
 
 Return the affected case and version, expected continuation, transfer rule, evidence from both sides, supported disposition, current responsibility or gap, readiness/capacity questions, proposed repair, affected commitments, and the condition for review. A compact result may say:
@@ -106,6 +116,7 @@ For a confirmed unclaimed continuation, name the evidence and scope that establi
 
 Use [OM.P11](OM.P11-discover-and-account-for-invisible-work.md) when recovery reveals missing coordination or enabling work. Use [OM.P05](OM.P05-protect-shared-capacity-and-control-release.md) for capacity and [OM.P06](OM.P06-reconcile-scope-forecast-and-promise.md) for a changed promise. Use [OM.P04](OM.P04-prepare-and-admit-work-proportionately.md) for proportionate preparation and admission when that question remains open. OM.P08 (final acceptance) remains planned. A consumer description or a link does not establish that its check was completed.
 
+<a id="OM.P12:constructed-example-a-review-request-with-no-accepted-owner"></a>
 ## Constructed example: a review request with no accepted owner
 
 A developer completes a component and posts a review link. The sender considers their handoff finished. The named team confirms receipt but says it was a consultation request, not work accepted into its review queue. The applicable process requires an accepted reviewer or delivery into the owned review queue; neither is established. The versioned review is necessary for the promised delivery.
@@ -116,6 +127,7 @@ The practitioner identifies the unclaimed review within this checked boundary an
 
 **Further boundary:** the component is later replaced by a new version. An old review result does not accept the new version automatically. A new record must retain the relationship to the original case and its waiting history, without replaying already completed work unnecessarily.
 
+<a id="OM.P12:shared-cases-and-local-receiving-work"></a>
 ## Shared cases and local receiving work
 
 A common cross-team case can preserve the recipient's purpose while different teams maintain their own work items. Recover each consequential transfer within that case: which product/version is needed next, who owns the receiving action under the actual rule and what establishes that disposition. One shared card does not remove these relations; several child cards do not establish them.
@@ -124,18 +136,21 @@ In a constructed case, preparation and execution teams now discuss one common re
 
 Use [OM.P15](OM.P15-reconstruct-the-operating-arrangement.md) only if the receiving connections or shared provision cannot be recovered adequately. For a completed handoff whose product is being adapted in use, [OM.P16](OM.P16-trace-a-work-product-into-actual-use.md) addresses a different question; do not relabel every adaptation as lost work.
 
+<a id="OM.P12:preserve-what-a-message-actually-changes"></a>
 ## Preserve what a message actually changes
 
 Before repairing a handoff from a conversation, distinguish a question, an idea, a request, a risk notice, an accepted promise and a performed decision under the applicable arrangement. “We may miss Friday” can establish a reported risk; it does not establish an authorized cancellation or a new due date. “Could we automate this?” does not by itself create an accepted implementation obligation. An existing service rule may give a message a stronger effect; recover that rule and its actual conditions instead of requiring a new ceremony.
 
 If work is stopped, delegated or narrowed, identify which responsibility remains, who can change the affected obligation, what product or partial result is transferred and what the receiver actually accepts. A recommendation to delegate is not acceptance of responsibility. Preserve the original case and waiting boundary until the governing rule supplies a different disposition. Reconcile a misleading record directly when adequate evidence settles the handoff.
 
+<a id="OM.P12:trade-offs-stopping-and-recheck"></a>
 ## Trade-offs, stopping and recheck
 
 More acknowledgements may improve visibility but add coordination cost and new waiting. Prefer adequate existing acceptance evidence. Do not turn every internal action into a separate handoff ceremony. A visible deferred queue can be a valid arrangement when its responsibility, reason and review condition are established; accepted responsibility does not imply immediate execution.
 
 Stop when the necessary continuation has an adequate supported disposition and the receiving decision is settled. Reopen after a responsibility change, expiry of the relevant arrangement, a changed artifact or promise, an unfulfilled review trigger, or new evidence that alters the classification. Completing this diagnosis or a record repair is not proof that delivery or the customer result occurred.
 
+<a id="OM.P12:grounds"></a>
 ## Checks and grounds
 
 The evaluation specification includes P12-A through P12-D: confirmed unclaimed review, supported acceptance outside the tracker, owned deferral/rejection/cancellation, and a versioned result with unresolved acceptance. Cross-cutting checks preserve branch identity, avoid duplicate replay and retain the original waiting origin.
@@ -144,6 +159,7 @@ The distinction between an event, its record, its participation in several cases
 
 Version 0.2.0 adds the bounded R1–R4 application above and links to the new methods. The earlier source edition remains its historical basis; this extension does not requalify that source.
 
+<a id="OM.P12:attribution"></a>
 ## Attribution and source scope
 
 Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md). FPF sources are by Anatoly Levenchuk, FPF Library, under CC BY 4.0. This AOM adaptation adds operating instructions, explanations and constructed examples under the stated limits; it does not reproduce or implement every source method.

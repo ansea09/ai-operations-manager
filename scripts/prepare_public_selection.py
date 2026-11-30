@@ -22,7 +22,7 @@ from aom.profiles import selection_identity
 from aom.snapshot import PUBLIC_SCOPE, PUBLIC_SCOPES, PUBLIC_SELECTION_VERSION, PUBLIC_LICENSE_PATHS, _relative_file, _json
 
 PUBLICATION = {'id':'AOM.Library','title':'AI Operations Manager',
-               'version':'0.6.0','language':'en'}
+               'version':'0.7.0','language':'en'}
 
 
 def parse_metadata(raw):
@@ -48,9 +48,11 @@ def prepare_selection(source_root, source_revision, *, ids=None, all_units=False
         raise ValueError('The plan must contain unique explicit paths.')
     catalog={}
     for relative in sorted(paths):
-        path=_relative_file(root,relative,('corpus','en'))
+        path=_relative_file(root,relative, None if relative == 'corpus/bibliography.md' else ('corpus','en'))
         if path.suffix!='.md':raise ValueError('Only Markdown corpus bodies are selected.')
         raw=path.read_bytes();meta=parse_metadata(raw);uid=meta['id']
+        if relative == 'corpus/bibliography.md' and uid != 'OM.G08':
+            raise ValueError('The public bibliography must use the source catalogue identity OM.G08.')
         if uid in catalog:raise ValueError('Duplicate unit ID.')
         mapped=mapped_metadata(meta)
         mapped.update(publication=PUBLICATION['id'],author=meta['author'],license=meta['license'])

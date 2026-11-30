@@ -233,7 +233,12 @@ class ArchitectureTransportTests(unittest.IsolatedAsyncioTestCase):
             self.application_result(await client.call_tool("read_pattern", self.read_arguments()))
             async with self.web_client() as web:
                 self.assertEqual(503, (await web.get("/search", params={"q": "queue"})).status_code)
-                self.assertEqual(200, (await self.web_unit(web)).status_code)
+                readable = await self.web_unit(web)
+                self.assertEqual(200, readable.status_code)
+                parsed = CanonicalTextParser()
+                parsed.feed(readable.text)
+                self.assertEqual(self.text, "".join(parsed.parts))
+                self.assertNotIn('Browse the catalogue', readable.text)
                 record_disposition(self.store, self.snapshot, "unavailable", reason="Synthetic removal test.",
                                    decision_ref="test:remove", expected_revision=1)
                 self.assertEqual(503, (await self.web_unit(web)).status_code)

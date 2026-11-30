@@ -2,13 +2,17 @@
 id: OM.P16
 kind: pattern
 title: Trace a Work Product into Actual Use
-version: 0.1.3
+version: 0.1.4
 language: en
+updated: 2026-11-30
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
+topics:
+  - handoffs-acceptance
+  - practice-capability
 intended_use: Establish how a recipient uses or adapts a supplied work product and what that implies for its fitness, hidden work and feedback arrangement.
 applicability:
   - A product has been delivered or accepted but its use and adaptations remain consequentially unclear.
@@ -43,18 +47,21 @@ validation_refs: []
 
 This authored method describes a bounded inquiry into receiving use. Its examples are constructed. It is available as a public source text.
 
+<a id="OM.P16:use"></a>
 ## Use this when
 
 A team counts delivered instructions, reports, tools or component releases but does not know whether the receiver can use them under the intended conditions. A receiver may quietly translate a procedure into another tool, repair missing inputs, use an older version or choose a legitimate alternative. Delivery and acceptance records answer their own questions; they do not establish each later use or its effect.
 
 The first useful result is an account of one consequential receiving episode: which product/version was available, what the recipient tried to do, what they actually did, what changed along the way and what result is supported. Use existing adequate observations before commissioning new fieldwork. An unknown can be a complete bounded finding when further inquiry would not improve the receiving decision enough to warrant its burden.
 
+<a id="OM.P16:mechanism"></a>
 ## Mechanism and alternatives
 
 A mismatch between the supplied product and local conditions can cause repeated adaptation. If the producer does not see that work, a later edition can reproduce the mismatch. [OM.M09](../models/OM.M09-method-to-use-drift.md) develops this candidate mechanism.
 
 Keep serious alternatives live: adaptation is intended and controlled; the product is adequate but the receiver lacks access or an input; a newer local requirement changed the use; the wrong version was selected; or the apparent difficulty is only a recording gap. Do not classify all variation as waste or all non-use as resistance.
 
+<a id="OM.P16:inputs"></a>
 ## Minimum inputs
 
 - The product, version, intended receiving operation and reason for investigating it.
@@ -64,6 +71,7 @@ Keep serious alternatives live: adaptation is intended and controlled; the produ
 
 An unknown recipient, unavailable observation or missing product identity is a visible evidence gap. Do not invent a use story or infer labor hours from the existence of an edited file.
 
+<a id="OM.P16:procedure"></a>
 ## Procedure
 
 1. **Specify the use question.** Name what the receiver should be able to do with the product and which decision depends on knowing its use. Distinguish the producer's delivery, the receiver's task and the eventual operating effect. For a shared tool, distinguish a published release from the particular installed instance and its configuration.
@@ -74,12 +82,14 @@ An unknown recipient, unavailable observation or missing product identity is a v
 6. **Locate the work and the feedback decision.** For consequential extra work, identify its purpose and resource demand without double counting what an estimate already includes. Use [OM.P11](OM.P11-discover-and-account-for-invisible-work.md) when the operating account omits it. Identify who can evaluate and act on a proposed product change. Before expanding feedback collection, establish who will review it, how useful cases will be selected, what receiving decisions it serves and what work it displaces. An invitation to report does not create analysis capacity or promise implementation of every suggestion.
 7. **Return the supported account and continuation.** State the affected product/use, evidence, interpretation, serious remaining alternative, and next useful action if one is justified. Options include retaining the product, recognizing a controlled variant, repairing the supplied product, changing access/support, narrowing the offered use or collecting a specific missing observation. Prepare a bounded product and receiver through [OM.P14](OM.P14-select-a-method-and-prepare-the-next-step.md). If the necessary continuation lacks accepted responsibility, reconcile that question through [OM.P12](OM.P12-reconcile-handoffs-and-recover-orphaned-work.md).
 
+<a id="OM.P16:result"></a>
 ## Return and short path
 
 Return a receiving-use account with **product/version → receiving operation and conditions → observed use/adaptations → supported result and limits → interpretation → disposition and its owner or unresolved authority → review trigger**. Include only the detail required for the decision. A short supported statement that the current edition is used adequately in the named episode can finish; no redesign or new feedback form is mandatory.
 
 Actual use in a few cases does not establish population adoption, retention or causal benefit. Use [OM.P17](OM.P17-establish-and-verify-practice-adoption.md) when the requested claim concerns those practitioners across eligible cases and time. A service effect remains a separately supported question.
 
+<a id="OM.P16:constructed-example-a-procedure-changes-between-delivery-and-use"></a>
 ## Constructed example: a procedure changes between delivery and use
 
 A producer supplies a diagnostic procedure in a document repository. A service team converts it to steps in its execution tool. In a recorded walkthrough, a practitioner inserts an additional setup step because the local fixture exposes a different interface. The supplied description does not mention that condition. A previous locally edited version contains the same setup step, but the producer's subsequent edition omits it again.
@@ -92,18 +102,21 @@ The useful next product is a small account linking the two editions, fixture con
 
 **Missing-evidence condition:** only a delivery acknowledgement is available. Report actual use as unresolved. Obtain a targeted observation only when that finding matters to an identified decision and can be obtained at justified cost.
 
+<a id="OM.P16:trade-offs-and-recheck"></a>
 ## Trade-offs and recheck
 
 Close observation consumes time from both producer and recipient and can alter their behavior during the observed episode. A form scales collection but can generate more review demand than the organization can service, or omit the unexpected operation that matters. Wider coverage and independent evidence are useful when the intended claim needs them; they are not a default requirement for every local repair.
 
 Reopen the affected finding after a new product edition, receiving configuration, use, support arrangement or material failed episode. Preserve competent local variation unless an applicable requirement or evidence shows why it must change. Stop at a sufficient receiving-use account or decision, keeping any remaining prevalence, retention and causal limits explicit.
 
+<a id="OM.P16:grounds"></a>
 ## Checks and grounds
 
 OPS.11.1 by Anatoly Levenchuk, FPF Library, supplies the receiving-result and consequential-connection basis. OPS.20 supplies distinctions between a carrier, receiving work, support conditions and stronger population or retention claims. Both were read in full through MCP FPF Tools in snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`; see pinned sources above and the [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
 
 The inquiry and feedback procedure is an authored domain application. The private design input is not permission to distribute transcripts. Evaluation should distinguish receiving use from delivery, defective drift from controlled adaptation, worthwhile field inquiry from unnecessary repetition, and collection volume from available feedback-processing capacity.
 
+<a id="OM.P16:attribution"></a>
 ## Attribution and source scope
 
 Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md). FPF sources are by Anatoly Levenchuk, FPF Library, under CC BY 4.0. This AOM adaptation adds operating instructions, explanations and constructed examples under the stated limits; it does not reproduce or implement every source method.

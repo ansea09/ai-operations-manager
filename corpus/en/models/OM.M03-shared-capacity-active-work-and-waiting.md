@@ -2,14 +2,17 @@
 id: OM.M03
 kind: model
 title: Shared Capacity, Active Work and Waiting
-version: 0.1.3
+version: 0.1.4
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-11-27
+updated: 2026-11-30
 editorial_status: published
 distribution: public
+topics:
+  - flow-capacity
+  - service-portfolio
 intended_use: Explain how several work demands compete for the same qualified provision and distinguish actual occupation, reserved availability, waiting and future demand.
 applicability:
   - A plan treats several functions, stations or projects as independently resourced although they use the same people, equipment or windows.
@@ -42,6 +45,7 @@ Use this model when a queue owner or service owner needs to explain why apparent
 
 This is an authored model. Its constructed examples explain conditional mechanisms; they do not establish a diagnosis of an enterprise, an effective staffing rule or a measured intervention effect.
 
+<a id="OM.M03:boundary-and-quantities"></a>
 ## Boundary and quantities
 
 Identify the accepted result, work population, actual resources and calendar interval before comparing demand and capacity. Keep the recipient's original waiting origin even when an internal admission boundary changes.
@@ -57,6 +61,7 @@ Identify the accepted result, work population, actual resources and calendar int
 
 Person-hours, pair-hours, machine-hours and calendar days describe different quantities. Two people required together provide a joint window for that operation. A free calendar without the necessary competence or access does not provide usable capacity.
 
+<a id="OM.M03:mechanism"></a>
 ## Mechanism
 
 The candidate mechanism is:
@@ -67,6 +72,7 @@ Repeated switching can add setup, lost context or revalidation to that demand. T
 
 A sum of required hours greater than usable hours establishes a deficit under the stated assumptions. A sum that fits does not establish a feasible sequence: uninterrupted spans, predecessor readiness, joint work, operator returns and downstream acceptance can still exclude the result. [OM.P05](../patterns/OM.P05-protect-shared-capacity-and-control-release.md) constructs and checks the sequence when the question needs one.
 
+<a id="OM.M03:future-workload-is-distinct-from-the-current-queue"></a>
 ## Future workload is distinct from the current queue
 
 A resource can have an empty ready queue today and face substantial future demand from work already admitted upstream. A virtual workload account makes those known future visits visible before another start claims the same windows. It is a prospective representation, not evidence that the work has arrived, is ready or has been performed.
@@ -77,6 +83,7 @@ Compare load within each resource and window. Count-based queues may suffice for
 
 After a successful release, support, monitoring, compatibility and recovery can require continuing attention from the same people who build the next release. Recover whether that work is new, its uptake and frequency, its duration basis and who will actually perform it. The build-to-run contribution is conditional: a release may replace old work, require negligible additional support or use independent qualified provision. [OM.M11](OM.M11-scarce-expertise-and-deferred-capability-work.md) explains the additional loop when improving that provision needs the same scarce specialists.
 
+<a id="OM.M03:discriminate-the-explanation"></a>
 ## Discriminate the explanation
 
 | Live explanation | Evidence or calculation that can change the response |
@@ -90,6 +97,7 @@ After a successful release, support, monitoring, compatibility and recovery can 
 
 Use existing adequate evidence. If the decisive input is unavailable, return the exact unresolved resource, duration or readiness question. An unavailable record does not establish idle time or absent work.
 
+<a id="OM.M03:constructed-case-waiting-and-future-demand"></a>
 ## Constructed case: waiting and future demand
 
 Q has six qualified hours before a required acceptance window. A ready review needs two Q-hours. An already committed package upstream will become ready in time and needs three Q-hours, including its acceptance work. A proposed new review needs two more Q-hours. No substitute or additional usable window exists in this scenario.
@@ -100,6 +108,7 @@ Looking only at the ready queue suggests four hours remain after the first revie
 
 **Counterexample:** an upstream item spends three days waiting for customer data but needs only a half-hour Q review after receipt. Counting the three days as Q labor is unsupported. If the input arrives after the only acceptance window, adding Q hours still does not make that result timely.
 
+<a id="OM.M03:action-burden-and-receiving-product"></a>
 ## Action, burden and receiving product
 
 Possible responses include protecting a real window, changing start order, preparing the missing input, using qualified independent provision, reducing avoidable return work, or revising a promise under its authority. Each response needs a mechanism connecting the changed condition to the accepted result. Hiring, automating or delegating by name alone supplies none of the missing contributions.
@@ -108,6 +117,7 @@ Return a compact account of **result/window → actual resource → current and 
 
 Observation and schedule maintenance consume provision too. Stop at the resolution needed for the current decision, preserve sufficient unchanged accounts, and reopen affected claims after changed mix, readiness, resource identity, qualification, calendar, return behavior or service obligation. A corrected plan establishes a better account; it does not establish that the operation has changed.
 
+<a id="OM.M03:grounds"></a>
 ## Grounds and checks
 
 TameFlow contributes the future-workload perspective and the distinction between productive, protective and excess capacity. Its illustrative gains, universal constraint claims and equation of item waiting with reclaimed effort are not adopted. The CIO guide contributes the conditional accumulation of operating demand after release. The [public bibliography](../../bibliography.md#seven-book-sources) identifies the editions, contributions and transfer limits.
@@ -116,6 +126,7 @@ OPS.19 by Anatoly Levenchuk supplies preservation of distinct work, measures, ho
 
 Development cases must distinguish continuous occupation from waiting, joint from independent provision, future demand from ready work, and an actual deficit from a failed ordering. The [portfolio case C03](../cases/OM.C03-portfolio-starts-and-operating-load.md) develops the post-launch branch.
 
+<a id="OM.M03:attribution"></a>
 ## Attribution and source scope
 
 Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md). FPF sources are by Anatoly Levenchuk, FPF Library, under CC BY 4.0. This AOM adaptation adds operating instructions, explanations and constructed examples under the stated limits; it does not reproduce or implement every source method.

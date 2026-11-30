@@ -26,9 +26,10 @@ from .snapshot import verify_snapshot, _json, PUBLIC_SCOPES
 FORMAT = 'aom-local-release-v1'
 RESTORE_FORMAT = 'aom-local-restoration-v1'
 MODULES = frozenset({'__init__', '__main__', 'common', 'constraints', 'profiles',
-                     'snapshot', 'build', 'library', 'search', 'guidance', 'store', 'admission', 'release', 'server'})
+                     'snapshot', 'build', 'library', 'navigation', 'search', 'guidance',
+                     'store', 'admission', 'release', 'server', 'hosting'})
 # Include newer optional helpers without rejecting valid older archives.
-REQUIRED_MODULES = MODULES - {'server', 'search', 'guidance'}
+REQUIRED_MODULES = MODULES - {'server', 'search', 'guidance', 'navigation', 'hosting'}
 SCHEMA_PATH = 'app/schemas/application-contract.schema.json'
 LOCK_PATH = 'app/requirements-serving.lock'
 DEFAULT_CONFIGURATION = {'host': '127.0.0.1', 'port': 8080,

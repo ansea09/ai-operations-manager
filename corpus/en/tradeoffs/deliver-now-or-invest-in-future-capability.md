@@ -2,14 +2,17 @@
 id: OM.T01
 kind: tradeoff
 title: Deliver Now or Invest in Future Capability
-version: 0.3.3
+version: 0.3.4
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-11-27
+updated: 2026-11-30
 editorial_status: published
 distribution: public
+topics:
+  - practice-capability
+  - service-portfolio
 intended_use: Compare current service and capability work that depend on the same scarce provision.
 applicability:
   - Refactoring, learning or tool improvement competes with continuing delivery or protection.
@@ -77,6 +80,7 @@ In a constructed case, two specialists must work together on the core. A propose
 
 The decision note should state the expected mechanism, current alternative, required inputs and work, affected promises, authority, full transition and continuing burden, evidence to collect and stopping condition. Distinguish released hours, usable capacity and cash savings; one does not automatically establish the others. Use [OM.P09](../patterns/OM.P09-compare-service-and-fallback-options.md) for a common-period operating comparison and obtain a qualified financial or accounting result where that decision needs it.
 
+<a id="OM.T01:connect-released-hours-to-an-attainable-consequence"></a>
 ## Connect released hours to an attainable consequence
 
 Recover the whole current period before adding the proposed capability work. Follow its expected gain to another accepted result, a protected reserve or an actually avoided payment. Check demand, every consequential shared resource, transition and support, expense blocks and current commitments. A ranking by contribution per hour of one specialist cannot establish a feasible combination when a second resource, indivisible work or a service obligation also binds.
@@ -89,6 +93,7 @@ An extra capacity block can make a larger output option less attractive than a s
 
 Adequate current evidence can support retaining, stopping or preparing the capability change without another pilot. If its benefit depends on receiving use or unavailable support, leave that condition explicit and use [OM.P17](../patterns/OM.P17-establish-and-verify-practice-adoption.md) for the required bounded claim. A different support condition reopens that part; it does not erase independently supported evidence.
 
+<a id="OM.T01:protect-the-provision-used-for-preparation-and-later-service"></a>
 ## Protect the provision used for preparation and later service
 
 An apparently unused interval can be productive slack, availability reserved for catch-up or incident response, or genuinely uncommitted qualified provision. Establish its actual purpose and terms before assigning preparation, training or improvement. A quiet period does not show that its protection was unnecessary. Where borrowing is permitted, include recall detection, safe hand-back and the protected response window; otherwise retain the reservation.
@@ -107,6 +112,7 @@ Version 0.2.0 adds the common-period economic branch using OPS.14, read in full 
 
 Version 0.3.0 (26 November 2026) adds protected versus available preparation windows, input currentness, and transition versus recurring run demand. The [public bibliography](../../bibliography.md#seven-book-sources) identifies the source editions and bounded contributions.
 
+<a id="OM.T01:attribution"></a>
 ## Attribution and source scope
 
 Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md). FPF sources are by Anatoly Levenchuk, FPF Library, under CC BY 4.0. This AOM adaptation adds operating instructions, explanations and constructed examples under the stated limits; it does not reproduce or implement every source method.

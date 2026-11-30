@@ -2,13 +2,17 @@
 id: OM.P09
 kind: pattern
 title: Compare Service and Fallback Options
-version: 0.1.3
+version: 0.1.4
 language: en
+updated: 2026-11-30
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
+topics:
+  - service-portfolio
+  - practice-capability
 intended_use: Compare feasible service alternatives over one relevant period, including shared resources, commitments, changed payments and fallback conditions.
 applicability:
   - Earlier service, added capacity, reduced scope, deferral or another provider must be compared under current obligations.
@@ -41,18 +45,21 @@ validation_refs: []
 
 This authored method supports a bounded operating choice. It is available as a public source text.
 
+<a id="OM.P09:use"></a>
 ## Use this when
 
 A service owner must choose between continuing, accelerating, narrowing, deferring or changing how a result is supplied. A cheaper local operation may leave total payments unchanged; a profitable new order may displace a current promise; an earlier result may need money before the customer pays. The useful return is a comparison the actual decision holder can use, with each option's service, feasibility, burden, money and conditions visible.
 
 Use a short comparison when the relevant differences are already known. A whole-period resource and economic account is needed when alternatives compete for the same provision, change expense blocks or affect one another's demand. Existing adequate schedule, financial and service results can supply those answers without being recreated here.
 
+<a id="OM.P09:mechanism"></a>
 ## Mechanism and alternatives
 
 An improvement changes a particular operation. Its useful effect depends on what happens next: the recipient accepts a result, another resource can finish it, demand exists, a payment is avoided or a protected reserve becomes available. None follows merely from a lower local effort estimate. A diagnosis of the delay also does not establish that the proposed action changes its cause or the receiving result.
 
 Compare the actual current arrangement with serious attainable alternatives. These can include a later agreed service, a smaller independently useful result, qualified additional provision, a different method, recovery through an existing fallback or no change. A fallback must have its own trigger, available inputs, resource demand, hand-back and authority. It is not spare capacity merely because it is named in a plan.
 
+<a id="OM.P09:inputs"></a>
 ## Minimum inputs
 
 - The receiving result, acceptance and service conditions, decision holder, operation boundary and common comparison period.
@@ -62,6 +69,7 @@ Compare the actual current arrangement with serious attainable alternatives. The
 
 An unknown input can leave a bounded option conditional. Do not invent demand, prices, funding, permission or an acceptance event to complete a table. Obtain a qualified financial, accounting or specialist result when that result is needed; this operating comparison supplies none of its missing rules.
 
+<a id="OM.P09:procedure"></a>
 ## Procedure
 
 1. **Fix the choice and common basis.** State the result being compared, whose consequences count and the relevant horizon. Preserve current commitments until an authorized change takes effect. A request for one workable option needs a supported option; a claim that an option is best needs a sufficient comparison with serious alternatives.
@@ -73,12 +81,14 @@ An unknown input can leave a bounded option conditional. Do not invent demand, p
 7. **Test the assumptions that could reverse the choice.** Use supported scenarios for demand, acceptance, resource loss, returns, expense steps or payment delay. Recalculate resource feasibility as well as money under the same scenario for each option. Do not manufacture probabilities or use a favorable demand assumption only for the preferred option. Seek a further check only if its attainable contribution justifies its burden.
 8. **Return the choice and its execution conditions.** Recommend, retain a conditional preference, make the price of a service trade-off explicit or return the exact missing result. Name the actual authority and any unresolved permission, funding or provision. After authorized action, compare the relevant actual service and flows with the assumptions; reopen only dependent conclusions.
 
+<a id="OM.P09:result"></a>
 ## Return and short path
 
 Return **decision and common period → current commitments → feasible alternatives and receiving results → resource and burden differences → relevant economic quantities and dates → sensitive assumptions → preference or unresolved trade-off → authority, fallback and recheck**. Existing schedules and accounts can carry the detail. A second form or a full financial model is unnecessary for a bounded choice they already settle.
 
 If two authorized methods deliver the same accepted service in the same window, all protected conditions hold and the only changed payment is a confirmed cancelable purchase, their payment difference can settle that narrow question. Wider claims about long-term investment, funding, taxes or statutory recognition need the corresponding qualified account.
 
+<a id="OM.P09:constructed-example-an-additional-capacity-block-changes-the-comparison"></a>
 ## Constructed example: an additional capacity block changes the comparison
 
 The following numbers are invented to explain the calculation, not measured enterprise performance. All amounts use one currency unit and one month. Under the supplied management model, the current operation has sales of 20,000, variable costs of 5,000 and other operating expense of 12,000. Its contribution is 15,000 and period result is 3,000. Current commitments, support and protection are included and remain unchanged in every option.
@@ -101,12 +111,14 @@ Suppose 1,000 is available on day 1 after current obligations have been funded, 
 
 **Changed labor terms:** reducing ten salaried hours while salary is unchanged confirms no payroll cash saving. Reducing ten externally purchased hours at 50 each saves 500 only if those hours can actually be canceled under the supplied terms, no minimum block remains payable and required service/replacement work is still covered. The labor label alone establishes neither answer.
 
+<a id="OM.P09:grounds"></a>
 ## Checks and grounds
 
 Evaluate the common-period comparison, shared-resource and commitment constraints, expense steps, avoidability and early funding separately. The example arithmetic can be checked under its stated assumptions; it does not establish an operating benefit in an enterprise.
 
 OPS.14 by Anatoly Levenchuk, FPF Library, was read in full through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. It supplies the bounded alternatives, quantity distinctions, incremental account, horizon and funding conditions. See the pinned source above and [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The procedure and example are an authored operating application; they do not replace specialist finance, accounting or investment appraisal.
 
+<a id="OM.P09:attribution"></a>
 ## Attribution and source scope
 
 Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md). FPF sources are by Anatoly Levenchuk, FPF Library, under CC BY 4.0. This AOM adaptation adds operating instructions, explanations and constructed examples under the stated limits; it does not reproduce or implement every source method.

@@ -1,8 +1,18 @@
 # AI Operations Manager
 
-**Version 0.6.0.** An open, read-only library of operations management methods, with an English corpus, a small HTML reader and Model Context Protocol (MCP) access. It helps a person or an MCP client inspect explanations, assumptions, examples and source references. Normal library operations use no LLM, model API key or enterprise connector.
+**Version 0.7.0.** An open, read-only library of operations management methods, with an English corpus, a small HTML reader and Model Context Protocol (MCP) access. It helps a person or an MCP client inspect explanations, assumptions, examples and source references. Normal library operations use no LLM, model API key or enterprise connector.
 
-The library contains **34 published units and 8 planned units**. Planned units are explicitly unavailable; the software does not invent their missing bodies. The authored methods explain how to investigate operating situations, assess evidence and prepare the next useful result. Constructed examples illustrate their application. Read it at [the public library](https://operationsmanagement.tools/) or use [the MCP connection instructions](https://operationsmanagement.tools/connect). The source and deployment configurations are available in [the public repository](https://github.com/ansea09/ai-operations-manager).
+The library contains **37 published units and 8 planned units**. Planned units are explicitly unavailable; the software does not invent their missing bodies. The authored methods explain how to investigate operating situations, assess evidence and prepare the next useful result. Constructed examples illustrate their application. Read it at [the public library](https://operationsmanagement.tools/) or use [the MCP connection instructions](https://operationsmanagement.tools/connect). The source and deployment configurations are available in [the public repository](https://github.com/ansea09/ai-operations-manager).
+
+## Find the contribution your work needs
+
+Start with [Operations Management — Purpose and Architecture (G06)](corpus/en/overview/operations-management-purpose-and-architecture.md) to understand how operating results, commitments, flow, shared resources and development fit together. For a concrete question, use [the conditional entry routes in G04](corpus/en/overview/compose-patterns-through-receiving-results.md). [G07](corpus/en/concepts/operations-concepts-and-distinctions.md) locates the distinctions behind terms such as capacity, work in progress, forecast, commitment, handoff and acceptance. [G08](corpus/bibliography.md) identifies the sources. [G05](corpus/en/overview/using-ai-operations-manager.md) explains retrieval and application through MCP.
+
+These are different entrances to the same canonical texts. A catalogue card states a material's intended use, applicability, topics, sources and authored relations. Topic filters concern the operating question; the separate kind filter distinguishes a model, pattern, guide, trade-off or case. A relation retains its condition, supplied result and reuse or stopping boundary. Catalogue order does not prescribe an execution sequence.
+
+After obtaining the current snapshot, call `get_table_of_contents` with `publication: "AOM.Library"` and `expected_snapshot` to discover cards and available topic/kind values. Add `unit: "OM.P13"` to discover that unit's explicit section addresses. Copy a returned section ID into `read_section.section`. An optional `through` selects an inclusive range within that unit. Pagination offsets remain relative to the selected text; `source_range` character positions refer to the complete canonical unit, and complete unit reads remain the default when the section is a unit ID. The response identifies the full unit and its application conditions alongside a selected passage.
+
+The [information architecture and checks](docs/information-architecture.md) describe the maintained views, compatibility rules and the verification of this release.
 
 ## Install and run locally
 
@@ -51,7 +61,7 @@ This prompt is a fallback when a client does not follow the server's startup gui
 
 The optional English [Operations Manager skill](skills/operations-manager/SKILL.md) is a short entry point to the same server guide. Install it only if your client supports skills and you want that invocation shortcut. It does not connect a server, grant enterprise access or carry a second copy of the method-use instructions. An existing installation of skill 0.1.0 still contains the older local instructions: replace it with the reviewed current skill to use the bootstrap-only form. Server deployment does not rewrite installed files.
 
-For a software situation, the [entry guide in G04](corpus/en/overview/compose-patterns-through-receiving-results.md#software-search-entry-points) offers conditional search routes. Search terms are literal AND matches. Use a short general query; after a successful empty response, preserve the question, shorten the query and check filters. An unrelated nonempty result also needs an applicability check. OM.G05 explains when to recover, use another source or stop; these routes do not diagnose a technical failure by themselves.
+For an operating situation, the [entry guide in G04](corpus/en/overview/compose-patterns-through-receiving-results.md) offers conditional search routes, including software work. Search terms are literal AND matches. Use a short general query; after a successful empty response, preserve the question, shorten the query and check filters. An unrelated nonempty result also needs an applicability check. OM.G05 explains when to recover, use another source or stop; these routes do not diagnose a technical failure by themselves.
 
 ## Prepare an internet service
 

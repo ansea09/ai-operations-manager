@@ -2,13 +2,16 @@
 id: OM.P03
 kind: pattern
 title: Discriminate the Operating Constraint
-version: 0.1.3
+version: 0.1.4
 language: en
+updated: 2026-11-30
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
+topics:
+  - flow-capacity
 intended_use: Establish what limits a specified operating result and prepare a justified response or the smallest decision-changing check.
 applicability:
   - A required result is delayed, unavailable or restricted and the explanation changes the operating response.
@@ -48,12 +51,14 @@ validation_refs: []
 
 This is an authored method for AI Operations Manager. The worked cases are constructed. It is available as a public source text.
 
+<a id="OM.P03:use"></a>
 ## Use this when
 
 An operating result is missing, late or smaller than required, and someone must decide what to change. The recipient may be a service owner deciding which arrangement to fund, a queue owner deciding what to prepare, or a practitioner choosing the next inspection. Return an explanation whose scope matches that decision and, when requested, a supported response with its resource and authority conditions.
 
 “Testing is the bottleneck” is too broad if it refers only to a queue label. The delay could involve ready work exceeding usable testing time, an unavailable input, returns, a release batch or a downstream acceptance window. These mechanisms can require different actions. Conversely, a direct bound can already establish the deficit: additional hypotheses are useful only when they could change the answer.
 
+<a id="OM.P03:inputs"></a>
 ## Minimum inputs and capability
 
 - The recipient, exact required result and version, relevant interval, observed shortfall and decision to be made. Use the recipient's waiting origin as well as any internal start boundary.
@@ -64,6 +69,7 @@ An operating result is missing, late or smaller than required, and someone must 
 
 Missing evidence should name a particular unresolved question. It does not establish that a person did no work or that the resource was idle. If a direct check requires inaccessible records or unavailable expertise, return that limit while preserving any independently supported bound.
 
+<a id="OM.P03:procedure"></a>
 ## Procedure
 
 1. **State the question before naming the constraint.** Write the result, population/configuration, interval and comparison. Distinguish “what explains the observed delay?” from “what change could deliver this result by the required time?” and “what would have happened without the change?” A historical explanation does not by itself answer the intervention or counterfactual question.
@@ -75,6 +81,7 @@ Missing evidence should name a particular unresolved question. It does not estab
 7. **Compare feasible responses with continuing the current arrangement.** Inspect the accessible lever, required inputs and capability, usable windows, full cost and affected commitments. Use [OM.P05](OM.P05-protect-shared-capacity-and-control-release.md) for a shared-resource conflict and [OM.P06](OM.P06-reconcile-scope-forecast-and-promise.md) for a promise affected by the result. A plausible effect is not an allocated resource or permission to act.
 8. **Return the bounded result and stopping condition.** State what is supported, unresolved or ruled out, the scope of any recommended intervention, who can decide it and what changed condition would reopen the conclusion. An explanation can complete the assignment without executing an intervention or demonstrating its effect.
 
+<a id="OM.P03:discriminating-record-and-return"></a>
 ## Discriminating record and return
 
 Use an existing note when it can carry **required result and shortfall → explanation and remaining rivals → distinguishing evidence or sufficient bound → response mechanism → feasible conditions, cost and authority → recipient's next decision → stop/reopen condition**.
@@ -87,6 +94,7 @@ Use an existing note when it can carry **required result and shortfall → expla
 | Rival explanations remain live | Give the decision-changing observation, its attainable cost or the reason it cannot currently be obtained |
 | No intervention warranted now | Existing evidence and consequences support continuing or a sufficient unresolved answer; preserve mandatory protective duties |
 
+<a id="OM.P03:constructed-example-a-queue-with-two-explanations"></a>
 ## Constructed example: a queue with two explanations
 
 Three release packages waited for testing. The team proposes another tester. Two explanations remain live: ready demand exceeded qualified testing windows, or the packages lacked the versioned input needed to use windows already available. Inspecting the queue's total elapsed time will not distinguish them. The useful product is a short table pairing each package's readiness time with the tester's available windows and actual starts; the service owner uses it to choose capacity or input preparation.
@@ -95,6 +103,7 @@ If the supplied records show that all packages became ready only after the morni
 
 If the records instead show ready packages throughout fully occupied usable windows, the capacity explanation becomes stronger. Inspect returns and the required workload before choosing staffing: repeated checking can consume the same windows, and its prevention may be a serious available alternative. Neither finding establishes a permanent enterprise-wide constraint.
 
+<a id="OM.P03:constructed-short-path-sufficient-bound-and-feasible-sequence"></a>
 ## Constructed short path: sufficient bound and feasible sequence
 
 Five ready checks each require two uninterrupted hours on one rig with qualified cover. There are eight usable rig-hours before the required evidence handoff. The necessary demand is `5 × 2 = 10` hours, so at least two hours are missing. No experiment is required to establish that deficit under these conditions.
@@ -105,18 +114,21 @@ An authorized extension would supply rig and qualified cover through hour 10. Al
 
 **Counterexample:** a customer supplies a mandatory input late. A later agreed delivery date may be the best available service response even though it does not speed up processing. It is a legitimate change only under the governing commitment authority; quietly moving an internal due date establishes neither agreement nor improved waiting.
 
+<a id="OM.P03:cost-authority-stopping-and-reopening"></a>
 ## Cost, authority, stopping and reopening
 
 Investigation competes with service work. Stop when the receiving decision has sufficient support, when a direct bound settles the admissible claim, or when the remaining uncertainty cannot be resolved usefully within the available effort and response window. Return the uncertainty rather than converting an exhausted budget into a causal finding.
 
 Diagnosis grants no staffing, release, priority or spending authority. An already authorized protective response can proceed on its own trigger while causal inquiry continues. Reopen affected conclusions when readiness evidence, workload, return behavior, resource windows, acceptance requirements or the decision question changes. Do not restart an unrelated part of the account whose basis still holds.
 
+<a id="OM.P03:grounds"></a>
 ## Grounds and checks
 
 OPS.9 and C.28, by Anatoly Levenchuk, were read in full through MCP FPF Tools in the source research at snapshot `20261125T054841Z-7b084255babf17c2`, source commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. This method reuses those qualified findings for constraint discrimination, sufficient bounds and the separation of explanation from intervention. The procedure and examples are authored domain adaptations; they do not implement a general causal estimator. FPF original material is attributed under its [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
 
 Development cases must challenge a changed bottleneck/readiness condition, the sufficient-bound short path, an intervention that shifts the measurement boundary, and an authorized service revision.
 
+<a id="OM.P03:attribution"></a>
 ## Attribution and source scope
 
 Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md). FPF sources are by Anatoly Levenchuk, FPF Library, under CC BY 4.0. This AOM adaptation adds operating instructions, explanations and constructed examples under the stated limits; it does not reproduce or implement every source method.
