@@ -60,7 +60,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_publication_labels_and_application_status(self):
         async with self.session() as (client, init):
             self.assertNotRegex(init.instructions.lower(), r"\b(?:draft|preview)\b")
-            self.assertEqual('0.10.3', init.serverInfo.version)
+            self.assertEqual('0.10.4', init.serverInfo.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
             self.assertEqual({'available_units': 38, 'required_units': 46}, status['completeness'])
@@ -69,7 +69,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('Application of methods to operational tasks.', status['validation']['scope'])
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
             self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
-                              'version': '0.10.3', 'language': 'en'}], pubs)
+                              'version': '0.10.4', 'language': 'en'}], pubs)
             tools = await client.list_tools()
             for tool in tools.tools:
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
@@ -186,7 +186,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             result = self.data(await client.call_tool('read_section', {**args, 'section': section}))['data']
             self.assertTrue(result['complete'])
             text = result['text']
-            self.assertIn('| Event | Accepted so far | Remaining to process | Plan minus accepted |', text)
+            self.assertIn('| Event | Accepted so far | Rejected so far | Remaining to process | Plan minus accepted |', text)
             table = [line.strip('|').split('|') for line in text.splitlines() if line.startswith('|')]
             checkpoints = table[2:]  # Skip the column names and Markdown alignment row.
             plan = 4
@@ -198,10 +198,12 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 accepted += increment
                 with self.subTest(event=event):
                     self.assertEqual(event, row[0].strip())
-                    self.assertEqual([accepted, plan - processed, plan - accepted],
+                    self.assertEqual([accepted, processed - accepted, plan - processed, plan - accepted],
                                      [int(value) for value in row[1:]])
-            for instruction in ('alongside the source events', 'the first missing, duplicated or misclassified event',
-                                'compare the stored aggregate, the value sent and the displayed value'):
+            for instruction in ('alongside the source events', 'both actual readings before the first event and after every event',
+                                'the stored aggregate, the named field in the service response and the displayed value',
+                                'even when the screen exactly matches the remaining count',
+                                'the last correct and first incorrect values'):
                 self.assertIn(instruction, text)
 
             # Both actions must reach the client on the branch where every test step matched.
