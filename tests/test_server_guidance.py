@@ -60,7 +60,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_publication_labels_and_application_status(self):
         async with self.session() as (client, init):
             self.assertNotRegex(init.instructions.lower(), r"\b(?:draft|preview)\b")
-            self.assertEqual('0.9.1', init.serverInfo.version)
+            self.assertEqual('0.9.2', init.serverInfo.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
             self.assertEqual({'available_units': 38, 'required_units': 46}, status['completeness'])
@@ -69,7 +69,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('Application of methods to operational tasks.', status['validation']['scope'])
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
             self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
-                              'version': '0.9.1', 'language': 'en'}], pubs)
+                              'version': '0.9.2', 'language': 'en'}], pubs)
             tools = await client.list_tools()
             for tool in tools.tools:
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
@@ -147,7 +147,9 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             text = selected['text']
             for phrase in ('reversible preparation in parallel', 'first step itself, that step waits',
                            'team decisions and customer updates', 'keep a proposed relationship conditional',
-                           'Would you accept', 'already confirmed joint acceptance'):
+                           'Would you accept', 'already confirmed joint acceptance',
+                           'work product and its completion criteria', 'the overlap unresolved',
+                           'the acceptance record and the message to the recipient'):
                 with self.subTest(phrase=phrase):
                     self.assertIn(phrase, text)
 

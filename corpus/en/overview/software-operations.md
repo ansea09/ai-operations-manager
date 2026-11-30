@@ -2,7 +2,7 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.2.0
+version: 0.2.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -49,11 +49,13 @@ When the roadmap, tracker and release record disagree, write down the disputed c
 <a id="OM.G09:check-action-and-agreement"></a>
 ## What can start, and what has been agreed?
 
-Before calling work blocked, identify the action or decision that depends on the outstanding condition and the point when it must be met. A condition for accepting a release may leave room for reversible preparation in parallel. Use the evidence already available, check that the preparation has its own inputs, permission and capacity, and name the work product someone can use. If the missing condition applies to the first step itself, that step waits. State what can proceed now under a named assumption, what must wait, and which evidence the decision owner needs at that later point.
+Before calling work blocked, identify the action or decision that depends on the outstanding condition and the point when it must be met. A condition for accepting a release may leave room for reversible preparation in parallel. Use the evidence already available, check that the preparation has its own inputs, permission and capacity, and name the work product someone can use. If the missing condition applies to the first step itself, that step waits. State what the team can prepare now under a named assumption, including a reversible change and its tests when feasible. Identify what must wait and which evidence the decision owner needs at that later point. Introduce a prerequisite only when the source or a real dependency makes it necessary.
 
 **Constructed example.** A sketch shows a printable timetable alongside a stop map. The customer’s pilot lead will decide whether the two must be accepted together. While that question is open, a designer with time and access to the approved sample timetable can use it to produce a PDF proof for the lead. A trial on the station printer has a different start condition. If the printer is reserved for ticketing, the trial waits for an available slot.
 
 In team decisions and customer updates, keep a proposed relationship conditional until there is evidence that the person authorised to settle it has done so. Here, “As agreed, the pilot will include both” would turn a sketch into a promise. Give the pilot lead the proof and ask, “Would you accept the timetable on its own for the pilot, or do you need to review it with the map?” Read the proposed customer message on its own. Even a question can imply a choice the customer has yet to make. Leave each live option open in the actual wording. If the lead has already confirmed joint acceptance in the pilot brief, cite that decision and say directly that both items are required for pilot acceptance.
+
+Carry the open decision into the work product and its completion criteria. If two rules can apply in the same situation, a separate example for each rule leaves the overlap unresolved. Ask the authorised person what happens to the existing behaviour when the proposed rule applies: is it kept as well, replaced, or governed by a different condition? Record the answer and its source against that shared situation. Until settled, mark that row open in both the acceptance record and the message to the recipient. Ask only about relationships that could change this decision.
 
 <a id="OM.G09:choose-the-method"></a>
 ## Choose the method by the decision due now
