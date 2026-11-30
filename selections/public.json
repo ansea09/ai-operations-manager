@@ -594,7 +594,7 @@
       "path": "corpus/bibliography.md"
     },
     {
-      "expected_body_sha256": "00d6a96af98367dea04ab1735c4e697e309c2be68c4fc5c68a68673c59a6c05d",
+      "expected_body_sha256": "97eaa3705d00c2a5f4af8238b1f136a78a9710661a83d5a51cf45151c586364a",
       "metadata": {
         "applicability": "A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.\nThe case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.",
         "author": "Anna Lubenchenko",
@@ -636,7 +636,7 @@
           "software-operations",
           "library-use"
         ],
-        "unit_version": "0.2.5",
+        "unit_version": "0.2.6",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-operations.md"

@@ -186,7 +186,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             result = self.data(await client.call_tool('read_section', {**args, 'section': section}))['data']
             self.assertTrue(result['complete'])
             text = result['text']
-            self.assertIn('| Event | Accepted so far | Remaining to process | Plan minus accepted |', text)
+            self.assertIn('| Event | Accepted so far | Rejected so far | Remaining to process | Plan minus accepted |', text)
             table = [line.strip('|').split('|') for line in text.splitlines() if line.startswith('|')]
             checkpoints = table[2:]  # Skip the column names and Markdown alignment row.
             plan = 4
@@ -198,10 +198,12 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 accepted += increment
                 with self.subTest(event=event):
                     self.assertEqual(event, row[0].strip())
-                    self.assertEqual([accepted, plan - processed, plan - accepted],
+                    self.assertEqual([accepted, processed - accepted, plan - processed, plan - accepted],
                                      [int(value) for value in row[1:]])
-            for instruction in ('alongside the source events', 'the first missing, duplicated or misclassified event',
-                                'compare the stored aggregate, the value sent and the displayed value'):
+            for instruction in ('alongside the source events', 'both actual readings before the first event and after every event',
+                                'the stored aggregate, the named field in the service response and the displayed value',
+                                'even when the screen exactly matches the remaining count',
+                                'the last correct and first incorrect values'):
                 self.assertIn(instruction, text)
 
             # Both actions must reach the client on the branch where every test step matched.
