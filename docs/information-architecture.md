@@ -1,6 +1,6 @@
 # Finding and connecting operations methods
 
-Version 0.9.0 · 30 November 2026
+Version 0.9.1 · 30 November 2026
 
 ## Purpose and readers
 
@@ -10,7 +10,7 @@ Operations managers use the subject overview and question routes to select a use
 
 ## One publication, several ways to enter
 
-`AOM.Library` remains the publication. It contains 37 readable units: 17 patterns, seven causal models, eight guides, three cases and two trade-off accounts. Eight separately declared planned units remain unavailable. Existing unit IDs continue to identify the same contributions.
+`AOM.Library` remains the publication. It contains 38 readable units: 17 patterns, seven causal models, nine guides, three cases and two trade-off accounts. Eight separately declared planned units remain unavailable. Existing unit IDs continue to identify the same contributions.
 
 | Entry | Contribution |
 | --- | --- |

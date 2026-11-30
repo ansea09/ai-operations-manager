@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "package_version": "0.9.0",
+  "package_version": "0.9.1",
   "files": [
     {
       "path": ".github/workflows/ci.yml",
@@ -60,7 +60,7 @@
       "bytes": 15084,
       "license": "CC-BY-4.0",
       "path": "README.md",
-      "sha256": "1aa10aa86c0527bdb408f2231924b366348d3162a51694b301b765ef661e4b88"
+      "sha256": "592cafde8c4c37d235dfb4a59ca05704b4ec06dc0b88a4cf665b7d8d3f950d82"
     },
     {
       "bytes": 4822,
@@ -72,7 +72,7 @@
       "bytes": 106,
       "license": "MIT",
       "path": "aom/__init__.py",
-      "sha256": "33a7fad9642b899eb543727e9f949025d036fe10a9e867397d7b5f1678c3c20b"
+      "sha256": "bc91897535f7b52db3ef1c6f45379fbce96962b2b434d19bf19eae386b6dfaec"
     },
     {
       "bytes": 6568,
@@ -293,8 +293,8 @@
     {
       "path": "corpus/en/overview/software-operations.md",
       "license": "CC-BY-4.0",
-      "sha256": "7473bef0ed7466567a963e097e9b4be3d065b92941ff34a903e702f055ef4747",
-      "bytes": 9274
+      "sha256": "be3f22f043d2738e290f2aa330819e80a88cea5d07d9930919753bb72401085e",
+      "bytes": 11140
     },
     {
       "path": "corpus/en/overview/using-ai-operations-manager.md",
@@ -448,8 +448,8 @@
     },
     {
       "path": "docs/information-architecture.md",
-      "sha256": "fa30baaf17463a98a250b17e0f6a6ced44fb220f632bcc0b877b4b097f378aee",
-      "bytes": 15651,
+      "sha256": "dcf5b1bf110283d467e22ba3fabbf108e347567c8e4baa7623d29ca3ae88c2a6",
+      "bytes": 15650,
       "license": "CC-BY-4.0"
     },
     {
@@ -606,7 +606,7 @@
       "bytes": 6297,
       "license": "MIT",
       "path": "scripts/prepare_public_selection.py",
-      "sha256": "8b3cbb8f6209f3850427aba27422c5a6eb53f1c08d20b55ba7c1d23514d953d4"
+      "sha256": "adabf26594451ffb3b3da454da172d29172939c2e1db047cf77f11621707858d"
     },
     {
       "path": "scripts/start_public.py",
@@ -618,7 +618,7 @@
       "bytes": 108047,
       "license": "MIT",
       "path": "selections/public.json",
-      "sha256": "16916cb8b2bd1770cf2d9ba6126ccb33f2ba543a56205d5be420ebea07ca4a82"
+      "sha256": "48a1c774f6c1626ea9fe65c2538c855c2b33686c513788e88d354dbd535b6b7d"
     },
     {
       "path": "skills/operations-manager/SKILL.md",
@@ -702,11 +702,11 @@
       "bytes": 16391,
       "license": "MIT",
       "path": "tests/test_public_corpus.py",
-      "sha256": "b6c80918dc1f5931e5e382cd003bea4a1c02564910090543eedd2a024ae8c072"
+      "sha256": "a07ae9527e708ac7b1d82acb3a9cb7f2d64367095b303a8aa87b780954f8c9d6"
     },
     {
       "path": "tests/test_public_hosting.py",
-      "sha256": "c8d56c90df5dda8055b5bfe57d4a42ed144cfb6e83b271af3100c2fd4eeb84d8",
+      "sha256": "8b8dd704e0690ba8d1723ed56653adacb3f55a421db6af4a442d38a879e4ffee",
       "bytes": 31993,
       "license": "MIT"
     },
@@ -742,10 +742,10 @@
     },
     {
       "path": "tests/test_server_guidance.py",
-      "sha256": "5304c4ba6b1f6e8cd27a4798f83165489c5df96621f764d153c70ef08dad7833",
-      "bytes": 14880,
+      "sha256": "4c3640e5020303a12ad1424f24cb5780504231d354041161a982ef8b08cf8b70",
+      "bytes": 16829,
       "license": "MIT"
     }
   ],
-  "content_id": "7f59186b14997b75a0f463fb5471555f93bab53636f913747a96c29baa37ce08"
+  "content_id": "b60f0406fb39ef9f3bf3eea4a349f87a638c49f4c30b2b247670a51d3ee25fa2"
 }
