@@ -1,14 +1,14 @@
 # Contributing
 
-This library is maintained by Anna Lubenchenko. A useful contribution makes a method easier to apply, corrects a supported error, or improves the local reading software while preserving the distinction between an authored explanation and a validated result.
+This library is maintained by Anna Lubenchenko. A useful contribution makes a method easier to apply, corrects an error you can show or improves the reading software.
 
 ## Prepare a change
 
-Describe the problem, the changed behavior or explanation, and how you checked it. For a corpus change, identify the affected unit, the conditions under which the rule applies, and its source or reasoning. Keep publication status separate from validation evidence. Preserve constructed-example labels and evidence limits; add validation claims only when supported by actual evidence. Update the bibliography and source references when the change uses another work.
+Describe the problem, the changed behavior or explanation, and how you checked it. For a corpus change, identify the affected unit, the conditions under which the rule applies, and its source or reasoning. Identify constructed examples. When reporting an application, describe the situation, what was done, what was observed and the evidence supporting the conclusion. Record the release status separately. Update the bibliography and source references when the change uses another work.
 
 Include only material you have the right to contribute. Exclude confidential or identifiable client information, private messages, recordings, transcripts, source-book copies and other people's unpublished material. A real situation does not become a public example merely by removing its company name. If rights or confidentiality are uncertain, discuss the issue without attaching the restricted material.
 
-For software changes, run the checks in [README.md](README.md) and explain any failing or unexecuted checks. Corpus edits must preserve IDs and machine contracts or update their dependants together. Do not infer acceptance of a method from a passing schema check.
+For software changes, run the checks in [README.md](README.md) and explain any failing or unexecuted checks. Corpus edits must preserve IDs and machine contracts or update their dependants together. For a schema change, identify the behavior the check exercises.
 
 ## Terms for a contribution
 

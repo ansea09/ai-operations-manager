@@ -2,7 +2,7 @@
 id: OM.M13
 kind: model
 title: Targets Can Distort Work and Reporting
-version: 0.2.3
+version: 0.2.4
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -35,12 +35,11 @@ relations:
   - type: shows_boundary
     target: OM.M12
     note: A metric can change through selection or reporting without a physical process change or reactive adjustment of its settings.
-validation_refs: []
 ---
 
 # OM.M13 — Targets Can Distort Work and Reporting
 
-This authored causal model presents a mechanism to investigate, not a finding about the motives or conduct of any person. A target, resource limit or reward can be useful. Its existence alone establishes neither distorted reporting nor harmful work. Constructed examples illustrate the inquiry.
+Use this causal model to investigate how a target changes an operating choice or a reporting decision. A target, resource limit or reward can be useful. Its existence alone establishes neither distorted reporting nor harmful work. Constructed examples illustrate the inquiry.
 
 <a id="OM.M13:question"></a>
 ## Question and boundary
@@ -127,7 +126,7 @@ The ordinary short path is to reuse a current purpose-and-consequence map and an
 <a id="OM.M13:grounds"></a>
 ## Grounds and checks
 
-Hope and Fraser's 2003 book, chapter 1, supplies the link between performance contracts, targets, rewards, resources and reporting, and acknowledges that such arrangements can be used responsibly. Bogsnes's second edition (2016), chapter 4, separates the purposes of target setting, forecasting and allocation. Their discussion supports examining the mechanism and a possible separation; it does not establish a universal effect, eliminate ordinary forecast error or prove that the constructed service would benefit. This model does not prescribe replacing an organization's entire budgeting system.
+Hope and Fraser's 2003 book, chapter 1, supplies the link between performance contracts, targets, rewards, resources and reporting, and acknowledges that such arrangements can be used responsibly. Bogsnes's second edition (2016), chapter 4, separates the purposes of target setting, forecasting and allocation. Their discussion informs the comparison between a combined and a separate forecast and resource decision. Allow for ordinary forecast error in either arrangement. This model does not prescribe replacing an organization's entire budgeting system.
 
 OPS.18 supplies the narrower requirement to recover observation coverage and affected populations before interpreting an apparent service improvement, and to retain protected conditions in the response. Its complete body was read through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. Attribution: Anatoly Levenchuk, FPF Library; see the [source licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The combined causal model and constructed cases are authored applications; OPS.18 is not presented as a general theory of incentives.
 

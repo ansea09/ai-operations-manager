@@ -113,7 +113,7 @@ def check(root):
         release=json.loads((root/'evaluations/release-coverage.json').read_text())
         planned={row['id']:row['kind'] for row in release['required_units']}
     errors+=validate_relations(units,planned,dictionary,contracts)
-    return {'scope':'Relation fields, kinds and producer/consumer mapping; not semantic or agent validation',
+    return {'scope':'Relation fields, kinds and producer/consumer mapping',
             'units':len(units),'relations':sum(len(x['relations']) for x in units.values()),
             'types':len(dictionary['types']),'mapped_continuations':len(contracts['contracts']),'errors':errors}
 

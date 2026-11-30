@@ -2,7 +2,7 @@
 id: OM.P06
 kind: pattern
 title: Reconcile Scope, Forecast and Promise
-version: 0.2.4
+version: 0.2.5
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -46,12 +46,11 @@ relations:
     condition: "Forecasting the required result depends on an unresolved bundle, dependency or acceptance route."
     result: "A sufficient account of the required bundle, consequential operations and receiving completion conditions."
     reuse_or_stop: "Reuse the current adequate route and scope; stop reconstruction when the forecast-relevant inputs are established."
-validation_refs: []
 ---
 
 # OM.P06 — Reconcile Scope, Forecast and Promise
 
-This is an authored method for AI Operations Manager. The example is synthetic and checks the calculation, not the accuracy of a real service forecast. It is available as a public source text.
+This is an authored method for AI Operations Manager. The synthetic example shows how to check the calculation. It is available as a public source text.
 
 <a id="OM.P06:use"></a>
 ## Use this when
@@ -161,7 +160,7 @@ These checks establish arithmetic and consistency with the supplied assumptions 
 <a id="OM.P06:backtest-limitation-costs-and-reopening"></a>
 ## Backtest limitation, costs and reopening
 
-The four-day example has no demonstrated out-of-sample accuracy and is deliberately too small to warrant a service assurance. Its arithmetic can be verified; forecasting adequacy remains unestablished. There is no universal minimum sample size, history length or probability level that repairs an unsuitable population or boundary.
+Use the four-day series to check the arithmetic. A service assurance requires separate evidence of forecast performance over comparable future periods. Its arithmetic can be verified; forecasting adequacy remains unestablished. There is no universal minimum sample size, history length or probability level that repairs an unsuitable population or boundary.
 
 Data repair, repeated forecasts and reviews consume the same capacity used for delivery. Spend that effort where it can change the decision or satisfy a required assurance; reuse a current adequate forecast for unchanged conditions. A new date estimate is not an observation of fulfillment, and a late open item remains in the appropriate overdue population.
 

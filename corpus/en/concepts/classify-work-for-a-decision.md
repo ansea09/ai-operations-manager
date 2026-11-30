@@ -2,7 +2,7 @@
 id: OM.G02
 kind: guide
 title: Classify Work for a Decision
-version: 0.2.3
+version: 0.2.4
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -29,7 +29,6 @@ relations:
   - type: explains
     target: OM.P14
     note: The intended decision selects a useful distinction and its evidence.
-validation_refs: []
 ---
 
 # Classify Work for a Decision
@@ -79,7 +78,7 @@ The same ten hours outside an initial plan can have different continuations. A r
 
 Return the decision, selected class meanings, examples, actions they change, unresolved cases and the condition for revision. A small table can suffice. Recheck when the route, capabilities, commitments, counting policy or receiving use changes.
 
-Version 0.2.0 adds origins of unplanned work only where they change the receiving decision. The distinctions and examples are authored design input; they do not establish occurrence frequencies or a capacity reserve.
+Version 0.2.0 adds origins of unplanned work only where they change the receiving decision. To size a capacity reserve, use observed demand for the work classes that affect the decision.
 
 <a id="OM.G02:attribution"></a>
 ## Attribution and source scope

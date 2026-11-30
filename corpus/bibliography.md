@@ -2,7 +2,7 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.2.0
+version: 0.3.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -27,12 +27,11 @@ relations:
   - type: explains
     target: OM.G07
     note: Identifies source contributions while the concept index points to the AOM methods that use them.
-validation_refs: []
 ---
 
 # Public Sources and Attribution
 
-This bibliography identifies the sources behind the English AI Operations Manager library and the contribution used from each. Use the edition and section when checking a claim; a reference to a book does not adopt all of its recommendations or establish that an AOM method works in an enterprise.
+This bibliography identifies the sources behind the English AI Operations Manager library and the contribution used from each. Use the edition, section and contribution listed here to trace a particular claim.
 
 Anna Lubenchenko's original AOM text is licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). That credit applies to the newly authored AOM expression, explanations and constructed examples. The source authors below retain credit for their work. The AOM license does not license third-party books, course text, illustrations, recordings, participant contributions or client information. Those source materials are not included in this package. `distribution: public` permits distribution of the selected source texts; `editorial_status: published` records their release as authored text.
 
@@ -209,21 +208,28 @@ Most units use the [Operations Management Principles Framework](https://github.c
 
 P11/P12 retain their separately pinned OPS.15.1 edition at `6888fbeafda36109c23755ae3bf8869c82d9cfc0`. P13/P14 retain their separately pinned pattern-use reasoning source at `d325a051ac7b2bb37cd870f90b4ed8b2d0426e58`. Their `source_refs` provide the relevant line ranges. These historical references identify the authoring basis, rather than a claim that it is the latest version.
 
-**Changes made in AOM:** the units turn selected source distinctions into English operating instructions, explanations, decision aids, receiving-result contracts and constructed examples. They add software/service conditions, counterexamples and explicit evidence limits. They do not reproduce the complete source methods, implement every dependency, imply endorsement by the FPF author or establish successful practice through citation alone.
+**Changes made in AOM:** the units turn selected source distinctions into English operating instructions, explanations, decision aids, receiving-result contracts and constructed examples. They add software/service conditions, counterexamples and explicit evidence limits. The attribution covers the selected contributions and adaptations. The original methods and their dependencies remain with the cited sources. No endorsement by the FPF author is implied.
 
 <a id="OM.G08:authored-examples-and-private-design-input"></a>
 ## Authored examples and private design input
 
-C01, C02 and C03 are constructed teaching cases. Their quantities, actors, calendars, receiving rules and changed conditions are supplied assumptions. They are not renamed customer cases or measurements of an enterprise. Book anecdotes and private discussion accounts are not presented as independently verified effects. These examples and their descendants are development material, so reusing them does not create an independent held-out evaluation.
+C01, C02 and C03 are constructed teaching cases. Their quantities, actors, calendars, receiving rules and changed conditions are supplied assumptions.
 
 The source-family identifiers `AOM-SEVEN-BOOKS-2026-11-26`, `AOM-OPS-GUIDES-2026-11-26`, `AOM-R1R4-2026-11-26` and `AOM-user-design-input-2026-11-20` record authoring lineage. The seven-book contribution is described above. The other identifiers record design questions informed by selected guides, private discussions or the owner's requirements; they are not public evidence datasets or licenses for another participant's expression. The package contains the newly authored AOM explanations and constructed cases, with their public methodological sources credited separately. It excludes raw course text, source books, discussion transcripts, participant quotations, client facts and private source locators.
-
-The current source texts remain open to editorial and empirical correction. Arithmetic checks, source attribution, distribution permission, agent evaluation, practitioner acceptance and an observed operating effect answer different questions; none is claimed solely because the others are present.
 
 <a id="OM.G08:source-identifiers-and-exact-editions"></a>
 ## Source identifiers and exact editions
 
 A reference written as `source:<ID>` resolves to the section `OM.G08:<ID>`. Book identifiers above already name their corresponding entries. The entries below identify the remaining source families and pinned publications; preserve an identifier exactly when requesting it through MCP.
+
+<a id="OM.G08:SOURCE-SOFTWARE-OPERATIONS-PROFILE"></a>
+### Software Operations profile and domain patterns
+
+Anna Lubenchenko, *Software Operations — Engineering Suite Application Profile*, edition 1.3.0 (15 October 2026), and *Software Operations DPF*, edition 0.2.0 (21 September 2026). The profile connects software demand, change, release and receiver acceptance. Its domain patterns trace a selected result across work items (SOPS.1), reconcile claims made in different tools (SOPS.3) and distinguish accepted delivery from an outcome that still needs an observer (SOPS.4).
+
+For G09, AOM selected the decisions an IT project, delivery or operations manager can act on, wrote the routes and examples in English and linked each route to an existing AOM method. The AOM editorial work on task formulation, handoff, acceptance and flow supplied the questions used to test those decisions. Examples in G09 are constructed.
+
+The underlying *Engineering DPF Suite* is by Anatoly Levenchuk and is licensed under CC BY 4.0. The profile retains its September baseline for shared engineering concepts and the October Operations Management revision for selected decisions including work admission and commitments. [Engineering DPF Suite, retained September edition](https://github.com/ailev/FPF/tree/453144eda2870a14d47fd9c066deeb0405eee86f/Engineering%20DPF%20Suite). [Operations Management, selected October edition](https://github.com/ailev/FPF/blob/f2bc67dd6f3d8525bc63965a98165abf59b48e2f/Engineering%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 <a id="OM.G08:AOM-CLIENT-SKILL-0.1.0"></a>
 ### Operations Manager client skill 0.1.0

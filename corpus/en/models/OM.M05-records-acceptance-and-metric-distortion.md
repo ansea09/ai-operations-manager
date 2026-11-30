@@ -2,7 +2,7 @@
 id: OM.M05
 kind: model
 title: Records, Acceptance and Metric Distortion
-version: 0.1.3
+version: 0.1.4
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -40,14 +40,13 @@ relations:
   - type: explains
     target: OM.P18
     note: A changed metric may require repair of the account rather than intervention in the operation.
-validation_refs: []
 ---
 
 # OM.M05 — Records, Acceptance and Metric Distortion
 
 A completion count rises, cycle time falls or a handoff turns green. Before interpreting this as improved service, establish what was counted and what the recipient actually obtained. This model describes several ways in which a metric and the receiving result can diverge. It does not presume that the records are false or that anyone intended to distort them.
 
-The model is an authored explanation. Its constructed examples establish their stated arithmetic and possible mechanisms, not their prevalence in an organization or a proven effect of the proposed correction.
+The constructed examples show how the same work can yield different reported completion counts and waiting times under different recording rules.
 
 <a id="OM.M05:subject-variables-and-boundary"></a>
 ## Subject, variables and boundary
@@ -139,7 +138,7 @@ OPS.15.1 by Anatoly Levenchuk was read in full through MCP FPF Tools at snapshot
 
 Vacanti's discussion of flow debt and clearing old work informs the completion-cohort example; Vacanti/Seele connects aging work with completed metrics and warns against treating a favorable chart as sufficient explanation. The sources do not establish a universal relation between completed cycle time, staffing needs and customer value. The reported Siemens case has a narrower completion boundary and concurrent changes; no percentage from it is an expected effect here.
 
-Development checks distinguish actual acceptance from a late record, one shared occurrence from several results, split records from changed output, recovery of old work from real deterioration, and a missing acknowledgement from missing responsibility. The constructed cases are open teaching material, not independent evaluation or field evidence.
+Development checks distinguish actual acceptance from a late record, one shared occurrence from several results, split records from changed output, recovery of old work from real deterioration, and a missing acknowledgement from missing responsibility.
 
 <a id="OM.M05:attribution"></a>
 ## Attribution and source scope

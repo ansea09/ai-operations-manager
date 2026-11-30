@@ -2,7 +2,7 @@
 id: OM.P02
 kind: pattern
 title: Qualify the Evidence
-version: 0.1.4
+version: 0.1.5
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -46,7 +46,6 @@ relations:
   - type: explains
     target: OM.G03
     note: Establish the quantities and populations before interpreting a flow chart.
-validation_refs: []
 ---
 
 # OM.P02 — Qualify the Evidence

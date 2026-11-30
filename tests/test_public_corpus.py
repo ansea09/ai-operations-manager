@@ -18,7 +18,7 @@ from scripts.check_engineering_contracts import validate, schema_support
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTION = ROOT / "selections/public.json"
-REVISION = "aom-0.8.0-compact-catalogue"
+REVISION = "aom-0.9.0-software-operations"
 SPEC = importlib.util.spec_from_file_location("prepare_public_selection_for_tests", ROOT / "scripts/prepare_public_selection.py")
 PREPARE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PREPARE)
@@ -82,7 +82,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                 self.assertEqual(uid, data['reading_context']['full_unit']['section'])
                 self.assertEqual(text.count('\n', 0, span['start_character']) + 1, span['line_start'])
                 count += 1
-        self.assertEqual(365, count)
+        self.assertEqual(371, count)
 
     def test_every_source_identifier_resolves_to_the_single_bibliography(self):
         cards = self.call('get_table_of_contents', publication='AOM.Library', expected_snapshot=self.snapshot)['data']['sections']
@@ -103,12 +103,12 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                     self.assertEqual(self.snapshot, source['expected_snapshot'])
                     self.assertEqual('ok', self.read(source['section'])['status'])
                     references.add(source['reference'])
-        self.assertEqual(16, len(references))
+        self.assertEqual(17, len(references))
         # The other source IDs retain direct public URLs in admitted metadata.
         # Their authored IDs also remain individually addressable in the catalogue.
         authored = {ref for raw in self.original.values()
                     for ref in re.findall(r"^  - id: (.+)$", raw.decode('utf-8').split('---', 2)[1], re.M)}
-        self.assertEqual(34, len(authored))
+        self.assertEqual(35, len(authored))
         for reference in authored:
             self.assertEqual('ok', self.read('OM.G08:' + reference)['status'], reference)
 
@@ -131,9 +131,9 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                 self.assertEqual([uid for uid in all_ids if topic in metadata[uid]['topics'] and metadata[uid]['kind']=='pattern'],
                                  ids(topic=topic, kind='pattern'))
 
-    def test_all_37_bodies_read_in_full_without_rewriting_frontmatter_or_status(self):
-        self.assertEqual(37, len(self.selection["units"]))
-        self.assertEqual(37, len(self.manifest["units"]))
+    def test_all_38_bodies_read_in_full_without_rewriting_frontmatter_or_status(self):
+        self.assertEqual(38, len(self.selection["units"]))
+        self.assertEqual(38, len(self.manifest["units"]))
         self.assertEqual("authored_public_library_v1", self.manifest["content_identity"]["scope"])
         for unit in self.selection["units"]:
             meta = unit["metadata"]
@@ -145,6 +145,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                 self.assertEqual(self.original[meta["id"]], response["data"]["text"].encode("utf-8"))
                 self.assertEqual(self.original[meta["id"]], (ROOT / unit["path"]).read_bytes())
                 self.assertTrue(response["data"]["text"].startswith("---\n"))
+                self.assertNotIn("validation_refs:", response["data"]["text"].split("---", 2)[1])
                 self.assertIn("editorial_status: published", response["data"]["text"])
                 self.assertIn("distribution: public", response["data"]["text"])
                 self.assertEqual(("published", "public", []),
@@ -186,12 +187,12 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
     def test_current_source_revision_and_metadata_mapping_are_explicit(self):
         self.assertEqual([{"id": "AOM.Library", "revision": REVISION}], self.selection["source_revisions"])
         self.assertEqual([{"id": "AOM.Library", "title": "AI Operations Manager",
-                           "version": "0.8.0", "language": "en"}], self.selection["publications"])
+                           "version": "0.9.0", "language": "en"}], self.selection["publications"])
         for unit in self.selection["units"]:
             with self.subTest(id=unit["metadata"]["id"]):
                 self.assertTrue(unit["path"].startswith("corpus/en/") or (unit["metadata"]["id"] == "OM.G08" and unit["path"] == "corpus/bibliography.md"))
                 self.assertTrue(unit["metadata"]["topics"])
-                self.assertTrue(set(unit["metadata"]["topics"]) <= {"work-requests", "flow-capacity", "commitments-forecasting", "handoffs-acceptance", "practice-capability", "service-portfolio", "library-use"})
+                self.assertTrue(set(unit["metadata"]["topics"]) <= {"work-requests", "flow-capacity", "commitments-forecasting", "handoffs-acceptance", "practice-capability", "service-portfolio", "library-use", "software-operations"})
                 self.assertTrue(all(s.startswith(("source:", "https://")) for s in unit["metadata"]["source_refs"]))
                 self.assertEqual(16, len(unit["metadata"]))
 
@@ -228,13 +229,17 @@ class PublicSelectionPreparationTests(unittest.TestCase):
             with self.subTest(raw=raw[:50]), self.assertRaisesRegex(ValueError, "Duplicate YAML key"):
                 PREPARE.parse_metadata(raw)
 
+    def test_legacy_public_frontmatter_normalizes_to_the_current_metadata(self):
+        legacy = self.raw.replace(b"kind: pattern", b"kind: pattern\nvalidation_refs: []", 1)
+        self.assertEqual(PREPARE.parse_metadata(self.raw), PREPARE.parse_metadata(legacy))
+
     def test_unsupported_fields_and_status_claims_are_rejected(self):
         mutations = [self.raw.replace(b"kind: pattern", b"kind: pattern\nunknown: discarded", 1),
                      self.raw.replace(b"editorial_status: published", b"editorial_status: draft", 1),
                      self.raw.replace(b"editorial_status: published", b"editorial_status: reviewed", 1),
                      self.raw.replace(b"editorial_status: published", b"editorial_status: validated", 1),
                      self.raw.replace(b"distribution: public", b"distribution: approved_for_distribution", 1),
-                     self.raw.replace(b"validation_refs: []", b"validation_refs: [unperformed-eval]", 1),
+                     self.raw.replace(b"kind: pattern", b"kind: pattern\nvalidation_refs: [unperformed-eval]", 1),
                      self.raw.replace(b"  - type: continues_with", b"  - type: continues_with\n    unknown: discarded", 1)]
         for raw in mutations:
             with self.subTest(raw=raw[:50]), self.assertRaises(ValueError):

@@ -378,7 +378,7 @@ class Library:
             validation = ({"scope": "Application of methods to operational tasks.",
                            "status": "passed", "evidence_refs": []}
                           if profile == PUBLIC_SCOPE else {
-                              "scope": f"Independent method evaluation and field effectiveness; not snapshot integrity or transport checks. Package integrity is checked separately when the snapshot is loaded. Content profile: {profile}.",
+                              "scope": f"Independent method evaluation for content profile {profile}.",
                               "status": "not_run", "evidence_refs": []})
             return {"server_version": __version__, "built_at": manifest["built_at"],
                     "source_revisions": [{"source": r["id"], "revision": r["revision"],

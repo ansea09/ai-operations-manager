@@ -2,7 +2,7 @@
 id: OM.C01
 kind: case
 title: Release Recovery with Shared QA
-version: 0.1.3
+version: 0.1.4
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -34,12 +34,11 @@ relations:
   - type: shows_boundary
     target: OM.P07
     note: A new exception needs an accounted-for displacement or another qualified provision.
-validation_refs: []
 ---
 
 # OM.C01 — Release Recovery with Shared QA
 
-This is a constructed teaching case, not an enterprise observation, executed trial or hidden evaluation fixture. All times, durations, availability and receiving rules below are supplied assumptions. The question is whether the R2 candidate can complete the required acceptance by noon, while preserving an existing obligation. No estimated duration is silently converted into an observed event.
+This is a constructed teaching case. All times, durations, availability and receiving rules below are supplied assumptions. The question is whether the R2 candidate can complete the required acceptance by noon, while preserving an existing obligation. No estimated duration is silently converted into an observed event.
 
 <a id="OM.C01:raw-account"></a>
 ## Raw account

@@ -2,7 +2,7 @@
 id: OM.G01
 kind: guide
 title: From Team Work to Recipient Use
-version: 0.2.4
+version: 0.2.5
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -37,7 +37,6 @@ relations:
   - type: explains
     target: OM.P16
     note: Distinguishes intended use from observed receiving work.
-validation_refs: []
 ---
 
 # From Team Work to Recipient Use

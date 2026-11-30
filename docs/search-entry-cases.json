@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "Authored public retrieval regressions; no client records and no held-out or field-effect claim.",
+  "scope": "Constructed public queries with expected retrieval, recovery and no-match results.",
   "positive": [
     {
       "query": "CI build failure",
@@ -77,6 +77,12 @@
       "expected_candidate": "OM.P12",
       "within_first": 3,
       "reformulation": "handoff"
+    },
+    {
+      "query": "software operations",
+      "kind": "guide",
+      "expected_candidate": "OM.G09",
+      "within_first": 1
     }
   ],
   "negative": [

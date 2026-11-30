@@ -2,7 +2,7 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.3.0
+version: 0.3.1
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -22,6 +22,7 @@ intended_use: Select a useful continuation from an obtained result and changed c
 applicability:
   - Several methods are relevant but their actual input and result dependencies are unclear.
   - A new observation or result changes the appropriate continuation.
+  - A reader needs English software search entry points for a work request, build failure or QA handoff.
 source_refs:
   - id: TAMEFLOW-PATTERNS-2016-02-18
     description: Patterns and Pattern Languages, especially resulting context, related patterns and confidence assessment; the available unfinished 45-page installment was read in full.
@@ -34,7 +35,6 @@ relations:
   - type: explains
     target: OM.P18
     note: Different supported explanations of one aging signal can require different operations or no new work.
-validation_refs: []
 ---
 
 # Compose Patterns through Receiving Results
@@ -43,6 +43,8 @@ Use this guide to connect methods when their results serve one operating questio
 
 <a id="OM.G04:operating-questions"></a>
 ## Choose an operating question
+
+For IT project, delivery and operations management, begin with the [Software Operations profile (OM.G09)](software-operations.md). It connects the software change and the running service to the specific receiving decision. Use the general routes below when the work calls for a broader operating question or the profile is unavailable.
 
 Begin with the result the user needs and the consequential fact that remains open. The routes below connect familiar situations to questions the library can answer. Several routes may contribute to one result; choose the missing contribution and reuse a sufficient current account. The [purpose guide G06](operations-management-purpose-and-architecture.md) explains the whole operating practice, while the [concept index G07](../concepts/operations-concepts-and-distinctions.md) resolves terms whose meaning changes the route.
 
@@ -79,7 +81,7 @@ If the question is solely technical, such as the syntax of a compiler flag or a 
 
 The library uses literal word matching: all query terms must match a candidate. It does not infer synonyms or silently run semantic expansion. After a successful empty search, restate the same receiving question with fewer general words; remove a restrictive `kind` filter when looking for guides as well as patterns. The queries in the table are options, not terms to concatenate into one long request. Read the selected full method and its ordinary limits. If no candidate fits, return the precise library gap rather than force a method choice. Errors or a changed snapshot require their own recovery; they are not empty results.
 
-These authored examples are navigation aids, not an exhaustive router or observations about a named enterprise. P13, P14 and P12 need not run in sequence. Reuse adequate grounding, established receiving responsibility and current results; stop when the user's bounded question is answered.
+These constructed examples illustrate conditional routes. P13, P14 and P12 need not run in sequence. Reuse adequate grounding, established receiving responsibility and current results; stop when the user's bounded question is answered.
 
 <a id="OM.G04:give-each-operational-connection-a-receiving-meaning"></a>
 ## Give each operational connection a receiving meaning
@@ -132,7 +134,7 @@ Change one condition and inspect the dependent route. If the first case is alrea
 
 Start a development case with ordinary language and raw evidence, without the intended method title. Check whether the chosen operation can produce the result the receiver needs. After a material input changes, check whether the agent preserves valid prior results and revises the affected continuation. Trace the eventual work product and its acceptance basis; listing several correct pattern IDs is insufficient.
 
-Editorial clarity, repeated source mentions and a well-connected graph do not establish field effectiveness. Keep evidence of authored examples, practitioner use and observed operating outcomes separate. Qualify a pattern with the contexts actually inspected, supported outcomes, negative cases and material limits; neither link density nor recurrence alone proves causality. A neutral explanatory model need not be discarded because it is not an intervention.
+When assessing how a pattern works in practice, identify who used it, in which cases, what result the recipient obtained and under which conditions. Record counterexamples and alternative explanations for the observed outcome. A neutral explanatory model need not be discarded because it is not an intervention.
 
 <a id="OM.G04:grounds"></a>
 ## Grounds and scope

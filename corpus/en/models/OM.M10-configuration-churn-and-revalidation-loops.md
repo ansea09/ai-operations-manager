@@ -2,7 +2,7 @@
 id: OM.M10
 kind: model
 title: Configuration Churn and Revalidation Loops
-version: 0.1.3
+version: 0.1.4
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -29,12 +29,11 @@ relations:
   - type: shows_boundary
     target: OM.P08
     note: A verification result concerns its subject and configuration; applicability to a changed candidate needs grounds.
-validation_refs: []
 ---
 
 # OM.M10 — Configuration Churn and Revalidation Loops
 
-This is an authored causal model. It proposes an explanation to discriminate in a specified release or integration operation. The constructed example does not establish a measured cause or an intervention effect in an enterprise.
+This is an authored causal model. It proposes an explanation to discriminate in a specified release or integration operation. The constructed example follows a changed component through the checks that depend on it.
 
 <a id="OM.M10:question"></a>
 ## Question and boundary

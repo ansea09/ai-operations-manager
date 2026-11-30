@@ -79,7 +79,14 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
     async def test_home_offers_all_entry_guides_and_real_topic_facets(self):
         async with self.web() as web:
             response = await web.get('/')
-        page = self.html(response)
+            page = self.html(response)
+            profile_links = [url for url in page.links if urlsplit(url).path == '/unit/OM.G09']
+            self.assertTrue(profile_links)
+            self.assertEqual([self.snapshot], parse_qs(urlsplit(profile_links[0]).query)['snapshot'])
+            profile = self.html(await web.get(profile_links[0]))
+            self.assertEqual(self.source('OM.G09'), ''.join(profile.canonical))
+        for role in ('project managers', 'delivery managers', 'operations managers in it'):
+            self.assertIn(role, response.text.lower())
         for uid in ('OM.G04', 'OM.G05', 'OM.G06', 'OM.G07', 'OM.G08'):
             self.assertTrue(any(urlsplit(url).path == '/unit/' + uid for url in page.links), uid)
         for topic in ('work-requests', 'flow-capacity', 'commitments-forecasting',

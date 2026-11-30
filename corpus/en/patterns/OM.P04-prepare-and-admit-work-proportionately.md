@@ -2,7 +2,7 @@
 id: OM.P04
 kind: pattern
 title: Prepare and Admit Work Proportionately
-version: 0.1.4
+version: 0.1.5
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -49,7 +49,6 @@ relations:
     condition: "Local admission exposes a conflict across work packages, service or future capability that it cannot settle."
     result: "The bounded proposed start, its local readiness result and the specific affected commitments or protections."
     reuse_or_stop: "Stop at local admission when it settles the question; reuse an adequate cross-case disposition when its conditions hold."
-validation_refs: []
 ---
 
 # OM.P04 — Prepare and Admit Work Proportionately
@@ -133,7 +132,7 @@ Stop once the start or exact missing contribution is settled. Do not expand a ro
 <a id="OM.P04:grounds"></a>
 ## Grounds and checks
 
-TameFlow supplies right-sized full-kitting, preparation using actual excess capacity and the distinction between target scope and permanently fixed scope. Its no-cost rhetoric, fixed ratios and universal restrictions on scope changes are not adopted. This authored procedure connects those contributions to the existing AOM request, method, capacity and commitment distinctions. The [public bibliography](../../bibliography.md#seven-book-sources) identifies the source editions, contributions and limits; the procedure is not a claim that the books establish this implementation's effectiveness.
+TameFlow supplies right-sized full-kitting, preparation using actual excess capacity and the distinction between target scope and permanently fixed scope. Its no-cost rhetoric, fixed ratios and universal restrictions on scope changes are not adopted. This authored procedure connects those contributions to the existing AOM request, method, capacity and commitment distinctions. The [public bibliography](../../bibliography.md#seven-book-sources) identifies the source editions, contributions and limits.
 
 Vacanti and Seele's chapter 7 informs the three ways to generate a candidate slice. Its contribution is a practical search for earlier useful feedback, not evidence that every acceptance criterion is an independently usable or releasable product.
 

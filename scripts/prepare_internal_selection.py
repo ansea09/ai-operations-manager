@@ -78,6 +78,10 @@ def parse_metadata(raw, *, public=False):
         meta = yaml.load("".join(lines[1:end]), Loader=loader)
     except yaml.YAMLError as exc:
         raise ValueError("Unsupported or malformed YAML frontmatter.") from exc
+    if public and isinstance(meta, dict):
+        # Older editions wrote an empty reference list into the reader's canonical text.
+        # Normalize both representations to the same admission metadata.
+        meta.setdefault("validation_refs", [])
     required = REQUIRED_FIELDS | ({"author", "license", "license_url"} if public else set())
     if not isinstance(meta, dict) or not required <= set(meta) or set(meta) - required - {"updated", "topics"}:
         fail("Unsupported or missing authored metadata field.")
@@ -88,7 +92,7 @@ def parse_metadata(raw, *, public=False):
         fail("Only known English OM unit kinds are supported.")
     if (meta["language"], meta["editorial_status"], meta["distribution"], meta["validation_refs"]) != (
             "en", "published" if public else "draft", "public" if public else "internal_only", []):
-        fail("The selected profile requires its declared English editorial status and distribution without validation claims.")
+        fail("Unsupported language, editorial status, distribution or evidence references for this profile.")
     if public and (meta["author"], meta["license"], meta["license_url"]) != (
             "Anna Lubenchenko", "CC-BY-4.0", "https://creativecommons.org/licenses/by/4.0/"):
         fail("Public-library attribution or license is unsupported.")

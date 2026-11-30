@@ -1,6 +1,6 @@
 {
   "fixture_version": "0.1.0",
-  "scope": "Synthetic application contract examples; no running server, publication, field validation or MCP wire conformance is asserted.",
+  "scope": "Constructed application requests and responses for checking the JSON schemas and consistency of example exchanges.",
   "publication": {
     "id": "FIX.PUBLICATION",
     "title": "Synthetic contract publication",

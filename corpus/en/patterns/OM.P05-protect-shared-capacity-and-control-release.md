@@ -2,7 +2,7 @@
 id: OM.P05
 kind: pattern
 title: Protect Shared Capacity and Control Release
-version: 0.2.4
+version: 0.2.5
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -56,7 +56,6 @@ relations:
     condition: "The capacity account identifies an urgent claim whose priority, displacement or exception remains unresolved."
     result: "The current shared windows, affected operations, protected work and known displacement consequences."
     reuse_or_stop: "Reuse an effective urgency rule and current disposition; do not create an expedite decision from resource conflict alone."
-validation_refs: []
 ---
 
 # OM.P05 — Protect Shared Capacity and Control Release
@@ -206,11 +205,11 @@ Reopen affected operations and shared-resource neighbours when a duration basis,
 <a id="OM.P05:grounds"></a>
 ## Grounds and checks
 
-OPS.10.2, by Anatoly Levenchuk, was fully read through MCP FPF Tools in source research at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. This method reuses its qualified scheduling result. The selected book sections support the control and batching distinctions; the calculations and software/service examples here are authored adaptations, not reported field outcomes. FPF attribution follows its [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
+OPS.10.2, by Anatoly Levenchuk, was fully read through MCP FPF Tools in source research at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. This method reuses its qualified scheduling result. The selected book sections support the control and batching distinctions; the calculations and software/service examples here are authored adaptations. FPF attribution follows its [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
 
 Development cases must vary operation order, calendar continuity, permit/return events and production-versus-transfer batching.
 
-Version 0.2.0 (26 November 2026) adds explicit buffer operating fields, a replay separating ready-input protection from acceptance risk, future resource visits and a qualified comparison of recovery routes. The [public bibliography](../../bibliography.md) identifies the sources and rejected universal claims, including the retained Roser, Factory Physics and TameFlow contributions. New development branches must vary buffer eligibility, shared margin, missing access, donor interruption and independent qualified provision. The authored examples do not establish that swarming, a particular buffer size or portfolio reallocation is effective in an enterprise.
+Version 0.2.0 (26 November 2026) adds explicit buffer operating fields, a replay separating ready-input protection from acceptance risk, future resource visits and a qualified comparison of recovery routes. The [public bibliography](../../bibliography.md) identifies the sources and rejected universal claims, including the retained Roser, Factory Physics and TameFlow contributions. New development branches must vary buffer eligibility, shared margin, missing access, donor interruption and independent qualified provision.
 
 <a id="OM.P05:attribution"></a>
 ## Attribution and source scope

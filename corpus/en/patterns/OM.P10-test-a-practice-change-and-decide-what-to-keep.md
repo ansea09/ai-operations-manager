@@ -2,7 +2,7 @@
 id: OM.P10
 kind: pattern
 title: Test a Practice Change and Decide What to Keep
-version: 0.1.4
+version: 0.1.5
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -40,7 +40,6 @@ relations:
     condition: "The local change decision leaves a requested claim about receiving use, independence, population adoption or retention."
     result: "The selected practice version, local findings, inspected population and conditions of support."
     reuse_or_stop: "Stop at the local change decision when sufficient; preserve support conditions and do not infer wider adoption from a pilot."
-validation_refs: []
 ---
 
 # OM.P10 — Test a Practice Change and Decide What to Keep
@@ -119,7 +118,7 @@ Include a case that remains open at the observation cutoff and a case stopped un
 <a id="OM.P10:grounds"></a>
 ## Checks and grounds
 
-Evaluation should distinguish current sufficient evidence from compulsory experimentation, independent cases from repeated rows, shared-resource interference from independent groups, missing outcomes from successful completion, prospective decisions from post-hoc selection, and assisted use from supported transfer. The constructed case demonstrates the intended reasoning, not an experimental finding.
+Evaluation should distinguish current sufficient evidence from compulsory experimentation, independent cases from repeated rows, shared-resource interference from independent groups, missing outcomes from successful completion, prospective decisions from post-hoc selection, and assisted use from supported transfer.
 
 OPS.16 by Anatoly Levenchuk, FPF Library, was read in full through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. It supplies current-evidence reuse, candidate-status preservation, prospective trial work, separate occurrence/result evidence, protection and bounded operating decisions. See the pinned source above and [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The distinguishing-check and deployment branches are authored applications from internal design input. They do not claim to implement the full causal-inference, method-admission or organizational-change methods.
 

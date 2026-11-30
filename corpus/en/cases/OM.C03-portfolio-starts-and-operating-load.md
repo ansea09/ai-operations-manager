@@ -2,7 +2,7 @@
 id: OM.C03
 kind: case
 title: Portfolio Build, Run and Protected Capacity
-version: 0.1.3
+version: 0.1.4
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -20,7 +20,7 @@ applicability:
   - A proposed handoff or additional contributor changes both transition and continuing resource requirements.
 source_refs:
   - id: AOM-SEVEN-BOOKS-2026-11-26
-    description: Authored constructed teaching case from qualified TameFlow/CIO findings; every quantity, window, capability and policy here is a supplied scenario assumption, not enterprise evidence.
+    description: Constructed case informed by TameFlow and the CIO Guide. The case supplies its quantities, windows, capabilities and operating policy.
   - id: FPF-OPS19-423f9d3
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6056-L6292
 relations:
@@ -36,12 +36,11 @@ relations:
   - type: illustrates
     target: OM.P05
     note: Check explicit schedules after the necessary load bound; preserve review and acceptance joins.
-validation_refs: []
 ---
 
 # OM.C03 — Portfolio Build, Run and Protected Capacity
 
-This is a constructed teaching case, not an enterprise observation, performed trial or hidden evaluation fixture. All quantities, methods, windows, capabilities and authority conditions below are hypothetical inputs. An estimated or scheduled hour is not reported as an observed hour. The case asks what remains feasible after a release adds continuing service work to the same expert who owes the next build result.
+This is a constructed teaching case. All quantities, methods, windows, capabilities and authority conditions below are hypothetical inputs. An estimated or scheduled hour is not reported as an observed hour. The case asks what remains feasible after a release adds continuing service work to the same expert who owes the next build result.
 
 <a id="OM.C03:the-account-received-by-the-manager"></a>
 ## The account received by the manager
@@ -133,7 +132,7 @@ Return the scoped conflict, the four-hour original deficit, the transition's ten
 
 If authorized action follows, verify qualification, accepted responsibility, changed terms where required, actual work and matching acceptance separately. Preserve the original promise for later assessment. An operational launch, a handoff decision and fulfillment of Q are different events. Repeat this review only when a consequential premise changes.
 
-The [public bibliography](../../bibliography.md#seven-book-sources) identifies the TameFlow/CIO contributions: prospective workload, build-to-run demand and protection. OPS.19 supplies cross-case reconciliation under actual authority; the case adapts those contributions under its supplied assumptions. The arithmetic and schedules are authored examples for M03/M11/P05/P19, not empirical evidence for their effectiveness. All variants are open development material and must remain outside an independent held-out set.
+The [public bibliography](../../bibliography.md#seven-book-sources) identifies the TameFlow/CIO contributions: prospective workload, build-to-run demand and protection. OPS.19 supplies cross-case reconciliation under actual authority; the case adapts those contributions under its supplied assumptions. The schedules illustrate how M03, M11, P05 and P19 apply when the same expert must deliver a project and sustain a service.
 
 <a id="OM.C03:attribution"></a>
 ## Attribution and source scope

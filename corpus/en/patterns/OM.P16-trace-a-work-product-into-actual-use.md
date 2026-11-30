@@ -2,7 +2,7 @@
 id: OM.P16
 kind: pattern
 title: Trace a Work Product into Actual Use
-version: 0.1.4
+version: 0.1.5
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -40,7 +40,6 @@ relations:
     condition: "The requested conclusion extends beyond inspected episodes to population use, independence or retention."
     result: "The inspected receiving episodes, practice version, observed outcomes and support conditions."
     reuse_or_stop: "Stop at the supported episode claim when sufficient; reuse adequate population evidence without generalizing from one case."
-validation_refs: []
 ---
 
 # OM.P16 — Trace a Work Product into Actual Use

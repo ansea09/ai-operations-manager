@@ -2,7 +2,7 @@
 id: OM.P12
 kind: pattern
 title: Reconcile Handoffs and Recover Orphaned Work
-version: 0.3.5
+version: 0.3.6
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -38,7 +38,6 @@ relations:
     condition: "The handoff disposition depends on an unresolved receiving connection or shared-provision relation."
     result: "A sufficient route and provision account for the consequential sending and receiving operations."
     reuse_or_stop: "Reuse an adequate existing connection; do not expand the whole operating model to settle an already supported handoff."
-validation_refs: []
 ---
 
 # OM.P12 — Reconcile Handoffs and Recover Orphaned Work

@@ -2,7 +2,7 @@
 id: OM.M09
 kind: model
 title: Method-to-Use Drift
-version: 0.1.3
+version: 0.1.4
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -33,12 +33,11 @@ relations:
   - type: shows_boundary
     target: OM.P12
     note: Accepted responsibility and completed transfer do not establish suitability in the receiving use.
-validation_refs: []
 ---
 
 # OM.M09 — Method-to-Use Drift
 
-This is an authored causal model. Its mechanism is a hypothesis to test in a bounded operation, not a demonstrated cause in a named enterprise. The constructed examples support inspection of the explanation.
+This is an authored causal model. Use the constructed examples to identify the receiving operation and the observation that would distinguish a mismatch from a workable local adaptation.
 
 <a id="OM.M09:question"></a>
 ## Question and boundary

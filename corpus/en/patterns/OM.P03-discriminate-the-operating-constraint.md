@@ -2,7 +2,7 @@
 id: OM.P03
 kind: pattern
 title: Discriminate the Operating Constraint
-version: 0.1.4
+version: 0.1.5
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -44,7 +44,6 @@ relations:
     condition: "A material unresolved intervention effect warrants an authorized distinguishing trial."
     result: "The candidate explanation and response, live rival, uncertain effect and conditions that must remain protected."
     reuse_or_stop: "Reuse sufficient effect evidence; stop without a new trial when it cannot improve the decision or lacks required authority."
-validation_refs: []
 ---
 
 # OM.P03 — Discriminate the Operating Constraint

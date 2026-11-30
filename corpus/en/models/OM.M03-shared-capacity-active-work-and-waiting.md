@@ -2,7 +2,7 @@
 id: OM.M03
 kind: model
 title: Shared Capacity, Active Work and Waiting
-version: 0.1.4
+version: 0.1.5
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -36,14 +36,13 @@ relations:
   - type: shows_boundary
     target: OM.M11
     note: A present resource conflict does not establish a continuing dependence loop; that claim also needs the capability-change route and later receiving conditions.
-validation_refs: []
 ---
 
 # OM.M03 — Shared Capacity, Active Work and Waiting
 
 Use this model when a queue owner or service owner needs to explain why apparently sufficient resources do not support the required result. One specialist may prepare requirements, review code, respond to incidents and support deployed services. Naming those functions in different plans does not give each plan another specialist. Conversely, a task waiting for an external input need not occupy that specialist throughout its recorded duration.
 
-This is an authored model. Its constructed examples explain conditional mechanisms; they do not establish a diagnosis of an enterprise, an effective staffing rule or a measured intervention effect.
+The constructed examples show how changing a resource calendar, a return visit or a shared obligation changes the capacity available for the decision.
 
 <a id="OM.M03:boundary-and-quantities"></a>
 ## Boundary and quantities
