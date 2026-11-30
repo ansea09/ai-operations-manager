@@ -1,0 +1,47 @@
+{
+  "checked_at": "2026-11-30T20:56:00.296856+00:00",
+  "scope": "Two added dependencies for human-readable source rendering; existing dependency review remains separate.",
+  "packages": [
+    {
+      "name": "markdown-it-py",
+      "version": "4.0.0",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "MIT",
+      "exact_version_metadata": "https://pypi.org/pypi/markdown-it-py/4.0.0/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/markdown-it-py/4.0.0/json",
+        "https://markdown-it-py.readthedocs.io",
+        "https://github.com/executablebooks/markdown-it-py"
+      ]
+    },
+    {
+      "name": "mdurl",
+      "version": "0.1.2",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "MIT",
+      "exact_version_metadata": "https://pypi.org/pypi/mdurl/0.1.2/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/mdurl/0.1.2/json",
+        "https://github.com/executablebooks/mdurl"
+      ]
+    }
+  ],
+  "exact_version_osv_result": {
+    "results": [
+      {},
+      {}
+    ]
+  },
+  "configuration": {
+    "html": false,
+    "images": "inert text",
+    "links": "verified local snapshot routes or explicit safe external destinations",
+    "vendored": false
+  },
+  "security_source": "https://markdown-it-py.readthedocs.io/en/latest/security.html",
+  "limits": [
+    "An empty advisory result is bounded to these versions and this check time.",
+    "Version pins are not wheel hashes.",
+    "Source-only distribution declares dependencies; packages are installed separately."
+  ]
+}

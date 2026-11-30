@@ -23,7 +23,7 @@
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "sha256": "a9cb3ba3ee82c08d0e945c451c32ee6db0dec10d6574838a850627c0fed5bb04"
+      "sha256": "54148b4543d281cb044dda53ac8d99d9fd93a9db0533af2ba1c5a537f4130d23"
     },
     {
       "path": "corpus/bibliography.md",
@@ -35,14 +35,14 @@
       "id": "AOM.Library",
       "language": "en",
       "title": "AI Operations Manager",
-      "version": "0.9.4"
+      "version": "0.10.1"
     }
   ],
   "scope": "authored_public_library_v1",
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.9.4-software-handoff-outcome"
+      "revision": "aom-0.10.1-software-handoff-outcome"
     }
   ],
   "unavailable_entries": [
@@ -435,7 +435,7 @@
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
     },
     {
-      "expected_body_sha256": "f7f0e8f93da7dda64d2ddb0fcb08a44b930e84d2965b75cb1ecb345d5efc031c",
+      "expected_body_sha256": "4e0be43dd2de8d5f2fe2e394669f37f30da014d39cf3ceb73e9b4513f6967c44",
       "metadata": {
         "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
         "author": "Anna Lubenchenko",
@@ -466,7 +466,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.4.0",
+        "unit_version": "0.5.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/using-ai-operations-manager.md"

@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "purpose": "Declared Python dependencies for the source package; recipients install these packages themselves.",
-  "recorded_at": "2026-11-27",
-  "package_version": "0.4.2",
+  "recorded_at": "2026-11-30",
+  "package_version": "0.10.1",
   "distribution": "source-only; no vendored third-party packages or interpreter",
   "requirements": [
     {
       "path": "requirements-serving.lock",
-      "sha256": "bdadea257004522b4065aa8d28072540a1aeb9c3817e8345d7b4ec5857b2caf5"
+      "sha256": "a0d22a4eeb1b37440b5b21eb8c5100fed8c81eee70f73667fab6ddb433afd3f5"
     },
     {
       "path": "requirements-authoring.txt",
@@ -15,7 +15,7 @@
     }
   ],
   "counts": {
-    "serving": 29,
+    "serving": 31,
     "optional_authoring": 1
   },
   "packages": [
@@ -211,6 +211,18 @@
       ]
     },
     {
+      "name": "markdown-it-py",
+      "version": "4.0.0",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "MIT",
+      "exact_version_metadata": "https://pypi.org/pypi/markdown-it-py/4.0.0/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/markdown-it-py/4.0.0/json",
+        "https://markdown-it-py.readthedocs.io",
+        "https://github.com/executablebooks/markdown-it-py"
+      ]
+    },
+    {
       "name": "mcp",
       "version": "1.30.0",
       "requirement_file": "requirements-serving.lock",
@@ -221,6 +233,17 @@
         "https://modelcontextprotocol.io",
         "https://github.com/modelcontextprotocol/python-sdk",
         "https://github.com/modelcontextprotocol/python-sdk/issues"
+      ]
+    },
+    {
+      "name": "mdurl",
+      "version": "0.1.2",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "MIT",
+      "exact_version_metadata": "https://pypi.org/pypi/mdurl/0.1.2/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/mdurl/0.1.2/json",
+        "https://github.com/executablebooks/mdurl"
       ]
     },
     {
@@ -308,6 +331,21 @@
         "https://github.com/Kludex/python-multipart",
         "https://kludex.github.io/python-multipart/",
         "https://github.com/Kludex/python-multipart/blob/master/CHANGELOG.md"
+      ]
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.3",
+      "requirement_file": "requirements-authoring.txt",
+      "license_expression": "MIT",
+      "exact_version_metadata": "https://pypi.org/pypi/PyYAML/6.0.3/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/PyYAML/6.0.3/json",
+        "https://github.com/yaml/pyyaml/issues",
+        "https://github.com/yaml/pyyaml/actions",
+        "https://pyyaml.org/wiki/PyYAMLDocumentation",
+        "http://lists.sourceforge.net/lists/listinfo/yaml-core",
+        "https://github.com/yaml/pyyaml"
       ]
     },
     {
@@ -408,21 +446,6 @@
         "https://github.com/sponsors/Kludex",
         "https://uvicorn.dev/",
         "https://github.com/Kludex/uvicorn"
-      ]
-    },
-    {
-      "name": "PyYAML",
-      "version": "6.0.3",
-      "requirement_file": "requirements-authoring.txt",
-      "license_expression": "MIT",
-      "exact_version_metadata": "https://pypi.org/pypi/PyYAML/6.0.3/json",
-      "upstream_sources": [
-        "https://pypi.org/pypi/PyYAML/6.0.3/json",
-        "https://github.com/yaml/pyyaml/issues",
-        "https://github.com/yaml/pyyaml/actions",
-        "https://pyyaml.org/wiki/PyYAMLDocumentation",
-        "http://lists.sourceforge.net/lists/listinfo/yaml-core",
-        "https://github.com/yaml/pyyaml"
       ]
     }
   ],

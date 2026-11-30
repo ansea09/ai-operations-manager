@@ -27,9 +27,10 @@ FORMAT = 'aom-local-release-v1'
 RESTORE_FORMAT = 'aom-local-restoration-v1'
 MODULES = frozenset({'__init__', '__main__', 'common', 'constraints', 'profiles',
                      'snapshot', 'build', 'library', 'navigation', 'search', 'guidance',
-                     'store', 'admission', 'release', 'server', 'hosting'})
+                     'store', 'admission', 'release', 'server', 'hosting', 'discovery', 'reading'})
 # Include newer optional helpers without rejecting valid older archives.
-REQUIRED_MODULES = MODULES - {'server', 'search', 'guidance', 'navigation', 'hosting'}
+REQUIRED_MODULES = MODULES - {'server', 'search', 'guidance', 'navigation', 'hosting', 'discovery', 'reading'}
+MODULE_RESOURCES = {'discovery': ('corpus/en/contracts/search-entry-terms.json',)}
 SCHEMA_PATH = 'app/schemas/application-contract.schema.json'
 LOCK_PATH = 'app/requirements-serving.lock'
 DEFAULT_CONFIGURATION = {'host': '127.0.0.1', 'port': 8080,
@@ -192,12 +193,39 @@ def _source_files(source):
         if name not in REQUIRED_MODULES and not path.exists() and not path.is_symlink():
             continue
         files['app/' + relative] = _safe_file(source, relative).read_bytes()
+        for resource in MODULE_RESOURCES.get(name, ()):
+            files['app/' + resource] = _safe_file(source, resource).read_bytes()
     files[SCHEMA_PATH] = _safe_file(source, 'schemas/application-contract.schema.json').read_bytes()
     lock = source / 'requirements-serving.lock'
     if lock.exists() or lock.is_symlink():
         files[LOCK_PATH] = _safe_file(source, 'requirements-serving.lock').read_bytes()
         _check_pins(files[LOCK_PATH])
+    _check_runtime_dependencies(files)
     return files
+
+
+def _check_runtime_dependencies(files):
+    """Check local import and resource closure, including imports inside functions.
+
+    Older cohesive runtimes can omit helpers they do not import. A mixed runtime
+    cannot pass packaging or verification merely because a helper is optional
+    in the envelope's historical allowlist. External packages follow the lock.
+    """
+    for name in MODULES:
+        relative = f'app/aom/{name}.py'
+        if relative not in files:
+            continue
+        try:
+            tree = ast.parse(files[relative])
+        except (SyntaxError, UnicodeError, ValueError) as exc:
+            raise AOMError('unavailable', 'Archived runtime code cannot be inspected.') from exc
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ImportFrom) and node.level == 1 and node.module:
+                dependency = f'app/aom/{node.module.split(".")[0]}.py'
+                if dependency not in files:
+                    _fail('Archived runtime is missing a local module dependency.')
+        if any('app/' + resource not in files for resource in MODULE_RESOURCES.get(name, ())):
+            _fail('Archived runtime is missing a serving resource.')
 
 
 def _snapshot_files(directory, manifest):
@@ -346,7 +374,8 @@ def _verify_release(bundle):
     files = identity['files']
     if type(files) is not dict:
         _fail('Release file inventory is invalid.')
-    allowed_app = {f'app/aom/{name}.py' for name in MODULES} | {SCHEMA_PATH, LOCK_PATH}
+    allowed_resources = {'app/' + resource for resources in MODULE_RESOURCES.values() for resource in resources}
+    allowed_app = {f'app/aom/{name}.py' for name in MODULES} | {SCHEMA_PATH, LOCK_PATH} | allowed_resources
     required_app = {f'app/aom/{name}.py' for name in REQUIRED_MODULES} | {SCHEMA_PATH}
     present_app = {p for p in files if isinstance(p, str) and p.startswith('app/')}
     if not required_app <= present_app or present_app - allowed_app:
@@ -373,6 +402,7 @@ def _verify_release(bundle):
         if sha256_bytes(raw) != digest:
             _fail('Release artifact integrity failed.')
         raw_files[name] = raw
+    _check_runtime_dependencies(raw_files)
     prefix = f"snapshot/{identity['snapshot']}/"
     manifest = _snapshot_envelope(raw_files, identity)
     expected_snapshot = {prefix + name for name in {'manifest.json', *manifest['artifacts']}}

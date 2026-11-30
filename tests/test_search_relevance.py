@@ -81,6 +81,28 @@ class SearchRelevanceTests(unittest.TestCase):
         result = self.library.call({"tool": "search", "arguments": {"query": "approach rareterm", "cursor": cursor}})
         self.assertEqual("invalid_argument", result["error"]["code"])
 
+    def test_cursor_binds_detail_level_and_normalizes_the_default(self):
+        first = self.search("tieword", limit=1)
+        second = self.search("tieword", cursor=first["next_cursor"], detail_level="compact")
+        self.assertEqual(["FIX.TIEB"], [row["id"] for row in second["results"]])
+        for changes in ({"detail_level": "full"}, {"kind": "pattern"},
+                        {"topic": "queue"}, {"query": "identical"}):
+            result = self.library.call({"tool": "search", "arguments": {
+                "query": "tieword", "cursor": first["next_cursor"], **changes}})
+            self.assertEqual("invalid_argument", result["error"]["code"], result)
+
+    def test_unknown_detail_level_is_not_silently_coerced(self):
+        for value in ("summary", "FULL", "", None, 1):
+            response = self.library.call({"tool": "search", "arguments": {
+                "query": "tieword", "detail_level": value}})
+            self.assertEqual("invalid_argument", response["error"]["code"], response)
+
+    def test_fixture_empty_result_does_not_offer_absent_public_routes(self):
+        data = self.search("unmatchablezzzzword")
+        self.assertEqual([], data["results"])
+        self.assertEqual([], data["recovery"]["suggestions"])
+        self.assertEqual([], data["recovery"]["entry_terms"])
+
 
 class SnippetTests(unittest.TestCase):
     def test_section_anchors_are_locators_not_excerpt_text(self):

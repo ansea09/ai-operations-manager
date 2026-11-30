@@ -7,20 +7,19 @@ from contextlib import asynccontextmanager
 from html import escape
 import json
 from pathlib import Path
-import posixpath
-import re
-from urllib.parse import quote, unquote, urlencode, urlsplit
+from urllib.parse import quote, urlencode
 
 from . import __version__
 from .common import AOMError
 from .library import Library
-from .guidance import BOOTSTRAP, EMPTY_SEARCH, response_guidance
+from .guidance import BOOTSTRAP, response_guidance
+from .reading import ReadingView, external_url, material_label, unit_url
 
 DESCRIPTIONS = {
     'get_corpus_status': 'Identify the current edition, source revisions and corpus coverage.',
     'list_publications': 'List publications available for discovery in this edition.',
     'get_table_of_contents': 'Discover compact unit cards, topics and kinds in a publication. Counts summarize omitted detail. Supply unit with a returned card id to obtain its full authored relations, source references, resolved sources and addressable subsections. Keep expected_snapshot for connected reads; omitted details in the compact catalogue are not absent relationships or sources.',
-    'search': 'Find candidates using query (not q): short English literal words match with AND. Check kind/topic filters after no matches. Read full methods; an irrelevant hit is not evidence.',
+    'search': 'Find compact candidates using query (not q): short English literal words match with AND. detail_level defaults to compact; request full for complete candidate metadata, or use get_table_of_contents with a selected unit. Recovery suggestions are explicit choices; the original query is never silently rewritten. Check kind/topic filters after no matches. Read full methods; an irrelevant hit is not evidence.',
     'read_pattern': 'Read a pattern by pattern_id with expected_snapshot. Omit limit and offset for the full body. For portions copy next_offset to offset until null, preserving the snapshot.',
     'read_section': 'Read a complete unit or an authored subsection address: publication, section and expected_snapshot are required. Optional through includes the ending subsection within the same unit. For the usage guide use AOM.Library and OM.G05. Omit limit and offset for full selected text; follow next_offset to offset for portions and retain the selection.',
     'backlinks': 'Find incoming mentions and authored relations, plus outgoing authored connections. Retain their condition, receiving result and reuse or stop boundary.',
@@ -162,7 +161,7 @@ def create_app(store, *, public=None):
                            '<input name="q" maxlength="512"></label><button>Search</button></form>')
         body = ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
                 f'<link rel="ai-catalog" href="{catalog_path}" type="application/ai-catalog+json">'
-                '<title>' + escape(title) + '</title><style>body{max-width:72rem;margin:2rem auto;padding:0 1rem;font:17px/1.55 system-ui;color:#202830}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6f7;padding:1rem}input,select,button{font:inherit}input{max-width:100%;width:26rem}form{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;margin:1.2rem 0}label{display:block}article{border:1px solid #c9d4da;border-radius:.5rem;padding:1rem;margin:1rem 0}article h2,article h3{margin-top:0}.meta{font-size:.9rem;color:#465762}.entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem}.entries article{margin:0}.topics{display:flex;flex-wrap:wrap;gap:.5rem 1rem;list-style:none;padding:0}dt{font-weight:600}dd{margin:0 0 .7rem}details{margin:.6rem 0}a{overflow-wrap:anywhere}code{overflow-wrap:anywhere}</style>'
+                '<title>' + escape(title) + '</title><style>body{max-width:72rem;margin:2rem auto;padding:0 1rem;font:17px/1.55 system-ui;color:#202830}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6f7;padding:1rem}input,select,button{font:inherit}input{max-width:100%;width:26rem}form{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;margin:1.2rem 0}label{display:block}article{border:1px solid #c9d4da;border-radius:.5rem;padding:1rem;margin:1rem 0}article h2,article h3{margin-top:0}.meta{font-size:.9rem;color:#465762}.entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem}.entries article{margin:0}.topics{display:flex;flex-wrap:wrap;gap:.5rem 1rem;list-style:none;padding:0}dt{font-weight:600}dd{margin:0 0 .7rem}details{margin:.6rem 0}a{overflow-wrap:anywhere}code{overflow-wrap:anywhere}.reading-body{overflow-wrap:anywhere}.reading-body table{display:block;overflow-x:auto;border-collapse:collapse;margin:1rem 0}.reading-body th,.reading-body td{border:1px solid #c9d4da;padding:.6rem;vertical-align:top;min-width:10rem}.reading-body th{text-align:left;background:#f4f6f7}.reading-body h2,.reading-body h3{margin-top:1.8rem}.question-routes{border-left:4px solid #53727e;padding-left:1rem}.recovery{background:#f4f6f7;padding:1rem}</style>'
                 '<body><nav><a href="/">AI Operations Manager</a> · ' + ('Public methods library' if public else 'Local methods library') + ' · <a href="/connect">Connect</a> · <a href="/privacy">Privacy</a></nav>'
                 + search_form
                 + edition + content + '</body></html>')
@@ -177,29 +176,14 @@ def create_app(store, *, public=None):
         status = 409 if code == 'snapshot_mismatch' else 404 if code == 'not_found' else 400 if code == 'invalid_argument' else 503
         return page('Library response', '<p>' + escape(result['error']['message']) + '</p>', result['snapshot'], status)
 
-    def unit_url(uid, publication, snapshot, through=None):
-        args = {'publication': publication, 'snapshot': snapshot}
-        if through is not None:
-            args['through'] = through
-        return '/unit/' + quote(uid, safe=':._-') + '?' + urlencode(args)
-
     def contents_url(publication, snapshot, **filters):
         return '/publication/' + quote(publication, safe='._-') + '?' + urlencode({'snapshot': snapshot, **filters})
 
     def anchor(url, label):
         return '<a href="' + escape(url, quote=True) + '">' + escape(label) + '</a>'
 
-    def external_url(value):
-        if not isinstance(value, str) or any(ord(char) < 32 for char in value):
-            return None
-        try:
-            parsed = urlsplit(value)
-            return value if parsed.scheme in {'https', 'http'} and parsed.netloc else None
-        except ValueError:
-            return None
-
     def topic_name(value):
-        return value.replace('-', ' ').capitalize()
+        return 'Software Operations profile' if value == 'software-operations' else value.replace('-', ' ').capitalize()
 
     def filter_form(facets, snapshot, *, query='', kind='', topic=''):
         def options(rows, selected, label):
@@ -210,9 +194,10 @@ def create_app(store, *, public=None):
         return ('<form action="/search"><label>Find a method <input name="q" maxlength="512" value="' +
                 escape(query, quote=True) + '"></label><label>Material type <select name="kind">' +
                 options(facets.get('kinds', []), kind, 'All types') + '</select></label>' +
-                '<label>Topic <select name="topic">' + options(facets.get('topics', []), topic, 'All topics') +
+                '<label>Operating topic or profile <select name="topic">' + options(facets.get('topics', []), topic, 'All topics and profiles') +
                 '</select></label><input type="hidden" name="snapshot" value="' + escape(snapshot, quote=True) +
-                '"><button>Search</button></form>')
+                '"><button>Search</button></form><p class="meta">The Software Operations profile filter locates its guide. '
+                'Choose an operating topic to find methods across material types.</p>')
 
     def card_html(card, snapshot, *, level=2, linked=True):
         uid, title = card['id'], card['title']
@@ -230,7 +215,7 @@ def create_app(store, *, public=None):
                         escape(card['applicability']).replace('\n', '<br>') + '</p></details>')
         return content + '</article>'
 
-    def relationships(card, snapshot):
+    def relationships(card, snapshot, cards):
         rows = card.get('relations', [])
         if not rows:
             return ''
@@ -240,8 +225,10 @@ def create_app(store, *, public=None):
                  'tests_hypothesis': 'Tests a hypothesis from', 'uses_model': 'Uses the model'}
         content = '<h2>Connected contributions</h2><p>Follow a connection when its condition matters to the result you need.</p><dl>'
         for row in rows:
+            target = cards.get(row['target'])
+            label = material_label(target) if target else row['target']
             content += ('<dt>' + escape(names.get(row['relation_type'], row['relation_type'])) + ' ' +
-                        anchor(unit_url(row['target'], card['publication'], snapshot), row['target']) + '</dt><dd>' +
+                        anchor(unit_url(row['target'], card['publication'], snapshot), label) + '</dt><dd>' +
                         escape(row['note']))
             for key, label in [('condition', 'When'), ('result', 'Needed result'), ('reuse_or_stop', 'Reuse or stop')]:
                 if row.get(key):
@@ -249,7 +236,7 @@ def create_app(store, *, public=None):
             content += '</dd>'
         return content + '</dl>'
 
-    def sources(card, snapshot):
+    def sources(card, snapshot, sections):
         rows = card.get('resolved_sources', [])
         content = '<h2>Sources and attribution</h2><ul>'
         for row in rows:
@@ -257,7 +244,11 @@ def create_app(store, *, public=None):
             url = external_url(row.get('url'))
             if row.get('kind') == 'catalogue' and row.get('section') and row.get('publication'):
                 url = unit_url(row['section'], row['publication'], snapshot)
-            content += '<li>' + (anchor(url, label) if url else escape(label)) + '</li>'
+                found = sections.get('OM.G08', {}).get(row['section'])
+                if found:
+                    label = found['title']
+            content += ('<li>' + (anchor(url, label) if url else escape(label)) +
+                        (' <code>' + escape(row['reference']) + '</code>' if label != row['reference'] else '') + '</li>')
         content += '</ul>'
         catalogue = card.get('source_catalogue')
         if catalogue:
@@ -272,36 +263,43 @@ def create_app(store, *, public=None):
             '<li>' + anchor(unit_url(row['id'], publication, snapshot), row['title']) +
             ' <code>' + escape(row['id']) + '</code></li>' for row in rows) + '</ul>'
 
-    def document_links(text, card, catalogue, snapshot):
-        """Make source-authored links usable without interpreting arbitrary HTML."""
-        source_path = card.get('citation', {}).get('source_path')
-        if not source_path:
+    async def section_index(ids, publication, snapshot, known=None):
+        result = dict(known or {})
+        for uid in sorted(set(ids) - set(result)):
+            detail = await invoke('get_table_of_contents', {'publication': publication, 'unit': uid,
+                                                           'expected_snapshot': snapshot})
+            if detail['status'] == 'ok':
+                result[uid] = {row['id']: row for row in detail['data']['sections']}
+        return result
+
+    def question_routes(sections, publication, snapshot):
+        routes = [('OM.G04:operating-questions', 'Choose from general operating questions'),
+                  ('OM.G09:choose-the-method', 'Choose a method for Software Operations')]
+        links = [anchor(unit_url(sid, publication, snapshot), label + ' (' + sid + ')')
+                 for sid, label in routes if sid in sections.get(sid.split(':')[0], {})]
+        return ('<nav class="question-routes" aria-label="Operating questions"><p>' +
+                ' · '.join(links) + '</p></nav>') if links else ''
+
+    def search_recovery(data, snapshot):
+        recovery = data.get('recovery')
+        if not recovery:
             return ''
-        paths = {row.get('source_path', row.get('citation', {}).get('source_path')): row for row in catalogue}
-        links, seen = [], set()
-        for match in re.finditer(r'(?<!!)\[([^\]\n]+)\]\(([^\s)]+)\)', text):
-            label, destination = match.groups()
-            url = external_url(destination)
-            if url is None:
-                try:
-                    parsed = urlsplit(destination)
-                except ValueError:
-                    continue
-                if parsed.scheme or parsed.netloc:
-                    continue
-                target_path = posixpath.normpath(posixpath.join(posixpath.dirname(source_path), unquote(parsed.path))) if parsed.path else source_path
-                target = paths.get(target_path)
-                if target is None:
-                    continue
-                section = unquote(parsed.fragment)
-                # An ordinary Markdown heading slug is not an authored section ID.
-                # Preserve access to the containing complete source in that case.
-                section = section if section.startswith(target['id'] + ':') else target['id']
-                url = unit_url(section, target['publication'], snapshot)
-            if url not in seen:
-                seen.add(url)
-                links.append('<li>' + anchor(url, label) + '</li>')
-        return '<details><summary>Links from this text</summary><ul>' + ''.join(links) + '</ul></details>' if links else ''
+        links = []
+        for row in recovery['suggestions']:
+            args = row['request']['arguments']
+            if row['request']['tool'] == 'search':
+                url = '/search?' + urlencode({'q': args['query'], 'snapshot': snapshot,
+                                              **{k: args[k] for k in ('kind', 'topic', 'detail_level') if k in args}})
+            elif row['request']['tool'] == 'read_section':
+                url = unit_url(args['section'], args['publication'], snapshot)
+            else:
+                continue
+            links.append('<li>' + anchor(url, row['label']) + '</li>')
+        content = '<aside class="recovery"><h2>Choose a next search step</h2><p>' + escape(recovery['notice']) + '</p>'
+        content += '<ul>' + ''.join(links) + '</ul>'
+        for entry in recovery['entry_terms']:
+            content += '<p>' + escape(entry['definition']) + ' <strong>Boundary:</strong> ' + escape(entry['boundary']) + '</p>'
+        return content + '</aside>'
 
     def site_origin(request):
         if public:
@@ -340,6 +338,7 @@ def create_app(store, *, public=None):
         catalogue = await invoke('get_table_of_contents', {'publication': publication, 'expected_snapshot': snapshot})
         if catalogue['status'] != 'ok': return error(catalogue)
         cards = {row['id']: row for row in catalogue['data']['sections']}
+        routes = await section_index(set(cards) & {'OM.G04', 'OM.G09'}, publication, snapshot)
         entries = [('OM.G06', 'Understand the operating manager’s work'),
                    ('OM.G04', 'Start with an operating question'), ('OM.G07', 'Find a concept or distinction'),
                    ('OM.G05', 'Use the library with an assistant'), ('OM.G08', 'Read the sources and attribution')]
@@ -350,14 +349,14 @@ def create_app(store, *, public=None):
         for uid, label in entries:
             if uid in cards:
                 content += '<article><h3>' + anchor(unit_url(uid, publication, snapshot), label) + '</h3><p>' + escape(cards[uid]['intended_use']) + '</p></article>'
-        content += '</div>'
+        content += '</div>' + question_routes(routes, publication, snapshot)
         if publication == 'AOM.Library' and 'OM.G09' in cards:
-            content += ('<section id="software-operations"><h2>Software Operations</h2><p>'
+            content += ('<section id="software-operations"><h2>Software Operations profile</h2><p>'
                         'For Project Managers, Delivery Managers and Operations Managers in IT. '
                         'Start here for software delivery, release acceptance and running a customer service.</p><p>' +
                         anchor(unit_url('OM.G09', publication, snapshot), 'Read the Software Operations profile') +
                         '</p></section>')
-        content += '<h2>Explore by topic</h2><ul class="topics">'
+        content += '<h2>Explore by operating topic or profile</h2><ul class="topics">'
         facets = catalogue['data'].get('facets', {})
         for row in facets.get('topics', []):
             content += '<li>' + anchor(contents_url(publication, snapshot, topic=row['value']),
@@ -380,7 +379,7 @@ def create_app(store, *, public=None):
             if value and value not in {row['value'] for row in facets.get(name, [])}:
                 return page('Library response', '<p>Unknown catalogue filter.</p>', snapshot, 400)
         rows = [row for row in data['sections'] if (not kind or row['kind'] == kind) and (not topic or topic in row.get('topics', []))]
-        content = '<h1>Contents</h1><p>Choose by topic or material type. The catalogue order is not an execution sequence.</p>'
+        content = '<h1>Contents</h1><p>Choose by operating topic, profile or material type. The catalogue order is not an execution sequence.</p>'
         content += '<p>' + anchor(contents_url(pub, snapshot), 'All materials') + '</p><ul class="topics">'
         for row in facets.get('topics', []):
             content += '<li>' + anchor(contents_url(pub, snapshot, topic=row['value']), topic_name(row['value']) + ' (' + str(row['count']) + ')') + '</li>'
@@ -428,17 +427,29 @@ def create_app(store, *, public=None):
             if 'through' in args:
                 content += ' through <code>' + escape(args['through']) + '</code>'
             content += '</p><p>' + escape(data['reading_context']['notice']) + '</p>'
+        cards, sections = {}, {}
         if navigation_available:
+            cards = {row['id']: row for row in catalogue['data']['sections']}
+            sections[card['id']] = {row['id']: row for row in toc['data']['sections']}
+            view = ReadingView(card, catalogue['data']['sections'], snapshot, sections)
+            requested = view.linked_section_units(data['text']) | (set(cards) & {'OM.G04', 'OM.G08', 'OM.G09'})
+            sections = await section_index(requested, args['publication'], snapshot, sections)
+            view.sections = sections
+            content += question_routes(sections, args['publication'], snapshot)
             content += section_navigation(toc['data']['sections'], args['publication'], snapshot)
-            content += document_links(data['text'], card, catalogue['data']['sections'], snapshot)
-        content += '<h2>Source text</h2><pre id="canonical-text">' + escape(data['text']) + '</pre>'
-        content += relationships(card, snapshot) + sources(card, snapshot)
+        else:
+            view = ReadingView(card, [], snapshot)
+        rendered, links = view.render(data['text'])
+        content += rendered + links
+        content += '<details><summary>View source — exact canonical Markdown</summary><pre id="canonical-text">' + escape(data['text']) + '</pre></details>'
+        content += relationships(card, snapshot, cards) + sources(card, snapshot, sections)
         content += '<p>Content SHA-256: <code>' + escape(data['content_sha256']) + '</code></p>'
         return page(card['title'], content, snapshot,
                     search_form=filter_form(catalogue['data'].get('facets', {}), snapshot) if navigation_available else '')
 
     async def search(request: Request):
-        args = {'query': request.query_params.get('q', ''), 'limit': 20}
+        args = {'query': request.query_params.get('q', ''), 'limit': 20,
+                'detail_level': request.query_params.get('detail_level', 'compact')}
         if 'cursor' in request.query_params: args['cursor'] = request.query_params['cursor']
         for name in ('kind', 'topic'):
             if request.query_params.get(name):
@@ -461,11 +472,14 @@ def create_app(store, *, public=None):
             if matching:
                 content += '<p>' + anchor(unit_url(matching.get('section', matching.get('id', '')), row['citation']['publication'], snapshot), 'Read the matching section') + '</p>'
         if not result['data']['results']:
-            content += '<p>' + escape(EMPTY_SEARCH) + '</p>'
+            content += ('<p>No materials matched these literal words and filters. This does not establish '
+                        'that a useful method is absent. Choose a shorter English query, clear filters '
+                        'or follow an operating question below. Read the selected method before applying it.</p>')
+        content += search_recovery(result['data'], snapshot)
         content += '<p>' + anchor(contents_url(publication, snapshot), 'Browse available topics and materials') + '</p>'
         cursor = result['data']['next_cursor']
         if cursor:
-            parameters = {'q': args['query'], 'cursor': cursor, 'snapshot': snapshot}
+            parameters = {'q': args['query'], 'cursor': cursor, 'snapshot': snapshot, 'detail_level': args['detail_level']}
             parameters.update({name: args[name] for name in ('kind', 'topic') if name in args})
             content += anchor('/search?' + urlencode(parameters), 'Next page')
         return page('Search', content, snapshot, search_form=filter_form(catalogue['data'].get('facets', {}), snapshot,

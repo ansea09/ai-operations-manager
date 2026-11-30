@@ -25,6 +25,7 @@ from .common import AOMError, canonical_bytes, sha256_bytes
 from .constraints import IDENTIFIER, SECTION_IDENTIFIER, valid_topic
 from .snapshot import PUBLIC_SCOPE, PUBLIC_SCOPES, read_unit, verify_index, verify_snapshot
 from .search import make_snippet, search_terms
+from .discovery import recovery_needed, search_recovery
 from .store import active_snapshot, cursor_secret
 from .navigation import (parse_sections, select_text, source_range, citation,
                          source_locator, matching_section, external_url, prose_start)
@@ -41,13 +42,13 @@ CURSOR_LIMIT = 4096
 HANDLE_LIMIT = 2
 # Change this value when result ordering, filtering, or continuation semantics
 # change. Content identity alone cannot bind a cursor to serving-code behavior.
-CURSOR_RULES_VERSION = "aom-read-order-and-cursor-v3"
+CURSOR_RULES_VERSION = "aom-read-order-and-cursor-v4"
 PARAMETERS = {
     "get_corpus_status": (set(), set()),
     "list_publications": ({"cursor", "limit", "expected_snapshot"}, set()),
     "get_table_of_contents": ({"publication", "expected_snapshot", "unit"},
                               {"publication", "expected_snapshot"}),
-    "search": ({"query", "kind", "topic", "limit", "cursor", "expected_snapshot"},
+    "search": ({"query", "kind", "topic", "limit", "cursor", "expected_snapshot", "detail_level"},
                {"query"}),
     "read_pattern": ({"pattern_id", "expected_snapshot", "offset", "limit"},
                      {"pattern_id", "expected_snapshot"}),
@@ -87,6 +88,8 @@ def _check_request(request):
                 _invalid("Invalid identifier.")
         elif name == "kind" and value not in KINDS:
             _invalid()
+        elif name == "detail_level" and value not in {"compact", "full"}:
+            _invalid("Search detail_level must be compact or full.")
         elif name == "cursor" and len(value) > CURSOR_LIMIT:
             _invalid("Invalid continuation cursor.")
         elif name == "topic" and not valid_topic(value):
@@ -269,7 +272,8 @@ class Library:
     def _binding(self, tool, args, snapshot, position):
         # Integrity token, not authorization or encryption; no query in payload.
         request_hash = sha256_bytes(canonical_bytes({
-            "query": args.get("query"), "kind": args.get("kind"), "topic": args.get("topic")}))
+            "query": args.get("query"), "kind": args.get("kind"), "topic": args.get("topic"),
+            "detail_level": args.get("detail_level", "compact") if tool == "search" else None}))
         return {"version": 2, "rules_version": CURSOR_RULES_VERSION, "tool": tool,
                 "snapshot": snapshot, "request_sha256": request_hash, "position": position}
 
@@ -480,7 +484,9 @@ class Library:
             ordering = " ORDER BY u.id"
         else:
             if not terms:
-                return {"results": [], "next_cursor": None}
+                if position:
+                    _invalid("Invalid continuation position.")
+                return self._search_result(directory, handle, args, snapshot, [], None)
             # Never interpret request text as FTS operators, SQL or paths.
             expression = " AND ".join('"' + term.replace('"', '""') + '"' for term in terms)
             select = ("SELECT u.id FROM search_index JOIN units AS u ON u.id = search_index.id "
@@ -520,10 +526,28 @@ class Library:
             snippet = make_snippet(text, [] if query in units else terms)
             result = {"id": uid, "kind": unit["kind"], "title": unit["title"],
                       "snippet": snippet, "citation": self._citation(unit, handle, snapshot),
-                      'unit': self._card(unit, handle, snapshot, catalogue)}
+                      'unit': (self._card(unit, handle, snapshot, catalogue)
+                               if args.get('detail_level', 'compact') == 'full'
+                               else self._summary_card(unit, handle))}
             section = matching_section(text, snippet, parse_sections(text, uid))
             if section:
                 result['matching_section'] = self._section_entry(section, text, unit, handle, snapshot)
             results.append(result)
-        return {"results": results, "next_cursor":
-                self._cursor("search", args, snapshot, position + limit) if len(ids) > limit else None}
+        cursor = self._cursor("search", args, snapshot, position + limit) if len(ids) > limit else None
+        return self._search_result(directory, handle, args, snapshot, results, cursor)
+
+    def _search_result(self, directory, handle, args, snapshot, results, cursor):
+        data = {"detail_level": args.get("detail_level", "compact"),
+                "results": results, "next_cursor": cursor}
+        if recovery_needed(args["query"], empty=not results):
+            # A release's entry vocabulary is serving guidance. Route only to
+            # authored sections actually present in this immutable edition.
+            sections = set()
+            for uid in ("OM.G04", "OM.G09"):
+                unit = handle.units.get(uid)
+                if unit and unit["publication"] == "AOM.Library":
+                    sections.update(section["id"] for section in
+                                    parse_sections(self._text(directory, unit), uid))
+            data["recovery"] = search_recovery(args, snapshot, empty=not results,
+                                               available_sections=sections)
+        return data

@@ -1,6 +1,6 @@
 # Finding and connecting operations methods
 
-Version 0.9.4 · 1 December 2026
+Version 0.10.1 · 1 December 2026
 
 ## Purpose and readers
 
@@ -41,17 +41,17 @@ Unit IDs retain their existing meaning. Authored anchors immediately before Mark
 
 Selected text is an exact substring of the canonical body. The original `content_sha256` identifies the whole unit; `selection_sha256` identifies the selected text. The source range and citation identify its position. `offset` and `next_offset` count Unicode characters relative to the selected text. `source_range.start_character` and `source_range.end_character` locate that selection in the complete canonical unit, using zero-based, end-exclusive positions. A fragment response also identifies the full unit, intended use and applicability. These locators help recover necessary conditions; they do not establish that every fragment can be applied independently.
 
-The website provides safe links to unit and section readings, the source catalogue and connected materials. Canonical Markdown remains escaped source text; embedded HTML and scripts are not executed. HTTP citations name the configured public origin and selected snapshot rather than trusting a forwarded hostname.
+The website provides safe links to unit and section readings, the source catalogue and connected materials. Canonical Markdown is rendered as readable headings, tables, lists and links. An expandable View source panel retains its exact text, including source metadata; MCP full reads remain byte-for-byte canonical. Embedded HTML is escaped, images are inert text, and unsafe links are not executable. Only verified local unit/section destinations become snapshot-pinned routes. HTTP citations name the configured public origin and selected snapshot rather than trusting a forwarded hostname.
 
 ## Relations describe different contributions
 
 The relation vocabulary distinguishes explanation, examples, boundaries, hypothesis checks, use of a model, required results, continuations and alternatives. Operational edges retain their condition, supplied result and reuse or stopping rule. `requires_result` points from the consuming method to the supplier. `continues_with` points toward a possible next receiving operation. Neither is an unconditional schedule.
 
-Selected-unit cards, search results and full readings expose outgoing authored relations. Backlinks retain incoming authored relations separately from literal mentions and provide outgoing navigation as well. A literal occurrence of an ID is not evidence of a prerequisite. A group of catalogue entries is not a composed method merely because the entries share a topic.
+Selected-unit cards, full-detail search results and full readings expose outgoing authored relations. Compact search cards report their count and provide a path to the selected material. Backlinks retain incoming authored relations separately from literal mentions and provide outgoing navigation as well. A literal occurrence of an ID is not evidence of a prerequisite. A group of catalogue entries is not a composed method merely because the entries share a topic.
 
 ## Compatibility and verification
 
-The seven MCP operations and existing required arguments are retained. The default publication catalogue now omits detailed relations, source references and nested citations. Clients using those fields must request the selected `unit`; no new request argument is required. Compact card identity, purpose, applicability and topics remain available, as do source and relation counts. Full readings and search cards keep their existing detail. Old full-unit reads preserve their bytes, hashes and continuation semantics. The runtime continues to read archived snapshots; old sources without authored topics retain their recorded topic metadata, and material without explicit anchors remains readable as a whole. New source preparation uses authored topics rather than assigning every unit the same label.
+The seven MCP operations and existing required arguments are retained. The default publication catalogue now omits detailed relations, source references and nested citations. Clients using those fields must request the selected `unit`; no new request argument is required. Compact card identity, purpose, applicability and topics remain available, as do source and relation counts. Full readings keep their existing detail. Search defaults to compact cards; clients that need the former detailed search shape pass `detail_level: "full"`. Every search response reports its detail level. Pagination binds the chosen level with the query, filters and snapshot; restart a search when changing it. Old full-unit reads preserve their bytes, hashes and continuation semantics. The runtime continues to read archived snapshots; old sources without authored topics retain their recorded topic metadata, and material without explicit anchors remains readable as a whole. New source preparation uses authored topics rather than assigning every unit the same label.
 
 The verification protects the following results:
 
@@ -64,6 +64,28 @@ The verification protects the following results:
 - Operating questions can enter through G04, follow a candidate to its full method and preserve the stated result, recipient and stop/reuse condition. A sufficient request or accepted queue must not be turned into a compulsory investigation.
 
 Tests for the access arrangement inspect these contributions directly. They retain the original operating question and distinguish retrieval, reading, navigation and an applied conclusion. The release checks cover the complete selected corpus and the new navigation contracts. The observed results are recorded below.
+
+## Reading and discovery in 0.10.0
+
+The human reader opens formatted source prose by default. Unit and section readings keep a route back to the complete method, its source text, catalogue and selected snapshot. Contextual links display the contribution title with its ID; attribution links display the source title and keep its identifier available. The publication entry offers direct links to the existing operating-question section in G04 and method-choice section in G09. These routes use the canonical question tables rather than another authored copy.
+
+Software Operations is labelled as a profile. Its locator continues to select G09; it does not assert that every applicable method has the `software-operations` topic. Readers follow the profile into methods across the existing operating topics.
+
+Search returns compact cards by default and detailed cards on explicit request. A successful empty search retains the original query and active filters and offers bounded, explicit recovery requests. Known entry wording can also provide help beside nonempty results. No suggestion is silently executed, no synonym is added to the actual AND query, and an empty result is not evidence that an operating cause or method is absent.
+
+The five-entry English vocabulary lives in `corpus/en/contracts/search-entry-terms.json`. Each entry records its definition, candidate query wording, boundary, source sections and examples. Changes require checking the examples and the source routes. Its version and SHA-256 identify a serving-release resource, distinct from the immutable corpus snapshot. Suggested question routes are checked against the actual selected snapshot before they are returned. A snapshot lacking those guides receives no fabricated addresses.
+
+The nearest increment preserves the seven tools, required full G05/G09 reading, canonical method conditions, source attribution, explicit relation direction and snapshot/rollback semantics. It adds no model runtime or semantic retrieval. Its acceptance checks cover the exact full corpus, rendered navigation, active-content rejection, compact/full equivalence, optional recovery and a URL-only applied trial. The release evidence records which checks ran and their limits.
+
+## Technical acceptance of 0.10.0
+
+The integrated release preserves the full Software Operations profile from 0.9.3. All 277 local tests pass, including HTTP/stdio operation without a skills directory, safe rendered reading, optional recovery schema and actual search from a restored release archive. The contract checks retain seven operations and 29 historical exchanges; relation checks cover 38 units, 121 edges and eight kinds.
+
+All 38 complete bodies matched the canonical bytes on the 0.9.3 snapshot, the new snapshot, rollback and reactivation. Stale pinned requests were rejected after each switch. The candidate snapshot is `2bb15b03d6f9304c228ead4cfeb6ab5dacfff8a4fb388176db2f74adcec57bb6`.
+
+On that same snapshot, `work request` with a limit of three returns the same IDs and excerpts in compact and full modes. The complete structured compact response is 7,009 UTF-8 bytes versus 24,673 bytes in full mode, a 71.59% reduction. This is one serialized response comparison, not a token measurement or a population estimate of retrieval quality. Selected regression probes also verify an unchanged empty literal query, explicit removal of a restrictive profile/type filter, and optional help beside nonempty wording matches.
+
+Review corrected an unknown-fragment fallback that could open a different passage. Integration testing also caught repeated wording in the usage guide that displaced the specialized question guide; revising that wording restored the established retrieval check without changing ranking rules. Hosted acceptance and the observed application of methods are recorded separately from these local delivery checks.
 
 ## Verification of the compact 0.8.0 catalogue
 
