@@ -233,10 +233,23 @@ def create_app(store, *, public=None):
         if cursor: content += '<a href="/search?' + escape(urlencode({'q': args['query'], 'cursor': cursor})) + '">Next page</a>'
         return page('Search', content, result['snapshot'])
 
+    managed_origins = ('https://operationsmanagement.tools', 'https://ai-operations-manager-e6nn.onrender.com')
+
     async def connect(request):
         result = await invoke('get_corpus_status', {})
         if result['status'] != 'ok': return error(result)
         origin = site_origin(request)
+        health_origins = managed_origins if origin in managed_origins else (origin,)
+        health_urls = ' and '.join(host + '/healthz' for host in health_origins)
+        codex_prompt = (
+            f'Connect to AI Operations Manager at {origin}/. If this chat already has a connector for this site, '
+            'use it. Otherwise, discover the MCP endpoint from the site and connect using Streamable HTTP '
+            'without credentials.\n\n'
+            'Call get_corpus_status with no arguments. Show the status, snapshot and unit counts from the tool response.\n\n'
+            'If discovery, connection or the tool call times out, use this same environment to send '
+            f'an HTTP GET to {health_urls}. For each URL, report the HTTP status or exact network error '
+            'and the time with time zone. If the environment blocks a request, report the restriction.'
+        )
         claude_guide = """
             <h2 id="claude">Connect from claude.ai</h2>
             <p><strong>On Claude Free, you have one custom connector slot.</strong> When it is in use,
@@ -265,14 +278,17 @@ def create_app(store, *, public=None):
               <code>required_units</code> counts under <code>data.completeness</code>.</li>
             </ol>
             <p><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Claude’s guide to custom connectors</a></p>
-            <h2>Use the library</h2>
         """ if public else ''
         return page('Connect to AI Operations Manager',
             '<h1>Connect your MCP client</h1><p>Paste this site address into your client and choose Streamable HTTP.</p>'
             '<pre>' + escape(origin) + '/</pre>'
             '<p>Authentication: none. The seven tools only read this English methods library. '
             'Your client sends tool arguments, including search terms, to this service. '
-            'Do not send client records, personal data or secrets.</p>' + claude_guide +
+            'Do not send client records, personal data or secrets.</p>'
+            '<h2 id="codex">Connect from Codex</h2>'
+            '<p>Paste this prompt into the Codex chat where you want to use the library.</p>'
+            '<pre>' + escape(codex_prompt) + '</pre>' + claude_guide +
+            '<h2>Use the library</h2>'
             '<p>Test the connection by asking your client to call <code>get_corpus_status</code> '
             'and <code>list_publications</code>, then read a complete method. '
             'The current source preview contains draft methods; it does not establish their field effectiveness.</p>'
@@ -289,7 +305,6 @@ def create_app(store, *, public=None):
 
     # The operator notice is a trusted HTML fragment in the reviewed source package.
     # Load it once, independently of the active corpus or its serving disposition.
-    managed_origins = {'https://operationsmanagement.tools', 'https://ai-operations-manager-e6nn.onrender.com'}
     if public and public.origin in managed_origins:
         privacy_text = (Path(__file__).resolve().parents[1] / 'docs/privacy.md').read_text(encoding='utf-8')
     else:
