@@ -60,7 +60,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_publication_labels_and_application_status(self):
         async with self.session() as (client, init):
             self.assertNotRegex(init.instructions.lower(), r"\b(?:draft|preview)\b")
-            self.assertEqual('0.9.0', init.serverInfo.version)
+            self.assertEqual('0.9.1', init.serverInfo.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
             self.assertEqual({'available_units': 38, 'required_units': 46}, status['completeness'])
@@ -69,7 +69,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('Application of methods to operational tasks.', status['validation']['scope'])
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
             self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
-                              'version': '0.9.0', 'language': 'en'}], pubs)
+                              'version': '0.9.1', 'language': 'en'}], pubs)
             tools = await client.list_tools()
             for tool in tools.tools:
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
@@ -112,6 +112,8 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
 
             profile = self.data(await client.call_tool('read_section', {**args, 'section': 'OM.G09'}))['data']
             self.assertTrue(profile['complete'])
+            source = self.source / 'corpus/en/overview/software-operations.md'
+            self.assertEqual(source.read_bytes(), profile['text'].encode())
             self.assertEqual('OM.G09', profile['unit']['id'])
             self.assertEqual('en', profile['language'])
             for role in ('Project Manager', 'Delivery Manager', 'Operations Manager'):
@@ -123,6 +125,31 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 'pattern_id': route['target'], 'expected_snapshot': snapshot}))['data']
             self.assertTrue(handoff['complete'])
             self.assertEqual('OM.P12', handoff['unit']['id'])
+
+    async def test_software_profile_serves_action_and_agreement_guidance(self):
+        async with self.session() as (client, _):
+            args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}
+            contents = self.data(await client.call_tool('get_table_of_contents', {
+                **args, 'unit': 'OM.G09'}))['data']
+            by_id = {item['id']: item for item in contents['sections']}
+            section = 'OM.G09:check-action-and-agreement'
+            self.assertIn(section, by_id)
+            selected = self.data(await client.call_tool('read_section', {**args, 'section': section}))['data']
+            self.assertTrue(selected['complete'])
+            citation = by_id[section]['citation']
+            self.assertEqual(citation, selected['citation'])
+            lines = (self.source / citation['source_path']).read_text().splitlines(keepends=True)
+            self.assertEqual(''.join(lines[citation['line_start'] - 1:citation['line_end']]), selected['text'])
+            self.assertEqual({**args, 'section': 'OM.G09'}, selected['reading_context']['full_unit'])
+
+            # Protect the contrasting instructions delivered to a client, including
+            # what changes when a first step is blocked or the customer has decided.
+            text = selected['text']
+            for phrase in ('reversible preparation in parallel', 'first step itself, that step waits',
+                           'team decisions and customer updates', 'keep a proposed relationship conditional',
+                           'Would you accept', 'already confirmed joint acceptance'):
+                with self.subTest(phrase=phrase):
+                    self.assertIn(phrase, text)
 
     async def test_general_route_survives_an_unavailable_software_profile(self):
         selection = json.loads((self.source / 'selections/public.json').read_text())
@@ -142,8 +169,9 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(snapshot, status['snapshot'])
             catalogue = self.data(await client.call_tool('get_table_of_contents', args))['data']
             self.assertNotIn('OM.G09', {unit['id'] for unit in catalogue['sections']})
-            missing = self.data(await client.call_tool('read_section', {**args, 'section': 'OM.G09'}))
-            self.assertEqual('unavailable', missing['error']['code'])
+            for section in ('OM.G09', 'OM.G09:check-action-and-agreement'):
+                missing = self.data(await client.call_tool('read_section', {**args, 'section': section}))
+                self.assertEqual('unavailable', missing['error']['code'])
             for uid in ('OM.G05', 'OM.G04'):
                 guide = self.data(await client.call_tool('read_section', {**args, 'section': uid}))['data']
                 self.assertTrue(guide['complete'])

@@ -2,7 +2,7 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.1.0
+version: 0.2.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -46,6 +46,15 @@ For a project or initiative, establish the promised behaviour, intended users, r
 
 When the roadmap, tracker and release record disagree, write down the disputed claim, the source identifier on each side, what the link means and the version or time it covers. The same release label can group several work items. One test run can support two deliveries. Count an execution once when measuring resource use, and evaluate its relevance separately for each delivery. For each claim, identify the record that can establish it. A release entry supplies scope, the deployment log supplies environment and build, and an enablement record can establish audience. An unknown mapping stays open. If a component, audience or scope changes, return the affected forecast or acceptance decision to its owner and retain the evidence whose conditions still hold.
 
+<a id="OM.G09:check-action-and-agreement"></a>
+## What can start, and what has been agreed?
+
+Before calling work blocked, identify the action or decision that depends on the outstanding condition and the point when it must be met. A condition for accepting a release may leave room for reversible preparation in parallel. Use the evidence already available, check that the preparation has its own inputs, permission and capacity, and name the work product someone can use. If the missing condition applies to the first step itself, that step waits. State what can proceed now under a named assumption, what must wait, and which evidence the decision owner needs at that later point.
+
+**Constructed example.** A sketch shows a printable timetable alongside a stop map. The customer’s pilot lead will decide whether the two must be accepted together. While that question is open, a designer with time and access to the approved sample timetable can use it to produce a PDF proof for the lead. A trial on the station printer has a different start condition. If the printer is reserved for ticketing, the trial waits for an available slot.
+
+In team decisions and customer updates, keep a proposed relationship conditional until there is evidence that the person authorised to settle it has done so. Here, “As agreed, the pilot will include both” would turn a sketch into a promise. Give the pilot lead the proof and ask, “Would you accept the timetable on its own for the pilot, or do you need to review it with the map?” Read the proposed customer message on its own. Even a question can imply a choice the customer has yet to make. Leave each live option open in the actual wording. If the lead has already confirmed joint acceptance in the pilot brief, cite that decision and say directly that both items are required for pilot acceptance.
+
 <a id="OM.G09:choose-the-method"></a>
 ## Choose the method by the decision due now
 
@@ -71,4 +80,4 @@ For a report of a failed export, the next useful product may be smaller still. U
 <a id="OM.G09:attribution"></a>
 ## Attribution and source scope
 
-Anna Lubenchenko authored this English application guide. Its treatment of scope, cross-tool evidence and acceptance draws on her Software Operations profile. The public source entry is `source:SOURCE-SOFTWARE-OPERATIONS-PROFILE` in [OM.G08](../../bibliography.md). Each linked AOM material identifies its own methodological sources. The export example is constructed. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+Anna Lubenchenko authored this English application guide. Its treatment of scope, cross-tool evidence and acceptance draws on her Software Operations profile. The public source entry is `source:SOURCE-SOFTWARE-OPERATIONS-PROFILE` in [OM.G08](../../bibliography.md). Each linked AOM material identifies its own methodological sources. The timetable and export examples are constructed. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
