@@ -77,6 +77,12 @@
       "expected_candidate": "OM.P12",
       "within_first": 3,
       "reformulation": "handoff"
+    },
+    {
+      "query": "software operations",
+      "kind": "guide",
+      "expected_candidate": "OM.G09",
+      "within_first": 1
     }
   ],
   "negative": [

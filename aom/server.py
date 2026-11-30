@@ -316,7 +316,7 @@ def create_app(store, *, public=None):
             '## Connect\n\n'
             f'- [MCP endpoint]({origin}/mcp): Connect with Streamable HTTP and no authentication.\n'
             f'- [Setup guide]({origin}/connect): Instructions for configuring an MCP client.\n\n'
-            'Call `get_corpus_status` with no arguments to verify the connection.\n')
+            'Call `get_corpus_status` with no arguments to verify the connection.\n\n' + BOOTSTRAP + '\n')
 
     async def ai_catalog(request):
         origin = site_origin(request)
@@ -350,7 +350,14 @@ def create_app(store, *, public=None):
         for uid, label in entries:
             if uid in cards:
                 content += '<article><h3>' + anchor(unit_url(uid, publication, snapshot), label) + '</h3><p>' + escape(cards[uid]['intended_use']) + '</p></article>'
-        content += '</div><h2>Explore by topic</h2><ul class="topics">'
+        content += '</div>'
+        if publication == 'AOM.Library' and 'OM.G09' in cards:
+            content += ('<section id="software-operations"><h2>Software Operations</h2><p>'
+                        'For Project Managers, Delivery Managers and Operations Managers in IT. '
+                        'Start here for software delivery, release acceptance and running a customer service.</p><p>' +
+                        anchor(unit_url('OM.G09', publication, snapshot), 'Read the Software Operations profile') +
+                        '</p></section>')
+        content += '<h2>Explore by topic</h2><ul class="topics">'
         facets = catalogue['data'].get('facets', {})
         for row in facets.get('topics', []):
             content += '<li>' + anchor(contents_url(publication, snapshot, topic=row['value']),
@@ -541,6 +548,9 @@ def create_app(store, *, public=None):
             '<p>Call <code>get_corpus_status</code>, then <code>read_section</code> with publication <code>AOM.Library</code>, section <code>OM.G05</code> and the returned <code>expected_snapshot</code>. '
             'Omit reading limits for the complete guide; if a local subset lacks it, report that limit. '
             'The server supplies instructions; whether the client loads and follows them must be checked in that client.</p>'
+            '<p>For Project, Delivery and Operations Managers in IT, ask the assistant to read the Software Operations '
+            'profile (<code>OM.G09</code>) after the usage guide. Select a method for the current software change '
+            'or service decision. If a local edition lacks the profile, the guide also provides a general route.</p>'
             '<p>Optional English client skill: <a href="https://github.com/ansea09/ai-operations-manager/blob/main/skills/operations-manager/SKILL.md">Operations Manager</a>. '
             'The optional skill points to the same server guide. Server updates do not replace installed skill files; refresh the client connection if tool descriptions are cached. '
             'For operating-question routes, read the <a href="https://github.com/ansea09/ai-operations-manager/blob/main/corpus/en/overview/compose-patterns-through-receiving-results.md">published G04 guide</a>; a local subset may not include it.</p>'

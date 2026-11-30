@@ -60,22 +60,22 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_publication_labels_and_application_status(self):
         async with self.session() as (client, init):
             self.assertNotRegex(init.instructions.lower(), r"\b(?:draft|preview)\b")
-            self.assertEqual('0.7.0', init.serverInfo.version)
+            self.assertEqual('0.8.0', init.serverInfo.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
-            self.assertEqual({'available_units': 37, 'required_units': 45}, status['completeness'])
+            self.assertEqual({'available_units': 38, 'required_units': 46}, status['completeness'])
             self.assertEqual('passed', status['validation']['status'])
             self.assertEqual([], status['validation']['evidence_refs'])
             self.assertEqual('Application of methods to operational tasks.', status['validation']['scope'])
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
             self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
-                              'version': '0.7.0', 'language': 'en'}], pubs)
+                              'version': '0.8.0', 'language': 'en'}], pubs)
             tools = await client.list_tools()
             for tool in tools.tools:
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
             contents = self.data(await client.call_tool('get_table_of_contents', {
                 'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}))['data']['sections']
-            self.assertEqual(37, len(contents))
+            self.assertEqual(38, len(contents))
             for unit in contents:
                 result = self.data(await client.call_tool('read_section', {
                     'publication': 'AOM.Library', 'section': unit['id'],
@@ -91,6 +91,67 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn('OM.G05',tool.description); self.assertIn('get_corpus_status',tool.description)
                 self.assertTrue(tool.annotations.readOnlyHint)
             self.assertEqual('ok',self.data(await client.call_tool('read_section',self.args()))['status'])
+
+    async def test_software_operations_route_is_discoverable_without_a_skill(self):
+        async with self.session() as (client, init):
+            status = await client.call_tool('get_corpus_status', {})
+            snapshot = self.data(status)['snapshot']
+            for instructions in (init.instructions, status.content[1].text):
+                self.assertIn('OM.G09', instructions)
+                self.assertIn('Software Operations', instructions)
+                self.assertIn('software delivery', instructions.lower())
+                self.assertIn('other domains', instructions.lower())
+                self.assertIn('OM.G04', instructions)
+
+            args = {'publication': 'AOM.Library', 'expected_snapshot': snapshot}
+            usage = self.data(await client.call_tool('read_section', {**args, 'section': 'OM.G05'}))['data']
+            self.assertTrue(usage['complete'])
+            usage_body = usage['text'].split('---', 2)[-1]
+            self.assertIn('OM.G09', usage_body)
+            self.assertIn('OM.G04', usage_body)
+
+            profile = self.data(await client.call_tool('read_section', {**args, 'section': 'OM.G09'}))['data']
+            self.assertTrue(profile['complete'])
+            self.assertEqual('OM.G09', profile['unit']['id'])
+            self.assertEqual('en', profile['language'])
+            for role in ('Project Manager', 'Delivery Manager', 'Operations Manager'):
+                self.assertIn(role, profile['text'])
+            # A user needs to know who owns the next operation after a handoff.
+            route = next(link for link in profile['unit']['relations'] if link['target'] == 'OM.P12')
+            self.assertIn(route['target'], profile['text'].split('---', 2)[-1])
+            handoff = self.data(await client.call_tool('read_pattern', {
+                'pattern_id': route['target'], 'expected_snapshot': snapshot}))['data']
+            self.assertTrue(handoff['complete'])
+            self.assertEqual('OM.P12', handoff['unit']['id'])
+
+    async def test_general_route_survives_an_unavailable_software_profile(self):
+        selection = json.loads((self.source / 'selections/public.json').read_text())
+        profile = next(unit for unit in selection['units'] if unit['metadata']['id'] == 'OM.G09')
+        selection['units'].remove(profile)
+        selection['unavailable_entries'].append({
+            'id': 'OM.G09', 'kind': 'guide', 'status': 'unavailable',
+            'reason': 'This test selection omits the Software Operations profile.'})
+        path = Path('subset-selection.json')
+        (self.source / path).write_text(json.dumps(selection))
+        snapshot = build(self.source, path, self.store)['snapshot']
+        activate(self.store, snapshot, self.snapshot)
+        async with self.session() as (client, init):
+            self.assertIn('profile is unavailable', init.instructions)
+            status = self.data(await client.call_tool('get_corpus_status', {}))
+            args = {'publication': 'AOM.Library', 'expected_snapshot': status['snapshot']}
+            self.assertEqual(snapshot, status['snapshot'])
+            catalogue = self.data(await client.call_tool('get_table_of_contents', args))['data']
+            self.assertNotIn('OM.G09', {unit['id'] for unit in catalogue['sections']})
+            missing = self.data(await client.call_tool('read_section', {**args, 'section': 'OM.G09'}))
+            self.assertEqual('unavailable', missing['error']['code'])
+            for uid in ('OM.G05', 'OM.G04'):
+                guide = self.data(await client.call_tool('read_section', {**args, 'section': uid}))['data']
+                self.assertTrue(guide['complete'])
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=self.app), base_url=self.origin) as web:
+            home = await web.get('/')
+            self.assertEqual(200, home.status_code)
+            self.assertNotIn('/unit/OM.G09', home.text)
+
     async def test_empty_search_guidance_and_recovery(self):
         async with self.session() as (client,_):
             for query in ('zebrawidget948152','!!!'):

@@ -2,7 +2,7 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.3.0
+version: 0.3.1
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -22,6 +22,7 @@ intended_use: Select a useful continuation from an obtained result and changed c
 applicability:
   - Several methods are relevant but their actual input and result dependencies are unclear.
   - A new observation or result changes the appropriate continuation.
+  - A reader needs English software search entry points for a work request, build failure or QA handoff.
 source_refs:
   - id: TAMEFLOW-PATTERNS-2016-02-18
     description: Patterns and Pattern Languages, especially resulting context, related patterns and confidence assessment; the available unfinished 45-page installment was read in full.
@@ -43,6 +44,8 @@ Use this guide to connect methods when their results serve one operating questio
 
 <a id="OM.G04:operating-questions"></a>
 ## Choose an operating question
+
+For IT project, delivery and operations management, begin with the [Software Operations profile (OM.G09)](software-operations.md). It connects the software change and the running service to the specific receiving decision. Use the general routes below when the work calls for a broader operating question or the profile is unavailable.
 
 Begin with the result the user needs and the consequential fact that remains open. The routes below connect familiar situations to questions the library can answer. Several routes may contribute to one result; choose the missing contribution and reuse a sufficient current account. The [purpose guide G06](operations-management-purpose-and-architecture.md) explains the whole operating practice, while the [concept index G07](../concepts/operations-concepts-and-distinctions.md) resolves terms whose meaning changes the route.
 

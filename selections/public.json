@@ -23,11 +23,11 @@
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "sha256": "158f50e07fdb90f148625171d4a50a044d1abecb9cf90a8bea25076b2ed61c36"
+      "sha256": "a9cb3ba3ee82c08d0e945c451c32ee6db0dec10d6574838a850627c0fed5bb04"
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "fae1c86c6876c6979db7cc1db666d3a38e8cb6108f538641ca357488fb740350"
+      "sha256": "e42575a075fb389a7c2a0b0e401eb6f99c5e15d6111b240664e43735ae76e0eb"
     }
   ],
   "publications": [
@@ -35,14 +35,14 @@
       "id": "AOM.Library",
       "language": "en",
       "title": "AI Operations Manager",
-      "version": "0.7.0"
+      "version": "0.8.0"
     }
   ],
   "scope": "authored_public_library_v1",
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.7.0-information-architecture"
+      "revision": "aom-0.8.0-software-operations"
     }
   ],
   "unavailable_entries": [
@@ -391,9 +391,9 @@
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
     },
     {
-      "expected_body_sha256": "8f7d8dadf24fb70285ac7cc26c4138f09efdc9db66019860289704ef9d2c964b",
+      "expected_body_sha256": "e5de209b5c810524b3975bca5a8f100ea349220bab6544ceaa51d683aa5a9b88",
       "metadata": {
-        "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.",
+        "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.\nA reader needs English software search entry points for a work request, build failure or QA handoff.",
         "author": "Anna Lubenchenko",
         "distribution": "public",
         "editorial_status": "published",
@@ -429,13 +429,13 @@
           "practice-capability",
           "service-portfolio"
         ],
-        "unit_version": "0.3.0",
+        "unit_version": "0.3.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
     },
     {
-      "expected_body_sha256": "e96964851c999f92ea74a4f60bfefc3e1e8364b054274af8e5cbccef8c3c19e8",
+      "expected_body_sha256": "ef6629c8e82d435748db41a96447f205ae94c88ff9f93bb1a3592330fa7bc9be",
       "metadata": {
         "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
         "author": "Anna Lubenchenko",
@@ -452,6 +452,11 @@
             "note": "Explains how to retrieve and use conditional navigation guidance while preserving the original operating question.",
             "relation_type": "explains",
             "target": "OM.G04"
+          },
+          {
+            "note": "Routes software delivery and IT service decisions to their domain profile before general discovery.",
+            "relation_type": "explains",
+            "target": "OM.G09"
           }
         ],
         "source_refs": [
@@ -461,7 +466,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.2.0",
+        "unit_version": "0.3.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/using-ai-operations-manager.md"
@@ -552,7 +557,7 @@
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "fae1c86c6876c6979db7cc1db666d3a38e8cb6108f538641ca357488fb740350",
+      "expected_body_sha256": "e42575a075fb389a7c2a0b0e401eb6f99c5e15d6111b240664e43735ae76e0eb",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -583,10 +588,58 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.2.0",
+        "unit_version": "0.3.0",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"
+    },
+    {
+      "expected_body_sha256": "c0733a0470c5f6efc812fc6e9e4e4575681caf767be0a8445f9f2daae1311498",
+      "metadata": {
+        "applicability": "A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.\nThe case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "published",
+        "id": "OM.G09",
+        "intended_use": "Help IT project, delivery and operations managers choose the next decision about a software change, its release or the service that must keep running.",
+        "kind": "guide",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Identifies the software result and receiving decision that a work request needs to support.",
+            "relation_type": "explains",
+            "target": "OM.P13"
+          },
+          {
+            "note": "Distinguishes responsibility for the next operation from technical completion and service acceptance.",
+            "relation_type": "explains",
+            "target": "OM.P12"
+          },
+          {
+            "note": "Connects a change of component or configuration with the checks whose conclusions depend on it.",
+            "relation_type": "explains",
+            "target": "OM.M10"
+          },
+          {
+            "note": "Places project starts and release demand alongside continuing service obligations on shared resources.",
+            "relation_type": "explains",
+            "target": "OM.P19"
+          }
+        ],
+        "source_refs": [
+          "source:SOURCE-SOFTWARE-OPERATIONS-PROFILE"
+        ],
+        "title": "Software Operations",
+        "topics": [
+          "software-operations",
+          "library-use"
+        ],
+        "unit_version": "0.1.0",
+        "validation_refs": []
+      },
+      "path": "corpus/en/overview/software-operations.md"
     },
     {
       "expected_body_sha256": "c7b180582e708f2cbb253dd5d54f6b2356bde54842eb999ddf0f01647e5d73d6",

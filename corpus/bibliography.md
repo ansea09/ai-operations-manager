@@ -2,7 +2,7 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.2.0
+version: 0.3.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -224,6 +224,15 @@ The current source texts remain open to editorial and empirical correction. Arit
 ## Source identifiers and exact editions
 
 A reference written as `source:<ID>` resolves to the section `OM.G08:<ID>`. Book identifiers above already name their corresponding entries. The entries below identify the remaining source families and pinned publications; preserve an identifier exactly when requesting it through MCP.
+
+<a id="OM.G08:SOURCE-SOFTWARE-OPERATIONS-PROFILE"></a>
+### Software Operations profile and domain patterns
+
+Anna Lubenchenko, *Software Operations — Engineering Suite Application Profile*, edition 1.3.0 (15 October 2026), and *Software Operations DPF*, edition 0.2.0 (21 September 2026). The profile connects software demand, change, release and receiver acceptance. Its domain patterns trace a selected result across work items (SOPS.1), reconcile claims made in different tools (SOPS.3) and distinguish accepted delivery from an outcome that still needs an observer (SOPS.4).
+
+For G09, AOM selected the decisions an IT project, delivery or operations manager can act on, wrote the routes and examples in English and linked each route to an existing AOM method. The AOM editorial work on task formulation, handoff, acceptance and flow supplied the questions used to test those decisions. Examples in G09 are constructed.
+
+The underlying *Engineering DPF Suite* is by Anatoly Levenchuk and is licensed under CC BY 4.0. The profile retains its September baseline for shared engineering concepts and the October Operations Management revision for selected decisions including work admission and commitments. [Engineering DPF Suite, retained September edition](https://github.com/ailev/FPF/tree/453144eda2870a14d47fd9c066deeb0405eee86f/Engineering%20DPF%20Suite). [Operations Management, selected October edition](https://github.com/ailev/FPF/blob/f2bc67dd6f3d8525bc63965a98165abf59b48e2f/Engineering%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 <a id="OM.G08:AOM-CLIENT-SKILL-0.1.0"></a>
 ### Operations Manager client skill 0.1.0

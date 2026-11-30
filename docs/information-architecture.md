@@ -1,6 +1,6 @@
 # Finding and connecting operations methods
 
-Version 0.7.0 · 30 November 2026
+Version 0.8.0 · 30 November 2026
 
 ## Purpose and readers
 
@@ -16,11 +16,12 @@ Operations managers use the subject overview and question routes to select a use
 | --- | --- |
 | [OM.G06: Purpose and Architecture](../corpus/en/overview/operations-management-purpose-and-architecture.md) | Explains the work of the operations manager and how results, commitments, flow, resources, trade-offs and development fit together. |
 | [OM.G04: Compose Patterns through Receiving Results](../corpus/en/overview/compose-patterns-through-receiving-results.md) | Connects a working question to conditional candidates, the result needed next and a sufficient stopping point. |
+| [OM.G09: Software Operations](../corpus/en/overview/software-operations.md) | Gives IT project, delivery and operations managers their first domain-specific reading after OM.G05. |
 | [OM.G07: Operations Concepts and Distinctions](../corpus/en/concepts/operations-concepts-and-distinctions.md) | Locates definitions and distinctions whose interpretation can change an operating decision. |
 | [OM.G08: Public Sources and Attribution](../corpus/bibliography.md) | Resolves source identifiers to their public bibliographic or attribution entries. |
 | [OM.G05: Using AI Operations Manager](../corpus/en/overview/using-ai-operations-manager.md) | Explains edition selection, discovery, complete reading, search recovery and method use through MCP. |
 
-A topic is independent of a material's kind. The authored topic vocabulary is `work-requests`, `flow-capacity`, `commitments-forecasting`, `handoffs-acceptance`, `practice-capability`, `service-portfolio` and `library-use`. A unit can contribute to several topics. The catalogue reports the values and counts available in the selected edition, so clients can discover filters without guessing them.
+A topic is independent of a material's kind. The authored topic vocabulary is `work-requests`, `flow-capacity`, `commitments-forecasting`, `handoffs-acceptance`, `practice-capability`, `service-portfolio`, `library-use` and `software-operations`. The Software Operations topic locates the profile. Follow its links to full methods across topics. A unit can contribute to several topics. The catalogue reports the values and counts available in the selected edition, so clients can discover filters without guessing them.
 
 Question routes are conditional. An old task can be waiting in an accepted queue, lack an accepted recipient, have a changed commitment or have an unreliable record. Those situations require different contributions. A sufficient existing result can finish the inquiry. The route does not infer a diagnosis from a matching title or impose a universal sequence of patterns.
 
@@ -64,7 +65,7 @@ The verification protects the following results:
 
 Tests for the access arrangement inspect these contributions directly. They retain the original operating question and distinguish retrieval, reading, navigation and an applied conclusion. The release checks cover the complete selected corpus and the new navigation contracts. The observed results are recorded below.
 
-## Release verification
+## Version 0.7.0 release verification
 
 The full local suite passed 253 tests. The relation check covered 37 units, 116 authored edges and eight relation kinds; the contract examples covered seven operations and 29 exchanges. The public package contains 124 explicitly selected, hashed and licensed files. No dependency was added.
 

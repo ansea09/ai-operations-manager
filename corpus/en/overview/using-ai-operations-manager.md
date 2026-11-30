@@ -2,7 +2,7 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.2.0
+version: 0.3.0
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -24,6 +24,9 @@ relations:
   - type: explains
     target: OM.G04
     note: Explains how to retrieve and use conditional navigation guidance while preserving the original operating question.
+  - type: explains
+    target: OM.G09
+    note: Routes software delivery and IT service decisions to their domain profile before general discovery.
 validation_refs: []
 ---
 
@@ -43,6 +46,13 @@ The server supplies a short startup instruction and tool descriptions that point
 Use the JSON fields declared by each tool. `search` takes `query`, not `q`; copy full IDs from results. `read_section` requires both `publication` and `section`. A response wraps its result in `data` and reports its edition in top-level `snapshot`. For subsequent connected calls that accept it, pass that edition in `expected_snapshot`. The MCP adapter can also return a separate text hint after the JSON content for startup, a successful empty search or an error. Read that hint alongside the structured result; it does not replace the response status, error code or source text.
 
 Read further search or catalogue pages only when needed to find an adequate candidate or answer a coverage question; a cursor does not require exhausting the results. For needed search or publication pagination, copy `data.next_cursor` into `cursor`, preserve the query and filters, and keep `expected_snapshot`. Stop when `next_cursor` is `null`. For a deliberately limited reading, copy `data.next_offset` into `offset`, keep the selected ID, limit and edition, and concatenate successive portions until `next_offset` is `null`. `complete: true` on the final portion does not recover a missed earlier portion. A tool response saved in full has not necessarily been read in full by the assistant. If the client truncates a response, obtain the missing portions before claiming a complete reading.
+
+<a id="OM.G05:choose-the-operating-profile"></a>
+## Choose the operating profile
+
+For a Project Manager, Delivery Manager or Operations Manager working in IT, read [Software Operations (OM.G09)](software-operations.md) immediately after this guide. Use it also when the question clearly concerns delivering software or running an IT service, even if the person gives no job title. Call `read_section` with publication `AOM.Library`, section `OM.G09` and the same `expected_snapshot` for the complete profile. Start there before a general search or catalogue read. Use the decision in front of the manager to choose the relevant full method.
+
+A title such as “Delivery Manager” occurs in several industries. When the work or the user's stated scope points elsewhere, follow the general route in [OM.G04](compose-patterns-through-receiving-results.md). Use that route for an unspecified domain too. An explicit request for a general or different perspective takes precedence. If this edition lacks OM.G09, disclose the missing profile and continue with the applicable materials available in the edition.
 
 <a id="OM.G05:navigate-the-library-and-its-sections"></a>
 ## Navigate the library and its sections

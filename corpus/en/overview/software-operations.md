@@ -1,0 +1,75 @@
+---
+id: OM.G09
+kind: guide
+title: Software Operations
+version: 0.1.0
+language: en
+author: Anna Lubenchenko
+license: CC-BY-4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+updated: 2026-11-30
+editorial_status: published
+distribution: public
+topics:
+  - software-operations
+  - library-use
+intended_use: Help IT project, delivery and operations managers choose the next decision about a software change, its release or the service that must keep running.
+applicability:
+  - A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.
+  - The case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.
+source_refs:
+  - id: SOURCE-SOFTWARE-OPERATIONS-PROFILE
+    description: Anna Lubenchenko's Software Operations profile informed the treatment of initiative scope, cross-tool evidence and acceptance of software results.
+relations:
+  - type: explains
+    target: OM.P13
+    note: Identifies the software result and receiving decision that a work request needs to support.
+  - type: explains
+    target: OM.P12
+    note: Distinguishes responsibility for the next operation from technical completion and service acceptance.
+  - type: explains
+    target: OM.M10
+    note: Connects a change of component or configuration with the checks whose conclusions depend on it.
+  - type: explains
+    target: OM.P19
+    note: Places project starts and release demand alongside continuing service obligations on shared resources.
+validation_refs: []
+---
+
+# Software Operations
+
+Use this profile first for operating decisions faced by Project Managers, Delivery Managers and Operations Managers in IT. Use it also when the work itself establishes the context, for example when a team asks whether it can ship a change while protecting on-call coverage. Start with the decision due now, the person who will use it and the software or service result that person needs. A job title alone may leave the domain unclear. If the actual case concerns another domain, use the [general operating questions in G04](compose-patterns-through-receiving-results.md).
+
+<a id="OM.G09:identify-the-result"></a>
+## Identify the software result and who can accept it
+
+For a project or initiative, establish the promised behaviour, intended users, required parts and applicable scope version. Then follow the links that matter for the decision. A work item coordinates a portion of work. A tracker record describes it. A build identifies a configuration. A deployment puts that configuration in an environment. Availability establishes who can actually use the behaviour under specified conditions. Acceptance applies the agreed criteria to a particular result. An expected business effect needs its own observation period and evidence.
+
+When the roadmap, tracker and release record disagree, write down the disputed claim, the source identifier on each side, what the link means and the version or time it covers. The same release label can group several work items. One test run can support two deliveries. Count an execution once when measuring resource use, and evaluate its relevance separately for each delivery. For each claim, identify the record that can establish it. A release entry supplies scope, the deployment log supplies environment and build, and an enablement record can establish audience. An unknown mapping stays open. If a component, audience or scope changes, return the affected forecast or acceptance decision to its owner and retain the evidence whose conditions still hold.
+
+<a id="OM.G09:choose-the-method"></a>
+## Choose the method by the decision due now
+
+Read the selected material in full. Several rows may describe the same ticket. Choose the one whose result someone needs next, and carry any established evidence forward.
+
+| What the manager needs to decide | What to check and what to return |
+| --- | --- |
+| **What problem are we solving, and what can start?** | When the receiving decision or intended behaviour is unclear, use [P13](../patterns/OM.P13-ground-and-qualify-a-work-request.md) to obtain the clarification that changes the work. With the purpose established, [P14](../patterns/OM.P14-select-a-method-and-prepare-the-next-step.md) prepares a method, inputs, next action, work product and recipient. Use [P04](../patterns/OM.P04-prepare-and-admit-work-proportionately.md) if permission and readiness to start remain open. |
+| **Can we promise this release or admit another project?** | Identify remaining work, the shared reviewer or environment, protected support time and the actual calendar. Distinguish selection for the plan, admission to a staffed slot and observed start. [P05](../patterns/OM.P05-protect-shared-capacity-and-control-release.md) compares feasible sequences and identifies what a new start would displace. [P06](../patterns/OM.P06-reconcile-scope-forecast-and-promise.md) returns a forecast with its scope and assumptions to the person who can make or revise the promise. Use [P19](../patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md) when several initiatives draw on the same service or recovery provision. |
+| **What is delaying delivery?** | Reconstruct one request through its actual operations and waiting periods. [P03](../patterns/OM.P03-discriminate-the-operating-constraint.md) tests competing explanations. If the clue is a chart or status count, use [P02](../patterns/OM.P02-qualify-the-evidence.md) to check the unit, entry and exit events, and clock before using it to change staffing or admission. |
+| **Did the work reach its next owner?** | With [P12](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md), trace sending, receipt, the rule assigning responsibility and the next required operation. A staffed queue may already own the continuation. If it is unclaimed, identify the actual receiving route and retain the original waiting time. |
+| **Where did engineering time go?** | With [P11](../patterns/OM.P11-discover-and-account-for-invisible-work.md), trace tooling, environment repair, support or review to the work it enabled. Reconcile time already charged elsewhere. If an investment competes with today's service, [T01](../tradeoffs/deliver-now-or-invest-in-future-capability.md) compares present protection, transition cost and the conditions under which the capability can free usable time. |
+| **Can QA evidence support this release?** | Identify the build or candidate, affected interfaces, environment, tested criteria and intended audience. [M10](../models/OM.M10-configuration-churn-and-revalidation-loops.md) explains how a changed dependency can invalidate a previous check. Reuse the checks that still apply and hand the specific uncovered condition to its existing recipient. |
+| **How should we respond to a production signal?** | Establish the affected users, episode and service obligation. Use the agreed protection procedure within the responder’s authority. Confirm restoration for the affected users. If rollback is proposed, ask the engineering owner which code, stored data and external effects the procedure can actually restore. [P09](../patterns/OM.P09-compare-service-and-fallback-options.md) compares fallback coverage and recovery conditions. [P18](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md) tests what the signal supports and what observation would justify further change. Account for displaced delivery work if response consumes shared capacity. |
+
+<a id="OM.G09:use-the-evidence-and-stop"></a>
+## Use the evidence and stop when the recipient can act
+
+**Constructed example.** A delivery manager is asked whether a new data export is available to all customers. The acceptance record identifies a tested build, and the deployment log places that build in production. The rollout record enables the feature only for pilot accounts. The manager can report the accepted build and identify the audience with access. General availability remains open. Send the rollout owner the audience condition and the existing deployment evidence. If the promise covered only the pilot, the same evidence can support closure once the pilot acceptance criteria are met. A claim that the export reduced support effort still needs evidence from use.
+
+For a report of a failed export, the next useful product may be smaller still. Use P14 to prepare a bounded investigation. Give the engineer one affected episode, the relevant build and the observation that would distinguish an access restriction from a processing failure. If that evidence already sits in an owned investigation, use it there. The manager's answer should make clear what is established, who can act now and which change would require revisiting the decision.
+
+<a id="OM.G09:attribution"></a>
+## Attribution and source scope
+
+Anna Lubenchenko authored this English application guide. Its treatment of scope, cross-tool evidence and acceptance draws on her Software Operations profile. The public source entry is `source:SOURCE-SOFTWARE-OPERATIONS-PROFILE` in [OM.G08](../../bibliography.md). Each linked AOM material identifies its own methodological sources. The export example is constructed. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
