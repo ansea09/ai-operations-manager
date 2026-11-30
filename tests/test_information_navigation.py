@@ -108,10 +108,18 @@ class NavigationRuntimeTests(unittest.TestCase):
         self.assertIn({'value':'queue','count':4}, toc['facets']['topics'])
         card = next(c for c in toc['sections'] if c['id'] == 'FIX.P01')
         self.assertEqual('Synthetic technical verification only.', card['applicability'])
-        self.assertEqual('uses_model', card['relations'][0]['relation_type'])
-        self.assertEqual(self.snapshot, card['citation']['snapshot'])
-        self.assertTrue(card['citation']['url'].startswith('https://library.example/unit/FIX.P01?'))
+        self.assertEqual('compact', toc['detail_level'])
+        self.assertEqual(1, card['relation_count'])
+        self.assertTrue(card['source_path'].endswith('FIX.P01.md'))
+        for field in ('relations', 'resolved_sources', 'source_refs', 'source_catalogue', 'citation'):
+            self.assertNotIn(field, card)
         parts = self.call('get_table_of_contents', publication='FIX.LIBRARY', unit='FIX.P01', expected_snapshot=self.snapshot)['data']
+        self.assertEqual('full', parts['detail_level'])
+        self.assertEqual('uses_model', parts['unit']['relations'][0]['relation_type'])
+        self.assertEqual(card['relation_count'], len(parts['unit']['relations']))
+        self.assertEqual(card['source_count'], len(parts['unit']['source_refs']))
+        self.assertEqual(self.snapshot, parts['unit']['citation']['snapshot'])
+        self.assertTrue(parts['unit']['citation']['url'].startswith('https://library.example/unit/FIX.P01?'))
         self.assertEqual(4, len(parts['sections']))
         self.assertEqual('FIX.P01', parts['unit']['id'])
         self.assertEqual('FIX.P01:first', parts['sections'][0]['key'])
@@ -145,6 +153,9 @@ class NavigationRuntimeTests(unittest.TestCase):
         data = self.call('search', query='needle')['data']
         self.assertEqual('FIX.P01', data['results'][0]['unit']['id'])
         self.assertEqual('FIX.P01:first', data['results'][0]['matching_section']['id'])
+        detail = self.call('get_table_of_contents', publication='FIX.LIBRARY',
+                           unit='FIX.P01', expected_snapshot=self.snapshot)['data']['unit']
+        self.assertEqual(detail, data['results'][0]['unit'])
         links = self.call('backlinks', id='FIX.P01', expected_snapshot=self.snapshot)['data']
         self.assertEqual('FIX.M01', links['outgoing'][0]['target'])
 

@@ -354,6 +354,17 @@ class Library:
             card['source_catalogue'] = catalogue['locator']
         return card
 
+    @staticmethod
+    def _summary_card(unit, handle):
+        """Discovery fields only; counts mean omitted detail, never no evidence."""
+        entry = handle.entries[unit['id']]
+        metadata = entry['metadata']
+        return {key: metadata[key] for key in ('id', 'title', 'kind', 'publication',
+                'unit_version', 'intended_use', 'applicability', 'topics')} | {
+            'source_path': entry['path'],
+            'relation_count': len(unit['relations']),
+            'source_count': len(metadata['source_refs'])}
+
     def _section_entry(self, section, text, unit, handle, snapshot):
         return {key: section[key] for key in ('id', 'key', 'title', 'level', 'parent_unit')} | {
             'citation': self._citation(unit, handle, snapshot, section=section['id'],
@@ -392,17 +403,18 @@ class Library:
                 if unit['publication'] != publication:
                     raise AOMError('not_found', 'Unit not found in the publication.')
                 text = self._text(directory, unit)
-                return {'publication': publication, 'unit': self._card(unit, handle, snapshot, catalogue),
+                return {'publication': publication, 'detail_level': 'full',
+                        'unit': self._card(unit, handle, snapshot, catalogue),
                         'sections': [self._section_entry(section, text, unit, handle, snapshot)
                                      for section in parse_sections(text, uid)]}
-            cards = [self._card(unit, handle, snapshot, catalogue)
+            cards = [self._summary_card(unit, handle)
                      for unit in sorted(units.values(), key=lambda unit: unit['id']) if unit['publication'] == publication]
             topics, kinds = {}, {}
             for card in cards:
                 kinds[card['kind']] = kinds.get(card['kind'], 0) + 1
                 for topic in card['topics']:
                     topics[topic] = topics.get(topic, 0) + 1
-            result = {'publication': publication, 'sections': cards,
+            result = {'publication': publication, 'detail_level': 'compact', 'sections': cards,
                       'facets': {'topics': [{'value': value, 'count': count} for value, count in sorted(topics.items())],
                                  'kinds': [{'value': value, 'count': count} for value, count in sorted(kinds.items())]}}
             if catalogue:

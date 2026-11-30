@@ -19,7 +19,7 @@ from .guidance import BOOTSTRAP, EMPTY_SEARCH, response_guidance
 DESCRIPTIONS = {
     'get_corpus_status': 'Identify the current edition, source revisions and validation limits.',
     'list_publications': 'List publications available for discovery in this edition.',
-    'get_table_of_contents': 'Discover unit cards, topics and kinds in a publication. Supply unit to list its addressable subsections. Keep expected_snapshot for connected reads.',
+    'get_table_of_contents': 'Discover compact unit cards, topics and kinds in a publication. Counts summarize omitted detail. Supply unit with a returned card id to obtain its full authored relations, source references, resolved sources and addressable subsections. Keep expected_snapshot for connected reads; omitted details in the compact catalogue are not absent relationships or sources.',
     'search': 'Find candidates using query (not q): short English literal words match with AND. Check kind/topic filters after no matches. Read full methods; an irrelevant hit is not evidence.',
     'read_pattern': 'Read a pattern by pattern_id with expected_snapshot. Omit limit and offset for the full body. For portions copy next_offset to offset until null, preserving the snapshot.',
     'read_section': 'Read a complete unit or an authored subsection address: publication, section and expected_snapshot are required. Optional through includes the ending subsection within the same unit. For the usage guide use AOM.Library and OM.G05. Omit limit and offset for full selected text; follow next_offset to offset for portions and retain the selection.',
@@ -277,7 +277,7 @@ def create_app(store, *, public=None):
         source_path = card.get('citation', {}).get('source_path')
         if not source_path:
             return ''
-        paths = {row.get('citation', {}).get('source_path'): row for row in catalogue}
+        paths = {row.get('source_path', row.get('citation', {}).get('source_path')): row for row in catalogue}
         links, seen = [], set()
         for match in re.finditer(r'(?<!!)\[([^\]\n]+)\]\(([^\s)]+)\)', text):
             label, destination = match.groups()

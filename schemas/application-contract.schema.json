@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:ai-operations-manager:application-contract:0.1.1",
   "title": "AI Operations Manager application contract, design revision 0.1.1",
-  "description": "Application request and structured-response shapes, not MCP JSON-RPC envelopes. Synthetic fixtures and local invariant checks do not establish server conformance. Version 0.7 adds catalogue cards, authored topic facets, explicit section addresses and ranges, source locators and reading context; existing request fields and full-unit reads remain valid.",
+  "description": "Application request and structured-response shapes, not MCP JSON-RPC envelopes. Synthetic fixtures and local invariant checks do not establish server conformance. Version 0.7 adds catalogue cards, authored topic facets, explicit section addresses and ranges, source locators and reading context; existing request fields and full-unit reads remain valid. Version 0.8 returns compact publication cards by default; use the existing unit argument for complete relations, sources and subsection addresses. Full reading and search cards retain their detail.",
   "type": "object",
   "properties": {
     "request": {
@@ -218,6 +218,18 @@
         },
         "unit_version": {
           "type": "string"
+        },
+        "source_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relation_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_count": {
+          "type": "integer",
+          "minimum": 0
         }
       },
       "required": [
@@ -876,6 +888,12 @@
                 },
                 "source_catalogue": {
                   "$ref": "#/$defs/locator"
+                },
+                "detail_level": {
+                  "enum": [
+                    "compact",
+                    "full"
+                  ]
                 }
               },
               "required": [
