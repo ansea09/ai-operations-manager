@@ -35,14 +35,14 @@
       "id": "AOM.Library",
       "language": "en",
       "title": "AI Operations Manager",
-      "version": "0.7.0"
+      "version": "0.8.0"
     }
   ],
   "scope": "authored_public_library_v1",
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.7.0-information-architecture"
+      "revision": "aom-0.8.0-compact-catalogue"
     }
   ],
   "unavailable_entries": [
@@ -435,7 +435,7 @@
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
     },
     {
-      "expected_body_sha256": "e96964851c999f92ea74a4f60bfefc3e1e8364b054274af8e5cbccef8c3c19e8",
+      "expected_body_sha256": "64ba33a98df12f620533db59cfc8449b962057d3b31cfdc837a757fc2870ca36",
       "metadata": {
         "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
         "author": "Anna Lubenchenko",
@@ -461,7 +461,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.2.0",
+        "unit_version": "0.3.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/using-ai-operations-manager.md"

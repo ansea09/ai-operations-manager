@@ -1,6 +1,6 @@
 # Finding and connecting operations methods
 
-Version 0.7.0 · 30 November 2026
+Version 0.8.0 · 30 November 2026
 
 ## Purpose and readers
 
@@ -26,7 +26,7 @@ Question routes are conditional. An old task can be waiting in an accepted queue
 
 ## Canonical texts and derived views
 
-Each source body is selected explicitly and bound to an immutable snapshot by its exact bytes and metadata. Cards use the admitted `intended_use`, `applicability`, `topics`, source references and typed relations. They support discovery; full text supplies the method and its conditions. Search continues to use literal English AND matching and returns source excerpts rather than generated summaries. A matching-section locator is supplied only when the excerpt can be located in an explicitly addressed source section.
+Each source body is selected explicitly and bound to an immutable snapshot by its exact bytes and metadata. Compact cards use the admitted identity, `intended_use`, `applicability`, `topics` and counts of sources and authored relations. Detailed cards for a selected unit supply the source references, resolved citations and complete typed relations. They support discovery; full text supplies the method and its conditions. Search continues to use literal English AND matching and returns source excerpts rather than generated summaries. A matching-section locator is supplied only when the excerpt can be located in an explicitly addressed source section.
 
 The source bibliography has one canonical body at `corpus/bibliography.md`. The selection admits that exact public path as OM.G08 and continues to bind it as a licensing/attribution asset. This exception does not admit arbitrary files outside `corpus/en`. The website and MCP expose the same bibliography; no second prose copy is maintained.
 
@@ -36,7 +36,7 @@ Source references with public URLs retain those destinations. A `source:ID` can 
 
 Unit IDs retain their existing meaning. Authored anchors immediately before Markdown headings give important sections stable addresses of the form `OM.P13:section-name`. The address is written in the source; moving a section or changing its heading does not require renaming it. Contributors preserve existing anchors or provide a deliberate alias when an address still refers to the same contribution.
 
-`get_table_of_contents` without a unit returns catalogue cards and topic/kind facets. Supplying `unit` returns the addressable sections of that material. `read_section` accepts the full unit ID or a discovered section ID. Its optional `through` endpoint includes the ending section and its children and must belong to the same unit. A reversed or cross-unit range is rejected. A missing address is not silently redirected to a similarly named heading.
+`get_table_of_contents` without a unit returns compact catalogue cards and topic/kind facets (`detail_level: compact`). Each card retains its canonical `source_path`; its `relation_count` and `source_count` describe omitted records, not missing evidence. Supplying `unit` returns the full card and addressable sections of that material (`detail_level: full`). This avoids expanding all relationships and bibliography entries before a reader chooses a candidate. `read_section` accepts the full unit ID or a discovered section ID. Its optional `through` endpoint includes the ending section and its children and must belong to the same unit. A reversed or cross-unit range is rejected. A missing address is not silently redirected to a similarly named heading.
 
 Selected text is an exact substring of the canonical body. The original `content_sha256` identifies the whole unit; `selection_sha256` identifies the selected text. The source range and citation identify its position. `offset` and `next_offset` count Unicode characters relative to the selected text. `source_range.start_character` and `source_range.end_character` locate that selection in the complete canonical unit, using zero-based, end-exclusive positions. A fragment response also identifies the full unit, intended use and applicability. These locators help recover necessary conditions; they do not establish that every fragment can be applied independently.
 
@@ -46,11 +46,11 @@ The website provides safe links to unit and section readings, the source catalog
 
 The relation vocabulary distinguishes explanation, examples, boundaries, hypothesis checks, use of a model, required results, continuations and alternatives. Operational edges retain their condition, supplied result and reuse or stopping rule. `requires_result` points from the consuming method to the supplier. `continues_with` points toward a possible next receiving operation. Neither is an unconditional schedule.
 
-Cards and full readings expose outgoing authored relations. Backlinks retain incoming authored relations separately from literal mentions and provide outgoing navigation as well. A literal occurrence of an ID is not evidence of a prerequisite. A group of catalogue entries is not a composed method merely because the entries share a topic.
+Selected-unit cards, search results and full readings expose outgoing authored relations. Backlinks retain incoming authored relations separately from literal mentions and provide outgoing navigation as well. A literal occurrence of an ID is not evidence of a prerequisite. A group of catalogue entries is not a composed method merely because the entries share a topic.
 
 ## Compatibility and verification
 
-The seven MCP operations and existing required arguments are retained. Catalogue and reading responses add navigation information. Old full-unit reads preserve their bytes, hashes and continuation semantics. The runtime continues to read archived snapshots; old sources without authored topics retain their recorded topic metadata, and material without explicit anchors remains readable as a whole. New source preparation uses authored topics rather than assigning every unit the same label.
+The seven MCP operations and existing required arguments are retained. The default publication catalogue now omits detailed relations, source references and nested citations. Clients using those fields must request the selected `unit`; no new request argument is required. Compact card identity, purpose, applicability and topics remain available, as do source and relation counts. Full readings and search cards keep their existing detail. Old full-unit reads preserve their bytes, hashes and continuation semantics. The runtime continues to read archived snapshots; old sources without authored topics retain their recorded topic metadata, and material without explicit anchors remains readable as a whole. New source preparation uses authored topics rather than assigning every unit the same label.
 
 The verification protects the following results:
 
@@ -64,7 +64,15 @@ The verification protects the following results:
 
 Tests for the access arrangement inspect these contributions directly. They retain the original operating question and distinguish retrieval, reading, navigation and an applied conclusion. The release checks cover the complete selected corpus and the new navigation contracts. The observed results are recorded below.
 
-## Release verification
+## Verification of the compact 0.8.0 catalogue
+
+On the same 0.7.0 snapshot and public origin, the complete structured catalogue decreased from 290,820 to 26,269 bytes in compact UTF-8 JSON, a 90.97% reduction. All 37 card identities, purposes, applicability statements, topics and facet counts matched. Requesting each selected unit returned the exact former detailed card, including authored relation conditions and resolved sources. These are serialized bytes, not model tokens or a claim about model costs.
+
+The full local suite passed 253 tests. An additional assertion checks that a search result retains the same detailed card as a selected-unit request; all 11 navigation tests passed after that assertion. The source check still resolves all source identifiers, and hosting tests preserve authored relative links, sections and attribution. No dependency was added.
+
+The new runtime read all 37 bodies exactly on the previous edition, the new edition, rollback and reactivation. Requests pinned to the preceding snapshot were rejected after promotion. The new content snapshot is `09942bd5c7f71f8ce202f9e6e8038fa318b0f88b3b7ce18d4c6c62293c7312ff`; G05 now explains compact discovery and selected-unit detail. This verifies the changed delivery contract; deployment and an observed client application are separate checks.
+
+## Verification of the preceding 0.7.0 release
 
 The full local suite passed 253 tests. The relation check covered 37 units, 116 authored edges and eight relation kinds; the contract examples covered seven operations and 29 exchanges. The public package contains 124 explicitly selected, hashed and licensed files. No dependency was added.
 
