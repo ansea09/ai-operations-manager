@@ -250,7 +250,17 @@ def create_app(store, *, public=None):
             f'an HTTP GET to {health_urls}. For each URL, report the HTTP status or exact network error '
             'and the time with time zone. If the environment blocks a request, report the restriction.'
         )
-        claude_guide = """
+        claude_prompt = (
+            f'Use the AI Operations Manager connector for {origin}/. If it is unavailable in this chat, '
+            'show me how to add or enable it using this site address and No sign-in.\n\n'
+            'Once connected, call get_corpus_status with no arguments. Show the status, snapshot, '
+            'and available and required unit counts from the tool response.\n\n'
+            'If I report a timeout during setup or the tool call times out, include the exact error. '
+            f'If you can open URLs in this chat, check {health_urls}. '
+            'For each URL, report the HTTP status, response or error you can see, and the time with time zone if available. '
+            'Identify any URL you could not check.'
+        )
+        claude_guide = f"""
             <h2 id="claude">Connect from claude.ai</h2>
             <p><strong>On Claude Free, you have one custom connector slot.</strong> When it is in use,
             Claude disables <strong>Add custom connector</strong>. If you decide to replace a connector,
@@ -260,23 +270,27 @@ def create_app(store, *, public=None):
             <ol>
               <li>Sign in to Claude and open <a href="https://claude.ai/plugins">Plugins</a>.
               Choose <strong>Add</strong>, then <strong>Add custom connector</strong>.</li>
-              <li>Enter <strong>AI Operations Manager</strong> as the name. Paste the site
-              address shown above into <strong>MCP server URL</strong>.
+              <li>Enter <strong>AI Operations Manager</strong> as the name. Paste
+              <code>{escape(origin)}/</code> into <strong>MCP server URL</strong>.
               Select <strong>Continue</strong>.</li>
               <li>Under <strong>Authentication</strong>, select <strong>No sign-in</strong>.
               Claude may already have selected it and marked it <strong>Detected</strong>.
               Leave <strong>Request headers</strong> empty and select <strong>Add</strong>.
               The connector should show <strong>Connected</strong> and list
               <code>get_corpus_status</code> under <strong>Read-only tools</strong>.</li>
-              <li>Open a new chat and send this prompt.
-              <blockquote>Use AI Operations Manager to call <code>get_corpus_status</code> with no
-              arguments. Show the active snapshot and the available and required unit counts.</blockquote>
+              <li>Open a new Claude chat and paste this prompt.
+              <pre>{escape(claude_prompt)}</pre>
               If Claude asks for permission, choose <strong>Allow once</strong>.</li>
               <li>Expand the tool activity in the chat and select <strong>Get corpus status</strong>.
               Under <strong>Response</strong>, a successful call returns <code>"status": "ok"</code>,
               a <code>snapshot</code> identifier and the <code>available_units</code> and
               <code>required_units</code> counts under <code>data.completeness</code>.</li>
             </ol>
+            <p>If setup stops at <strong>Continue</strong> or <strong>Add</strong>, record the failed step,
+            the exact message and the time with time zone. Include the <code>ofid_</code> reference if Claude
+            shows one. You can paste these details into the chat with the prompt above.</p>
+            <p>The health URLs show whether the website is reachable from the tool that opens them.
+            The response to <code>get_corpus_status</code> confirms Claude reached the server through its MCP connector.</p>
             <p><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Claude’s guide to custom connectors</a></p>
         """ if public else ''
         return page('Connect to AI Operations Manager',

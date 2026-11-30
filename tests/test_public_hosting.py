@@ -158,9 +158,13 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                         self.assertIn('get_corpus_status with no arguments', prompt)
                         self.assertIn(primary + '/healthz', prompt)
                         self.assertIn(alias + '/healthz', prompt)
-                        self.assertIn('id="claude"', connection.text)
-                        self.assertIn('No sign-in', connection.text)
-                        self.assertIn('get_corpus_status', connection.text)
+                        claude_section = connection.text.split('<h2 id="claude">', 1)[1].split('<h2', 1)[0]
+                        claude_prompt = claude_section.split('<pre>', 1)[1].split('</pre>', 1)[0]
+                        self.assertIn('Use the AI Operations Manager connector for ' + origin + '/', claude_prompt)
+                        self.assertIn('No sign-in', claude_prompt)
+                        self.assertIn('get_corpus_status with no arguments', claude_prompt)
+                        self.assertIn(primary + '/healthz', claude_prompt)
+                        self.assertIn(alias + '/healthz', claude_prompt)
                         self.assertNotIn('evil.example', connection.text)
                         self.assertEqual({'ready': True}, (await http.get('/healthz')).json())
                         self.assertEqual(self.public, (await http.get('/status')).json()['snapshot'])
