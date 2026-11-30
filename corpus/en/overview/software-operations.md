@@ -2,7 +2,7 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.2.2
+version: 0.2.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -61,6 +61,8 @@ Carry the open decision into the work product and its completion criteria. If tw
 ## When can this request go to the team?
 
 A request can describe several workflows to explain where one change belongs. Start with the behaviour requested, who will use it, and what the receiving team needs to do next. Ask for a concrete example if the team still lacks an in-scope fact. For each other question, ask yourself: if it stays unanswered, what exactly can the recipient no longer do on this request, and what evidence establishes that dependency? A mention of a neighbouring workflow establishes context. It does not assign the team work on it.
+
+A requester may name a tool when describing the problem. Record it as their proposal unless the request establishes a binding design constraint. In the question to the requester, ask what the person needs to notice, decide or do in one real episode. In the example handed to the team, state what that person should be able to do and how they would recognise success. Check both texts by substituting a different feasible tool: could the recipient still confirm the same outcome? If so, keep the suggested tool out of the required steps and acceptance criteria. When a tool really is mandatory, identify the requirement and its source and carry it forward.
 
 Once the recipient can act on the agreed scope, hand over the example and the evidence they need. Leave adjacent questions out of the handoff criteria. If a follow-up is useful, label it optional and keep it separate in both the message to the requester and the team's work product. There is no need to obtain a decision to exclude work the requester never included. If someone later requests a wider change, capture who authorised it and revisit the affected decision.
 
