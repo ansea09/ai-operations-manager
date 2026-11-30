@@ -32,6 +32,8 @@ The [bibliography](corpus/bibliography.md) preserves author, title, edition and 
 
 ## Installed dependencies
 
-[DEPENDENCIES.json](DEPENDENCIES.json) lists the 29 serving pins and one optional authoring pin, with license expressions, exact-version PyPI metadata and upstream locations. Recipients install those dependencies from the requirements files. The package contains no wheels, virtual environment, interpreter, container image or bundled native libraries.
+[DEPENDENCIES.json](DEPENDENCIES.json) lists the 31 serving pins and one optional authoring pin, with license expressions, exact-version PyPI metadata and upstream locations. Recipients install those dependencies from the requirements files. The package contains no wheels, virtual environment, interpreter, container image or bundled native libraries.
 
 The inventory describes the declared Python dependencies. It is not a complete inventory of components compiled into every platform-specific wheel. Redistributing an installed environment or binary bundle requires preserving the applicable component licenses and notices, including covered-source obligations where relevant. Such a bundle is outside this source package.
+
+The human reader uses [markdown-it-py 4.0.0](https://pypi.org/project/markdown-it-py/4.0.0/) and [mdurl 0.1.2](https://pypi.org/project/mdurl/0.1.2/), both MIT-licensed dependencies installed separately. The reader disables raw HTML and embedded images and validates link destinations. See the [bounded dependency review](docs/reading-dependency-review.json).

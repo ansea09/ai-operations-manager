@@ -1,6 +1,7 @@
 """Reader routes expose one canonical corpus through useful, safe navigation."""
 from copy import deepcopy
 from html.parser import HTMLParser
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -28,11 +29,16 @@ class ReaderHTML(HTMLParser):
         self.card_ids = []
         self.canonical = []
         self.in_canonical = False
+        self.tags = []
+        self.labels = []
+        self.in_link = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        self.tags.append(tag)
         if tag == 'a' and 'href' in attrs:
             self.links.append(attrs['href'])
+            self.in_link = True
         if tag == 'article' and 'data-unit' in attrs:
             self.card_ids.append(attrs['data-unit'])
         if tag == 'pre' and attrs.get('id') == 'canonical-text':
@@ -41,10 +47,14 @@ class ReaderHTML(HTMLParser):
     def handle_endtag(self, tag):
         if tag == 'pre':
             self.in_canonical = False
+        if tag == 'a':
+            self.in_link = False
 
     def handle_data(self, data):
         if self.in_canonical:
             self.canonical.append(data)
+        if self.in_link:
+            self.labels.append(data)
 
 
 @unittest.skipUnless(SDK, 'Install serving dependencies for reader routes.')
@@ -95,6 +105,11 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn('name="kind"', response.text)
         self.assertIn('name="topic"', response.text)
         self.assertNotRegex(response.text.lower(), r'\b(?:draft|preview)\b')
+        self.assertIn('Software Operations profile', response.text)
+        self.assertIn('profile filter locates its guide', response.text)
+        for sid in ('OM.G04:operating-questions', 'OM.G09:choose-the-method'):
+            route = next(url for url in page.links if urlsplit(url).path == '/unit/' + sid)
+            self.assertEqual([self.snapshot], parse_qs(urlsplit(route).query)['snapshot'])
 
     async def test_catalogue_type_and_topic_are_independent_filters(self):
         async with self.web() as web:
@@ -115,12 +130,17 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             response = await web.get('/unit/OM.P13', params=self.params())
             page = self.html(response)
             self.assertEqual(self.source('OM.P13'), ''.join(page.canonical))
+            self.assertIn('reading-body', response.text)
+            self.assertIn('View source — exact canonical Markdown', response.text)
+            self.assertIn(hashlib.sha256(self.source('OM.P13').encode()).hexdigest(), response.text)
             sections = [url for url in page.links if urlsplit(url).path.startswith('/unit/OM.P13:')]
             self.assertTrue(sections)
             self.assertIn('Connected contributions', response.text)
             self.assertIn('Needed result:', response.text)
             self.assertIn('Reuse or stop:', response.text)
             self.assertIn('Sources and attribution', response.text)
+            self.assertIn('Select a Method and Prepare the Next Step (OM.P14)', response.text)
+            self.assertIn('AOM work-request and continuation requirements', response.text)
             self.assertTrue(any(urlsplit(url).path.startswith('/unit/OM.G08') for url in page.links))
             selected = self.html(await web.get(sections[0]))
             selected_text = ''.join(selected.canonical)
@@ -150,6 +170,40 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             source_page = self.html(await web.get(bibliography[0]))
             self.assertEqual(self.source('OM.G08'), ''.join(source_page.canonical))
             self.assertFalse(any('/../' in url or url.endswith('.md') for url in page.links if url.startswith('/')))
+            self.assertIn('table', page.tags)
+            self.assertTrue(any('OM.G09)' in label and len(label) > 20 for label in page.labels))
+
+    async def test_question_routes_read_exact_authored_selection_with_readable_table(self):
+        async with self.web() as web:
+            for sid in ('OM.G04:operating-questions', 'OM.G09:choose-the-method'):
+                response = await web.get('/unit/' + sid, params=self.params())
+                page = self.html(response)
+                selected = ''.join(page.canonical)
+                self.assertIn(selected, self.source(sid.split(':')[0]))
+                self.assertNotEqual(selected, self.source(sid.split(':')[0]))
+                self.assertIn('table', page.tags)
+                self.assertIn('Selected section:', response.text)
+                self.assertTrue(any(urlsplit(url).path == '/unit/' + sid.split(':')[0] for url in page.links))
+
+    async def test_empty_filtered_search_offers_query_preserving_clear_and_question_routes(self):
+        async with self.web() as web:
+            response = await web.get('/search', params={'q': 'QA', 'kind': 'pattern',
+                'topic': 'software-operations', 'snapshot': self.snapshot})
+            page = self.html(response)
+            self.assertFalse(page.card_ids)
+            clear = [url for url in page.links if urlsplit(url).path == '/search'
+                     and parse_qs(urlsplit(url).query).get('q') == ['QA']]
+            self.assertEqual(1, len(clear))
+            cleared = parse_qs(urlsplit(clear[0]).query)
+            self.assertNotIn('topic', cleared)
+            self.assertNotIn('kind', cleared)
+            self.assertEqual([self.snapshot], cleared['snapshot'])
+            retry = self.html(await web.get(clear[0]))
+            self.assertTrue(retry.card_ids)
+            for sid in ('OM.G04:operating-questions', 'OM.G09:choose-the-method'):
+                self.assertTrue(any(urlsplit(url).path == '/unit/' + sid for url in page.links))
+            self.assertIn('Try English entry terms without filters:', response.text)
+            self.assertIn('Boundary:', response.text)
 
     async def test_filtered_search_and_continuation_keep_the_query_and_snapshot(self):
         async with self.web() as web:

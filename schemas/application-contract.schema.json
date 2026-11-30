@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:ai-operations-manager:application-contract:0.1.1",
   "title": "AI Operations Manager application contract, design revision 0.1.1",
-  "description": "Application request and structured-response shapes, not MCP JSON-RPC envelopes. Synthetic fixtures and local invariant checks do not establish server conformance. Version 0.7 adds catalogue cards, authored topic facets, explicit section addresses and ranges, source locators and reading context; existing request fields and full-unit reads remain valid. Version 0.8 returns compact publication cards by default; use the existing unit argument for complete relations, sources and subsection addresses. Full reading and search cards retain their detail.",
+  "description": "Application request and structured-response shapes, not MCP JSON-RPC envelopes. Synthetic fixtures and local invariant checks do not establish server conformance. Version 0.7 adds catalogue cards, authored topic facets, explicit section addresses and ranges, source locators and reading context; existing request fields and full-unit reads remain valid. Version 0.8 returns compact publication cards by default; use the existing unit argument for complete relations, sources and subsection addresses. Full reading retains its detail. Search defaults to compact cards with explicit full detail on request and optional typed recovery choices; recovery never rewrites the submitted query. These additive fields remain optional for historical exchange fixtures.",
   "type": "object",
   "properties": {
     "request": {
@@ -539,6 +539,12 @@
                 "expected_snapshot": {
                   "type": "string",
                   "minLength": 1
+                },
+                "detail_level": {
+                  "enum": [
+                    "compact",
+                    "full"
+                  ]
                 }
               },
               "required": [
@@ -943,6 +949,15 @@
                       "type": "null"
                     }
                   ]
+                },
+                "detail_level": {
+                  "enum": [
+                    "compact",
+                    "full"
+                  ]
+                },
+                "recovery": {
+                  "$ref": "#/$defs/search_recovery"
                 }
               },
               "required": [
@@ -1336,6 +1351,298 @@
         "intended_use",
         "applicability",
         "notice"
+      ],
+      "additionalProperties": false
+    },
+    "recovery_search_request": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "const": "search"
+        },
+        "arguments": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "minLength": 1
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "expected_snapshot": {
+              "type": "string",
+              "minLength": 1
+            },
+            "detail_level": {
+              "enum": [
+                "compact",
+                "full"
+              ]
+            }
+          },
+          "required": [
+            "query",
+            "limit",
+            "expected_snapshot",
+            "detail_level"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "tool",
+        "arguments"
+      ],
+      "additionalProperties": false
+    },
+    "recovery_read_request": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "const": "read_section"
+        },
+        "arguments": {
+          "type": "object",
+          "properties": {
+            "publication": {
+              "const": "AOM.Library"
+            },
+            "section": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+            },
+            "expected_snapshot": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "publication",
+            "section",
+            "expected_snapshot"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "tool",
+        "arguments"
+      ],
+      "additionalProperties": false
+    },
+    "recovery_suggestion": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "retry_without_filters"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "request": {
+              "$ref": "#/$defs/recovery_search_request"
+            }
+          },
+          "required": [
+            "kind",
+            "label",
+            "request"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "question_route"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "publication": {
+              "const": "AOM.Library"
+            },
+            "section": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+            },
+            "request": {
+              "$ref": "#/$defs/recovery_read_request"
+            }
+          },
+          "required": [
+            "kind",
+            "label",
+            "publication",
+            "section",
+            "request"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "english_query"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "query": {
+              "type": "string",
+              "minLength": 1
+            },
+            "entry_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "request": {
+              "$ref": "#/$defs/recovery_search_request"
+            }
+          },
+          "required": [
+            "kind",
+            "label",
+            "query",
+            "entry_id",
+            "request"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "search_recovery": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "enum": [
+            "no_literal_matches",
+            "entry_wording_help"
+          ]
+        },
+        "original_query": {
+          "type": "string",
+          "minLength": 1
+        },
+        "effective_query": {
+          "type": "string",
+          "minLength": 1
+        },
+        "active_filters": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "model",
+                "pattern",
+                "guide",
+                "tradeoff",
+                "case"
+              ]
+            },
+            "topic": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[\\s\\S]{1,128}(?![\\s\\S])"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "notice": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dictionary": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+            },
+            "binding": {
+              "const": "serving_release"
+            },
+            "source_path": {
+              "const": "corpus/en/contracts/search-entry-terms.json"
+            }
+          },
+          "required": [
+            "version",
+            "sha256",
+            "binding",
+            "source_path"
+          ],
+          "additionalProperties": false
+        },
+        "entry_mode": {
+          "enum": [
+            "matched_wording",
+            "examples_to_choose_if_relevant"
+          ]
+        },
+        "entry_terms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "definition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "boundary": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_sections": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "definition",
+              "boundary",
+              "source_sections"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "suggestions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/recovery_suggestion"
+          }
+        }
+      },
+      "required": [
+        "reason",
+        "original_query",
+        "effective_query",
+        "active_filters",
+        "notice",
+        "dictionary",
+        "entry_mode",
+        "entry_terms",
+        "suggestions"
       ],
       "additionalProperties": false
     }
