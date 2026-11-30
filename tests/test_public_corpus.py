@@ -18,7 +18,7 @@ from scripts.check_engineering_contracts import validate, schema_support
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTION = ROOT / "selections/public.json"
-REVISION = "aom-0.8.0-software-operations"
+REVISION = "aom-0.9.0-software-operations"
 SPEC = importlib.util.spec_from_file_location("prepare_public_selection_for_tests", ROOT / "scripts/prepare_public_selection.py")
 PREPARE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PREPARE)
@@ -87,7 +87,15 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
     def test_every_source_identifier_resolves_to_the_single_bibliography(self):
         cards = self.call('get_table_of_contents', publication='AOM.Library', expected_snapshot=self.snapshot)['data']['sections']
         references = set()
-        for card in cards:
+        for summary in cards:
+            card = self.call('get_table_of_contents', publication='AOM.Library',
+                             unit=summary['id'], expected_snapshot=self.snapshot)['data']['unit']
+            self.assertEqual(summary['source_count'], len(card['source_refs']))
+            self.assertEqual(summary['relation_count'], len(card['relations']))
+            for field in ('id', 'title', 'kind', 'publication', 'unit_version', 'intended_use', 'applicability', 'topics'):
+                self.assertEqual(summary[field], card[field])
+            self.assertEqual(summary['source_path'], card['citation']['source_path'])
+            self.assertEqual(card, self.read(card['id'])['data']['unit'])
             for source in card['resolved_sources']:
                 if source['reference'].startswith('source:'):
                     self.assertEqual('catalogue', source['kind'], source)
@@ -178,7 +186,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
     def test_current_source_revision_and_metadata_mapping_are_explicit(self):
         self.assertEqual([{"id": "AOM.Library", "revision": REVISION}], self.selection["source_revisions"])
         self.assertEqual([{"id": "AOM.Library", "title": "AI Operations Manager",
-                           "version": "0.8.0", "language": "en"}], self.selection["publications"])
+                           "version": "0.9.0", "language": "en"}], self.selection["publications"])
         for unit in self.selection["units"]:
             with self.subTest(id=unit["metadata"]["id"]):
                 self.assertTrue(unit["path"].startswith("corpus/en/") or (unit["metadata"]["id"] == "OM.G08" and unit["path"] == "corpus/bibliography.md"))

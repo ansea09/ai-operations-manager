@@ -2,7 +2,7 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.3.0
+version: 0.4.0
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -57,11 +57,11 @@ A title such as “Delivery Manager” occurs in several industries. When the wo
 <a id="OM.G05:navigate-the-library-and-its-sections"></a>
 ## Navigate the library and its sections
 
-Call `get_table_of_contents(publication="AOM.Library", expected_snapshot=<current snapshot>)` for the publication's material cards and topic facets. Use each card's purpose, applicability, kind and topics to choose a candidate. A kind names the text's contribution: guide, model, pattern, tradeoff or case. A topic groups operating questions, and one unit can contribute to several topics. Neither catalogue order nor a shared topic prescribes an execution sequence.
+Call `get_table_of_contents(publication="AOM.Library", expected_snapshot=<current snapshot>)` for the publication's compact material cards and topic facets. Use each card's purpose, applicability, kind and topics to choose a candidate. A kind names the text's contribution: guide, model, pattern, tradeoff or case. A topic groups operating questions, and one unit can contribute to several topics. Neither catalogue order nor a shared topic prescribes an execution sequence.
 
 For the subject overview, read [G06: Operations Management — Purpose and Architecture](operations-management-purpose-and-architecture.md). For a term whose meaning affects the decision, use [G07: Operations Concepts and Distinctions](../concepts/operations-concepts-and-distinctions.md). [G04](compose-patterns-through-receiving-results.md) routes operating situations to conditional candidate methods. [G08: Public Sources and Attribution](../../bibliography.md) identifies source editions, contributions and exact source identifiers.
 
-To inspect a unit's subsections, add `unit: "OM.P13"`, for example, to `get_table_of_contents` with the same publication and snapshot. Copy a returned section ID into `read_section.section`. An ID such as `OM.P13:procedure` identifies an authored section within P13; the full unit remains `OM.P13`. Do not infer an ID from a heading's current wording. Omit `limit` and `offset` for the complete selected text.
+The compact catalogue retains each material's identity, purpose, applicability, topics and counts of authored relations and source references. It omits detailed relation records and source citations; omission does not mean that they are absent. To obtain a selected material's full card with relation conditions, source references, resolved source entries and subsections, add `unit: "OM.P13"`, for example, to `get_table_of_contents` with the same publication and snapshot. Use a returned card ID rather than fetching details for the whole catalogue. Full `read_pattern` and `read_section` responses also retain these details. Copy a returned section ID into `read_section.section`. An ID such as `OM.P13:procedure` identifies an authored section within P13; the full unit remains `OM.P13`. Do not infer an ID from a heading's current wording. Omit `limit` and `offset` for the complete selected text.
 
 A section read includes its nested subsections. For an inclusive range within the same unit, supply `section` and `through` using IDs returned by the contents. Keep the same unit, order and snapshot; a range cannot join parts of different units. A targeted read answers a targeted question, while applying an unfamiliar method requires its complete body and ordinary boundaries. A complete section response does not mean the entire unit was read.
 
