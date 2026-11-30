@@ -25,6 +25,28 @@ DESCRIPTIONS = {
 }
 
 
+def _prefers_event_stream(accept_fields):
+    """Only an explicit request for SSE selects the stream. HTML wins a tie."""
+    weights = {'text/html': 0.0, 'text/event-stream': 0.0}
+    for field in accept_fields:
+        for item in field.lower().split(','):
+            media, *params = (part.strip() for part in item.split(';'))
+            if media not in weights:
+                continue
+            weight = 1.0
+            for param in params:
+                key, _, value = param.partition('=')
+                if key.strip() == 'q':
+                    try:
+                        weight = float(value)
+                    except ValueError:
+                        weight = 0.0
+                    break
+            if 0 < weight <= 1:
+                weights[media] = max(weights[media], weight)
+    return weights['text/event-stream'] > weights['text/html']
+
+
 def _bound_sdk_diagnostics():
     """SDK warning/error formatting may include caller-controlled tool names."""
     import logging
@@ -88,6 +110,7 @@ def create_app(store, *, public=None):
     from mcp.server.streamable_http_manager import StreamableHTTPSessionManager
     from mcp.server.transport_security import TransportSecuritySettings
     from starlette.applications import Starlette
+    from starlette.datastructures import Headers, MutableHeaders
     from starlette.requests import Request
     from starlette.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response
     from starlette.routing import Route
@@ -108,6 +131,7 @@ def create_app(store, *, public=None):
 
     # This stateless endpoint never issues a session ID to terminate with DELETE.
     mcp_methods = ('GET', 'HEAD', 'POST', 'OPTIONS')
+    catalog_path = '/.well-known/ai-catalog.json'
 
     class Transport:
         async def __call__(self, scope, receive, send):
@@ -131,6 +155,7 @@ def create_app(store, *, public=None):
     def page(title, content, snapshot='unavailable', status=200):
         edition = '<p>Edition: <code>' + escape(snapshot) + '</code></p>' if snapshot is not None else ''
         body = ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
+                f'<link rel="ai-catalog" href="{catalog_path}" type="application/ai-catalog+json">'
                 '<title>' + escape(title) + '</title><style>body{max-width:72rem;margin:2rem auto;padding:0 1rem;font:17px/1.55 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere}input{font:inherit;width:65%}</style>'
                 '<body><nav><a href="/">AI Operations Manager</a> · ' + ('Public methods library' if public else 'Local methods library') + ' · <a href="/connect">Connect</a> · <a href="/privacy">Privacy</a></nav>'
                 '<form action="/search"><label>Find a method <input name="q" maxlength="512"></label><button>Search</button></form>'
@@ -146,11 +171,42 @@ def create_app(store, *, public=None):
         status = 409 if code == 'snapshot_mismatch' else 404 if code == 'not_found' else 400 if code == 'invalid_argument' else 503
         return page('Library response', '<p>' + escape(result['error']['message']) + '</p>', result['snapshot'], status)
 
+    def site_origin(request):
+        if public:
+            return public.origin_for_authority(request.headers['host'])
+        return str(request.base_url).rstrip('/')
+
+    async def agent_guide(request):
+        origin = site_origin(request)
+        return PlainTextResponse(
+            '# AI Operations Manager\n\n'
+            '> A read-only English library of operations management methods.\n\n'
+            '## Connect\n\n'
+            f'- [MCP endpoint]({origin}/mcp): Connect with Streamable HTTP and no authentication.\n'
+            f'- [Setup guide]({origin}/connect): Instructions for configuring an MCP client.\n\n'
+            'Call `get_corpus_status` with no arguments to verify the connection.\n')
+
+    async def ai_catalog(request):
+        origin = site_origin(request)
+        card = {
+            '$schema': 'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json',
+            'name': 'tools.operationsmanagement/ai-operations-manager',
+            'title': 'AI Operations Manager', 'version': __version__,
+            'description': 'Read-only English library of operations management methods.',
+            'remotes': [{'type': 'streamable-http', 'url': origin + '/mcp'}],
+        }
+        return JSONResponse({'specVersion': '0.9', 'entries': [{
+            'identifier': origin + '/mcp', 'type': 'application/mcp-server-card+json', 'data': card,
+        }]}, media_type='application/ai-catalog+json')
+
     async def home(request: Request):
         result = await invoke('list_publications', {})
         if result['status'] != 'ok': return error(result)
         links = ''.join('<li><a href="/publication/' + escape(p['id']) + '?' + urlencode({'snapshot': result['snapshot']}) + '">' + escape(p['title']) + '</a></li>' for p in result['data']['publications'])
-        return page('AI Operations Manager', '<h1>Operations methods library</h1><ul>' + links + '</ul>', result['snapshot'])
+        return page('AI Operations Manager', '<h1>Operations methods library</h1><ul>' + links + '</ul>'
+            '<p><a href="/connect">Connect your assistant</a> with this site address. '
+            '<a href="/llms.txt">Connection details for agents</a></p>',
+            result['snapshot'])
 
     async def contents(request: Request):
         pub = request.path_params['publication']
@@ -180,7 +236,7 @@ def create_app(store, *, public=None):
     async def connect(request):
         result = await invoke('get_corpus_status', {})
         if result['status'] != 'ok': return error(result)
-        endpoint = (public.origin_for_authority(request.headers['host']) if public else str(request.base_url).rstrip('/')) + '/mcp'
+        origin = site_origin(request)
         claude_guide = """
             <h2 id="claude">Connect from claude.ai</h2>
             <p><strong>On Claude Free, you have one custom connector slot.</strong> When it is in use,
@@ -191,8 +247,8 @@ def create_app(store, *, public=None):
             <ol>
               <li>Sign in to Claude and open <a href="https://claude.ai/plugins">Plugins</a>.
               Choose <strong>Add</strong>, then <strong>Add custom connector</strong>.</li>
-              <li>Enter <strong>AI Operations Manager</strong> as the name. Paste the full endpoint
-              shown above, including <code>/mcp</code>, into <strong>MCP server URL</strong>.
+              <li>Enter <strong>AI Operations Manager</strong> as the name. Paste the site
+              address shown above into <strong>MCP server URL</strong>.
               Select <strong>Continue</strong>.</li>
               <li>Under <strong>Authentication</strong>, select <strong>No sign-in</strong>.
               Claude may already have selected it and marked it <strong>Detected</strong>.
@@ -212,7 +268,8 @@ def create_app(store, *, public=None):
             <h2>Use the library</h2>
         """ if public else ''
         return page('Connect to AI Operations Manager',
-            '<h1>Connect your MCP client</h1><p>Use Streamable HTTP with this endpoint:</p><pre>' + escape(endpoint) + '</pre>'
+            '<h1>Connect your MCP client</h1><p>Paste this site address into your client and choose Streamable HTTP.</p>'
+            '<pre>' + escape(origin) + '/</pre>'
             '<p>Authentication: none. The seven tools only read this English methods library. '
             'Your client sends tool arguments, including search terms, to this service. '
             'Do not send client records, personal data or secrets.</p>' + claude_guide +
@@ -226,7 +283,9 @@ def create_app(store, *, public=None):
             '<p>Optional English client skill: <a href="https://github.com/ansea09/ai-operations-manager/blob/main/skills/operations-manager/SKILL.md">Operations Manager</a>. '
             'The optional skill points to the same server guide. Server updates do not replace installed skill files; refresh the client connection if tool descriptions are cached. '
             'For software search entry points, read the <a href="https://github.com/ansea09/ai-operations-manager/blob/main/corpus/en/overview/compose-patterns-through-receiving-results.md#software-search-entry-points">published G04 guide</a>; a local subset may not include it.</p>'
-            '<p>The server uses no model API key. Your client model and this hosting service have separate costs.</p>', result['snapshot'])
+            '<p>The server uses no model API key. Your client model and this hosting service have separate costs.</p>'
+            '<details><summary>Explicit MCP endpoint</summary><pre>' + escape(origin) + '/mcp</pre></details>',
+            result['snapshot'])
 
     # The operator notice is a trusted HTML fragment in the reviewed source package.
     # Load it once, independently of the active corpus or its serving disposition.
@@ -254,7 +313,8 @@ def create_app(store, *, public=None):
         result = await invoke('get_corpus_status', {})
         return JSONResponse(result, status_code=200 if result['status'] == 'ok' else 503, headers={'Cache-Control': 'no-store'})
 
-    app = Starlette(routes=[Route('/', home), Route('/publication/{publication}', contents), Route('/unit/{unit}', unit),
+    app = Starlette(routes=[Route('/', home), Route('/llms.txt', agent_guide), Route(catalog_path, ai_catalog),
+        Route('/publication/{publication}', contents), Route('/unit/{unit}', unit),
         Route('/search', search), Route('/status', status), Route('/healthz', health),
         Route('/connect', connect), Route('/privacy', privacy), Route('/mcp', Transport(), methods=mcp_methods)], lifespan=lifespan)
     app.state.library = library
@@ -263,9 +323,26 @@ def create_app(store, *, public=None):
         def __init__(self, inner): self.inner = inner
         async def __call__(self, scope, receive, send):
             if scope['type'] == 'http':
-                # Render terminates TLS upstream. Serve both spellings directly so
-                # routing never constructs a redirect using the internal HTTP scheme.
-                if scope['path'] == '/mcp/':
+                path, method = scope['path'], scope['method']
+                if path == '/' and method in ('GET', 'HEAD'):
+                    downstream_send = send
+                    async def send_variant(message):
+                        if message['type'] == 'http.response.start':
+                            response_headers = MutableHeaders(scope=message)
+                            response_headers.add_vary_header('Accept')
+                            response_headers.append('Link', f'<{catalog_path}>; rel="ai-catalog"')
+                        await downstream_send(message)
+                    send = send_variant
+                    if _prefers_event_stream(Headers(scope=scope).getlist('accept')):
+                        # The SDK reads the first Accept field. Pass the negotiated format.
+                        fields = [(k, v) for k, v in scope['headers'] if k.lower() != b'accept']
+                        scope = dict(scope, headers=fields + [(b'accept', b'text/event-stream')])
+                        path = '/mcp'
+                elif path == '/' or path == '/mcp/':
+                    path = '/mcp'
+                # Internal dispatch keeps the original method and body, including
+                # the same JSON-RPC validation and limits as a direct /mcp request.
+                if path != scope['path']:
                     scope = dict(scope, path='/mcp', raw_path=b'/mcp')
                 from urllib.parse import urlsplit
                 headers = dict(scope.get('headers', []))
