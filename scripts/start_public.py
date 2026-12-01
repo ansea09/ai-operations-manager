@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Start one explicit public edition using a persistent, separately stored state."""
+"""Serve the public edition from a persistent store or an immutable build."""
 from __future__ import annotations
+from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
 import re
+import shutil
+import stat
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -13,9 +17,9 @@ if str(ROOT) not in sys.path:
 
 from aom.admission import serving_policy
 from aom.build import build
-from aom.common import AOMError
+from aom.common import AOMError, sha256_bytes
 from aom.hosting import PublicHosting
-from aom.snapshot import PUBLIC_SCOPE
+from aom.snapshot import PUBLIC_SCOPE, _relative_file
 from aom.store import activate, status
 
 
@@ -63,17 +67,80 @@ def prepare(source, store, expected=None):
     return snapshot
 
 
+def configured_cursor_key(env):
+    if 'AOM_CURSOR_KEY_FILE' not in env:
+        return env.get('AOM_CURSOR_KEY_HEX')
+    if 'AOM_CURSOR_KEY_HEX' in env:
+        raise ValueError('Configure a single cursor key source.')
+    path = Path(env['AOM_CURSOR_KEY_FILE'])
+    if not path.is_absolute():
+        raise ValueError('The cursor key file must use an absolute path.')
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, 'rb') as stream:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise ValueError('The cursor key must come from a regular file.')
+        return stream.read(66).decode('ascii').removesuffix('\n')
+
+
+@contextmanager
+def stage_release(source, release, store, cursor_key_hex):
+    """Prepare a private process store, ignoring stale instance state under its parent."""
+    from aom.release_policy import install_policy
+    from scripts.build_release import release_snapshot
+
+    if not isinstance(cursor_key_hex, str) or not re.fullmatch('[0-9a-fA-F]{64}', cursor_key_hex):
+        raise ValueError('An explicit 32-byte cursor key is required.')
+    source = Path(source).resolve()
+    if not release or not isinstance(release, (str, Path)):
+        raise ValueError('A public release directory is required.')
+    release = source / release
+    folder, manifest_hash = release_snapshot(source, release)
+    store = Path(store)
+    if not store.is_absolute() or store.is_symlink():
+        raise ValueError('The instance store needs a real absolute directory.')
+    store = store.resolve()
+    if any(store.is_relative_to(p) or p.is_relative_to(store) for p in (source, release.resolve())):
+        raise ValueError('The instance store must be separate from source and release files.')
+    store.mkdir(parents=True, exist_ok=True, mode=0o700)
+    with tempfile.TemporaryDirectory(prefix='instance-', dir=store) as temporary:
+        instance = Path(temporary)
+        snapshot = folder.name
+        destination = instance / 'snapshots' / snapshot
+        shutil.copytree(folder, destination, symlinks=True)
+        # Check the exact staged manifest; activate verifies every body and the index
+        # before publishing current.json. No request can observe an incomplete store.
+        if sha256_bytes(_relative_file(destination, 'manifest.json').read_bytes()) != manifest_hash:
+            raise ValueError('The staged public release differs from its build.')
+        fd = os.open(instance / '.cursor-key', os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(bytes.fromhex(cursor_key_hex))
+        install_policy(instance)
+        activate(instance, snapshot, None)
+        if not serving_policy(instance, snapshot)['serve']:
+            raise AOMError('unavailable', 'Current operating disposition forbids serving this release.')
+        yield instance, snapshot
+
+
 def main():
     try:
         store, origin, bind, port, expected, additional_origins = configuration(os.environ)
-        snapshot = prepare(ROOT, store, expected)
-        print(json.dumps({'status': 'public_source_prepared', 'snapshot': snapshot}), flush=True)
         from aom.server import run_http
-        run_http(store, port, public_origin=origin, additional_origins=additional_origins, bind=bind)
+        if 'AOM_RELEASE_DIR' in os.environ:
+            if expected not in {None, 'none'}:
+                raise ValueError('A fresh instance cannot have an expected predecessor.')
+            with stage_release(ROOT, os.environ['AOM_RELEASE_DIR'], store,
+                               configured_cursor_key(os.environ)) as (instance, snapshot):
+                print(json.dumps({'status': 'public_release_prepared', 'snapshot': snapshot}), flush=True)
+                run_http(instance, port, public_origin=origin, additional_origins=additional_origins,
+                         bind=bind, ready_snapshot=snapshot)
+        else:
+            snapshot = prepare(ROOT, store, expected)
+            print(json.dumps({'status': 'public_source_prepared', 'snapshot': snapshot}), flush=True)
+            run_http(store, port, public_origin=origin, additional_origins=additional_origins, bind=bind)
         return 0
     except (AOMError, ValueError, OSError, TypeError, KeyError):
         # Never print paths, environment values, raw input, or an exception traceback.
-        print(json.dumps({'status': 'startup_refused', 'message': 'Check public origin, bind, persistent store, bundled selection, current snapshot and operating disposition.'}), file=sys.stderr)
+        print(json.dumps({'status': 'startup_refused', 'message': 'Check origin, bind, store, release configuration, cursor key, snapshot and operating disposition.'}), file=sys.stderr)
         return 1
 
 
