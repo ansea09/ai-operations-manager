@@ -35,14 +35,14 @@
       "id": "AOM.Library",
       "language": "en",
       "title": "AI Operations Manager",
-      "version": "0.12.0"
+      "version": "0.12.1"
     }
   ],
   "scope": "authored_public_library_v1",
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.12.0-work-item-decisions"
+      "revision": "aom-0.12.1-work-item-decisions"
     }
   ],
   "unavailable_entries": [
@@ -293,7 +293,7 @@
       "path": "corpus/en/overview/from-team-work-to-recipient-use.md"
     },
     {
-      "expected_body_sha256": "1f38a51825ea1c24abd98745d212e979d6b441e9a1719ca0a03843e7b3e379f4",
+      "expected_body_sha256": "e96938595f8dcc1852f68bfcbae74d96997ccda194d31742fb7bd212955c021f",
       "metadata": {
         "applicability": "A mixed intake needs a usable classification.\nSomeone needs to coordinate a shared result, identify a useful next part or interpret a change in completion counts.\nNew tracker fields are proposed without a defined receiving decision.",
         "author": "Anna Lubenchenko",
@@ -329,7 +329,7 @@
           "work-requests",
           "flow-capacity"
         ],
-        "unit_version": "0.3.0",
+        "unit_version": "0.3.1",
         "validation_refs": []
       },
       "path": "corpus/en/concepts/classify-work-for-a-decision.md"
@@ -599,7 +599,7 @@
       "path": "corpus/bibliography.md"
     },
     {
-      "expected_body_sha256": "1a9769f6251391b9ad30cc5f7f0ad0c2ab69010673db65af4845d2335d0c27ab",
+      "expected_body_sha256": "5af59e4a2ada810be5dca17de1c27d1c90b1ced846dc3feccca3703450edaa24",
       "metadata": {
         "applicability": "A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.\nThe case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.",
         "author": "Anna Lubenchenko",
@@ -652,7 +652,7 @@
           "software-operations",
           "library-use"
         ],
-        "unit_version": "0.3.0",
+        "unit_version": "0.3.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-operations.md"
