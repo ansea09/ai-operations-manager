@@ -366,7 +366,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                     response = await web.get(path, params=params if path.startswith(('/unit/', '/publication/')) else None)
                     self.assertEqual(200, response.status_code)
                     footer = response.text.split('<footer', 1)[1].split('</footer>', 1)[0]
-                    self.assertIn('rel="author" href="/about#author">Anna Lubenchenko</a>', footer)
+                    self.assertIn('href="https://www.linkedin.com/in/anna-lubenchenko-8b79b9151/">Anna Lubenchenko</a>', footer)
                     for href in ('/about', '/privacy', '/editions', 'https://github.com/ansea09/ai-operations-manager',
                                  'https://github.com/ansea09/ai-operations-manager/blob/main/LICENSING.md'):
                         self.assertIn('href="' + href + '"', footer)

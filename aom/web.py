@@ -53,7 +53,8 @@ def edition_summary(data):
 def publisher_footer(edition, edition_data):
     return (
         '<div class="publisher"><div class="publisher-byline"><p class="kicker">Author and maintainer</p>'
-        '<p class="publisher-name"><a rel="author" href="/about#author">Anna Lubenchenko</a></p>'
+        '<p class="publisher-name"><a rel="author" aria-label="Anna Lubenchenko on LinkedIn" '
+        'href="https://www.linkedin.com/in/anna-lubenchenko-8b79b9151/">Anna Lubenchenko</a></p>'
         '<a class="publisher-domain" href="/">operationsmanagement.tools</a>'
         '<p>Public methods library for people and AI agents.</p></div>'
         '<div class="publisher-links"><nav aria-label="Library information">'
