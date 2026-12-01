@@ -51,7 +51,11 @@ class DisklessReleaseTests(unittest.TestCase):
             snapshot: {'disposition': disposition, 'replacement': None}
             for snapshot, disposition in editions.items()}}
         with patch.dict(os.environ, {'AOM_RELEASE_POLICY_URL': url}), \
-                patch('aom.release_policy._fetch', return_value=control):
+                patch('aom.release_policy._fetch', return_value=control), \
+                patch('aom.release_policy.time') as clock:
+            now = [100.0]
+            clock.monotonic.side_effect = lambda: now[0]
+            clock.sleep.side_effect = lambda seconds: now.__setitem__(0, now[0] + seconds)
             yield
 
     def stage(self, release=None, key=KEY):
@@ -135,12 +139,12 @@ class DisklessReleaseTests(unittest.TestCase):
                 with start.stage_release(source, release, self.store, KEY) as (instance, actual):
                     self.assertEqual(expected, actual)
                     self.assertEqual(actual, status(instance)['state']['snapshot'])
-            with self.assertRaises(ValueError), self.stage(old_release):
+            with self.assertRaises(start.StartupFailure), self.stage(old_release):
                 self.fail('A stale release was accepted for another checkout.')
             marker = json.loads((old_release / 'release.json').read_bytes())
             marker['selection_sha256'] = sha256_bytes((self.source / builder.SELECTION).read_bytes())
             (old_release / 'release.json').write_text(json.dumps(marker))
-            with self.assertRaises(ValueError), self.stage(old_release):
+            with self.assertRaises(start.StartupFailure), self.stage(old_release):
                 self.fail('A forged marker overrode the reviewed selection.')
 
     def test_start_refuses_absent_approval_revocation_or_missing_key_without_fallback(self):
@@ -169,6 +173,11 @@ class DisklessReleaseTests(unittest.TestCase):
                 fallback.assert_not_called()
                 self.assertNotIn(KEY, error.getvalue())
                 self.assertNotIn(str(self.store), error.getvalue())
+                refused = json.loads(error.getvalue().splitlines()[-1])
+                self.assertEqual('startup_refused', refused['status'])
+                self.assertIn(refused['phase'], {'release_artifact', 'cursor_key',
+                                                'release_configuration', 'publication_policy'})
+                self.assertNotEqual('unexpected_startup_error', refused['reason'])
         self.assertFalse(self.store.exists() and list(self.store.iterdir()))
 
     def test_key_file_accepts_one_trailing_newline_and_rejects_nonregular_or_malformed_input(self):
@@ -179,7 +188,7 @@ class DisklessReleaseTests(unittest.TestCase):
             self.assertEqual(KEY, start.configured_cursor_key(env))
         for material in (KEY + '\n\n', KEY + 'x' * 500, ' bad ', 'z' * 64):
             path.write_text(material)
-            with self.assertRaises(ValueError), self.stage(key=start.configured_cursor_key(env)):
+            with self.assertRaises(start.StartupFailure), self.stage(key=start.configured_cursor_key(env)):
                 self.fail('An invalid cursor key reached the serving boundary.')
         path.unlink()
         path.symlink_to(self.release / 'release.json')
@@ -228,6 +237,38 @@ class DisklessReleaseTests(unittest.TestCase):
         store, snapshot, port, key = observed[0]
         self.assertEqual((self.snapshot, 8080, bytes.fromhex(KEY)), (snapshot, port, key))
         self.assertFalse(store.exists())
+
+    def test_one_startup_recovers_before_activation_and_listener(self):
+        env = {'AOM_PUBLIC_ORIGIN': 'https://library.example.org', 'AOM_STORE': str(self.store),
+               'AOM_RELEASE_DIR': str(self.release), 'AOM_CURSOR_KEY_HEX': KEY}
+        missing = {'format': FORMAT, 'revision': 1, 'editions': {}}
+        available = {'format': FORMAT, 'revision': 2, 'editions': {
+            self.snapshot: {'disposition': 'available', 'replacement': None}}}
+        responses = iter([TimeoutError('secret network detail'), missing, available])
+
+        def fetch(*args, **kwargs):
+            self.assertFalse(any(self.store.glob('instance-*/current.json')))
+            run.assert_not_called()
+            response = next(responses)
+            if isinstance(response, Exception):
+                raise response
+            return response
+
+        with patch.dict(os.environ, env, clear=True), self.policy({}), \
+                patch.object(start, 'ROOT', self.source), patch('aom.server.run_http') as run, \
+                patch('aom.release_policy._fetch', side_effect=fetch) as request, \
+                patch('builtins.print') as output:
+            self.assertEqual(0, start.main())
+        self.assertEqual(3, request.call_count)
+        run.assert_called_once()
+        events = [json.loads(call.args[0]) for call in output.call_args_list]
+        self.assertEqual(['startup_retry', 'startup_retry', 'public_release_prepared'],
+                         [event['status'] for event in events])
+        self.assertEqual(['policy_fetch_timeout', 'policy_snapshot_unlisted'],
+                         [event['reason'] for event in events[:-1]])
+        self.assertNotIn(KEY, json.dumps(events))
+        self.assertNotIn('secret network detail', json.dumps(events))
+        self.assertFalse(list(self.store.iterdir()))
 
 
 if __name__ == '__main__':

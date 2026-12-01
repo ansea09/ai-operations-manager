@@ -1,5 +1,7 @@
 """Persistent public startup does not silently change an operator's edition."""
 import importlib.util
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
 import json
 from pathlib import Path
 import tempfile
@@ -104,5 +106,19 @@ class PublicStartupTests(unittest.TestCase):
     def test_source_store_overlap_is_rejected(self):
         with self.assertRaises(AOMError):START.prepare(ROOT,ROOT/'should-not-be-created')
         self.assertFalse((ROOT/'should-not-be-created').exists())
+    def test_refusal_reports_configuration_or_listener_without_leaking_inputs(self):
+        env={'AOM_PUBLIC_ORIGIN':'https://library.example.org','AOM_STORE':str(self.store)}
+        for phase in ('configuration', 'listener'):
+            with self.subTest(phase=phase), patch.dict(START.os.environ,env,clear=True), \
+                    patch.object(START,'prepare',return_value='a'*64), \
+                    patch('aom.server.run_http',side_effect=OSError('private listener detail')), \
+                    redirect_stdout(StringIO()), redirect_stderr(StringIO()) as error:
+                if phase=='configuration': START.os.environ['AOM_PUBLIC_ORIGIN']='https://user:private-password@example.org'
+                self.assertEqual(1,START.main())
+                event=json.loads(error.getvalue())
+                self.assertEqual('startup_refused',event['status'])
+                self.assertEqual(phase,event['phase'])
+                self.assertNotIn('private',error.getvalue())
+                self.assertNotIn(str(self.store),error.getvalue())
 
 if __name__=='__main__':unittest.main()
