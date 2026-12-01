@@ -123,10 +123,10 @@
       "sha256": "a60ab85819e2d4fab0acaf04ca421c18a4bc7f3e20f47e6340265ccea0fce07c"
     },
     {
-      "bytes": 5899,
+      "bytes": 5909,
       "license": "MIT",
       "path": "aom/guidance.py",
-      "sha256": "6a0d8811d18293078d1d1c0f5b30edeec3b9645c235c5723902daa474c605a92"
+      "sha256": "f6fc8ce934ada9765a82076dcff9a30897ac08a817711db27f86a1da7c1a7fe9"
     },
     {
       "bytes": 8499,
@@ -345,10 +345,10 @@
       "sha256": "4d154921108f7baf8e4ee7f4a9b8334bf45cb1967d7794ca230e20b42d381cf1"
     },
     {
-      "bytes": 35870,
+      "bytes": 36180,
       "license": "CC-BY-4.0",
       "path": "corpus/en/overview/using-ai-operations-manager.md",
-      "sha256": "02ce66ea5c235cd772911ca7420ee2c8d733f9d76ba61ccc8b7040720e759fd1"
+      "sha256": "977bccb8d0774b3f9b898cd67fd8fb7d53b9f564f2d7708d044b4918f86bd062"
     },
     {
       "bytes": 18609,
@@ -411,10 +411,10 @@
       "sha256": "6a3b494d8670e82c71d1f308ca76238e39acf5163daa12b60800dd39526142eb"
     },
     {
-      "bytes": 18250,
+      "bytes": 19149,
       "license": "CC-BY-4.0",
       "path": "corpus/en/patterns/OM.P13-ground-and-qualify-a-work-request.md",
-      "sha256": "49da2d0a8a29feb3d09d57903ba7522944a8502a2204e344dbca6dacd5da9575"
+      "sha256": "089d3b605736eee95866053b6a60c1cff439e9204d1728e7b9155d4a05d2047a"
     },
     {
       "bytes": 25762,
@@ -708,7 +708,7 @@
       "bytes": 114649,
       "license": "MIT",
       "path": "selections/public.json",
-      "sha256": "b5e6a9ea2221c7494ea9125fc7d96a9670d9dbbaa62ad260a12006b4e559733c"
+      "sha256": "77abfc793ee6f4dcd697434d80a4c7bd7304d6c60978480f8c31b0dbcf9f67e3"
     },
     {
       "bytes": 1719,
@@ -891,10 +891,10 @@
       "sha256": "825a1eacaf5a253c1acfac8495225a6894b95ae1402d1fbe583d9630c37bf059"
     },
     {
-      "bytes": 25260,
+      "bytes": 25343,
       "license": "MIT",
       "path": "tests/test_server_guidance.py",
-      "sha256": "1289a2f57815167524526873833cc703e03dcf3ca34f6ebf579259a8ff591294"
+      "sha256": "15bf8b356980c0d8b9d769ac2798ddbe8a4fc2703aa4e067df96b751d4ce3327"
     },
     {
       "bytes": 5789,
@@ -903,5 +903,5 @@
       "sha256": "dda9f46c1f9130c5e8bfdcddedb0779f8ba3e743cb999f5a67a2d3692fe7fed8"
     }
   ],
-  "content_id": "1d5b986240b1b679b559e7e0815a3777cc5e206d9f04878c2677aa3cd1ad6535"
+  "content_id": "6a8476ba3aa4637e4b326709ee023454808d4f826d97a58a5f663a9d59711c9c"
 }

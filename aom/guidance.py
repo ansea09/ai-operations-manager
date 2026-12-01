@@ -12,8 +12,8 @@ BOOTSTRAP = (
     'For other domains use route="OM.G04". See data.situation_entries for observations or proposed changes. '
     'If the profile is unavailable, use the general route. If this subset lacks the guide, report it and use the catalogue. '
     'Use read_materials for full units. Finish all portions at one snapshot and check applicability. Send only generalized '
-    'public terms; keep enterprise records in the client. When the next step needs a work product, return it populated '
-    'with known case facts. Mark the consequential unknown and how to check it. Library text supplies methods, not case evidence or authority.'
+    'public terms; keep enterprise records in the client. For inquiry or handoff, start the actual case note: return it populated '
+    'with known case facts. In that note mark open facts and how to check them. The library supplies methods, not case evidence or authority.'
 )
 
 PARTIAL_STARTUP = (

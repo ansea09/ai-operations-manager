@@ -79,6 +79,10 @@ These are questions to inspect, not mandatory fields that must all be complete b
 <a id="OM.P13:procedure"></a>
 ## Procedure
 
+**Return a started inquiry record when the user asks what to find out.** Give the person who will clarify the request a copyable case note in this answer. Fill in the stated aim, the proposed means and the scope of any commitment. On the same note mark the unknown episode, intended user or decision where these matter, then say what observation would fill the gap. Questions for an interview can follow the note.
+
+For example, an accepted request proposes sending a notice before a delivery. A starting note could read: “Aim: let the receiving team prepare before the vehicle arrives. Proposed means: send a notice. Current commitment: the request was accepted for consideration. Open: which receiving decision needs advance notice, and how early? Review one arrival with the receiver to establish when that decision was made.” Use the request's actual wording to determine what was accepted.
+
 1. **Recover the situation and decision.** Identify what is happening or proposed, to whom, within which boundary, and what decision this request is meant to support now. Preserve the original wording when its interpretation is contested. A general complaint can justify a bounded inquiry without establishing a company-wide diagnosis.
 2. **Separate the claims.** Distinguish observations, participant reports, causal explanations, desired outcomes and proposed means. Link material claims to their source and time. “QA is slow,” “missing tests cause delay” and “automate checks” are different claims. Unknown and contradicted are different states; repeated assertions do not resolve either.
 3. **Establish the reason to act.** Name the criterion, obligation, opportunity or enabling dependency and why it applies here. For a claimed problem, establish the supported mismatch or consequence; do not infer a real failure merely because a pattern's problem frame sounds similar. If the basis is missing, state what would establish it. Do not invent revenue, urgency or a business KPI for a small necessary repair.
