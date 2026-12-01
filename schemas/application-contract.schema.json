@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:ai-operations-manager:application-contract:0.1.1",
   "title": "AI Operations Manager application contract, design revision 0.1.1",
-  "description": "Application request and structured-response shapes, not MCP JSON-RPC envelopes. Synthetic fixtures and local invariant checks do not establish server conformance. Version 0.7 adds catalogue cards, authored topic facets, explicit section addresses and ranges, source locators and reading context; existing request fields and full-unit reads remain valid. Version 0.8 returns compact publication cards by default; use the existing unit argument for complete relations, sources and subsection addresses. Full reading retains its detail. Search defaults to compact cards with explicit full detail on request and optional typed recovery choices; recovery never rewrites the submitted query. These additive fields remain optional for historical exchange fixtures.",
+  "description": "Application request and structured-response shapes, not MCP JSON-RPC envelopes. Synthetic fixtures and local invariant checks do not establish server conformance. Version 0.7 adds catalogue cards, authored topic facets, explicit section addresses and ranges, source locators and reading context; existing request fields and full-unit reads remain valid. Version 0.8 returns compact publication cards by default; use the existing unit argument for complete relations, sources and subsection addresses. Full reading retains its detail. Search defaults to compact cards with explicit full detail on request and optional typed recovery choices; recovery never rewrites the submitted query. These additive fields remain optional for historical exchange fixtures. Version 0.13 adds the optional mutually exclusive route argument and snapshot-derived diagnostic route views; existing material requests retain their shapes.",
   "type": "object",
   "properties": {
     "request": {
@@ -486,13 +486,24 @@
                 "unit": {
                   "type": "string",
                   "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                },
+                "route": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])",
+                  "description": "Use a guide ID such as OM.G04 for its compact diagnostic routes, or a returned route ID for full conditions. Mutually exclusive with unit."
                 }
               },
               "required": [
                 "publication",
                 "expected_snapshot"
               ],
-              "additionalProperties": false
+              "additionalProperties": false,
+              "not": {
+                "required": [
+                  "unit",
+                  "route"
+                ]
+              }
             }
           },
           "required": [
@@ -869,46 +880,120 @@
               "minLength": 1
             },
             "data": {
-              "type": "object",
-              "properties": {
-                "publication": {
-                  "type": "string",
-                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
-                },
-                "sections": {
-                  "type": "array",
-                  "items": {
-                    "anyOf": [
-                      {
-                        "$ref": "#/$defs/section"
-                      },
-                      {
-                        "$ref": "#/$defs/subsection"
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "publication": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                    },
+                    "sections": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/section"
+                          },
+                          {
+                            "$ref": "#/$defs/subsection"
+                          }
+                        ]
                       }
-                    ]
-                  }
+                    },
+                    "facets": {
+                      "$ref": "#/$defs/facets"
+                    },
+                    "unit": {
+                      "$ref": "#/$defs/section"
+                    },
+                    "source_catalogue": {
+                      "$ref": "#/$defs/locator"
+                    },
+                    "detail_level": {
+                      "enum": [
+                        "compact",
+                        "full"
+                      ]
+                    },
+                    "diagnostic_routes": {
+                      "type": "array",
+                      "maxItems": 32,
+                      "items": {
+                        "$ref": "#/$defs/diagnostic_route_summary"
+                      }
+                    }
+                  },
+                  "required": [
+                    "publication",
+                    "sections"
+                  ],
+                  "additionalProperties": false
                 },
-                "facets": {
-                  "$ref": "#/$defs/facets"
+                {
+                  "type": "object",
+                  "properties": {
+                    "publication": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                    },
+                    "route_schema": {
+                      "const": "aom-diagnostic-routes-v1"
+                    },
+                    "source": {
+                      "$ref": "#/$defs/locator"
+                    },
+                    "detail_level": {
+                      "const": "compact"
+                    },
+                    "routes": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 32,
+                      "items": {
+                        "$ref": "#/$defs/diagnostic_route_summary"
+                      }
+                    }
+                  },
+                  "required": [
+                    "publication",
+                    "route_schema",
+                    "source",
+                    "detail_level",
+                    "routes"
+                  ],
+                  "additionalProperties": false
                 },
-                "unit": {
-                  "$ref": "#/$defs/section"
-                },
-                "source_catalogue": {
-                  "$ref": "#/$defs/locator"
-                },
-                "detail_level": {
-                  "enum": [
-                    "compact",
-                    "full"
-                  ]
+                {
+                  "type": "object",
+                  "properties": {
+                    "publication": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                    },
+                    "route_schema": {
+                      "const": "aom-diagnostic-routes-v1"
+                    },
+                    "source": {
+                      "$ref": "#/$defs/locator"
+                    },
+                    "detail_level": {
+                      "const": "full"
+                    },
+                    "route": {
+                      "$ref": "#/$defs/diagnostic_route"
+                    }
+                  },
+                  "required": [
+                    "publication",
+                    "route_schema",
+                    "source",
+                    "detail_level",
+                    "route"
+                  ],
+                  "additionalProperties": false
                 }
-              },
-              "required": [
-                "publication",
-                "sections"
-              ],
-              "additionalProperties": false
+              ]
             }
           },
           "required": [
@@ -1936,6 +2021,389 @@
         "search_executed",
         "limits",
         "received"
+      ],
+      "additionalProperties": false
+    },
+    "diagnostic_route_request": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "const": "get_table_of_contents"
+        },
+        "arguments": {
+          "type": "object",
+          "properties": {
+            "publication": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+            },
+            "route": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+            },
+            "expected_snapshot": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "publication",
+            "route",
+            "expected_snapshot"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "tool",
+        "arguments"
+      ],
+      "additionalProperties": false
+    },
+    "diagnostic_route_summary": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "question_answered": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result_and_use": {
+          "type": "string",
+          "minLength": 1
+        },
+        "detail_request": {
+          "$ref": "#/$defs/diagnostic_route_request"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "question_answered",
+        "result_and_use",
+        "detail_request"
+      ],
+      "additionalProperties": false
+    },
+    "diagnostic_method_basis": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+            },
+            "availability": {
+              "const": "unavailable"
+            }
+          },
+          "required": [
+            "id",
+            "availability"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+            },
+            "availability": {
+              "const": "available"
+            },
+            "intended_use": {
+              "type": "string",
+              "minLength": 1
+            },
+            "applicability": {
+              "type": "string",
+              "minLength": 1
+            },
+            "read_request": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "tool": {
+                      "const": "read_section"
+                    },
+                    "arguments": {
+                      "type": "object",
+                      "properties": {
+                        "publication": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                        },
+                        "section": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+                        },
+                        "expected_snapshot": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "offset": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "limit": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "through": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+                        }
+                      },
+                      "required": [
+                        "publication",
+                        "section",
+                        "expected_snapshot"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "tool",
+                    "arguments"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "tool": {
+                      "const": "read_pattern"
+                    },
+                    "arguments": {
+                      "type": "object",
+                      "properties": {
+                        "pattern_id": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                        },
+                        "expected_snapshot": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "offset": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "limit": {
+                          "type": "integer",
+                          "minimum": 1
+                        }
+                      },
+                      "required": [
+                        "pattern_id",
+                        "expected_snapshot"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "tool",
+                    "arguments"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "availability",
+            "intended_use",
+            "applicability",
+            "read_request"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "diagnostic_route": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "question_answered": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result_and_use": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fit_conditions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exclusion_conditions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "discriminating_question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "branch_consequences": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reuse_or_stop": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method_refs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+          }
+        },
+        "method_basis": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/diagnostic_method_basis"
+          }
+        },
+        "citation": {
+          "$ref": "#/$defs/citation"
+        },
+        "read_request": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "const": "read_section"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "publication": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                },
+                "section": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+                },
+                "expected_snapshot": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "through": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+                }
+              },
+              "required": [
+                "publication",
+                "section",
+                "expected_snapshot"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "tool",
+            "arguments"
+          ],
+          "additionalProperties": false
+        },
+        "example_request": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "const": "read_section"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "publication": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                },
+                "section": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+                },
+                "expected_snapshot": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "through": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+                }
+              },
+              "required": [
+                "publication",
+                "section",
+                "expected_snapshot"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "tool",
+            "arguments"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "question_answered",
+        "result_and_use",
+        "fit_conditions",
+        "exclusion_conditions",
+        "discriminating_question",
+        "branch_consequences",
+        "reuse_or_stop",
+        "method_refs",
+        "method_basis",
+        "citation",
+        "read_request",
+        "example_request"
       ],
       "additionalProperties": false
     }

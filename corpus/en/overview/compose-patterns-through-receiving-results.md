@@ -2,9 +2,9 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.3.1
+version: 0.4.0
 language: en
-updated: 2026-11-30
+updated: 2026-12-01
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -64,6 +64,127 @@ Begin with the result the user needs and the consequential fact that remains ope
 | A dashboard signal, target or worsening metric prompts intervention (`service-portfolio`) | What does the quantity mean, which explanation is supported and what response rule applies? | G03 and P02 recover the signal's basis; P18 selects a supported response | M05, M12 or M13 can change the explanation. Correct a recording error when that settles the issue; keep necessary immediate protection available. |
 
 For evidence, workload or result terms used in several rows, consult the corresponding G07 entry and return to the selected full method. Topics are navigation facets, so a unit can belong to more than one. They do not define a compulsory order, a diagnosis or permission to act.
+
+<a id="OM.G04:diagnostic-routes"></a>
+## Distinguish the result needed now
+
+Use these five routes when choosing between grounding a request, preparing a next step, reconciling a transfer, checking completion and assessing a wait. They cover a closely related set of questions within the broader routes above. Choose from the result the user needs, then compare the decisive condition with the available evidence. A long request can contain several questions; resolve each consequential part without turning them into a mandatory sequence.
+
+An empty field, a status or an old date can prompt inspection. An available agreement, accepted queue or sufficient completed result can settle it. Inspect authorized sources before asking for a missing fact, and ask only when the answer changes the route, conclusion or necessary condition of the next action. Unknown does not mean failed; a known failed condition can exclude a candidate while independent work continues.
+
+Through MCP, request the compact directory with `get_table_of_contents(publication="AOM.Library", route="OM.G04", expected_snapshot=<current snapshot>)`, then copy a returned route ID into `route` for its full card. Use the returned example request when a contrast helps resolve the choice. Read the selected method in full; the cards describe applicability, while the assistant establishes whether it holds in the case. Reuse a sufficient result or a known procedure directly. No new method use is required merely because a route exists.
+
+<a id="OM.G04:diagnostic-ground-request"></a>
+## Ground the requested work
+
+| Field | Content |
+| --- | --- |
+| question_answered | What warrants this work, and which result must its next step support? |
+| result_and_use | A bounded request or precise clarification that lets the recipient choose a justified continuation. |
+| fit_conditions | The purpose, intended result or consequential premise is unclear or contested after inspecting available agreements. |
+| exclusion_conditions | Current grounds already suffice; the open question concerns execution, transfer or completion. A missing description alone does not establish a grounding gap. |
+| discriminating_question | Does an available current agreement establish the needed result and how its recipient will use it? |
+| branch_consequences | If yes, reuse it and address only the remaining question. If no, identify the smallest missing basis; a worthwhile inquiry can proceed with its answer unknown. |
+| reuse_or_stop | Stop when the request supports the named next step. Preserve adequate existing wording and reopen only a changed premise. |
+| method_refs | OM.P13 |
+| example_section | OM.G04:contrast-ground-request |
+
+<a id="OM.G04:diagnostic-prepare-next-step"></a>
+## Prepare the next useful step
+
+| Field | Content |
+| --- | --- |
+| question_answered | Which approach can produce the next needed result, and what can someone usefully do now? |
+| result_and_use | A justified recommendation or preparation note with the action, inputs, product, receiving use and unresolved execution conditions. |
+| fit_conditions | The request is sufficiently grounded, but the approach or actionable continuation remains open. |
+| exclusion_conditions | A current result already answers the question, or a known adequate procedure settles the continuation. A solely technical question needs the relevant technical source. |
+| discriminating_question | Does the current need call for a technical explanation, a prepared inquiry or a decision about operating commitments? |
+| branch_consequences | Use technical evidence for the explanation; prepare a bounded inquiry for an open fact; compare consequential alternatives for the operating decision. Retain any independent useful work. |
+| reuse_or_stop | Reuse an adequate result or continue directly when sufficient. Stop at the requested recommendation or prepared product; readiness, allocation and permission require their own grounds. |
+| method_refs | OM.P14 |
+| example_section | OM.G04:contrast-prepare-next-step |
+
+<a id="OM.G04:diagnostic-reconcile-handoff"></a>
+## Establish the receiving responsibility
+
+| Field | Content |
+| --- | --- |
+| question_answered | Was responsibility for the necessary continuation accepted under the actual transfer rule? |
+| result_and_use | A reconciled transfer account or bounded unresolved finding, with the specific repair the responsible service can consider. |
+| fit_conditions | A required next action lacks a reliable account of receiving responsibility, and the transfer rule and available evidence can be inspected. |
+| exclusion_conditions | Responsibility is already established and only timing, capacity or result acceptance remains open. Sending and receipt alone need not establish responsibility. |
+| discriminating_question | What evidence establishes acceptance by the person or owned queue for this action and version? |
+| branch_consequences | Supported acceptance settles the transfer; inspect another question only if needed. Insufficient evidence leaves responsibility unresolved. A checked unclaimed continuation supports a bounded recovery proposal. |
+| reuse_or_stop | Reuse the actual queue rule and existing acceptance evidence. Stop at a supported disposition; preserve original waiting time and distinguish recovery from performed work. |
+| method_refs | OM.P12 |
+| example_section | OM.G04:contrast-reconcile-handoff |
+
+<a id="OM.G04:diagnostic-check-completion"></a>
+## Check the completion claim
+
+| Field | Content |
+| --- | --- |
+| question_answered | What does the available evidence establish about completion or acceptance of this result? |
+| result_and_use | A comparison of the agreed scope and criteria with matching evidence, so the recipient can use the supported conclusion or resolve the uncovered part. |
+| fit_conditions | The decision depends on what a status, check or acceptance record establishes for the current scope, version and receiving rule. |
+| exclusion_conditions | This route cannot supply an absent professional judgment or grant acceptance authority. A local completion need not establish deployment, availability or business effect. |
+| discriminating_question | Does the evidence cover the claimed result under its current criteria and still-valid conditions? |
+| branch_consequences | Matching sufficient evidence supports the bounded claim. A missing or conflicting basis leaves that part open. A changed dependency reopens only the affected conclusion. |
+| reuse_or_stop | Use sufficient current evidence and stop. Preserve independent completed results; a status alone neither proves acceptance nor proves that the work failed. |
+| method_refs | OM.P02 |
+| example_section | OM.G04:contrast-check-completion |
+
+<a id="OM.G04:diagnostic-assess-waiting"></a>
+## Assess whether waiting follows the arrangement
+
+| Field | Content |
+| --- | --- |
+| question_answered | Does this wait have a supported continuation under the existing arrangement, or is a specific decision now due? |
+| result_and_use | A supported waiting disposition with the responsible queue or role, continuation condition and any decision that must now be prepared. |
+| fit_conditions | The user needs to judge a wait against the actual receiving rule, readiness condition, service obligation or review trigger. |
+| exclusion_conditions | Age or status alone cannot establish lost work, a capacity shortage or a valid wait. A request for technical cause requires the relevant technical evidence. |
+| discriminating_question | Is responsibility established, and is the agreed continuation or review condition still being met? |
+| branch_consequences | Established responsibility and a continuation condition that still holds can justify waiting. Unclear responsibility calls for transfer reconciliation. An unmet trigger calls for its due action; it does not erase established ownership. |
+| reuse_or_stop | Keep a functioning queue and its current evidence. Stop when the waiting disposition answers the question; use P14 only if preparing the due action remains unresolved. |
+| method_refs | OM.P12, OM.P14 |
+| example_section | OM.G04:contrast-assess-waiting |
+
+<a id="OM.G04:contrast-ground-request"></a>
+## Example: an empty description with or without sufficient grounds
+
+**Constructed pair.** Both tickets have an empty description, and the user asks what the designer can take next. In A, a current agreed brief says to replace “Total” with “Total due” in the invoice screen while preserving the amount. In B, that brief is unavailable and the intended meaning is not otherwise established. The decisive difference is available grounding.
+
+For A, reuse the brief and return: “Use the current brief: change the invoice-screen label to ‘Total due’, preserve the amount, and give the requester a screen showing both.” A known editing procedure can suffice. For B, prepare the consequential question: “Which amount should this label describe, and can you identify one screen where the present wording is misleading?” That answer can ground a bounded change or inquiry. P13 can support the clarification; it need not be repeated for A. Neither the blank field nor the missing brief proves that the enterprise never agreed the work.
+
+<a id="OM.G04:contrast-prepare-next-step"></a>
+## Example: the same symptom serving different questions
+
+**Constructed pair.** Both reports describe an export timing out and provide the same authorized trace. A asks why the request fails; B asks which delivery commitment to revise if the needed repair consumes the shared engineer's slot. The changed condition is the requested use of the answer.
+
+For A, inspect the technical source and trace directly, or prepare: “Compare the recorded timeout with the documented limit and the request's elapsed stages; return the first supported discrepancy and remaining rival explanations to the engineer.” For B, return the supported limit and prepared comparison: “The trace alone does not settle which commitment to revise. Compare keeping the current slot with moving the repair into it; identify the displaced work, protection constraints and unresolved effort assumption for the person who can revise the commitment.” P14 can prepare either inquiry when that preparation is needed; the technical cause and commitment change still need their own evidence. The symptom alone does not establish a staffing remedy, and the recommendation does not revise a promise.
+
+<a id="OM.G04:contrast-reconcile-handoff"></a>
+## Example: waiting after a review was sent
+
+**Constructed pair.** Both review records for version 3 say Waiting and name no individual. The same service rule assigns review responsibility when an eligible artifact enters its owned queue. In A, the queue receipt identifies the submitted version. In B, the available evidence establishes only a message containing a link; queue receipt remains unknown. The decisive condition is supported acceptance under that rule.
+
+For A, return: “The service accepted review of version 3 through its queue; individual assignment is not required for this transfer. Reuse that receipt.” For B, prepare: “Check whether version 3 entered the review queue. The message proves sending; receiving responsibility remains unresolved.” P12 can reconcile that fact. If checked evidence instead establishes an unclaimed required review, propose the actual intake route and preserve the original waiting origin. The acceptable continuation depends on that finding; another reminder by itself establishes no recovery, and neither variant establishes available review capacity.
+
+<a id="OM.G04:contrast-check-completion"></a>
+## Example: the same status with different completion evidence
+
+**Constructed pair.** Both records say Done. The agreed result is an accepted pilot export on build 8. A includes a matching acceptance record covering its criteria and pilot audience. B supplies only the status; acceptance evidence has not been obtained. The decisive difference is support for the scoped claim.
+
+For A, return: “The pilot export on build 8 meets the agreed acceptance scope. Reuse the acceptance record; general availability is outside this conclusion.” For B, return: “Done is recorded; pilot acceptance remains unverified. Obtain the acceptance result for build 8 against the agreed pilot criteria.” P02 can qualify the evidence without claiming the export failed or reopening A.
+
+A further controlled change tests reuse. A later edit outside the check's scope and dependencies leaves its basis intact; an edit to the parser on which the check depends reopens that claim. The useful products are respectively “Retain the unaffected check and its dependency basis” and “Recheck the parser-dependent criterion on the changed candidate; retain independently valid checks.” A new version label alone cannot decide between them.
+
+<a id="OM.G04:contrast-assess-waiting"></a>
+## Example: a review condition before and after it becomes due
+
+**Constructed pair.** Both cases are accepted by the same service queue and wait for an environment. The service owner has agreed to review continuation when an environment slot is confirmed. In A, no slot has been confirmed and the agreed service condition still holds. In B, a slot has been confirmed but the review has not occurred. Only the trigger's state changes.
+
+For A, return: “The service owns the queued work. Continue under the existing environment condition; the agreed review becomes due when the slot is confirmed.” For B, prepare: “The slot is confirmed, so the service owner's continuation review is due. Use the confirmation to settle the next operation and its inputs.” P12 can establish the disposition; P14 contributes only if preparing that next operation remains open. B does not become orphaned merely because review is late. Neither conclusion establishes that work started, and another breached obligation would require its own supported response.
 
 <a id="OM.G04:software-search-entry-points"></a>
 ## Software search entry points

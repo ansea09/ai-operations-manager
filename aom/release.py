@@ -27,9 +27,9 @@ FORMAT = 'aom-local-release-v1'
 RESTORE_FORMAT = 'aom-local-restoration-v1'
 MODULES = frozenset({'__init__', '__main__', 'common', 'constraints', 'profiles',
                      'snapshot', 'build', 'library', 'navigation', 'search', 'guidance',
-                     'store', 'admission', 'release', 'server', 'hosting', 'discovery', 'reading'})
+                     'store', 'admission', 'release', 'server', 'hosting', 'discovery', 'reading', 'diagnostic'})
 # Include newer optional helpers without rejecting valid older archives.
-REQUIRED_MODULES = MODULES - {'server', 'search', 'guidance', 'navigation', 'hosting', 'discovery', 'reading'}
+REQUIRED_MODULES = MODULES - {'server', 'search', 'guidance', 'navigation', 'hosting', 'discovery', 'reading', 'diagnostic'}
 MODULE_RESOURCES = {'discovery': ('corpus/en/contracts/search-entry-terms.json',)}
 SCHEMA_PATH = 'app/schemas/application-contract.schema.json'
 LOCK_PATH = 'app/requirements-serving.lock'

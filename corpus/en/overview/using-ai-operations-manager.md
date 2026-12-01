@@ -2,7 +2,7 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.6.0
+version: 0.7.0
 language: en
 updated: 2026-12-01
 author: Anna Lubenchenko
@@ -52,6 +52,17 @@ Read further search or catalogue pages only when needed to find an adequate cand
 For a Project Manager, Delivery Manager or Operations Manager working in IT, read [Software Operations (OM.G09)](software-operations.md) immediately after this guide. Use it also when the question clearly concerns delivering software or running an IT service, even if the person gives no job title. Call `read_section` with publication `AOM.Library`, section `OM.G09` and the same `expected_snapshot` for the complete profile. Start there before a general search or catalogue read. Use the decision in front of the manager to choose the relevant full method.
 
 A title such as “Delivery Manager” occurs in several industries. When the work or the user's stated scope points elsewhere, follow the general route in [OM.G04](compose-patterns-through-receiving-results.md). Use that route for an unspecified domain too. An explicit request for a general or different perspective takes precedence. If this edition lacks OM.G09, disclose the missing profile and continue with the applicable materials available in the edition.
+
+<a id="OM.G05:choose-a-supported-continuation"></a>
+## Resolve the consequential choice
+
+Separate what the user wants you to establish or prepare from what participants have agreed to perform. Inspect available context before asking for more. A long request can contain several questions with different evidence needs; preserve those questions and continue the parts whose grounds are sufficient.
+
+When the choice remains open between grounding a request, preparing a next step, reconciling a transfer, checking completion and assessing a wait, use the [compact routes in G04](compose-patterns-through-receiving-results.md#OM.G04:diagnostic-routes). Call `get_table_of_contents` with `publication: "AOM.Library"`, `route: "OM.G04"` and the current `expected_snapshot`. The directory returns each route's ID, title, question, result and detail request. Copy a returned ID into `route` to obtain its conditions, branch consequences, reuse boundary and requests for its example and available methods. `route` and `unit` are mutually exclusive; the default catalogue remains the material directory.
+
+Compare the relevant conditions with the case evidence. Read the selected method in full and use an example only when it helps distinguish live alternatives. Returned reading requests are options, not an instruction to read or apply every listed method. An existing sufficient result, a known procedure or a technical source can settle the question directly. Other operating questions retain the broader G04 and G09 routes; these five cards are not an exhaustive diagnostic system.
+
+A discriminating question changes the route, a material conclusion or a necessary condition for the next action. Inspect an available authorized source first when it can answer that question. Retain unknown conditions as unknown; exclude a candidate when a required condition is known to fail. Explain conditional alternatives when evidence supports them, and preserve useful independent work. A missing match or missing field does not establish an enterprise defect.
 
 <a id="OM.G05:navigate-the-library-and-its-sections"></a>
 ## Navigate the library and its sections
@@ -111,6 +122,8 @@ For task formulation or method choice, distinguish readiness for inquiry from re
 ## Return the receiving result
 
 State the supported conclusion with the grounds and calculations that matter, the boundary or rival that remains material, and a useful next step or reason to stop. Cite the IDs and versions actually read. Give the trade-off and revision condition when they affect the decision. Do not manufacture owners, probabilities, confirmations, a diagnosis or a fixed answer template to fill gaps.
+
+Deliver the product the user asked you to prepare. If the request is for a comparison, return its supported rows and consequential unknowns; naming a method for someone else to make that comparison is insufficient. If the request is only for a method recommendation, a qualified choice can suffice. Stop when the requested result is supported within its scope. Further reading or clarification should change that result, provide a required contribution or protect a necessary condition.
 
 The server is read-only. This guide does not authorize writes to corporate systems or intervention in operations. Preserve each returned editorial and distribution status.
 

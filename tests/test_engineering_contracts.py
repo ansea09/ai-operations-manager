@@ -102,6 +102,17 @@ class ContractMutationTests(unittest.TestCase):
         errors = checks.check_bundle(self.schema, self.bundle, self.relations)
         self.assertTrue(any('unsupported schema keyword' in e for e in errors), errors)
 
+    def test_diagnostic_choice_and_array_bounds_are_checked(self):
+        arguments = {'publication': 'AOM.Library', 'expected_snapshot': 'snapshot', 'route': 'OM.G04'}
+        request = {'tool': 'get_table_of_contents', 'arguments': arguments}
+        self.assertEqual([], checks.validate(request, self.schema['$defs']['request'], self.schema))
+        arguments['unit'] = 'OM.P13'
+        self.assertTrue(checks.validate(request, self.schema['$defs']['request'], self.schema))
+        arrays = {'type': 'array', 'minItems': 1, 'maxItems': 2, 'uniqueItems': True, 'items': {'type': 'string'}}
+        self.assertEqual([], checks.validate(['A', 'B'], arrays, arrays))
+        for value in ([], ['A', 'A'], ['A', 'B', 'C']):
+            self.assertTrue(checks.validate(value, arrays, arrays))
+
 
 if __name__ == '__main__':
     unittest.main()

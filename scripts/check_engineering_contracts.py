@@ -15,7 +15,8 @@ import sys
 
 SUPPORTED = {'$schema', '$id', 'title', 'description', '$defs', '$ref', 'type',
              'properties', 'required', 'additionalProperties', 'items',
-             'enum', 'const', 'oneOf', 'anyOf', 'minimum', 'minLength', 'pattern'}
+             'enum', 'const', 'oneOf', 'anyOf', 'not', 'minimum', 'minLength', 'pattern',
+             'minItems', 'maxItems', 'uniqueItems'}
 TOOLS = {'get_corpus_status', 'list_publications', 'get_table_of_contents',
          'search', 'read_pattern', 'read_section', 'backlinks'}
 KINDS = {'model', 'pattern', 'guide', 'tradeoff', 'case'}
@@ -33,6 +34,8 @@ def schema_support(schema, path='$'):
             errors.extend(schema_support(child, f'{path}/{key}/{name}'))
     if 'items' in schema:
         errors.extend(schema_support(schema['items'], f'{path}/items'))
+    if 'not' in schema:
+        errors.extend(schema_support(schema['not'], f'{path}/not'))
     for key in ('oneOf', 'anyOf'):
         for n, child in enumerate(schema.get(key, [])):
             errors.extend(schema_support(child, f'{path}/{key}/{n}'))
@@ -55,6 +58,8 @@ def validate(value, schema, root, path='$'):
             return [f'{path}: missing reference {ref}']
         return validate(value, target, root, path)
     errors = []
+    if 'not' in schema and not validate(value, schema['not'], root, path):
+        errors.append(f'{path}: forbidden schema matched')
     for key in ('oneOf', 'anyOf'):
         if key in schema:
             matches = sum(not validate(value, child, root, path) for child in schema[key])
@@ -80,9 +85,15 @@ def validate(value, schema, root, path='$'):
         for key, item in value.items():
             if key in properties:
                 errors.extend(validate(item, properties[key], root, f'{path}/{key}'))
-    if type(value) is list and 'items' in schema:
-        for n, item in enumerate(value):
-            errors.extend(validate(item, schema['items'], root, f'{path}/{n}'))
+    if type(value) is list:
+        if len(value) < schema.get('minItems', 0) or len(value) > schema.get('maxItems', len(value)):
+            errors.append(f'{path}: array length outside bounds')
+        if schema.get('uniqueItems') and any(same_json(item, other)
+                for n, item in enumerate(value) for other in value[:n]):
+            errors.append(f'{path}: duplicate array item')
+        if 'items' in schema:
+            for n, item in enumerate(value):
+                errors.extend(validate(item, schema['items'], root, f'{path}/{n}'))
     if type(value) is str:
         if len(value) < schema.get('minLength', 0):
             errors.append(f'{path}: string too short')

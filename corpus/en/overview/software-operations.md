@@ -2,7 +2,7 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.3.1
+version: 0.3.2
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -91,6 +91,8 @@ Once the recipient can act on the agreed scope, hand over the example and the ev
 ## Choose the method by the decision due now
 
 Read the selected material in full. Several rows may describe the same ticket. Choose the one whose result someone needs next, and carry any established evidence forward.
+
+If the unresolved choice concerns the request's grounds, next action, receiving responsibility, completion evidence or waiting disposition, compare the [five compact routes in G04](compose-patterns-through-receiving-results.md#OM.G04:diagnostic-routes). Through MCP, request `get_table_of_contents(publication="AOM.Library", route="OM.G04", expected_snapshot=<current snapshot>)`, then inspect the relevant returned route. Use its decisive condition to choose the contribution needed now. Reuse an adequate agreement, accepted queue or completed check; a status or empty field alone cannot select the remedy. Continue directly when a sufficient result or known procedure settles the question. The decisions below remain available for the wider software operating scope.
 
 | What the manager needs to decide | What to check and what to return |
 | --- | --- |

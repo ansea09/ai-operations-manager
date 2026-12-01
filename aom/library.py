@@ -30,6 +30,7 @@ from .discovery import recovery_needed, search_recovery, profile_filter_context
 from .store import active_snapshot, cursor_secret
 from .navigation import (parse_sections, select_text, source_range, citation,
                          source_locator, matching_section, external_url, prose_start)
+from .diagnostic import INDEX_RULES, ROUTE_SCHEMA, TEXT_FIELDS, search_text, validate_routes, summary as route_summary
 
 
 TOOLS = {"get_corpus_status", "list_publications", "get_table_of_contents",
@@ -45,7 +46,7 @@ CURSOR_RULES_VERSION = "aom-read-order-and-cursor-v5"
 PARAMETERS = {
     "get_corpus_status": (set(), set()),
     "list_publications": ({"cursor", "limit", "expected_snapshot"}, set()),
-    "get_table_of_contents": ({"publication", "expected_snapshot", "unit"},
+    "get_table_of_contents": ({"publication", "expected_snapshot", "unit", "route"},
                               {"publication", "expected_snapshot"}),
     "search": ({"query", "kind", "topic", "limit", "cursor", "expected_snapshot", "detail_level"},
                {"query"}),
@@ -71,6 +72,8 @@ def _check_request(request):
     allowed, required = PARAMETERS[tool]
     if set(args) - allowed or not required <= set(args):
         _invalid()
+    if tool == 'get_table_of_contents' and 'unit' in args and 'route' in args:
+        _invalid('Choose either a material unit or a diagnostic route, not both.')
     for name, value in args.items():
         if name in {"offset", "limit"}:
             if type(value) is not int or value < (0 if name == "offset" else 1):
@@ -79,7 +82,7 @@ def _check_request(request):
                 _invalid("Requested limit exceeds the documented application bound.")
         elif type(value) is not str or not value:
             _invalid()
-        elif name in {"section", "through"}:
+        elif name in {"section", "through", "route"}:
             if SECTION_IDENTIFIER.fullmatch(value) is None:
                 _invalid("Invalid section identifier.")
         elif name in {"id", "unit", "pattern_id", "publication"}:
@@ -382,6 +385,55 @@ class Library:
             'citation': self._citation(unit, handle, snapshot, section=section['id'],
                                       span=source_range(text, section['start'], section['end']))}
 
+    def _routes(self, directory, guide, handle):
+        text = self._text(directory, guide)
+        if handle.manifest['content_identity']['index_rules_version'] != INDEX_RULES:
+            return text, []
+        return text, validate_routes(text, guide, handle.units, handle.unavailable)
+
+    def _route_view(self, directory, handle, publication, selected, snapshot):
+        guide = handle.units.get(selected.split(':', 1)[0])
+        if guide is None or guide['publication'] != publication or guide['kind'] != 'guide':
+            raise AOMError('not_found', 'Diagnostic guide not found in this publication.')
+        text, routes = self._routes(directory, guide, handle)
+        if not routes:
+            raise AOMError('unavailable', 'This edition has no diagnostic route view for the selected guide. Read the available guide or use the material catalogue.')
+        base = {'publication': publication, 'route_schema': ROUTE_SCHEMA,
+                'source': source_locator(guide, snapshot, origin=self.public_origin)}
+        if selected == guide['id']:
+            return base | {'detail_level': 'compact',
+                           'routes': [route_summary(route, publication, snapshot) for route in routes]}
+        route = next((route for route in routes if route['id'] == selected), None)
+        if route is None:
+            raise AOMError('not_found', 'Diagnostic route not found.')
+        methods = []
+        for uid in route['method_refs']:
+            target = handle.units.get(uid)
+            if target is None:
+                methods.append({'id': uid, 'availability': 'unavailable'})
+                continue
+            metadata = handle.entries[uid]['metadata']
+            arguments = {'expected_snapshot': snapshot}
+            if target['kind'] == 'pattern':
+                arguments['pattern_id'] = uid
+                tool = 'read_pattern'
+            else:
+                arguments.update(publication=publication, section=uid)
+                tool = 'read_section'
+            methods.append({'id': uid, 'availability': 'available',
+                            'intended_use': metadata['intended_use'],
+                            'applicability': metadata['applicability'],
+                            'read_request': {'tool': tool, 'arguments': arguments}})
+        detail = {key: route[key] for key in ('id', 'title', *TEXT_FIELDS, 'method_refs')}
+        detail.update(method_basis=methods,
+                      citation=self._citation(guide, handle, snapshot, section=selected,
+                          span=source_range(text, route['start'], route['end'])),
+                      read_request={'tool': 'read_section', 'arguments': {
+                          'publication': publication, 'section': selected, 'expected_snapshot': snapshot}},
+                      example_request={'tool': 'read_section', 'arguments': {
+                          'publication': publication, 'section': route['example_section'], 'expected_snapshot': snapshot}})
+        return base | {'detail_level': 'full', 'route': detail}
+
     def _dispatch(self, tool, args, snapshot, directory, handle, position):
         manifest, units, publications = handle.manifest, handle.units, handle.publications
         if tool == "get_corpus_status":
@@ -406,6 +458,8 @@ class Library:
         catalogue = self._catalogue(directory, handle, snapshot)
         if tool == "get_table_of_contents":
             publication = args['publication']
+            if 'route' in args:
+                return self._route_view(directory, handle, publication, args['route'], snapshot)
             if 'unit' in args:
                 uid = args['unit']
                 unit = units.get(uid)
@@ -415,10 +469,18 @@ class Library:
                 if unit['publication'] != publication:
                     raise AOMError('not_found', 'Unit not found in the publication.')
                 text = self._text(directory, unit)
-                return {'publication': publication, 'detail_level': 'full',
+                result = {'publication': publication, 'detail_level': 'full',
                         'unit': self._card(unit, handle, snapshot, catalogue),
                         'sections': [self._section_entry(section, text, unit, handle, snapshot)
                                      for section in parse_sections(text, uid)]}
+                guide = units.get('OM.G04')
+                if guide and guide['publication'] == publication:
+                    _, routes = self._routes(directory, guide, handle)
+                    related = [route_summary(route, publication, snapshot) for route in routes
+                               if uid == guide['id'] or uid in route['method_refs']]
+                    if related:
+                        result['diagnostic_routes'] = related
+                return result
             cards = [self._summary_card(unit, handle)
                      for unit in sorted(units.values(), key=lambda unit: unit['id']) if unit['publication'] == publication]
             topics, kinds = {}, {}
@@ -541,7 +603,8 @@ class Library:
         for uid in ids[:limit]:
             unit = units[uid]
             text = self._text(directory, unit)
-            snippet = make_snippet(text, [] if query in units else terms)
+            indexed = search_text(text, uid, handle.manifest['content_identity']['index_rules_version'])
+            snippet = make_snippet(indexed, [] if query in units else terms)
             result = {"id": uid, "kind": unit["kind"], "title": unit["title"],
                       "snippet": snippet, "citation": self._citation(unit, handle, snapshot),
                       'unit': (self._card(unit, handle, snapshot, catalogue)
