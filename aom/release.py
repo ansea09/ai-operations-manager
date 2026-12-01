@@ -27,10 +27,11 @@ FORMAT = 'aom-local-release-v1'
 RESTORE_FORMAT = 'aom-local-restoration-v1'
 MODULES = frozenset({'__init__', '__main__', 'common', 'constraints', 'profiles',
                      'snapshot', 'build', 'library', 'navigation', 'search', 'guidance', 'editorial',
-                     'store', 'admission', 'release_policy', 'release', 'server', 'hosting', 'discovery', 'reading', 'diagnostic'})
+                     'store', 'admission', 'release_policy', 'release', 'server', 'hosting', 'discovery', 'reading', 'diagnostic', 'web'})
 # Include newer optional helpers without rejecting valid older archives.
-REQUIRED_MODULES = MODULES - {'release_policy', 'server', 'search', 'guidance', 'editorial', 'navigation', 'hosting', 'discovery', 'reading', 'diagnostic'}
-MODULE_RESOURCES = {'discovery': ('corpus/en/contracts/search-entry-terms.json',)}
+REQUIRED_MODULES = MODULES - {'release_policy', 'server', 'search', 'guidance', 'editorial', 'navigation', 'hosting', 'discovery', 'reading', 'diagnostic', 'web'}
+MODULE_RESOURCES = {'discovery': ('corpus/en/contracts/search-entry-terms.json',),
+                    'web': ('aom/assets/library.css', 'aom/assets/mark.svg', 'aom/assets/connect.js')}
 SCHEMA_PATH = 'app/schemas/application-contract.schema.json'
 LOCK_PATH = 'app/requirements-serving.lock'
 DEFAULT_CONFIGURATION = {'host': '127.0.0.1', 'port': 8080,

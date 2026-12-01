@@ -111,9 +111,12 @@ class ReadingView:
                         found.add(target[0]['id'])
         return found
 
-    def render(self, text):
+    def render(self, text, *, page_heading=None):
         parser = _parser()
         tokens = parser.parse(_prose(text, self.card['id']))
+        if (page_heading is not None and len(tokens) >= 3 and tokens[0].type == 'heading_open'
+                and tokens[1].content == page_heading and tokens[2].type == 'heading_close'):
+            tokens = tokens[3:]
         links, seen = [], set()
         for token in tokens:
             if not token.children:

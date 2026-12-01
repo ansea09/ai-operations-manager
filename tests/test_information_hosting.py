@@ -135,6 +135,32 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                             self.assertTrue(any(urlsplit(link).path == '/unit/OM.G04:' + next_section
                                                 for link in read.links))
 
+    async def test_library_chrome_and_filter_only_search_use_the_active_edition(self):
+        async with self.web() as web:
+            home = await web.get('/')
+            self.assertIn('href="/assets/library.css"', home.text)
+            self.assertEqual('no-referrer', home.headers['referrer-policy'])
+            css = await web.get('/assets/library.css')
+            self.assertIn('#043f61', css.text)
+            self.assertIn('no-cache', css.headers['cache-control'])
+            cached = await web.get('/assets/library.css', headers={'If-None-Match': css.headers['etag']})
+            self.assertEqual(304, cached.status_code)
+            self.assertEqual(404, (await web.get('/assets/unknown')).status_code)
+            for path in ('/catalogue', '/search'):
+                redirect = await web.get(path, params={'kind': 'guide', 'topic': 'flow-capacity'})
+                target = urlsplit(redirect.headers['location'])
+                self.assertEqual('/publication/AOM.Library', target.path)
+                self.assertEqual({'snapshot': [self.snapshot], 'kind': ['guide'], 'topic': ['flow-capacity']},
+                                 parse_qs(target.query))
+                self.assertIn('OM.G04', self.html(await web.get(redirect.headers['location'])).card_ids)
+            read = await web.get('/unit/OM.G04:start-observation', params=self.params())
+            self.assertIn('<h1>Describe what is happening</h1>', read.text)
+            self.assertNotIn('<h2>Describe what is happening</h2>', read.text)
+            self.assertNotIn('script-src', read.headers['content-security-policy'])
+            connect = await web.get('/connect')
+            self.assertIn('id="server-address" readonly', connect.text)
+            self.assertIn('src="/assets/connect.js"', connect.text)
+
     async def test_catalogue_type_and_topic_are_independent_filters(self):
         async with self.web() as web:
             requests = self.html(await web.get('/publication/AOM.Library', params=self.params(topic='work-requests')))
