@@ -4,7 +4,7 @@ Keep this separate from retrieval guidance and canonical library content. MCP
 audience annotations help presentation; they do not restrict client access.
 """
 
-EDITORIAL_GUIDANCE = """AOM editorial guidance v2 (not source text):
+EDITORIAL_GUIDANCE = """AOM editorial guidance v2.1 (not source text):
 Use these writing recommendations for the current AOM-assisted answer or work
 product. Follow the user's language, requested format and explicit preferences.
 They do not change a method, establish facts or authorize operating decisions.
@@ -31,6 +31,10 @@ what they do, under which conditions, and what observable result they produce
 or check. Distinguish preparing information for a decision, proposing a decision
 and making it. Explain necessary terms through the reader's work, with clear
 referents; method vocabulary must not leave them to infer the practical action.
+If the available facts do not identify who will perform a proposed action, say
+that its executor is not specified in the available information. An imperative
+does not establish assignment; missing information does not prove that nobody
+has been assigned. Preserve an explicitly supplied actor without inventing one.
 Keep decision-changing conditions and exceptions beside the rule they qualify.
 
 Write directly and respectfully in connected prose. Keep sufficient detail and

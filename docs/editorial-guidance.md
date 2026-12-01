@@ -52,6 +52,8 @@ template or a report of the assistant's editing process to the user's output.
    its result can be checked. Keep an exception next to the rule it changes. When
    an actor, condition or acceptance check is unknown, expose the gap instead of
    silently assigning a responsibility or creating a new obligation.
+   If available information does not identify an executor, say so explicitly;
+   this does not establish that nobody has been assigned in the actual process.
 3. Add an example where it resolves a specific ambiguity. Show the condition,
    action and reason. A real case needs a source and the circumstances that bound
    its meaning, including the observation date when relevant. Label a constructed
