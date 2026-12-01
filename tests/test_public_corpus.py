@@ -1,4 +1,4 @@
-"""Published library texts: delivery checks, not agent or practitioner evaluation."""
+"""Check the delivery of published library texts."""
 from __future__ import annotations
 
 import importlib.util
