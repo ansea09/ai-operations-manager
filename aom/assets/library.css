@@ -117,6 +117,22 @@ main { overflow-wrap: anywhere; padding-block: 2rem; }
 .foot-row > a { margin-inline-start: auto; }
 .foot-row code { overflow-wrap: anywhere; }
 .footer-search { margin-top: .6rem; }
+.publisher { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 2.5rem; padding-block: clamp(1.8rem,4vw,3.25rem) 1.5rem; color: var(--ink); }
+.publisher p { margin: .45rem 0; }
+.publisher .kicker { color: var(--slate); }
+.publisher-name { font: 600 clamp(2.1rem,4.35vw,3.15rem)/1.12 var(--serif); letter-spacing: -.045em; }
+.publisher-name a { color: var(--navy); text-decoration: none; }
+.publisher-name a:hover, .publisher-name a:focus-visible { text-decoration: underline; text-decoration-thickness: .06em; }
+.publisher-domain { display: inline-block; margin-top: .65rem; font-weight: 600; }
+.publisher-links { border-inline-start: 1px solid var(--rule); padding-inline-start: clamp(1.5rem,3vw,2.6rem); }
+.publisher-links nav { display: grid; justify-items: start; gap: .2rem; }
+.publisher-links nav a { padding-block: .15rem; font-weight: 500; }
+.publisher-links p { font-size: .9rem; margin: .8rem 0 0; }
+.publisher-edition { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .15rem 1rem; border-top: 1px solid var(--rule); padding-block: .75rem; color: var(--slate); font-size: .86rem; }
+.publisher-edition p, .publisher-edition details { margin: 0; }
+.publisher-edition details { min-width: 0; }
+.publisher-edition time { font-variant-numeric: tabular-nums; }
+.info-page { max-width: 70ch; }
 .breadcrumb, .local-nav a, summary { font-size: .875rem; }
 .breadcrumb { margin: 0 0 1.25rem; color: var(--slate); }
 .reader { display: grid; grid-template-columns: minmax(10rem,.28fr) minmax(0,1fr); gap: clamp(1.5rem,3vw,3rem); align-items: start; }
@@ -165,6 +181,8 @@ code { overflow-wrap: anywhere; }
   .facets label { display: flex; align-items: center; justify-content: space-between; gap: .4rem; width: 100%; }
   .facets select { max-width: 64%; }
   .copy-row { flex-wrap: wrap; } .copy-row input { flex-basis: 100%; }
+  .publisher { grid-template-columns: 1fr; gap: 1rem; }
+  .publisher-links { border-inline-start: 0; border-top: 1px solid var(--rule); padding: 1rem 0 0; }
 }
 @media (pointer: coarse) {
   :is(.facets select,.top-nav a,.actions a,button,summary) { min-height: 2.75rem; }

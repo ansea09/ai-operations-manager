@@ -1,5 +1,6 @@
 """Shared presentation for the human library and the MCP server identity."""
 from base64 import b64encode
+from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
 
@@ -7,6 +8,8 @@ from pathlib import Path
 ASSETS = Path(__file__).with_name('assets')
 MARK = '/assets/mark.svg'
 CATALOG = '/.well-known/ai-catalog.json'
+SOURCE_REPO = 'https://github.com/ansea09/ai-operations-manager'
+LICENSING = SOURCE_REPO + '/blob/main/LICENSING.md'
 MARK_IMAGE = '<span class="brand-mark" aria-hidden="true"></span>'
 BOOK = (
     '<div class="book-art" aria-hidden="true"><div class="paper-grid"></div>'
@@ -31,7 +34,71 @@ def search_box(query='', *, fields='', hidden=''):
     )
 
 
-def layout(title, content, snapshot, *, public, section='', catalogue='/catalogue', search=None, version=''):
+def edition_summary(data):
+    if not data:
+        return 'Edition details are temporarily unavailable.'
+    count = data['completeness']['available_units']
+    parts = []
+    try:
+        built = datetime.fromisoformat(data['built_at'])
+        if built.tzinfo is not None:
+            utc = built.astimezone(timezone.utc)
+            parts.append(f'Snapshot created <time datetime="{utc.isoformat()}">{utc:%Y-%m-%d %H:%M:%S} UTC</time>')
+    except (ValueError, TypeError):
+        pass
+    parts.append(f'{count} material' + ('' if count == 1 else 's'))
+    return ' · '.join(parts)
+
+
+def publisher_footer(edition, edition_data):
+    return (
+        '<div class="publisher"><div class="publisher-byline"><p class="kicker">Author and maintainer</p>'
+        '<p class="publisher-name"><a rel="author" href="/about#author">Anna Lubenchenko</a></p>'
+        '<a class="publisher-domain" href="/">operationsmanagement.tools</a>'
+        '<p>Public methods library for people and AI agents.</p></div>'
+        '<div class="publisher-links"><nav aria-label="Library information">'
+        '<a href="/about">About, provenance &amp; feedback</a><a href="/privacy">Privacy policy</a>'
+        '<a href="/editions">Source editions &amp; update status</a></nav>'
+        f'<p>GitHub repository<br><a href="{SOURCE_REPO}">github.com/ansea09/ai-operations-manager</a></p>'
+        f'<p><a href="{LICENSING}">Source licences</a> · Original library texts use CC BY 4.0. Project code uses MIT. '
+        'Third-party material retains its own terms.</p></div></div>'
+        '<div class="publisher-edition"><p>' + edition_summary(edition_data) + '</p>' + edition + '</div>'
+    )
+
+
+def about_library():
+    return (
+        '<article class="info-page"><h1>About, provenance &amp; feedback</h1>'
+        '<h2 id="author">Anna Lubenchenko</h2><p>Anna Lubenchenko writes and maintains AI Operations Manager. '
+        'This English-language library gives people and their AI assistants access to the same operations methods.</p>'
+        '<h2>Sources and attribution</h2><p>Each material has an ID, an edition and a complete source text. '
+        'Its reading page includes its sources and a copy of the exact Markdown. '
+        f'The <a href="{SOURCE_REPO}/blob/main/corpus/bibliography.md">bibliography</a> identifies works used in the library. '
+        f'The <a href="{LICENSING}">source licences</a> explain how to credit and reuse the material.</p>'
+        '<h2 id="feedback">Feedback</h2><p>For a public question or correction, '
+        f'<a href="{SOURCE_REPO}/issues">open a GitHub issue</a>. Include the page URL or material ID, '
+        'the edition if known, and the change you are suggesting. Keep private details out of public issues.</p></article>'
+    )
+
+
+def edition_page(status):
+    data = status['data']
+    revisions = ''.join('<li>' + escape(row['source']) + ' · <code>' + escape(row['revision']) +
+                        '</code><br>Upstream freshness is ' + escape(row['freshness']) + '.</li>'
+                        for row in data['source_revisions'])
+    return (
+        '<article class="info-page"><h1>Source editions &amp; update status</h1>'
+        '<p>The website and the MCP server serve the same snapshot.</p>'
+        '<h2>Served edition</h2><p>' + edition_summary(data) + '</p><dl>'
+        '<dt>Snapshot ID</dt><dd><code>' + escape(status['snapshot']) + '</code></dd>'
+        '<dt>Server version</dt><dd>' + escape(data['server_version']) + '</dd></dl>'
+        '<h2>Source revisions</h2><ul>' + revisions + '</ul>'
+        '<p><a href="/status">Machine-readable status</a></p></article>'
+    )
+
+
+def layout(title, content, snapshot, *, public, section='', catalogue='/catalogue', search=None, version='',
+           official=False, edition_data=None):
     def nav_link(url, label, key):
         active = ' aria-current="page"' if key == section else ''
         return f'<a href="{escape(url, quote=True)}"{active}>{label}</a>'
@@ -49,6 +116,8 @@ def layout(title, content, snapshot, *, public, section='', catalogue='/catalogu
         label = ('Library edition ' + version) if version else ('Edition ' + snapshot[:12])
         edition = ('<details class="edition"><summary>' + escape(label) + '</summary>'
                    '<code>' + escape(snapshot) + '</code></details>')
+    footer = (publisher_footer(edition, edition_data) if official else
+              '<div class="foot-row"><span>' + discovery + '</span>' + edition + '<a href="/privacy">Privacy</a></div>')
     script = '<script src="/assets/connect.js" defer></script>' if section == 'connect' else ''
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
@@ -60,6 +129,5 @@ def layout(title, content, snapshot, *, public, section='', catalogue='/catalogu
         '<a class="wordmark" href="/">' + MARK_IMAGE + 'AI Operations Manager</a>'
         '<nav class="top-nav" aria-label="Main navigation">' + navigation + '</nav></div></header>'
         '<main class="wrap" id="main">' + content + '</main><footer class="site-foot"><div class="wrap">'
-        + search_tools + '<div class="foot-row"><span>' + discovery + '</span>' + edition +
-        '<a href="/privacy">Privacy</a></div></div></footer></body></html>'
+        + search_tools + footer + '</div></footer></body></html>'
     )
