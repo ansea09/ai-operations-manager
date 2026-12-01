@@ -183,8 +183,9 @@ def create_app(store, *, public=None, ready_snapshot=None):
     from starlette.applications import Starlette
     from starlette.datastructures import Headers, MutableHeaders
     from starlette.requests import Request
-    from starlette.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
+    from starlette.responses import HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
     from starlette.routing import Route
+    from starlette.staticfiles import StaticFiles
     from starlette.middleware.trustedhost import TrustedHostMiddleware
     import anyio
     from .snapshot import PUBLIC_SCOPE
@@ -227,7 +228,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
     def page(title, content, snapshot='unavailable', status=200, *, search_form=None,
              section='', catalogue='/catalogue', version=''):
         body = layout(title, content, snapshot, public=public is not None, section=section,
-                          catalogue=catalogue, search=search_form, version=version)
+                      catalogue=catalogue, search=search_form, version=version)
         policy = ("default-src 'none'; style-src 'self'; img-src 'self'; "
                   "font-src https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
         if section == 'connect':
@@ -238,14 +239,17 @@ def create_app(store, *, public=None, ready_snapshot=None):
             headers['X-AOM-Snapshot'] = snapshot
         return HTMLResponse(body, status_code=status, headers=headers)
 
+    static_assets = StaticFiles(directory=ASSETS)
+
     async def asset(request):
         name = request.path_params['name']
-        media = {'library.css': 'text/css', 'mark.svg': 'image/svg+xml', 'connect.js': 'text/javascript'}
-        if name not in media:
+        if name not in {'library.css', 'mark.svg', 'connect.js'}:
             return Response(status_code=404)
-        return FileResponse(ASSETS / name, media_type=media[name], headers={
-            'Cache-Control': 'public, max-age=3600', 'X-Content-Type-Options': 'nosniff',
+        response = await static_assets.get_response(name, request.scope)
+        response.headers.update({
+            'Cache-Control': 'public, no-cache', 'X-Content-Type-Options': 'nosniff',
             'Referrer-Policy': 'no-referrer', 'Content-Security-Policy': "default-src 'none'"})
+        return response
 
     async def invoke(tool, args):
         return await anyio.to_thread.run_sync(library.call, {'tool': tool, 'arguments': args})

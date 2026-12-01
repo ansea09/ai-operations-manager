@@ -142,6 +142,9 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('no-referrer', home.headers['referrer-policy'])
             css = await web.get('/assets/library.css')
             self.assertIn('#043f61', css.text)
+            self.assertIn('no-cache', css.headers['cache-control'])
+            cached = await web.get('/assets/library.css', headers={'If-None-Match': css.headers['etag']})
+            self.assertEqual(304, cached.status_code)
             self.assertEqual(404, (await web.get('/assets/unknown')).status_code)
             for path in ('/catalogue', '/search'):
                 redirect = await web.get(path, params={'kind': 'guide', 'topic': 'flow-capacity'})
