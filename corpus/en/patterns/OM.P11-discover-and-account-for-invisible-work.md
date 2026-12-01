@@ -2,9 +2,9 @@
 id: OM.P11
 kind: pattern
 title: Discover and Account for Invisible Work
-version: 0.3.5
+version: 0.3.6
 language: en
-updated: 2026-11-30
+updated: 2026-12-01
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -20,7 +20,7 @@ applicability:
   - The practitioner can inspect relevant work evidence and clarify its meaning with participants.
 source_refs:
   - id: AOM-OPS-GUIDES-2026-11-26
-    description: Authored extension from selectively reviewed operating guides and library sources; public sources and contribution limits are identified in the bibliography.
+    description: The bibliography identifies the guide sections and other sources used in this AOM extension.
   - id: AOM-R1R4-2026-11-26
     description: Internal authored extension from discussion material; examples are constructed.
   - id: FPF-OPS-15-1-6888fbea
@@ -49,8 +49,6 @@ relations:
 ---
 
 # OM.P11 — Discover and Account for Invisible Work
-
-This is an authored method for AI Operations Manager. Its procedures and constructed examples have received editorial review. It is available as a public source text.
 
 <a id="OM.P11:use"></a>
 ## Use this when
@@ -147,9 +145,9 @@ Reopen when the work mix, estimate boundary, resource arrangement or tool-suppor
 
 The evaluation specification includes P11-A through P11-D: necessary tooling, work already included, necessary but unstarted work, and an activity trace insufficient to establish effort. Check that each case changes the conclusion as its conditions change.
 
-The event/record, shared-occurrence and observation-boundary distinctions reuse OPS.15.1 by Anatoly Levenchuk, FPF Library, read through MCP FPF Tools at snapshot `20261119T202929Z-3964e08513d7fa2d`, source commit `6888fbeafda36109c23755ae3bf8869c82d9cfc0`. The discovery and reconciliation procedure is an AI Operations Manager design proposal developed from the user's requirement. It is not a quotation of OPS or an observed enterprise intervention. Source licensing is recorded in the [pinned FPF licensing notice](https://github.com/ailev/FPF/blob/6888fbeafda36109c23755ae3bf8869c82d9cfc0/LICENSING.md).
+The event/record, shared-occurrence and observation-boundary distinctions reuse OPS.15.1 by Anatoly Levenchuk, FPF Library, read through MCP FPF Tools at snapshot `20261119T202929Z-3964e08513d7fa2d`, source commit `6888fbeafda36109c23755ae3bf8869c82d9cfc0`. Anna Lubenchenko wrote the discovery and reconciliation procedure for AI Operations Manager. Source licensing is recorded in the [pinned FPF licensing notice](https://github.com/ailev/FPF/blob/6888fbeafda36109c23755ae3bf8869c82d9cfc0/LICENSING.md).
 
-Version 0.2.0 adds the bounded R1–R4 application above and links to the new methods. The earlier source edition remains its historical basis; this extension does not requalify that source.
+Version 0.2.0 adds the bounded R1–R4 application above and links to the new methods. The extension draws on the earlier source edition cited above.
 
 <a id="OM.P11:attribution"></a>
 ## Attribution and source scope

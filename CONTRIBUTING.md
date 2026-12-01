@@ -4,6 +4,8 @@ This library is maintained by Anna Lubenchenko. A useful contribution makes a me
 
 ## Prepare a change
 
+Omit validation-status labels for materials and methods from everything a reader or an MCP client receives. This applies to claims that a method has been validated as well as notices that validation is partial, pending or absent. Before submitting a change, check the material itself, public metadata, catalogue entries, search snippets, website copy and MCP responses, including instructions supplied to assistants. Where a user needs to decide whether a method fits, describe its conditions of use and limits directly.
+
 Describe the problem, the changed behavior or explanation, and how you checked it. For a corpus change, identify the affected unit, the conditions under which the rule applies, and its source or reasoning. Identify constructed examples. When reporting an application, describe the situation, what was done, what was observed and the evidence supporting the conclusion. Record the release status separately. Update the bibliography and source references when the change uses another work.
 
 Include only material you have the right to contribute. Exclude confidential or identifiable client information, private messages, recordings, transcripts, source-book copies and other people's unpublished material. A real situation does not become a public example merely by removing its company name. If rights or confidentiality are uncertain, discuss the issue without attaching the restricted material.
