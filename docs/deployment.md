@@ -1,29 +1,30 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Deploying the public reading service
 
-This guide prepares one public instance of the English operations library: a website, connection instructions and a read-only MCP endpoint. Render is the selected hosting route. The VPS examples remain a portability fallback for an operator who later chooses to maintain Linux. Oregon, the smallest paid instance and a 1 GB disk are selected. Confirm the actual charge and operating owner before provisioning; creating the service and accepting the live deployment are separate steps. The repository contains deployable configuration; inspect the [launch record](launch-readiness.md) for checks actually performed on the hosted service. Configuration alone does not prove that a new revision or client has been tested.
-
-Use one application process and one persistent store. The corpus contains 34 published texts and eight planned, unavailable texts. The [license scope](../LICENSING.md) and [third-party notices](../THIRD_PARTY_NOTICES.md) remain applicable when serving the texts.
+The Render web service serves the English corpus from a snapshot built with each release. A new instance verifies its edition, serving decisions and reading path before receiving traffic. The service keeps its Oregon Starter plan and both existing public addresses. Operators migrating a disk-backed installation should follow the [cutover procedure](render-cutover.md) before applying the Blueprint.
 
 ## Selected route and operating owner
 
 | Option | Suitable operating arrangement | Prepared files |
 | --- | --- | --- |
-| Paid Render service — selected | Managed runtime without assigning a Linux administrator. Someone must still own cost, deployments, the persistent store, incidents and privacy settings. | [render.yaml](../render.yaml) |
+| Paid Render service — selected | Managed runtime without assigning a Linux administrator. Someone must still own cost, deployments, publication decisions, release backups, incidents and privacy settings. | [render.yaml](../render.yaml) |
 | Linux VPS with Caddy and systemd — fallback | A named operator will maintain the OS, Python, TLS proxy, firewall, storage, backups and updates. This gives direct control over those settings. | [Caddyfile](../deploy/Caddyfile.example), [systemd unit](../deploy/aom.service.example), [environment file](../deploy/public.env.example) |
 
-The Render configuration selects Oregon, one smallest paid instance and a 1 GB disk. The VPS files document a possible later move, not a second service to create. Review the actual recurring price and responsible operator before provisioning. The existing service keeps its assigned Render address and adds `operationsmanagement.tools`; the example host `aom.example.org` used elsewhere is a placeholder.
+The Render configuration uses one paid instance. Each release includes its search index. The VPS files describe the persistent-store installation. The existing Render service also owns the custom domain `operationsmanagement.tools`.
 
 ## Runtime contract
 
-Both templates run `python -B scripts/start_public.py` from the repository root with Python **3.13.5** and `requirements-serving.lock`. The bootstrap builds the bundled `selections/public.json`. For an empty store it activates that snapshot. If the same snapshot is active, startup checks its current permission to serve. Promoting a different bundled snapshot also requires permission to activate and `AOM_EXPECTED_CURRENT` equal to the observed active hash; a stale expectation fails. A `withdrawn_from_discovery` disposition still permits direct reads and activation while hiding discovery. Startup does not change a disposition to make a deployment pass.
+Both templates use Python 3.13.5 and the locked serving dependencies. Render runs the release builder at build time and supplies the resulting directory to the startup script. The VPS template builds and activates the selection in its persistent store. In that mode promotion of a different snapshot requires the observed predecessor in `AOM_EXPECTED_CURRENT`. A withdrawal from discovery permits exact reads while disabling search.
 
 | Variable | Meaning |
 | --- | --- |
 | `AOM_PUBLIC_ORIGIN` | Required exact HTTPS origin; no path, query or wildcard. The Render Blueprint sets `https://operationsmanagement.tools`. For another instance, supply its own origin. |
 | `AOM_ADDITIONAL_ORIGINS` | Optional comma-separated exact HTTPS aliases. The Render Blueprint sets `https://www.operationsmanagement.tools`, including the redirect host in provider health checks. Empty list entries are rejected. |
 | `AOM_RENDER_ORIGIN` | Optional single exact HTTPS alias. The Blueprint derives it from the same service's `RENDER_EXTERNAL_URL`, preserving automatic discovery of the assigned Render address. It uses the same validation as other origins; there is no wildcard exception. At most eight distinct origins across all three variables. |
-| `AOM_STORE` | Required absolute persistent path outside the source checkout. |
+| `AOM_STORE` | Absolute private directory. Release mode creates one temporary store per server process here. The VPS uses a persistent store. |
+| `AOM_RELEASE_DIR` | Set to `.aom-release` on Render to start from the built snapshot. |
+| `AOM_CURSOR_KEY_HEX` or `AOM_CURSOR_KEY_FILE` | Supply the same private 32-byte key as 64 hexadecimal characters to all instances. Choose exactly one source. |
+| `AOM_RELEASE_POLICY_URL` | Stable operator-controlled HTTPS address for current publication decisions, independent of the application release. |
 | `AOM_BIND` | `127.0.0.1` behind Caddy; `0.0.0.0` only behind the managed platform ingress. |
 | `PORT` | Backend port: 8080 in the VPS template, 10000 in the Render template. |
 | `AOM_EXPECTED_CURRENT` | Optional current snapshot hash for an intentional promotion. `none` can assert first activation; it does not bypass an existing store. |
@@ -41,18 +42,18 @@ The default process-wide limits are 20 requests per second with a burst of 60, e
 
 ## Deploy on Render
 
-The [Blueprint](../render.yaml) selects `oregon`, `starter`, one instance, a 1 GB disk mounted at `/var/data` and manual code deployments. The official schema still accepts `starter`; the current plan table calls the small paid tier `0.5c-512mb`. Confirm the displayed plan and price before creating it. `autoDeployTrigger: 'off'` disables automatic code deployments.
+The [Blueprint](../render.yaml) selects `oregon`, `starter`, one instance, ephemeral local storage and manual code deployments. The official schema still accepts `starter`; the current plan table calls the small paid tier `0.5c-512mb`. Confirm the displayed plan and price before creating it. `autoDeployTrigger: 'off'` disables automatic code deployments.
 
 `AOM_PUBLIC_ORIGIN` is the explicit custom origin. `AOM_RENDER_ORIGIN` references this same web service through `fromService`, with `envVarKey: RENDER_EXTERNAL_URL`. Render resolves the assigned `https://…onrender.com` alias during Blueprint sync, so the operator does not need to guess it. This is a Blueprint-resolved value, not URL discovery by the application. Keep the reference's service name equal to the Blueprint service name if renaming it. `AOM_ADDITIONAL_ORIGINS` also admits the exact `www` origin because Render may use any verified custom hostname for a health probe. The Blueprint declares the root domain and `renderSubdomainPolicy: enabled`. [Self-referencing variables](https://render.com/docs/blueprint-spec#self-referencing-environment-variables), [built-in environment variables](https://render.com/docs/environment-variables), [official JSON Schema](https://render.com/schema/render.yaml.json).
 
 1. Select the exact commit that passed the [candidate trials](#test-the-release-candidate-before-deployment) in the [public repository](https://github.com/ansea09/ai-operations-manager). Confirm that the creation settings use Oregon. Render cannot change an existing service's region; moving later requires a new service and data migration. [Region changes](https://render.com/docs/regions).
 2. For the existing service, update its configuration without creating another paid service. For a new installation, review the paid compute/disk configuration and replace the project-specific root and `www` domains with domains you control. A Render-only installation can omit `domains`, `AOM_ADDITIONAL_ORIGINS` and `AOM_RENDER_ORIGIN`, deriving `AOM_PUBLIC_ORIGIN` directly from `RENDER_EXTERNAL_URL` instead.
-3. Keep the disk at `/var/data` and the store at `/var/data/aom-store`. The build command installs dependencies; the start command builds and activates the reading snapshot after the disk is mounted. `PYTHON_VERSION=3.13.5` selects the pinned runtime. [Python version setting](https://render.com/docs/python-version).
-4. Verify that the full SHA selected for deployment matches the passing trial record. If the bundled snapshot changes on an existing service, stage the observed active snapshot as described under [Updates, withdrawal and recovery](#updates-withdrawal-and-recovery). Manually deploy that exact commit and run the [hosted acceptance checks](#accept-the-actual-public-instance). Keep the actual environment and Blueprint declarations aligned: a later Blueprint sync can restore declared values. `RENDER_EXTERNAL_URL` remains the Render address. Deploy support for both exact origins before verifying the custom domain, so the health check continues to accept either Host.
+3. Use the build and start commands in the Blueprint. Configure the shared cursor secret and publish the edition decision before the deployment. `PYTHON_VERSION=3.13.5` selects the pinned runtime. [Python version setting](https://render.com/docs/python-version).
+4. Verify that the full SHA selected for deployment matches the passing trial record. For a release-mode service, admit the intended snapshot in the independent publication record and verify it through the candidate. Manually deploy that exact commit and run the [hosted acceptance checks](#accept-the-actual-public-instance). Keep the actual environment and Blueprint declarations aligned: a later Blueprint sync can restore declared values. `RENDER_EXTERNAL_URL` remains the Render address. Deploy support for both exact origins before verifying the custom domain, so the health check continues to accept either Host.
 
 ### Connect the custom domain without replacing the Render address
 
-Use the existing service's custom-domain settings to add `operationsmanagement.tools`. Render also adds `www.operationsmanagement.tools` as a redirect to the root; inspect the resulting records before adding anything twice. Keep the Render subdomain enabled. These aliases share the existing process and disk. [Render custom domains](https://render.com/docs/custom-domains).
+Use the existing service's custom-domain settings to add `operationsmanagement.tools`. Render also adds `www.operationsmanagement.tools` as a redirect to the root; inspect the resulting records before adding anything twice. Keep the Render subdomain enabled. These aliases route through the existing service. [Render custom domains](https://render.com/docs/custom-domains).
 
 For GoDaddy DNS without ALIAS/ANAME, replace the parked root A records with one `A` record named `@` pointing to `216.24.57.1`. Render's documented setup points a new `www` CNAME directly to `ai-operations-manager-e6nn.onrender.com`. This instance retains its existing `www` CNAME to `operationsmanagement.tools`; Render verified that chain after the root A record changed. Remove conflicting AAAA records only for those web hosts; retain unrelated mail, TXT and nameserver records. If CAA restrictions exist, use Render's documented certificate-authority requirements. Verify the domain in Render after saving DNS. [DNS instructions](https://render.com/docs/configure-other-dns), [certificate requirements](https://render.com/docs/custom-domains).
 
@@ -107,7 +108,7 @@ After deployment, refresh or reconnect clients that cache tool descriptions and 
 
 ## Updates, withdrawal and recovery
 
-For either host, record the deployed public Git revision, active snapshot, dependency pins, origin and current store disposition before a change. Retain the previous reviewed code and dependencies. For a forward release, complete the [isolated candidate trials](#test-the-release-candidate-before-deployment) before staging `AOM_EXPECTED_CURRENT` or deploying. If the bundled snapshot changes, read the active production hash again, set `AOM_EXPECTED_CURRENT` to that observed predecessor, then deploy the exact commit that passed. Use a maintenance window and run only one bootstrap process against the store. After success, clear that staged expectation so it does not serve as an implicit future promotion approval.
+For release-mode Render, use the [cutover and release procedure](render-cutover.md). For a persistent-store installation, record the deployed public Git revision, active snapshot, dependency pins, origin and current store disposition before a change. Retain the previous reviewed code and dependencies. For a forward release, complete the [isolated candidate trials](#test-the-release-candidate-before-deployment) before staging `AOM_EXPECTED_CURRENT` or deploying. If the bundled snapshot changes, read the active production hash again, set `AOM_EXPECTED_CURRENT` to that observed predecessor, then deploy the exact commit that passed. Use a maintenance window and run only one bootstrap process against the store. After success, clear that staged expectation so it does not serve as an implicit future promotion approval.
 
 ### Choose a recovery operation
 
@@ -138,7 +139,7 @@ After deployment, compare the deployed Git SHA (from the Render deployment recor
 2. Inspect the reported snapshot and source revision. Search for a known pattern, read its complete text, check source/license attribution and confirm that a planned body is unavailable. The instance must refuse an internal fixture if its active pointer is changed.
 3. Connect two distinct end-user MCP applications to `https://YOUR_HOST/mcp`; record their versions and actual discovery/search/full-read results. At least one acceptance session must have no Operations Manager skill loaded. Check that initialization and tool descriptions point to OM.G05, that the client actually reads that complete guide from the active snapshot, and that it applies a complete relevant method to an ordinary task without receiving preset search terms. Exercise a successful empty search, an irrelevant nonempty result and a changed-snapshot response separately. Record delivery of instructions and observed model behavior as different results. Official-SDK smoke tests alone do not establish this interoperability.
 4. Exercise the request limits and incorrect Host/Origin behavior using constructed inputs. Check that query strings, bodies and client addresses do not enter application or proxy logs, and inspect provider-level settings separately.
-5. Restart with the persistent store, then rehearse an approved public revision change and rollback. Verify that current withdrawal decisions survive and that interruption is understood.
+5. Rehearse a restart, an approved public revision change and a rollback in the selected hosting mode. Verify that current withdrawal decisions survive and that interruption is understood.
 6. Publish the actual operator contact, provider, region, logging/retention terms and incident/recovery responsibility. Complete the instance-specific details described in [Request privacy](privacy.md).
 
 © 2026 Anna Lubenchenko. Documentation: [CC BY 4.0](../LICENSES/CC-BY-4.0.txt). Deployment configuration files: [MIT](../LICENSES/MIT.txt).

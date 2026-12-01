@@ -267,6 +267,68 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                         self.assertEqual('ok', result['status'])
                         self.assertEqual(self.public, result['snapshot'])
 
+    async def test_release_health_checks_the_exact_edition_and_detects_warm_data_loss(self):
+        release = create_app(self.store, public=self.settings, ready_snapshot=self.public)
+        wrong = create_app(self.store, public=self.settings, ready_snapshot='0' * 64)
+        async with self.web(wrong) as web:
+            self.assertEqual(503, (await web.get('/healthz')).status_code)
+        async with self.web(release) as web:
+            self.assertEqual({'ready': True}, (await web.get('/healthz')).json())
+            _, directory = active_snapshot(self.store)
+            for path in (directory / 'index.sqlite', directory / 'content' / 'OM.G05.md'):
+                with self.subTest(path=path.name):
+                    original = path.read_bytes()
+                    path.write_bytes(b'corrupt')
+                    self.assertEqual(200, (await web.get('/status')).status_code)
+                    response = await web.get('/healthz')
+                    self.assertEqual(503, response.status_code)
+                    self.assertEqual({'ready': False}, response.json())
+                    path.write_bytes(original)
+                    self.assertEqual(200, (await web.get('/healthz')).status_code)
+            (self.store / 'current.json').unlink()
+            self.assertEqual(503, (await web.get('/healthz')).status_code)
+
+    async def test_release_health_rejects_wrong_search_hits_and_partial_or_altered_text(self):
+        release = create_app(self.store, public=self.settings, ready_snapshot=self.public)
+        library = release.state.library
+        original = library.call
+
+        def changed(request):
+            result = original(request)
+            if request['tool'] == tool:
+                result['data'].update(overrides)
+            return result
+
+        cases = [('search', {'results': []}), ('search', {'results': [{'id': 'OM.P12'}]}),
+                 ('read_section', {'complete': False}), ('read_section', {'offset': 1}),
+                 ('read_section', {'text': 'wrong', 'total_characters': 5})]
+        async with self.web(release) as web:
+            for tool, overrides in cases:
+                with self.subTest(tool=tool, overrides=overrides), patch.object(library, 'call', side_effect=changed):
+                    self.assertEqual(503, (await web.get('/healthz')).status_code)
+            with patch.object(library, 'call', wraps=original) as calls:
+                self.assertEqual(200, (await web.get('/healthz')).status_code)
+            by_tool = {item.args[0]['tool']: item.args[0]['arguments'] for item in calls.call_args_list}
+            self.assertEqual({'query': 'Using AI Operations Manager', 'limit': 1,
+                              'expected_snapshot': self.public}, by_tool['search'])
+            self.assertEqual({'publication': 'AOM.Library', 'section': 'OM.G05',
+                              'expected_snapshot': self.public}, by_tool['read_section'])
+
+    async def test_release_health_respects_withdrawal_and_full_unavailability(self):
+        release = create_app(self.store, public=self.settings, ready_snapshot=self.public)
+        args = {'publication': 'AOM.Library', 'snapshot': self.public}
+        async with self.web(release) as web:
+            self.assertEqual(200, (await web.get('/healthz')).status_code)
+            record_disposition(self.store, self.public, 'withdrawn_from_discovery',
+                               reason='Withdraw discovery', decision_ref='test', expected_revision=0)
+            self.assertEqual(503, (await web.get('/search', params={'q': 'queue'})).status_code)
+            self.assertEqual(200, (await web.get('/unit/OM.G05', params=args)).status_code)
+            self.assertEqual(200, (await web.get('/healthz')).status_code)
+            record_disposition(self.store, self.public, 'unavailable',
+                               reason='Withdraw all reads', decision_ref='test', expected_revision=1)
+            self.assertEqual(503, (await web.get('/unit/OM.G05', params=args)).status_code)
+            self.assertEqual(503, (await web.get('/healthz')).status_code)
+
     async def test_privacy_is_available_during_corpus_failure_and_scoped_to_operator(self):
         primary = 'https://operationsmanagement.tools'
         alias = 'https://ai-operations-manager-e6nn.onrender.com'

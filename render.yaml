@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Anna Lubenchenko
-# Template only: importing this Blueprint creates a PAID service and disk.
-# Selected: Oregon, smallest paid plan, one 1 GB disk.
+# Oregon Starter web service. Preserve the existing service ID during migration.
 # The custom domain and assigned onrender.com address serve the same library.
 previews:
   generation: 'off'
@@ -16,13 +15,9 @@ services:
     renderSubdomainPolicy: enabled
     domains:
       - operationsmanagement.tools
-    buildCommand: python -m pip install -r requirements-serving.lock
+    buildCommand: python -m pip install -r requirements-serving.lock && python -B scripts/build_release.py --output .aom-release
     startCommand: python -B scripts/start_public.py
     healthCheckPath: /healthz
-    disk:
-      name: aom-state
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: PYTHON_VERSION
         value: '3.13.5'
@@ -31,7 +26,13 @@ services:
       - key: PYTHONUNBUFFERED
         value: '1'
       - key: AOM_STORE
-        value: /var/data/aom-store
+        value: /tmp/aom-instances
+      - key: AOM_RELEASE_DIR
+        value: .aom-release
+      - key: AOM_RELEASE_POLICY_URL
+        value: https://raw.githubusercontent.com/ansea09/ai-operations-manager/aom-publication-control/policy.json
+      - key: AOM_CURSOR_KEY_HEX
+        sync: false
       - key: AOM_BIND
         value: 0.0.0.0
       - key: PORT
