@@ -111,7 +111,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                         self.assertIn(term, row)
             for guide in ('OM.G04', 'OM.G09'):
                 self.assertIn('#' + route + ')', await read(guide))
-            self.assertEqual(7, len((await client.list_tools()).tools))
+            self.assertEqual(8, len((await client.list_tools()).tools))
 
     async def test_tool_route_when_initialize_instructions_are_ignored(self):
         async with self.session() as (client,_):
