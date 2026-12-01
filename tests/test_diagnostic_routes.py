@@ -255,7 +255,7 @@ class RouteHTTPTests(unittest.IsolatedAsyncioTestCase):
                             init = await client.initialize()
                             self.assertIn('route="OM.G04"', init.instructions)
                             tools = (await client.list_tools()).tools
-                            self.assertEqual(7, len(tools))
+                            self.assertEqual(8, len(tools))
                             definition = next(t for t in tools if t.name == 'get_table_of_contents')
                             self.assertIn('route', definition.inputSchema['properties'])
                             args = {'publication': 'AOM.Library', 'route': 'OM.G04', 'expected_snapshot': snapshot}

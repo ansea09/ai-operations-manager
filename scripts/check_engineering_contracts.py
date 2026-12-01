@@ -18,7 +18,7 @@ SUPPORTED = {'$schema', '$id', 'title', 'description', '$defs', '$ref', 'type',
              'enum', 'const', 'oneOf', 'anyOf', 'not', 'minimum', 'minLength', 'pattern',
              'minItems', 'maxItems', 'uniqueItems'}
 TOOLS = {'get_corpus_status', 'list_publications', 'get_table_of_contents',
-         'search', 'read_pattern', 'read_section', 'backlinks'}
+         'search', 'read_pattern', 'read_section', 'read_materials', 'backlinks'}
 KINDS = {'model', 'pattern', 'guide', 'tradeoff', 'case'}
 OPERATIONAL = {'requires_result', 'continues_with', 'offers_alternative'}
 
@@ -106,6 +106,12 @@ def validate(value, schema, root, path='$'):
 
 def binding_mismatch(binding, request):
     args = request['arguments']
+    if request['tool'] == 'read_materials':
+        normalized = dict(args, detail_level=args.get('detail_level', 'compact'),
+                          max_bytes=args.get('max_bytes', 32768))
+        return binding['tool'] != request['tool'] or any(
+            binding.get(field) != normalized.get(field)
+            for field in ('publication', 'units', 'detail_level', 'max_bytes'))
     return binding['tool'] != request['tool'] or any(
         binding.get(field) != args.get(field) for field in ('query', 'kind', 'topic'))
 
@@ -166,7 +172,7 @@ def check_bundle(schema, bundle, relation_types):
             expected_error = 'invalid_argument'
         elif tool == 'search' and context['index_state'] != 'healthy':
             expected_error = 'unavailable'
-        elif tool in ('get_table_of_contents', 'read_section') and args['publication'] not in publications:
+        elif tool in ('get_table_of_contents', 'read_section', 'read_materials') and args['publication'] not in publications:
             expected_error = 'not_found'
         elif tool in ('read_pattern', 'read_section', 'backlinks'):
             uid = args.get('pattern_id', args.get('section', args.get('id')))
@@ -182,7 +188,9 @@ def check_bundle(schema, bundle, relation_types):
         if response['status'] == 'error':
             continue
         data = response['data']
-        if tool.startswith('read_'):
+        if tool == 'read_materials':
+            check_material_page(name, request, response, binding, bundle, units, errors)
+        elif tool.startswith('read_'):
             uid = args.get('pattern_id', args.get('section'))
             if uid not in units:
                 continue
@@ -259,7 +267,15 @@ def check_bundle(schema, bundle, relation_types):
                     if link['relation_type'] in OPERATIONAL and not all(link.get(k) for k in ('condition','result','reuse_or_stop')):
                         errors.append(f'{name}: operational relation loses its use conditions')
     if tools_seen != TOOLS:
-        errors.append('fixtures do not cover exactly the seven planned operations')
+        errors.append('fixtures do not cover exactly the eight planned operations')
+    for sequence in bundle.get('material_read_sequences', []):
+        exchanges = [cases[name]['exchange'] for name in sequence]
+        for previous, following in zip(exchanges, exchanges[1:]):
+            if previous['response']['data']['next_request'] != following['request']:
+                errors.append(f'{sequence}: material sequence does not follow the exact next_request')
+        if ('cursor' in exchanges[0]['request']['arguments']
+                or not exchanges[-1]['response']['data']['complete']):
+            errors.append(f'{sequence}: material sequence omits its beginning or completion')
     for sequence in bundle['read_sequences']:
         rows = [cases[i]['exchange']['response'] for i in sequence]
         identity = {(r['snapshot'],r['data']['id'],r['data']['content_sha256']) for r in rows}
@@ -279,6 +295,80 @@ def check_bundle(schema, bundle, relation_types):
         if joined.encode('utf-8') != unit['text'].encode('utf-8'):
             errors.append(f'{sequence}: concatenated UTF-8 bytes differ from canonical text')
     return errors
+
+
+def check_material_page(name, request, response, binding, bundle, units, errors):
+    """Check constructed pages against canonical fixture bodies and declared cursors.
+
+    Page boundaries are authored examples, not a production packing algorithm or
+    a prediction of server cursor bytes. The oracle checks delivery invariants.
+    """
+    args, data = request['arguments'], response['data']
+    normalized = {key: args[key] for key in ('publication', 'units', 'expected_snapshot')}
+    normalized.update(detail_level=args.get('detail_level', 'compact'),
+                      max_bytes=args.get('max_bytes', 32768))
+    for key in ('publication', 'detail_level', 'max_bytes'):
+        if not same_json(data[key], normalized[key]):
+            errors.append(f'{name}: material batch changes {key}')
+    if len(json.dumps(response, ensure_ascii=False).encode('utf-8')) > normalized['max_bytes']:
+        errors.append(f'{name}: material batch exceeds its application JSON byte budget')
+    position, offset = (binding['position'], binding['offset']) if binding else (0, 0)
+    for index, item in enumerate(data['items']):
+        if position >= len(args['units']) or item['id'] != args['units'][position]:
+            errors.append(f'{name}: material items are missing, duplicated or out of request order')
+            return
+        uid = item['id']
+        unit = units.get(uid)
+        unavailable = unit is None or unit['publication'] != args['publication']
+        expected_status = 'error' if unavailable else 'ok'
+        if item['status'] != expected_status:
+            errors.append(f'{name}: material item {uid} has incorrect status')
+            return
+        if unavailable:
+            if item['error']['code'] != 'not_found':
+                errors.append(f'{name}: unavailable material item must report not_found')
+            position, offset = position + 1, 0
+            continue
+        read = item['data']
+        end = offset + len(read['text'])
+        complete = end == len(unit['text'])
+        expected = {
+            'id': uid, 'kind': unit['kind'], 'language': 'en', 'offset': offset,
+            'text': unit['text'][offset:end], 'total_characters': len(unit['text']),
+            'content_sha256': hashlib.sha256(unit['text'].encode('utf-8')).hexdigest(),
+            'complete': complete, 'next_offset': None if complete else end,
+        }
+        for key, value in expected.items():
+            if not same_json(read[key], value):
+                errors.append(f'{name}: material item {uid} has incorrect read {key}')
+        citation_errors(name, read['citation'], unit, errors)
+        if not read['text'] and offset < len(unit['text']):
+            errors.append(f'{name}: material item makes no text progress')
+        if complete:
+            position, offset = position + 1, 0
+        else:
+            offset = end
+            if index != len(data['items']) - 1:
+                errors.append(f'{name}: partial material must be the last item on its page')
+    complete = position == len(args['units'])
+    if data['complete'] != complete:
+        errors.append(f'{name}: material batch loses items or has incorrect completion')
+    following = data['next_request']
+    if complete:
+        if following is not None:
+            errors.append(f'{name}: material batch continues after all requested items')
+        return
+    if following is None:
+        errors.append(f'{name}: incomplete material batch is missing its continuation')
+        return
+    next_args = following['arguments']
+    expected_args = dict(normalized, cursor=next_args['cursor'])
+    next_binding = bundle['cursor_bindings'].get(next_args['cursor'])
+    if (following['tool'] != 'read_materials' or next_args != expected_args
+            or not next_binding or binding_mismatch(next_binding, request)
+            or next_binding['snapshot'] != response['snapshot']
+            or (next_binding['position'], next_binding['offset']) != (position, offset)):
+        errors.append(f'{name}: material continuation changes identity, budget or text position')
 
 
 def citation_errors(name, citation, unit, errors):

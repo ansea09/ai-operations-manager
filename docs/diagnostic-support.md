@@ -1,12 +1,12 @@
 # Diagnostic selection through the server
 
-Version 0.13.0 adds a compact view for five related questions: grounding a work request, preparing a next step, reconciling a handoff, checking completion and assessing a wait. The assistant compares these questions with the user's intended result and available evidence. A route describes conditions; it does not determine whether those conditions hold in an enterprise.
+Version 0.13.0 introduced a compact view for five related questions: grounding a work request, preparing a next step, reconciling a handoff, checking completion and assessing a wait. Version 0.14.0 adds a bounded request for comparing selected route conditions together. The assistant compares these questions with the user's intended result and available evidence. A route describes conditions; it does not determine whether those conditions hold in an enterprise.
 
 The canonical definitions and constructed contrastive examples are in [G04](../corpus/en/overview/compose-patterns-through-receiving-results.md#OM.G04:diagnostic-routes). [G05](../corpus/en/overview/using-ai-operations-manager.md) explains their use after the existing status and guide bootstrap. [G09](../corpus/en/overview/software-operations.md) retains the broader software routes, including work-item boundaries and release measurement. The five new routes are a selective aid, not an exhaustive diagnostic taxonomy.
 
 ## Choose a route and read its conditions
 
-Obtain the current snapshot from `get_corpus_status`, read G05 in full, and read G09 in full for software delivery or IT operations. When choosing among the five covered questions remains useful, call the existing `get_table_of_contents` tool:
+For first use, obtain the current snapshot and G05 from `get_corpus_status` with `include_guide: true`, completing any guide continuation. Reuse a complete G05 reading only while its edition and context remain available. Explicitly read G09 in full for software delivery or IT operations; compact detail preserves the canonical text. When choosing among the five covered questions remains useful, call the existing `get_table_of_contents` tool:
 
 ```json
 {
@@ -20,9 +20,13 @@ The response identifies `route_schema: "aom-diagnostic-routes-v1"` and a compact
 
 The full route also returns `method_basis`, copying each method's current intended use and applicability from the same snapshot. An available method includes its full-reading request; an unavailable one is explicitly marked and has no executable read suggestion. `example_request` reads the selected contrastive example separately. `read_request` retrieves the exact canonical route section. All suggestions are explicit client choices; the server executes none automatically.
 
-`route` and `unit` are mutually exclusive. A call with neither retains the existing compact material catalogue. A selected material's detail can include `diagnostic_routes` with compact links to its relevant routes. Full method reads, search results and default material cards do not acquire all route conditions or examples.
+When several routes remain plausible, pass their returned anchored IDs in `routes` to compare them together. It accepts 1–8 unique route IDs, with the same publication and `expected_snapshot`. Each entry in `data.routes` has `id`, `status` and either `data` containing the full selected route response or `error`. Inspect each status: a failed route remains a gap even when other routes are available. The entire application JSON is limited to 128 KiB. If the selection is too large, split it as requested; the server does not silently truncate conditions or provide a route continuation.
+
+`route`, `routes` and `unit` are mutually exclusive. A call with none retains the existing compact material catalogue. A selected material's detail can include `diagnostic_routes` with compact links to its relevant routes. Full method reads, search results and default material cards do not acquire all route conditions or examples.
 
 Choose the question that serves the present decision. Read an unfamiliar candidate method completely before applying it. A sufficient existing result, a known procedure or a technical source can answer the request directly. A discriminating question is useful only if its answer changes the route, a conclusion or a necessary next-action condition. Preserve unknown facts and independently useful work.
+
+Once the needed methods are known, `read_materials` can read 1–16 selected full unit IDs with compact metadata and a bounded byte budget. Follow every exact `next_request`, assemble text portions and inspect item errors before use. The bundle does not select methods or require reading every candidate. [Efficient reading](efficient-reading.md) documents startup, compact metadata, material continuations and compatibility; G05 retains the full method-use workflow.
 
 ## Canonical authoring and edition consistency
 
@@ -42,7 +46,7 @@ Run the focused checks and the normal repository checks described in [README](..
 python -B -m unittest discover -s tests -p 'test_diagnostic_routes.py'
 ```
 
-Verify actual MCP discovery and HTTP delivery as well as application responses. Test the ordinary material catalogue, selected-unit links, compact route directory, each full route, examples, method reads, invalid arguments, changed snapshots and a previous edition without routes. Keep the search regression checks. Index rules `sqlite-fts5-unicode61-diagnostic-projection-v2` omit the reserved diagnostic directory, route tables and contrastive-example sections from method-search text. Their complete canonical bodies remain readable. The verifier retains the original full-body projection for v1 snapshots; changing a projection changes snapshot identity.
+Verify actual MCP discovery and HTTP delivery as well as application responses. Test the ordinary material catalogue, selected-unit links, compact route directory, each full route, route bundles and individual errors, examples, complete method assembly, invalid arguments, changed snapshots and a previous edition without routes. Check route list uniqueness, count and byte limits, and mutual exclusion with `unit` or `route`. Keep the search regression checks. Index rules `sqlite-fts5-unicode61-diagnostic-projection-v2` omit the reserved diagnostic directory, route tables and contrastive-example sections from method-search text. Their complete canonical bodies remain readable. The verifier retains the original full-body projection for v1 snapshots; changing a projection changes snapshot identity.
 
 Assess model behavior separately. Use natural unseen questions, contrastive pairs, long inputs, technical questions and cases with sufficient existing results, without local operations skills or prescribed search wording. Compare the actual products with the same frozen evidence and preserve first responses before review. A correct method ID and complete delivery do not establish sound application. Record useful clarification, preserved uncertainty, reuse, actionable products and avoidable work; retain multiple justified routes.
 

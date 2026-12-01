@@ -1,6 +1,6 @@
 {
   "fixture_version": "0.1.0",
-  "scope": "Constructed application requests and responses for checking the JSON schemas and consistency of example exchanges.",
+  "scope": "Constructed application requests and responses for checking the JSON schemas and consistency of example exchanges. Material-batch page boundaries and cursor tokens are authored synthetic examples for checking delivery invariants, not predictions of server packing or runtime conformance.",
   "publication": {
     "id": "FIX.PUBLICATION",
     "title": "Synthetic contract publication",
@@ -104,6 +104,20 @@
       "kind": null,
       "topic": null,
       "position": 1
+    },
+    "fixture-materials-part-2": {
+      "snapshot": "fixture-snapshot-1",
+      "tool": "read_materials",
+      "publication": "FIX.PUBLICATION",
+      "units": [
+        "FIX.P01",
+        "FIX.M01",
+        "FIX.PRIVATE"
+      ],
+      "detail_level": "compact",
+      "max_bytes": 32768,
+      "position": 0,
+      "offset": 116
     }
   },
   "read_sequences": [
@@ -1272,6 +1286,218 @@
         },
         "text_response": "{\n  \"tool\": \"list_publications\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"publications\": [\n      {\n        \"id\": \"FIX.SUPPLEMENT\",\n        \"title\": \"Synthetic supplemental publication\",\n        \"version\": \"0.0.0-fixture\",\n        \"language\": \"en\"\n      }\n    ],\n    \"next_cursor\": null\n  }\n}"
       }
+    },
+    {
+      "id": "CT30-read-materials-first",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "read_materials",
+          "arguments": {
+            "publication": "FIX.PUBLICATION",
+            "units": [
+              "FIX.P01",
+              "FIX.M01",
+              "FIX.PRIVATE"
+            ],
+            "expected_snapshot": "fixture-snapshot-1",
+            "detail_level": "compact",
+            "max_bytes": 32768
+          }
+        },
+        "response": {
+          "tool": "read_materials",
+          "status": "ok",
+          "snapshot": "fixture-snapshot-1",
+          "data": {
+            "publication": "FIX.PUBLICATION",
+            "detail_level": "compact",
+            "max_bytes": 32768,
+            "items": [
+              {
+                "id": "FIX.P01",
+                "status": "ok",
+                "data": {
+                  "id": "FIX.P01",
+                  "kind": "pattern",
+                  "language": "en",
+                  "text": "# A synthetic receiving check\n\nName the receiver and the accepted result.\nKeep the word café and the markers ✓ and 🚀",
+                  "citation": {
+                    "publication": "FIX.PUBLICATION",
+                    "section": "FIX.P01",
+                    "unit_version": "0.0.0-fixture",
+                    "source_refs": [
+                      "fixture:original-synthetic-text"
+                    ],
+                    "uri": "https://example.invalid/aom/FIX.P01"
+                  },
+                  "content_sha256": "5a7acc785ee1dd75b4531ef1cdf7aeeae2a1362adc0e5e9c01ffd7a0363d7773",
+                  "offset": 0,
+                  "total_characters": 128,
+                  "complete": false,
+                  "next_offset": 116,
+                  "unit": {
+                    "id": "FIX.P01",
+                    "title": "A synthetic receiving check",
+                    "kind": "pattern"
+                  },
+                  "metadata_request": {
+                    "tool": "get_table_of_contents",
+                    "arguments": {
+                      "publication": "FIX.PUBLICATION",
+                      "unit": "FIX.P01",
+                      "expected_snapshot": "fixture-snapshot-1"
+                    }
+                  }
+                }
+              }
+            ],
+            "complete": false,
+            "next_request": {
+              "tool": "read_materials",
+              "arguments": {
+                "publication": "FIX.PUBLICATION",
+                "units": [
+                  "FIX.P01",
+                  "FIX.M01",
+                  "FIX.PRIVATE"
+                ],
+                "expected_snapshot": "fixture-snapshot-1",
+                "detail_level": "compact",
+                "max_bytes": 32768,
+                "cursor": "fixture-materials-part-2"
+              }
+            }
+          }
+        },
+        "text_response": "{\n  \"tool\": \"read_materials\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"publication\": \"FIX.PUBLICATION\",\n    \"detail_level\": \"compact\",\n    \"max_bytes\": 32768,\n    \"items\": [\n      {\n        \"id\": \"FIX.P01\",\n        \"status\": \"ok\",\n        \"data\": {\n          \"id\": \"FIX.P01\",\n          \"kind\": \"pattern\",\n          \"language\": \"en\",\n          \"text\": \"# A synthetic receiving check\\n\\nName the receiver and the accepted result.\\nKeep the word café and the markers ✓ and 🚀\",\n          \"citation\": {\n            \"publication\": \"FIX.PUBLICATION\",\n            \"section\": \"FIX.P01\",\n            \"unit_version\": \"0.0.0-fixture\",\n            \"source_refs\": [\n              \"fixture:original-synthetic-text\"\n            ],\n            \"uri\": \"https://example.invalid/aom/FIX.P01\"\n          },\n          \"content_sha256\": \"5a7acc785ee1dd75b4531ef1cdf7aeeae2a1362adc0e5e9c01ffd7a0363d7773\",\n          \"offset\": 0,\n          \"total_characters\": 128,\n          \"complete\": false,\n          \"next_offset\": 116,\n          \"unit\": {\n            \"id\": \"FIX.P01\",\n            \"title\": \"A synthetic receiving check\",\n            \"kind\": \"pattern\"\n          },\n          \"metadata_request\": {\n            \"tool\": \"get_table_of_contents\",\n            \"arguments\": {\n              \"publication\": \"FIX.PUBLICATION\",\n              \"unit\": \"FIX.P01\",\n              \"expected_snapshot\": \"fixture-snapshot-1\"\n            }\n          }\n        }\n      }\n    ],\n    \"complete\": false,\n    \"next_request\": {\n      \"tool\": \"read_materials\",\n      \"arguments\": {\n        \"publication\": \"FIX.PUBLICATION\",\n        \"units\": [\n          \"FIX.P01\",\n          \"FIX.M01\",\n          \"FIX.PRIVATE\"\n        ],\n        \"expected_snapshot\": \"fixture-snapshot-1\",\n        \"detail_level\": \"compact\",\n        \"max_bytes\": 32768,\n        \"cursor\": \"fixture-materials-part-2\"\n      }\n    }\n  }\n}"
+      }
+    },
+    {
+      "id": "CT31-read-materials-last",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "read_materials",
+          "arguments": {
+            "publication": "FIX.PUBLICATION",
+            "units": [
+              "FIX.P01",
+              "FIX.M01",
+              "FIX.PRIVATE"
+            ],
+            "expected_snapshot": "fixture-snapshot-1",
+            "detail_level": "compact",
+            "max_bytes": 32768,
+            "cursor": "fixture-materials-part-2"
+          }
+        },
+        "response": {
+          "tool": "read_materials",
+          "status": "ok",
+          "snapshot": "fixture-snapshot-1",
+          "data": {
+            "publication": "FIX.PUBLICATION",
+            "detail_level": "compact",
+            "max_bytes": 32768,
+            "items": [
+              {
+                "id": "FIX.P01",
+                "status": "ok",
+                "data": {
+                  "id": "FIX.P01",
+                  "kind": "pattern",
+                  "language": "en",
+                  "text": " unchanged.\n",
+                  "citation": {
+                    "publication": "FIX.PUBLICATION",
+                    "section": "FIX.P01",
+                    "unit_version": "0.0.0-fixture",
+                    "source_refs": [
+                      "fixture:original-synthetic-text"
+                    ],
+                    "uri": "https://example.invalid/aom/FIX.P01"
+                  },
+                  "content_sha256": "5a7acc785ee1dd75b4531ef1cdf7aeeae2a1362adc0e5e9c01ffd7a0363d7773",
+                  "offset": 116,
+                  "total_characters": 128,
+                  "complete": true,
+                  "next_offset": null,
+                  "unit": {
+                    "id": "FIX.P01",
+                    "title": "A synthetic receiving check",
+                    "kind": "pattern"
+                  },
+                  "metadata_request": {
+                    "tool": "get_table_of_contents",
+                    "arguments": {
+                      "publication": "FIX.PUBLICATION",
+                      "unit": "FIX.P01",
+                      "expected_snapshot": "fixture-snapshot-1"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "FIX.M01",
+                "status": "ok",
+                "data": {
+                  "id": "FIX.M01",
+                  "kind": "model",
+                  "language": "en",
+                  "text": "# A synthetic waiting mechanism\n\nThis is a constructed mechanism, not an observed diagnosis.\n",
+                  "citation": {
+                    "publication": "FIX.PUBLICATION",
+                    "section": "FIX.M01",
+                    "unit_version": "0.0.0-fixture",
+                    "source_refs": [
+                      "fixture:original-synthetic-text"
+                    ],
+                    "uri": "https://example.invalid/aom/FIX.M01"
+                  },
+                  "content_sha256": "906cd8717a622e2d1a6f9814adea9efd03d651b9cb75af1e97f297eb22c73db6",
+                  "offset": 0,
+                  "total_characters": 93,
+                  "complete": true,
+                  "next_offset": null,
+                  "unit": {
+                    "id": "FIX.M01",
+                    "title": "A synthetic waiting mechanism",
+                    "kind": "model"
+                  },
+                  "metadata_request": {
+                    "tool": "get_table_of_contents",
+                    "arguments": {
+                      "publication": "FIX.PUBLICATION",
+                      "unit": "FIX.M01",
+                      "expected_snapshot": "fixture-snapshot-1"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "FIX.PRIVATE",
+                "status": "error",
+                "error": {
+                  "code": "not_found",
+                  "message": "The requested material is not available in this snapshot."
+                }
+              }
+            ],
+            "complete": true,
+            "next_request": null
+          }
+        },
+        "text_response": "{\n  \"tool\": \"read_materials\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"publication\": \"FIX.PUBLICATION\",\n    \"detail_level\": \"compact\",\n    \"max_bytes\": 32768,\n    \"items\": [\n      {\n        \"id\": \"FIX.P01\",\n        \"status\": \"ok\",\n        \"data\": {\n          \"id\": \"FIX.P01\",\n          \"kind\": \"pattern\",\n          \"language\": \"en\",\n          \"text\": \" unchanged.\\n\",\n          \"citation\": {\n            \"publication\": \"FIX.PUBLICATION\",\n            \"section\": \"FIX.P01\",\n            \"unit_version\": \"0.0.0-fixture\",\n            \"source_refs\": [\n              \"fixture:original-synthetic-text\"\n            ],\n            \"uri\": \"https://example.invalid/aom/FIX.P01\"\n          },\n          \"content_sha256\": \"5a7acc785ee1dd75b4531ef1cdf7aeeae2a1362adc0e5e9c01ffd7a0363d7773\",\n          \"offset\": 116,\n          \"total_characters\": 128,\n          \"complete\": true,\n          \"next_offset\": null,\n          \"unit\": {\n            \"id\": \"FIX.P01\",\n            \"title\": \"A synthetic receiving check\",\n            \"kind\": \"pattern\"\n          },\n          \"metadata_request\": {\n            \"tool\": \"get_table_of_contents\",\n            \"arguments\": {\n              \"publication\": \"FIX.PUBLICATION\",\n              \"unit\": \"FIX.P01\",\n              \"expected_snapshot\": \"fixture-snapshot-1\"\n            }\n          }\n        }\n      },\n      {\n        \"id\": \"FIX.M01\",\n        \"status\": \"ok\",\n        \"data\": {\n          \"id\": \"FIX.M01\",\n          \"kind\": \"model\",\n          \"language\": \"en\",\n          \"text\": \"# A synthetic waiting mechanism\\n\\nThis is a constructed mechanism, not an observed diagnosis.\\n\",\n          \"citation\": {\n            \"publication\": \"FIX.PUBLICATION\",\n            \"section\": \"FIX.M01\",\n            \"unit_version\": \"0.0.0-fixture\",\n            \"source_refs\": [\n              \"fixture:original-synthetic-text\"\n            ],\n            \"uri\": \"https://example.invalid/aom/FIX.M01\"\n          },\n          \"content_sha256\": \"906cd8717a622e2d1a6f9814adea9efd03d651b9cb75af1e97f297eb22c73db6\",\n          \"offset\": 0,\n          \"total_characters\": 93,\n          \"complete\": true,\n          \"next_offset\": null,\n          \"unit\": {\n            \"id\": \"FIX.M01\",\n            \"title\": \"A synthetic waiting mechanism\",\n            \"kind\": \"model\"\n          },\n          \"metadata_request\": {\n            \"tool\": \"get_table_of_contents\",\n            \"arguments\": {\n              \"publication\": \"FIX.PUBLICATION\",\n              \"unit\": \"FIX.M01\",\n              \"expected_snapshot\": \"fixture-snapshot-1\"\n            }\n          }\n        }\n      },\n      {\n        \"id\": \"FIX.PRIVATE\",\n        \"status\": \"error\",\n        \"error\": {\n          \"code\": \"not_found\",\n          \"message\": \"The requested material is not available in this snapshot.\"\n        }\n      }\n    ],\n    \"complete\": true,\n    \"next_request\": null\n  }\n}"
+      }
     }
   ],
   "publications": [
@@ -1287,5 +1513,11 @@
       "version": "0.0.0-fixture",
       "language": "en"
     }
+  ],
+  "material_read_sequences": [
+    [
+      "CT30-read-materials-first",
+      "CT31-read-materials-last"
+    ]
   ]
 }

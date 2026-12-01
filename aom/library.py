@@ -34,26 +34,30 @@ from .diagnostic import INDEX_RULES, ROUTE_SCHEMA, TEXT_FIELDS, search_text, val
 
 
 TOOLS = {"get_corpus_status", "list_publications", "get_table_of_contents",
-         "search", "read_pattern", "read_section", "backlinks"}
+         "search", "read_pattern", "read_section", "read_materials", "backlinks"}
 KINDS = {"model", "pattern", "guide", "tradeoff", "case"}
 PAGE_LIMIT = 1000
 READ_LIMIT = 1_000_000
 CURSOR_LIMIT = 4096
 HANDLE_LIMIT = 2
+BATCH_BYTES = 32768
+MAX_BATCH_BYTES = 131072
 # Change this value when result ordering, filtering, or continuation semantics
 # change. Content identity alone cannot bind a cursor to serving-code behavior.
 CURSOR_RULES_VERSION = "aom-read-order-and-cursor-v5"
 PARAMETERS = {
-    "get_corpus_status": (set(), set()),
+    "get_corpus_status": ({"include_guide"}, set()),
     "list_publications": ({"cursor", "limit", "expected_snapshot"}, set()),
-    "get_table_of_contents": ({"publication", "expected_snapshot", "unit", "route"},
+    "get_table_of_contents": ({"publication", "expected_snapshot", "unit", "route", "routes"},
                               {"publication", "expected_snapshot"}),
     "search": ({"query", "kind", "topic", "limit", "cursor", "expected_snapshot", "detail_level"},
                {"query"}),
-    "read_pattern": ({"pattern_id", "expected_snapshot", "offset", "limit"},
+    "read_pattern": ({"pattern_id", "expected_snapshot", "offset", "limit", "detail_level"},
                      {"pattern_id", "expected_snapshot"}),
-    "read_section": ({"publication", "section", "expected_snapshot", "offset", "limit", "through"},
+    "read_section": ({"publication", "section", "expected_snapshot", "offset", "limit", "through", "detail_level"},
                      {"publication", "section", "expected_snapshot"}),
+    "read_materials": ({"publication", "units", "expected_snapshot", "detail_level", "max_bytes", "cursor"},
+                       {"publication", "units", "expected_snapshot"}),
     "backlinks": ({"id", "expected_snapshot"}, {"id", "expected_snapshot"}),
 }
 
@@ -72,10 +76,24 @@ def _check_request(request):
     allowed, required = PARAMETERS[tool]
     if set(args) - allowed or not required <= set(args):
         _invalid()
-    if tool == 'get_table_of_contents' and 'unit' in args and 'route' in args:
+    if tool == 'get_table_of_contents' and len({'unit', 'route', 'routes'} & args.keys()) > 1:
         _invalid('Choose either a material unit or a diagnostic route, not both.')
     for name, value in args.items():
-        if name in {"offset", "limit"}:
+        if name == 'include_guide':
+            if type(value) is not bool:
+                _invalid()
+        elif name in {'units', 'routes'}:
+            maximum = 16 if name == 'units' else 8
+            pattern = IDENTIFIER if name == 'units' else SECTION_IDENTIFIER
+            if (type(value) is not list or not 1 <= len(value) <= maximum
+                    or any(type(item) is not str or pattern.fullmatch(item) is None for item in value)
+                    or len(set(value)) != len(value)
+                    or name == 'routes' and any(':' not in item for item in value)):
+                _invalid('Provide a bounded list of unique canonical identifiers.')
+        elif name == 'max_bytes':
+            if type(value) is not int or not 4096 <= value <= MAX_BATCH_BYTES:
+                _invalid('max_bytes must be an integer from 4096 through 131072.')
+        elif name in {"offset", "limit"}:
             if type(value) is not int or value < (0 if name == "offset" else 1):
                 _invalid()
             if name == "limit" and value > (READ_LIMIT if tool.startswith("read_") else PAGE_LIMIT):
@@ -91,7 +109,7 @@ def _check_request(request):
         elif name == "kind" and value not in KINDS:
             _invalid()
         elif name == "detail_level" and value not in {"compact", "full"}:
-            _invalid("Search detail_level must be compact or full.")
+            _invalid("detail_level must be compact or full.")
         elif name == "cursor" and len(value) > CURSOR_LIMIT:
             _invalid("Invalid continuation cursor.")
         elif name == "topic" and not valid_topic(value):
@@ -282,10 +300,14 @@ class Library:
 
     def _binding(self, tool, args, snapshot, position):
         # Integrity token, not authorization or encryption; no query in payload.
-        request_hash = sha256_bytes(canonical_bytes({
+        parameters = ({'publication': args['publication'], 'units': args['units'],
+                       'detail_level': args.get('detail_level', 'compact'),
+                       'max_bytes': args.get('max_bytes', BATCH_BYTES)} if tool == 'read_materials' else {
             "query": args.get("query"), "kind": args.get("kind"), "topic": args.get("topic"),
-            "detail_level": args.get("detail_level", "compact") if tool == "search" else None}))
-        return {"version": 2, "rules_version": CURSOR_RULES_VERSION, "tool": tool,
+            "detail_level": args.get("detail_level", "compact") if tool == "search" else None})
+        request_hash = sha256_bytes(canonical_bytes(parameters))
+        rules = 'aom-read-materials-v1' if tool == 'read_materials' else CURSOR_RULES_VERSION
+        return {"version": 2, "rules_version": rules, "tool": tool,
                 "snapshot": snapshot, "request_sha256": request_hash, "position": position}
 
     def _cursor(self, tool, args, snapshot, position):
@@ -297,7 +319,7 @@ class Library:
     def _position(self, tool, args, snapshot):
         cursor = args.get("cursor")
         if cursor is None:
-            return 0
+            return [0, 0] if tool == 'read_materials' else 0
         try:
             encoded, signature = cursor.split(".")
             if re.fullmatch(r"[A-Za-z0-9_-]+", encoded) is None or re.fullmatch(r"[0-9a-f]{64}", signature) is None:
@@ -309,8 +331,13 @@ class Library:
             binding = json.loads(payload)
             if type(binding) is not dict or set(binding) != set(self._binding(tool, args, snapshot, 0)):
                 _invalid("Invalid continuation cursor.")
-            if type(binding["position"]) is not int or binding["position"] < 0 or type(binding["version"]) is not int or binding["version"] != 2:
-                _invalid("Invalid continuation cursor.")
+            position = binding['position']
+            valid_position = (type(position) is list and len(position) == 2
+                              and all(type(n) is int and n >= 0 for n in position)
+                              and position[0] < len(args['units'])) if tool == 'read_materials' else (
+                                  type(position) is int and position >= 0)
+            if not valid_position or type(binding['version']) is not int or binding['version'] != 2:
+                _invalid('Invalid continuation cursor.')
             if binding["snapshot"] != snapshot:
                 raise AOMError("snapshot_mismatch", "The cursor snapshot is not active.")
             if binding != self._binding(tool, args, snapshot, binding["position"]):
@@ -434,6 +461,126 @@ class Library:
                           'publication': publication, 'section': route['example_section'], 'expected_snapshot': snapshot}})
         return base | {'detail_level': 'full', 'route': detail}
 
+    @staticmethod
+    def _response_bytes(tool, snapshot, data):
+        return len(json.dumps({'tool': tool, 'status': 'ok', 'snapshot': snapshot,
+                               'data': data}, ensure_ascii=False).encode('utf-8'))
+
+    def _batch_read(self, args, snapshot, directory, handle, position, *, wrap=None):
+        # Resolve one immutable handle for the whole page. A continuation is a
+        # new call and must still match the active snapshot and request binding.
+        selected = {key: args[key] for key in ('publication', 'units')}
+        selected.update(expected_snapshot=snapshot,
+                        detail_level=args.get('detail_level', 'compact'),
+                        max_bytes=args.get('max_bytes', BATCH_BYTES))
+        budget = selected['max_bytes']
+        index, offset = position
+        if index >= len(selected['units']):
+            _invalid('Invalid material continuation position.')
+        if wrap is None:
+            wrap = lambda data: {'tool': 'read_materials', 'status': 'ok',
+                                 'snapshot': snapshot, 'data': data}
+
+        def page(items, following):
+            next_request = None
+            if following is not None:
+                next_request = {'tool': 'read_materials', 'arguments': {
+                    **selected, 'cursor': self._cursor('read_materials', selected, snapshot, following)}}
+            return {'publication': selected['publication'], 'detail_level': selected['detail_level'],
+                    'max_bytes': budget, 'items': items, 'complete': following is None,
+                    'next_request': next_request}
+
+        def fits(items, following):
+            return len(json.dumps(wrap(page(items, following)), ensure_ascii=False).encode('utf-8')) <= budget
+
+        items = []
+        while index < len(selected['units']):
+            uid = selected['units'][index]
+            after = [index + 1, 0] if index + 1 < len(selected['units']) else None
+            try:
+                data = self._read_data('read_section', {
+                    'publication': selected['publication'], 'section': uid,
+                    'offset': offset, 'detail_level': selected['detail_level']},
+                    snapshot, directory, handle)
+                item = {'id': uid, 'status': 'ok', 'data': data}
+            except AOMError as exc:
+                item = {'id': uid, 'status': 'error',
+                        'error': {'code': exc.code, 'message': exc.message}}
+            if fits([*items, item], after):
+                items.append(item)
+                index, offset = index + 1, 0
+                continue
+            if items:
+                return page(items, [index, offset])
+            if item['status'] == 'ok':
+                original = item['data']['text']
+
+                def fragment(count):
+                    end = offset + count
+                    complete = end == data['total_characters']
+                    return {'id': uid, 'status': 'ok', 'data': {
+                        **data, 'text': original[:count], 'complete': complete,
+                        'next_offset': None if complete else end}}
+
+                # Bound the actual serialized UTF-8 response, including metadata,
+                # escaping and its signed continuation. Never split a code point.
+                low, high = 0, len(original)
+                while low < high:
+                    middle = (low + high + 1) // 2
+                    following = after if middle == len(original) else [index, offset + middle]
+                    if fits([fragment(middle)], following):
+                        low = middle
+                    else:
+                        high = middle - 1
+                if low:
+                    return page([fragment(low)], after if low == len(original) else [index, offset + low])
+                item = {'id': uid, 'status': 'error', 'error': {
+                    'code': 'invalid_argument',
+                    'message': 'Material metadata cannot fit this response budget. Use compact detail_level or a larger max_bytes; a single-material read is also available.'}}
+            if not fits([item], after):
+                _invalid('Response budget cannot hold the material request metadata. Use fewer IDs or a larger max_bytes.')
+            items.append(item)
+            index, offset = index + 1, 0
+        return page(items, None)
+
+    def _read_data(self, tool, args, snapshot, directory, handle):
+        if tool == 'read_section' and args['publication'] not in handle.publications:
+            raise AOMError('not_found', 'Publication not found.')
+        selected = args.get('pattern_id', args.get('section'))
+        uid = selected.split(':', 1)[0]
+        unit = handle.units.get(uid)
+        if unit is None:
+            code = 'unavailable' if uid in handle.unavailable else 'not_found'
+            raise AOMError(code, 'Unit is not available in this edition.')
+        if (tool == 'read_pattern' and unit['kind'] != 'pattern'
+                or tool == 'read_section' and unit['publication'] != args['publication']):
+            raise AOMError('not_found', 'Unit not found in this publication.')
+        compact = args.get('detail_level', 'full') == 'compact'
+        catalogue = None if compact else self._catalogue(directory, handle, snapshot)
+        original = self._text(directory, unit)
+        text, span = select_text(original, uid, selected, args.get('through'))
+        offset = args.get("offset", 0)
+        if offset > len(text):
+            _invalid("Read offset exceeds the selected content length.")
+        end = min(offset + args.get("limit", len(text)), len(text))
+        metadata = handle.entries[uid]['metadata']
+        result = {"id": selected, "kind": unit["kind"], "language": "en", "text": text[offset:end],
+                "citation": self._citation(unit, handle, snapshot, section=selected,
+                                           through=args.get('through'), span=span),
+                "content_sha256": unit["text_sha256"],
+                "offset": offset, "total_characters": len(text), "complete": end == len(text),
+                "next_offset": None if end == len(text) else end,
+                'parent_unit': uid, 'section': selected, 'selection_sha256': sha256_bytes(text.encode('utf-8')),
+                'source_range': span, 'unit': self._summary_card(unit, handle) if compact else self._card(unit, handle, snapshot, catalogue),
+                'reading_context': {
+                    'full_unit': {'publication': unit['publication'], 'section': uid, 'expected_snapshot': snapshot},
+                    'intended_use': metadata['intended_use'], 'applicability': metadata['applicability'],
+                    'notice': 'A selected section is a reading view. Recover the full method and its relevant conditions before applying it.'}}
+        if compact:
+            result['metadata_request'] = {'tool': 'get_table_of_contents', 'arguments': {
+                'publication': unit['publication'], 'unit': uid, 'expected_snapshot': snapshot}}
+        return result
+
     def _dispatch(self, tool, args, snapshot, directory, handle, position):
         manifest, units, publications = handle.manifest, handle.units, handle.publications
         if tool == "get_corpus_status":
@@ -444,13 +591,23 @@ class Library:
                           if profile == PUBLIC_SCOPE else {
                               "scope": f"Independent method evaluation for content profile {profile}.",
                               "status": "not_run", "evidence_refs": []})
-            return {"server_version": __version__, "built_at": manifest["built_at"],
+            result = {"server_version": __version__, "built_at": manifest["built_at"],
                     "source_revisions": [{"source": r["id"], "revision": r["revision"],
                         "checked_at": manifest["built_at"], "freshness": "unknown"}
                         for r in identity.get("source_revisions", [])],
                     "completeness": {"available_units": len(units),
                                      "required_units": len(units) + len(identity.get("unavailable_entries", []))},
                     "validation": validation}
+            if args.get('include_guide'):
+                selected = {'publication': 'AOM.Library', 'units': ['OM.G05'], 'expected_snapshot': snapshot}
+                wrap = lambda data: {'tool': tool, 'status': 'ok', 'snapshot': snapshot,
+                                     'data': {**result, 'startup': data}}
+                result['startup'] = self._batch_read(selected, snapshot, directory, handle, [0, 0], wrap=wrap)
+            return result
+        if tool == "read_materials":
+            return self._batch_read(args, snapshot, directory, handle, position)
+        if tool in {'read_pattern', 'read_section'}:
+            return self._read_data(tool, args, snapshot, directory, handle)
         if tool == "list_publications":
             return self._page(handle.ordered_publications, "publications", tool, args, snapshot, position)
         if tool in {"get_table_of_contents", "read_section"} and args["publication"] not in publications:
@@ -458,6 +615,19 @@ class Library:
         catalogue = self._catalogue(directory, handle, snapshot)
         if tool == "get_table_of_contents":
             publication = args['publication']
+            if 'routes' in args:
+                rows = []
+                for selected in args['routes']:
+                    try:
+                        data = self._route_view(directory, handle, publication, selected, snapshot)
+                        rows.append({'id': selected, 'status': 'ok', 'data': data})
+                    except AOMError as exc:
+                        rows.append({'id': selected, 'status': 'error',
+                                     'error': {'code': exc.code, 'message': exc.message}})
+                result = {'publication': publication, 'detail_level': 'full', 'routes': rows}
+                if self._response_bytes(tool, snapshot, result) > MAX_BATCH_BYTES:
+                    _invalid('Selected routes exceed the response bound. Request fewer routes.')
+                return result
             if 'route' in args:
                 return self._route_view(directory, handle, publication, args['route'], snapshot)
             if 'unit' in args:
@@ -505,26 +675,6 @@ class Library:
         if (unit is None and uid not in handle.unavailable) or (tool == "read_pattern" and unit["kind"] != "pattern") or (
                 tool == "read_section" and unit["publication"] != args["publication"]):
             raise AOMError("not_found", "Unit not found.")
-        if tool in {"read_pattern", "read_section"}:
-            original = self._text(directory, unit)
-            text, span = select_text(original, uid, selected, args.get('through'))
-            offset = args.get("offset", 0)
-            if offset > len(text):
-                _invalid("Read offset exceeds the selected content length.")
-            end = min(offset + args.get("limit", len(text)), len(text))
-            metadata = handle.entries[uid]['metadata']
-            return {"id": selected, "kind": unit["kind"], "language": "en", "text": text[offset:end],
-                    "citation": self._citation(unit, handle, snapshot, section=selected,
-                                               through=args.get('through'), span=span),
-                    "content_sha256": unit["text_sha256"],
-                    "offset": offset, "total_characters": len(text), "complete": end == len(text),
-                    "next_offset": None if end == len(text) else end,
-                    'parent_unit': uid, 'section': selected, 'selection_sha256': sha256_bytes(text.encode('utf-8')),
-                    'source_range': span, 'unit': self._card(unit, handle, snapshot, catalogue),
-                    'reading_context': {
-                        'full_unit': {'publication': unit['publication'], 'section': uid, 'expected_snapshot': snapshot},
-                        'intended_use': metadata['intended_use'], 'applicability': metadata['applicability'],
-                        'notice': 'A selected section is a reading view. Recover the full method and its relevant conditions before applying it.'}}
         # Literal mentions exclude YAML metadata; authored relations have their
         # own kind and must not be duplicated solely by frontmatter targets.
         links = []
