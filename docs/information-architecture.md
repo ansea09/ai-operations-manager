@@ -97,7 +97,7 @@ Acceptance for 0.11.0 is planned to check the following before a verification re
 - New vocabulary examples and their boundary cases preserve the original query, route only to available sections and offer help without selecting a method or making a diagnosis.
 - The complete selected corpus still reads exactly after build, activation, rollback and reactivation; source, schema, contract and runtime checks cover the integrated release.
 
-This section records the changed behavior and acceptance scope. It does not report a completed 0.11.0 test run or hosted acceptance; the older results below retain their original release scope.
+The acceptance criteria above apply to 0.11.0. Each verification record below identifies the release it covers.
 
 ## Reading and discovery in 0.10.0
 

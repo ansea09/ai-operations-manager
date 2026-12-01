@@ -1,10 +1,8 @@
 """Neutral, versioned delivery contract for immutable local snapshots.
 
-This module checks package consistency, not an author's admission decision.
-It neither imports source adapters nor grants permission for public release.
-Supported envelopes include synthetic I1, internal English drafts and licensed
-public libraries, including archived public previews. Editorial publication is
-separate from method validation and hosted-service admission.
+This module checks the consistency of synthetic I1, internal English and licensed
+public snapshots, including archived public previews. Source adapters handle
+editorial admission. The serving policy determines which edition can be served.
 """
 from __future__ import annotations
 from contextlib import closing
