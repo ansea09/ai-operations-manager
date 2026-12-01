@@ -2,9 +2,9 @@
 id: OM.P07
 kind: pattern
 title: Admit an Expedite and Account for Displacement
-version: 0.1.5
+version: 0.1.6
 language: en
-updated: 2026-11-30
+updated: 2026-12-01
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -19,7 +19,7 @@ applicability:
   - Repeated urgent claims or conflicting priority rules make the effective resource choice unclear.
 source_refs:
   - id: AOM-OPS-GUIDES-2026-11-26
-    description: Internal authored synthesis of qualified guide findings; examples are constructed.
+    description: AOM draws on the operating guides listed in the bibliography. The examples are constructed.
   - id: FPF-OPS7-423f9d3
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L1968-L2170
     description: Operations Management Principles Framework, 27 October 2026 edition; OPS.7, especially sections 4.1–4.7 and 5.1.

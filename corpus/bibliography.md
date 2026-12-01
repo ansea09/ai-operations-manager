@@ -2,7 +2,7 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.6.1
+version: 0.6.2
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -38,7 +38,7 @@ Anna Lubenchenko's original AOM text is licensed under [Creative Commons Attribu
 <a id="OM.G08:seven-book-sources"></a>
 ## Seven-book sources
 
-These are the editions used in the authoring work. The available texts of these seven editions were read in full; this does not claim a complete later edition or verification of every illustration, source anecdote or reported effect.
+The author read the available texts of these seven editions in full. Each entry identifies the contribution used in AOM.
 
 <a id="OM.G08:TENDON-TAMEFLOW-2022"></a>
 ### The Book of TameFlow
@@ -106,7 +106,7 @@ Daniel Vacanti and Will Seele, *Flow Metrics for Scrum Teams*.
 
 The source contributions above retain several important limits. Reducing internal WIP can move waiting upstream without increasing accepted output or reducing a recipient's original wait. Work-item counts do not establish resource demand. More simulation draws do not repair unsuitable observations or a bad forecasting model. Buffer colors, fixed percentages, minimum sample counts, equal-size items and one-item-per-developer rules are not universal AOM requirements.
 
-Several numerical distinctions in P06 were checked independently during authoring. A date bound uses `P(completion date <= d)`; a minimum count uses `P(count >= k)`. Age is cutoff minus start under the declared clock. A ratio of aggregate active time to elapsed time does not alone determine a duration percentile. For continuous exchangeable observations with almost surely distinct ranks, the unconditional probability that the next value falls between the minimum and maximum of eleven previous values is `10/12`, not 90%. This statement does not supply a general sample-size threshold or calibration claim. The corpus keeps its independently calculated examples and explicit assumptions instead of transferring an unsupported numerical promise from a source.
+In OM.P06, a date bound uses `P(completion date <= d)`; a minimum count uses `P(count >= k)`. Age is cutoff minus start under the declared clock. A ratio of aggregate active time to elapsed time does not alone determine a duration percentile. For continuous exchangeable observations with almost surely distinct ranks, the unconditional probability that the next value falls between the minimum and maximum of eleven previous values is `10/12`, not 90%. This statement does not supply a general sample-size threshold or calibration claim.
 
 <a id="OM.G08:flow-resource-and-economic-sources"></a>
 ## Flow, resource and economic sources
@@ -290,7 +290,7 @@ A reference written as `source:<ID>` resolves to the section `OM.G08:<ID>`. Book
 
 Anna Lubenchenko, *Software Operations — Engineering Suite Application Profile*, edition 1.3.0 (15 October 2026), and *Software Operations DPF*, edition 0.2.0 (21 September 2026). The profile connects software demand, change, release and receiver acceptance. Its domain patterns trace a selected result across work items (SOPS.1), reconcile claims made in different tools (SOPS.3) and distinguish accepted delivery from an outcome that still needs an observer (SOPS.4).
 
-For G09, AOM selected the decisions an IT project, delivery or operations manager can act on, wrote the routes and examples in English and linked each route to an existing AOM method. The AOM editorial work on task formulation, handoff, acceptance and flow supplied the questions used to test those decisions. Examples in G09 are constructed.
+For G09, AOM selected the decisions an IT project, delivery or operations manager can act on, wrote the routes and examples in English and linked each route to an existing AOM method. The routes use AOM questions about task formulation, handoff, acceptance and flow. Examples in G09 are constructed.
 
 The underlying *Engineering DPF Suite* is by Anatoly Levenchuk and is licensed under CC BY 4.0. The profile retains its September baseline for shared engineering concepts and the October Operations Management revision for selected decisions including work admission and commitments. [Engineering DPF Suite, retained September edition](https://github.com/ailev/FPF/tree/453144eda2870a14d47fd9c066deeb0405eee86f/Engineering%20DPF%20Suite). [Operations Management, selected October edition](https://github.com/ailev/FPF/blob/f2bc67dd6f3d8525bc63965a98165abf59b48e2f/Engineering%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 

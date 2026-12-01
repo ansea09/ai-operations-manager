@@ -2,9 +2,9 @@
 id: OM.P15
 kind: pattern
 title: Reconstruct the Operating Arrangement
-version: 0.3.5
+version: 0.3.6
 language: en
-updated: 2026-11-30
+updated: 2026-12-01
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -22,7 +22,7 @@ source_refs:
   - id: AOM-SEVEN-BOOKS-2026-11-26
     description: Authored application informed by the cited seven-book sources; public editions, bounded contributions and transfer limits are identified in the bibliography.
   - id: AOM-OPS-GUIDES-2026-11-26
-    description: Authored extension from selectively reviewed operating guides and library sources; public sources and contribution limits are identified in the bibliography.
+    description: The bibliography identifies the guide sections and other sources used in this AOM extension.
   - id: FPF-OPS11.1-423f9d3
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180
   - id: FPF-A3.2.DE-423f9d3

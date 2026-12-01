@@ -2,9 +2,9 @@
 id: OM.P18
 kind: pattern
 title: Interpret Operating Signals and Choose a Response
-version: 0.2.5
+version: 0.2.6
 language: en
-updated: 2026-11-30
+updated: 2026-12-01
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -161,7 +161,7 @@ A full ready-work buffer can protect tomorrow's resource from starvation while a
 
 Trace a consequential warning through observation, communication, receipt where required, decision, action and receiving result. The actual response to bad news can affect whether future warnings arrive promptly; [OM.M13](../models/OM.M13-targets-distort-work-and-reporting.md) supplies a hypothesis to test. A dashboard, published openness policy or completed meeting does not establish trust, available help or prevention.
 
-This variant draws on TameFlow chapter 17, AAM chapters 9/12, WWIBD chapter 3, Kanban chapters 1–3 and Flow Metrics for Scrum Teams chapters 4/7. The [public bibliography](../../bibliography.md#seven-book-sources) identifies the editions, qualified contributions and numerical distinctions used here. These additions and their development fixtures are authored methods.
+This variant draws on TameFlow chapter 17, AAM chapters 9/12, WWIBD chapter 3, Kanban chapters 1–3 and Flow Metrics for Scrum Teams chapters 4/7. The [public bibliography](../../bibliography.md#seven-book-sources) identifies the editions, source contributions and numerical distinctions used here.
 
 <a id="OM.P18:grounds"></a>
 ## Grounds and checks
