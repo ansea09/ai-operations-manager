@@ -2,7 +2,7 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.6.2
+version: 0.6.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -45,9 +45,9 @@ The author read the available texts of these seven editions in full. Each entry 
 
 Steve Tendon, *The Book of TameFlow*.
 
-**Edition and sections:** 17 January 2022; chapters 3–4 and 6; chapter 8, especially pp. 127–133; chapters 9, 11 and 13; chapter 12, pp. 195–204; chapter 14, pp. 226–230; chapter 15, pp. 242–244; chapters 16–17
+**Edition and sections:** 17 January 2022; chapters 3–4 and 6; chapter 8, especially pp. 127–133; chapter 9, pp. 140–142; chapter 11, pp. 182–185; chapter 12, pp. 195–204; chapter 13, pp. 217–218; chapter 14, pp. 226–230; chapter 15, pp. 242–244; chapters 16–17
 
-**Contribution used in AOM:** M03/M11/P19 distinguish active work, prospective workload and later operating demand. P04/P05/T01 use preparation and the distinction between productive, protective and excess capacity. P05/P06/P18/P19 preserve different buffer purposes and actual response windows. G07 and the G09–G11 domain applications distinguish ready-input protection before a constraint (DBR), shared deadline protection (CCPM project and TameFlow MOVE buffers), and additional capacity on nonconstraints that can recover disturbances (protective capacity). Chapter 13's comparison of consumption with progress is retained without adopting every CCPM planning practice. A generic calendar gap is not automatically that control arrangement; a general incident-response reserve is not automatically TameFlow protective capacity. M13/P18 examine consequences of reporting and responses. Fixed ratios, promised gains, universal constraint rules and unqualified claims of cost-free capacity are not adopted.
+**Contribution used in AOM:** M03/M11/P19 distinguish active work, prospective workload and later operating demand. P04/P05/T01 use preparation and the distinction between productive, protective and excess capacity. P05/P06/P18/P19 preserve different buffer purposes and actual response windows. G07 and the G09–G11 domain applications distinguish ready-input protection before a constraint (DBR), shared deadline protection (CCPM project and TameFlow MOVE buffers), and additional capacity on nonconstraints that can recover disturbances (protective capacity). On pp. 142 and 184, Tendon describes DBR as a time buffer because the ready supply must cover the interval until replenishment reaches the constraint. His team-board signal is the constraint taking an item into processing. Chapter 13's comparison of consumption with progress is retained without adopting every CCPM planning practice. A generic calendar gap is not automatically that control arrangement; a general incident-response reserve is not automatically TameFlow protective capacity. M13/P18 examine consequences of reporting and responses. Fixed ratios, promised gains, universal constraint rules and unqualified claims of cost-free capacity are not adopted.
 
 <a id="OM.G08:TAMEFLOW-PATTERNS-2016-02-18"></a>
 ### TameFlow Patterns

@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "4e78d425abaf21d038721da00983cdb27d9f4a3bdd7c6306e82bed94de173037"
+      "sha256": "ed9fe266ca70a90ccba7f1051b421722aa3417a3b146d82523ee62d7223756db"
     }
   ],
   "publications": [
@@ -35,14 +35,14 @@
       "id": "AOM.Library",
       "language": "en",
       "title": "AI Operations Manager",
-      "version": "0.19.1"
+      "version": "0.19.2"
     }
   ],
   "scope": "authored_public_library_v1",
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.19.1-library-edition"
+      "revision": "aom-0.19.2-dbr-replenishment"
     }
   ],
   "unavailable_entries": [
@@ -534,7 +534,7 @@
       "path": "corpus/en/overview/operations-management-purpose-and-architecture.md"
     },
     {
-      "expected_body_sha256": "d71af95a228028ccd6f1a2c51ac3e506fad3eff41665500dabc08175fe438cbc",
+      "expected_body_sha256": "f673c0433c213f3db1b0ba1a303436ebe76afe0de5f1e61fbe16e02354ff12fc",
       "metadata": {
         "applicability": "Similar labels conceal different subjects, quantities, events or obligations in an operating question.\nA reader needs a concept entry and its canonical AOM continuation without guessing a pattern title.",
         "author": "Anna Lubenchenko",
@@ -570,13 +570,13 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.2.1",
+        "unit_version": "0.2.2",
         "validation_refs": []
       },
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "4e78d425abaf21d038721da00983cdb27d9f4a3bdd7c6306e82bed94de173037",
+      "expected_body_sha256": "ed9fe266ca70a90ccba7f1051b421722aa3417a3b146d82523ee62d7223756db",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -607,7 +607,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.6.2",
+        "unit_version": "0.6.3",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"
@@ -1277,7 +1277,7 @@
       "path": "corpus/en/patterns/OM.P04-prepare-and-admit-work-proportionately.md"
     },
     {
-      "expected_body_sha256": "081d9a92ca62e6bfc72ea0370ba48acef8ef3d14b5987b7266ec1759e94522fe",
+      "expected_body_sha256": "f072340ea0244055cb8076fa115b8028bdadb2b2e667632c98ae1c187331d2c7",
       "metadata": {
         "applicability": "Several works or services claim the same capability or resource window.\nA new start, return, batch policy or WIP change could alter what can be completed.",
         "author": "Anna Lubenchenko",
@@ -1338,7 +1338,7 @@
           "flow-capacity",
           "service-portfolio"
         ],
-        "unit_version": "0.2.7",
+        "unit_version": "0.2.8",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P05-protect-shared-capacity-and-control-release.md"
