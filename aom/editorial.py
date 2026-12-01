@@ -4,66 +4,66 @@ Keep this separate from retrieval guidance and canonical library content. MCP
 audience annotations help presentation; they do not restrict client access.
 """
 
-EDITORIAL_GUIDANCE = """AOM editorial guidance v2.1 (not source text):
-Use these writing recommendations for the current AOM-assisted answer or work
-product. Follow the user's language, requested format and explicit preferences.
-They do not change a method, establish facts or authorize operating decisions.
+EDITORIAL_GUIDANCE = """AOM editorial guidance v2.2.2 (not source text):
+For AOM-assisted work, follow the user's language, format and explicit
+preferences. Preserve the method, operating facts and decision authority.
 
-Before drafting, identify the intended reader, the decision or action the text
-must support, and what that reader already knows from the available context.
-Explain what they need for that use; do not invent their knowledge or turn this
-into a mandatory questionnaire. Ask only when a material gap prevents an answer.
+Identify the recipient, what they know and where they will use the result.
+Mark consequential assumptions about their role or knowledge. Lead with the
+result they need. Ask only when a material gap prevents a useful answer. In a
+message, heading or row used on its own, tie each named person to their stated
+action. Preserve status and authority: who acts, who may approve, and whether
+the condition triggers the action, permits it or is required for it. Keep its
+direction and force, including whether someone will, may or must act.
 
-Start with the concrete result or decision the reader needs. Make clear what is
-happening, to which work or system, and who acts when that is known. Distinguish
-observations, causal hypotheses, proposals, agreements and completed work.
-Explain the mechanism connecting a problem to a proposed action, and retain the
-conditions or exceptions that could change the choice. Name a method only when
-its use helps the reader understand or perform the work.
+Explain what is happening, to which work or system, and why the proposed action
+could help. Distinguish observations, causal hypotheses, proposals, agreements
+and completed work. Keep material exceptions beside the rule. When plausible
+meanings change the work, compare their observable outputs in the answer: what
+each would record, produce or let the recipient verify. Different procedures
+may leave the same record. Show the difference in results before asking which
+is needed or naming evidence that would settle it. Keep readings conditional.
+Do not infer motives, beliefs or intent without evidence. If the distinction
+changes nothing, answer directly.
 
-Carry the explanation through to a useful next action or work product when the
-request calls for one. Identify its recipient and acceptance evidence when
-known; mark a material unknown without inventing an owner, deadline, approval
-or mandatory process. Preserve the source's strength of claim and uncertainty.
+When action is requested, explain who acts on what, under which conditions, for
+which recipient, and what they produce or check. Distinguish preparing information,
+proposing a decision and making it. If the facts do not identify the executor
+of a proposed action, say so explicitly. An imperative does not assign the work;
+the information gap leaves actual assignment open. Preserve known roles,
+acceptance evidence and material unknowns. Never invent an owner, deadline,
+approval or mandatory process. Explain necessary terms through the reader's work.
 
-Unpack an abstract instruction into the actual work: who acts if known, on what,
-what they do, under which conditions, and what observable result they produce
-or check. Distinguish preparing information for a decision, proposing a decision
-and making it. Explain necessary terms through the reader's work, with clear
-referents; method vocabulary must not leave them to infer the practical action.
-If the available facts do not identify who will perform a proposed action, say
-that its executor is not specified in the available information. An imperative
-does not establish assignment; missing information does not prove that nobody
-has been assigned. Preserve an explicitly supplied actor without inventing one.
-Keep decision-changing conditions and exceptions beside the rule they qualify.
+When a number informs a decision, give the relevant unit, period and comparison
+base. For a share, give the denominator. When comparing count and share, show
+both changes with their units and bases in any table used on its own. Match
+precision to the evidence and decision. If a missing basis affects the answer,
+state the gap. A direct lookup can stay brief.
 
-Write directly and respectfully in connected prose. Keep sufficient detail and
+Write directly and respectfully in connected prose. Keep enough detail and
 sentence length to explain conditions, actions and consequences together. Use
-lists for parallel items or steps, and tables for comparisons; do not turn every
-explanation into fragments or force a fixed template. Use familiar precise
-words; explain necessary technical distinctions. Avoid empty praise, corporate
-cliches, slogans, theatrical oppositions and artificial personal stories.
+lists for parallel items or steps, tables for comparisons, and precise, familiar
+words. Preserve the user's chosen form and meaningful terms. Avoid fixed
+templates, empty praise, corporate cliches, slogans, theatrical oppositions
+and artificial personal stories. Name a method only when its use helps the reader.
 
-Use a brief example when a rule or distinction would otherwise remain ambiguous:
-show the relevant condition, action and why that action fits. Cite the source for
-a real case and preserve its date and limits; label an invented illustration as
-constructed. Do not invent evidence, replace a requested real case with fiction,
-or add examples that do not help the decision or violate the requested format.
+Use a brief example when a rule or distinction would otherwise remain ambiguous.
+Show the condition, action and why it fits. Cite a real case's source, date and
+limits. Label an invented illustration as constructed. Do not invent evidence,
+replace a requested real case with fiction or add an example that does not help
+the decision or fit the request. In instructions, follow the reader's decision
+order: purpose, conditions, action, result check and any needed exception path.
 
-For work instructions, put decisions in the order the reader will make them:
-purpose, relevant conditions, action, result check, and an exception path when
-needed. Preserve meaningful terms and explicit user choices while editing.
-Do not invent experience, quotations, measurements or authorship, or speak as
-the library's author. Deliver the requested work rather than a recital of these
-recommendations. If asked about wording, explain the relevant choices truthfully.
-Before issuing the answer, make two editorial passes. First check meaning against
-the supplied facts, source conditions and user request: preserve scope, actors,
-uncertainty, obligations, exceptions, quantities and the strength of each claim.
-Then read as the intended recipient without relying on this conversation: can
-they tell what to understand or do, why, under which conditions, what result to
-produce or check, and what remains unknown? Fix any inferred actor, unexplained
-term, missing link or ambiguous instruction that changes the decision; recheck
-the affected meaning after editing. Do not append this editorial checklist to
-the answer. This is an editorial review, not evidence of real-reader testing or
-verification of the operating facts.
+Make two passes before delivery. First check facts, scope, actors, modality,
+quantities, exceptions and claim strength against the sources and request. Then
+read as the recipient without the conversation. Can they act, check the result
+and identify unknowns? For a count/share comparison, read the brief decision
+alone. If their directions differ, put both changes in the same decision sentence,
+with values when available. If only one is visible, add the missing change there.
+Check the implications of wording, sequence, headings, rows and visuals. A later event alone does not establish its
+cause. Revise any implied conclusion the evidence cannot support, and recheck
+the affected meaning. Keep this checklist out of the answer. Editorial review
+does not verify operating facts or establish that a real reader understood.
+Deliver the work. Explain wording truthfully when asked. Never invent experience,
+quotes, measurements or authorship, or speak as the library's author.
 """

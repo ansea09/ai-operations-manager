@@ -117,10 +117,10 @@
       "sha256": "a3c00c7605ca6b9359307b96a233cd9d5c9880683888366d0b16094f94ca9da0"
     },
     {
-      "bytes": 4520,
+      "bytes": 4493,
       "license": "MIT",
       "path": "aom/editorial.py",
-      "sha256": "a60ab85819e2d4fab0acaf04ca421c18a4bc7f3e20f47e6340265ccea0fce07c"
+      "sha256": "55a61923ba6fdb2ecaf45ed371ddfc3fe6411d6c3c35606b3da4de3100b9ddac"
     },
     {
       "bytes": 5909,
@@ -501,10 +501,10 @@
       "license": "CC-BY-4.0"
     },
     {
-      "bytes": 10376,
+      "bytes": 15640,
       "license": "CC-BY-4.0",
       "path": "docs/editorial-guidance.md",
-      "sha256": "2e5b10a0b6e03e0dcd31d3801b3dbbc151450283b4737a26d67296b68f2c9bb8"
+      "sha256": "6b06672da6a830ae12f99cbea60e100545cab34396939942bfc6c856fa46386a"
     },
     {
       "path": "docs/efficient-reading.md",
@@ -759,10 +759,10 @@
       "sha256": "8ee75999fbcc71ca22ed7e1fb89a376cc794b148a92705bc1feaf59e0a75a039"
     },
     {
-      "bytes": 12005,
+      "bytes": 12007,
       "license": "MIT",
       "path": "tests/test_editorial_guidance.py",
-      "sha256": "6bc6d6860fb865c9d985d65897ef771119de815560eed98c9ab16b965b27cd07"
+      "sha256": "4a0cdc6df60e2f36c0ec70cd78e017657fcd1d814627cf864fe15ee1bc458953"
     },
     {
       "path": "tests/test_efficient_reading.py",
@@ -903,5 +903,5 @@
       "sha256": "dda9f46c1f9130c5e8bfdcddedb0779f8ba3e743cb999f5a67a2d3692fe7fed8"
     }
   ],
-  "content_id": "6a8476ba3aa4637e4b326709ee023454808d4f826d97a58a5f663a9d59711c9c"
+  "content_id": "bc99009dfed8975aefaf94d499ba8d02b7a42236308139ad2b4362ac737164c8"
 }

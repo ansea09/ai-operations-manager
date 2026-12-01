@@ -15,7 +15,7 @@ from aom.library import Library
 from aom.store import activate
 
 ROOT = Path(__file__).resolve().parents[1]
-MARKER = 'AOM editorial guidance v2.1 (not source text):'
+MARKER = 'AOM editorial guidance v2.2.2 (not source text):'
 SDK = importlib.util.find_spec('mcp') is not None and importlib.util.find_spec('httpx') is not None
 if SDK:
     import httpx
