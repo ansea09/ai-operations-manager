@@ -2,12 +2,12 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.2.6
+version: 0.3.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-11-30
+updated: 2026-12-01
 editorial_status: published
 distribution: public
 topics:
@@ -20,7 +20,15 @@ applicability:
 source_refs:
   - id: SOURCE-SOFTWARE-OPERATIONS-PROFILE
     description: Anna Lubenchenko's Software Operations profile informed the treatment of initiative scope, cross-tool evidence and acceptance of software results.
+  - id: AOM-WORK-ITEM-BOUNDARIES-2026-12-01
+    description: Authored decision rules for grouping, splitting and counting software work and its products.
 relations:
+  - type: explains
+    target: OM.G02
+    note: Selects a grouping or separately coordinated scope and checks the consequences of a changed boundary.
+  - type: explains
+    target: OM.G07
+    note: Identifies the flow unit, configuration and evidence needed to distinguish runs, packages and available releases.
   - type: explains
     target: OM.P13
     note: Identifies the software result and receiving decision that a work request needs to support.
@@ -44,7 +52,16 @@ Use this profile first for operating decisions faced by Project Managers, Delive
 
 For a project or initiative, establish the promised behaviour, intended users, required parts and applicable scope version. Then follow the links that matter for the decision. A work item coordinates a portion of work. A tracker record describes it. A build identifies a configuration. A deployment puts that configuration in an environment. Availability establishes who can actually use the behaviour under specified conditions. Acceptance applies the agreed criteria to a particular result. An expected business effect needs its own observation period and evidence.
 
-When the roadmap, tracker and release record disagree, write down the disputed claim, the source identifier on each side, what the link means and the version or time it covers. The same release label can group several work items. One test run can support two deliveries. Count an execution once when measuring resource use, and evaluate its relevance separately for each delivery. For each claim, identify the record that can establish it. A release entry supplies scope, the deployment log supplies environment and build, and an enablement record can establish audience. An unknown mapping stays open. If a component, audience or scope changes, return the affected forecast or acceptance decision to its owner and retain the evidence whose conditions still hold.
+When the roadmap, tracker and release record disagree, write down the disputed claim, the source identifier on each side, what the link means and the version or time it covers. The same release label can group several work items. One test run can support two deliveries. Count an execution once when measuring resource use, and evaluate its relevance separately for each delivery. For each claim, identify the record that can establish it. A release entry can establish which issues were linked to the version at that time. Reconcile those links with the intended scope. The deployment log supplies environment and build, and an enablement record can establish audience. An unknown mapping stays open. If a component, audience or scope changes, return the affected forecast or acceptance decision to its owner and retain the evidence whose conditions still hold.
+
+<a id="OM.G09:choose-what-to-track"></a>
+## What should the team track, split or count?
+
+Start with the decision and its recipient. A delivery manager looking up all issues tagged for a version can use a saved view. A release owner deciding whether an audience can use a change needs the release scope, the actual package and the evidence for that audience. If someone must coordinate an overall result as contributions change, name its boundary, who owns the next decision, what can change within the same item and how the recipient will accept it. An existing Version record can represent that work under the team's agreement. Use the [version grouping and release coordination example](../concepts/classify-work-for-a-decision.md#OM.G02:version-group-release-item-and-release-type).
+
+When a team asks how small its tickets should be, find the next decision the current description leaves open. A separately tracked part can earn its place through an independently checkable result, a handoff, a dependency or a learning decision. Steps one person can already coordinate may fit a checklist. Keep integration, outstanding questions and the original waiting time visible. Use the [boundary decision](../concepts/classify-work-for-a-decision.md#OM.G02:choose-work-item-boundaries) and [decomposition method](../concepts/classify-work-for-a-decision.md#OM.G02:decompose-work-for-the-next-decision) to work out what to keep together.
+
+For a progress report, say what travels through the chosen boundary and which entry and exit events count. Track a work item through coordination, an identified package through checks, and a usable release through availability to its audience. One release item may cover two candidate packages and three test runs. An audience availability claim requires its own observation. Read [flow units](../concepts/operations-concepts-and-distinctions.md#OM.G07:flow-unit-work-item-and-work-product) and [release candidates](../concepts/operations-concepts-and-distinctions.md#OM.G07:software-configuration-and-release-candidate) for identity and evidence. After a split, use the [forecasting and counting guidance](../concepts/classify-work-for-a-decision.md#OM.G02:forecast-and-count-after-decomposition) before carrying a historical service level expectation into the new population.
 
 <a id="OM.G09:check-action-and-agreement"></a>
 ## What can start, and what has been agreed?

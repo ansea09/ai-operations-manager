@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "511c7a9904a5c6c0c1dadb159f302717a0aff4b44baeb23967909dad5a4c9a32"
+      "sha256": "2624f766e11e601cf16a5a5e4c38a738812607416d470618ef2c293a55afaf90"
     }
   ],
   "publications": [
@@ -35,14 +35,14 @@
       "id": "AOM.Library",
       "language": "en",
       "title": "AI Operations Manager",
-      "version": "0.11.0"
+      "version": "0.12.0"
     }
   ],
   "scope": "authored_public_library_v1",
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.11.0-search-recovery"
+      "revision": "aom-0.12.0-work-item-decisions"
     }
   ],
   "unavailable_entries": [
@@ -293,14 +293,14 @@
       "path": "corpus/en/overview/from-team-work-to-recipient-use.md"
     },
     {
-      "expected_body_sha256": "15a903aa50d2fac78a21d295c9f415ec8f7e639807afa667c04444babb04628d",
+      "expected_body_sha256": "1f38a51825ea1c24abd98745d212e979d6b441e9a1719ca0a03843e7b3e379f4",
       "metadata": {
-        "applicability": "A mixed intake needs a usable classification.\nNew tracker fields are proposed without a defined receiving decision.",
+        "applicability": "A mixed intake needs a usable classification.\nSomeone needs to coordinate a shared result, identify a useful next part or interpret a change in completion counts.\nNew tracker fields are proposed without a defined receiving decision.",
         "author": "Anna Lubenchenko",
         "distribution": "public",
         "editorial_status": "published",
         "id": "OM.G02",
-        "intended_use": "Choose only the work distinctions needed for routing, priority, resource allocation or forecasting.",
+        "intended_use": "Choose a classification and work-item boundaries that support a specific decision about scope, routing, resources, release or forecasting.",
         "kind": "guide",
         "language": "en",
         "license": "CC-BY-4.0",
@@ -319,14 +319,17 @@
         ],
         "source_refs": [
           "source:AOM-OPS-GUIDES-2026-11-26",
-          "source:AOM-R1R4-2026-11-26"
+          "source:AOM-R1R4-2026-11-26",
+          "source:FPF-OPS-WORK-UNITS-9d38fbf",
+          "source:ATLASSIAN-JIRA-VERSIONS-2026-11-30",
+          "source:AOM-WORK-ITEM-BOUNDARIES-2026-12-01"
         ],
         "title": "Classify Work for a Decision",
         "topics": [
           "work-requests",
           "flow-capacity"
         ],
-        "unit_version": "0.2.4",
+        "unit_version": "0.3.0",
         "validation_refs": []
       },
       "path": "corpus/en/concepts/classify-work-for-a-decision.md"
@@ -520,7 +523,7 @@
       "path": "corpus/en/overview/operations-management-purpose-and-architecture.md"
     },
     {
-      "expected_body_sha256": "8720ef4822f96be37ac231988f88f6167ece0818746f7b1a45939d299b5d5f47",
+      "expected_body_sha256": "a6ca793076dfc6b5e6d281e9768c395ec2891ec8ce60a6048a2dd1c08ce6ef03",
       "metadata": {
         "applicability": "Similar labels conceal different subjects, quantities, events or obligations in an operating question.\nA reader needs a concept entry and its canonical AOM continuation without guessing a pattern title.",
         "author": "Anna Lubenchenko",
@@ -545,19 +548,21 @@
           }
         ],
         "source_refs": [
-          "source:AOM-CONTENT-ARCHITECTURE-2026-11-30"
+          "source:AOM-CONTENT-ARCHITECTURE-2026-11-30",
+          "source:FPF-OPS-WORK-UNITS-9d38fbf",
+          "source:AOM-WORK-ITEM-BOUNDARIES-2026-12-01"
         ],
         "title": "Operations Concepts and Distinctions",
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.1.1",
+        "unit_version": "0.2.0",
         "validation_refs": []
       },
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "511c7a9904a5c6c0c1dadb159f302717a0aff4b44baeb23967909dad5a4c9a32",
+      "expected_body_sha256": "2624f766e11e601cf16a5a5e4c38a738812607416d470618ef2c293a55afaf90",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -588,13 +593,13 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.3.0",
+        "unit_version": "0.3.1",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"
     },
     {
-      "expected_body_sha256": "97eaa3705d00c2a5f4af8238b1f136a78a9710661a83d5a51cf45151c586364a",
+      "expected_body_sha256": "1a9769f6251391b9ad30cc5f7f0ad0c2ab69010673db65af4845d2335d0c27ab",
       "metadata": {
         "applicability": "A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.\nThe case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.",
         "author": "Anna Lubenchenko",
@@ -607,6 +612,16 @@
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
         "relations": [
+          {
+            "note": "Selects a grouping or separately coordinated scope and checks the consequences of a changed boundary.",
+            "relation_type": "explains",
+            "target": "OM.G02"
+          },
+          {
+            "note": "Identifies the flow unit, configuration and evidence needed to distinguish runs, packages and available releases.",
+            "relation_type": "explains",
+            "target": "OM.G07"
+          },
           {
             "note": "Identifies the software result and receiving decision that a work request needs to support.",
             "relation_type": "explains",
@@ -629,14 +644,15 @@
           }
         ],
         "source_refs": [
-          "source:SOURCE-SOFTWARE-OPERATIONS-PROFILE"
+          "source:SOURCE-SOFTWARE-OPERATIONS-PROFILE",
+          "source:AOM-WORK-ITEM-BOUNDARIES-2026-12-01"
         ],
         "title": "Software Operations",
         "topics": [
           "software-operations",
           "library-use"
         ],
-        "unit_version": "0.2.6",
+        "unit_version": "0.3.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-operations.md"

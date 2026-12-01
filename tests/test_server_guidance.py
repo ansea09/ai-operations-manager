@@ -60,7 +60,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_publication_labels_and_application_status(self):
         async with self.session() as (client, init):
             self.assertNotRegex(init.instructions.lower(), r"\b(?:draft|preview)\b")
-            self.assertEqual('0.11.0', init.serverInfo.version)
+            self.assertEqual('0.12.0', init.serverInfo.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
             self.assertEqual({'available_units': 38, 'required_units': 46}, status['completeness'])
@@ -69,7 +69,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('Application of methods to operational tasks.', status['validation']['scope'])
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
             self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
-                              'version': '0.11.0', 'language': 'en'}], pubs)
+                              'version': '0.12.0', 'language': 'en'}], pubs)
             tools = await client.list_tools()
             for tool in tools.tools:
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
@@ -125,6 +125,27 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 'pattern_id': route['target'], 'expected_snapshot': snapshot}))['data']
             self.assertTrue(handoff['complete'])
             self.assertEqual('OM.P12', handoff['unit']['id'])
+
+    async def test_work_item_decisions_are_reachable_from_the_software_profile(self):
+        async with self.session() as (client, _):
+            args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}
+            entry = 'OM.G09:choose-what-to-track'
+            guide = self.data(await client.call_tool('read_section', {**args, 'section': entry}))['data']
+            self.assertTrue(guide['complete'])
+            targets = {
+                'OM.G02:choose-work-item-boundaries',
+                'OM.G02:decompose-work-for-the-next-decision',
+                'OM.G02:forecast-and-count-after-decomposition',
+                'OM.G02:version-group-release-item-and-release-type',
+                'OM.G07:flow-unit-work-item-and-work-product',
+                'OM.G07:software-configuration-and-release-candidate',
+            }
+            for target in sorted(targets):
+                with self.subTest(section=target):
+                    self.assertIn('#' + target + ')', guide['text'])
+                    result = self.data(await client.call_tool('read_section', {**args, 'section': target}))['data']
+                    self.assertTrue(result['complete'])
+                    self.assertEqual(target.split(':')[0], result['parent_unit'])
 
     async def test_software_profile_serves_action_and_agreement_guidance(self):
         async with self.session() as (client, _):

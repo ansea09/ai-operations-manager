@@ -2,14 +2,14 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.3.0
+version: 0.3.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
-updated: 2026-11-30
+updated: 2026-12-01
 topics:
   - library-use
 intended_use: Resolve an AOM source identifier to its author, edition, contribution and public source locator while preserving attribution and the source's scope.
@@ -209,6 +209,27 @@ Most units use the [Operations Management Principles Framework](https://github.c
 P11/P12 retain their separately pinned OPS.15.1 edition at `6888fbeafda36109c23755ae3bf8869c82d9cfc0`. P13/P14 retain their separately pinned pattern-use reasoning source at `d325a051ac7b2bb37cd870f90b4ed8b2d0426e58`. Their `source_refs` provide the relevant line ranges. These historical references identify the authoring basis, rather than a claim that it is the latest version.
 
 **Changes made in AOM:** the units turn selected source distinctions into English operating instructions, explanations, decision aids, receiving-result contracts and constructed examples. They add software/service conditions, counterexamples and explicit evidence limits. The attribution covers the selected contributions and adaptations. The original methods and their dependencies remain with the cited sources. No endorsement by the FPF author is implied.
+
+<a id="OM.G08:FPF-OPS-WORK-UNITS-9d38fbf"></a>
+### OPS — work units, products and flow subjects
+
+Anatoly Levenchuk, FPF Library, CC BY 4.0. OPS.3 and OPS.Reference section 4, source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`; read through MCP FPF Tools, snapshot `20261126T210836Z-2911a9cddef818df`.
+
+**Contribution used in AOM:** G02/G07 distinguish work items, cases, products, events and records, and preserve identity and receiving use for a counted unit. Their software configuration, candidate and Jira mapping is an authored application of these distinctions; the source does not prescribe a universal Release work-item type.
+
+[OPS.3, retained edition](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L1198-L1383). [OPS.Reference section 4, retained edition](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L396-L402).
+
+<a id="OM.G08:ATLASSIAN-JIRA-VERSIONS-2026-11-30"></a>
+### Jira Cloud Releases, Versions and Fix versions
+
+Atlassian, official Jira Cloud documentation, checked 30 November 2026. [Enable releases and versions](https://support.atlassian.com/jira-software-cloud/docs/enable-releases-and-versions/) and [Use the release page to check the progress of a version](https://support.atlassian.com/jira-software-cloud/docs/use-the-release-page-to-check-the-progress-of-a-version/).
+
+**Contribution used in AOM:** G02 uses the native Version record, its Releases interface and the association of issues through Fix versions, including multiple versions on an issue. Interpreting a Version record as a representation of a separately instituted work item is an authored local convention, not an Atlassian ontology claim. No documentation text is reproduced; another Jira edition or project setup requires checking its actual behavior.
+
+<a id="OM.G08:AOM-WORK-ITEM-BOUNDARIES-2026-12-01"></a>
+### Choosing a work-item boundary
+
+Anna Lubenchenko, Software Operations DPF and work-item metamodel, editions of 30 November and 1 December 2026. The public English adaptation in G02, G07 and G09 develops decision rules for grouping, coordinating a whole, choosing a useful part and preserving history and counting rules when its boundary changes. The software examples are constructed. The [decision guide](en/concepts/classify-work-for-a-decision.md#OM.G02:choose-work-item-boundaries) sets out the method and the conditions for applying it.
 
 <a id="OM.G08:authored-examples-and-private-design-input"></a>
 ## Authored examples and private design input
