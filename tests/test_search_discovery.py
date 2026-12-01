@@ -8,6 +8,8 @@ import unittest
 from aom.build import build
 from aom.discovery import DICTIONARY_PATH, recovery_needed
 from aom.library import Library
+from aom.navigation import select_text
+from aom.snapshot import AUTHORED_SELECTION_VERSION
 from aom.store import activate
 from scripts.check_engineering_contracts import validate, schema_support
 
@@ -173,6 +175,50 @@ class SearchDiscoveryTests(unittest.TestCase):
         for query in ("OM.P06", "promised date"):
             self.assertNotIn("browse_questions", self.search(query))
 
+    def test_optional_situation_entries_are_manual_and_independent_of_the_search(self):
+        schema = json.loads((ROOT / "schemas/application-contract.schema.json").read_text())
+        catalogue = self.library.call({"tool": "get_table_of_contents", "arguments": {
+            "publication": "AOM.Library", "expected_snapshot": self.snapshot}})
+        self.assertEqual([], validate(catalogue, schema["$defs"]["response"], schema))
+        menu = catalogue["data"]["situation_entries"]
+        self.assertEqual(("publication", "reader_choice"), (menu["scope"], menu["selection"]))
+        guide = (ROOT / "corpus/en/overview/compose-patterns-through-receiving-results.md").read_text()
+        starts = [("OM.G04:start-observation", "Describe what is happening"),
+                  ("OM.G04:start-proposed-change", "Check a proposed change")]
+        self.assertEqual(len(starts), len(menu["choices"]))
+        for (section, label), choice in zip(starts, menu["choices"]):
+            self.assertEqual({"label": label, "request": {"tool": "read_section", "arguments": {
+                "publication": "AOM.Library", "section": section, "expected_snapshot": self.snapshot}}}, choice)
+            read = self.library.call(choice["request"])
+            self.assertEqual(self.snapshot, read["snapshot"])
+            body = read["data"]
+            self.assertTrue(body["complete"])
+            self.assertEqual(section, body["section"])
+            self.assertEqual(select_text(guide, "OM.G04", section)[0], body["text"])
+            self.assertIn("## " + label, body["text"])
+
+        for query, filters in [("glacier-marker", {}), ("???", {"kind": "pattern", "topic": "work-requests"}),
+                               ("context " * 35, {})]:
+            with self.subTest(query=query):
+                response = self.library.call({"tool": "search", "arguments": {
+                    "query": query, **filters, "expected_snapshot": self.snapshot}})
+                self.assertEqual([], validate(response, schema["$defs"]["response"], schema))
+                data = response.get("data") or response["error"]
+                self.assertEqual(menu, data["situation_entries"])
+                if len(query.split()) > 32:
+                    self.assertFalse(data["details"]["search_executed"])
+                else:
+                    self.assertEqual((0, []), (data["total_matches"], data["results"]))
+                    self.assertEqual(query, data["recovery"]["effective_query"])
+                    self.assertEqual(filters, data["recovery"]["active_filters"])
+                    self.assertIn("browse_questions", data)
+        nonempty = self.search("Can we still promise Friday?")
+        self.assertGreater(nonempty["total_matches"], 0)
+        self.assertEqual("OM.G04:delivery-promise", nonempty["question_routes"][0]["section"])
+        self.assertNotIn("situation_entries", nonempty)
+        self.assertNotIn("situation_entries", self.search("OM.P13"))
+        self.assertNotIn("situation_entries", self.search("Ground and Qualify a Work Request"))
+
     def test_dictionary_has_grounded_definitions_and_boundary_examples(self):
         dictionary = json.loads(DICTIONARY_PATH.read_text())
         self.assertTrue(dictionary["definition"])
@@ -231,6 +277,47 @@ class SearchDiscoveryTests(unittest.TestCase):
             self.assertTrue(validate(changed, schema["$defs"]["response"], schema))
         request["arguments"]["detail_level"] = "brief"
         self.assertTrue(validate(request, schema["$defs"]["request"], schema))
+
+
+class SituationEditionTests(unittest.TestCase):
+    def test_only_selected_sections_are_offered_after_activation_and_rollback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, store = root / "source", root / "store"
+            body = source / "corpus/en/OM.G04.md"
+            body.parent.mkdir(parents=True)
+            plan = json.loads((ROOT / "examples/i1/s1/selection.json").read_text())
+            plan.update(scope="authored_internal_v1", format_version=AUTHORED_SELECTION_VERSION, unavailable_entries=[])
+            plan["publications"][0]["id"] = "AOM.Library"
+            guide = next(row for row in plan["units"] if row["metadata"]["kind"] == "guide")
+            guide["metadata"].update(id="OM.G04", publication="AOM.Library")
+            guide["path"] = "corpus/en/OM.G04.md"
+            plan["units"] = [guide]
+            (source / "selection.json").write_text(json.dumps(plan))
+            body.write_text("# Guide\n")
+            old = build(source, Path("selection.json"), store)["snapshot"]
+            body.write_text('# Guide\n<a id="OM.G04:start-observation"></a>\n## Describe what is happening\n')
+            partial = build(source, Path("selection.json"), store)["snapshot"]
+            library = Library(store)
+            previous = None
+            for snapshot in (old, partial, old):
+                activate(store, snapshot, previous)
+                previous = snapshot
+                for tool, args in [("get_table_of_contents", {"publication": "AOM.Library"}),
+                                   ("search", {"query": "glacier-marker"}), ("search", {"query": "context " * 35})]:
+                    with self.subTest(snapshot=snapshot, tool=tool, query=args.get("query")):
+                        response = library.call({"tool": tool, "arguments": {**args, "expected_snapshot": snapshot}})
+                        self.assertEqual(snapshot, response["snapshot"])
+                        data = response.get("data") or response["error"]
+                        if snapshot == old:
+                            self.assertNotIn("situation_entries", data)
+                        else:
+                            choice, = data["situation_entries"]["choices"]
+                            followup = choice["request"]
+                            self.assertEqual("OM.G04:start-observation", followup["arguments"]["section"])
+                            self.assertEqual(partial, followup["arguments"]["expected_snapshot"])
+                            self.assertTrue(library.call(followup)["data"]["complete"])
+            self.assertEqual("snapshot_mismatch", library.call(followup)["error"]["code"])
 
 
 if __name__ == "__main__":

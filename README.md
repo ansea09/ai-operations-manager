@@ -1,10 +1,12 @@
 # AI Operations Manager
 
-**Version 0.16.0.** An open, read-only library of operations management methods, with an English corpus, a small HTML reader and Model Context Protocol (MCP) access. It helps a person or an MCP client inspect explanations, assumptions, examples and source references. Normal library operations use no LLM, model API key or enterprise connector.
+**Version 0.17.0.** An open, read-only library of operations management methods, with an English corpus, a small HTML reader and Model Context Protocol (MCP) access. It helps a person or an MCP client inspect explanations, assumptions, examples and source references. Normal library operations use no LLM, model API key or enterprise connector.
 
 The catalogue contains **48 units**. This edition publishes 40 in full and identifies 8 more as planned. The authored methods explain how to investigate operating situations, assess evidence and prepare the next useful result. Constructed examples illustrate their application. Read it at [the public library](https://operationsmanagement.tools/) or use [the MCP connection instructions](https://operationsmanagement.tools/connect). The source and deployment configurations are available in [the public repository](https://github.com/ansea09/ai-operations-manager).
 
 ## Find the contribution your work needs
+
+**Start with your situation.** [Describe what is happening](corpus/en/overview/compose-patterns-through-receiving-results.md#OM.G04:start-observation) when you have noticed an episode and want to understand it. [Check a proposed change](corpus/en/overview/compose-patterns-through-receiving-results.md#OM.G04:start-proposed-change) when someone already wants a tool, report or procedure. Either entry can help you clarify the request, choose how to proceed or use a sufficient existing result. An assistant connected by URL can use these entries with a question in the user's own language.
 
 **For Project, Delivery and Operations Managers in IT**, start with the [Software Operations profile (G09)](corpus/en/overview/software-operations.md). Use it when deciding what software work can start, how to group or split work items for a decision, which unit to count, whether a release reached its intended users, or how an incident changes a delivery commitment. The profile identifies the evidence that would change each decision and points to the relevant methods.
 

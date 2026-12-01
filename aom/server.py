@@ -20,8 +20,8 @@ from .reading import ReadingView, external_url, material_label, unit_url
 DESCRIPTIONS = {
     'get_corpus_status': 'Identify the current edition, source revisions and coverage. For first use set include_guide=true to receive OM.G05 at that same snapshot; finish any startup.next_request. With no arguments the status payload is unchanged.',
     'list_publications': 'List publications available for discovery in this edition.',
-    'get_table_of_contents': 'Discover compact cards, publication-wide subject and type counts and separate domain profiles. Supply unit for full metadata. route="OM.G04" returns diagnostic questions; a returned route ID gives conditions and optional reading requests. routes batches 1–8 unique anchored route IDs with individual outcomes, bounded to 128 KiB; split an oversized request. unit, route and routes are mutually exclusive. Keep expected_snapshot. Omitted details are not absent sources or relations; route conditions are not case findings.',
-    'search': 'Use query (not q) for English literal AND search. data.total_matches counts hits for these words and filters. Inspect first-page data.question_routes for distinguishing checks, conditional methods and work products, even beside literal hits. data.browse_questions or error.browse_questions offers a manual directory when available. Limits are 512 characters and 32 terms for execution, 4096 for intake. Execution-limit errors include error.details and error.recovery. Inspect data.filter_context for a legacy domain profile filter and recovery after no matches. Suggestions never rewrite or run the query. Compact is the default; use detail_level="full" for metadata. Read selected complete methods before use.',
+    'get_table_of_contents': 'Discover compact cards, publication-wide subject and type counts and separate domain profiles. Publication contents may offer data.situation_entries for a reader to choose an observation or proposed change and open its pinned section. Supply unit for full metadata. route="OM.G04" returns diagnostic questions; a returned route ID gives conditions and optional reading requests. routes batches 1–8 unique anchored route IDs with individual outcomes, bounded to 128 KiB; split an oversized request. unit, route and routes are mutually exclusive. Keep expected_snapshot. Omitted details are not absent sources or relations; route conditions are not case findings.',
+    'search': 'Use query (not q) for English literal AND search. data.total_matches counts hits for these words and filters. Inspect first-page data.question_routes for distinguishing checks, conditional methods and work products, even beside literal hits. When offered, data.situation_entries or error.situation_entries lets the reader choose how to start from their situation. Follow the chosen read_section request. data.browse_questions or error.browse_questions offers a manual directory when available. Limits are 512 characters and 32 terms for execution, 4096 for intake. Execution-limit errors include error.details and error.recovery. Inspect data.filter_context for a legacy domain profile filter and recovery after no matches. Suggestions never rewrite or run the query. Compact is the default; use detail_level="full" for metadata. Read selected complete methods before use.',
     'read_pattern': 'Read pattern_id at expected_snapshot. Use detail_level="compact" for canonical text with compact metadata and a metadata_request; default full preserves detailed metadata. Omit limit and offset for the full body; otherwise assemble portions using next_offset. Use read_materials for several selected complete units.',
     'read_section': 'Read publication and section at expected_snapshot; optional through selects an inclusive range within one unit. Use detail_level="compact" for canonical text with compact metadata; default full preserves detailed metadata. Omit limit and offset for all selected text; otherwise assemble portions using next_offset. A complete section is not a complete unit. Use read_materials for selected complete units.',
     'read_materials': 'Read 1–16 unique full unit IDs in one publication at expected_snapshot. detail_level defaults to compact; full adds detailed metadata without changing canonical text. max_bytes bounds application JSON (4096–131072; default 32768). Inspect each item status, assemble text portions, and follow the exact next_request until complete. Keep snapshot, units, level and budget unchanged with cursor. Read only needed units; complete delivery is not proof of reading or application.',
@@ -384,18 +384,20 @@ def create_app(store, *, public=None, ready_snapshot=None):
                          '</p><ul>' + ''.join(choices) + '</ul></article>')
         return '<section aria-label="Working questions"><h2>Working questions</h2>' + ''.join(cards) + '</section>'
 
+    def situation_navigation(data, snapshot):
+        entries = data.get('situation_entries')
+        if not entries:
+            return ''
+        return ('<nav aria-label="Start with your situation"><h2>Start with your situation</h2>' +
+                search_suggestions(entries['choices'], snapshot) + '</nav>')
+
     def search_question_directory(data, snapshot):
         menu = data.get('browse_questions')
         if not menu:
             return ''
-        links = []
-        for choice in menu['choices']:
-            args = choice['request']['arguments']
-            links.append('<li>' + anchor(unit_url(args['section'], args['publication'], snapshot),
-                                         choice['label']) + '</li>')
         return ('<details><summary>Browse the publication by working question</summary>'
                 '<p>Choose a question if it describes your decision. These are directory entries '
-                'for the whole publication.</p><ul>' + ''.join(links) + '</ul></details>')
+                'for the whole publication.</p>' + search_suggestions(menu['choices'], snapshot) + '</details>')
 
     def search_suggestions(suggestions, snapshot):
         links = []
@@ -472,6 +474,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
         content = ('<h1>Operations methods library</h1>'
                    '<p>Connect operating commitments, work, shared resources and the result a recipient can use. '
                    'Find a method for the question in front of you, read its conditions and choose a sufficient next result.</p>'
+                   + situation_navigation(catalogue['data'], snapshot) +
                    '<h2>Start with your work</h2><div class="entries">')
         for uid, label in entries:
             if uid in cards:
@@ -514,7 +517,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
         if (kind and kind not in kinds) or (topic and topic not in subjects | profiles):
             return page('Library response', '<p>Unknown catalogue filter.</p>', snapshot, 400)
         rows = [row for row in data['sections'] if (not kind or row['kind'] == kind) and (not topic or topic in row.get('topics', []))]
-        content = '<h1>Contents</h1>' + profile_entry(data['profiles'], snapshot)
+        content = '<h1>Contents</h1>' + situation_navigation(data, snapshot) + profile_entry(data['profiles'], snapshot)
         if topic in profiles:
             content += '<p>This profile filter selects its guide. ' + anchor(
                 contents_url(pub, snapshot, **({'kind': kind} if kind else {})), 'Browse without the profile filter') + '</p>'
@@ -656,6 +659,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
                        ' for these words and filters.</p>')
         content += search_filter_context(data, snapshot)
         content += search_work_questions(data, snapshot)
+        content += situation_navigation(data, snapshot)
         content += search_question_directory(data, snapshot)
         content += search_recovery(data, snapshot)
         for row in data.get('results', []):

@@ -2,7 +2,7 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.5.1
+version: 0.6.0
 language: en
 updated: 2026-12-01
 author: Anna Lubenchenko
@@ -40,6 +40,24 @@ relations:
 # Compose Patterns through Receiving Results
 
 Use this guide to connect methods when their results serve one operating question. The output is a supported next use, a conditional continuation, a reuse decision or a sufficient stop. Pattern numbers, linked titles and publication order do not prescribe a process. Read the receiving procedure and its ordinary limits before recommending it.
+
+<a id="OM.G04:start-observation"></a>
+## Describe what is happening
+
+“We only hear about a late order when the customer calls.” Start with one episode. Who needed to act, by when, and what happened to that person or their work? Use the observations already available. A useful first product might be a timeline showing the promise, the first visible warning, who received it and the last moment a response could have helped. Mark missing events as unknown.
+
+If a warning reached the team while someone could still act, trace the decision or handoff. If the first warning came after that opportunity, check where an earlier signal could have been obtained. Keep possible explanations open until an observation can distinguish them. For a future risk, use a bounded scenario and identify what would make it observable.
+
+Open [Ground the requested work](#OM.G04:diagnostic-ground-request) when the effect, recipient or criterion still changes the decision. Open [Prepare the next useful step](#OM.G04:diagnostic-prepare-next-step) when the purpose is clear and the choice concerns how to investigate or act. An existing procedure or sufficient answer can settle the question directly.
+
+<a id="OM.G04:start-proposed-change"></a>
+## Check a proposed change
+
+“We need a dashboard for late orders.” Keep the proposed change in the request. Who would use it, at what moment, to make which decision? Check any existing agreement first. If the request also describes an episode, use that evidence directly. Ask for one missing fact when its answer would change the next action.
+
+A shift lead may need time to reroute an order. Compare the first usable warning with the last rerouting opportunity on one order. A customer may instead require an agreed daily list of overdue orders. Prepare a sample for that recipient to check against the agreed fields and delivery time. The same dashboard can serve different decisions. An agreed deliverable can proceed to its remaining implementation or acceptance question.
+
+Open [Ground the requested work](#OM.G04:diagnostic-ground-request) when its use or recipient remains unclear. Open [Prepare the next useful step](#OM.G04:diagnostic-prepare-next-step) when the grounds support a test, design choice or delivery step. Name the product of that step and who can use it. Reuse an adequate existing result when available.
 
 <a id="OM.G04:operating-questions"></a>
 ## Choose an operating question

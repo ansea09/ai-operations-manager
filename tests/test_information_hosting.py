@@ -13,6 +13,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from aom.build import build
 from aom.hosting import PublicHosting
+from aom.navigation import select_text
 from aom.store import activate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -112,6 +113,27 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
         for sid in ('OM.G04:operating-questions', 'OM.G09:choose-the-method'):
             route = next(url for url in page.links if urlsplit(url).path == '/unit/' + sid)
             self.assertEqual([self.snapshot], parse_qs(urlsplit(route).query)['snapshot'])
+
+    async def test_situation_starts_on_home_catalogue_and_empty_search_open_the_exact_sections(self):
+        async with self.web() as web:
+            for path, args in [('/', {}), ('/publication/AOM.Library', self.params()),
+                               ('/search', {'q': 'glacier-marker', 'kind': 'pattern'})]:
+                with self.subTest(path=path):
+                    response = await web.get(path, params=args)
+                    page = self.html(response)
+                    self.assertIn('<h2>Start with your situation</h2>', response.text)
+                    for sid, label in [('OM.G04:start-observation', 'Describe what is happening'),
+                                       ('OM.G04:start-proposed-change', 'Check a proposed change')]:
+                        self.assertIn(label, page.labels)
+                        url, = [link for link in page.links if urlsplit(link).path == '/unit/' + sid]
+                        self.assertEqual({'publication': ['AOM.Library'], 'snapshot': [self.snapshot]},
+                                         parse_qs(urlsplit(url).query))
+                        read = self.html(await web.get(url))
+                        expected, _ = select_text(self.source('OM.G04'), 'OM.G04', sid)
+                        self.assertEqual(expected, ''.join(read.canonical))
+                        for next_section in ('diagnostic-ground-request', 'diagnostic-prepare-next-step'):
+                            self.assertTrue(any(urlsplit(link).path == '/unit/OM.G04:' + next_section
+                                                for link in read.links))
 
     async def test_catalogue_type_and_topic_are_independent_filters(self):
         async with self.web() as web:

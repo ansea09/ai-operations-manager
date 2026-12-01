@@ -27,7 +27,7 @@ from .constraints import (IDENTIFIER, SECTION_IDENTIFIER, valid_topic, QUERY_LIM
 from .snapshot import PUBLIC_SCOPE, PUBLIC_SCOPES, read_unit, verify_index, verify_snapshot
 from .search import make_snippet, search_phrase_query, search_terms
 from .discovery import (browse_questions, profile_filter_context, profile_route, question_routes, recovery_needed, search_recovery,
-                        work_question_match, work_question_routes)
+                        situation_entries, work_question_match, work_question_routes)
 from .store import active_snapshot, cursor_secret
 from .navigation import (parse_sections, select_text, source_range, citation,
                          source_locator, matching_section, external_url, prose_start)
@@ -282,6 +282,8 @@ class Library:
                          "details": details,
                          "recovery": search_recovery(args, snapshot, empty=True,
                                                      available_sections=sections, rejected=True)}
+                if entries := situation_entries(sections, snapshot):
+                    error["situation_entries"] = entries
                 menu = browse_questions(sections, snapshot)
                 if menu:
                     error["browse_questions"] = menu
@@ -679,6 +681,10 @@ class Library:
                       'facets': {'count_scope': 'publication',
                                  'topics': [{'value': value, 'count': count} for value, count in sorted(topics.items())],
                                  'kinds': [{'value': value, 'count': count} for value, count in sorted(kinds.items())]}}
+            guide = units.get('OM.G04')
+            if publication == 'AOM.Library' and guide and guide['publication'] == publication:
+                if entries := situation_entries(self._section_ids(directory, guide), snapshot):
+                    result['situation_entries'] = entries
             if catalogue:
                 result['source_catalogue'] = catalogue['locator']
             return result
@@ -788,6 +794,9 @@ class Library:
         cursor = self._cursor("search", args, snapshot, position + limit) if len(ids) > limit else None
         return self._search_result(directory, handle, args, snapshot, results, cursor, total_matches)
 
+    def _section_ids(self, directory, unit):
+        return {row["id"] for row in parse_sections(self._text(directory, unit), unit["id"])}
+
     def _discovery_sections(self, directory, handle):
         # Verify authored route availability in this admitted immutable edition.
         sections = set()
@@ -797,8 +806,7 @@ class Library:
             if unit and unit["publication"] == "AOM.Library":
                 sections.add(uid)
                 if subsection:
-                    sections.update(section["id"] for section in
-                                    parse_sections(self._text(directory, unit), uid))
+                    sections.update(self._section_ids(directory, unit))
         return sections
 
     def _search_result(self, directory, handle, args, snapshot, results, cursor, total_matches):
@@ -818,6 +826,8 @@ class Library:
                                             kind=args.get("kind"), topic=args.get("topic"))
                 if cards:
                     data["question_routes"] = cards
+            if first_lookup and not results and (entries := situation_entries(sections, snapshot)):
+                data["situation_entries"] = entries
             if show_directory and "question_routes" not in data:
                 menu = browse_questions(sections, snapshot)
                 if menu:

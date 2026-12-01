@@ -2,7 +2,7 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.9.1
+version: 0.10.0
 language: en
 updated: 2026-12-01
 author: Anna Lubenchenko
@@ -68,6 +68,10 @@ Choose by the decision and the user's requested scope. A software release at a f
 <a id="OM.G05:choose-a-supported-continuation"></a>
 ## Resolve the consequential choice
 
+Accept the user's own wording and language. For an account of events use [Describe what is happening](compose-patterns-through-receiving-results.md#OM.G04:start-observation). For a requested tool, report or process use [Check a proposed change](compose-patterns-through-receiving-results.md#OM.G04:start-proposed-change). Read the relevant entry directly at the current snapshot when it will help. A mixed account can supply both the episode and the suggested change. Use those details immediately. A known material, a settled requirement or an adequate procedure can be followed directly.
+
+Separate the observation, its consequence for a recipient, a possible explanation and the proposed action. Identify the open decision, check available evidence, and ask only for a fact that would change what happens next. Where the cause is open, give a discriminating observation and a usable first product. Where the requirement is settled, prepare the next delivery or acceptance step. Name the recipient and how they will use the product.
+
 Separate what the user wants you to establish or prepare from what participants have agreed to perform. Inspect available context before asking for more. A long request can contain several questions with different evidence needs; preserve those questions and continue the parts whose grounds are sufficient.
 
 When the choice remains open between grounding a request, preparing a next step, reconciling a transfer, checking completion and assessing a wait, use the [compact routes in G04](compose-patterns-through-receiving-results.md#OM.G04:diagnostic-routes). Call `get_table_of_contents` with `publication: "AOM.Library"`, `route: "OM.G04"` and the current `expected_snapshot`. The directory returns each route's ID, title, question, result and detail request. Copy a returned ID into `route` to obtain its conditions, branch consequences, reuse boundary and requests for its example and available methods. To compare several live alternatives, supply `routes` with 1–8 unique anchored route IDs copied from that directory. Each returned route has its own `status` and either `data` or `error`; inspect each one before comparing. `route`, `routes` and `unit` are mutually exclusive. Route bundles are limited to 128 KiB of application JSON; split an oversized selection as requested. The default catalogue remains the material directory.
@@ -117,6 +121,8 @@ Relations and `backlinks` help find a useful next result. A `requires_result` ed
 
 <a id="OM.G05:recover-a-successful-empty-search"></a>
 ## Recover an empty, restricted or rejected search
+
+On an empty literal search, `data.situation_entries`, when present, contains two optional starting points for free-form accounts. Choose the one that helps with the original question and follow its exact reading request. These publication-wide links also appear in the material catalogue. They carry no ranking or diagnosis. If the person supplied enough context, continue directly without asking them to select a label.
 
 The search uses literal words with AND matching; adding terms can exclude a useful candidate. Within that eligible set, results rank by distinct query terms in the title, then by the presence of any adjacent pair of query terms in either order, then by BM25 and unit ID. The pair signal is yes/no: it does not require the order in which you wrote the terms. Search does not infer synonyms, and its order does not establish that the first result fits the operating question. A timeout, permission error, unavailable service or `snapshot_mismatch` response is a failed request, not a successful empty result. Resolve the reported failure or disclose it; for a changed snapshot, obtain the current edition and restart affected discovery instead of carrying an old cursor forward.
 

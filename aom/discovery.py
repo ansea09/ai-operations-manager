@@ -127,6 +127,16 @@ def work_question_routes(query, available_sections, snapshot, *, units, kind=Non
     return routes
 
 
+def situation_entries(available_sections, snapshot):
+    """Two optional starting points, each admitted by its canonical section in this edition."""
+    starts = (("OM.G04:start-observation", "Describe what is happening"),
+              ("OM.G04:start-proposed-change", "Check a proposed change"))
+    choices = [{"label": label, "request": _read_section(section, snapshot)}
+               for section, label in starts if section in available_sections]
+    if choices:
+        return {"scope": "publication", "selection": "reader_choice", "choices": choices}
+
+
 def browse_questions(available_sections, snapshot):
     """An unranked publication directory, independent of submitted wording and filters."""
     choices = [{"label": card["question"], "request": _read_section(card["section"], snapshot)}

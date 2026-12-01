@@ -978,6 +978,9 @@
                         "$ref": "#/$defs/diagnostic_route_summary"
                       }
                     },
+                    "situation_entries": {
+                      "$ref": "#/$defs/reader_choice_menu"
+                    },
                     "profiles": {
                       "type": "array",
                       "items": {
@@ -1115,6 +1118,9 @@
                   "items": {
                     "$ref": "#/$defs/work_question_route"
                   }
+                },
+                "situation_entries": {
+                  "$ref": "#/$defs/reader_choice_menu"
                 },
                 "browse_questions": {
                   "$ref": "#/$defs/browse_questions"
@@ -1349,6 +1355,9 @@
                 },
                 "filter_context": {
                   "$ref": "#/$defs/profile_filter_context"
+                },
+                "situation_entries": {
+                  "$ref": "#/$defs/reader_choice_menu"
                 },
                 "browse_questions": {
                   "$ref": "#/$defs/browse_questions"
@@ -2991,7 +3000,8 @@
       ],
       "additionalProperties": false
     },
-    "browse_questions": {
+    "browse_questions": {"$ref": "#/$defs/reader_choice_menu"},
+    "reader_choice_menu": {
       "type": "object",
       "properties": {
         "scope": {
