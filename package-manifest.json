@@ -33,10 +33,10 @@
       "sha256": "4f17c5f636c634f171cb553e6f45ffdf9fa3eedcf448644090b9347be2da7505"
     },
     {
-      "bytes": 3191,
+      "bytes": 3713,
       "license": "CC-BY-4.0",
       "path": "CONTRIBUTING.md",
-      "sha256": "0371038049da15b606e54c4e1d89bd6d1f0a2812ffcc4c55779ae51f27507c50"
+      "sha256": "a8b895ce8753944e994e953ef5f37409fb89aaaf22cf61530f80d974e425275a"
     },
     {
       "bytes": 18277,
@@ -963,5 +963,5 @@
       "sha256": "dda9f46c1f9130c5e8bfdcddedb0779f8ba3e743cb999f5a67a2d3692fe7fed8"
     }
   ],
-  "content_id": "d6028caf49196e363042cbc73964dc318d390790ce49e125f5ce7a3ac2e172eb"
+  "content_id": "fd212b85187e09d7ed4e6f6f8e385b87c62f2dd015f4e0e7abd98e6cc4a36d71"
 }
