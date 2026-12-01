@@ -75,6 +75,8 @@ Reuse a complete guide reading while its edition and working context remain avai
 
 Once the necessary units are known, `read_materials` retrieves 1–16 unique full unit IDs at one snapshot. It defaults to compact metadata and a 32,768-byte application JSON budget, configurable from 4,096 to 131,072 bytes. Inspect individual item results, follow each exact continuation and verify assembled full text before applying a method. Grouped reads do not select methods or justify reading every available unit. [Efficient reading](docs/efficient-reading.md) explains all five changes: selected material bundles, compact full-text metadata, route comparison, status with G05, and shorter tool instructions. It documents limits, compatibility and what must be measured before claiming savings.
 
+The MCP adapter also delivers separate [editorial guidance](docs/editorial-guidance.md) in initialization and successful status responses. These limited, non-confidential recommendations help assistants explain conditions and next actions in the user's language. They are outside the canonical corpus, search and website pages. Client delivery does not guarantee application; the linked contract describes the access boundary and checks.
+
 For a first conversation, use this connection check:
 
 > Use AI Operations Manager. Read its usage guide, then help assess the following request: [your request]. Explain what the available facts support, a suitable method, and the next useful work product.
