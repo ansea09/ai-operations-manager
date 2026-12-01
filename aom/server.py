@@ -14,16 +14,17 @@ from .admission import serving_policy
 from .common import AOMError, sha256_bytes
 from .discovery import profile_route, question_routes
 from .library import Library
-from .guidance import BOOTSTRAP, response_guidance
+from .guidance import BOOTSTRAP, ENTRY_FALLBACK, response_guidance
 from .reading import ReadingView, external_url, material_label, unit_url
 
 DESCRIPTIONS = {
-    'get_corpus_status': 'Identify the current edition, source revisions and corpus coverage.',
+    'get_corpus_status': 'Identify the current edition, source revisions and coverage. For first use set include_guide=true to receive OM.G05 at that same snapshot; finish any startup.next_request. With no arguments the status payload is unchanged.',
     'list_publications': 'List publications available for discovery in this edition.',
-    'get_table_of_contents': 'Discover compact unit cards, subject topics, kinds and separate profile entry points in a publication. Counts summarize omitted detail. Supply unit with a returned card id to obtain its full authored relations, source references, resolved sources and addressable subsections. Keep expected_snapshot for connected reads; omitted details in the compact catalogue are not absent relationships or sources.',
-    'search': 'Find candidates using query (not q). English literal words match with AND. On the first page inspect data.question_routes when present, even beside literal hits. Each working question offers a distinguishing check, conditional methods and work products. When direct wording finds no suitable card, data.browse_questions or error.browse_questions can offer an unranked publication directory for the reader to choose from. data.total_matches counts literal hits for the active filters. Execution is limited to 512 characters and 32 terms; the input boundary is 4096 characters. An over-limit query within that boundary returns invalid_argument with error.details and error.recovery; no literal search was run. data.filter_context explains that a domain profile topic locates its guide, not every method applicable to that work, even when results are nonempty. detail_level defaults to compact; request full for complete candidate metadata, or use get_table_of_contents with a selected unit. Recovery suggestions are explicit choices; the original query is never silently rewritten. Check kind/topic filters after no matches. Read full methods; an irrelevant hit is not evidence.',
-    'read_pattern': 'Read a pattern by pattern_id with expected_snapshot. Omit limit and offset for the full body. For portions copy next_offset to offset until null, preserving the snapshot.',
-    'read_section': 'Read a complete unit or an authored subsection address: publication, section and expected_snapshot are required. Optional through includes the ending subsection within the same unit. For the usage guide use AOM.Library and OM.G05. Omit limit and offset for full selected text; follow next_offset to offset for portions and retain the selection.',
+    'get_table_of_contents': 'Discover compact cards, publication-wide subject and type counts and separate domain profiles. Supply unit for full metadata. route="OM.G04" returns diagnostic questions; a returned route ID gives conditions and optional reading requests. routes batches 1–8 unique anchored route IDs with individual outcomes, bounded to 128 KiB; split an oversized request. unit, route and routes are mutually exclusive. Keep expected_snapshot. Omitted details are not absent sources or relations; route conditions are not case findings.',
+    'search': 'Use query (not q) for English literal AND search. data.total_matches counts hits for these words and filters. Inspect first-page data.question_routes for distinguishing checks, conditional methods and work products, even beside literal hits. data.browse_questions or error.browse_questions offers a manual directory when available. Limits are 512 characters and 32 terms for execution, 4096 for intake. Execution-limit errors include error.details and error.recovery. Inspect data.filter_context for a legacy domain profile filter and recovery after no matches. Suggestions never rewrite or run the query. Compact is the default; use detail_level="full" for metadata. Read selected complete methods before use.',
+    'read_pattern': 'Read pattern_id at expected_snapshot. Use detail_level="compact" for canonical text with compact metadata and a metadata_request; default full preserves detailed metadata. Omit limit and offset for the full body; otherwise assemble portions using next_offset. Use read_materials for several selected complete units.',
+    'read_section': 'Read publication and section at expected_snapshot; optional through selects an inclusive range within one unit. Use detail_level="compact" for canonical text with compact metadata; default full preserves detailed metadata. Omit limit and offset for all selected text; otherwise assemble portions using next_offset. A complete section is not a complete unit. Use read_materials for selected complete units.',
+    'read_materials': 'Read 1–16 unique full unit IDs in one publication at expected_snapshot. detail_level defaults to compact; full adds detailed metadata without changing canonical text. max_bytes bounds application JSON (4096–131072; default 32768). Inspect each item status, assemble text portions, and follow the exact next_request until complete. Keep snapshot, units, level and budget unchanged with cursor. Read only needed units; complete delivery is not proof of reading or application.',
     'backlinks': 'Find incoming mentions and authored relations, plus outgoing authored connections. Retain their condition, receiving result and reuse or stop boundary.',
 }
 
@@ -73,6 +74,25 @@ def _bound_sdk_diagnostics():
                 logger.addFilter(item)
 
 
+def _inline_schema(value, document):
+    """Make published tool schemas self-contained within their MCP envelope."""
+    if isinstance(value, list):
+        return [_inline_schema(item, document) for item in value]
+    if not isinstance(value, dict):
+        return value
+    siblings = {key: _inline_schema(item, document) for key, item in value.items() if key != '$ref'}
+    if '$ref' not in value:
+        return siblings
+    reference = value['$ref']
+    if not reference.startswith('#/$defs/'):
+        raise ValueError('Only local contract definitions can be published.')
+    target = document
+    for component in reference[2:].split('/'):
+        target = target[component.replace('~1', '/').replace('~0', '~')]
+    resolved = _inline_schema(target, document)
+    return {'allOf': [resolved, siblings]} if siblings else resolved
+
+
 def make_mcp(library, *, public=False):
     from mcp.server.lowlevel import Server
     import mcp.types as types
@@ -82,9 +102,10 @@ def make_mcp(library, *, public=False):
                     instructions='English operations library. ' + mode + ' ' + BOOTSTRAP)
     schema = json.loads((Path(__file__).resolve().parents[1] / 'schemas/application-contract.schema.json').read_text())
     definitions = []
-    for branch in schema['$defs']['request']['oneOf']:
+    for source_branch in schema['$defs']['request']['oneOf']:
+        branch = _inline_schema(source_branch, schema)
         name = branch['properties']['tool']['const']
-        definitions.append(types.Tool(name=name, description=DESCRIPTIONS[name] + '\n\n' + BOOTSTRAP,
+        definitions.append(types.Tool(name=name, description=DESCRIPTIONS[name] + '\n\n' + ENTRY_FALLBACK,
             inputSchema=branch['properties']['arguments'],
             annotations=types.ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)))
 
@@ -725,7 +746,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
         return page('Connect to AI Operations Manager',
             '<h1>Connect your MCP client</h1><p>Paste this site address into your client and choose Streamable HTTP.</p>'
             '<pre>' + escape(origin) + '/</pre>'
-            '<p>Authentication: none. The seven tools only read this English methods library. '
+            '<p>Authentication: none. The eight tools only read this English methods library. '
             'Your client sends tool arguments, including search terms, to this service. '
             'Do not send client records, personal data or secrets.</p>'
             '<h2 id="codex">Connect from Codex</h2>'
@@ -736,14 +757,17 @@ def create_app(store, *, public=None, ready_snapshot=None):
             'and <code>list_publications</code>, then read a complete method. '
             'Use each method with the evidence and applicability conditions stated in its text.</p>'
             '<p>No skill installation is required. Ask your assistant: Use AI Operations Manager, read its usage guide, then help with my task.</p>'
-            '<p>Call <code>get_corpus_status</code>, then <code>read_section</code> with publication <code>AOM.Library</code>, section <code>OM.G05</code> and the returned <code>expected_snapshot</code>. '
-            'Omit reading limits for the complete guide; if a local subset lacks it, report that limit. '
+            '<p>For first use call <code>get_corpus_status</code> with <code>include_guide: true</code>. '
+            'Read <code>OM.G05</code> in <code>data.startup</code> and follow any <code>next_request</code> '
+            'until the guide is complete. It uses the same snapshot as status. If a local subset lacks it, report that limit. '
+            'Reuse a complete guide reading while its edition and context remain available; a status-only call with no arguments remains supported. '
             'The server supplies instructions; whether the client loads and follows them must be checked in that client.</p>'
-            '<p>For Project, Delivery and Operations Managers in IT, ask the assistant to read the Software Operations '
-            'profile (<code>OM.G09</code>) after the usage guide. Select a method for the current software change '
-            'or service decision. For physical manufacturing decisions, read Manufacturing Operations '
-            '(<code>OM.G10</code>). For plant warehouse execution, read Plant Warehouse Operations '
-            '(<code>OM.G11</code>). If a local edition lacks the applicable profile, use the available general route.</p>'
+            '<p>For Project, Delivery and Operations Managers in IT, ask the assistant to read the complete Software Operations '
+            'profile (<code>OM.G09</code>) explicitly after the usage guide, using compact detail at the same snapshot. '
+            'Select a method for the current software change '
+            'or service decision. For physical manufacturing, read Manufacturing Operations (<code>OM.G10</code>); '
+            'for plant warehouse work, read Plant Warehouse Operations (<code>OM.G11</code>). '
+            'If a local edition lacks the applicable profile, use the available general route.</p>'
             '<p>Optional English client skill: <a href="https://github.com/ansea09/ai-operations-manager/blob/main/skills/operations-manager/SKILL.md">Operations Manager</a>. '
             'The optional skill points to the same server guide. Server updates do not replace installed skill files; refresh the client connection if tool descriptions are cached. '
             'For operating-question routes, read the <a href="https://github.com/ansea09/ai-operations-manager/blob/main/corpus/en/overview/compose-patterns-through-receiving-results.md">published G04 guide</a>; a local subset may not include it.</p>'

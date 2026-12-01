@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:ai-operations-manager:application-contract:0.1.1",
   "title": "AI Operations Manager application contract, design revision 0.1.1",
-  "description": "Application request and structured-response shapes, not MCP JSON-RPC envelopes. Synthetic fixtures and local invariant checks do not establish server conformance. Version 0.7 adds catalogue cards, authored topic facets, explicit section addresses and ranges, source locators and reading context; existing request fields and full-unit reads remain valid. Version 0.8 returns compact publication cards by default; use the existing unit argument for complete relations, sources and subsection addresses. Full reading retains its detail. Search defaults to compact cards with explicit full detail on request and optional typed recovery choices; recovery never rewrites the submitted query. These additive fields remain optional for historical exchange fixtures.",
+  "description": "Application request and structured-response shapes, not MCP JSON-RPC envelopes. Synthetic fixtures and local invariant checks do not establish server conformance. Version 0.7 adds catalogue cards, authored topic facets, explicit section addresses and ranges, source locators and reading context; existing request fields and full-unit reads remain valid. Version 0.8 returns compact publication cards by default; use the existing unit argument for complete relations, sources and subsection addresses. Full reading retains its detail. Search defaults to compact cards with explicit full detail on request and optional typed recovery choices; recovery never rewrites the submitted query. These additive fields remain optional for historical exchange fixtures. Version 0.13 adds the optional mutually exclusive route argument and snapshot-derived diagnostic route views; existing material requests retain their shapes. Additive call-efficiency options preserve historical requests and responses: read_pattern and read_section accept compact detail explicitly while omitted detail remains full; read_materials returns snapshot-bound, byte-bounded material chunks with exact continuation requests; get_table_of_contents accepts batches of diagnostic routes; get_corpus_status can include a compact startup guide bundle.",
   "type": "object",
   "properties": {
     "request": {
@@ -310,6 +310,9 @@
         },
         "reading_context": {
           "$ref": "#/$defs/reading_context"
+        },
+        "metadata_request": {
+          "$ref": "#/$defs/metadata_request"
         }
       },
       "required": [
@@ -423,7 +426,12 @@
             },
             "arguments": {
               "type": "object",
-              "properties": {},
+              "properties": {
+                "include_guide": {
+                  "type": "boolean",
+                  "description": "When true, include the first compact OM.G05 startup bundle with a 32768-byte budget; omitted or false preserves the existing status response."
+                }
+              },
               "required": [],
               "additionalProperties": false
             }
@@ -486,13 +494,51 @@
                 "unit": {
                   "type": "string",
                   "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                },
+                "route": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])",
+                  "description": "Use a guide ID such as OM.G04 for its compact diagnostic routes, or a returned route ID for full conditions. Mutually exclusive with unit and routes."
+                },
+                "routes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 8,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}:[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                  },
+                  "description": "Read up to eight returned diagnostic route IDs as full route views. Mutually exclusive with unit and route. The complete application JSON response is bounded to 131072 UTF-8 bytes."
                 }
               },
               "required": [
                 "publication",
                 "expected_snapshot"
               ],
-              "additionalProperties": false
+              "additionalProperties": false,
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "unit",
+                      "route"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "unit",
+                      "routes"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "route",
+                      "routes"
+                    ]
+                  }
+                ]
+              }
             }
           },
           "required": [
@@ -585,6 +631,13 @@
                 "limit": {
                   "type": "integer",
                   "minimum": 1
+                },
+                "detail_level": {
+                  "enum": [
+                    "compact",
+                    "full"
+                  ],
+                  "description": "Omitted means full for backward compatibility. Compact preserves text, citations, offsets and reading context while replacing expanded unit metadata with its compact summary and an explicit metadata_request."
                 }
               },
               "required": [
@@ -632,6 +685,13 @@
                 "through": {
                   "type": "string",
                   "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+                },
+                "detail_level": {
+                  "enum": [
+                    "compact",
+                    "full"
+                  ],
+                  "description": "Omitted means full for backward compatibility. Compact preserves text, citations, offsets and reading context while replacing expanded unit metadata with its compact summary and an explicit metadata_request."
                 }
               },
               "required": [
@@ -647,6 +707,9 @@
             "arguments"
           ],
           "additionalProperties": false
+        },
+        {
+          "$ref": "#/$defs/read_materials_request"
         },
         {
           "type": "object",
@@ -786,6 +849,9 @@
                     "evidence_refs"
                   ],
                   "additionalProperties": false
+                },
+                "startup": {
+                  "$ref": "#/$defs/read_materials_data"
                 }
               },
               "required": [
@@ -869,71 +935,122 @@
               "minLength": 1
             },
             "data": {
-              "type": "object",
-              "properties": {
-                "publication": {
-                  "type": "string",
-                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
-                },
-                "sections": {
-                  "type": "array",
-                  "items": {
-                    "anyOf": [
-                      {
-                        "$ref": "#/$defs/section"
-                      },
-                      {
-                        "$ref": "#/$defs/subsection"
-                      }
-                    ]
-                  }
-                },
-                "facets": {
-                  "$ref": "#/$defs/facets"
-                },
-                "unit": {
-                  "$ref": "#/$defs/section"
-                },
-                "source_catalogue": {
-                  "$ref": "#/$defs/locator"
-                },
-                "detail_level": {
-                  "enum": [
-                    "compact",
-                    "full"
-                  ]
-                },
-                "profiles": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "id": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "title": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "request": {
-                        "$ref": "#/$defs/recovery_read_request"
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "publication": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                    },
+                    "sections": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/section"
+                          },
+                          {
+                            "$ref": "#/$defs/subsection"
+                          }
+                        ]
                       }
                     },
-                    "required": [
-                      "id",
-                      "title",
-                      "request"
-                    ],
-                    "additionalProperties": false
-                  }
+                    "facets": {
+                      "$ref": "#/$defs/facets"
+                    },
+                    "unit": {
+                      "$ref": "#/$defs/section"
+                    },
+                    "source_catalogue": {
+                      "$ref": "#/$defs/locator"
+                    },
+                    "detail_level": {
+                      "enum": [
+                        "compact",
+                        "full"
+                      ]
+                    },
+                    "diagnostic_routes": {
+                      "type": "array",
+                      "maxItems": 32,
+                      "items": {
+                        "$ref": "#/$defs/diagnostic_route_summary"
+                      }
+                    },
+                    "profiles": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "title": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "request": {
+                            "$ref": "#/$defs/recovery_read_request"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "title",
+                          "request"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "publication",
+                    "sections"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "publication": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                    },
+                    "route_schema": {
+                      "const": "aom-diagnostic-routes-v1"
+                    },
+                    "source": {
+                      "$ref": "#/$defs/locator"
+                    },
+                    "detail_level": {
+                      "const": "compact"
+                    },
+                    "routes": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 32,
+                      "items": {
+                        "$ref": "#/$defs/diagnostic_route_summary"
+                      }
+                    }
+                  },
+                  "required": [
+                    "publication",
+                    "route_schema",
+                    "source",
+                    "detail_level",
+                    "routes"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "$ref": "#/$defs/diagnostic_route_data"
+                },
+                {
+                  "$ref": "#/$defs/diagnostic_routes_data"
                 }
-              },
-              "required": [
-                "publication",
-                "sections"
-              ],
-              "additionalProperties": false
+              ]
             }
           },
           "required": [
@@ -1072,6 +1189,31 @@
           "type": "object",
           "properties": {
             "tool": {
+              "const": "read_materials"
+            },
+            "status": {
+              "const": "ok"
+            },
+            "snapshot": {
+              "type": "string",
+              "minLength": 1
+            },
+            "data": {
+              "$ref": "#/$defs/read_materials_data"
+            }
+          },
+          "required": [
+            "tool",
+            "status",
+            "snapshot",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tool": {
               "const": "backlinks"
             },
             "status": {
@@ -1134,6 +1276,7 @@
                 "search",
                 "read_pattern",
                 "read_section",
+                "read_materials",
                 "backlinks"
               ]
             },
@@ -1986,6 +2129,804 @@
         "received"
       ],
       "additionalProperties": false
+    },
+    "diagnostic_route_request": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "const": "get_table_of_contents"
+        },
+        "arguments": {
+          "type": "object",
+          "properties": {
+            "publication": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+            },
+            "route": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+            },
+            "expected_snapshot": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "publication",
+            "route",
+            "expected_snapshot"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "tool",
+        "arguments"
+      ],
+      "additionalProperties": false
+    },
+    "diagnostic_route_summary": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "question_answered": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result_and_use": {
+          "type": "string",
+          "minLength": 1
+        },
+        "detail_request": {
+          "$ref": "#/$defs/diagnostic_route_request"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "question_answered",
+        "result_and_use",
+        "detail_request"
+      ],
+      "additionalProperties": false
+    },
+    "diagnostic_method_basis": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+            },
+            "availability": {
+              "const": "unavailable"
+            }
+          },
+          "required": [
+            "id",
+            "availability"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+            },
+            "availability": {
+              "const": "available"
+            },
+            "intended_use": {
+              "type": "string",
+              "minLength": 1
+            },
+            "applicability": {
+              "type": "string",
+              "minLength": 1
+            },
+            "read_request": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "tool": {
+                      "const": "read_section"
+                    },
+                    "arguments": {
+                      "type": "object",
+                      "properties": {
+                        "publication": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                        },
+                        "section": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+                        },
+                        "expected_snapshot": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "offset": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "limit": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "through": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+                        }
+                      },
+                      "required": [
+                        "publication",
+                        "section",
+                        "expected_snapshot"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "tool",
+                    "arguments"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "tool": {
+                      "const": "read_pattern"
+                    },
+                    "arguments": {
+                      "type": "object",
+                      "properties": {
+                        "pattern_id": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                        },
+                        "expected_snapshot": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "offset": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "limit": {
+                          "type": "integer",
+                          "minimum": 1
+                        }
+                      },
+                      "required": [
+                        "pattern_id",
+                        "expected_snapshot"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "tool",
+                    "arguments"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "availability",
+            "intended_use",
+            "applicability",
+            "read_request"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "diagnostic_route": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "question_answered": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result_and_use": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fit_conditions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exclusion_conditions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "discriminating_question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "branch_consequences": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reuse_or_stop": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method_refs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+          }
+        },
+        "method_basis": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/diagnostic_method_basis"
+          }
+        },
+        "citation": {
+          "$ref": "#/$defs/citation"
+        },
+        "read_request": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "const": "read_section"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "publication": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                },
+                "section": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+                },
+                "expected_snapshot": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "through": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+                }
+              },
+              "required": [
+                "publication",
+                "section",
+                "expected_snapshot"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "tool",
+            "arguments"
+          ],
+          "additionalProperties": false
+        },
+        "example_request": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "const": "read_section"
+            },
+            "arguments": {
+              "type": "object",
+              "properties": {
+                "publication": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                },
+                "section": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+                },
+                "expected_snapshot": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "through": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+                }
+              },
+              "required": [
+                "publication",
+                "section",
+                "expected_snapshot"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "tool",
+            "arguments"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "question_answered",
+        "result_and_use",
+        "fit_conditions",
+        "exclusion_conditions",
+        "discriminating_question",
+        "branch_consequences",
+        "reuse_or_stop",
+        "method_refs",
+        "method_basis",
+        "citation",
+        "read_request",
+        "example_request"
+      ],
+      "additionalProperties": false
+    },
+    "metadata_request": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "const": "get_table_of_contents"
+        },
+        "arguments": {
+          "type": "object",
+          "properties": {
+            "publication": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+            },
+            "unit": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+            },
+            "expected_snapshot": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "publication",
+            "unit",
+            "expected_snapshot"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "tool",
+        "arguments"
+      ],
+      "additionalProperties": false
+    },
+    "read_materials_arguments": {
+      "type": "object",
+      "properties": {
+        "publication": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+        },
+        "units": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+          }
+        },
+        "expected_snapshot": {
+          "type": "string",
+          "minLength": 1
+        },
+        "detail_level": {
+          "enum": [
+            "compact",
+            "full"
+          ],
+          "description": "Omitted means compact. Full includes expanded unit metadata."
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 4096,
+          "not": {
+            "minimum": 131073
+          },
+          "description": "Maximum UTF-8 bytes of the entire application JSON response, serialized with json.dumps(..., ensure_ascii=False) and its default separators; defaults to 32768. Inclusive range: 4096 through 131072."
+        },
+        "cursor": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Opaque continuation bound to the requested publication, ordered units, snapshot, detail level and byte budget."
+        }
+      },
+      "required": [
+        "publication",
+        "units",
+        "expected_snapshot"
+      ],
+      "additionalProperties": false
+    },
+    "read_materials_request": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "const": "read_materials"
+        },
+        "arguments": {
+          "$ref": "#/$defs/read_materials_arguments"
+        }
+      },
+      "required": [
+        "tool",
+        "arguments"
+      ],
+      "additionalProperties": false
+    },
+    "read_materials_next_arguments": {
+      "type": "object",
+      "properties": {
+        "publication": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+        },
+        "units": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+          }
+        },
+        "expected_snapshot": {
+          "type": "string",
+          "minLength": 1
+        },
+        "detail_level": {
+          "enum": [
+            "compact",
+            "full"
+          ],
+          "description": "Omitted means compact. Full includes expanded unit metadata."
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 4096,
+          "not": {
+            "minimum": 131073
+          },
+          "description": "Maximum UTF-8 bytes of the entire application JSON response, serialized with json.dumps(..., ensure_ascii=False) and its default separators; defaults to 32768. Inclusive range: 4096 through 131072."
+        },
+        "cursor": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Opaque continuation bound to the requested publication, ordered units, snapshot, detail level and byte budget."
+        }
+      },
+      "required": [
+        "publication",
+        "units",
+        "expected_snapshot",
+        "detail_level",
+        "max_bytes",
+        "cursor"
+      ],
+      "additionalProperties": false
+    },
+    "read_materials_next_request": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "const": "read_materials"
+        },
+        "arguments": {
+          "$ref": "#/$defs/read_materials_next_arguments"
+        }
+      },
+      "required": [
+        "tool",
+        "arguments"
+      ],
+      "additionalProperties": false
+    },
+    "item_error": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "enum": [
+            "not_found",
+            "invalid_argument",
+            "snapshot_mismatch",
+            "unavailable"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "read_material_item": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+            },
+            "status": {
+              "const": "ok"
+            },
+            "data": {
+              "$ref": "#/$defs/read"
+            }
+          },
+          "required": [
+            "id",
+            "status",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+            },
+            "status": {
+              "const": "error"
+            },
+            "error": {
+              "$ref": "#/$defs/item_error"
+            }
+          },
+          "required": [
+            "id",
+            "status",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "read_materials_data": {
+      "type": "object",
+      "properties": {
+        "publication": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+        },
+        "detail_level": {
+          "enum": [
+            "compact",
+            "full"
+          ]
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 4096,
+          "not": {
+            "minimum": 131073
+          },
+          "description": "Maximum UTF-8 bytes of the entire application JSON response, serialized with json.dumps(..., ensure_ascii=False) and its default separators; defaults to 32768. Inclusive range: 4096 through 131072."
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/read_material_item"
+          }
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "next_request": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/read_materials_next_request"
+            }
+          ]
+        }
+      },
+      "required": [
+        "publication",
+        "detail_level",
+        "max_bytes",
+        "items",
+        "complete",
+        "next_request"
+      ],
+      "additionalProperties": false,
+      "description": "Snapshot-bound material batch. A material may span pages; each successful item retains read.offset and read.next_offset. Only next_request continues this batch; no next_cursor is returned. Complete means all requested material text or item errors have been delivered.",
+      "oneOf": [
+        {
+          "properties": {
+            "complete": {
+              "const": true
+            },
+            "next_request": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "properties": {
+            "complete": {
+              "const": false
+            },
+            "next_request": {
+              "$ref": "#/$defs/read_materials_next_request"
+            }
+          }
+        }
+      ]
+    },
+    "diagnostic_route_data": {
+      "type": "object",
+      "properties": {
+        "publication": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+        },
+        "route_schema": {
+          "const": "aom-diagnostic-routes-v1"
+        },
+        "source": {
+          "$ref": "#/$defs/locator"
+        },
+        "detail_level": {
+          "const": "full"
+        },
+        "route": {
+          "$ref": "#/$defs/diagnostic_route"
+        }
+      },
+      "required": [
+        "publication",
+        "route_schema",
+        "source",
+        "detail_level",
+        "route"
+      ],
+      "additionalProperties": false
+    },
+    "diagnostic_route_item": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}:[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+            },
+            "status": {
+              "const": "ok"
+            },
+            "data": {
+              "$ref": "#/$defs/diagnostic_route_data"
+            }
+          },
+          "required": [
+            "id",
+            "status",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}:[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+            },
+            "status": {
+              "const": "error"
+            },
+            "error": {
+              "$ref": "#/$defs/item_error"
+            }
+          },
+          "required": [
+            "id",
+            "status",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "diagnostic_routes_data": {
+      "type": "object",
+      "properties": {
+        "publication": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+        },
+        "detail_level": {
+          "const": "full"
+        },
+        "routes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/diagnostic_route_item"
+          }
+        }
+      },
+      "required": [
+        "publication",
+        "detail_level",
+        "routes"
+      ],
+      "additionalProperties": false,
+      "description": "Full diagnostic route views in request order with explicit item errors; the entire application JSON response has a 131072-byte UTF-8 ceiling using json.dumps(..., ensure_ascii=False) and default separators."
     },
     "work_question_route": {
       "type": "object",

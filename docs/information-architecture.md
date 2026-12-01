@@ -1,6 +1,6 @@
 # Finding and connecting operations methods
 
-Version 0.15.0 · 1 December 2026
+Version 0.16.0 · 1 December 2026
 
 ## Purpose and readers
 
@@ -27,7 +27,7 @@ A topic is independent of a material's kind. The authored topic vocabulary is `w
 
 Question routes are conditional. An old task can be waiting in an accepted queue, lack an accepted recipient, have a changed commitment or have an unreliable record. Those situations require different contributions. A sufficient existing result can finish the inquiry. The route does not infer a diagnosis from a matching title or impose a universal sequence of patterns.
 
-## Finding a method from a working question in 0.15.0
+## Finding a method from a working question in 0.16.0
 
 A manager can enter the library with an ID, a decision to make, or a saved citation. Exact identifiers and titles lead to materials in the selected edition. A short description of a decision can also surface an authored question with conditional methods and the product each method supplies. Read its distinguishing check before selecting the full method. The first routes cover delivery promises, unaccounted work, the purpose of a request and waiting for approval. The release vocabulary is version 1.3.0. The four cards can appear alongside literal matches or after a search with zero matches.
 

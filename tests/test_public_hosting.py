@@ -119,7 +119,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
         selection = json.loads((ROOT/'selections/public.json').read_text())
         unit = next(x for x in selection['units'] if x['metadata']['id']=='OM.P12')
         async with self.session() as client:
-            tools = await client.list_tools(); self.assertEqual(7, len(tools.tools))
+            tools = await client.list_tools(); self.assertEqual(8, len(tools.tools))
             result = (await client.call_tool('read_pattern', {'pattern_id':'OM.P12','expected_snapshot':self.public})).structuredContent
             self.assertEqual('ok', result['status']); self.assertTrue(result['data']['complete'])
             self.assertEqual((ROOT/unit['path']).read_bytes(), result['data']['text'].encode())
@@ -175,7 +175,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                         async with streamable_http_client(origin+'/mcp', http_client=http) as (read, write, _):
                             async with ClientSession(read, write) as client:
                                 initialized = await client.initialize()
-                                self.assertEqual('0.15.0', initialized.serverInfo.version)
+                                self.assertEqual('0.16.0', initialized.serverInfo.version)
                                 status = (await client.call_tool('get_corpus_status', {})).structuredContent
                                 self.assertEqual('ok', status['status']); self.assertEqual(self.public, status['snapshot'])
                                 result = (await client.call_tool('read_pattern', {'pattern_id': 'OM.P12', 'expected_snapshot': self.public})).structuredContent

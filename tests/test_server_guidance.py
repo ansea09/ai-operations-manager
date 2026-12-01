@@ -60,7 +60,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_publication_labels_and_application_status(self):
         async with self.session() as (client, init):
             self.assertNotRegex(init.instructions.lower(), r"\b(?:draft|preview)\b")
-            self.assertEqual('0.15.0', init.serverInfo.version)
+            self.assertEqual('0.16.0', init.serverInfo.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
             self.assertEqual({'available_units': 40, 'required_units': 48}, status['completeness'])
@@ -69,7 +69,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('Application of methods to operational tasks.', status['validation']['scope'])
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
             self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
-                              'version': '0.15.0', 'language': 'en'}], pubs)
+                              'version': '0.16.0', 'language': 'en'}], pubs)
             tools = await client.list_tools()
             for tool in tools.tools:
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
@@ -111,11 +111,11 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                         self.assertIn(term, row)
             for guide in ('OM.G04', 'OM.G09'):
                 self.assertIn('#' + route + ')', await read(guide))
-            self.assertEqual(7, len((await client.list_tools()).tools))
+            self.assertEqual(8, len((await client.list_tools()).tools))
 
     async def test_tool_route_when_initialize_instructions_are_ignored(self):
         async with self.session() as (client,_):
-            discovered = await client.list_tools(); self.assertEqual(7,len(discovered.tools))
+            discovered = await client.list_tools(); self.assertEqual(8,len(discovered.tools))
             for tool in discovered.tools:
                 self.assertIn('OM.G05',tool.description); self.assertIn('get_corpus_status',tool.description)
                 self.assertTrue(tool.annotations.readOnlyHint)

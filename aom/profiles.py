@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 from .common import canonical_bytes, sha256_bytes
 from .navigation import parse_sections
+from .diagnostic import INDEX_RULES, LEGACY_INDEX_RULES
 from .snapshot import (SELECTION_VERSION, AUTHORED_SELECTION_VERSION,
     PUBLIC_SELECTION_VERSION, PUBLIC_SCOPES,
     _fail, _text, _relative_file, _publication, _metadata, _unavailable_entries,
@@ -101,8 +102,10 @@ def selection_identity(selection, source_root: Path):
     unavailable = selection.get("unavailable_entries", [])
     _unavailable_entries(unavailable, ids)
     _relation_endpoints(entries, unavailable)
+    has_routes = any(s['id'] == uid + ':diagnostic-routes'
+                     for uid, raw in bodies.items() for s in parse_sections(raw.decode('utf-8'), uid))
     identity = {"canonicalization_rule": "aom-content-json-v1", "schema_version": expected_version,
-                "scope": scope, "index_rules_version": "sqlite-fts5-unicode61-v1",
+                "scope": scope, "index_rules_version": INDEX_RULES if has_routes else LEGACY_INDEX_RULES,
                 "delivery_rules_version": "aom-exact-codepoints-v1",
                 "publications": sorted(pubs, key=lambda p: p["id"]),
                 "source_revisions": sorted(revisions, key=lambda p: p["id"]),

@@ -13,18 +13,19 @@ import sqlite3
 import tempfile
 from .common import AOMError, canonical_bytes, sha256_bytes
 from .profiles import selection_identity
+from .diagnostic import search_text
 from .snapshot import (SELECTION_VERSION, SNAPSHOT_VERSION, SUPPORTED_ENVELOPES,
                        RELATION_KINDS, verify_snapshot, _fail, _json, _relative_file,
                        _unit, _row)
 
-def _index(path, units, bodies):
+def _index(path, units, bodies, rules):
     with closing(sqlite3.connect(path)) as connection, connection:
         connection.execute("CREATE TABLE units (id TEXT PRIMARY KEY, kind TEXT, title TEXT, publication TEXT, unit_version TEXT, topics TEXT, citation TEXT, relations TEXT, content_path TEXT, text_sha256 TEXT, text TEXT)")
         connection.execute("CREATE VIRTUAL TABLE search_index USING fts5(id UNINDEXED, title, text, tokenize='unicode61')")
         for unit in units:
             body = bodies[unit["id"]].decode("utf-8")
             connection.execute("INSERT INTO units VALUES (?,?,?,?,?,?,?,?,?,?,?)", _row(unit, body))
-            connection.execute("INSERT INTO search_index (id,title,text) VALUES (?,?,?)", (unit["id"], unit["title"], body))
+            connection.execute("INSERT INTO search_index (id,title,text) VALUES (?,?,?)", (unit["id"], unit["title"], search_text(body, unit['id'], rules)))
         connection.execute("INSERT INTO search_index(search_index) VALUES ('integrity-check')")
     # Closing commits and leaves no WAL/journal in the candidate package.
 
@@ -69,7 +70,7 @@ def build(source_root: Path, selection: Path, store: Path) -> dict:
             raw = bodies[unit["id"]]
             (temporary / unit["content_path"]).write_bytes(raw)
             artifacts[unit["content_path"]] = unit["text_sha256"]
-        _index(temporary / "index.sqlite", units, bodies)
+        _index(temporary / "index.sqlite", units, bodies, identity['index_rules_version'])
         artifacts["index.sqlite"] = sha256_bytes((temporary / "index.sqlite").read_bytes())
         manifest = {"format_version": SUPPORTED_ENVELOPES[(identity["scope"], identity["schema_version"])], "snapshot": snapshot,
                     "built_at": datetime.now(timezone.utc).isoformat(), "content_identity": identity,

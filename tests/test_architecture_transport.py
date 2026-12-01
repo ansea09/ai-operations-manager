@@ -110,7 +110,7 @@ class ArchitectureTransportTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result, json.loads(response.content[0].text))
         return result
 
-    async def test_http_sdk_discovers_seven_read_only_tools_and_reads_canonical_text(self):
+    async def test_http_sdk_discovers_eight_read_only_tools_and_reads_canonical_text(self):
         async with self.session() as client:
             discovered = await client.list_tools()
             self.assertEqual(TOOLS, {tool.name for tool in discovered.tools})
