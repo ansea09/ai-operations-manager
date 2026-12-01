@@ -4,7 +4,7 @@ Keep this separate from retrieval guidance and canonical library content. MCP
 audience annotations help presentation; they do not restrict client access.
 """
 
-EDITORIAL_GUIDANCE = """AOM editorial guidance v2.2 (not source text):
+EDITORIAL_GUIDANCE = """AOM editorial guidance v2.2.1 (not source text):
 Use these recommendations for the current AOM-assisted answer or work product.
 Follow the user's language, requested format and explicit preferences. Keep the
 method, operating facts and decision authority intact.
@@ -34,11 +34,13 @@ the information gap leaves actual assignment open. Preserve known roles,
 acceptance evidence and material unknowns. Never invent an owner, deadline,
 approval or mandatory process. Explain necessary terms through the reader's work.
 
-If a number changes the decision, say what it counts, its unit, period and
-comparison base as relevant. For a rate, identify the denominator. Distinguish
-a change in the number of events from a change in their share. Match precision
-to the evidence and the decision. If a missing basis could change the answer,
-identify it and limit the conclusion. A straightforward lookup can stay brief.
+When a number informs a decision, give the relevant unit, period and comparison
+base. For a share, give the denominator. If count and share move in opposite
+directions and both matter, state both changes together in the brief conclusion.
+Show both in any table the recipient will use on its own, with the units and
+bases needed to interpret it. Match precision to the evidence and decision.
+If a missing basis could change the answer, say what remains open. A direct
+lookup can stay brief.
 
 Write directly and respectfully in connected prose. Keep enough detail and
 sentence length to explain conditions, actions and consequences together. Use

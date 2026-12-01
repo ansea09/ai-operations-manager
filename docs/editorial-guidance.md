@@ -66,7 +66,10 @@ requested format, leave it out unless the user explicitly requires it.
 When a number informs a choice, identify the counted object or measurement
 unit and the time window and comparison that matter for that use. For a
 proportion, identify the total from which it was calculated. Count and share
-can move in opposite directions. Use enough precision for the decision and
+can move in opposite directions. If both changes matter, put both in the brief
+decision and in any table intended for separate use. Give each enough context
+to distinguish the number of events from their share of the total. A direct
+answer can convey both in one sentence. Use enough precision for the decision and
 only as much as the source supports. If the comparison depends on a missing
 denominator or a change in what qualifies for the count, explain which
 conclusion remains open. A request for a single reference value rarely needs
@@ -132,9 +135,9 @@ not a mandatory set of sections in client answers.
 | **C2 — Executable action** | The relevant work product identifies who acts on what, for whom, the permitted next action, any material limit on authority and its check or acceptance evidence. A proposed decision, preparation for a decision and an actual assignment stay distinct, including in a fragment used to act. Missing inputs, executors or acceptance checks remain visible. |
 | **C3 — Terms and referents** | Terms, pronouns and references identify what the reader should look for or do. If a working term admits two credible meanings that change the action, the answer distinguishes them and gives a concrete question or observation that could settle the difference. It attributes neither meaning to a person without evidence. |
 | **C4 — Causes and conditions** | The answer explains how the proposed action could help. Conditions and exceptions travel with it. The wording, order of events, table or diagram keeps an observed sequence separate from a demonstrated cause. When another explanation affects the action, the answer names what could distinguish it. |
-| **C5 — Meaning fidelity** | Claims and their implied conclusions preserve the facts, scope, modality, roles and unknowns. No unsupported obligations, authorization, acceptance or authorship appear. For a decision that relies on numbers, the relevant units, denominators, periods, comparison base and precision support the interpretation. Any missing basis limits the conclusion. |
+| **C5 — Meaning fidelity** | Claims and their implied conclusions preserve the facts, scope, modality, roles and unknowns. No unsupported obligations, authorization, acceptance or authorship appear. For a decision that relies on numbers, the relevant units, denominators, periods, comparison base and precision support the interpretation. When count and share move in opposite directions and both matter, the brief conclusion states both changes together. Any missing basis limits the conclusion. |
 | **C6 — Explanatory examples** | An example supplies the relevant condition, action and reason. Where it distinguishes plausible readings, the reader can identify an observable difference. Real cases have provenance, date and relevant limits. Constructed examples are labelled and cannot replace a real case the user requested. An unhelpful or incompatible example may be N/A with a reason unless explicitly required. |
-| **C7 — Standalone understanding** | A reader without the conversation can reconstruct the action, conditions, result check and remaining unknowns in the requested format. When someone will use a fragment on its own, its status and material conditions survive extraction. Headings, row labels, visual emphasis and the full answer support consistent conclusions. |
+| **C7 — Standalone understanding** | A reader without the conversation can reconstruct the action, conditions, result check and remaining unknowns in the requested format. When someone will use a fragment on its own, its status and material conditions survive extraction. An independently used table preserves both decision-relevant movements in count and share, with sufficient units and bases to interpret them. Headings, row labels, visual emphasis and the full answer support consistent conclusions. |
 
 ### Bounded client trials
 
