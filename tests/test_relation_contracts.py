@@ -29,6 +29,12 @@ class RelationContracts(unittest.TestCase):
     def errors(self):
         return validate_relations(self.units,{},self.dictionary,self.contracts)
 
+    def test_published_relation_contracts_declare_public_distribution(self):
+        for filename in ('pattern-continuations.json', 'relation-examples.json', 'relation-types.json'):
+            with self.subTest(filename=filename):
+                contract = json.loads((ROOT / 'corpus/contracts' / filename).read_text())
+                self.assertEqual(contract['distribution'], 'public')
+
     def test_dependency_and_continuation_have_opposite_valid_directions(self):
         self.assertEqual(self.errors(),[])
         wrong=copy.deepcopy(self.contracts)

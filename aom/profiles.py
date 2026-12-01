@@ -1,8 +1,7 @@
-"""Explicit source admission adapters; never imported by the serving reader.
+"""Source admission adapters for building a library.
 
 JSON sidecars select exact UTF-8 Markdown bodies. The public-library
-adapter verifies pinned body and licensing-file bytes; this does not publish
-anything, admit a hosted service or establish method validation.
+adapter verifies the selected bodies and license files against their pinned hashes.
 """
 from __future__ import annotations
 from pathlib import Path

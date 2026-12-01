@@ -1,4 +1,4 @@
-"""Public library admission and archived-preview compatibility; no method validation."""
+"""Public library admission and archived-preview compatibility."""
 from copy import deepcopy
 import json
 from pathlib import Path
