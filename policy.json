@@ -1,5 +1,9 @@
 {
   "editions": {
+    "4af86d191a7f138cf250fb69156f6c39f990f0c428db522c7f17f48d0eb26765": {
+      "disposition": "available",
+      "replacement": null
+    },
     "65903807ba7719b190e36bb7cbabae63905e2cf3f321bc6a468df690a2c800f5": {
       "disposition": "available",
       "replacement": null
@@ -9,7 +13,7 @@
       "replacement": null
     },
     "6eef4589d205cf64a37104bd4323ecdc1c186581d690226a1c36ba1ffcbac114": {
-      "disposition": "available",
+      "disposition": "unavailable",
       "replacement": null
     },
     "e2628d4130945a24dfa3641beea8a2816b7784bdd644791f1ef4757dc442d819": {
@@ -26,5 +30,5 @@
     }
   },
   "format": "aom-publication-control-v1",
-  "revision": 5
+  "revision": 6
 }
