@@ -4,6 +4,8 @@
 
 The catalogue contains **48 units**. This edition publishes 40 in full and identifies 8 more as planned. The authored methods explain how to investigate operating situations, assess evidence and prepare the next useful result. Constructed examples illustrate their application. Read it at [the public library](https://operationsmanagement.tools/) or use [the MCP connection instructions](https://operationsmanagement.tools/connect). The source and deployment configurations are available in [the public repository](https://github.com/ansea09/ai-operations-manager).
 
+When an operating question needs a work product, the server guide asks the assistant to return a first version with the available case facts, what remains open and how to find out. See [Return the receiving result](corpus/en/overview/using-ai-operations-manager.md#OM.G05:return-the-receiving-result).
+
 ## Find the contribution your work needs
 
 **Start with your situation.** [Describe what is happening](corpus/en/overview/compose-patterns-through-receiving-results.md#OM.G04:start-observation) when you have noticed an episode and want to understand it. [Check a proposed change](corpus/en/overview/compose-patterns-through-receiving-results.md#OM.G04:start-proposed-change) when someone already wants a tool, report or procedure. Either entry can help you clarify the request, choose how to proceed or use a sufficient existing result. An assistant connected by URL can use these entries with a question in the user's own language.

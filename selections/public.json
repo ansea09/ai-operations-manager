@@ -42,7 +42,7 @@
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.18.0-marketplace-fulfillment"
+      "revision": "aom-0.18.0-integrated"
     }
   ],
   "unavailable_entries": [
@@ -394,7 +394,7 @@
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
     },
     {
-      "expected_body_sha256": "0075820514e511037af7cce65a03f33fd96fde245e4e2e22dfcd37584e1d9809",
+      "expected_body_sha256": "653e423ec283dd04eeeaeca6b9de6b5d86ee6ef4297782cba2ffce951d00f22d",
       "metadata": {
         "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.\nA reader needs English software search entry points for a work request, build failure or QA handoff.",
         "author": "Anna Lubenchenko",
@@ -432,13 +432,13 @@
           "practice-capability",
           "service-portfolio"
         ],
-        "unit_version": "0.6.1",
+        "unit_version": "0.7.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
     },
     {
-      "expected_body_sha256": "2f035931f5f4e8c53bb812caf7d711ab9b58e801e2e2c212f99b4a793a7cdb9b",
+      "expected_body_sha256": "02ce66ea5c235cd772911ca7420ee2c8d733f9d76ba61ccc8b7040720e759fd1",
       "metadata": {
         "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
         "author": "Anna Lubenchenko",
@@ -480,7 +480,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.11.0",
+        "unit_version": "0.11.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/using-ai-operations-manager.md"
@@ -1643,7 +1643,7 @@
       "path": "corpus/en/patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md"
     },
     {
-      "expected_body_sha256": "78f4f90f7863e12ee96671ff037b128b113d9d77eea9500f801166bd3ec5b638",
+      "expected_body_sha256": "49da2d0a8a29feb3d09d57903ba7522944a8502a2204e344dbca6dacd5da9575",
       "metadata": {
         "applicability": "A request's purpose, evidence, intended change or consequential unknowns are unclear or contested.\nThe practitioner needs to distinguish a sound inquiry from a premature implementation request.",
         "author": "Anna Lubenchenko",
@@ -1680,13 +1680,13 @@
         "topics": [
           "work-requests"
         ],
-        "unit_version": "0.3.6",
+        "unit_version": "0.4.0",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P13-ground-and-qualify-a-work-request.md"
     },
     {
-      "expected_body_sha256": "e3798247a74c45aa3ed5d30477cc9e6f4aa6653bb66d99ffe53e479004bc103e",
+      "expected_body_sha256": "d8c6fc07148b6a27357e1293da787c9f6bb414d3230f4b98a8b59e56d2fc8141",
       "metadata": {
         "applicability": "A sufficiently grounded request leaves the method or actionable next step unresolved.\nSeveral approaches, an existing result or a conditional continuation may serve the current decision.",
         "author": "Anna Lubenchenko",
@@ -1736,7 +1736,7 @@
           "work-requests",
           "practice-capability"
         ],
-        "unit_version": "0.4.5",
+        "unit_version": "0.5.0",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P14-select-a-method-and-prepare-the-next-step.md"

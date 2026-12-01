@@ -2,7 +2,7 @@
 id: OM.P13
 kind: pattern
 title: Ground and Qualify a Work Request
-version: 0.3.6
+version: 0.4.0
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -89,6 +89,8 @@ These are questions to inspect, not mandatory fields that must all be complete b
 
 <a id="OM.P13:result"></a>
 ## Return and dispositions
+
+Write the qualified request using the facts supplied. Carry the reported situation, proposed means and any confirmed agreement into the note. Identify the one missing observation or decision that most affects the recipient’s next use and where it can be obtained.
 
 Use a compact note, not a mandatory new form: **situation and basis → reason to act → intended result and recipient/use → proposed means and assumptions → consequential unknown → supported next step and boundary**. Cite existing material instead of copying it. Preserve the applicable acceptance condition or mark it unresolved.
 
