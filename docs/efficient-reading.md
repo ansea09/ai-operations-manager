@@ -1,6 +1,6 @@
 # Efficient reading through MCP
 
-Version 0.14.0 lets clients retrieve the materials needed for a decision with less repeated guidance, metadata and round trips. Use this document when implementing a client or checking its retrieval behavior. [G05](../corpus/en/overview/using-ai-operations-manager.md) remains the canonical method-use instruction: complete reading, applicability, evidence, authority and stopping conditions still apply.
+Version 0.15.0 lets clients retrieve the materials needed for a decision with less repeated guidance, metadata and round trips. Use this document when implementing a client or checking its retrieval behavior. [G05](../corpus/en/overview/using-ai-operations-manager.md) remains the canonical method-use instruction: complete reading, applicability, evidence, authority and stopping conditions still apply.
 
 The server offers five related changes. Choose the one that fits the next retrieval decision; there is no reason to load every available unit because a grouped request is possible.
 

@@ -1,6 +1,6 @@
 # Diagnostic selection through the server
 
-Version 0.13.0 introduced a compact view for five related questions: grounding a work request, preparing a next step, reconciling a handoff, checking completion and assessing a wait. Version 0.14.0 adds a bounded request for comparing selected route conditions together. The assistant compares these questions with the user's intended result and available evidence. A route describes conditions; it does not determine whether those conditions hold in an enterprise.
+Version 0.13.0 introduced a compact view for five related questions: grounding a work request, preparing a next step, reconciling a handoff, checking completion and assessing a wait. Version 0.15.0 adds a bounded request for comparing selected route conditions together. The assistant compares these questions with the user's intended result and available evidence. A route describes conditions; it does not determine whether those conditions hold in an enterprise.
 
 The canonical definitions and constructed contrastive examples are in [G04](../corpus/en/overview/compose-patterns-through-receiving-results.md#OM.G04:diagnostic-routes). [G05](../corpus/en/overview/using-ai-operations-manager.md) explains their use after the existing status and guide bootstrap. [G09](../corpus/en/overview/software-operations.md) retains the broader software routes, including work-item boundaries and release measurement. The five new routes are a selective aid, not an exhaustive diagnostic taxonomy.
 

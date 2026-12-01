@@ -26,7 +26,7 @@ from .constraints import (IDENTIFIER, SECTION_IDENTIFIER, valid_topic, QUERY_LIM
                           TOKEN_LIMIT, QUERY_INPUT_LIMIT, query_limit_details)
 from .snapshot import PUBLIC_SCOPE, PUBLIC_SCOPES, read_unit, verify_index, verify_snapshot
 from .search import make_snippet, search_phrase_query, search_terms
-from .discovery import recovery_needed, search_recovery, profile_filter_context
+from .discovery import profile_filter_context, profile_route, question_routes, recovery_needed, search_recovery
 from .store import active_snapshot, cursor_secret
 from .navigation import (parse_sections, select_text, source_range, citation,
                          source_locator, matching_section, external_url, prose_start)
@@ -770,18 +770,21 @@ class Library:
     def _discovery_sections(self, directory, handle):
         # Verify authored route availability in this admitted immutable edition.
         sections = set()
-        for uid in ("OM.G04", "OM.G09"):
+        for route in question_routes():
+            uid, _, subsection = route["section"].partition(":")
             unit = handle.units.get(uid)
             if unit and unit["publication"] == "AOM.Library":
-                sections.update(section["id"] for section in
-                                parse_sections(self._text(directory, unit), uid))
+                sections.add(uid)
+                if subsection:
+                    sections.update(section["id"] for section in
+                                    parse_sections(self._text(directory, unit), uid))
         return sections
 
     def _search_result(self, directory, handle, args, snapshot, results, cursor):
         data = {"detail_level": args.get("detail_level", "compact"),
                 "results": results, "next_cursor": cursor}
         needs_recovery = recovery_needed(args["query"], empty=not results)
-        if needs_recovery or args.get("topic") == "software-operations":
+        if needs_recovery or profile_route(args.get("topic")):
             sections = self._discovery_sections(directory, handle)
             if needs_recovery:
                 data["recovery"] = search_recovery(args, snapshot, empty=not results,

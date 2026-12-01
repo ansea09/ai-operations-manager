@@ -172,6 +172,33 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('completion evidence', response.text)
             self.assertIn('acceptance condition', response.text)
 
+    async def test_production_profiles_are_reachable_from_startup_and_profile_filters(self):
+        profiles = {"manufacturing-operations": "OM.G10", "plant-warehouse-operations": "OM.G11"}
+        async with self.session() as client:
+            status = await client.call_tool('get_corpus_status', {})
+            tools = await client.list_tools()
+            for topic, uid in profiles.items():
+                with self.subTest(topic=topic):
+                    self.assertIn(uid, status.content[1].text)
+                    self.assertTrue(all(uid in tool.description for tool in tools.tools))
+                    result = await client.call_tool('search', {
+                        'query': uid, 'topic': topic, 'expected_snapshot': self.snapshot})
+                    data = result.structuredContent['data']
+                    self.assertEqual([uid], [item['id'] for item in data['results']])
+                    guide, retry = data['filter_context']['suggestions']
+                    self.assertEqual(uid, guide['section'])
+                    self.assertNotIn('topic', retry['request']['arguments'])
+                    request = guide['request']
+                    self.assertEqual(self.snapshot, request['arguments']['expected_snapshot'])
+                    read = await client.call_tool(request['tool'], request['arguments'])
+                    source = ROOT / 'corpus/en/overview' / (topic + '.md')
+                    self.assertEqual(source.read_text(), read.structuredContent['data']['text'])
+        async with self.web() as web:
+            home = SearchHTML((await web.get('/')).text)
+            for topic, uid in profiles.items():
+                self.assertTrue(any(urlsplit(link).path == '/unit/' + uid for link in home.links))
+                self.assertTrue(any(parse_qs(urlsplit(link).query).get('topic') == [topic] for link in home.links))
+
     async def test_mcp_exposes_bounds_and_typed_recovery_guidance(self):
         async with self.session() as client:
             tools = await client.list_tools()

@@ -8,7 +8,9 @@ ENTRY_FALLBACK = (
 BOOTSTRAP = (
     ENTRY_FALLBACK + ' No installed skill is required. Full workflow: OM.G05. '
     'For software delivery or IT service decisions, explicitly read the complete Software Operations '
-    'profile (OM.G09) next. For other domains use OM.G04 as needed; route="OM.G04" discovers operating '
+    'profile (OM.G09) next. For physical manufacturing read full Manufacturing Operations (OM.G10); '
+    'for plant warehouse work read full Plant Warehouse Operations (OM.G11). '
+    'For other domains use OM.G04 as needed; route="OM.G04" discovers operating '
     'questions. If the profile is unavailable, report it and use the general route. If this subset '
     'lacks the guide, report that limit and use the catalogue. Use read_materials for selected full '
     'units; compact metadata preserves text. Finish every portion at the same snapshot and check '
@@ -28,14 +30,14 @@ UNAVAILABLE_STARTUP = (
 
 EMPTY_SEARCH = (
     'No matches in this successful search. This does not establish that a method or cause is absent. '
-    'Preserve the original question and inspect data.recovery for pinned optional requests: retry without filters, a shorter English query or available G04/G09 question routes. '
+    'Preserve the original question and inspect data.recovery for pinned optional requests: retry without filters, a shorter English query or available general or domain question routes. '
     'Use one genuinely different formulation or inspect contents instead of looping over synonyms. '
     'For operating-question routes, look for OM.G04 in the catalogue and read it if available. Use catalogue topics and unit cards to find an adequate candidate. '
     'A search hit is a candidate, not a diagnosis. Keep the response snapshot for connected reads.'
 )
 
 PROFILE_FILTER = (
-    'The software-operations topic is a profile locator, not a list of every method applicable to software work. '
+    'A domain profile topic is a profile locator, not a list of every method applicable to that domain. '
     'Inspect data.filter_context for the available guide route and an optional repeat without that topic; '
     'the repeat retains the query and other search choices.'
 )

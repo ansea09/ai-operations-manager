@@ -2,7 +2,7 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.8.1
+version: 0.8.2
 language: en
 updated: 2026-12-01
 author: Anna Lubenchenko
@@ -23,6 +23,12 @@ source_refs:
   - id: AOM-FPF-METHOD-ROUTES-2026-12-01
     description: Authored routes to four optional FPF methods, their checked editions and current reading addresses for a specific receiving decision.
 relations:
+  - type: explains
+    target: OM.G10
+    note: Points a plant planning or production decision to its manufacturing profile.
+  - type: explains
+    target: OM.G11
+    note: Points stock availability, line-side supply and dispatch decisions to the plant warehouse supplement.
   - type: explains
     target: OM.G04
     note: Explains how to retrieve and use conditional navigation guidance while preserving the original operating question.
@@ -55,7 +61,9 @@ Read further search or catalogue pages only when needed to find an adequate cand
 
 For a Project Manager, Delivery Manager or Operations Manager working in IT, read [Software Operations (OM.G09)](software-operations.md) immediately after this guide. Use it also when the question clearly concerns delivering software or running an IT service, even if the person gives no job title. Explicitly call `read_section` with publication `AOM.Library`, section `OM.G09`, `detail_level: "compact"` and the same `expected_snapshot`, omitting reading limits for the complete profile. A `read_materials` request selecting only OM.G09 is also available when a bounded response is needed. Startup does not load the profile automatically. Start there before a general search or catalogue read. Use the decision in front of the manager to choose the relevant full method.
 
-A title such as “Delivery Manager” occurs in several industries. When the work or the user's stated scope points elsewhere, follow the general route in [OM.G04](compose-patterns-through-receiving-results.md). Use that route for an unspecified domain too. An explicit request for a general or different perspective takes precedence. If this edition lacks OM.G09, disclose the missing profile and continue with the applicable materials available in the edition.
+For a physical production decision, read [Manufacturing Operations (OM.G10)](manufacturing-operations.md). For a plant warehouse decision about stock at an address, inbound release, picking, line-side supply or dispatch, read the [Plant Warehouse Operations supplement (OM.G11)](plant-warehouse-operations.md). A warehouse question can start directly with G11. Use both guides when the warehouse handover determines whether manufacturing can meet its commitment. Retrieve the full chosen guide with `read_section`, publication `AOM.Library` and the same snapshot.
+
+Choose by the decision and the user's requested scope. A software release at a factory can still belong in G09. For an unspecified domain or an explicitly general question, follow [OM.G04](compose-patterns-through-receiving-results.md). If a relevant guide is missing from the selected edition, identify the gap and continue with the applicable material in its catalogue.
 
 <a id="OM.G05:choose-a-supported-continuation"></a>
 ## Resolve the consequential choice
@@ -110,9 +118,9 @@ Relations and `backlinks` help find a useful next result. A `requires_result` ed
 
 The search uses literal words with AND matching; adding terms can exclude a useful candidate. Within that eligible set, results rank by distinct query terms in the title, then by the presence of any adjacent pair of query terms in either order, then by BM25 and unit ID. The pair signal is yes/no: it does not require the order in which you wrote the terms. Search does not infer synonyms, and its order does not establish that the first result fits the operating question. A timeout, permission error, unavailable service or `snapshot_mismatch` response is a failed request, not a successful empty result. Resolve the reported failure or disclose it; for a changed snapshot, obtain the current edition and restart affected discovery instead of carrying an old cursor forward.
 
-An empty successful search includes `data.recovery`: the original query, active filters and explicit next requests pinned to the same snapshot. Choose a relevant action rather than execute every suggestion. A retry without filters retains the query. English wording suggestions come from a small authored vocabulary; they may also appear beside nonempty results when the query matches that vocabulary. They never change the submitted query or establish a diagnosis. Their dictionary version and digest identify a serving-release resource separately from the corpus snapshot. G04/G09 routes appear only when their sections exist in that snapshot.
+An empty successful search includes `data.recovery`: the original query, active filters and explicit next requests pinned to the same snapshot. Choose a relevant action rather than execute every suggestion. A retry without filters retains the query. English wording suggestions come from a small authored vocabulary; they may also appear beside nonempty results when the query matches that vocabulary. They never change the submitted query or establish a diagnosis. Their dictionary version and digest identify a serving-release resource separately from the corpus snapshot. The available question routes depend on which guides and sections are present in that snapshot.
 
-When a search uses `topic: "software-operations"`, inspect `data.filter_context` even if it returns results. The topic selects the G09 profile alone; follow that profile to methods across operating topics. The context supplies the available G09 route and an explicit `retry_without_profile_filter` request. That request keeps the query, kind, effective `detail_level`, limit and snapshot, and removes the topic and cursor. Use it when the profile filter excludes the methods you need. Changing the filter starts a new search, so an earlier cursor cannot be carried forward.
+For the profile topics `software-operations`, `manufacturing-operations` and `plant-warehouse-operations`, inspect `data.filter_context` even when a search returns results. Each topic locates a guide that leads to methods across operating topics. The context identifies the available guide and offers an explicit `retry_without_profile_filter` request. That request keeps the query, kind, effective `detail_level`, limit and snapshot, and removes the topic and cursor. Use it when the profile filter excludes the methods you need. Changing the filter starts a new search, so an earlier cursor cannot be carried forward.
 
 Keep an executed query within 512 Unicode characters and 32 raw alphanumeric word occurrences. The count uses sequences of Unicode letters and numbers, with underscores as separators; repeated words count toward the limit before search deduplicates them. The intake ceiling is 4,096 characters. For an otherwise valid request within that ceiling but over an execution limit, the server returns `invalid_argument` with the actual top-level snapshot. `error.details` reports the limits, received counts and `search_executed: false`. `error.recovery` preserves the original query with `effective_query: null` and provides optional shorter queries or available question routes pinned to that snapshot. Select a relevant request or formulate a shorter query explicitly; the server does not truncate or execute it for you. `error.filter_context`, when present, explains the profile and may offer its guide route, but does not repeat the invalid query without the topic. Input above 4,096 characters receives a bounded generic validation error. Reduce that input before retrying.
 
