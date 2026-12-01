@@ -7,8 +7,12 @@
     "e2628d4130945a24dfa3641beea8a2816b7784bdd644791f1ef4757dc442d819": {
       "disposition": "available",
       "replacement": null
+    },
+    "ee289245ef2fa774f2254c82f936f90c7e0ec7629fabdcb0f05da80b7535ee6d": {
+      "disposition": "available",
+      "replacement": null
     }
   },
   "format": "aom-publication-control-v1",
-  "revision": 1
+  "revision": 2
 }
