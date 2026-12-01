@@ -10,7 +10,8 @@ from pathlib import Path
 from urllib.parse import quote, urlencode
 
 from . import __version__
-from .common import AOMError
+from .admission import serving_policy
+from .common import AOMError, sha256_bytes
 from .library import Library
 from .guidance import BOOTSTRAP, response_guidance
 from .reading import ReadingView, external_url, material_label, unit_url
@@ -107,7 +108,47 @@ def make_mcp(library, *, public=False):
     return server
 
 
-def create_app(store, *, public=None):
+def _ready(library, expected_snapshot):
+    status = library.call({'tool': 'get_corpus_status', 'arguments': {}})
+    if status['status'] != 'ok':
+        return False
+    if expected_snapshot is None:
+        return True  # Local subsets and the managed-disk profile may have other units.
+    if status['snapshot'] != expected_snapshot:
+        return False
+
+    # Probe the same operations as MCP on the admitted edition. Limit FTS to
+    # one title match, and verify one complete canonical unit, only on /healthz.
+    guide = 'OM.G05'
+    read = library.call({'tool': 'read_section', 'arguments': {
+        'publication': 'AOM.Library', 'section': guide, 'expected_snapshot': expected_snapshot}})
+    if read['status'] != 'ok' or read['snapshot'] != expected_snapshot:
+        return False
+    body = read['data']
+    text = body['text']
+    if (body['id'] != guide or not text or body['complete'] is not True
+            or body['next_offset'] is not None or body['offset'] != 0
+            or len(text) != body['total_characters']
+            or sha256_bytes(text.encode('utf-8')) != body['content_sha256']):
+        return False
+
+    search = library.call({'tool': 'search', 'arguments': {
+        'query': 'Using AI Operations Manager', 'limit': 1, 'expected_snapshot': expected_snapshot}})
+    if search['snapshot'] != expected_snapshot:
+        return False
+    try:
+        policy = serving_policy(library.store, expected_snapshot)
+    except (AOMError, OSError):
+        return False
+    if not policy['serve']:
+        return False
+    if not policy['discover']:
+        # Keep known reads routed to the edition that enforces withdrawal.
+        return search['status'] == 'error' and search['error']['code'] == 'unavailable'
+    return search['status'] == 'ok' and any(row['id'] == guide for row in search['data']['results'])
+
+
+def create_app(store, *, public=None, ready_snapshot=None):
     from mcp.server.streamable_http_manager import StreamableHTTPSessionManager
     from mcp.server.transport_security import TransportSecuritySettings
     from starlette.applications import Starlette
@@ -625,8 +666,7 @@ def create_app(store, *, public=None):
         return page('Request privacy', privacy_text, snapshot=None)
 
     async def health(request):
-        result = await invoke('get_corpus_status', {})
-        ready = result['status'] == 'ok'
+        ready = await anyio.to_thread.run_sync(_ready, library, ready_snapshot)
         return JSONResponse({'ready': ready}, status_code=200 if ready else 503,
                             headers={'Cache-Control': 'no-store'})
 
@@ -728,7 +768,7 @@ def create_app(store, *, public=None):
     return wrapped
 
 
-def run_http(store, port=8080, *, public_origin=None, additional_origins=(), bind='127.0.0.1'):
+def run_http(store, port=8080, *, public_origin=None, additional_origins=(), bind='127.0.0.1', ready_snapshot=None):
     import uvicorn
     if type(port) is not int or not 1 <= port <= 65535:
         raise AOMError('invalid_argument', 'Port is outside the local listening range.')
@@ -738,7 +778,7 @@ def run_http(store, port=8080, *, public_origin=None, additional_origins=(), bin
     if public_origin is None and additional_origins:
         raise AOMError('invalid_argument', 'Additional origins require the explicit public profile.')
     public = PublicHosting(public_origin, additional_origins=additional_origins) if public_origin is not None else None
-    uvicorn.run(create_app(store, public=public), host=bind, port=port, access_log=False,
+    uvicorn.run(create_app(store, public=public, ready_snapshot=ready_snapshot), host=bind, port=port, access_log=False,
                 log_level='warning', proxy_headers=False, server_header=False, workers=1,
                 limit_concurrency=32 if public else None, timeout_keep_alive=5,
                 h11_max_incomplete_event_size=16384)
