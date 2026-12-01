@@ -254,6 +254,19 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(409, response.status_code)
                     self.assertNotIn('canonical-text', response.text)
 
+    async def test_manual_directory_on_empty_and_rejected_search_links_to_readable_cards(self):
+        async with self.web() as web:
+            for query, code in [("glacier-marker", 200), ("context " * 35, 400)]:
+                response = await web.get('/search', params={'q': query})
+                self.assertEqual(code, response.status_code)
+                self.assertIn('Browse the publication by working question', response.text)
+                page = ReaderHTML()
+                page.feed(response.text)
+                target, = [url for url in page.links if urlsplit(url).path == '/unit/OM.G04:request-purpose']
+                self.assertEqual([self.snapshot], parse_qs(urlsplit(target).query)['snapshot'])
+                card = self.html(await web.get(target))
+                self.assertTrue(any(urlsplit(url).path == '/unit/OM.P13' for url in card.links))
+
     async def test_stale_citations_offer_only_a_verified_current_view(self):
         first, last = re.findall(r'<a id="(OM.P13:[A-Za-z0-9._-]+)"></a>', self.source('OM.P13'))[:2]
         stale = '0' * 64

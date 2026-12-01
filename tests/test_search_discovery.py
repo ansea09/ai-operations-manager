@@ -149,6 +149,28 @@ class SearchDiscoveryTests(unittest.TestCase):
             self.assertIn("source_path", small["unit"])
             self.assertNotIn("resolved_sources", small["unit"])
 
+    def test_manual_directory_is_unranked_and_opens_current_sections(self):
+        expected = {"delivery-promise", "unaccounted-work", "request-purpose", "approval-wait"}
+        for query in ("glacier-marker", "What does the library contain?", "context " * 35):
+            with self.subTest(query=query):
+                response = self.library.call({"tool": "search", "arguments": {"query": query}})
+                data = response.get("data") or response["error"]
+                if "error" in response:
+                    self.assertFalse(data["details"]["search_executed"])
+                self.assertNotIn("question_routes", data)
+                menu = data["browse_questions"]
+                self.assertEqual(("publication", "reader_choice"), (menu["scope"], menu["selection"]))
+                opened = set()
+                for choice in menu["choices"]:
+                    read = self.library.call(choice["request"])
+                    self.assertEqual(self.snapshot, read["snapshot"])
+                    self.assertTrue(read["data"]["complete"])
+                    self.assertIn(choice["label"], read["data"]["text"])
+                    opened.add(read["data"]["section"].split(":")[1])
+                self.assertEqual(expected, opened)
+        for query in ("OM.P06", "promised date"):
+            self.assertNotIn("browse_questions", self.search(query))
+
     def test_dictionary_has_grounded_definitions_and_boundary_examples(self):
         dictionary = json.loads(DICTIONARY_PATH.read_text())
         self.assertTrue(dictionary["definition"])

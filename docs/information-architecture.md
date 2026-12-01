@@ -29,6 +29,8 @@ Question routes are conditional. An old task can be waiting in an accepted queue
 
 A manager can enter the library with an ID, a decision to make, or a saved citation. Exact identifiers and titles lead to materials in the selected edition. A short description of a decision can also surface an authored question with conditional methods and the product each method supplies. Read its distinguishing check before selecting the full method. The first routes cover delivery promises, unaccounted work, the purpose of a request and waiting for approval. The release vocabulary is version 1.2.0. The four cards can appear alongside literal matches or after a search with zero matches.
 
+Readers who get no literal hits, enter a longer question without a recognized decision, or reach the execution limit can browse the same working questions explicitly. The directory uses the selected edition and is labeled as a manual choice across the publication. Retrieval evaluation counts a direct route and a manual choice separately.
+
 The catalogue offers operating profiles as separate starting points. Subject and kind counts describe the publication. Search reports the number of literal matches after applying its query and filters. Existing requests carrying the software profile topic still receive an explanation and a repeat search that removes that filter.
 
 An edition-pinned web citation whose snapshot is no longer active keeps its edition warning. Where the current public library permits discovery and reading, the reader offers an explicit link to the current material and preserves the selected section or range when available.

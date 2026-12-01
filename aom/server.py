@@ -20,7 +20,7 @@ DESCRIPTIONS = {
     'get_corpus_status': 'Identify the current edition, source revisions and corpus coverage.',
     'list_publications': 'List publications available for discovery in this edition.',
     'get_table_of_contents': 'Discover compact unit cards, subject topics, kinds and separate profile entry points in a publication. Counts summarize omitted detail. Supply unit with a returned card id to obtain its full authored relations, source references, resolved sources and addressable subsections. Keep expected_snapshot for connected reads; omitted details in the compact catalogue are not absent relationships or sources.',
-    'search': 'Find candidates using query (not q). English literal words match with AND. On the first page inspect data.question_routes when present, even beside literal hits. Each working question offers a distinguishing check, conditional methods and work products. data.total_matches counts literal hits for the active filters. Execution is limited to 512 characters and 32 terms; the input boundary is 4096 characters. An over-limit query within that boundary returns invalid_argument with error.details and error.recovery; no literal search was run. data.filter_context explains that software-operations locates a profile guide, not every software-applicable method, even when results are nonempty. detail_level defaults to compact; request full for complete candidate metadata, or use get_table_of_contents with a selected unit. Recovery suggestions are explicit choices; the original query is never silently rewritten. Check kind/topic filters after no matches. Read full methods; an irrelevant hit is not evidence.',
+    'search': 'Find candidates using query (not q). English literal words match with AND. On the first page inspect data.question_routes when present, even beside literal hits. Each working question offers a distinguishing check, conditional methods and work products. When direct wording finds no suitable card, data.browse_questions or error.browse_questions can offer an unranked publication directory for the reader to choose from. data.total_matches counts literal hits for the active filters. Execution is limited to 512 characters and 32 terms; the input boundary is 4096 characters. An over-limit query within that boundary returns invalid_argument with error.details and error.recovery; no literal search was run. data.filter_context explains that software-operations locates a profile guide, not every software-applicable method, even when results are nonempty. detail_level defaults to compact; request full for complete candidate metadata, or use get_table_of_contents with a selected unit. Recovery suggestions are explicit choices; the original query is never silently rewritten. Check kind/topic filters after no matches. Read full methods; an irrelevant hit is not evidence.',
     'read_pattern': 'Read a pattern by pattern_id with expected_snapshot. Omit limit and offset for the full body. For portions copy next_offset to offset until null, preserving the snapshot.',
     'read_section': 'Read a complete unit or an authored subsection address: publication, section and expected_snapshot are required. Optional through includes the ending subsection within the same unit. For the usage guide use AOM.Library and OM.G05. Omit limit and offset for full selected text; follow next_offset to offset for portions and retain the selection.',
     'backlinks': 'Find incoming mentions and authored relations, plus outgoing authored connections. Retain their condition, receiving result and reuse or stop boundary.',
@@ -354,6 +354,19 @@ def create_app(store, *, public=None, ready_snapshot=None):
                          '</p><ul>' + ''.join(choices) + '</ul></article>')
         return '<section aria-label="Working questions"><h2>Working questions</h2>' + ''.join(cards) + '</section>'
 
+    def search_question_directory(data, snapshot):
+        menu = data.get('browse_questions')
+        if not menu:
+            return ''
+        links = []
+        for choice in menu['choices']:
+            args = choice['request']['arguments']
+            links.append('<li>' + anchor(unit_url(args['section'], args['publication'], snapshot),
+                                         choice['label']) + '</li>')
+        return ('<details><summary>Browse the publication by working question</summary>'
+                '<p>Choose a question if it describes your decision. These are directory entries '
+                'for the whole publication.</p><ul>' + ''.join(links) + '</ul></details>')
+
     def search_suggestions(suggestions, snapshot):
         links = []
         for row in suggestions:
@@ -607,6 +620,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
                        ' for these words and filters.</p>')
         content += search_filter_context(data, snapshot)
         content += search_work_questions(data, snapshot)
+        content += search_question_directory(data, snapshot)
         content += search_recovery(data, snapshot)
         for row in data.get('results', []):
             content += card_html(row['unit'], snapshot)

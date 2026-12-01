@@ -998,6 +998,9 @@
                   "items": {
                     "$ref": "#/$defs/work_question_route"
                   }
+                },
+                "browse_questions": {
+                  "$ref": "#/$defs/browse_questions"
                 }
               },
               "required": [
@@ -1203,6 +1206,9 @@
                 },
                 "filter_context": {
                   "$ref": "#/$defs/profile_filter_context"
+                },
+                "browse_questions": {
+                  "$ref": "#/$defs/browse_questions"
                 }
               },
               "required": [
@@ -2036,6 +2042,43 @@
         "question",
         "check",
         "request",
+        "choices"
+      ],
+      "additionalProperties": false
+    },
+    "browse_questions": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "const": "publication"
+        },
+        "selection": {
+          "const": "reader_choice"
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "request": {
+                "$ref": "#/$defs/recovery_read_request"
+              }
+            },
+            "required": [
+              "label",
+              "request"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "scope",
+        "selection",
         "choices"
       ],
       "additionalProperties": false

@@ -35,7 +35,7 @@ REJECTED_SEARCH = (
     'Search accepts at most 512 characters and 32 terms for execution, within a 4096-character input boundary. '
     'Inspect error.details for the limits and received counts, and error.recovery for pinned optional shorter '
     'English queries and available question routes. Keep the original question in the client; choose an alternative '
-    'explicitly instead of repeating the same invalid query without filters. If error.filter_context is present, '
+    'explicitly instead of repeating the same invalid query without filters. error.browse_questions, when present, lists decisions for manual choice. If error.filter_context is present, '
     'its profile notice still applies. No wording choice selects a method or establishes a cause.'
 )
 
@@ -52,6 +52,8 @@ def response_guidance(result):
             if result['data'].get('question_routes'):
                 hints.append('Inspect data.question_routes for a decision that fits the original question. '
                              'Use its check to distinguish the choices and read the applicable complete method.')
+            if result['data'].get('browse_questions'):
+                hints.append('You can choose a decision from data.browse_questions, an unranked directory for the whole publication.')
             if not result['data']['results']:
                 hints.append(EMPTY_SEARCH)
             return ' '.join(hints) or None

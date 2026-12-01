@@ -117,6 +117,14 @@ def work_question_routes(query, available_sections, snapshot, *, units, kind=Non
     return routes
 
 
+def browse_questions(available_sections, snapshot):
+    """An unranked publication directory, independent of submitted wording and filters."""
+    choices = [{"label": card["question"], "request": _read_section(card["section"], snapshot)}
+               for card in _dictionary()[0]["working_questions"] if card["section"] in available_sections]
+    if choices:
+        return {"scope": "publication", "selection": "reader_choice", "choices": choices}
+
+
 def recovery_needed(query, *, empty):
     return empty or bool(_matching_entries(query, _dictionary()[0]))
 

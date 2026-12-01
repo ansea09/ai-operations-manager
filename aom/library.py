@@ -26,7 +26,7 @@ from .constraints import (IDENTIFIER, SECTION_IDENTIFIER, valid_topic, QUERY_LIM
                           TOKEN_LIMIT, QUERY_INPUT_LIMIT, query_limit_details)
 from .snapshot import PUBLIC_SCOPE, PUBLIC_SCOPES, read_unit, verify_index, verify_snapshot
 from .search import make_snippet, search_phrase_query, search_terms
-from .discovery import (profile_filter_context, recovery_needed, search_recovery,
+from .discovery import (browse_questions, profile_filter_context, recovery_needed, search_recovery,
                         work_question_match, work_question_routes)
 from .store import active_snapshot, cursor_secret
 from .navigation import (parse_sections, select_text, source_range, citation,
@@ -261,6 +261,9 @@ class Library:
                          "details": details,
                          "recovery": search_recovery(args, snapshot, empty=True,
                                                      available_sections=sections, rejected=True)}
+                menu = browse_questions(sections, snapshot)
+                if menu:
+                    error["browse_questions"] = menu
                 context = profile_filter_context(args, snapshot, available_sections=sections, rejected=True)
                 if context:
                     error["filter_context"] = context
@@ -582,15 +585,21 @@ class Library:
         query = args["query"]
         known_item = bool(results) and (query in handle.units or
                     query.strip().casefold() == results[0]["title"].casefold())
-        show_questions = not known_item and not args.get("cursor") and work_question_match(query)
+        first_lookup = not known_item and not args.get("cursor")
+        show_questions = first_lookup and work_question_match(query)
+        show_directory = first_lookup and (not results or "?" in query or len(query.split()) >= 4)
         needs_recovery = not known_item and recovery_needed(query, empty=not results)
-        if show_questions or needs_recovery or args.get("topic") == "software-operations":
+        if show_questions or show_directory or needs_recovery or args.get("topic") == "software-operations":
             sections = self._discovery_sections(directory, handle)
             if show_questions:
                 cards = work_question_routes(query, sections, snapshot, units=handle.units,
                                             kind=args.get("kind"), topic=args.get("topic"))
                 if cards:
                     data["question_routes"] = cards
+            if show_directory and "question_routes" not in data:
+                menu = browse_questions(sections, snapshot)
+                if menu:
+                    data["browse_questions"] = menu
             if needs_recovery:
                 data["recovery"] = search_recovery(args, snapshot, empty=not results,
                                                    available_sections=sections)
