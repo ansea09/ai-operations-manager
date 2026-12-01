@@ -1,5 +1,9 @@
 {
   "editions": {
+    "1fb48cf512f24af86096d711140164a6aa5620f1aa9997cf89f5c900be39f0b0": {
+      "disposition": "available",
+      "replacement": null
+    },
     "4af86d191a7f138cf250fb69156f6c39f990f0c428db522c7f17f48d0eb26765": {
       "disposition": "available",
       "replacement": null
@@ -50,5 +54,5 @@
     }
   },
   "format": "aom-publication-control-v1",
-  "revision": 11
+  "revision": 12
 }
