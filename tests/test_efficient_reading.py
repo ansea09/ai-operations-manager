@@ -11,6 +11,7 @@ from unittest.mock import patch
 from aom.admission import policy_record, record_disposition
 from aom.build import build
 from aom.common import sha256_bytes
+from aom.editorial import EDITORIAL_GUIDANCE
 from aom.library import Library
 from aom.snapshot import AUTHORED_SELECTION_VERSION
 from aom.store import activate, active_snapshot
@@ -567,14 +568,18 @@ class PublicEfficientReadingTests(unittest.IsolatedAsyncioTestCase):
                         status = await client.call_tool('get_corpus_status', {})
                         self.assertFalse(status.isError)
                         self.assertEqual(status.structuredContent, json.loads(status.content[0].text))
-                        self.assertLess(sum(len(item.text) for item in status.content[1:]), 1200)
+                        retrieval = [item.text for item in status.content[1:]
+                                     if item.text != EDITORIAL_GUIDANCE]
+                        self.assertLess(sum(map(len, retrieval)), 1200)
+                        self.assertEqual(EDITORIAL_GUIDANCE, status.content[-1].text)
                         started = await client.call_tool('get_corpus_status', {'include_guide': True})
                         self.assertFalse(started.isError)
                         self.assertEqual(started.structuredContent, json.loads(started.content[0].text))
                         self.assertLessEqual(len(started.content[0].text.encode('utf-8')), 32768)
                         startup = started.structuredContent['data']['startup']
                         if startup['complete'] and all(item['status'] == 'ok' for item in startup['items']):
-                            self.assertEqual(1, len(started.content))
+                            self.assertEqual(2, len(started.content))
+                            self.assertEqual(EDITORIAL_GUIDANCE, started.content[1].text)
                         arguments = {'publication': 'AOM.Library', 'units': ['OM.G05'],
                                      'expected_snapshot': self.snapshot, 'max_bytes': 32768}
                         result = await client.call_tool('read_materials', arguments)

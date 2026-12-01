@@ -24,6 +24,13 @@ Clients using the previous startup sequence can continue to call status and then
 
 ## Read a selected bundle
 
+MCP initialization and successful status responses additionally carry a separate
+[editorial guidance](editorial-guidance.md) block. It is not part of the bounded
+application JSON and is not repeated on ordinary reads or searches. Include this
+block and transport framing when measuring actual MCP bytes; the 32,768-byte
+application budget does not bound the complete MCP response.
+
+
 This is a request shape for two known candidate methods, not a recommendation to apply both:
 
 ```json

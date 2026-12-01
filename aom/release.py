@@ -26,10 +26,10 @@ from .snapshot import verify_snapshot, _json, PUBLIC_SCOPES
 FORMAT = 'aom-local-release-v1'
 RESTORE_FORMAT = 'aom-local-restoration-v1'
 MODULES = frozenset({'__init__', '__main__', 'common', 'constraints', 'profiles',
-                     'snapshot', 'build', 'library', 'navigation', 'search', 'guidance',
+                     'snapshot', 'build', 'library', 'navigation', 'search', 'guidance', 'editorial',
                      'store', 'admission', 'release_policy', 'release', 'server', 'hosting', 'discovery', 'reading', 'diagnostic'})
 # Include newer optional helpers without rejecting valid older archives.
-REQUIRED_MODULES = MODULES - {'release_policy', 'server', 'search', 'guidance', 'navigation', 'hosting', 'discovery', 'reading', 'diagnostic'}
+REQUIRED_MODULES = MODULES - {'release_policy', 'server', 'search', 'guidance', 'editorial', 'navigation', 'hosting', 'discovery', 'reading', 'diagnostic'}
 MODULE_RESOURCES = {'discovery': ('corpus/en/contracts/search-entry-terms.json',)}
 SCHEMA_PATH = 'app/schemas/application-contract.schema.json'
 LOCK_PATH = 'app/requirements-serving.lock'

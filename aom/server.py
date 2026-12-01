@@ -13,6 +13,7 @@ from . import __version__
 from .admission import serving_policy
 from .common import AOMError, sha256_bytes
 from .discovery import profile_route, question_routes
+from .editorial import EDITORIAL_GUIDANCE
 from .library import Library
 from .guidance import BOOTSTRAP, ENTRY_FALLBACK, response_guidance
 from .reading import ReadingView, external_url, material_label, unit_url
@@ -99,7 +100,8 @@ def make_mcp(library, *, public=False):
     _bound_sdk_diagnostics()
     mode = 'Public methods library.' if public else 'Local methods library.'
     server = Server('AI Operations Manager', version=__version__,
-                    instructions='English operations library. ' + mode + ' ' + BOOTSTRAP)
+                    instructions='English operations library. ' + mode + ' ' + BOOTSTRAP
+                    + '\n\n' + EDITORIAL_GUIDANCE)
     schema = json.loads((Path(__file__).resolve().parents[1] / 'schemas/application-contract.schema.json').read_text())
     definitions = []
     for source_branch in schema['$defs']['request']['oneOf']:
@@ -126,6 +128,9 @@ def make_mcp(library, *, public=False):
         hint = response_guidance(result)
         if hint:
             content.append(types.TextContent(type='text', text='Client retrieval guidance (not source text): ' + hint))
+        if name == 'get_corpus_status' and result['status'] == 'ok':
+            content.append(types.TextContent(type='text', text=EDITORIAL_GUIDANCE,
+                annotations=types.Annotations(audience=['assistant'])))
         return types.CallToolResult(content=content, structuredContent=result, isError=result['status'] != 'ok')
     return server
 
