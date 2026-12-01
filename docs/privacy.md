@@ -5,6 +5,8 @@
 
 <h2>What you send</h2>
 
+<p>The reading interface uses Spectral and Inter. When a font is needed, your browser can request it from Google Fonts at <code>fonts.gstatic.com</code>. Google receives the connection information needed to deliver the file. The site omits the referring page address, including search terms, from that request.</p>
+
 <p>A website search puts the words you enter in the URL. That URL may remain in your browser history or in a link you share. An MCP client sends tool arguments, such as search terms, unit IDs and pagination cursors, in a request body. Use general terms. Keep personal information, client records, incident details and credentials in your own environment.</p>
 
 <h2>What the application keeps</h2>

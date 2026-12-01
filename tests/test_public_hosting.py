@@ -212,7 +212,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             for origin in settings.origins:
                 async with self.web(app, origin, {'X-Forwarded-Host': 'untrusted.example'}) as http:
                     home = await http.get('/')
-                    self.assertIn('<h1>Operations methods library</h1>', home.text)
+                    self.assertIn('<h1>Operations methods <em>library</em></h1>', home.text)
                     self.assertIn('Accept', home.headers['vary'])
                     catalog_path = re.fullmatch(r'<([^>]+)>; rel="ai-catalog"', home.headers['link'])[1]
                     self.assertIn(f'rel="ai-catalog" href="{catalog_path}"', home.text)
@@ -220,6 +220,9 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual('application/ai-catalog+json', catalog.headers['content-type'])
                     entry, = catalog.json()['entries']
                     self.assertEqual('application/mcp-server-card+json', entry['type'])
+                    mark, = entry['data']['icons']
+                    self.assertEqual(origin + '/assets/mark.svg', mark['src'])
+                    self.assertEqual(mark['mimeType'], (await http.get(mark['src'])).headers['content-type'])
                     remote, = entry['data']['remotes']
                     self.assertEqual({'type': 'streamable-http', 'url': origin + '/mcp'}, remote)
                     guide = await http.get('/llms.txt')
@@ -229,6 +232,8 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                             async with ClientSession(read, write) as client:
                                 initialized = await client.initialize()
                                 self.assertEqual(initialized.serverInfo.version, entry['data']['version'])
+                                server_icon, = initialized.serverInfo.icons
+                                self.assertEqual(settings.origin + '/assets/mark.svg', server_icon.src)
                                 result = (await client.call_tool('get_corpus_status', {})).structuredContent
                                 self.assertEqual('ok', result['status'])
                                 self.assertEqual(self.public, result['snapshot'])

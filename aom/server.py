@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import quote, urlencode
 
 from . import __version__
+from .web import ASSETS, BOOK, CATALOG, MARK_IMAGE, icon, layout, search_box
 from .admission import serving_policy
 from .common import AOMError, sha256_bytes
 from .discovery import profile_route, question_routes
@@ -99,7 +100,8 @@ def make_mcp(library, *, public=False):
     import mcp.types as types
     _bound_sdk_diagnostics()
     mode = 'Public methods library.' if public else 'Local methods library.'
-    server = Server('AI Operations Manager', version=__version__,
+    server = Server('AI Operations Manager', version=__version__, website_url=library.public_origin,
+                    icons=[types.Icon(**icon(library.public_origin))],
                     instructions='Use for operational decisions, including what to tell a recipient, whether work is complete, and what to verify before acting. ' + mode + ' ' + BOOTSTRAP
                     + '\n\n' + EDITORIAL_GUIDANCE)
     schema = json.loads((Path(__file__).resolve().parents[1] / 'schemas/application-contract.schema.json').read_text())
@@ -181,7 +183,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
     from starlette.applications import Starlette
     from starlette.datastructures import Headers, MutableHeaders
     from starlette.requests import Request
-    from starlette.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response
+    from starlette.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
     from starlette.routing import Route
     from starlette.middleware.trustedhost import TrustedHostMiddleware
     import anyio
@@ -201,7 +203,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
 
     # This stateless endpoint never issues a session ID to terminate with DELETE.
     mcp_methods = ('GET', 'HEAD', 'POST', 'OPTIONS')
-    catalog_path = '/.well-known/ai-catalog.json'
+    catalog_path = CATALOG
 
     class Transport:
         async def __call__(self, scope, receive, send):
@@ -222,19 +224,28 @@ def create_app(store, *, public=None, ready_snapshot=None):
         async with manager.run():
             yield
 
-    def page(title, content, snapshot='unavailable', status=200, *, search_form=None):
-        edition = '<p>Edition: <code>' + escape(snapshot) + '</code></p>' if snapshot is not None else ''
-        if search_form is None:
-            search_form = ('<form action="/search"><label>Find a method '
-                           '<input name="q" maxlength="4096"></label><button>Search</button></form>')
-        body = ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
-                f'<link rel="ai-catalog" href="{catalog_path}" type="application/ai-catalog+json">'
-                '<title>' + escape(title) + '</title><style>body{max-width:72rem;margin:2rem auto;padding:0 1rem;font:17px/1.55 system-ui;color:#202830}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6f7;padding:1rem}input,select,button{font:inherit}input{max-width:100%;width:26rem}form{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;margin:1.2rem 0}label{display:block}article{border:1px solid #c9d4da;border-radius:.5rem;padding:1rem;margin:1rem 0}article h2,article h3{margin-top:0}.meta{font-size:.9rem;color:#465762}.entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem}.entries article{margin:0}.topics{display:flex;flex-wrap:wrap;gap:.5rem 1rem;list-style:none;padding:0}dt{font-weight:600}dd{margin:0 0 .7rem}details{margin:.6rem 0}a{overflow-wrap:anywhere}code{overflow-wrap:anywhere}.reading-body{overflow-wrap:anywhere}.reading-body table{display:block;overflow-x:auto;border-collapse:collapse;margin:1rem 0}.reading-body th,.reading-body td{border:1px solid #c9d4da;padding:.6rem;vertical-align:top;min-width:10rem}.reading-body th{text-align:left;background:#f4f6f7}.reading-body h2,.reading-body h3{margin-top:1.8rem}.question-routes{border-left:4px solid #53727e;padding-left:1rem}.recovery{background:#f4f6f7;padding:1rem}</style>'
-                '<body><nav><a href="/">AI Operations Manager</a> · ' + ('Public methods library' if public else 'Local methods library') + ' · <a href="/connect">Connect</a> · <a href="/privacy">Privacy</a></nav>'
-                + search_form
-                + edition + content + '</body></html>')
-        return HTMLResponse(body, status_code=status, headers={'Cache-Control': 'no-store', **({'X-AOM-Snapshot': snapshot} if snapshot is not None else {}),
-            'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'", 'X-Content-Type-Options': 'nosniff'})
+    def page(title, content, snapshot='unavailable', status=200, *, search_form=None,
+             section='', catalogue='/catalogue', version=''):
+        body = layout(title, content, snapshot, public=public is not None, section=section,
+                          catalogue=catalogue, search=search_form, version=version)
+        policy = ("default-src 'none'; style-src 'self'; img-src 'self'; "
+                  "font-src https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
+        if section == 'connect':
+            policy += "; script-src 'self'"
+        headers = {'Cache-Control': 'no-store', 'Content-Security-Policy': policy,
+                   'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer'}
+        if snapshot is not None:
+            headers['X-AOM-Snapshot'] = snapshot
+        return HTMLResponse(body, status_code=status, headers=headers)
+
+    async def asset(request):
+        name = request.path_params['name']
+        media = {'library.css': 'text/css', 'mark.svg': 'image/svg+xml', 'connect.js': 'text/javascript'}
+        if name not in media:
+            return Response(status_code=404)
+        return FileResponse(ASSETS / name, media_type=media[name], headers={
+            'Cache-Control': 'public, max-age=3600', 'X-Content-Type-Options': 'nosniff',
+            'Referrer-Policy': 'no-referrer', 'Content-Security-Policy': "default-src 'none'"})
 
     async def invoke(tool, args):
         return await anyio.to_thread.run_sync(library.call, {'tool': tool, 'arguments': args})
@@ -274,31 +285,38 @@ def create_app(store, *, public=None, ready_snapshot=None):
                 '<option value="' + escape(row['value'], quote=True) + '"' +
                 (' selected' if row['value'] == selected else '') + '>' +
                 escape(topic_name(row['value'])) + ' (' + str(row['count']) + ')</option>' for row in rows)
-        return ('<form action="/search"><label>Find a method <input name="q" maxlength="4096" value="' +
-                escape(query, quote=True) + '"></label><label>Material type <select name="kind">' +
-                options(facets.get('kinds', []), kind, 'All types') + '</select></label>' +
-                '<label>Operating topic <select name="topic">' + options(facets.get('topics', []), topic, 'All topics') +
-                '</select></label><input type="hidden" name="snapshot" value="' + escape(snapshot, quote=True) +
-                '"><input type="hidden" name="detail_level" value="' + escape(detail_level, quote=True) +
-                '"><input type="hidden" name="limit" value="' + escape(str(limit), quote=True) +
-                '"><button>Search</button></form><p class="meta">Search runs with at most 512 characters and 32 terms. '
-                'Filter counts cover the full publication.</p>')
+        fields = ('<div class="facets"><label>Material type <select name="kind">' +
+                  options(facets.get('kinds', []), kind, 'All types') + '</select></label>'
+                  '<label>Operating topic <select name="topic">' +
+                  options(facets.get('topics', []), topic, 'All topics') + '</select></label></div>'
+                  '<details class="search-help"><summary>Search limits and filter counts</summary>'
+                  '<p>Search runs with at most 512 characters and 32 terms. Filter counts cover the full publication.</p></details>')
+        hidden = ('<input type="hidden" name="snapshot" value="' + escape(snapshot, quote=True) +
+                  '"><input type="hidden" name="detail_level" value="' + escape(detail_level, quote=True) +
+                  '"><input type="hidden" name="limit" value="' + escape(str(limit), quote=True) + '">')
+        return search_box(query, fields=fields, hidden=hidden)
 
-    def card_html(card, snapshot, *, level=2, linked=True):
-        uid, title = card['id'], card['title']
-        publication = card['publication']
-        heading = anchor(unit_url(uid, publication, snapshot), title) if linked else escape(title)
-        topics = ' · '.join(anchor(contents_url(publication, snapshot, topic=topic), topic_name(topic))
-                            for topic in card.get('topics', [])
-                            if publication != 'AOM.Library' or not profile_route(topic))
-        content = ('<article data-unit="' + escape(uid, quote=True) + '"><h' + str(level) + '>' + heading +
-                   '</h' + str(level) + '><p class="meta"><code>' + escape(uid) + '</code> · ' +
-                   escape(card['kind']) + (' · ' + topics if topics else '') + '</p>')
-        if card.get('intended_use'):
-            content += '<p>' + escape(card['intended_use']) + '</p>'
+    def topic_links(card, snapshot):
+        return ' · '.join(anchor(contents_url(card['publication'], snapshot, topic=topic), topic_name(topic))
+                          for topic in card.get('topics', [])
+                          if card['publication'] != 'AOM.Library' or not profile_route(topic))
+
+    def card_html(card, snapshot, *, level=2, snippet=None):
+        uid = card['id']
+        heading = anchor(unit_url(uid, card['publication'], snapshot), card['title'])
+        content = ('<article class="material-card" data-unit="' + escape(uid, quote=True) +
+                   '"><div class="id">' + escape(uid) + ' · ' + escape(topic_name(card['kind'])) +
+                   '</div><h' + str(level) + '>' + heading + '</h' + str(level) + '>')
+        description = snippet if snippet is not None else card.get('intended_use')
+        if description:
+            content += '<p>' + escape(description) + '</p>'
+        topics = topic_links(card, snapshot)
         if card.get('applicability'):
             content += ('<details><summary>When this material is useful</summary><p>' +
-                        escape(card['applicability']).replace('\n', '<br>') + '</p></details>')
+                        escape(card['applicability']).replace('\n', '<br>') + '</p>' +
+                        ('<p class="meta">' + topics + '</p>' if topics else '') + '</details>')
+        elif topics:
+            content += '<p class="meta">' + topics + '</p>'
         return content + '</article>'
 
     def relationships(card, snapshot, cards):
@@ -345,9 +363,9 @@ def create_app(store, *, public=None, ready_snapshot=None):
     def section_navigation(rows, publication, snapshot):
         if not rows:
             return ''
-        return '<h2>Sections in this material</h2><ul>' + ''.join(
+        return '<details><summary>Sections in this material</summary><ul>' + ''.join(
             '<li>' + anchor(unit_url(row['id'], publication, snapshot), row['title']) +
-            ' <code>' + escape(row['id']) + '</code></li>' for row in rows) + '</ul>'
+            ' <code>' + escape(row['id']) + '</code></li>' for row in rows) + '</ul></details>'
 
     async def section_index(ids, publication, snapshot, known=None):
         result = dict(known or {})
@@ -393,7 +411,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
         entries = data.get('situation_entries')
         if not entries:
             return ''
-        return ('<nav aria-label="Start with your situation"><h2>Start with your situation</h2>' +
+        return ('<nav class="situation" aria-label="Start with your situation"><h2>Start with your situation</h2>' +
                 search_suggestions(entries['choices'], snapshot) + '</nav>')
 
     def search_question_directory(data, snapshot):
@@ -457,56 +475,86 @@ def create_app(store, *, public=None, ready_snapshot=None):
             'name': 'tools.operationsmanagement/ai-operations-manager',
             'title': 'AI Operations Manager', 'version': __version__,
             'description': 'Read-only English library of operations management methods.',
+            'icons': [icon(origin)],
             'remotes': [{'type': 'streamable-http', 'url': origin + '/mcp'}],
         }
         return JSONResponse({'specVersion': '0.9', 'entries': [{
             'identifier': origin + '/mcp', 'type': 'application/mcp-server-card+json', 'data': card,
         }]}, media_type='application/ai-catalog+json')
 
+    def preferred_publication(publications):
+        return next((row for row in publications if row['id'] == 'AOM.Library'), publications[0])
+
+    async def catalogue_entry(request):
+        snapshot = request.query_params.get('snapshot')
+        result = await invoke('list_publications', {'expected_snapshot': snapshot} if snapshot else {})
+        if result['status'] != 'ok':
+            return error(result)
+        pub = preferred_publication(result['data']['publications'])
+        filters = {key: request.query_params[key] for key in ('kind', 'topic') if request.query_params.get(key)}
+        return RedirectResponse(contents_url(pub['id'], result['snapshot'], **filters), status_code=303,
+                                headers={'Cache-Control': 'no-store'})
+
     async def home(request: Request):
         result = await invoke('list_publications', {})
         if result['status'] != 'ok': return error(result)
         snapshot = result['snapshot']
         publications = result['data']['publications']
-        publication = next((row['id'] for row in publications if row['id'] == 'AOM.Library'), publications[0]['id'])
+        selected = preferred_publication(publications)
+        publication = selected['id']
         catalogue = await invoke('get_table_of_contents', {'publication': publication, 'expected_snapshot': snapshot})
         if catalogue['status'] != 'ok': return error(catalogue)
         cards = {row['id']: row for row in catalogue['data']['sections']}
         routes = await section_index(set(cards) & {'OM.G04', 'OM.G09'}, publication, snapshot)
-        entries = [('OM.G06', 'Understand the operating manager’s work'),
-                   ('OM.G04', 'Start with an operating question'), ('OM.G07', 'Find a concept or distinction'),
-                   ('OM.G05', 'Use the library with an assistant'), ('OM.G08', 'Read the sources and attribution')]
-        content = ('<h1>Operations methods library</h1>'
-                   '<p>Connect operating commitments, work, shared resources and the result a recipient can use. '
-                   'Find a method for the question in front of you, read its conditions and choose a sufficient next result.</p>'
-                   + situation_navigation(catalogue['data'], snapshot) +
-                   '<h2>Start with your work</h2><div class="entries">')
-        for uid, label in entries:
+        entries = [('OM.G06', 'Understand the operating manager’s work', 'See how work, commitments and resources fit together.'),
+                   ('OM.G04', 'Start with an operating question', 'Choose a method by the result you need next.'),
+                   ('OM.G07', 'Find a concept or distinction', 'Clarify a term when its meaning changes a decision.')]
+        url = contents_url(publication, snapshot)
+        facets = catalogue['data'].get('facets', {})
+        content = ('<div class="hero"><div class="hero-copy"><div class="kicker">' + escape(publication) + '</div>'
+                   '<h1>Operations methods <em>library</em></h1>'
+                   '<p class="lead">Find a method for the operating decision in front of you. '
+                   'Start with what you have observed or with a change someone has proposed.</p>'
+                   + situation_navigation(catalogue['data'], snapshot) + '</div>'
+                   + (BOOK if 'OM.G04' in cards else '') + '</div>' + filter_form(facets, snapshot) +
+                   '<section class="home-section"><div class="section-heading"><h2>Start with your work</h2>' +
+                   anchor(url, f'All {len(cards)} materials') + '</div><div class="entries">')
+        for uid, label, description in entries:
             if uid in cards:
-                content += '<article><h3>' + anchor(unit_url(uid, publication, snapshot), label) + '</h3><p>' + escape(cards[uid]['intended_use']) + '</p></article>'
+                content += ('<article><span class="id">' + escape(uid) + '</span><h3>' +
+                            anchor(unit_url(uid, publication, snapshot), label) + '</h3><p>' +
+                            escape(description) + '</p></article>')
+        resources = [('OM.G05', 'Use the library with an assistant'), ('OM.G08', 'Read the sources and attribution')]
+        extras = [anchor(unit_url(uid, publication, snapshot), label) for uid, label in resources if uid in cards]
+        content += '</div><div class="aux-links">' + ''.join(extras) + '</div></section>'
         profile_ids = {profile['request']['arguments']['section'] for profile in catalogue['data']['profiles']}
-        content += '</div>' + question_links(cards, routes, publication, snapshot, linked=profile_ids)
+        if profile_ids:
+            content += '<section class="home-section"><h2>Operating profiles</h2><div class="profiles">'
         for profile in catalogue['data']['profiles']:
             uid = profile['request']['arguments']['section']
             heading = profile['title']
-            description = cards[uid]['intended_use']
-            if profile['id'] == 'software-operations':
-                heading = 'I work in IT'
-                description = ('For Project Managers, Delivery Managers and Operations Managers in IT. '
-                               'Start here for software delivery, release acceptance and running a customer service.')
-            content += ('<section id="' + escape(profile['id'], quote=True) + '"><h2>' + escape(heading) +
-                        '</h2><p>' + escape(description) + '</p><p>' + anchor(unit_url(uid, publication, snapshot),
-                        'Read the ' + profile['title'] + ' profile') + '</p></section>')
-        content += '<h2>Explore by operating topic</h2><ul class="topics">'
-        facets = catalogue['data'].get('facets', {})
+            description = {'software-operations': 'I work in IT. For Project Managers, Delivery Managers and Operations Managers in IT.',
+                           'manufacturing-operations': 'Production and line-side supply.',
+                           'marketplace-fulfillment': 'Seller handover through customer collection.'
+                           }.get(profile['id'], cards[uid]['intended_use'])
+            content += ('<article id="' + escape(profile['id'], quote=True) + '"><span class="id">' + escape(uid) +
+                        '</span><h3><a aria-label="' + escape(heading + ' profile', quote=True) + '" href="' +
+                        escape(unit_url(uid, publication, snapshot), quote=True) + '">' + escape(heading) + '</a></h3><p>' +
+                        escape(description) + '</p></article>')
+        if profile_ids:
+            content += '</div></section>'
+        content += ('<aside class="agent-strip"><h2>Use the library with your assistant</h2>'
+                    '<a href="/connect">Connect MCP</a></aside>' +
+                    question_links(cards, routes, publication, snapshot, linked=profile_ids) +
+                    '<details><summary>Explore by operating topic</summary><ul class="topics">')
         for row in facets.get('topics', []):
             content += '<li>' + anchor(contents_url(publication, snapshot, topic=row['value']),
                                       topic_name(row['value']) + ' (' + str(row['count']) + ')') + '</li>'
-        content += '</ul><h2>Publications</h2><ul>' + ''.join(
+        content += '</ul></details><details><summary>Publications</summary><ul>' + ''.join(
             '<li>' + anchor(contents_url(row['id'], snapshot), row['title']) + '</li>' for row in publications) + '</ul>'
-        content += ('<p><a href="/connect">Connect your assistant</a> with this site address. '
-                    '<a href="/llms.txt">Connection details for agents</a></p>')
-        return page('AI Operations Manager', content, snapshot, search_form=filter_form(facets, snapshot))
+        content += '</details><p class="hint"><a href="/llms.txt">Connection details for agents</a></p>'
+        return page('AI Operations Manager', content, snapshot, section='home', catalogue=url,
+                    version=selected.get('version', ''), search_form='')
 
     async def contents(request: Request):
         pub = request.path_params['publication']
@@ -526,27 +574,28 @@ def create_app(store, *, public=None, ready_snapshot=None):
         if (kind and kind not in kinds) or (topic and topic not in subjects | profiles):
             return page('Library response', '<p>Unknown catalogue filter.</p>', snapshot, 400)
         rows = [row for row in data['sections'] if (not kind or row['kind'] == kind) and (not topic or topic in row.get('topics', []))]
-        content = '<h1>Contents</h1>' + situation_navigation(data, snapshot) + profile_entry(data['profiles'], snapshot)
+        content = ('<div class="kicker">' + escape(pub) + '</div><h1>Catalogue</h1>' +
+                   filter_form(facets, snapshot, kind=kind, topic=topic) +
+                   situation_navigation(data, snapshot) + profile_entry(data['profiles'], snapshot))
         if topic != requested_topic:
             content += '<p>The former ' + escape(topic_name(requested_topic)) + ' is covered by Manufacturing Operations.</p>'
         if topic in profiles:
             content += '<p>This profile filter selects its guide. ' + anchor(
                 contents_url(pub, snapshot, **({'kind': kind} if kind else {})), 'Browse without the profile filter') + '</p>'
-        content += '<p>' + anchor(contents_url(pub, snapshot), 'All materials') + '</p><ul class="topics">'
+        content += '<details><summary>Browse by topic or material type</summary><p>' + anchor(contents_url(pub, snapshot), 'All materials') + '</p><ul class="topics">'
         for row in facets.get('topics', []):
             content += '<li>' + anchor(contents_url(pub, snapshot, topic=row['value'], **({'kind': kind} if kind else {})), topic_name(row['value']) + ' (' + str(row['count']) + ')') + '</li>'
         content += '</ul><p>Material types: ' + ' · '.join(
             anchor(contents_url(pub, snapshot, kind=row['value'], **({'topic': topic} if topic else {})),
                    topic_name(row['value'])) for row in facets.get('kinds', [])) + '</p>'
-        content += '<p>' + str(len(rows)) + (' material' if len(rows) == 1 else ' materials') + (
-            ' · ' + escape(topic_name(topic)) if topic else '') + '</p>'
-        for category in ('guide', 'model', 'pattern', 'tradeoff', 'case'):
-            members = [row for row in rows if row['kind'] == category]
-            if members:
-                content += '<section><h2>' + escape({'guide': 'Guides and references', 'model': 'Causal models',
-                    'pattern': 'Methods', 'tradeoff': 'Trade-offs', 'case': 'Worked cases'}[category]) + '</h2>'
-                content += ''.join(card_html(row, snapshot, level=3) for row in members) + '</section>'
-        return page('Contents', content, snapshot, search_form=filter_form(facets, snapshot, kind=kind, topic=topic))
+        content += ('</details><div class="section-heading"><h2>' + str(len(rows)) +
+                    (' material' if len(rows) == 1 else ' materials') + (' · ' + escape(topic_name(topic)) if topic else '') +
+                    '</h2>' + ('<span class="id">A–Z by title</span>' if len(rows) > 1 else '') + '</div>')
+        ordered = [card_html(row, snapshot, level=3) for row in sorted(rows, key=lambda row: (row['title'].casefold(), row['id']))]
+        content += ''.join(ordered[:8])
+        if len(ordered) > 8:
+            content += '<details class="more"><summary>Show more materials</summary>' + ''.join(ordered[8:]) + '</details>'
+        return page('Catalogue', content, snapshot, section='catalogue', catalogue=contents_url(pub, snapshot), search_form='')
 
     async def stale_unit(args, mismatch):
         snapshot = mismatch['snapshot']
@@ -600,17 +649,18 @@ def create_app(store, *, public=None, ready_snapshot=None):
             if result['status'] != 'ok': return error(result)
             data, snapshot = result['data'], result['snapshot']
             card = data['unit']
-        content = '<h1>' + escape(card['title']) + '</h1>' + card_html(card, snapshot, linked=False)
-        content += '<p>'
-        if navigation_available:
-            content += anchor(contents_url(args['publication'], snapshot), 'Browse the catalogue') + ' · '
-        content += anchor(unit_url(card['id'], args['publication'], snapshot), 'Read the complete material') + '</p>'
-        if args['section'] != card['id'] or 'through' in args:
-            content += '<p><strong>Selected section:</strong> <code>' + escape(args['section']) + '</code>'
-            if 'through' in args:
-                content += ' through <code>' + escape(args['through']) + '</code>'
-            content += '</p><p>' + escape(data['reading_context']['notice']) + '</p>'
+        selected = args['section'] != card['id'] or 'through' in args
+        whole_url = unit_url(card['id'], args['publication'], snapshot)
+        catalogue_url = contents_url(args['publication'], snapshot) if navigation_available else ''
+        breadcrumb = anchor('/', 'Library')
+        if catalogue_url:
+            breadcrumb += ' / ' + anchor(catalogue_url, 'Browse the catalogue')
+        content = ('<nav class="breadcrumb" aria-label="Reading location">' + breadcrumb + ' / ' +
+                   escape(card['id']) + '</nav><div class="reader"><aside class="local-nav" aria-label="Material navigation">')
+        if selected:
+            content += '<span class="id">' + escape(card['title']) + '</span>' + anchor(whole_url, 'Read the complete material')
         cards, sections = {}, {}
+        routes = ''
         if navigation_available:
             cards = {row['id']: row for row in catalogue['data']['sections']}
             sections[card['id']] = {row['id']: row for row in toc['data']['sections']}
@@ -618,19 +668,43 @@ def create_app(store, *, public=None, ready_snapshot=None):
             requested = view.linked_section_units(data['text']) | (set(cards) & {'OM.G04', 'OM.G08', 'OM.G09'})
             sections = await section_index(requested, args['publication'], snapshot, sections)
             view.sections = sections
-            content += question_links(cards, sections, args['publication'], snapshot)
+            routes = question_links(cards, sections, args['publication'], snapshot)
             content += section_navigation(toc['data']['sections'], args['publication'], snapshot)
         else:
             view = ReadingView(card, [], snapshot)
-        rendered, links = view.render(data['text'])
-        content += rendered + links
+        title = sections.get(card['id'], {}).get(args['section'], {}).get('title', card['title'])
+        content += ('</aside><article class="reader-main"><div class="kicker">' + escape(card['kind']) +
+                    (' · Selected section' if selected else '') + '</div><h1>' + escape(title) +
+                    '</h1><p class="meta">')
+        if selected:
+            content += '<strong>Selected section:</strong> '
+        content += '<code>' + escape(args['section']) + '</code>'
+        if 'through' in args:
+            content += ' through <code>' + escape(args['through']) + '</code>'
+        content += ' · Edition <code>' + escape(snapshot[:12]) + '</code></p>'
+        if selected:
+            content += '<p class="hint">' + escape(data['reading_context']['notice']) + '</p>'
+        rendered, links = view.render(data['text'], page_heading=title)
+        content += rendered
+        if selected:
+            content += '<p class="actions"><a class="button" href="' + escape(whole_url, quote=True) + '">Read the complete material</a></p>'
+        if card.get('applicability'):
+            content += ('<details><summary>When this material is useful</summary><p>' +
+                        escape(card['applicability']).replace('\n', '<br>') + '</p></details>')
+        content += '<details><summary>About this material</summary><p>' + escape(card.get('intended_use', '')) + '</p>'
+        if navigation_available:
+            content += '<p class="meta">' + topic_links(card, snapshot) + '</p>'
+        content += '<code>' + escape(card['id']) + ' v' + escape(card['unit_version']) + '</code></details>'
+        content += links
         content += '<details><summary>View source — exact canonical Markdown</summary><pre id="canonical-text">' + escape(data['text']) + '</pre></details>'
-        content += relationships(card, snapshot, cards) + sources(card, snapshot, sections)
-        content += '<p>Content SHA-256: <code>' + escape(data['content_sha256']) + '</code></p>'
-        return page(card['title'], content, snapshot,
+        content += routes + relationships(card, snapshot, cards) + sources(card, snapshot, sections)
+        content += '<p class="meta">Content SHA-256: <code>' + escape(data['content_sha256']) + '</code></p></article></div>'
+        return page(title, content, snapshot, catalogue=catalogue_url,
                     search_form=filter_form(catalogue['data'].get('facets', {}), snapshot) if navigation_available else '')
 
     async def search(request: Request):
+        if not request.query_params.get('q') and 'cursor' not in request.query_params:
+            return await catalogue_entry(request)
         args = {'query': request.query_params.get('q', ''), 'limit': 20,
                 'detail_level': request.query_params.get('detail_level', 'compact')}
         if 'limit' in request.query_params:
@@ -668,14 +742,16 @@ def create_app(store, *, public=None, ready_snapshot=None):
             content = ('<h1>Search results</h1><p>' + str(count) +
                        (' matching material' if count == 1 else ' matching materials') +
                        ' for these words and filters.</p>')
+        content += filter_form(catalogue['data'].get('facets', {}), snapshot, query=args['query'],
+                               kind=args.get('kind', ''), topic=args.get('topic', ''),
+                               detail_level=args['detail_level'], limit=args['limit'])
         content += search_filter_context(data, snapshot)
         content += search_work_questions(data, snapshot)
         content += situation_navigation(data, snapshot)
         content += search_question_directory(data, snapshot)
         content += search_recovery(data, snapshot)
         for row in data.get('results', []):
-            content += card_html(row['unit'], snapshot)
-            content += '<blockquote>' + escape(row['snippet']) + '</blockquote>'
+            content += card_html(row['unit'], snapshot, snippet=row['snippet'])
             matching = row.get('matching_section')
             if matching:
                 content += '<p>' + anchor(unit_url(matching.get('section', matching.get('id', '')), row['citation']['publication'], snapshot), 'Read the matching section') + '</p>'
@@ -693,10 +769,8 @@ def create_app(store, *, public=None, ready_snapshot=None):
                           'detail_level': args['detail_level'], 'limit': args['limit']}
             parameters.update({name: args[name] for name in ('kind', 'topic') if name in args})
             content += anchor('/search?' + urlencode(parameters), 'Next page')
-        return page('Search', content, snapshot, status=400 if rejected else 200,
-                    search_form=filter_form(catalogue['data'].get('facets', {}), snapshot,
-                    query=args['query'], kind=args.get('kind', ''), topic=args.get('topic', ''),
-                    detail_level=args['detail_level'], limit=args['limit']))
+        return page('Search', content, snapshot, status=400 if rejected else 200, search_form='',
+                    catalogue=contents_url(publication, snapshot), section='catalogue')
 
     managed_origins = ('https://operationsmanagement.tools', 'https://ai-operations-manager-e6nn.onrender.com')
 
@@ -758,12 +832,25 @@ def create_app(store, *, public=None, ready_snapshot=None):
             The response to <code>get_corpus_status</code> confirms Claude reached the server through its MCP connector.</p>
             <p><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Claude’s guide to custom connectors</a></p>
         """ if public else ''
+        snapshot = result['snapshot']
+        guide = await invoke('get_table_of_contents', {'publication': 'AOM.Library', 'unit': 'OM.G05',
+                                                       'expected_snapshot': snapshot})
+        guide_link = (anchor(unit_url('OM.G05', 'AOM.Library', snapshot), 'Read the usage guide')
+                      if guide['status'] == 'ok' else '')
         return page('Connect to AI Operations Manager',
-            '<h1>Connect your MCP client</h1><p>Paste this site address into your client and choose Streamable HTTP.</p>'
-            '<pre>' + escape(origin) + '/</pre>'
+            '<section class="connect"><nav class="breadcrumb" aria-label="Connection location"><a href="/">Library</a> / Connect MCP</nav>'
+            '<div class="kicker">Model Context Protocol</div><h1>Connect your MCP client</h1>'
+            '<p class="lead">Use these same methods in your assistant. Add the server address to your client and choose Streamable HTTP.</p>'
+            '<div class="server-card">' + MARK_IMAGE + '<div><h2>AI Operations Manager</h2><small>Read-only</small></div></div>'
+            '<label for="server-address">Server address</label><div class="copy-row"><input id="server-address" readonly value="' +
+            escape(origin + '/', quote=True) + '"><button class="button secondary" id="copy-address" type="button" hidden>Copy address</button></div>'
+            '<div id="copy-status" class="copy-status" role="status"></div>'
             '<p>Authentication: none. The eight tools only read this English methods library. '
             'Your client sends tool arguments, including search terms, to this service. '
             'Do not send client records, personal data or secrets.</p>'
+            '<details><summary>Explicit MCP endpoint</summary><pre>' + escape(origin) + '/mcp</pre></details>'
+            '<nav class="aux-links" aria-label="Client instructions">' + guide_link +
+            '<a href="#codex">Connect from Codex</a>' + ('<a href="#claude">Connect from claude.ai</a>' if public else '') + '</nav>'
             '<h2 id="codex">Connect from Codex</h2>'
             '<p>Paste this prompt into the Codex chat where you want to use the library.</p>'
             '<pre>' + escape(codex_prompt) + '</pre>' + claude_guide +
@@ -793,9 +880,8 @@ def create_app(store, *, public=None, ready_snapshot=None):
             '<a href="https://fpf.tools/connect">connect FPF Tools</a> to the same assistant. '
             'If both are already available in this chat, your assistant can use them together. '
             'For a single source check, you can also open the cited method directly.</p>'
-            '<p>The server uses no model API key. Your client model and this hosting service have separate costs.</p>'
-            '<details><summary>Explicit MCP endpoint</summary><pre>' + escape(origin) + '/mcp</pre></details>',
-            result['snapshot'])
+            '<p>The server uses no model API key. Your client model and this hosting service have separate costs.</p></section>',
+            snapshot, section='connect')
 
     # The operator notice is a trusted HTML fragment in the reviewed source package.
     # Load it once, independently of the active corpus or its serving disposition.
@@ -821,7 +907,8 @@ def create_app(store, *, public=None, ready_snapshot=None):
         result = await invoke('get_corpus_status', {})
         return JSONResponse(result, status_code=200 if result['status'] == 'ok' else 503, headers={'Cache-Control': 'no-store'})
 
-    app = Starlette(routes=[Route('/', home), Route('/llms.txt', agent_guide), Route(catalog_path, ai_catalog),
+    app = Starlette(routes=[Route('/', home), Route('/catalogue', catalogue_entry), Route('/assets/{name}', asset),
+        Route('/llms.txt', agent_guide), Route(catalog_path, ai_catalog),
         Route('/publication/{publication}', contents), Route('/unit/{unit}', unit),
         Route('/search', search), Route('/status', status), Route('/healthz', health),
         Route('/connect', connect), Route('/privacy', privacy), Route('/mcp', Transport(), methods=mcp_methods)], lifespan=lifespan)
