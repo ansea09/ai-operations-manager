@@ -3,10 +3,10 @@
   "package_version": "0.12.1",
   "files": [
     {
-      "bytes": 2179,
+      "bytes": 2313,
       "license": "MIT",
       "path": ".github/workflows/ci.yml",
-      "sha256": "7e4e8aef1193d57a9b86bcb7f35f485477908ed41d50a9d411ff020d86b4b791"
+      "sha256": "d9baf442c31bd73a0d3233e45df18a495de797c50c630b8398b66c72c5147c25"
     },
     {
       "bytes": 49,
@@ -495,10 +495,10 @@
       "sha256": "3bc906ff9d4565e0c0fcd52efaf4e4c2d9299ec4d204080acd6609f568d06d8b"
     },
     {
-      "bytes": 6717,
+      "bytes": 7582,
       "license": "CC-BY-4.0",
       "path": "docs/render-cutover.md",
-      "sha256": "6ca42198d13a92a0eb0f38913627afc6584a1bbd51c6cef34fff4aa983ffdfe6"
+      "sha256": "db96101c27e9bd3a2227850d49bb0f989eacd328c51473f4d00f39d906fbdae0"
     },
     {
       "bytes": 2293,
@@ -649,6 +649,12 @@
       "license": "MIT",
       "path": "scripts/prepare_public_selection.py",
       "sha256": "ff77ae116f1d66252a650e32deb235eea2e0f0ab4c128ff692bac4811282f807"
+    },
+    {
+      "bytes": 8337,
+      "license": "MIT",
+      "path": "scripts/probe_rollout.py",
+      "sha256": "b5814c2026bb9f5917b5b07c24490a7664425924960b44321213fb0c53fce042"
     },
     {
       "bytes": 7564,
@@ -831,5 +837,5 @@
       "sha256": "789edd77baa0953d23d6c1e5fa995109f16cf7b8364ddd2435dbc38b53dada20"
     }
   ],
-  "content_id": "fd9c1b497dca028ca568c4704ea04f4b13f3a32a1f316383136ac51384039afc"
+  "content_id": "c1a719c8f4f3fa583f4e085d69011396cdf0008acfa613a8fe4aaebfcc93e270"
 }

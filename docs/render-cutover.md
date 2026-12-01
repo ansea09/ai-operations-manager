@@ -37,6 +37,16 @@ Set the private pagination key on each instance from the same Render secret. Pre
 
 Build and validate the source package and both client-facing operations. Publish an explicit decision for the new snapshot, retain the permitted previous release and deploy the exact tested commit. Keep the same cursor secret. On a failure before readiness, leave traffic on the healthy edition and inspect the candidate. Keep the two URLs and TLS settings serving through the same Render service.
 
+From a monitoring host with the locked serving dependencies installed, start the probe before triggering the deployment and continue until the new instance has served requests on both addresses. For example, sample for ten minutes with:
+
+```sh
+python -B scripts/probe_rollout.py --duration 600 --interval 3 \
+  --url https://operationsmanagement.tools/mcp \
+  --url https://ai-operations-manager-e6nn.onrender.com/mcp
+```
+
+The JSON Lines output records timestamps, endpoint, operation and outcome. Each sample initializes an MCP client, checks the active edition, searches for the usage guide and verifies the digest of its complete text. A snapshot change permits one retry against a newly acquired edition. Keep the log with the exact Render deploy IDs and inspect failed samples and gaps. Increase the observation window if the deployment is still in progress.
+
 For rollback, choose a tested release-mode deployment whose snapshot still permits activation under the current policy. Check origins, secret configuration, the policy URL and availability of the target artifact. Render restores several deploy-specific settings. An older disk-dependent command requires the archived disk-store recovery path. Verify the actual deploy and run search and full read after switching. [Render rollback semantics](https://render.com/docs/rollbacks).
 
 One paid instance addresses planned replacement. Availability during an unexpected instance or regional failure requires a separately sized redundancy design.
