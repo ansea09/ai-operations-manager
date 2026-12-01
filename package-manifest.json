@@ -393,10 +393,10 @@
       "sha256": "a890f8d724b196b2ba18593155e007fe23397f4c3704a3136bc7f071d7b6a0ba"
     },
     {
-      "bytes": 37756,
+      "bytes": 37773,
       "license": "CC-BY-4.0",
       "path": "corpus/en/overview/using-ai-operations-manager.md",
-      "sha256": "2fd1536109c250ced88816243fbb8f51733c32db86978519d96ea279cca4dc8b"
+      "sha256": "cb821dde96bbb8332fd4a79381c68c272085075282155ea941f3ebcd1c757208"
     },
     {
       "bytes": 18609,
@@ -762,7 +762,7 @@
       "bytes": 115305,
       "license": "MIT",
       "path": "selections/public.json",
-      "sha256": "605e9c1e5de4a2efce2f12698926cb8a51a452d71ec63fe3c06a23530d664739"
+      "sha256": "750296e84800dcb1e27dc6ff53d179e5eb2222d5d81883741192eda4a90a614a"
     },
     {
       "bytes": 1719,
@@ -963,5 +963,5 @@
       "sha256": "dda9f46c1f9130c5e8bfdcddedb0779f8ba3e743cb999f5a67a2d3692fe7fed8"
     }
   ],
-  "content_id": "0a37a4da8922f2150f18b0aadfa93d8abb4c8e463abc8924bf2f59c87aea8b2b"
+  "content_id": "ffe5c5d763b34df8ab6d585c2627a48e2793d6e33990deee0e940fdf19bda010"
 }
