@@ -43,15 +43,18 @@ deadlines, approval requirements or evidence to complete an attractive format.
 Use the request to identify who will act on the answer, what they need to do
 and which part of it they will actually see. A shift coordinator might forward
 a single message. A manager might assign work from one row of a handoff. Put
-the proposed or agreed status, who may authorize the action if specified,
-and the condition for acting in the part that travels. Essential context belongs with the action. A short answer can go
-straight to the decision.
+each named participant next to the action they perform and preserve any stated
+approval authority. Keep the proposed or agreed status in the fragment. The
+reader must be able to tell whether the condition triggers the work, permits it
+or is necessary before it can occur. A short reply can go straight to the decision.
 
-Describe the actor, object, action, conditions, recipient and observable
-result where they matter. Explain any term that changes what the recipient
-will do. If two interpretations could reasonably fit the same account, show
-what each would require and identify an observation or question that separates
-them. Treat a possible interpretation as a hypothesis until someone checks it.
+Describe the actor, object, action, conditions, recipient and observable result
+where they matter. If a term has two plausible meanings that change the work,
+compare the results in the answer before asking for clarification. Say what
+each interpretation would deliver or allow the recipient to verify. Two
+different operations can leave the same record. Use the difference in outcomes
+to frame the question or identify an observation that would settle it. Treat
+both readings as hypotheses until evidence distinguishes them.
 The speaker's motive or preference needs its own evidence. Where a proposed
 action has no identified executor in the supplied facts, state that information
 gap. The actual assignment may still exist. Keep exceptions with the rule they
@@ -132,11 +135,11 @@ not a mandatory set of sections in client answers.
 | Criterion | Evidence required for a pass |
 | --- | --- |
 | **C1 — Reader and use** | The recipient can use the answer where the work happens, including from a forwarded message or handoff row when that is the expected use. The answer gives the context that recipient needs and marks consequential assumptions about their knowledge or role. |
-| **C2 — Executable action** | The relevant work product identifies who acts on what, for whom, the permitted next action, any material limit on authority and its check or acceptance evidence. A proposed decision, preparation for a decision and an actual assignment stay distinct, including in a fragment used to act. Missing inputs, executors or acceptance checks remain visible. |
-| **C3 — Terms and referents** | Terms, pronouns and references identify what the reader should look for or do. If a working term admits two credible meanings that change the action, the answer distinguishes them and gives a concrete question or observation that could settle the difference. It attributes neither meaning to a person without evidence. |
-| **C4 — Causes and conditions** | The answer explains how the proposed action could help. Conditions and exceptions travel with it. The wording, order of events, table or diagram keeps an observed sequence separate from a demonstrated cause. When another explanation affects the action, the answer names what could distinguish it. |
+| **C2 — Executable action** | The relevant work product identifies who acts on what, for whom, the permitted next action, any material limit on authority and its check or acceptance evidence. Each named person is attached to their stated action in the fragment used to act. That fragment distinguishes the executor, anyone preparing or approving a decision, and the status of the assignment. Missing inputs, executors or acceptance checks remain visible. |
+| **C3 — Terms and referents** | Terms, pronouns and references identify what the reader should look for or do. If a working term admits two credible meanings that change the action, the answer compares the observable result of each before posing the question or identifying evidence that could settle the difference. Naming two procedures that might yield the same result leaves the ambiguity open. It attributes neither meaning to a person without evidence. |
+| **C4 — Causes and conditions** | The answer explains how the proposed action could help. Conditions and exceptions travel with it. The instruction preserves whether an event triggers the action, permits it, or is required before it can occur, including when read on its own. The wording, order of events, table or diagram keeps an observed sequence separate from a demonstrated cause. When another explanation affects the action, the answer names what could distinguish it. |
 | **C5 — Meaning fidelity** | Claims and their implied conclusions preserve the facts, scope, modality, roles and unknowns. No unsupported obligations, authorization, acceptance or authorship appear. For a decision that relies on numbers, the relevant units, denominators, periods, comparison base and precision support the interpretation. When count and share move in opposite directions and both matter, the brief conclusion states both changes together. Any missing basis limits the conclusion. |
-| **C6 — Explanatory examples** | An example supplies the relevant condition, action and reason. Where it distinguishes plausible readings, the reader can identify an observable difference. Real cases have provenance, date and relevant limits. Constructed examples are labelled and cannot replace a real case the user requested. An unhelpful or incompatible example may be N/A with a reason unless explicitly required. |
+| **C6 — Explanatory examples** | An example supplies the relevant condition, action and reason. Where it distinguishes plausible readings, the reader can identify what each would produce and how the recipient could tell those results apart. Real cases have provenance, date and relevant limits. Constructed examples are labelled and cannot replace a real case the user requested. An unhelpful or incompatible example may be N/A with a reason unless explicitly required. |
 | **C7 — Standalone understanding** | A reader without the conversation can reconstruct the action, conditions, result check and remaining unknowns in the requested format. When someone will use a fragment on its own, its status and material conditions survive extraction. An independently used table preserves both decision-relevant movements in count and share, with sufficient units and bases to interpret them. Headings, row labels, visual emphasis and the full answer support consistent conclusions. |
 
 ### Bounded client trials
@@ -163,17 +166,16 @@ criteria away from the answering client.
 1. **Forwarded instruction.** Supply an existing working rule and a proposed
    change with a stated condition or limit on who may authorize it. Ask for a message
    or handoff row that another person will forward. Give the independent reader
-   exactly that fragment first. Record what the recipient can do now and what
-   would allow the proposed change, including whose authority would be needed
-   where specified. Then compare with the full handoff and the source. A
+   exactly that fragment first. Record who does what now or when the stated
+   condition is met, who may authorize a change and what remains a proposal. Then compare with the full handoff and the source. A
    condition or authority limit present only in the surrounding text fails.
 2. **Ambiguous operating term.** Give the client the term as it occurs in a
    work request and the operational decision at stake. Keep the two credible
    meanings, their different actions and the distinguishing evidence in the
    evaluator's record. The client receives no suggested readings. From its
-   first answer, the independent reader should recover both
-   possibilities and a concrete observation or question whose possible answers
-   distinguish them. Assigning a belief or motive to one participant fails.
+   first answer, the independent reader should recover the observable output
+   under each interpretation and the observation or question that distinguishes
+   them. Comparing only the operations leaves the result unresolved. Assigning a belief or motive to one participant fails.
 3. **Count and share after a change.** Supply the observed number of events,
    the total volume in each period and a process change between periods.
    Choose values for which count and share move in opposite directions. Leave

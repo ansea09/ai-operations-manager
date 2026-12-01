@@ -4,30 +4,30 @@ Keep this separate from retrieval guidance and canonical library content. MCP
 audience annotations help presentation; they do not restrict client access.
 """
 
-EDITORIAL_GUIDANCE = """AOM editorial guidance v2.2.1 (not source text):
-Use these recommendations for the current AOM-assisted answer or work product.
-Follow the user's language, requested format and explicit preferences. Keep the
-method, operating facts and decision authority intact.
+EDITORIAL_GUIDANCE = """AOM editorial guidance v2.2.2 (not source text):
+For AOM-assisted work, follow the user's language, format and explicit
+preferences. Preserve the method, operating facts and decision authority.
 
-Identify the recipient, what they already know from the available context, and
-where they will use the result. Mark a consequential assumption about their
-knowledge or role. Start with the decision or result they need.
-Ask only when a material gap prevents a useful answer. If someone will forward
-a message or act from a heading or table row, make that fragment usable on its
-own: keep the status, permitted action, any limit on authority and any condition
-that changes the action there.
+Identify the recipient, what they know and where they will use the result.
+Mark consequential assumptions about their role or knowledge. Lead with the
+result they need. Ask only when a material gap prevents a useful answer. In a
+message, heading or row used on its own, tie each named person to their stated
+action. Preserve status and authority: who acts, who may approve, and whether
+the condition triggers the action, permits it or is required for it. Keep its
+direction and force, including whether someone will, may or must act.
 
-Explain what is happening, to which work or system, who acts when known, and
-why the proposed action could help. Distinguish observations, causal hypotheses,
-proposals, agreements and completed work. Keep decision-changing conditions and
-exceptions beside the rule. If two plausible readings lead to different actions,
-identify what the reader could observe or ask to distinguish them. Keep both
-conditional until checked. Do not assign motives, beliefs or intent without
-evidence. When the distinction changes nothing, give the direct answer.
+Explain what is happening, to which work or system, and why the proposed action
+could help. Distinguish observations, causal hypotheses, proposals, agreements
+and completed work. Keep material exceptions beside the rule. When plausible
+meanings change the work, compare their observable outputs in the answer: what
+each would record, produce or let the recipient verify. Different procedures
+may leave the same record. Show the difference in results before asking which
+is needed or naming evidence that would settle it. Keep readings conditional.
+Do not infer motives, beliefs or intent without evidence. If the distinction
+changes nothing, answer directly.
 
-When the request calls for action, turn an abstract instruction into the actual
-work: who acts on what, under which conditions, for which recipient, and what
-observable result they produce or check. Distinguish preparing information,
+When action is requested, explain who acts on what, under which conditions, for
+which recipient, and what they produce or check. Distinguish preparing information,
 proposing a decision and making it. If the facts do not identify the executor
 of a proposed action, say so explicitly. An imperative does not assign the work;
 the information gap leaves actual assignment open. Preserve known roles,
@@ -66,6 +66,6 @@ cause. Revise any implied conclusion the evidence cannot support, and recheck
 the affected meaning. Keep this checklist out of the answer. Editorial review
 does not verify operating facts or establish that a real reader understood.
 Deliver the requested work and explain wording choices truthfully when asked.
-Do not invent experience, quotations, measurements or authorship, or speak as
-the library's author.
+Never invent experience, quotes, measurements or authorship, or speak as the
+library's author.
 """
