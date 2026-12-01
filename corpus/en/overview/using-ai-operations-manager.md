@@ -2,7 +2,7 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.7.0
+version: 0.7.1
 language: en
 updated: 2026-12-01
 author: Anna Lubenchenko
@@ -105,7 +105,7 @@ FPF Tools is an optional second MCP connection in the user's assistant. Start wi
 
 | What the user needs | What to obtain from the source and how to use it |
 | --- | --- |
-| Verify where a consequential claim came from. For a bibliography link alone, G08 already supplies the citation. | For a claim about what is being counted, compare the relevant passage of [OPS.3](https://fpf.tools/OPS.3) with the AOM explanation. Identify the principle in the source, the application AOM added and any convention the team must decide. G02's use of a Jira Version record to represent release coordination is one such conditional application. Check the edition on which that AOM unit relied. |
+| Verify where a consequential claim came from. For a bibliography link alone, G08 already supplies the citation. | For a counted unit, check [OPS.3](https://fpf.tools/OPS.3) against the [pinned OPS.3 and OPS.Reference §4 passages](../../bibliography.md#OM.G08:FPF-OPS-WORK-UNITS-9d38fbf). Attribute both requirements to that source. Give the identity rule (what counts as one and what counts as the same unit across records) and its receiving use (who uses the count for which decision). Then identify the application AOM added. G02 shows how a Jira Version record can represent the work of coordinating a release. The team decides whether to adopt that convention for its workflow. |
 | Define a reusable mapping across independently governed systems. | Use [SIE.4](https://fpf.tools/SIE.4) to establish whether one team's completion event can stand for another team's acceptance event **for the specified report**. Give the analyst the event on each side, the intended use and direction, the evidence or conditions under which the mapping holds, and how to handle exceptions or an unresolved match. |
 | Carry an operating finding into a decision owned by another discipline. | When finance needs to know whether released testing hours reduce expense, use [MA.2](https://fpf.tools/MA.2) to distinguish capacity made available, its next feasible use and a change in paid provision. Give the financial decision owner the comparison and the payment terms or purchasing decision still needed to support a savings claim. Use AOM alone for an ordinary scheduling question settled by the available windows. |
 | Design and evaluate a change to a recurring way of working. | For a team deciding whether a revised handoff rule should become standard across shifts, use [OPS.16](https://fpf.tools/OPS.16) to compare the existing and proposed rules, the conditions and extent of a trial, the observations that would distinguish improvement from shifted burden, and who can retain, revise or stop the change. One handoff can be recovered with P12. P10 supplies an AOM method for a bounded practice trial. |

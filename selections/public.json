@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "7ba197040b1b2384ebb1708c004be472a38ed218022c7974038c1103b4591895"
+      "sha256": "4b15aa6fbb8b3e2308676c9bb39ad7c824ba541c1cc8d80b450dafbae4433524"
     }
   ],
   "publications": [
@@ -438,7 +438,7 @@
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
     },
     {
-      "expected_body_sha256": "455180cc7d11ccb5db3773ab9be746955080e0acedc52b719c45ff9335012eca",
+      "expected_body_sha256": "8122103b13b2a1b6e70af484fa1de61c736d02e5fdca67706341ee75bc08c96d",
       "metadata": {
         "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
         "author": "Anna Lubenchenko",
@@ -470,7 +470,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.7.0",
+        "unit_version": "0.7.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/using-ai-operations-manager.md"
@@ -563,7 +563,7 @@
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "7ba197040b1b2384ebb1708c004be472a38ed218022c7974038c1103b4591895",
+      "expected_body_sha256": "4b15aa6fbb8b3e2308676c9bb39ad7c824ba541c1cc8d80b450dafbae4433524",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -594,7 +594,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.4.0",
+        "unit_version": "0.4.1",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"

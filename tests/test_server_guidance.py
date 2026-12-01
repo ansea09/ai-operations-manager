@@ -102,6 +102,13 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 with self.subTest(method=method):
                     self.assertIn(method, instructions)
                     self.assertIn('https://fpf.tools/' + method, bibliography)
+            for section, text in ((route, instructions), (sources, bibliography)):
+                with self.subTest(section=section):
+                    row = next(line for line in text.splitlines()
+                               if line.startswith('|') and 'OPS.3' in line)
+                    for term in ('OPS.Reference §4', 'identity rule', 'receiving use',
+                                 'who uses the count for which decision', 'G02', 'convention'):
+                        self.assertIn(term, row)
             for guide in ('OM.G04', 'OM.G09'):
                 self.assertIn('#' + route + ')', await read(guide))
             self.assertEqual(7, len((await client.list_tools()).tools))
