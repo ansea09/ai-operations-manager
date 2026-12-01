@@ -72,8 +72,7 @@ class PublicLibraryProfileTests(unittest.TestCase):
             admitted = next(e for e in manifest['content_identity']['admitted_entries'] if e['id'] == selected['metadata']['id'])
             self.assertEqual(selected['metadata'], admitted['metadata'])
         status = library.call({'tool': 'get_corpus_status', 'arguments': {}})
-        self.assertEqual({'scope': 'Application of methods to operational tasks.',
-                          'status': 'passed', 'evidence_refs': []}, status['data']['validation'])
+        self.assertNotIn('validation', status['data'])
 
     def test_stale_body_hash_rejected_before_build_publishes_candidate(self):
         path = self.source / self.selection['units'][0]['path']
@@ -174,8 +173,7 @@ class PublicLibraryProfileTests(unittest.TestCase):
             self.assertEqual('ok', result['status'], result)
             self.assertEqual((archived / selected['path']).read_bytes(), result['data']['text'].encode('utf-8'))
         status = library.call({'tool': 'get_corpus_status', 'arguments': {}})
-        self.assertEqual('not_run', status['data']['validation']['status'])
-        self.assertEqual([], status['data']['validation']['evidence_refs'])
+        self.assertNotIn('validation', status['data'])
 
     def test_legacy_profile_retains_status_licensing_and_body_hash_constraints(self):
         selected = self.legacy_selection()

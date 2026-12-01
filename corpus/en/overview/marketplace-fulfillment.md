@@ -2,7 +2,7 @@
 id: OM.G11
 kind: guide
 title: Marketplace Fulfillment and Pickup Networks
-version: 0.2.0
+version: 0.2.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -23,6 +23,10 @@ source_refs:
     description: Inventory position, eligible stock and the effects of batching and waiting at shared resources.
   - id: Marketplace-Operator-Documentation
     description: Public operator examples of service models, regional inventory and transfers, pickup terms, partial collection, returns and refunds.
+  - id: Operations-Science-Applied-2026
+    description: The author's local dossier supplies selected readings of chapters 3, 5–6, 9 and 12–13 on inventory, time and capacity protection, replenishment lead time, service measures and the capacity needed for parcel delivery.
+  - id: TENDON-TAMEFLOW-2022
+    description: Chapters 11 and 13–14 supply the DBR, CCPM/MOVE and protective-capacity distinctions; network examples are authored applications of the common AOM method.
 relations:
   - type: explains
     target: OM.P03
@@ -69,6 +73,26 @@ Compare seller replenishment into a regional FC, transfer from another DC and di
 
 For a promotion or a new region, compare adding a shift, a departure or a partner pickup point against changing the offer cutoff or holding extra regional stock. Track promises kept, incremental transport and handling cost, idle capacity after the peak, storage and reverse trips. Use demand scenarios where the mix or pickup rate is uncertain. Decide which booking, purchase or promise can still be changed and who can authorize it. [Warehouse & Distribution Science](../../bibliography.md#OM.G08:Warehouse-Distribution-Science-2019)
 
+<a id="OM.G11:buffers"></a>
+## Which protection can still preserve the promised pickup?
+
+Use the inventory, time and capacity distinction from *Operations Science Applied* to check the actual network route. Goods can be stocked before an order; the delivery of a particular buyer's parcel cannot be completed for stock in advance. A network therefore needs a combination of eligible supply, preparation, usable transport and handling capacity, and time before the relevant cutoffs. One large warehouse stock total does not protect every regional promise.
+
+| Protection | Network application | Decision and boundary |
+|---|---|---|
+| **Material or saleable-goods stock** | Eligible stock by SKU, owner or authorised pool, condition and location, held against demand and replenishment variability. | Choose regional stock and replenishment while accounting for claims and the complete lead time to pickable supply. A parcel allocated to a buyer, goods in transit or returned goods awaiting inspection are not free safety stock for another order. |
+| **Prepared-work buffer; DBR when supplying the identified constraint** | Eligible picked orders or parcels with current labels, routing and acceptance information before constrained packing or sortation. | Decide what to prepare and replenish so a useful constrained window is not starved. Respect downstream storage and departures; more ready parcels can otherwise fill space and wait for a missed trip. |
+| **Time margin; CCPM/MOVE only where that arrangement is actually used** | Margin before load closure, a receiving window or promised readiness for pickup, with the remaining route feasible. | Choose when an exception requires recovery or diversion. A departure margin is not automatically a CCPM project buffer, and moving goods earlier may consume scarce staging or pickup space. |
+| **Capacity reserve** | Qualified handling staff, functioning equipment, an available vehicle or a receiving slot in time to affect the promised result. | Decide whether a peak or failed transfer can be recovered. Include driver availability, booking and mobilisation lead time, handling at both ends and displaced obligations. A carrier's contact details alone are not reserve capacity. |
+
+Keep storage capacity, processing rate and calendar margin distinct. In the [pickup-point example](#OM.G11:pickup-point), twenty of twenty-four large-parcel positions are occupied. Four positions remain for seven incoming parcels; three additional positions must actually become free or the arrival must change. An extra counter worker may speed handling but does not itself create those positions. Expected customer collections are not released space until the parcels leave. Occupied positions holding customer orders are committed stock in the service route; their dwell time and return path matter, but they are not a saleable safety-stock pool.
+
+In the [dispatch example](#OM.G11:dispatch-cutoff), a diversion reaching the point at 17:10 needs fifteen minutes for receipt and ends at 17:25, five minutes before a 17:30 readiness promise. That margin is usable only if the point can receive, locate and release the parcel then. A receiving closure at 17:00 defeats the plan even if a vehicle is available. The same extra vehicle or handling window also cannot be promised independently to several simultaneous recovery routes.
+
+Measure replenishment lead time through the point at which supply is actually accessible for the next operation, not only to the supplier's dispatch or the inbound scan. Include transit, unloading, discrepancies, inspection and put-away or clearance for direct transfer. Count each receipt once when it changes state. For a SKU with repeatable demand, an inventory policy may cover lead-time variation; for a one-off parcel with a customer deadline, reserve processing, transport or an agreed alternative route. Compare stockouts and unserved demand as well as observed sales, since unavailable goods cannot produce recorded sales.
+
+When buffers are repeatedly exhausted, distinguish a stock-policy error from late handover, a missed cutoff, a capacity conflict or blocked space. More stock cannot repair a recurring receiving closure. More vehicles cannot help a point that has no space or authorised intake. Compare earlier preparation, replenishment changes, staffed windows, reserve capacity and agreed diversion by complete readiness at the promised point, counter waiting, damage, returns and total service cost. Preserve original promises and terms of customer consent. Use [P05](../patterns/OM.P05-protect-shared-capacity-and-control-release.md#OM.P05:choose-buffer-protection) to specify consumption, restoration, the responsible party and a response that can still finish in time.
+
 <a id="OM.G11:dispatch-cutoff"></a>
 ## Which wave or departure can still keep the pickup promise?
 
@@ -112,4 +136,4 @@ For a promise of complete readiness at a pickup point, take every order due in t
 <a id="OM.G11:attribution"></a>
 ## Attribution and source scope
 
-The numeric examples are constructed for this guide. The public sources illustrate warehouse mechanisms and service models. Use the actual seller, carrier, pickup partner and customer agreements for a live decision. [Public bibliography](../../bibliography.md#OM.G08:Marketplace-Operator-Documentation) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+The numeric examples are constructed for this guide. The public sources illustrate warehouse mechanisms and service models. The buffer section uses Mark Spearman, Jeff Bell and Ed Pound's *Operations Science Applied* (2026), through the author's local dossier: chs. 3 and 5–6 for buffering and replenishment, ch. 9 for service and parcel-delivery capacity, and chs. 12–13 for control and inventory-service choices. The DBR, CCPM/MOVE and protective-capacity distinctions come through P05 and Steve Tendon's *The Book of TameFlow* (17 January 2022), chs. 11 and 13–14. Their application to marketplace and pickup operations is authored for AOM. Use the actual seller, carrier, pickup partner and customer agreements for a live decision. [Operations Science Applied source scope](../../bibliography.md#OM.G08:Operations-Science-Applied-2026) · [Operator sources](../../bibliography.md#OM.G08:Marketplace-Operator-Documentation) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

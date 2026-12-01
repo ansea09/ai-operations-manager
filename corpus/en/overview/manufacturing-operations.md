@@ -2,7 +2,7 @@
 id: OM.G10
 kind: guide
 title: Manufacturing Operations
-version: 0.1.1
+version: 0.1.2
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -22,9 +22,11 @@ source_refs:
   - id: Pound-Bell-Spearman-2014
     description: Edward S. Pound, Jeffrey H. Bell and Mark L. Spearman, Factory Physics for Managers, 2014. Chapters 3–9 connect operational choices with inventory, customer service and financial consequences.
   - id: Operations-Science-Applied-2026
-    description: Mark Spearman, Jeff Bell and Ed Pound, Operations Science Applied, 2026. Chapters 5–6 relate the pre-release queue, product mix and lot sizes to service and shared capacity.
+    description: Mark Spearman, Jeff Bell and Ed Pound, Operations Science Applied, 2026. The author's local dossier supplies selected readings of chapters 3, 5–6, 9, 12–13 and 15–16 on buffer choices, replenishment, service promises and shared production capacity.
   - id: Roser-Pull-2021
     description: Christoph Roser, All About Pull Production, 2021. Section 6.7.1 distinguishes two events for returning a CONWIP card.
+  - id: TENDON-TAMEFLOW-2022
+    description: Chapters 11 and 13–14 supply the narrower DBR, CCPM/MOVE and protective-capacity distinctions used through the common AOM method.
 relations:
   - type: explains
     target: OM.P04
@@ -105,7 +107,25 @@ Find the last production stage at which different orders can still use the same 
 
 For replenishment, the elementary continuous-review inventory position is on-hand stock plus outstanding replenishment orders minus backorders. For the next issue, use released, compatible, physically accessible stock after other claims. Map reservations and backorders to what the local system has already deducted. A replenishment order can move the inventory position today and still contribute nothing to a shift starting tomorrow.
 
-Inventory, spare capacity and time each absorb variability at a cost. Common stock ties up cash and space. Qualified standby labour or alternate equipment costs money even when unused and needs a call-out lead time. A longer quoted wait spends time the customer might decline to give. For each buffer name what loss it protects, who can draw on it, the trigger, replenishment or recovery time and cost. Identify the first delivery exposed when a buffer is reduced. [P05, Make Each Buffer’s Operating Rule Explicit](../patterns/OM.P05-protect-shared-capacity-and-control-release.md#OM.P05:make-each-buffer-s-operating-rule-explicit)
+<a id="OM.G10:buffers"></a>
+## Which combination of stock, time and capacity protects the delivery?
+
+Choose protection from the promised service and the production route. *Operations Science Applied* distinguishes inventory, time and capacity as ways to absorb variability, then checks the combination against service and cost. The choices differ between repeat goods made to stock, common modules configured to order and a prototype whose design is still changing. Advance modules can protect several configurations; final assembly, calibration and dispatch still need their own usable windows.
+
+| Protection | What must be available | Decision and boundary |
+|---|---|---|
+| **Material or finished-goods stock** | Released, compatible, accessible quantity at the needed place, with competing claims accounted for. The protection depends on demand during the complete replenishment lead time. | Choose where common stock can protect service without excessive cash, space or obsolescence cost. Not every stocked unit is safety stock; quarantine and an outstanding purchase order cannot supply today's operation. |
+| **Prepared-work buffer before a constraint; DBR in that arrangement** | Useful eligible lots or kits ready for the constrained operation, with current routing, quality disposition and the resources required to start. | Protect the constraint from input starvation. Size by meaningful quantity or workload coverage and timely replenishment; a pile of incomplete kits does not protect its window. |
+| **Time margin; CCPM/MOVE where that control is used** | Margin along a feasible route to the promised receiving event, including test, pack, transport and receipt. A project or MOVE buffer is managed with progress and response, beyond merely quoting a longer lead time. | Decide how much delay the route can absorb and when recovery must start. The margin does not supply another operator, machine cycle or departure. |
+| **Capacity reserve** | Qualified labour, equipment, maintenance support or transport that can act in the same required window. | Recover variation or peaks without displacing an unaccounted-for commitment. TameFlow protective capacity on nonconstraints can replenish the constrained operation's input; not all nominal unused machine-hours are usable reserve. |
+
+In the [depot sequence](#OM.G10:promise), the box is planned to be ready at 15:23 and dispatch closes at 15:35. That leaves twelve minutes of margin before dispatch; the 16:05 receipt still requires the booked departure, transit and receiving time. If the second chamber run starts seven minutes late with all other conditions unchanged, packing finishes at 15:30 and only five minutes remain. If the operator is available only at 14:57 rather than 14:38, packing finishes at 15:42 and misses the cutoff. More finished assemblies on the cart cannot replace that qualified operator window. Calling the twelve-minute gap a CCPM buffer would require an actual project-buffer arrangement and its progress/response rule.
+
+For replenishment, include ordering, manufacture, transport, inspection and release in the time until stock becomes usable. Stock in transit contributes to inventory position under the chosen convention, but is not eligible material at the workstation. A high total fill rate can hide a repeatedly missing low-volume component. Check the compatible set needed for assembly, not only each component's average availability. Shared supplier delays can also defeat an independence assumption. [P04, Prepare and Admit Work Proportionately](../patterns/OM.P04-prepare-and-admit-work-proportionately.md)
+
+For a make-to-order or repair route, prepared generic material and diagnostic capability can help before the exact job is known. A finished bespoke item cannot safely be assumed substitutable for a future request. A planned extra shift becomes protection only when the required skills, machines, materials and receiving support coincide. Regular subcontracted production belongs in the baseline capacity account; any additional recovery window needs its own availability check.
+
+When protection is repeatedly exhausted, inspect replenishment delay, kit completeness, returns, setups, mix and the actual qualified calendar before adding stock or extending every due date. Compare earlier transfer of eligible material, smaller transfer batches, less rework, usable reserve and changed stock levels against good accepted output, waiting before release and affected deliveries. Common stock ties up cash and space; a capacity reserve has staffing and opportunity costs; a longer quoted wait may lose the order. Do not transfer a particular queueing approximation, target utilisation or cost balance from the book to an unlike route. Use [P05's operating rule](../patterns/OM.P05-protect-shared-capacity-and-control-release.md#OM.P05:make-each-buffer-s-operating-rule-explicit) to set a response that can finish before the protection is needed.
 
 <a id="OM.G10:capacity"></a>
 ## Which lost minutes can become accepted output?
@@ -150,4 +170,4 @@ For the coating trial, changing from 24 to 48 pieces reduces setups but can dela
 <a id="OM.G10:attribution"></a>
 ## Sources and attribution
 
-Anna Lubenchenko authored this AOM guide. The depot, clutch, bench, coating and service calculations are constructed examples. Wallace J. Hopp and Mark L. Spearman’s *Factory Physics*, third edition (2008), provides the stock model (ch. 2), flow bounds, buffering and batching (chs. 7–9), pull (ch. 10) and quality mechanisms (ch. 12). Edward S. Pound, Jeffrey H. Bell and Mark L. Spearman’s *Factory Physics for Managers* (2014), ch. 7, pp. 248–251, connects orders waiting for release to quoted lead times and capacity decisions. Mark Spearman, Jeff Bell and Ed Pound’s *Operations Science Applied* (2026), chs. 5–6, supplies the production-control and lot-sizing applications. Christoph Roser’s *All About Pull Production* (2021), §6.7.1, supplies the comparison of card-return events. [Public Sources and Attribution](../../bibliography.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+Anna Lubenchenko authored this AOM guide. The depot, clutch, bench, coating and service calculations are constructed examples. Wallace J. Hopp and Mark L. Spearman’s *Factory Physics*, third edition (2008), provides the stock model (ch. 2), flow bounds, buffering and batching (chs. 7–9), pull (ch. 10) and quality mechanisms (ch. 12). Edward S. Pound, Jeffrey H. Bell and Mark L. Spearman’s *Factory Physics for Managers* (2014), ch. 7, pp. 248–251, connects orders waiting for release to quoted lead times and capacity decisions. Mark Spearman, Jeff Bell and Ed Pound’s *Operations Science Applied* (2026), through the author's local dossier, supplies the buffer, replenishment and production-control contributions from chs. 3, 5–6, 9 and 12–13, with the shared-route applications from chs. 15–16. Steve Tendon's *The Book of TameFlow* (17 January 2022), chs. 11 and 13–14, supplies the narrower DBR, CCPM/MOVE and protective-capacity distinctions used through P05. Christoph Roser’s *All About Pull Production* (2021), §6.7.1, supplies the comparison of card-return events. [Public Sources and Attribution](../../bibliography.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

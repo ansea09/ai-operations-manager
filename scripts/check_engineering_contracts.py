@@ -247,8 +247,8 @@ def check_bundle(schema, bundle, relation_types):
         elif tool == 'get_corpus_status':
             if data['completeness']['available_units'] != len(units):
                 errors.append(f'{name}: status count differs from visible fixture units')
-            if data['validation']['status'] != 'not_run' or data['validation']['evidence_refs']:
-                errors.append(f'{name}: synthetic status invents executed server validation')
+            if 'validation' in data:
+                errors.append(f'{name}: corpus status includes a method-validation label')
         elif tool == 'backlinks':
             if data['id'] != args['id']:
                 errors.append(f'{name}: backlinks changed the queried ID')

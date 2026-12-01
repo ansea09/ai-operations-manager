@@ -60,7 +60,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(1,len(response.content))
             self.assertTrue(data['complete']); self.assertIsNone(data['next_offset'])
             self.assertEqual((self.source/'corpus/en/overview/using-ai-operations-manager.md').read_bytes(),data['text'].encode())
-            self.assertEqual('passed',self.data(status)['data']['validation']['status'])
+            self.assertNotIn('validation', self.data(status)['data'])
     async def test_publication_labels_and_application_status(self):
         async with self.session() as (client, init):
             self.assertNotRegex(init.instructions.lower(), r"\b(?:draft|preview)\b")
@@ -68,9 +68,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
             self.assertEqual({'available_units': 40, 'required_units': 48}, status['completeness'])
-            self.assertEqual('passed', status['validation']['status'])
-            self.assertEqual([], status['validation']['evidence_refs'])
-            self.assertEqual('Application of methods to operational tasks.', status['validation']['scope'])
+            self.assertNotIn('validation', status)
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
             self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
                               'version': '0.18.0', 'language': 'en'}], pubs)

@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "ea364303ac7f91509d6df048f59a617099f93758822d98fd86824b0099cac37c"
+      "sha256": "2d99d8aa043ea31c436a43706837926a363cf1d92609191b977a281fce28243f"
     }
   ],
   "publications": [
@@ -534,7 +534,7 @@
       "path": "corpus/en/overview/operations-management-purpose-and-architecture.md"
     },
     {
-      "expected_body_sha256": "a6ca793076dfc6b5e6d281e9768c395ec2891ec8ce60a6048a2dd1c08ce6ef03",
+      "expected_body_sha256": "d71af95a228028ccd6f1a2c51ac3e506fad3eff41665500dabc08175fe438cbc",
       "metadata": {
         "applicability": "Similar labels conceal different subjects, quantities, events or obligations in an operating question.\nA reader needs a concept entry and its canonical AOM continuation without guessing a pattern title.",
         "author": "Anna Lubenchenko",
@@ -561,19 +561,22 @@
         "source_refs": [
           "source:AOM-CONTENT-ARCHITECTURE-2026-11-30",
           "source:FPF-OPS-WORK-UNITS-9d38fbf",
-          "source:AOM-WORK-ITEM-BOUNDARIES-2026-12-01"
+          "source:AOM-WORK-ITEM-BOUNDARIES-2026-12-01",
+          "source:TENDON-TAMEFLOW-2022",
+          "source:Operations-Science-Applied-2026",
+          "source:FPF-OPS8-9d38fbf"
         ],
         "title": "Operations Concepts and Distinctions",
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.2.0",
+        "unit_version": "0.2.1",
         "validation_refs": []
       },
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "ea364303ac7f91509d6df048f59a617099f93758822d98fd86824b0099cac37c",
+      "expected_body_sha256": "2d99d8aa043ea31c436a43706837926a363cf1d92609191b977a281fce28243f",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -604,13 +607,13 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.6.0",
+        "unit_version": "0.6.1",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"
     },
     {
-      "expected_body_sha256": "4d154921108f7baf8e4ee7f4a9b8334bf45cb1967d7794ca230e20b42d381cf1",
+      "expected_body_sha256": "a890f8d724b196b2ba18593155e007fe23397f4c3704a3136bc7f071d7b6a0ba",
       "metadata": {
         "applicability": "A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.\nThe case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.",
         "author": "Anna Lubenchenko",
@@ -652,24 +655,30 @@
             "note": "Places project starts and release demand alongside continuing service obligations on shared resources.",
             "relation_type": "explains",
             "target": "OM.P19"
+          },
+          {
+            "note": "Selects and checks deadline margin, eligible prepared work and usable qualified capacity for software delivery and continuing service.",
+            "relation_type": "explains",
+            "target": "OM.P05"
           }
         ],
         "source_refs": [
           "source:SOURCE-SOFTWARE-OPERATIONS-PROFILE",
-          "source:AOM-WORK-ITEM-BOUNDARIES-2026-12-01"
+          "source:AOM-WORK-ITEM-BOUNDARIES-2026-12-01",
+          "source:TENDON-TAMEFLOW-2022"
         ],
         "title": "Software Operations",
         "topics": [
           "software-operations",
           "library-use"
         ],
-        "unit_version": "0.4.1",
+        "unit_version": "0.4.2",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-operations.md"
     },
     {
-      "expected_body_sha256": "a62c874801a39e650d1ab17c5b85e71c230c32dbfa0f321c28543852784fba56",
+      "expected_body_sha256": "412788e7576bf85e6faebc41e4d7bc2f9e267e9ac1b3463cc804cc6b065deec6",
       "metadata": {
         "applicability": "A production planner, supervisor or sales coordinator needs to release an order, recover lost good output or confirm a delivery.\nProduct families share components, qualified labour, equipment, transport or downstream acceptance windows.",
         "author": "Anna Lubenchenko",
@@ -717,19 +726,20 @@
           "source:factory-physics-2008",
           "source:Pound-Bell-Spearman-2014",
           "source:Operations-Science-Applied-2026",
-          "source:Roser-Pull-2021"
+          "source:Roser-Pull-2021",
+          "source:TENDON-TAMEFLOW-2022"
         ],
         "title": "Manufacturing Operations",
         "topics": [
           "manufacturing-operations"
         ],
-        "unit_version": "0.1.1",
+        "unit_version": "0.1.2",
         "validation_refs": []
       },
       "path": "corpus/en/overview/manufacturing-operations.md"
     },
     {
-      "expected_body_sha256": "83b840f0956fc8dac048199f41173712749bf494b9c08f8399b05bbf2f979da3",
+      "expected_body_sha256": "11b4706d91299c13340dbde1939e74ad90d0cf3b1153ee5a76884eea4ded4212",
       "metadata": {
         "applicability": "A marketplace, fulfillment provider or parcel network operates logistics as a service to sellers, buyers or merchants.\nA decision spans seller supply, inventory placement, warehouses, distribution or sortation centers, transport, pickup points, home delivery or reverse logistics.",
         "author": "Anna Lubenchenko",
@@ -771,13 +781,15 @@
         "source_refs": [
           "source:Warehouse-Distribution-Science-2019",
           "source:factory-physics-2008",
-          "source:Marketplace-Operator-Documentation"
+          "source:Marketplace-Operator-Documentation",
+          "source:Operations-Science-Applied-2026",
+          "source:TENDON-TAMEFLOW-2022"
         ],
         "title": "Marketplace Fulfillment and Pickup Networks",
         "topics": [
           "marketplace-fulfillment"
         ],
-        "unit_version": "0.2.0",
+        "unit_version": "0.2.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/marketplace-fulfillment.md"
@@ -1265,7 +1277,7 @@
       "path": "corpus/en/patterns/OM.P04-prepare-and-admit-work-proportionately.md"
     },
     {
-      "expected_body_sha256": "0c89f0ec34ebe40ce7a0de534e3f0751b58d75928977d0bd49cb6dd4b3f04ac9",
+      "expected_body_sha256": "401831fad7a2a2b095059aabc1bfcd4d6d76d380bc791c38dc61c95ffec0ae82",
       "metadata": {
         "applicability": "Several works or services claim the same capability or resource window.\nA new start, return, batch policy or WIP change could alter what can be completed.",
         "author": "Anna Lubenchenko",
@@ -1317,14 +1329,16 @@
           "source:AOM-OPS-GUIDES-2026-11-26",
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3433-L3696",
           "source:Roser-Pull-2021",
-          "source:Pound-Bell-Spearman-2014"
+          "source:Pound-Bell-Spearman-2014",
+          "source:Operations-Science-Applied-2026",
+          "source:FPF-OPS8-9d38fbf"
         ],
         "title": "Protect Shared Capacity and Control Release",
         "topics": [
           "flow-capacity",
           "service-portfolio"
         ],
-        "unit_version": "0.2.5",
+        "unit_version": "0.2.6",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P05-protect-shared-capacity-and-control-release.md"

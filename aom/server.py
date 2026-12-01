@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import quote, urlencode
 
 from . import __version__
-from .web import ASSETS, BOOK, CATALOG, MARK_IMAGE, icon, layout, search_box
+from .web import ASSETS, BOOK, CATALOG, MARK_IMAGE, about_library, edition_page, icon, layout, search_box
 from .admission import serving_policy
 from .common import AOMError, sha256_bytes
 from .discovery import profile_route, question_routes
@@ -205,6 +205,8 @@ def create_app(store, *, public=None, ready_snapshot=None):
     # This stateless endpoint never issues a session ID to terminate with DELETE.
     mcp_methods = ('GET', 'HEAD', 'POST', 'OPTIONS')
     catalog_path = CATALOG
+    managed_origins = ('https://operationsmanagement.tools', 'https://ai-operations-manager-e6nn.onrender.com')
+    official = public is not None and public.origin in managed_origins
 
     class Transport:
         async def __call__(self, scope, receive, send):
@@ -225,10 +227,22 @@ def create_app(store, *, public=None, ready_snapshot=None):
         async with manager.run():
             yield
 
-    def page(title, content, snapshot='unavailable', status=200, *, search_form=None,
-             section='', catalogue='/catalogue', version=''):
-        body = layout(title, content, snapshot, public=public is not None, section=section,
-                      catalogue=catalogue, search=search_form, version=version)
+    async def page(title, content, snapshot='unavailable', status=200, *, search_form=None,
+                   section='', catalogue='/catalogue', version='', corpus_status=None):
+        edition_data = None
+        visible_snapshot = None if official and snapshot == 'unavailable' else snapshot
+        if official and snapshot != 'unavailable':
+            if corpus_status is None:
+                try:
+                    corpus_status = await invoke('get_corpus_status', {})
+                except Exception:
+                    # Optional edition metadata must not take down the privacy notice or a completed read.
+                    corpus_status = {}
+            if corpus_status.get('status') == 'ok' and snapshot in (None, corpus_status['snapshot']):
+                edition_data = corpus_status['data']
+                visible_snapshot = corpus_status['snapshot']
+        body = layout(title, content, visible_snapshot, public=public is not None, section=section,
+                      catalogue=catalogue, search=search_form, version=version, official=official, edition_data=edition_data)
         policy = ("default-src 'none'; style-src 'self'; img-src 'self'; "
                   "font-src https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
         if section == 'connect':
@@ -254,10 +268,11 @@ def create_app(store, *, public=None, ready_snapshot=None):
     async def invoke(tool, args):
         return await anyio.to_thread.run_sync(library.call, {'tool': tool, 'arguments': args})
 
-    def error(result):
+    async def error(result):
         code = result['error']['code']
         status = 409 if code == 'snapshot_mismatch' else 404 if code == 'not_found' else 400 if code == 'invalid_argument' else 503
-        return page('Library response', '<p>' + escape(result['error']['message']) + '</p>', result['snapshot'], status)
+        return await page('Library response', '<p>' + escape(result['error']['message']) + '</p>', result['snapshot'], status,
+                          corpus_status=result if result['tool'] == 'get_corpus_status' else None)
 
     def contents_url(publication, snapshot, **filters):
         return '/publication/' + quote(publication, safe='._-') + '?' + urlencode({'snapshot': snapshot, **filters})
@@ -493,7 +508,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
         snapshot = request.query_params.get('snapshot')
         result = await invoke('list_publications', {'expected_snapshot': snapshot} if snapshot else {})
         if result['status'] != 'ok':
-            return error(result)
+            return await error(result)
         pub = preferred_publication(result['data']['publications'])
         filters = {key: request.query_params[key] for key in ('kind', 'topic') if request.query_params.get(key)}
         return RedirectResponse(contents_url(pub['id'], result['snapshot'], **filters), status_code=303,
@@ -501,13 +516,13 @@ def create_app(store, *, public=None, ready_snapshot=None):
 
     async def home(request: Request):
         result = await invoke('list_publications', {})
-        if result['status'] != 'ok': return error(result)
+        if result['status'] != 'ok': return await error(result)
         snapshot = result['snapshot']
         publications = result['data']['publications']
         selected = preferred_publication(publications)
         publication = selected['id']
         catalogue = await invoke('get_table_of_contents', {'publication': publication, 'expected_snapshot': snapshot})
-        if catalogue['status'] != 'ok': return error(catalogue)
+        if catalogue['status'] != 'ok': return await error(catalogue)
         cards = {row['id']: row for row in catalogue['data']['sections']}
         routes = await section_index(set(cards) & {'OM.G04', 'OM.G09'}, publication, snapshot)
         entries = [('OM.G06', 'Understand the operating manager’s work', 'See how work, commitments and resources fit together.'),
@@ -557,13 +572,13 @@ def create_app(store, *, public=None, ready_snapshot=None):
         content += '</ul></details><details><summary>Publications</summary><ul>' + ''.join(
             '<li>' + anchor(contents_url(row['id'], snapshot), row['title']) + '</li>' for row in publications) + '</ul>'
         content += '</details><p class="hint"><a href="/llms.txt">Connection details for agents</a></p>'
-        return page('AI Operations Manager', content, snapshot, section='home', catalogue=url,
+        return await page('AI Operations Manager', content, snapshot, section='home', catalogue=url,
                     version=selected.get('version', ''), search_form='')
 
     async def contents(request: Request):
         pub = request.path_params['publication']
         result = await invoke('get_table_of_contents', {'publication': pub, 'expected_snapshot': request.query_params.get('snapshot', '')})
-        if result['status'] != 'ok': return error(result)
+        if result['status'] != 'ok': return await error(result)
         snapshot = result['snapshot']
         data = result['data']
         kind, topic = request.query_params.get('kind', ''), request.query_params.get('topic', '')
@@ -576,7 +591,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
             topic = route['topic']
         kinds = {row['value'] for row in facets['kinds']}
         if (kind and kind not in kinds) or (topic and topic not in subjects | profiles):
-            return page('Library response', '<p>Unknown catalogue filter.</p>', snapshot, 400)
+            return await page('Library response', '<p>Unknown catalogue filter.</p>', snapshot, 400)
         rows = [row for row in data['sections'] if (not kind or row['kind'] == kind) and (not topic or topic in row.get('topics', []))]
         content = ('<div class="kicker">' + escape(pub) + '</div><h1>Catalogue</h1>' +
                    filter_form(facets, snapshot, kind=kind, topic=topic) +
@@ -599,7 +614,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
         content += ''.join(ordered[:8])
         if len(ordered) > 8:
             content += '<details class="more"><summary>Show more materials</summary>' + ''.join(ordered[8:]) + '</details>'
-        return page('Catalogue', content, snapshot, section='catalogue', catalogue=contents_url(pub, snapshot), search_form='')
+        return await page('Catalogue', content, snapshot, section='catalogue', catalogue=contents_url(pub, snapshot), search_form='')
 
     async def stale_unit(args, mismatch):
         snapshot = mismatch['snapshot']
@@ -611,7 +626,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
         toc = await invoke('get_table_of_contents', {
             'publication': publication, 'unit': uid, 'expected_snapshot': snapshot})
         if toc['status'] != 'ok':
-            return error(mismatch)
+            return await error(mismatch)
         through = args.get('through')
         note = ''
         if section != uid or through is not None:
@@ -620,14 +635,14 @@ def create_app(store, *, public=None, ready_snapshot=None):
             selected = await invoke('read_section', {**args, 'expected_snapshot': snapshot, 'limit': 1})
             if selected['status'] != 'ok':
                 if selected['error']['code'] not in ('invalid_argument', 'not_found'):
-                    return error(mismatch)
+                    return await error(mismatch)
                 section, through = uid, None
                 note = '<p>The original selection has no matching view in this edition. Open the complete material below.</p>'
         label = 'Open the current edition of ' + section + (' through ' + through if through else '')
         content = ('<h1>Edition changed</h1><p>This citation refers to snapshot <code>'
                    + escape(args['expected_snapshot']) + '</code>.</p>' + note + '<p>'
                    + anchor(unit_url(section, publication, snapshot, through=through), label) + '</p>')
-        return page('Edition changed', content, snapshot, status=409)
+        return await page('Edition changed', content, snapshot, status=409)
 
     async def unit(request: Request):
         args = {'publication': request.query_params.get('publication', ''),
@@ -637,7 +652,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
         result = await invoke('read_section', args)
         if result['status'] == 'error' and result['error']['code'] == 'snapshot_mismatch':
             return await stale_unit(args, result)
-        if result['status'] != 'ok': return error(result)
+        if result['status'] != 'ok': return await error(result)
         data, snapshot = result['data'], result['snapshot']
         card = data['unit']
         toc = await invoke('get_table_of_contents', {'publication': args['publication'], 'unit': card['id'], 'expected_snapshot': snapshot})
@@ -645,12 +660,12 @@ def create_app(store, *, public=None, ready_snapshot=None):
                      if toc['status'] == 'ok' else toc)
         navigation_available = catalogue['status'] == 'ok'
         if not navigation_available:
-            if catalogue['error']['code'] != 'unavailable': return error(catalogue)
+            if catalogue['error']['code'] != 'unavailable': return await error(catalogue)
             # Discovery may be withdrawn while known material remains readable.
             # Recheck the read so full withdrawal or an edition change cannot be
             # hidden by treating an unavailable catalogue as optional navigation.
             result = await invoke('read_section', args)
-            if result['status'] != 'ok': return error(result)
+            if result['status'] != 'ok': return await error(result)
             data, snapshot = result['data'], result['snapshot']
             card = data['unit']
         selected = args['section'] != card['id'] or 'through' in args
@@ -703,7 +718,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
         content += '<details><summary>View source — exact canonical Markdown</summary><pre id="canonical-text">' + escape(data['text']) + '</pre></details>'
         content += routes + relationships(card, snapshot, cards) + sources(card, snapshot, sections)
         content += '<p class="meta">Content SHA-256: <code>' + escape(data['content_sha256']) + '</code></p></article></div>'
-        return page(title, content, snapshot, catalogue=catalogue_url,
+        return await page(title, content, snapshot, catalogue=catalogue_url,
                     search_form=filter_form(catalogue['data'].get('facets', {}), snapshot) if navigation_available else '')
 
     async def search(request: Request):
@@ -726,13 +741,13 @@ def create_app(store, *, public=None, ready_snapshot=None):
         rejected = (result['status'] == 'error' and
                     result['error'].get('details', {}).get('reason') == 'query_limit_exceeded' and
                     'recovery' in result['error'])
-        if result['status'] != 'ok' and not rejected: return error(result)
+        if result['status'] != 'ok' and not rejected: return await error(result)
         snapshot = result['snapshot']
         publications = await invoke('list_publications', {'expected_snapshot': snapshot})
-        if publications['status'] != 'ok': return error(publications)
+        if publications['status'] != 'ok': return await error(publications)
         publication = next((row['id'] for row in publications['data']['publications'] if row['id'] == 'AOM.Library'), publications['data']['publications'][0]['id'])
         catalogue = await invoke('get_table_of_contents', {'publication': publication, 'expected_snapshot': snapshot})
-        if catalogue['status'] != 'ok': return error(catalogue)
+        if catalogue['status'] != 'ok': return await error(catalogue)
         data = result['error'] if rejected else result['data']
         if rejected:
             limits, received = data['details']['limits'], data['details']['received']
@@ -773,14 +788,12 @@ def create_app(store, *, public=None, ready_snapshot=None):
                           'detail_level': args['detail_level'], 'limit': args['limit']}
             parameters.update({name: args[name] for name in ('kind', 'topic') if name in args})
             content += anchor('/search?' + urlencode(parameters), 'Next page')
-        return page('Search', content, snapshot, status=400 if rejected else 200, search_form='',
+        return await page('Search', content, snapshot, status=400 if rejected else 200, search_form='',
                     catalogue=contents_url(publication, snapshot), section='catalogue')
-
-    managed_origins = ('https://operationsmanagement.tools', 'https://ai-operations-manager-e6nn.onrender.com')
 
     async def connect(request):
         result = await invoke('get_corpus_status', {})
-        if result['status'] != 'ok': return error(result)
+        if result['status'] != 'ok': return await error(result)
         origin = site_origin(request)
         health_origins = managed_origins if origin in managed_origins else (origin,)
         health_urls = ' and '.join(host + '/healthz' for host in health_origins)
@@ -841,7 +854,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
                                                        'expected_snapshot': snapshot})
         guide_link = (anchor(unit_url('OM.G05', 'AOM.Library', snapshot), 'Read the usage guide')
                       if guide['status'] == 'ok' else '')
-        return page('Connect to AI Operations Manager',
+        return await page('Connect to AI Operations Manager',
             '<section class="connect"><nav class="breadcrumb" aria-label="Connection location"><a href="/">Library</a> / Connect MCP</nav>'
             '<div class="kicker">Model Context Protocol</div><h1>Connect your MCP client</h1>'
             '<p class="lead">Use these same methods in your assistant. Add the server address to your client and choose Streamable HTTP.</p>'
@@ -885,11 +898,11 @@ def create_app(store, *, public=None, ready_snapshot=None):
             'If both are already available in this chat, your assistant can use them together. '
             'For a single source check, you can also open the cited method directly.</p>'
             '<p>The server uses no model API key. Your client model and this hosting service have separate costs.</p></section>',
-            snapshot, section='connect')
+            snapshot, section='connect', corpus_status=result)
 
     # The operator notice is a trusted HTML fragment in the reviewed source package.
     # Load it once, independently of the active corpus or its serving disposition.
-    if public and public.origin in managed_origins:
+    if official:
         privacy_text = (Path(__file__).resolve().parents[1] / 'docs/privacy.md').read_text(encoding='utf-8')
     else:
         privacy_text = (
@@ -900,7 +913,17 @@ def create_app(store, *, public=None, ready_snapshot=None):
             'about hosting, log retention and confidential contact.</p>')
 
     async def privacy(request):
-        return page('Request privacy', privacy_text, snapshot=None)
+        return await page('Request privacy', privacy_text, snapshot=None)
+
+    async def about(request):
+        return await page('About, provenance & feedback', about_library(), snapshot=None, search_form='')
+
+    async def editions(request):
+        result = await invoke('get_corpus_status', {})
+        if result['status'] != 'ok':
+            return await error(result)
+        return await page('Source editions & update status', edition_page(result), result['snapshot'],
+                    corpus_status=result, search_form='')
 
     async def health(request):
         ready = await anyio.to_thread.run_sync(_ready, library, ready_snapshot)
@@ -911,11 +934,13 @@ def create_app(store, *, public=None, ready_snapshot=None):
         result = await invoke('get_corpus_status', {})
         return JSONResponse(result, status_code=200 if result['status'] == 'ok' else 503, headers={'Cache-Control': 'no-store'})
 
+    information_routes = [Route('/about', about), Route('/editions', editions)] if official else []
     app = Starlette(routes=[Route('/', home), Route('/catalogue', catalogue_entry), Route('/assets/{name}', asset),
         Route('/llms.txt', agent_guide), Route(catalog_path, ai_catalog),
         Route('/publication/{publication}', contents), Route('/unit/{unit}', unit),
         Route('/search', search), Route('/status', status), Route('/healthz', health),
-        Route('/connect', connect), Route('/privacy', privacy), Route('/mcp', Transport(), methods=mcp_methods)], lifespan=lifespan)
+        Route('/connect', connect), Route('/privacy', privacy), *information_routes,
+        Route('/mcp', Transport(), methods=mcp_methods)], lifespan=lifespan)
     app.state.library = library
 
     class LocalBoundary:

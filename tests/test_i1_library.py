@@ -48,7 +48,7 @@ class LibraryRuntimeTests(unittest.TestCase):
 
     def test_all_seven_operations_produce_schema_shaped_responses(self):
         self.assertEqual("ok", self.call("get_corpus_status")["status"])
-        self.assertEqual("not_run", self.call("get_corpus_status")["data"]["validation"]["status"])
+        self.assertNotIn("validation", self.call("get_corpus_status")["data"])
         self.assertEqual("ok", self.call("list_publications")["status"])
         self.assertEqual("ok", self.call("get_table_of_contents", publication=self.pattern["publication"], expected_snapshot=self.snapshot)["status"])
         self.assertEqual("ok", self.call("search", query="queue")["status"])

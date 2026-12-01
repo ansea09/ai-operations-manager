@@ -1,6 +1,7 @@
 """Public ingress tests use synthetic transport requests and published library content."""
 from contextlib import asynccontextmanager
 from dataclasses import FrozenInstanceError
+from datetime import datetime, timezone
 import asyncio
 import importlib.util
 import json
@@ -351,6 +352,44 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn('href="/unit/', response.text)
             self.assertNotIn(self.internal, response.text)
 
+    async def test_publisher_footer_links_author_sources_and_current_edition_from_reading_pages(self):
+        origin = 'https://operationsmanagement.tools'
+        app = create_app(self.store, public=PublicHosting(origin, burst=1000, rate_per_second=1000))
+        async with self.web(app, origin) as web:
+            status = (await web.get('/status')).json()
+            data = status['data']
+            built = datetime.fromisoformat(data['built_at']).astimezone(timezone.utc)
+            params = {'snapshot': self.public, 'publication': 'AOM.Library'}
+            for path in ('/', '/publication/AOM.Library', '/unit/OM.G04', '/search?q=handoff',
+                         '/about', '/editions', '/connect', '/privacy'):
+                with self.subTest(path=path):
+                    response = await web.get(path, params=params if path.startswith(('/unit/', '/publication/')) else None)
+                    self.assertEqual(200, response.status_code)
+                    footer = response.text.split('<footer', 1)[1].split('</footer>', 1)[0]
+                    self.assertIn('href="https://www.linkedin.com/in/anna-lubenchenko-8b79b9151/">Anna Lubenchenko</a>', footer)
+                    for href in ('/about', '/privacy', '/editions', 'https://github.com/ansea09/ai-operations-manager',
+                                 'https://github.com/ansea09/ai-operations-manager/blob/main/LICENSING.md'):
+                        self.assertIn('href="' + href + '"', footer)
+                    self.assertIn(f'{built:%Y-%m-%d %H:%M:%S} UTC</time>', footer)
+                    self.assertIn(f'{data["completeness"]["available_units"]} materials', footer)
+            about = await web.get('/about')
+            self.assertIn('id="author"', about.text)
+            self.assertIn('ai-operations-manager/issues', about.text)
+            editions = await web.get('/editions')
+            self.assertIn(data['source_revisions'][0]['revision'], editions.text)
+            self.assertIn('href="/status"', editions.text)
+            # A publication switch between the page read and the footer lookup must not mix editions.
+            read = app.state.library.call
+            def change_edition(request):
+                if request['tool'] == 'get_corpus_status':
+                    return {**status, 'snapshot': 'a' * 64}
+                return read(request)
+            with patch.object(app.state.library, 'call', side_effect=change_edition):
+                page = await web.get('/unit/OM.G04', params=params)
+            self.assertEqual(self.public, page.headers['X-AOM-Snapshot'])
+            self.assertIn('Edition details are temporarily unavailable.', page.text)
+            self.assertNotIn('Snapshot created', page.text)
+
     async def test_privacy_is_available_during_corpus_failure_and_scoped_to_operator(self):
         primary = 'https://operationsmanagement.tools'
         alias = 'https://ai-operations-manager-e6nn.onrender.com'
@@ -367,13 +406,21 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn('ai-operations-manager/issues', response.text)
                 self.assertNotIn('X-AOM-Snapshot', response.headers)
                 self.assertNotIn(self.internal, response.text)
+                self.assertIn('rel="author"', response.text)
+                self.assertNotIn('Snapshot created', response.text)
+                self.assertEqual(503, (await web.get('/editions')).status_code)
                 self.assertEqual('no-store', response.headers['Cache-Control'])
                 self.assertEqual(403, (await web.get('/privacy', headers={'Origin':'https://unknown.example'})).status_code)
+                with patch.object(managed.state.library, 'call', side_effect=RuntimeError('unavailable')):
+                    notice_only = await web.get('/privacy')
+                self.assertEqual(200, notice_only.status_code)
+                self.assertIn('Edition details are temporarily unavailable.', notice_only.text)
         async with self.web(headers={'X-Forwarded-Host':'operationsmanagement.tools'}) as web:
             response = await web.get('/privacy')
             self.assertEqual(200, response.status_code)
             self.assertIn('operator of this instance', response.text)
             self.assertNotIn('Oregon', response.text)
+            self.assertNotIn('rel="author"', response.text)
 
     async def test_dual_origins_reject_spoofed_hosts_and_origins_for_health_and_mcp(self):
         settings = PublicHosting(self.settings.origin, additional_origins=('https://alias.example',))
