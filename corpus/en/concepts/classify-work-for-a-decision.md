@@ -2,9 +2,9 @@
 id: OM.G02
 kind: guide
 title: Classify Work for a Decision
-version: 0.2.4
+version: 0.3.0
 language: en
-updated: 2026-11-30
+updated: 2026-12-01
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -13,15 +13,22 @@ distribution: public
 topics:
   - work-requests
   - flow-capacity
-intended_use: Choose only the work distinctions needed for routing, priority, resource allocation or forecasting.
+intended_use: Choose a classification and work-item boundaries that support a specific decision about scope, routing, resources, release or forecasting.
 applicability:
   - A mixed intake needs a usable classification.
+  - Someone needs to coordinate a shared result, identify a useful next part or interpret a change in completion counts.
   - New tracker fields are proposed without a defined receiving decision.
 source_refs:
   - id: AOM-OPS-GUIDES-2026-11-26
     description: Internal design input for decision-specific origins of unplanned work; no universal partition or allowance is asserted.
   - id: AOM-R1R4-2026-11-26
     description: Authored synthesis from internal design discussions; no universal classification is asserted.
+  - id: FPF-OPS-WORK-UNITS-9d38fbf
+    description: OPS.3 and OPS.Reference section 4 distinguish the work unit, the product, the event and its record.
+  - id: ATLASSIAN-JIRA-VERSIONS-2026-11-30
+    description: Official Jira Cloud documentation describes Version records and Fix versions associations. The release work-item convention is an authored application.
+  - id: AOM-WORK-ITEM-BOUNDARIES-2026-12-01
+    description: Authored principles for choosing a whole or part for a decision, preserving the remaining scope and checking what a change in detail permits one to forecast or count.
 relations:
   - type: explains
     target: OM.P15
@@ -45,7 +52,45 @@ A classification is useful when distinguishing its classes changes a decision or
 
 Select the smallest set of distinctions that supports the question. Test it on real examples: does it route a case differently for a stated reason, identify missing provision or prevent a misleading forecast? If two cases require different actions but receive the same label, refine the consequential distinction. If extra labels never change the use, consider omitting them and their maintenance burden.
 
-Keep the original request linked to its internal work items. A request may need several routes and an eventual join. Splitting it changes the records; it does not create extra accepted customer results or restart the customer's waiting clock. A parent case, an implementation task and a work product have different counting rules.
+Keep the original request linked to its internal work items. A request may need several routes and an eventual join. A split may create new work items. Preserve the request's original waiting time and count accepted results under the recipient's completion rule. A parent case, an implementation task and a work product have different counting rules.
+
+<a id="OM.G02:choose-work-item-boundaries"></a>
+## Choose work-item boundaries
+
+Identify who needs the information and what they will decide with it. Consider a constructed example. A maintainer wants to find changes touching a map component. A filter over existing items answers that question. A product owner deciding which work to keep so that trail crews can use maps offline needs to track the entire capability, even when its list of tasks changes.
+
+First check whether an existing work item and its links already account for that result. Give the whole its own identity if the decision requires separate coordination of its scope, resources or result. Identify the recipient, what they need to be able to do, who will keep the account current, and which changes can continue under the same item. In the map example, those boundaries might include downloading a regional map and opening it in the field. If a new map format is required, it can change the work while the crew's required result stays the same. A proposal to add live tracking calls for a separate scope decision.
+
+For each linked item, say whether its work belongs to the whole, contributes to the result, or supplies something the team needs from outside. Include the work of integrating, checking and handing over the combined result. Show what is already represented by separate items, what is known but still undivided and what remains to be learned. Coordinating the entire offline capability and arranging a field trial have different scopes. If someone needs to manage the trial separately, that unit covers the trial work.
+
+<a id="OM.G02:decompose-work-for-the-next-decision"></a>
+## Decompose work for the next decision
+
+Give a part its own work item when it has a bounded result or question and separate attention will change what someone can do next. Identify who will use the result, the inputs, skills and dependencies that matter, and how the recipient can check it. “Larger” and “smaller” describe relative scope. Establish effort, duration, difficulty and staffing separately. Even a small part can involve several people and checks. A familiar sequence performed by one person can stay in the item's checklist if nobody needs to coordinate those actions separately.
+
+In the trail-map example, an engineer can prepare one region for offline use and a field tester can check whether a downloaded map opens after the device restarts without a signal. Separate the trial if its evidence will determine the next design choice. The tester can return observations and identify conditions still untested. The owner can use that finding to commission another trial without promising that the design will work. Publishing all regions, checking their compatibility and handing the result to the crews remain visible in the overall scope. If two changes use the same test dataset, track its preparation once and link both uses.
+
+Keep the parent when it still answers a question about the whole. If two successor items replace it, record when that happened, the work already done, and which remainder each successor carries. In either case retain the original request, waiting time, costs and commitments. An actual change to the promised result needs its own decision. Stop adding items when another division would add maintenance, handoffs or switching without clarifying a decision, a transfer or a forecast.
+
+<a id="OM.G02:forecast-and-count-after-decomposition"></a>
+## Forecast and count after decomposition
+
+Dividing the work can reveal a test that must precede integration or an unknown that a trial can resolve. That new information can support a forecast for the next part while later work remains provisional. To forecast when the whole result will be available, account for the order of the parts, access to shared people or equipment, waiting, integration and possible returns. Two tests that each occupy the same device for six hours require twelve device-hours in total. Their finish date also depends on the device's available windows and when each build arrives. [Reconcile scope, forecast and promise](../patterns/OM.P06-reconcile-scope-forecast-and-promise.md).
+
+Check the complete result against its own receiving conditions. Four closed tasks out of five tell the owner how many tasks closed. The remaining task could be the first check of whether the parts work together, and it could consume more effort than the other four combined. For throughput, compare the same population, unit, entry and exit events across periods. If the team starts counting checks that used to be steps within one item, establish which historical data still support a service level expectation for an item of the newly defined kind. Forecast the whole release against its own scope and completion event. Count the shared device demand once and count the crew's delivery when the crew's receiving condition is met. [Qualify the evidence](../patterns/OM.P02-qualify-the-evidence.md).
+
+<a id="OM.G02:version-group-release-item-and-release-type"></a>
+## Version group, release item and Release type
+
+In Jira Cloud the Releases feature manages Version records. An issue can name several versions in its **Fix versions** field. Before using the version page to decide what is ready, establish which of the following the team means by “release.” [Atlassian's version documentation](https://support.atlassian.com/jira-software-cloud/docs/enable-releases-and-versions/).
+
+| What the team needs | What to identify | What to do with it |
+|---|---|---|
+| A list for a specified version | Each issue that meets the association criterion at the chosen time | Retrieve the list and check it against the work the release requires. Different version lists can overlap. |
+| One work item to coordinate a release | The work of preparing and releasing a particular version for a named audience, its scope, responsibility, continuation rule and completion condition | Link the work that contributes to this result. The native Version record can represent the work item if the team adopts that convention and maintains the agreed information there or through links. |
+| A local work-item type called **Release** | The criterion for classifying release work items, such as the items for preparing versions 8 and 9 | Apply the type to those units. A Story, Bug or Task associated with either version retains its own type. |
+
+For example, one capability can arrive in several releases, and one release can carry changes for several initiatives. Use explicit links for contributions, dependencies and commitments. A version query identifies associated issues. Reconcile mirrored records before counting distinct work items. Class membership alone leaves open whether each linked item is part of the release scope or a dependency. A manifest supplies component versions. A package and evidence from its checks and availability support the release decision. An issue linked to two versions contributes one item to the combined population and incurs its actual work cost once. [Flow units](operations-concepts-and-distinctions.md#OM.G07:flow-unit-work-item-and-work-product) and [release candidates](operations-concepts-and-distinctions.md#OM.G07:software-configuration-and-release-candidate).
 
 <a id="OM.G02:distinguish-why-work-was-outside-the-plan"></a>
 ## Distinguish why work was outside the plan
@@ -76,9 +121,11 @@ The same ten hours outside an initial plan can have different continuations. A r
 <a id="OM.G02:return-and-check"></a>
 ## Return and check
 
-Return the decision, selected class meanings, examples, actions they change, unresolved cases and the condition for revision. A small table can suffice. Recheck when the route, capabilities, commitments, counting policy or receiving use changes.
+Return the decision, the meaning of the selected classes or work-item boundaries, the action they support, and the condition for revision. Where the work is only partly decomposed, identify the remaining work and open questions that can change the decision. A small table can suffice. Recheck when the route, capabilities, commitments, counting policy or receiving use changes.
 
 Version 0.2.0 adds origins of unplanned work only where they change the receiving decision. To size a capacity reserve, use observed demand for the work classes that affect the decision.
+
+Version 0.3.0 adds the choice of work-item boundaries, the consequences for forecasting and counting, and the three uses of a release in a version-based tracker. The trail-map illustrations are constructed examples.
 
 <a id="OM.G02:attribution"></a>
 ## Attribution and source scope

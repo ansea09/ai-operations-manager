@@ -2,12 +2,12 @@
 id: OM.G07
 kind: guide
 title: Operations Concepts and Distinctions
-version: 0.1.1
+version: 0.2.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-11-30
+updated: 2026-12-01
 editorial_status: published
 distribution: public
 topics:
@@ -19,6 +19,10 @@ applicability:
 source_refs:
   - id: AOM-CONTENT-ARCHITECTURE-2026-11-30
     description: Authored concept index drawn from the existing AOM methods, causal models and receiving-result guides; each entry points to the material that develops its use.
+  - id: FPF-OPS-WORK-UNITS-9d38fbf
+    description: OPS.3 and OPS.Reference section 4 distinguish work units, products, records and events. The software configuration and flow examples are authored applications.
+  - id: AOM-WORK-ITEM-BOUNDARIES-2026-12-01
+    description: Authored decision criteria for choosing work-item boundaries and preserving the receiving result when several items contribute to it.
 relations:
   - type: explains
     target: OM.G04
@@ -42,16 +46,32 @@ Name the recipient, version, condition and relevant time before judging completi
 <a id="OM.G07:work-request-work-item-and-performed-work"></a>
 ## Work request, work item and performed work
 
-A **work request** asks for a result or continuation. A **work item** is a bounded unit used to coordinate work under a stated policy; it can represent a customer case, a review or an implementation task. **Performed work** is the actual episode that attempts or achieves a transformation. A ticket records and coordinates work; its title or status does not by itself establish what happened.
+A **work request** asks for a result or continuation. A **work item** exists when participants or their system identify a particular scope of intended or actual work for separate tracking. It may cover a case, a review or a technical change. Its origin, boundaries and continuation rule help people recognize the same item when the plan, assignee or record changes. Creating a tracker record can establish an item under the team's convention. A mirrored record can represent the same item. **Performed work** is what someone actually did, such as building a package or checking it on a device. Its occurrence and result require evidence of that episode.
 
-A request may require several items and a final join. Counting both the parent request and its child tasks as independent customer results changes the population. Use [P13](../patterns/OM.P13-ground-and-qualify-a-work-request.md) for grounding, [G02](classify-work-for-a-decision.md) for a decision-specific classification and [P15](../patterns/OM.P15-reconstruct-the-operating-arrangement.md) for consequential work connections.
+A request may require several items and a final join. Counting both the parent request and its child tasks as independent customer results changes the population. Use [P13](../patterns/OM.P13-ground-and-qualify-a-work-request.md) to ground the request, [G02](classify-work-for-a-decision.md#OM.G02:choose-work-item-boundaries) to choose work-item boundaries and [P15](../patterns/OM.P15-reconstruct-the-operating-arrangement.md) to connect related work.
 
 <a id="OM.G07:work-product-and-acceptance-basis"></a>
 ## Work product and acceptance basis
 
-A **work product** is an identifiable result supplied by work for a recipient's use: a tested change, calculation, decision account, prepared input or another usable contribution. Its **acceptance basis** states the conditions under which the specified recipient can accept that result. A description of an intended product, a produced version and an accepted version remain distinguishable.
+A **work product** is something the work produces or changes for a recipient's use. A test report, an executable package and a set of sample data each qualify. Each has its own identity and check for suitability. Its **acceptance basis** states the conditions under which the specified recipient can accept that result. A description of an intended product, a produced version and an accepted version remain distinguishable.
 
 Define the immediate product at a useful boundary. An inquiry can validly return a supported uncertainty or negative finding; it need not produce the implementation that the inquiry was meant to inform. Use [P14](../patterns/OM.P14-select-a-method-and-prepare-the-next-step.md) to prepare the product and [P12](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md) to reconcile its receiving transition.
+
+<a id="OM.G07:flow-unit-work-item-and-work-product"></a>
+## Flow unit, work item and work product
+
+A **flow unit** is the object chosen for tracing and counting in a particular model of flow. Specify how to recognize one such object, the boundary it crosses and the events that mark its entry and exit. A team following the coordination of work can trace a work item as responsibility changes. A test lab following software handed over for verification can trace an identified package from receipt to disposition. Other questions can call for tracing a case, a device or a batch.
+
+One work item can cover several builds and checks. Several work items can contribute to one package. Link an event to the item, package version or check it actually concerns. A return to the lab can add another visit while the release work item continues. Use the [measurement method](../patterns/OM.P02-qualify-the-evidence.md) to specify what counts at the boundary, and the [release example](classify-work-for-a-decision.md#OM.G02:version-group-release-item-and-release-type) to interpret version groups.
+
+<a id="OM.G07:software-configuration-and-release-candidate"></a>
+## Software configuration and release candidate
+
+A **software configuration** specifies the versions of the components, their relevant settings and how they fit together. A manifest describes this composition. A build produces a package in a configuration. A team can approve the manifest before the package exists. Build, verification and availability each require evidence for the actual package. To recognize the actual package, identify the build artifact and any material dependencies or settings that a source tag alone leaves open. A **release candidate** is a particular configuration or package being considered for release. Say whether the candidate is still a proposed composition or an existing package available to check.
+
+In a constructed example, a team tracks one work item for releasing version 8 of a trail-map app to field crews. Package A fails the offline-restart test. For package B, the tester repeats that check and checks the changed map index on the supported device. Both checks pass, and the agreed crews receive access to B. Within the item's continuation rule, that gives one release work item, two candidate packages, three check episodes and one delivered version. A question about the crews' actual use would require evidence from the field.
+
+When a candidate changes, attach the existing evidence to the package and conditions it covered. Determine which conclusions the change could affect, repeat the checks needed for the current decision and carry forward evidence that still applies. [Configuration changes and revalidation](../models/OM.M10-configuration-churn-and-revalidation-loops.md) and [tracing a product into use](../patterns/OM.P16-trace-a-work-product-into-actual-use.md).
 
 <a id="OM.G07:method-model-and-example"></a>
 ## Method, model and example
@@ -161,4 +181,4 @@ Keep mandatory protections and accepted obligations explicit while comparing alt
 <a id="OM.G07:attribution"></a>
 ## Attribution and source scope
 
-Authored AOM concept index: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Definitions and contrasts summarize the linked AOM material for navigation and preserve its conditions. Read the linked full method or model before applying it. Original source editions and bounded contributions are identified in [OM.G08](../../bibliography.md).
+Authored AOM concept index: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Definitions and contrasts summarize the linked AOM material for navigation and preserve its conditions. Read the linked full method or model before applying it. Version 0.2.0 adds flow units and software release candidates and clarifies how a work item continues across changes to its records or products. Source editions and contributions are identified in [OM.G08](../../bibliography.md).
