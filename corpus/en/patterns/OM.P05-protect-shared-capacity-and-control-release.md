@@ -2,12 +2,12 @@
 id: OM.P05
 kind: pattern
 title: Protect Shared Capacity and Control Release
-version: 0.2.5
+version: 0.2.6
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-11-30
+updated: 2026-12-01
 editorial_status: published
 distribution: public
 topics:
@@ -31,6 +31,10 @@ source_refs:
     description: Christoph Roser, All About Pull Production, 2021; CONWIP workload control and card-return timing sections.
   - id: Pound-Bell-Spearman-2014
     description: Edward S. Pound, Jeffrey H. Bell and Mark L. Spearman, Factory Physics for Managers, 2014, Chapter 4 Practical Math for Managers; cycle-time components, CONWIP and batching sections.
+  - id: Operations-Science-Applied-2026
+    description: Chapters 3, 9 and 12–13 connect inventory, time and capacity protection to the service promise, replenishment and changing costs; the author's local dossier supplies the selected reading.
+  - id: FPF-OPS8-9d38fbf
+    description: OPS.8 distinguishes a queue from useful protection and requires eligible content, timely replenishment and a feasible response.
 relations:
   - type: continues_with
     target: OM.P19
@@ -141,6 +145,25 @@ Four units each require half an hour of machine processing. A production batch r
 
 Changing the production batch to one gives four setups: `4 × (1 + 0.5) = 6` hours. It cannot fit a four-hour machine window. If the recipient accepts only the complete set, the earlier unit transfers also do not establish earlier final acceptance. Restore real transfer/inspection cost when it exists; this example's zero transfer cost is not a general assumption.
 
+<a id="OM.P05:choose-buffer-protection"></a>
+## Choose the protection the operation actually needs
+
+Start with the result or operating window at risk. A time margin, prepared stock and available capacity can coexist and protect different things. They can also depend on one another: a prepared-work buffer is replenished through operations that need qualified capacity. The [concept distinction](../concepts/operations-concepts-and-distinctions.md#OM.G07:buffer-reserve-and-protected-availability) separates the means of protection from the DBR, CCPM and TameFlow arrangements that use them.
+
+1. **Identify what must remain possible.** Is the decision about keeping the identified constraint supplied, making a result available by an agreed time, responding to interruptions, or meeting demand from stock? Find existing informal protection as well as documented policies. For each proposed buffer identify which disturbance it can absorb and which it cannot.
+2. **Check usable provision in the required window.** For a DBR buffer, count eligible prepared input and the workload it can supply to the constraint. For a delivery buffer, preserve the required receiving event and the feasible work still ahead of it. For a capacity reserve, identify the qualified people or equipment, usable hours or rate, supporting inputs and access. For protective inventory, identify the eligible item, quantity, location and time. A contractor used in the baseline plan is planned provision; additional recovery requires an additional feasible window.
+3. **Check how protection is consumed and restored.** A ready item stops covering the next start when it enters processing; its replacement must become ready before supply runs out. Material supply must complete transport, inspection and release. Reserved capacity needs a recall or replacement that finishes in time. A deadline buffer is consumed by slippage against a fixed baseline; recovery may restore margin, but moving the promise requires separate authority. Count detection, decision, mobilisation and verification time in the response.
+4. **Compare feasible combinations and their costs.** Preparing more may protect a constrained window while increasing WIP, obsolescence or handling. Earlier completion may hold goods or work products longer. Holding qualified capacity can shorten recovery but has staffing and displaced-work consequences. Reducing avoidable variation or replenishment delay can reduce the protection needed. Use a queueing or inventory formula only within its stated assumptions; there is no universal percentage, equal-cost split or buffer size for every service.
+5. **Choose the signal and consequential action.** In CCPM project-buffer or TameFlow MOVE-buffer control, interpret consumption together with progress toward the protected result; a red signal is not itself proof that the date has already been missed. In DBR, act on threatened eligible supply to the constraint. For capacity, act before the last usable qualified window disappears. Carry the chosen quantity, action, owner and response window into the operating rule below.
+
+TameFlow's **protective capacity** is additional capacity on nonconstraints that allows recovery without starving or delaying the constraint. A general incident-response reserve may protect another service and should say so. The book distinguishes both from capacity beyond productive and protective needs. Do not conclude that all idle time is removable excess, or that every reserve requires keeping the constraint idle.
+
+**When a buffer repeatedly runs out, diagnose before resizing.** Consumption is an intended use of protection; one depleted buffer does not by itself establish an inadequate size. Examine the protected service, the frequency and consequences of depletion, and the ability to restore protection. Compare the assumed demand and mix with what arrived, inspect input readiness and returns, check actual resource calendars and whether the replenishment or response happened in time. If a missing handoff consumes the margin, improving that handoff is a candidate. If the remaining variability and service requirement need more protection, size and cost a larger buffer or another feasible combination. Agree any changed service promise with the authorised party and retain the original promise in the service evidence. A longer promised wait without usable recovery capacity may simply defer the same failure.
+
+**Constructed time-versus-capacity check.** A result needs to be accepted by 16:00; baseline completion is 14:00, leaving two hours of time margin. A discovered fault needs one qualified hour plus fifteen minutes of verification. A qualified specialist available at 14:30 can finish the correction at 15:30 and verification at 15:45, provided the verifier and receiving window are available. If the specialist is available only at 16:00, the same two-hour margin provides no timely recovery. One reserved specialist-hour also cannot independently protect two simultaneous one-hour corrections. Recheck the shared sequence or obtain another qualified provision; changing the buffer label does not resolve that conflict.
+
+For domain applications, continue with [Software Operations](../overview/software-operations.md#OM.G09:buffers), [Manufacturing Operations](../overview/manufacturing-operations.md#OM.G10:buffers) or [Marketplace Fulfillment and Pickup Networks](../overview/marketplace-fulfillment.md#OM.G11:buffers).
+
 <a id="OM.P05:make-each-buffer-s-operating-rule-explicit"></a>
 ## Make each buffer's operating rule explicit
 
@@ -167,7 +190,7 @@ An average rate, Little's Law or a checked deterministic sequence alone supplies
 
 The supplied rule for a QA service retains at least two ready one-hour checks before Q, requires all inputs current, and reviews a lower level for possible replenishment. These values are hypothetical. At 09:00 there are two eligible ready checks, and Q has a two-hour window. A separate required external certificate for package K cannot arrive until 13:00; K's only joint acceptance window ends at noon, and no permitted substitute is available.
 
-| Observation/event | Resource-buffer account | Commitment account and action |
+| Observation/event | Ready-work buffer account | Commitment account and action |
 |---|---|---|
 | 09:00, two eligible checks ready | The supplied ready-input target is met | K still cannot be accepted by noon under the known certificate bound; route the service consequence through P06 now |
 | 10:00, first check completed; no replacement ready | One eligible check remains; apply the replenishment review rule | The earlier certificate finding still holds; completing another unrelated check cannot cure it |
@@ -208,6 +231,8 @@ Reopen affected operations and shared-resource neighbours when a duration basis,
 OPS.10.2, by Anatoly Levenchuk, was fully read through MCP FPF Tools in source research at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. This method reuses its qualified scheduling result. The selected book sections support the control and batching distinctions; the calculations and software/service examples here are authored adaptations. FPF attribution follows its [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
 
 Development cases must vary operation order, calendar continuity, permit/return events and production-versus-transfer batching.
+
+Version 0.2.6 adds the choice and recovery of time, ready-work, capacity and inventory protection. It uses the complete OPS.8 pattern at commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`, TameFlow chapters 11 and 13–14, and selected *Operations Science Applied* sections through the author's local dossier. The constructed time-versus-capacity check changes the qualified window while retaining the same deadline margin. Domain applications also vary eligible stock, receiving closure and physical space.
 
 Version 0.2.0 (26 November 2026) adds explicit buffer operating fields, a replay separating ready-input protection from acceptance risk, future resource visits and a qualified comparison of recovery routes. The [public bibliography](../../bibliography.md) identifies the sources and rejected universal claims, including the retained Roser, Factory Physics and TameFlow contributions. New development branches must vary buffer eligibility, shared margin, missing access, donor interruption and independent qualified provision.
 

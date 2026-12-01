@@ -2,7 +2,7 @@
 id: OM.G07
 kind: guide
 title: Operations Concepts and Distinctions
-version: 0.2.0
+version: 0.2.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -23,6 +23,12 @@ source_refs:
     description: OPS.3 and OPS.Reference section 4 distinguish work units, products, records and events. The software configuration and flow examples are authored applications.
   - id: AOM-WORK-ITEM-BOUNDARIES-2026-12-01
     description: Authored decision criteria for choosing work-item boundaries and preserving the receiving result when several items contribute to it.
+  - id: TENDON-TAMEFLOW-2022
+    description: Chapters 11 and 13–14 distinguish DBR input protection, CCPM/MOVE deadline protection and protective capacity on nonconstraints.
+  - id: Operations-Science-Applied-2026
+    description: Chapters 3, 9 and 12–13 distinguish inventory, time and capacity protection and the service and cost conditions for choosing their combination.
+  - id: FPF-OPS8-9d38fbf
+    description: OPS.8 separates queues, buffers and reserves by protected purpose, eligible content, replenishment and timely response.
 relations:
   - type: explains
     target: OM.G04
@@ -125,9 +131,20 @@ State which result is constrained and what observation or calculation supports t
 <a id="OM.G07:buffer-reserve-and-protected-availability"></a>
 ## Buffer, reserve and protected availability
 
-A **buffer** protects a named operating requirement through a stated quantity, observation and response rule. **Protected availability** reserves qualified provision for a service or response condition. A quiet interval does not show that its protection is unnecessary. Input protection, deadline protection and incident response can use different clocks and actions.
+A **buffer** is provision that absorbs specified variation to protect an operating requirement. It may exist informally: an early preparation habit, spare qualified availability or stock held against uncertain replenishment can already provide protection. Making its purpose, observation and response explicit allows participants to manage that protection. An accumulated queue alone does not establish a useful buffer.
 
-Name what is protected, when a signal requires action, who may act and whether other work may borrow the provision with a feasible recall. Do not transfer a buffer color or universal percentage between different purposes. Use [P05](../patterns/OM.P05-protect-shared-capacity-and-control-release.md), [P18](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md) and [T01](../tradeoffs/deliver-now-or-invest-in-future-capability.md).
+Distinguish **what provides the protection** from **where and why it is used**. Inventory, time and capacity are different means. DBR and CCPM/MOVE identify particular control arrangements, not an exhaustive list of all buffers.
+
+| Provision or arrangement | What it protects and how to recognize it | What it does not establish |
+|---|---|---|
+| Time margin; CCPM project or TameFlow MOVE buffer when that arrangement is used | Room between planned completion of the relevant work and the required receiving event. CCPM/MOVE execution control relates consumption of the shared margin to progress and a feasible response. | The calendar interval supplies no qualified labour or equipment. An arbitrary gap before a date is not by itself a managed CCPM/MOVE buffer. |
+| Prepared-work buffer before a constraint; DBR buffer in that arrangement | Enough eligible input to protect the constraint's useful operating window while input is replenished. Observe ready work, its demand on the constraint and replenishment coverage. | Incomplete requests, obsolete inputs and excess backlog do not establish this protection. Coverage expressed in hours still describes input protection, not deadline margin. |
+| Capacity reserve or protected availability | Qualified people, equipment or other provision available for the specified response in a usable window. In TameFlow, **protective capacity** specifically means additional capacity on nonconstraints to recover disturbances and sustain the constraint. | A named substitute, unqualified idle time or a contractor without an available window is not usable reserve. Capacity beyond productive and protective needs is **excess capacity** in TameFlow's distinction. |
+| Material or finished-goods stock held for protection | Eligible stock protects availability during variable demand or replenishment. A safety-stock policy identifies its protection relative to the replenishment model. | All on-hand inventory is not safety stock. Reserved, quarantined or inaccessible goods are not free supply for a new claim. This stock is not necessarily a DBR buffer. |
+
+The label **resource buffer** is ambiguous across methods and local practice. Establish whether it means held capacity, prepared input or a resource-readiness signal. A signal requesting an executor's presence and the executor's actual availability are different things. Use **capacity reserve** when the intended meaning is usable reserved capacity.
+
+Name what is protected, when a signal requires action, who may act and whether other work may borrow the provision with a feasible recall. A quiet interval does not show that protection is unnecessary. The same time margin, stock or resource window cannot independently cover simultaneous competing claims. Use [P05](../patterns/OM.P05-protect-shared-capacity-and-control-release.md#OM.P05:choose-buffer-protection) to choose the combination, [P18](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md) to interpret a signal and [T01](../tradeoffs/deliver-now-or-invest-in-future-capability.md) for a protection-versus-investment choice. Do not transfer a buffer color, fixed percentage or model formula between different purposes without its conditions.
 
 <a id="OM.G07:forecast-target-and-commitment"></a>
 ## Forecast, target and commitment

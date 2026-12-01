@@ -157,15 +157,10 @@
             "completeness": {
               "available_units": 5,
               "required_units": 5
-            },
-            "validation": {
-              "scope": "Synthetic application examples only",
-              "status": "not_run",
-              "evidence_refs": []
             }
           }
         },
-        "text_response": "{\n  \"tool\": \"get_corpus_status\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"server_version\": \"0.0.0-fixture\",\n    \"built_at\": \"2026-11-26T00:00:00Z\",\n    \"source_revisions\": [\n      {\n        \"source\": \"synthetic-fixture\",\n        \"revision\": \"fixture-1\",\n        \"checked_at\": \"2026-11-26T00:00:00Z\",\n        \"freshness\": \"unknown\"\n      }\n    ],\n    \"completeness\": {\n      \"available_units\": 5,\n      \"required_units\": 5\n    },\n    \"validation\": {\n      \"scope\": \"Synthetic application examples only\",\n      \"status\": \"not_run\",\n      \"evidence_refs\": []\n    }\n  }\n}"
+        "text_response": "{\n  \"tool\": \"get_corpus_status\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"server_version\": \"0.0.0-fixture\",\n    \"built_at\": \"2026-11-26T00:00:00Z\",\n    \"source_revisions\": [\n      {\n        \"source\": \"synthetic-fixture\",\n        \"revision\": \"fixture-1\",\n        \"checked_at\": \"2026-11-26T00:00:00Z\",\n        \"freshness\": \"unknown\"\n      }\n    ],\n    \"completeness\": {\n      \"available_units\": 5,\n      \"required_units\": 5\n    }\n  }\n}"
       }
     },
     {

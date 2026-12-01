@@ -591,19 +591,12 @@ class Library:
         manifest, units, publications = handle.manifest, handle.units, handle.publications
         if tool == "get_corpus_status":
             identity = manifest["content_identity"]
-            profile = identity["scope"]
-            validation = ({"scope": "Application of methods to operational tasks.",
-                           "status": "passed", "evidence_refs": []}
-                          if profile == PUBLIC_SCOPE else {
-                              "scope": f"Independent method evaluation for content profile {profile}.",
-                              "status": "not_run", "evidence_refs": []})
             result = {"server_version": __version__, "built_at": manifest["built_at"],
                     "source_revisions": [{"source": r["id"], "revision": r["revision"],
                         "checked_at": manifest["built_at"], "freshness": "unknown"}
                         for r in identity.get("source_revisions", [])],
                     "completeness": {"available_units": len(units),
-                                     "required_units": len(units) + len(identity.get("unavailable_entries", []))},
-                    "validation": validation}
+                                     "required_units": len(units) + len(identity.get("unavailable_entries", []))}}
             if args.get('include_guide'):
                 selected = {'publication': 'AOM.Library', 'units': ['OM.G05'], 'expected_snapshot': snapshot}
                 wrap = lambda data: {'tool': tool, 'status': 'ok', 'snapshot': snapshot,

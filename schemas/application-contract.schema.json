@@ -821,35 +821,6 @@
                   ],
                   "additionalProperties": false
                 },
-                "validation": {
-                  "type": "object",
-                  "properties": {
-                    "scope": {
-                      "type": "string",
-                      "minLength": 1
-                    },
-                    "status": {
-                      "enum": [
-                        "not_run",
-                        "passed",
-                        "failed"
-                      ]
-                    },
-                    "evidence_refs": {
-                      "type": "array",
-                      "items": {
-                        "type": "string",
-                        "minLength": 1
-                      }
-                    }
-                  },
-                  "required": [
-                    "scope",
-                    "status",
-                    "evidence_refs"
-                  ],
-                  "additionalProperties": false
-                },
                 "startup": {
                   "$ref": "#/$defs/read_materials_data"
                 }
@@ -858,8 +829,7 @@
                 "server_version",
                 "built_at",
                 "source_revisions",
-                "completeness",
-                "validation"
+                "completeness"
               ],
               "additionalProperties": false
             }

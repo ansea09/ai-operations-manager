@@ -2,7 +2,7 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.6.0
+version: 0.6.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -47,7 +47,7 @@ Steve Tendon, *The Book of TameFlow*.
 
 **Edition and sections:** 17 January 2022; chapters 3–4 and 6; chapter 8, especially pp. 127–133; chapters 9, 11 and 13; chapter 12, pp. 195–204; chapter 14, pp. 226–230; chapter 15, pp. 242–244; chapters 16–17
 
-**Contribution used in AOM:** M03/M11/P19 distinguish active work, prospective workload and later operating demand. P04/P05/T01 use preparation and the distinction between productive, protective and excess capacity. P05/P06/P18/P19 preserve different buffer purposes and actual response windows. M13/P18 examine consequences of reporting and responses. Fixed ratios, promised gains and universal constraint rules are not adopted.
+**Contribution used in AOM:** M03/M11/P19 distinguish active work, prospective workload and later operating demand. P04/P05/T01 use preparation and the distinction between productive, protective and excess capacity. P05/P06/P18/P19 preserve different buffer purposes and actual response windows. G07 and the G09–G11 domain applications distinguish ready-input protection before a constraint (DBR), shared deadline protection (CCPM project and TameFlow MOVE buffers), and additional capacity on nonconstraints that can recover disturbances (protective capacity). Chapter 13's comparison of consumption with progress is retained without adopting every CCPM planning practice. A generic calendar gap is not automatically that control arrangement; a general incident-response reserve is not automatically TameFlow protective capacity. M13/P18 examine consequences of reporting and responses. Fixed ratios, promised gains, universal constraint rules and unqualified claims of cost-free capacity are not adopted.
 
 <a id="OM.G08:TAMEFLOW-PATTERNS-2016-02-18"></a>
 ### TameFlow Patterns
@@ -145,7 +145,13 @@ For production and warehouse decisions, G10 and G11 also draw on *Factory Physic
 <a id="OM.G08:Operations-Science-Applied-2026"></a>
 ### Operations Science Applied
 
-Mark Spearman, Jeff Bell and Ed Pound. *Operations Science Applied*. Hercher, first edition, 2026, eText ISBN 9781939297327. Chapters 1, 5–6 and 15–16 connect component readiness, release, shared capacity and different delivery commitments on the same product route. G10 uses those mechanisms to examine what can be prepared before demand and what must still happen after an order arrives. [Publisher's electronic edition](https://www.vitalsource.com/products/operations-science-applied-mark-spearman-jeff-bell-ed-v9781939297327)
+Mark Spearman, Jeff Bell and Ed Pound. *Operations Science Applied*. Hercher, first edition, 2026, eText ISBN 9781939297327. [Publisher's electronic edition](https://www.vitalsource.com/products/operations-science-applied-mark-spearman-jeff-bell-ed-v9781939297327)
+
+**Edition and sections used for buffer choices:** Chapter 3, pp. 48–65, distinguishes inventory, time and capacity protection; chapters 5–6, pp. 86–145, develop replenishment, release, service measures and batching. Chapter 9, pp. 169–176, connects the promised service to the required provision, including parcel-delivery capacity. Chapters 12–13, pp. 208–227, relate operating controls, replenishment and service to economic choices. Chapters 15–16, pp. 243–260, examine common production resources serving different delivery needs and the circumstances in which stock or qualified capacity can support them.
+
+**Contribution used in AOM:** G07/P05 distinguish the means of protection and compare feasible combinations. G10 applies this distinction to make-to-stock, assemble-to-order, make-to-order and uncertain engineering or repair routes. G11 applies it to regional availability, parcel flow, departures and pickup-point intake: stock can precede demand, while a particular customer's delivery still requires usable processing and transport capacity. Both profiles retain the full time until replenishment becomes usable, competing claims, the distinction between service measures, and the effect of changed demand or mix.
+
+The buffer revision uses Anna Lubenchenko's local *Operations Science Applied* dossier, including its source locators and formula caveats. This identifies the reading basis; the dossier and underlying book are not distributed in the public package. The AOM prose and schedules are authored adaptations, not reported results from the book's companies. Specific queueing and inventory approximations, numerical utilisation targets, equal-cost conditions and reported scenario gains are not universal design rules. The profile examples do not rely on the edition's disputed formula renderings or arithmetic.
 
 <a id="OM.G08:Warehouse-Distribution-Science-2019"></a>
 ### Warehouse & Distribution Science
@@ -240,6 +246,11 @@ The [AOM usage guide](en/overview/using-ai-operations-manager.md#OM.G05:when-to-
 | What grounds a decision to retain or change a way of operating? | [Pinned OPS.16 passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5277-L5566) | [OPS.16 in FPF Tools](https://fpf.tools/OPS.16) |
 
 To audit an existing AOM claim, follow the specific unit's source reference. For example, G02/G07 identify the [edition used for work units](#OM.G08:FPF-OPS-WORK-UNITS-9d38fbf), while P10 identifies an [earlier edition for practice-change trials](#OM.G08:FPF-OPS16-423f9d3). To apply a companion method today, use the current-method link and record the edition returned for that reading. A newer edition can be compared with the earlier one when the conclusion depends on a change.
+
+<a id="OM.G08:FPF-OPS8-9d38fbf"></a>
+### OPS.8 — queues, buffers and reserves
+
+Anatoly Levenchuk, *Operations Management Principles Framework*, OPS.8, retained source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`. The complete pattern was read through MCP FPF Tools at snapshot `20261126T210836Z-2911a9cddef818df`. G07/P05 use its distinctions between accumulated queues and useful protection, eligible buffer contents, replenishment, observation and a response that can still protect the required result. The buffer taxonomy and domain examples are AOM applications, not a new taxonomy attributed to OPS.8. [Pinned passage, lines 2173–2371](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L2173-L2371) · [Current OPS.8 in FPF Tools](https://fpf.tools/OPS.8) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 <a id="OM.G08:FPF-OPS-WORK-UNITS-9d38fbf"></a>
 ### OPS — work units, products and flow subjects

@@ -2,7 +2,7 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.4.1
+version: 0.4.2
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -22,6 +22,8 @@ source_refs:
     description: Anna Lubenchenko's Software Operations profile informed the treatment of initiative scope, cross-tool evidence and acceptance of software results.
   - id: AOM-WORK-ITEM-BOUNDARIES-2026-12-01
     description: Authored decision rules for grouping, splitting and counting software work and its products.
+  - id: TENDON-TAMEFLOW-2022
+    description: Chapters 11 and 13–14 distinguish DBR input protection, CCPM/MOVE deadline protection and productive, protective and excess capacity; the software examples are authored applications.
 relations:
   - type: explains
     target: OM.G02
@@ -41,6 +43,9 @@ relations:
   - type: explains
     target: OM.P19
     note: Places project starts and release demand alongside continuing service obligations on shared resources.
+  - type: explains
+    target: OM.P05
+    note: Selects and checks deadline margin, eligible prepared work and usable qualified capacity for software delivery and continuing service.
 ---
 
 # Software Operations
@@ -88,6 +93,25 @@ A requester may name a tool when describing the problem. Record it as their prop
 Once the recipient can act on the agreed scope, hand over the example and the evidence they need. Leave adjacent questions out of the handoff criteria. If a follow-up is useful, label it optional and keep it separate in both the message to the requester and the team's work product. There is no need to obtain a decision to exclude work the requester never included. If someone later requests a wider change, capture who authorised it and revisit the affected decision.
 
 **Constructed example.** A station asks for larger departure times on its printed timetable and mentions that travellers also consult a stop map. Once the station lead has identified the hard-to-read line and the reading distance, the designer can take the example and prepare a proof. Asking the lead whether the map should also be redesigned would add a decision the designer does not need. The answer changes if a signed print specification requires a shared type size on the timetable and map. In that case the print owner must provide the map's minimum type size before the designer can select the final size. The designer can still measure the available space while waiting.
+
+<a id="OM.G09:buffers"></a>
+## Which protection does this release or service need?
+
+A release date, a ready backlog and an on-call rota do not describe the same provision. Start with the result at risk: an accepted release for a specified audience, a constrained verification window, or restoration of a client's service. Identify the buffer even when the team has only an informal habit of preparing early or keeping a qualified colleague available. Use [P05](../patterns/OM.P05-protect-shared-capacity-and-control-release.md#OM.P05:choose-buffer-protection) for the shared method and its operating rule.
+
+| Protection | Software application | Decision it supports |
+|---|---|---|
+| **Time margin; CCPM/MOVE buffer when managed under that arrangement** | Margin between planned completion of the required release work and the agreed availability or acceptance event. The remaining route includes verification, deployment and any receiving window. | Whether current progress and margin leave a feasible recovery before the promised event, or require an authorised change of scope or promise. A gap on a calendar alone does not establish a CCPM/MOVE control policy. |
+| **Prepared-work buffer; DBR when protecting the identified constraint** | Current builds, test inputs, access and instructions sufficient for the next useful operation at a constrained test facility or specialist. An investigation can be ready for diagnosis before its solution is known. | Whether useful eligible work will reach the constrained window in time, and which preparation must finish next. A queue of tickets missing necessary inputs is not this buffer. |
+| **Qualified capacity reserve** | A developer, operations specialist, reviewer or test environment available in the required window for correction or recovery, with access and necessary support. | Whether the response can actually be performed alongside continuing service and other promises. The same specialist-hour cannot independently cover several simultaneous incidents or releases. |
+
+The capacity reserve may protect planned delivery from interruptions or protect incident response itself. State which. TameFlow's narrower **protective capacity** concerns additional capacity on nonconstraints that can recover disturbances and keep the constraint supplied. Its **excess capacity** is what remains beyond productive and protective needs; an idle interval alone does not establish excess. A named contractor or a rota entry supplies no reserve unless the person is qualified, reachable and available soon enough, with any displaced obligation accounted for.
+
+**Constructed release check.** A candidate is planned to be ready at noon for a 15:00 acceptance window. A fault found at noon needs two developer-hours and one verification hour, sequentially. With both resources available from the required starts, the work fills the entire three-hour margin and leaves no further protection. If the qualified developer can start only at 14:00, correction ends at 16:00 and verification at 17:00. The calendar still showed three hours of margin at noon; the usable recovery capacity did not support the promise. Conversely, reserving the developer does not help if the required test environment is unavailable until the next day. These are deterministic checks under supplied assumptions, not completion probabilities.
+
+For an infrastructure incident, distinguish the time allowed by the service agreement, the qualified response capacity and preparation for the next diagnostic operation. The whole SLA allowance is not automatically a spare time buffer. Keep the client's original waiting origin and service deadline. Readiness checks should support an authorised protective response; do not hold an urgent restoration behind a complete solution specification. Ask for the evidence, access and safe scope that the next operation actually needs.
+
+If protection regularly runs out, inspect the delayed operations: missing input, approval or access; correction and retesting; unavailable shared specialists; failed mobilisation; or changed demand. More ready tickets may increase waiting without helping the release. A longer date may leave the same unavailable specialist. Compare preparation, reduced rework, a qualified reserve, a different sequence and an agreed service change by their effect on accepted releases and continuing service, retaining original promises in the evidence.
 
 <a id="OM.G09:choose-the-method"></a>
 ## Choose the method by the decision due now
@@ -139,4 +163,4 @@ For a report of a failed export, the next useful product may be smaller still. U
 <a id="OM.G09:attribution"></a>
 ## Attribution and source scope
 
-Anna Lubenchenko authored this English application guide. Its treatment of scope, cross-tool evidence and acceptance draws on her Software Operations profile. The public source entry is `source:SOURCE-SOFTWARE-OPERATIONS-PROFILE` in [OM.G08](../../bibliography.md). Each linked AOM material identifies its own methodological sources. The timetable, import and export examples are constructed. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+Anna Lubenchenko authored this English application guide. Its treatment of scope, cross-tool evidence and acceptance draws on her Software Operations profile. The buffer section applies the shared AOM method and Steve Tendon's *The Book of TameFlow* (17 January 2022), chs. 11 and 13–14, preserving the distinctions between prepared input, deadline margin and qualified capacity. The source entries are `source:SOURCE-SOFTWARE-OPERATIONS-PROFILE` and `source:TENDON-TAMEFLOW-2022` in [OM.G08](../../bibliography.md). Each linked AOM material identifies its own methodological sources. The timetable, release, import and export examples are constructed. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
