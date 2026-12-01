@@ -44,6 +44,49 @@ class SearchDiscoveryTests(unittest.TestCase):
         self.assertEqual("ok", response["status"], response)
         self.assertTrue(response["data"]["results"])
 
+        profile_only = self.search("noresultsxyz", topic="software-operations")
+        actions = [row["request"] for key in ("filter_context", "recovery")
+                   for row in profile_only[key]["suggestions"]]
+        retry = actions[0]
+        self.assertEqual("noresultsxyz", retry["arguments"]["query"])
+        self.assertNotIn("topic", retry["arguments"])
+        self.assertEqual(1, actions.count(retry))
+        self.assertEqual(len(actions), len({json.dumps(action, sort_keys=True) for action in actions}))
+
+    def test_publication_wide_facets_and_independent_profile_entry(self):
+        response = self.library.call({"tool": "get_table_of_contents", "arguments": {
+            "publication": "AOM.Library", "expected_snapshot": self.snapshot}})
+        toc = response["data"]
+        self.assertEqual("publication", toc["facets"]["count_scope"])
+        self.assertNotIn("software-operations", {row["value"] for row in toc["facets"]["topics"]})
+        self.assertEqual(sum(row["count"] for row in toc["facets"]["kinds"]), len(toc["sections"]))
+        profile, = toc["profiles"]
+        self.assertEqual("software-operations", profile["id"])
+        resolved = self.library.call(profile["request"])
+        self.assertEqual("OM.G09", resolved["data"]["id"])
+        self.assertEqual(self.snapshot, resolved["snapshot"])
+        self.assertTrue(resolved["data"]["complete"])
+
+    def test_total_counts_filtered_matches_across_pages_and_legacy_profile(self):
+        filters = {"kind": "pattern", "topic": "handoffs-acceptance"}
+        all_rows = self.search("handoff", **filters)
+        self.assertIsNone(all_rows["next_cursor"])
+        expected = [row["id"] for row in all_rows["results"]]
+        self.assertGreater(len(expected), 1)
+        page = self.search("handoff", **filters, limit=1)
+        seen = []
+        while True:
+            self.assertEqual(len(expected), page["total_matches"])
+            seen.extend(row["id"] for row in page["results"])
+            if page["next_cursor"] is None:
+                break
+            page = self.search("handoff", **filters, limit=1, cursor=page["next_cursor"])
+        self.assertEqual(expected, seen)
+        self.assertEqual(0, self.search("handoff", kind="pattern", topic="software-operations")["total_matches"])
+        self.assertEqual(1, self.search("handoff", topic="software-operations")["total_matches"])
+        self.assertEqual(1, self.search("OM.P12")["total_matches"])
+        self.assertEqual(0, self.search("???")["total_matches"])
+
     def test_successful_empty_queries_include_actionable_pinned_routes(self):
         for query in ("unmatchablezzzzword", "почему задачи застревают", "???"):
             with self.subTest(query=query):

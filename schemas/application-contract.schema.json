@@ -902,6 +902,31 @@
                     "compact",
                     "full"
                   ]
+                },
+                "profiles": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "title": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "request": {
+                        "$ref": "#/$defs/recovery_read_request"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "title",
+                      "request"
+                    ],
+                    "additionalProperties": false
+                  }
                 }
               },
               "required": [
@@ -963,6 +988,16 @@
                 },
                 "filter_context": {
                   "$ref": "#/$defs/profile_filter_context"
+                },
+                "total_matches": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "question_routes": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/work_question_route"
+                  }
                 }
               },
               "required": [
@@ -1346,6 +1381,9 @@
             ],
             "additionalProperties": false
           }
+        },
+        "count_scope": {
+          "const": "publication"
         }
       },
       "required": [
@@ -1936,6 +1974,69 @@
         "search_executed",
         "limits",
         "received"
+      ],
+      "additionalProperties": false
+    },
+    "work_question_route": {
+      "type": "object",
+      "properties": {
+        "section": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "check": {
+          "type": "string",
+          "minLength": 1
+        },
+        "request": {
+          "$ref": "#/$defs/recovery_read_request"
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "unit": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+              },
+              "when": {
+                "type": "string",
+                "minLength": 1
+              },
+              "work_product": {
+                "type": "string",
+                "minLength": 1
+              },
+              "request": {
+                "$ref": "#/$defs/recovery_read_request"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "unit",
+              "title",
+              "when",
+              "work_product",
+              "request"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "section",
+        "question",
+        "check",
+        "request",
+        "choices"
       ],
       "additionalProperties": false
     }

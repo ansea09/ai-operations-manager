@@ -26,7 +26,8 @@ from .constraints import (IDENTIFIER, SECTION_IDENTIFIER, valid_topic, QUERY_LIM
                           TOKEN_LIMIT, QUERY_INPUT_LIMIT, query_limit_details)
 from .snapshot import PUBLIC_SCOPE, PUBLIC_SCOPES, read_unit, verify_index, verify_snapshot
 from .search import make_snippet, search_phrase_query, search_terms
-from .discovery import recovery_needed, search_recovery, profile_filter_context
+from .discovery import (profile_filter_context, recovery_needed, search_recovery,
+                        work_question_match, work_question_routes)
 from .store import active_snapshot, cursor_secret
 from .navigation import (parse_sections, select_text, source_range, citation,
                          source_locator, matching_section, external_url, prose_start)
@@ -426,8 +427,16 @@ class Library:
                 kinds[card['kind']] = kinds.get(card['kind'], 0) + 1
                 for topic in card['topics']:
                     topics[topic] = topics.get(topic, 0) + 1
-            result = {'publication': publication, 'detail_level': 'compact', 'sections': cards,
-                      'facets': {'topics': [{'value': value, 'count': count} for value, count in sorted(topics.items())],
+            profiles = []
+            if publication == 'AOM.Library':
+                topics.pop('software-operations', None)
+                if any(card['id'] == 'OM.G09' for card in cards):
+                    profiles.append({'id': 'software-operations', 'title': 'Software Operations',
+                                     'request': {'tool': 'read_section', 'arguments': {
+                                         'publication': publication, 'section': 'OM.G09', 'expected_snapshot': snapshot}}})
+            result = {'publication': publication, 'detail_level': 'compact', 'sections': cards, 'profiles': profiles,
+                      'facets': {'count_scope': 'publication',
+                                 'topics': [{'value': value, 'count': count} for value, count in sorted(topics.items())],
                                  'kinds': [{'value': value, 'count': count} for value, count in sorted(kinds.items())]}}
             if catalogue:
                 result['source_catalogue'] = catalogue['locator']
@@ -496,7 +505,7 @@ class Library:
             if not terms:
                 if position:
                     _invalid("Invalid continuation position.")
-                return self._search_result(directory, handle, args, snapshot, [], None)
+                return self._search_result(directory, handle, args, snapshot, [], None, 0)
             # Never interpret request text as FTS operators, SQL or paths.
             expression = " AND ".join('"' + term.replace('"', '""') + '"' for term in terms)
             select = ("SELECT u.id FROM search_index JOIN units AS u ON u.id = search_index.id "
@@ -533,6 +542,9 @@ class Library:
             # cross into Python, and only this page's bodies become snippets.
             ids = [row[0] for row in connection.execute(
                 select + ordering + " LIMIT ? OFFSET ?", (*values, *ranking_values, limit + 1, position))]
+            total_matches = position + len(ids)
+            if len(ids) > limit:
+                total_matches = connection.execute("SELECT count(*) FROM (" + select + ")", values).fetchone()[0]
         finally:
             connection.close()
         if position and not ids:
@@ -552,7 +564,7 @@ class Library:
                 result['matching_section'] = self._section_entry(section, text, unit, handle, snapshot)
             results.append(result)
         cursor = self._cursor("search", args, snapshot, position + limit) if len(ids) > limit else None
-        return self._search_result(directory, handle, args, snapshot, results, cursor)
+        return self._search_result(directory, handle, args, snapshot, results, cursor, total_matches)
 
     def _discovery_sections(self, directory, handle):
         # Verify authored route availability in this admitted immutable edition.
@@ -564,12 +576,21 @@ class Library:
                                 parse_sections(self._text(directory, unit), uid))
         return sections
 
-    def _search_result(self, directory, handle, args, snapshot, results, cursor):
+    def _search_result(self, directory, handle, args, snapshot, results, cursor, total_matches):
         data = {"detail_level": args.get("detail_level", "compact"),
-                "results": results, "next_cursor": cursor}
-        needs_recovery = recovery_needed(args["query"], empty=not results)
-        if needs_recovery or args.get("topic") == "software-operations":
+                "results": results, "next_cursor": cursor, "total_matches": total_matches}
+        query = args["query"]
+        known_item = bool(results) and (query in handle.units or
+                    query.strip().casefold() == results[0]["title"].casefold())
+        show_questions = not known_item and not args.get("cursor") and work_question_match(query)
+        needs_recovery = not known_item and recovery_needed(query, empty=not results)
+        if show_questions or needs_recovery or args.get("topic") == "software-operations":
             sections = self._discovery_sections(directory, handle)
+            if show_questions:
+                cards = work_question_routes(query, sections, snapshot, units=handle.units,
+                                            kind=args.get("kind"), topic=args.get("topic"))
+                if cards:
+                    data["question_routes"] = cards
             if needs_recovery:
                 data["recovery"] = search_recovery(args, snapshot, empty=not results,
                                                    available_sections=sections)

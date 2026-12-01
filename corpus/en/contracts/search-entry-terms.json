@@ -1,19 +1,82 @@
 {
   "schema_version": "aom-search-entry-terms-v1",
-  "dictionary_version": "1.1.0",
+  "dictionary_version": "1.2.0",
   "definition": "An entry term is a reader's wording that can lead to an authored operating question. It is a discovery aid, not a synonym assertion, diagnosis, or instruction to apply a method.",
   "maintenance_rule": "An editor adds or changes an entry only with an observed wording problem, an available authored source section, an ordinary example, a boundary example, and a regression check. Keep the list small; review terminology with changes to its source sections. Do not add private case text.",
-  "matching_rule": "Match complete case-insensitive word sequences in the original query. Show at most two matching entries and two short English queries per entry. Never change the submitted query or combine suggestions with its search terms automatically.",
+  "matching_rule": "Match complete case-insensitive word sequences in the original query. Show at most two matching entries and two short English queries per entry. A working question matches an explicit phrase or at least one phrase from each group of a clue rule. Exclusions apply to the whole question. Never change the submitted query automatically.",
   "empty_result_rule": "Zero literal matches describe this query and its filters in this edition. They establish neither the absence of a useful method nor a cause of the operating problem. Offer explicit recovery choices; the reader decides whether a route or term fits.",
   "default_entry_ids": ["work-request", "handover"],
   "routes": [
     {"section": "OM.G04:operating-questions", "label": "Browse operating questions"},
     {"section": "OM.G09:choose-the-method", "label": "Choose a method for software operations"}
   ],
+  "working_questions": [
+    {
+      "section": "OM.G04:delivery-promise",
+      "question": "Can we still commit to the delivery date?",
+      "check": "What result was promised, to whom and on what authority? Check the latest scope, remaining work, capacity and calendar against the forecast used at the time.",
+      "phrases": ["promised date", "promise date", "delivery promise", "delivery commitment", "commitment date", "promised deadline", "promised delivery", "revised delivery date", "meet the deadline", "make the deadline", "hit the deadline", "stick to the deadline", "deadline at risk", "due date at risk"],
+      "exclude": ["javascript promise", "promise all", "date format", "date parsing", "date picker"],
+      "clues": [
+        [["promise", "promised", "commit", "committed", "deliver", "ship", "release", "finish", "launch", "complete", "ready"], ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "next week", "this week", "on time", "in time", "on schedule", "in time for", "by tomorrow", "end of the month", "by the deadline"]],
+        [["estimate", "forecast", "commit", "promise", "promising", "meet", "hit", "make", "honor", "honour", "keep", "miss"], ["delivery date", "due date", "target date", "release date", "deadline"]],
+        [["when can we", "when will we", "when could we", "what date can we", "what date should we", "what date can i"], ["deliver", "ship", "promise", "commit", "finish", "release"]]
+      ],
+      "choices": [
+        {"unit": "OM.P06", "when": "The date still needs a forecast, a commitment decision or both.", "work_product": "A scoped forecast or bounded scenario, with assumptions and the commitment decision for the authorized recipient."},
+        {"unit": "OM.P02", "when": "The immediate question is whether anyone accepted or changed an agreement.", "work_product": "A qualified account of what the dated agreement or message establishes and what is still unknown."}
+      ]
+    },
+    {
+      "section": "OM.G04:unaccounted-work",
+      "question": "Where did the team’s time go?",
+      "check": "Compare a recent work episode with the work already counted. Is effort missing from the account, or is the open decision how much to invest in future capability?",
+      "phrases": ["untracked work", "unrecorded work", "unplanned tooling work", "invisible work", "untracked hours", "unaccounted hours", "unlogged work", "unlogged hours", "missing effort", "untracked effort", "off the books work", "work nobody tracks"],
+      "exclude": [],
+      "clues": [
+        [["developer", "developers", "engineering", "engineer", "engineers", "team", "staff"], ["time go", "time going", "time went", "hours go", "hours going", "hours went", "lost hours", "unaccounted time"]],
+        [["tools", "tooling", "pipeline", "build system", "build scripts", "internal tools", "test harness", "build infrastructure"], ["time spent", "spending time", "spent time", "how much time", "time fixing", "time repairing", "hours", "effort", "work missing", "capacity", "time goes", "time on", "time maintaining", "time improving"]],
+        [["tooling", "internal tools", "build system", "pipeline maintenance", "test harness"], ["trade off", "tradeoff", "invest", "investment", "afford", "budget", "allocate"]]
+      ],
+      "choices": [
+        {"unit": "OM.P11", "when": "Necessary work appears absent or hidden in an estimate.", "work_product": "A reconciled account of work, demand and where its load is already counted."},
+        {"unit": "OM.T01", "when": "The load is understood and investment competes with current delivery.", "work_product": "A comparison of feasible delivery and capability options, including transition cost and the obligations each would displace."}
+      ]
+    },
+    {
+      "section": "OM.G04:request-purpose",
+      "question": "What problem does this request need to solve?",
+      "check": "Check the initiating observation, the person who will use the result and existing agreements. What evidence of purpose or receiving use is still missing for the next action?",
+      "phrases": ["unclear brief", "vague brief", "ambiguous brief", "unclear task", "vague request", "poorly defined task", "unclear requirements", "unclear purpose", "request grounding", "request without context", "ticket without context", "what problem are we solving", "what problem are we trying to solve", "what are we trying to solve", "what is the user problem", "what problem does this solve", "request supposed to solve", "no task description", "empty task description", "task without description", "task has no description", "ticket without description"],
+      "exclude": ["http request", "network request", "curl request"],
+      "clues": [
+        [["request", "ticket", "task", "brief", "change", "requirement", "feature"], ["what problem", "which problem", "why are we", "why do we need", "who needs", "who will use", "who would use", "what is it for", "what is this for", "what outcome", "what is the point", "what is the purpose", "what purpose", "expected outcome", "expected result", "intended outcome", "what should it achieve", "unclear why", "unclear what", "only a title", "only has a title"]]
+      ],
+      "choices": [
+        {"unit": "OM.P13", "when": "The purpose, problem evidence or receiving use still changes what should be asked for.", "work_product": "A qualified work request or the smallest inquiry needed to establish its grounds."},
+        {"unit": "OM.P14", "when": "The request is sufficiently grounded and the way forward is open.", "work_product": "A selected method, prepared next action, work product and receiving party, with any outstanding readiness condition."}
+      ]
+    },
+    {
+      "section": "OM.G04:approval-wait",
+      "question": "Who owns the next step while this work waits for approval?",
+      "check": "Find the result and version, the sending record and the rule for receipt. Has an individual or staffed queue already taken responsibility for the required next operation?",
+      "phrases": ["waiting for approval", "awaiting approval", "wait for approval", "waiting on approval", "stuck in approvals", "stuck in approval", "awaiting sign off", "waiting for sign off", "pending sign off", "pending approval", "waiting for signoff", "approval queue", "approval backlog", "next owner", "who owns the next step", "who owns this now", "handoff", "hand off", "handover", "hand over"],
+      "exclude": [],
+      "clues": [
+        [["sent", "submitted", "forwarded", "passed", "handed", "queued"], ["who is responsible", "who owns", "whose turn", "who takes", "who picks", "next owner", "no confirmation", "no acknowledgement", "no acknowledgment"]],
+        [["approval", "signoff", "sign off", "reviewer", "review queue", "qa queue"], ["still waiting", "still pending", "held up", "stalled", "taking so long", "next action", "who owns", "who is responsible", "what happens next"]]
+      ],
+      "choices": [
+        {"unit": "OM.P12", "when": "Receipt or responsibility for the next operation is unresolved.", "work_product": "A reconciled handoff record with receiving evidence and any authorized recovery step."},
+        {"unit": "OM.P03", "when": "An identified queue owns the work and the reason for delay matters.", "work_product": "Evidence that distinguishes the limiting condition, or a bounded inquiry into the competing explanations."}
+      ]
+    }
+  ],
   "entries": [
     {
       "id": "handover",
-      "input_terms": ["handover", "hand over", "signoff", "sign off"],
+      "input_terms": ["handover", "hand over", "signoff", "sign off", "hand-off", "waiting for approval", "awaiting approval"],
       "definition": "A result may need a named receiving responsibility and a usable continuation.",
       "boundary": "An owned queue or an existing agreement may already settle receiving responsibility; a separate acceptance event is not universally required.",
       "queries": ["handoff", "next step"],
@@ -23,7 +86,7 @@
     },
     {
       "id": "work-request",
-      "input_terms": ["task statement", "task definition", "unclear task", "vague request"],
+      "input_terms": ["task statement", "task definition", "unclear task", "vague request", "unclear brief", "vague brief", "what problem are we solving"],
       "definition": "The request may need an explicit problem, purpose, receiving use, or expected result before selecting an approach.",
       "boundary": "A short request can be sufficient when its relevant agreements and context are already available; length is not a quality test.",
       "queries": ["work request", "task framing"],
@@ -53,7 +116,7 @@
     },
     {
       "id": "lead-time",
-      "input_terms": ["lead time", "delivery late", "late delivery", "delivery delay"],
+      "input_terms": ["lead time", "delivery late", "late delivery", "delivery delay", "promised date", "promise date", "delivery promise"],
       "definition": "A delivery concern can require measurement, constraint discrimination, or a forecast and agreement.",
       "boundary": "A late item alone does not identify a bottleneck; a date request and a causal investigation can require different methods.",
       "queries": ["lead time", "forecast"],
@@ -63,7 +126,7 @@
     },
     {
       "id": "tooling-work",
-      "input_terms": ["developer tooling", "tooling repair", "build failure", "pipeline timeout", "invisible work"],
+      "input_terms": ["developer tooling", "tooling repair", "build failure", "pipeline timeout", "invisible work", "untracked work", "untracked hours", "unrecorded work", "time spent fixing our own tools"],
       "definition": "Tooling, support, or review may consume capacity without being represented in the operating arrangement.",
       "boundary": "A technical fault still needs technical diagnosis; an operating method does not identify its technical cause.",
       "queries": ["invisible work", "work request"],

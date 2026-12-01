@@ -35,14 +35,14 @@
       "id": "AOM.Library",
       "language": "en",
       "title": "AI Operations Manager",
-      "version": "0.13.0"
+      "version": "0.14.0"
     }
   ],
   "scope": "authored_public_library_v1",
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.13.0-optional-fpf"
+      "revision": "aom-0.14.0-working-questions"
     }
   ],
   "unavailable_entries": [
@@ -394,7 +394,7 @@
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
     },
     {
-      "expected_body_sha256": "1fa596d1477b3e7a3d7211e302facda6bffad4f603da71c7256e9bb510d0cc59",
+      "expected_body_sha256": "e76497d1546aca3686cb34704bef83f7b0288034462cde3dd4d983c9296b9180",
       "metadata": {
         "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.\nA reader needs English software search entry points for a work request, build failure or QA handoff.",
         "author": "Anna Lubenchenko",
@@ -432,13 +432,13 @@
           "practice-capability",
           "service-portfolio"
         ],
-        "unit_version": "0.3.2",
+        "unit_version": "0.4.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
     },
     {
-      "expected_body_sha256": "8122103b13b2a1b6e70af484fa1de61c736d02e5fdca67706341ee75bc08c96d",
+      "expected_body_sha256": "ba9a3f6c98d2c916889c09f7af1e92aaff17599353122644ae500fbe77b2b5b4",
       "metadata": {
         "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
         "author": "Anna Lubenchenko",
@@ -470,7 +470,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.7.1",
+        "unit_version": "0.8.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/using-ai-operations-manager.md"
@@ -600,7 +600,7 @@
       "path": "corpus/bibliography.md"
     },
     {
-      "expected_body_sha256": "75c79bace7f56f303ad5d56fcebce735fb03919a54b98fa38c8077f49b35e936",
+      "expected_body_sha256": "75d37752d12420e98f821f31ea75fb52f19fd9214544c8a57bba804fb7920b89",
       "metadata": {
         "applicability": "A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.\nThe case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.",
         "author": "Anna Lubenchenko",
@@ -653,7 +653,7 @@
           "software-operations",
           "library-use"
         ],
-        "unit_version": "0.3.2",
+        "unit_version": "0.4.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-operations.md"

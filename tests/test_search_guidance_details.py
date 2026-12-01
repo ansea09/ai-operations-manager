@@ -80,7 +80,7 @@ class SearchGuidanceHelperTests(unittest.TestCase):
         self.assertEqual("software-operations", context["topic"])
         self.assertEqual("profile_locator", context["role"])
         self.assertIn("does not include every method", context["notice"])
-        route, retry = context["suggestions"]
+        retry, route = context["suggestions"]
         self.assertEqual("OM.G09:choose-the-method", route["section"])
         self.assertEqual("retry_without_profile_filter", retry["kind"])
         self.assertEqual({"tool": "search", "arguments": {

@@ -2,7 +2,7 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.7.1
+version: 0.8.0
 language: en
 updated: 2026-12-01
 author: Anna Lubenchenko
@@ -64,6 +64,8 @@ For the subject overview, read [G06: Operations Management — Purpose and Archi
 
 Search also defaults to `detail_level: "compact"`. Its cards preserve purpose, applicability, source path, relation/source counts, the source excerpt and any matching-section locator. Request `detail_level: "full"` only when the detailed records for those results are needed, or request one selected unit through the catalogue. The query, literal matching and ranking are the same in both modes; changing the detail level requires restarting pagination.
 
+The catalogue lists subject topics separately from operating profiles. Choose a profile in `data.profiles` when the industry or type of work is known. A profile is a starting point for choosing methods across topics. Counts in `data.facets` refer to the whole publication. On a search response, `data.total_matches` is the number of literal matches for the submitted query and active filters, across all pages.
+
 The compact catalogue retains each material's identity, purpose, applicability, topics and counts of authored relations and source references. It omits detailed relation records and source citations; omission does not mean that they are absent. To obtain a selected material's full card with relation conditions, source references, resolved source entries and subsections, add `unit: "OM.P13"`, for example, to `get_table_of_contents` with the same publication and snapshot. Use a returned card ID rather than fetching details for the whole catalogue. Full `read_pattern` and `read_section` responses also retain these details. Copy a returned section ID into `read_section.section`. An ID such as `OM.P13:procedure` identifies an authored section within P13; the full unit remains `OM.P13`. Do not infer an ID from a heading's current wording. Omit `limit` and `offset` for the complete selected text.
 
 A section read includes its nested subsections. For an inclusive range within the same unit, supply `section` and `through` using IDs returned by the contents. Keep the same unit, order and snapshot; a range cannot join parts of different units. A targeted read answers a targeted question, while applying an unfamiliar method requires its complete body and ordinary boundaries. A complete section response does not mean the entire unit was read.
@@ -83,6 +85,8 @@ Relations and `backlinks` help find a useful next result. A `requires_result` ed
 ## Recover an empty, restricted or rejected search
 
 The search uses literal words with AND matching; adding terms can exclude a useful candidate. Within that eligible set, results rank by distinct query terms in the title, then by the presence of any adjacent pair of query terms in either order, then by BM25 and unit ID. The pair signal is yes/no: it does not require the order in which you wrote the terms. Search does not infer synonyms, and its order does not establish that the first result fits the operating question. A timeout, permission error, unavailable service or `snapshot_mismatch` response is a failed request, not a successful empty result. Resolve the reported failure or disclose it; for a changed snapshot, obtain the current edition and restart affected discovery instead of carrying an old cursor forward.
+
+On the first search page, inspect `data.question_routes` when present, including when literal matches exist. Each card names a decision, a question to distinguish the cases, and the work product each conditional choice can supply. For example, someone asking about time spent on internal tools might need to reconstruct missing effort or decide whether to invest in better tooling. Use the supplied observation or ask the distinguishing question when it matters. Read the applicable method using its pinned request. The card's own request opens the corresponding question in the guide. These editorial routes count separately from literal hits, and their method choices respect the active topic and kind.
 
 An empty successful search includes `data.recovery`: the original query, active filters and explicit next requests pinned to the same snapshot. Choose a relevant action rather than execute every suggestion. A retry without filters retains the query. English wording suggestions come from a small authored vocabulary; they may also appear beside nonempty results when the query matches that vocabulary. They never change the submitted query or establish a diagnosis. Their dictionary version and digest identify a serving-release resource separately from the corpus snapshot. G04/G09 routes appear only when their sections exist in that snapshot.
 

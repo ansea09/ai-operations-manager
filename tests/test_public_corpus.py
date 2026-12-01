@@ -18,7 +18,7 @@ from scripts.check_engineering_contracts import validate, schema_support
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTION = ROOT / "selections/public.json"
-REVISION = "aom-0.13.0-optional-fpf"
+REVISION = "aom-0.14.0-working-questions"
 SPEC = importlib.util.spec_from_file_location("prepare_public_selection_for_tests", ROOT / "scripts/prepare_public_selection.py")
 PREPARE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PREPARE)
@@ -57,6 +57,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
             ('get_table_of_contents', dict(common, unit='OM.P13')),
             ('read_section', dict(common, section=sections[0]['id'], through=sections[1]['id'])),
             ('search', dict(query='handoff', expected_snapshot=self.snapshot)),
+            ('search', dict(query='promised date', expected_snapshot=self.snapshot)),
             ('backlinks', dict(id='OM.P13', expected_snapshot=self.snapshot))]
         for tool, arguments in requests:
             with self.subTest(tool=tool, unit=arguments.get('unit')):
@@ -65,6 +66,25 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                 response = library.call(request)
                 self.assertEqual('ok', response['status'])
                 self.assertEqual([], validate(response, schema['$defs']['response'], schema))
+
+    def test_known_items_remain_first_and_question_routes_open_the_pinned_material(self):
+        for row in self.selection["units"]:
+            unit = row["metadata"]
+            for query in (unit["id"], unit["title"]):
+                with self.subTest(query=query):
+                    page = self.call("search", query=query, limit=1, expected_snapshot=self.snapshot)["data"]
+                    self.assertEqual(unit["id"], page["results"][0]["id"])
+                    self.assertNotIn("question_routes", page)
+        for query in ("promised date", "untracked work", "waiting for approval",
+                      "What problem is this request supposed to solve?"):
+            with self.subTest(query=query):
+                data = self.call("search", query=query, limit=1, expected_snapshot=self.snapshot)["data"]
+                route, = data["question_routes"]
+                for entry in [route, *route["choices"]]:
+                    response = self.library.call(entry["request"])
+                    self.assertEqual("ok", response["status"])
+                    self.assertEqual(self.snapshot, response["snapshot"])
+                    self.assertEqual(entry.get("section", entry.get("unit")), response["data"]["section"])
 
     def test_every_authored_subsection_resolves_to_exact_canonical_positions(self):
         count = 0
@@ -82,7 +102,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                 self.assertEqual(uid, data['reading_context']['full_unit']['section'])
                 self.assertEqual(text.count('\n', 0, span['start_character']) + 1, span['line_start'])
                 count += 1
-        self.assertEqual(386, count)
+        self.assertEqual(390, count)
 
     def test_every_source_identifier_resolves_to_the_single_bibliography(self):
         cards = self.call('get_table_of_contents', publication='AOM.Library', expected_snapshot=self.snapshot)['data']['sections']
@@ -187,7 +207,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
     def test_current_source_revision_and_metadata_mapping_are_explicit(self):
         self.assertEqual([{"id": "AOM.Library", "revision": REVISION}], self.selection["source_revisions"])
         self.assertEqual([{"id": "AOM.Library", "title": "AI Operations Manager",
-                           "version": "0.13.0", "language": "en"}], self.selection["publications"])
+                           "version": "0.14.0", "language": "en"}], self.selection["publications"])
         for unit in self.selection["units"]:
             with self.subTest(id=unit["metadata"]["id"]):
                 self.assertTrue(unit["path"].startswith("corpus/en/") or (unit["metadata"]["id"] == "OM.G08" and unit["path"] == "corpus/bibliography.md"))

@@ -49,6 +49,9 @@ def response_guidance(result):
             hints = []
             if result['data'].get('filter_context'):
                 hints.append(PROFILE_FILTER)
+            if result['data'].get('question_routes'):
+                hints.append('Inspect data.question_routes for a decision that fits the original question. '
+                             'Use its check to distinguish the choices and read the applicable complete method.')
             if not result['data']['results']:
                 hints.append(EMPTY_SEARCH)
             return ' '.join(hints) or None

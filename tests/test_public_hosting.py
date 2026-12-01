@@ -175,7 +175,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                         async with streamable_http_client(origin+'/mcp', http_client=http) as (read, write, _):
                             async with ClientSession(read, write) as client:
                                 initialized = await client.initialize()
-                                self.assertEqual('0.13.0', initialized.serverInfo.version)
+                                self.assertEqual('0.14.0', initialized.serverInfo.version)
                                 status = (await client.call_tool('get_corpus_status', {})).structuredContent
                                 self.assertEqual('ok', status['status']); self.assertEqual(self.public, status['snapshot'])
                                 result = (await client.call_tool('read_pattern', {'pattern_id': 'OM.P12', 'expected_snapshot': self.public})).structuredContent
@@ -328,6 +328,23 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                                reason='Withdraw all reads', decision_ref='test', expected_revision=1)
             self.assertEqual(503, (await web.get('/unit/OM.G05', params=args)).status_code)
             self.assertEqual(503, (await web.get('/healthz')).status_code)
+
+    async def test_stale_unit_links_respect_publication_disposition_and_scope(self):
+        stale = {'publication': 'AOM.Library', 'snapshot': '0' * 64}
+        async with self.web() as web:
+            for revision, disposition, code in (
+                (0, 'withdrawn_from_discovery', 409), (1, 'unavailable', 503)
+            ):
+                record_disposition(self.store, self.public, disposition, reason='Acceptance check',
+                                   decision_ref='test', expected_revision=revision)
+                response = await web.get('/unit/OM.G05', params=stale)
+                self.assertEqual(code, response.status_code)
+                self.assertNotIn('href="/unit/', response.text)
+            activate(self.store, self.internal, self.public)
+            response = await web.get('/unit/OM.G05', params=stale)
+            self.assertEqual(503, response.status_code)
+            self.assertNotIn('href="/unit/', response.text)
+            self.assertNotIn(self.internal, response.text)
 
     async def test_privacy_is_available_during_corpus_failure_and_scoped_to_operator(self):
         primary = 'https://operationsmanagement.tools'
