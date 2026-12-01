@@ -26,7 +26,7 @@ from .constraints import (IDENTIFIER, SECTION_IDENTIFIER, valid_topic, QUERY_LIM
                           TOKEN_LIMIT, QUERY_INPUT_LIMIT, query_limit_details)
 from .snapshot import PUBLIC_SCOPE, PUBLIC_SCOPES, read_unit, verify_index, verify_snapshot
 from .search import make_snippet, search_phrase_query, search_terms
-from .discovery import (browse_questions, profile_filter_context, recovery_needed, search_recovery,
+from .discovery import (browse_questions, profile_filter_context, profile_route, question_routes, recovery_needed, search_recovery,
                         work_question_match, work_question_routes)
 from .store import active_snapshot, cursor_secret
 from .navigation import (parse_sections, select_text, source_range, citation,
@@ -432,11 +432,17 @@ class Library:
                     topics[topic] = topics.get(topic, 0) + 1
             profiles = []
             if publication == 'AOM.Library':
-                topics.pop('software-operations', None)
-                if any(card['id'] == 'OM.G09' for card in cards):
-                    profiles.append({'id': 'software-operations', 'title': 'Software Operations',
-                                     'request': {'tool': 'read_section', 'arguments': {
-                                         'publication': publication, 'section': 'OM.G09', 'expected_snapshot': snapshot}}})
+                for route in question_routes():
+                    topic = route.get('topic')
+                    if not topic:
+                        continue
+                    topics.pop(topic, None)
+                    uid = route['section'].split(':', 1)[0]
+                    unit = units.get(uid)
+                    if unit and unit['publication'] == publication:
+                        profiles.append({'id': topic, 'title': unit['title'],
+                                         'request': {'tool': 'read_section', 'arguments': {
+                                             'publication': publication, 'section': uid, 'expected_snapshot': snapshot}}})
             result = {'publication': publication, 'detail_level': 'compact', 'sections': cards, 'profiles': profiles,
                       'facets': {'count_scope': 'publication',
                                  'topics': [{'value': value, 'count': count} for value, count in sorted(topics.items())],
@@ -572,11 +578,14 @@ class Library:
     def _discovery_sections(self, directory, handle):
         # Verify authored route availability in this admitted immutable edition.
         sections = set()
-        for uid in ("OM.G04", "OM.G09"):
+        for route in question_routes():
+            uid, _, subsection = route["section"].partition(":")
             unit = handle.units.get(uid)
             if unit and unit["publication"] == "AOM.Library":
-                sections.update(section["id"] for section in
-                                parse_sections(self._text(directory, unit), uid))
+                sections.add(uid)
+                if subsection:
+                    sections.update(section["id"] for section in
+                                    parse_sections(self._text(directory, unit), uid))
         return sections
 
     def _search_result(self, directory, handle, args, snapshot, results, cursor, total_matches):
@@ -589,7 +598,7 @@ class Library:
         show_questions = first_lookup and work_question_match(query)
         show_directory = first_lookup and (not results or "?" in query or len(query.split()) >= 4)
         needs_recovery = not known_item and recovery_needed(query, empty=not results)
-        if show_questions or show_directory or needs_recovery or args.get("topic") == "software-operations":
+        if show_questions or show_directory or needs_recovery or profile_route(args.get("topic")):
             sections = self._discovery_sections(directory, handle)
             if show_questions:
                 cards = work_question_routes(query, sections, snapshot, units=handle.units,

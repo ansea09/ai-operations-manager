@@ -58,14 +58,16 @@ class SearchDiscoveryTests(unittest.TestCase):
             "publication": "AOM.Library", "expected_snapshot": self.snapshot}})
         toc = response["data"]
         self.assertEqual("publication", toc["facets"]["count_scope"])
-        self.assertNotIn("software-operations", {row["value"] for row in toc["facets"]["topics"]})
+        expected = {"software-operations": "OM.G09", "manufacturing-operations": "OM.G10",
+                    "plant-warehouse-operations": "OM.G11"}
+        self.assertTrue(expected.keys().isdisjoint(row["value"] for row in toc["facets"]["topics"]))
         self.assertEqual(sum(row["count"] for row in toc["facets"]["kinds"]), len(toc["sections"]))
-        profile, = toc["profiles"]
-        self.assertEqual("software-operations", profile["id"])
-        resolved = self.library.call(profile["request"])
-        self.assertEqual("OM.G09", resolved["data"]["id"])
-        self.assertEqual(self.snapshot, resolved["snapshot"])
-        self.assertTrue(resolved["data"]["complete"])
+        self.assertEqual(expected.keys(), {profile["id"] for profile in toc["profiles"]})
+        for profile in toc["profiles"]:
+            resolved = self.library.call(profile["request"])
+            self.assertEqual(expected[profile["id"]], resolved["data"]["id"])
+            self.assertEqual(self.snapshot, resolved["snapshot"])
+            self.assertTrue(resolved["data"]["complete"])
 
     def test_total_counts_filtered_matches_across_pages_and_legacy_profile(self):
         filters = {"kind": "pattern", "topic": "handoffs-acceptance"}
@@ -99,7 +101,7 @@ class SearchDiscoveryTests(unittest.TestCase):
                 self.assertEqual({}, recovery["active_filters"])
                 self.assertEqual("no_literal_matches", recovery["reason"])
                 routes = [row for row in recovery["suggestions"] if row["kind"] == "question_route"]
-                self.assertEqual({"OM.G04:operating-questions", "OM.G09:choose-the-method"},
+                self.assertEqual({"OM.G04:operating-questions", "OM.G09:choose-the-method", "OM.G10", "OM.G11"},
                                  {row["section"] for row in routes})
                 for row in routes:
                     self.assertEqual(self.snapshot, row["request"]["arguments"]["expected_snapshot"])
@@ -193,6 +195,8 @@ class SearchDiscoveryTests(unittest.TestCase):
             {"query": "work request", "detail_level": "full"},
             {"query": "QA", "kind": "pattern", "topic": "software-operations"},
             {"query": "handover"},
+            {"query": "OM.G10", "topic": "manufacturing-operations"},
+            {"query": "OM.G11", "topic": "plant-warehouse-operations"},
         ]
         for args in cases:
             with self.subTest(args=args):

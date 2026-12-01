@@ -1,6 +1,6 @@
 # Finding and connecting operations methods
 
-Version 0.14.0 · 1 December 2026
+Version 0.15.0 · 1 December 2026
 
 ## Purpose and readers
 
@@ -10,24 +10,26 @@ Operations managers use the subject overview and question routes to select a use
 
 ## One publication, several ways to enter
 
-`AOM.Library` remains the publication. It contains 38 readable units: 17 patterns, seven causal models, nine guides, three cases and two trade-off accounts. Eight separately declared planned units remain unavailable. Existing unit IDs continue to identify the same contributions.
+`AOM.Library` remains the publication. It contains 40 readable units: 17 patterns, seven causal models, eleven guides, three cases and two trade-off accounts. Eight separately declared planned units remain unavailable. Existing unit IDs continue to identify the same contributions.
 
 | Entry | Contribution |
 | --- | --- |
 | [OM.G06: Purpose and Architecture](../corpus/en/overview/operations-management-purpose-and-architecture.md) | Explains the work of the operations manager and how results, commitments, flow, resources, trade-offs and development fit together. |
 | [OM.G04: Compose Patterns through Receiving Results](../corpus/en/overview/compose-patterns-through-receiving-results.md) | Connects a working question to conditional candidates, the result needed next and a sufficient stopping point. |
 | [OM.G09: Software Operations](../corpus/en/overview/software-operations.md) | Gives IT project, delivery and operations managers their first domain-specific reading after OM.G05. |
+| [OM.G10: Manufacturing Operations](../corpus/en/overview/manufacturing-operations.md) | Connects a plant decision about release, buffers, shared capacity or a delivery promise to the method it needs. |
+| [OM.G11: Plant Warehouse Operations](../corpus/en/overview/plant-warehouse-operations.md) | Supports stock issue to a line and dispatch to a carrier or customer, including conflicting allocations and receiving windows. |
 | [OM.G07: Operations Concepts and Distinctions](../corpus/en/concepts/operations-concepts-and-distinctions.md) | Locates definitions and distinctions whose interpretation can change an operating decision. |
 | [OM.G08: Public Sources and Attribution](../corpus/bibliography.md) | Resolves source identifiers to their public bibliographic or attribution entries. |
 | [OM.G05: Using AI Operations Manager](../corpus/en/overview/using-ai-operations-manager.md) | Explains edition selection, discovery, complete reading, search recovery and method use through MCP. |
 
-A topic is independent of a material's kind. The authored topic vocabulary is `work-requests`, `flow-capacity`, `commitments-forecasting`, `handoffs-acceptance`, `practice-capability`, `service-portfolio`, `library-use` and `software-operations`. The Software Operations topic locates the profile. Follow its links to full methods across topics. A unit can contribute to several topics. The catalogue reports the values and counts available in the selected edition, so clients can discover filters without guessing them.
+A topic is independent of a material's kind. The authored topic vocabulary is `work-requests`, `flow-capacity`, `commitments-forecasting`, `handoffs-acceptance`, `practice-capability`, `service-portfolio`, `library-use`, `software-operations`, `manufacturing-operations` and `plant-warehouse-operations`. Each domain topic locates its guide. Follow its links to full methods across topics. A unit can contribute to several topics. The catalogue reports the values and counts available in the selected edition, so clients can discover filters without guessing them.
 
 Question routes are conditional. An old task can be waiting in an accepted queue, lack an accepted recipient, have a changed commitment or have an unreliable record. Those situations require different contributions. A sufficient existing result can finish the inquiry. The route does not infer a diagnosis from a matching title or impose a universal sequence of patterns.
 
-## Finding a method from a working question in 0.14.0
+## Finding a method from a working question in 0.15.0
 
-A manager can enter the library with an ID, a decision to make, or a saved citation. Exact identifiers and titles lead to materials in the selected edition. A short description of a decision can also surface an authored question with conditional methods and the product each method supplies. Read its distinguishing check before selecting the full method. The first routes cover delivery promises, unaccounted work, the purpose of a request and waiting for approval. The release vocabulary is version 1.2.0. The four cards can appear alongside literal matches or after a search with zero matches.
+A manager can enter the library with an ID, a decision to make, or a saved citation. Exact identifiers and titles lead to materials in the selected edition. A short description of a decision can also surface an authored question with conditional methods and the product each method supplies. Read its distinguishing check before selecting the full method. The first routes cover delivery promises, unaccounted work, the purpose of a request and waiting for approval. The release vocabulary is version 1.3.0. The four cards can appear alongside literal matches or after a search with zero matches.
 
 Readers who get no literal hits, enter a longer question without a recognized decision, or reach the execution limit can browse the same working questions explicitly. The directory uses the selected edition and is labeled as a manual choice across the publication. Retrieval evaluation counts a direct route and a manual choice separately.
 
@@ -81,9 +83,9 @@ The release keeps the literal AND candidate rule and changes the order within th
 
 Search execution accepts at most 512 Unicode characters and 32 raw word occurrences. The word counter uses sequences of Unicode alphanumeric characters, excludes underscores and counts repeated words before deduplication or SQLite tokenization. The separate intake ceiling is 4,096 characters. An otherwise valid, admitted request within that ceiling but over an execution limit returns `status: "error"`, `error.code: "invalid_argument"` and the actual top-level snapshot. `error.details` supplies the limits, received character and term counts, `reason: "query_limit_exceeded"` and `search_executed: false`. `error.recovery` retains the original query and active filters with `effective_query: null`, and offers explicit shorter queries or available question routes pinned to that snapshot. The server neither truncates the query nor runs a suggested request. Input above the intake ceiling receives the bounded generic validation error rather than an expanded recovery response.
 
-Every successful search using `topic: "software-operations"` includes `data.filter_context`, even when results are nonempty and no entry wording matches. This topic locates G09; the profile leads to applicable methods across other operating topics. The context offers the available G09 route and a `retry_without_profile_filter` request. That retry preserves the submitted query and kind, effective detail level and limit, and current snapshot; it drops the profile topic and cursor so the changed search starts at its first page. An execution-limit error can include `error.filter_context` and the available guide route, but it offers no repeat of the invalid query with the topic removed.
+A successful search using a domain profile topic includes `data.filter_context`, even when results are nonempty and no entry wording matches. The topic locates G09, G10 or G11. Each points to the applicable methods across operating topics. The context offers the available guide route and a `retry_without_profile_filter` request. That retry preserves the submitted query and kind, effective detail level and limit, and current snapshot; it drops the profile topic and cursor so the changed search starts at its first page. An execution-limit error can include `error.filter_context` and the available guide route, but it offers no repeat of the invalid query with the topic removed.
 
-The entry vocabulary is version 1.1.0 with seven groups. The new `missing-task-description` and `completion-evidence` groups supply bounded wording choices beside matching empty or nonempty queries. An absent description does not establish unreadiness when an accepted specification supplies the needed context; completed child tasks do not establish acceptance of the parent result. The vocabulary retains those boundaries and source sections. Its version and digest identify the serving resource separately from a corpus snapshot. Neither vocabulary help nor profile context changes the original query automatically.
+The entry vocabulary is version 1.2.0 with seven groups and routes to the available domain guides. The new `missing-task-description` and `completion-evidence` groups supply bounded wording choices beside matching empty or nonempty queries. An absent description does not establish unreadiness when an accepted specification supplies the needed context; completed child tasks do not establish acceptance of the parent result. The vocabulary retains those boundaries and source sections. Its version and digest identify the serving resource separately from a corpus snapshot. Neither vocabulary help nor profile context changes the original query automatically.
 
 G05 now explains these search contracts. The release retains the seven tools, complete G05/G09 reading requirements, optional client skill, canonical method conditions, attribution, relations and snapshot/rollback semantics. It adds no model runtime, semantic retrieval, client records or private source material.
 

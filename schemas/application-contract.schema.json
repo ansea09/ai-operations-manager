@@ -1903,7 +1903,11 @@
       "type": "object",
       "properties": {
         "topic": {
-          "const": "software-operations"
+          "enum": [
+            "software-operations",
+            "manufacturing-operations",
+            "plant-warehouse-operations"
+          ]
         },
         "role": {
           "const": "profile_locator"

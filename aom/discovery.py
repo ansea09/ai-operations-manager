@@ -31,6 +31,16 @@ def _dictionary():
     return value, hashlib.sha256(raw).hexdigest()
 
 
+def question_routes():
+    return _dictionary()[0]["routes"]
+
+
+def profile_route(topic):
+    if not topic:
+        return None
+    return next((route for route in question_routes() if route.get("topic") == topic), None)
+
+
 def _matching_entries(query, dictionary):
     words = _words(query)
     found = []
@@ -136,23 +146,26 @@ def _question_route(route, snapshot):
 
 
 def profile_filter_context(args, snapshot, *, available_sections, rejected=False):
-    """Explain the profile facet without treating it as software applicability."""
-    if args.get("topic") != "software-operations":
+    """Offer a pinned guide when present and an explicit retry across topics."""
+    topic = args.get("topic")
+    route = profile_route(topic)
+    if not route:
         return None
-    suggestions = [_question_route(route, snapshot) for route in _dictionary()[0]["routes"]
-                   if route["section"] == "OM.G09:choose-the-method"
-                   and route["section"] in available_sections]
+    guide_available = route["section"] in available_sections
+    suggestions = [_question_route(route, snapshot)] if guide_available else []
+    notice = (f"The {topic} topic locates its application guide and does not include every method applicable to this work."
+              if guide_available else f"The application guide for {topic} is unavailable in this snapshot.")
     if not rejected:
         retry_args = {key: value for key, value in args.items() if key not in ("topic", "cursor")}
         retry_args["expected_snapshot"] = snapshot
         retry_args.setdefault("detail_level", "compact")
         retry_args.setdefault("limit", 20)
         suggestions.insert(0, {"kind": "retry_without_profile_filter",
-                            "label": "Retry the same query without the software profile filter",
+                            "label": "Retry the same query without the profile filter",
                             "request": {"tool": "search", "arguments": retry_args}})
     return {
-        "topic": "software-operations", "role": "profile_locator",
-        "notice": "The software-operations topic locates the software application guide; it does not include every method applicable to software work. Removing this topic keeps the same query and any other filters.",
+        "topic": topic, "role": "profile_locator",
+        "notice": notice + " Removing this topic keeps the same query and any other filters.",
         "suggestions": suggestions,
     }
 
@@ -175,7 +188,10 @@ def search_recovery(args, snapshot, *, empty, available_sections, rejected=False
     if empty and filters and not rejected:
         suggestions.append({"kind": "retry_without_filters", "label": "Retry the same query without filters",
                             "request": {"tool": "search", "arguments": {**base, "query": query}}})
+    selected_profile = profile_route(args.get("topic"))
     for route in dictionary["routes"]:
+        if selected_profile and route.get("topic") and route != selected_profile:
+            continue
         if route["section"] in available_sections:
             suggestions.append(_question_route(route, snapshot))
     emitted_queries = set()
@@ -188,7 +204,7 @@ def search_recovery(args, snapshot, *, empty, available_sections, rejected=False
             suggestions.append({"kind": "english_query", "label": label + suggested,
                                 "query": suggested, "entry_id": entry["id"],
                                 "request": {"tool": "search", "arguments": {**base, "query": suggested}}})
-    if filters.get("topic") == "software-operations":
+    if selected_profile:
         context = profile_filter_context(args, snapshot, available_sections=available_sections, rejected=rejected)
         offered = [suggestion["request"] for suggestion in context["suggestions"]]
         suggestions = [suggestion for suggestion in suggestions if suggestion["request"] not in offered]

@@ -2,7 +2,7 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.4.0
+version: 0.5.0
 language: en
 updated: 2026-12-01
 author: Anna Lubenchenko
@@ -45,6 +45,8 @@ Use this guide to connect methods when their results serve one operating questio
 ## Choose an operating question
 
 For IT project, delivery and operations management, begin with the [Software Operations profile (OM.G09)](software-operations.md). It connects the software change and the running service to the specific receiving decision. Use the general routes below when the work calls for a broader operating question or the profile is unavailable.
+
+For a production planner deciding which order can enter a cell, or a plant manager choosing a buffer, lot size or delivery date, open [Manufacturing Operations (OM.G10)](manufacturing-operations.md). If the decision is whether stock can reach a production line or a carrier in time, start with [Plant Warehouse Operations (OM.G11)](plant-warehouse-operations.md). Follow the method that supplies the missing result.
 
 Begin with the result the user needs and the consequential fact that remains open. The routes below connect familiar situations to questions the library can answer. Several routes may contribute to one result; choose the missing contribution and reuse a sufficient current account. The [purpose guide G06](operations-management-purpose-and-architecture.md) explains the whole operating practice, while the [concept index G07](../concepts/operations-concepts-and-distinctions.md) resolves terms whose meaning changes the route.
 

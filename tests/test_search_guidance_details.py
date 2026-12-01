@@ -101,6 +101,22 @@ class SearchGuidanceHelperTests(unittest.TestCase):
         self.assertEqual(["retry_without_profile_filter"],
                          [row["kind"] for row in available_retry["suggestions"]])
 
+    def test_independently_omitted_domain_profile_never_offers_a_missing_guide(self):
+        for topic, other in (("manufacturing-operations", "OM.G11"), ("plant-warehouse-operations", "OM.G10")):
+            args = {"query": "noresult", "topic": topic, "kind": "guide"}
+            sections = {"OM.G04:operating-questions", other}
+            with self.subTest(topic=topic):
+                context = profile_filter_context(args, SNAPSHOT, available_sections=sections)
+                self.assertIn("unavailable in this snapshot", context["notice"])
+                self.assertEqual(["retry_without_profile_filter"], [row["kind"] for row in context["suggestions"]])
+                retry = context["suggestions"][0]["request"]["arguments"]
+                self.assertEqual(("noresult", "guide", SNAPSHOT),
+                                 (retry["query"], retry["kind"], retry["expected_snapshot"]))
+                self.assertNotIn("topic", retry)
+                recovery = search_recovery(args, SNAPSHOT, empty=True, available_sections=sections)
+                self.assertEqual(["OM.G04:operating-questions"],
+                                 [row["section"] for row in recovery["suggestions"] if row["kind"] == "question_route"])
+
     def test_new_vocabulary_has_conditional_boundaries_and_negative_matches(self):
         cases = {"MISSING TASK DESCRIPTION": "missing-task-description",
                  "task has no description": "missing-task-description",

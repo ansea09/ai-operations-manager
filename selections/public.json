@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "4b15aa6fbb8b3e2308676c9bb39ad7c824ba541c1cc8d80b450dafbae4433524"
+      "sha256": "692238ffbc83ecdfff20b2706aff3067354ea3a7002be885024c9f5de49cacef"
     }
   ],
   "publications": [
@@ -35,14 +35,14 @@
       "id": "AOM.Library",
       "language": "en",
       "title": "AI Operations Manager",
-      "version": "0.14.0"
+      "version": "0.15.0"
     }
   ],
   "scope": "authored_public_library_v1",
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.14.0-working-questions"
+      "revision": "aom-0.15.0-working-questions"
     }
   ],
   "unavailable_entries": [
@@ -394,7 +394,7 @@
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
     },
     {
-      "expected_body_sha256": "e76497d1546aca3686cb34704bef83f7b0288034462cde3dd4d983c9296b9180",
+      "expected_body_sha256": "7afb52b84ed81f4a2bad6924fc44e8b8087eb2f1d44e1699c80613d2f9571815",
       "metadata": {
         "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.\nA reader needs English software search entry points for a work request, build failure or QA handoff.",
         "author": "Anna Lubenchenko",
@@ -432,13 +432,13 @@
           "practice-capability",
           "service-portfolio"
         ],
-        "unit_version": "0.4.0",
+        "unit_version": "0.5.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
     },
     {
-      "expected_body_sha256": "06645e4adb54c5c3e96e9c41256e1e4d458c4f37ae5766248b389cf6fe064186",
+      "expected_body_sha256": "6a945e4fc584de5c6e28724446557d7ee33320291d6d2ccb19b740f792d62239",
       "metadata": {
         "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
         "author": "Anna Lubenchenko",
@@ -451,6 +451,16 @@
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
         "relations": [
+          {
+            "note": "Points a plant planning or production decision to its manufacturing profile.",
+            "relation_type": "explains",
+            "target": "OM.G10"
+          },
+          {
+            "note": "Points stock availability, line-side supply and dispatch decisions to the plant warehouse supplement.",
+            "relation_type": "explains",
+            "target": "OM.G11"
+          },
           {
             "note": "Explains how to retrieve and use conditional navigation guidance while preserving the original operating question.",
             "relation_type": "explains",
@@ -470,7 +480,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.8.0",
+        "unit_version": "0.9.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/using-ai-operations-manager.md"
@@ -563,7 +573,7 @@
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "4b15aa6fbb8b3e2308676c9bb39ad7c824ba541c1cc8d80b450dafbae4433524",
+      "expected_body_sha256": "692238ffbc83ecdfff20b2706aff3067354ea3a7002be885024c9f5de49cacef",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -594,7 +604,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.4.1",
+        "unit_version": "0.5.0",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"
@@ -657,6 +667,121 @@
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-operations.md"
+    },
+    {
+      "expected_body_sha256": "b74623bd98a9acbd69aea2583e06376485614a4c4badf28dcedff208b6818ae9",
+      "metadata": {
+        "applicability": "A production planner, supervisor or sales coordinator needs to release an order, recover lost good output or confirm a delivery.\nProduct families share components, qualified labour, equipment, transport or downstream acceptance windows.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "published",
+        "id": "OM.G10",
+        "intended_use": "Decide what quantity can enter a manufacturing operation or reach its recipient by the agreed deadline, given material, quality, resource and release conditions.",
+        "kind": "guide",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Checks the inputs, quality disposition and authority needed for the next manufacturing operation.",
+            "relation_type": "explains",
+            "target": "OM.P04"
+          },
+          {
+            "note": "Tests a proposed production constraint against ready work, starvation, blocking and competing uses.",
+            "relation_type": "explains",
+            "target": "OM.P03"
+          },
+          {
+            "note": "Builds a feasible use of shared equipment and people and an explicit release rule for the production boundary.",
+            "relation_type": "explains",
+            "target": "OM.P05"
+          },
+          {
+            "note": "Separates the feasible quantity and forecast from a delivery commitment agreed by the authorised parties.",
+            "relation_type": "explains",
+            "target": "OM.P06"
+          },
+          {
+            "note": "Uses warehouse issue, stock availability and receiving evidence when a manufacturing promise depends on a material handover.",
+            "relation_type": "explains",
+            "target": "OM.G11"
+          },
+          {
+            "note": "Tests an operating change against accepted good output, due orders and consequences for the other families.",
+            "relation_type": "explains",
+            "target": "OM.P10"
+          }
+        ],
+        "source_refs": [
+          "source:factory-physics-2008",
+          "source:Pound-Bell-Spearman-2014",
+          "source:Operations-Science-Applied-2026",
+          "source:Roser-Pull-2021"
+        ],
+        "title": "Manufacturing Operations",
+        "topics": [
+          "manufacturing-operations"
+        ],
+        "unit_version": "0.1.0",
+        "validation_refs": []
+      },
+      "path": "corpus/en/overview/manufacturing-operations.md"
+    },
+    {
+      "expected_body_sha256": "e3b3d4e566e11211fec864774ac634f841adce6ca75f94536872c12fc5f874b1",
+      "metadata": {
+        "applicability": "A plant holds raw materials, components, work between operations or finished goods for a named recipient.\nStock records, reservations, physical access or a cutoff affect whether a production line or customer order can be supplied.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "published",
+        "id": "OM.G11",
+        "intended_use": "Help a warehouse lead or planner determine how much usable stock an order can claim and whether the warehouse can hand it over where and when promised.",
+        "kind": "guide",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Extends production decisions from the plant stock point to confirmed line-side, carrier or customer handover.",
+            "relation_type": "explains",
+            "target": "OM.G10"
+          },
+          {
+            "note": "Defines physical stock, location accuracy and the events and populations that support a service measure.",
+            "relation_type": "explains",
+            "target": "OM.P02"
+          },
+          {
+            "note": "Tests the actual resource windows for replenishing a pick face and meeting competing handover commitments.",
+            "relation_type": "explains",
+            "target": "OM.P05"
+          },
+          {
+            "note": "Relates a feasible warehouse schedule and an agreed receiving event to a delivery promise.",
+            "relation_type": "explains",
+            "target": "OM.P06"
+          },
+          {
+            "note": "Distinguishes stock issue, physical transfer and the receiving party's acceptance.",
+            "relation_type": "explains",
+            "target": "OM.P12"
+          }
+        ],
+        "source_refs": [
+          "source:factory-physics-2008",
+          "source:Pound-Bell-Spearman-2014",
+          "source:Operations-Science-Applied-2026",
+          "source:Warehouse-Distribution-Science-2019"
+        ],
+        "title": "Plant Warehouse Operations",
+        "topics": [
+          "plant-warehouse-operations"
+        ],
+        "unit_version": "0.1.0",
+        "validation_refs": []
+      },
+      "path": "corpus/en/overview/plant-warehouse-operations.md"
     },
     {
       "expected_body_sha256": "a4b0aae139fb47b219f7ada16d5951f5a40e56c39622066a48e0b9275d1390e1",
