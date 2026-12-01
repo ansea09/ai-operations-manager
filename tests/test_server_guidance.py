@@ -60,7 +60,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_publication_labels_and_application_status(self):
         async with self.session() as (client, init):
             self.assertNotRegex(init.instructions.lower(), r"\b(?:draft|preview)\b")
-            self.assertEqual('0.12.1', init.serverInfo.version)
+            self.assertEqual('0.13.0', init.serverInfo.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
             self.assertEqual({'available_units': 38, 'required_units': 46}, status['completeness'])
@@ -69,7 +69,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('Application of methods to operational tasks.', status['validation']['scope'])
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
             self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
-                              'version': '0.12.1', 'language': 'en'}], pubs)
+                              'version': '0.13.0', 'language': 'en'}], pubs)
             tools = await client.list_tools()
             for tool in tools.tools:
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
@@ -83,6 +83,28 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 self.assertTrue(result['complete'])
                 self.assertIn('editorial_status: published', result['text'])
                 self.assertNotRegex(result['text'].lower(), r"\b(?:draft|preview)\b")
+
+    async def test_optional_fpf_routes_are_readable_from_a_standalone_client(self):
+        async with self.session() as (client, _):
+            args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}
+            route = 'OM.G05:when-to-use-fpf-tools'
+            sources = 'OM.G08:AOM-FPF-METHOD-ROUTES-2026-12-01'
+
+            async def read(section):
+                result = self.data(await client.call_tool('read_section', {**args, 'section': section}))
+                self.assertEqual('ok', result['status'])
+                self.assertTrue(result['data']['complete'])
+                return result['data']['text']
+
+            instructions = await read(route)
+            bibliography = await read(sources)
+            for method in ('OPS.3', 'SIE.4', 'MA.2', 'OPS.16'):
+                with self.subTest(method=method):
+                    self.assertIn(method, instructions)
+                    self.assertIn('https://fpf.tools/' + method, bibliography)
+            for guide in ('OM.G04', 'OM.G09'):
+                self.assertIn('#' + route + ')', await read(guide))
+            self.assertEqual(7, len((await client.list_tools()).tools))
 
     async def test_tool_route_when_initialize_instructions_are_ignored(self):
         async with self.session() as (client,_):

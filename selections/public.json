@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "2624f766e11e601cf16a5a5e4c38a738812607416d470618ef2c293a55afaf90"
+      "sha256": "7ba197040b1b2384ebb1708c004be472a38ed218022c7974038c1103b4591895"
     }
   ],
   "publications": [
@@ -35,14 +35,14 @@
       "id": "AOM.Library",
       "language": "en",
       "title": "AI Operations Manager",
-      "version": "0.12.1"
+      "version": "0.13.0"
     }
   ],
   "scope": "authored_public_library_v1",
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.12.1-work-item-decisions"
+      "revision": "aom-0.13.0-optional-fpf"
     }
   ],
   "unavailable_entries": [
@@ -394,7 +394,7 @@
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
     },
     {
-      "expected_body_sha256": "a96bfac3b0dbea1d22f032dbc86f963ca660988c01a228ac55a7e1178e39a2b4",
+      "expected_body_sha256": "1fa596d1477b3e7a3d7211e302facda6bffad4f603da71c7256e9bb510d0cc59",
       "metadata": {
         "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.\nA reader needs English software search entry points for a work request, build failure or QA handoff.",
         "author": "Anna Lubenchenko",
@@ -432,13 +432,13 @@
           "practice-capability",
           "service-portfolio"
         ],
-        "unit_version": "0.3.1",
+        "unit_version": "0.3.2",
         "validation_refs": []
       },
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
     },
     {
-      "expected_body_sha256": "16205b0bbd7ba1be44f103f4e16adc19969d511e217e8fdd4e867a536da4b8f4",
+      "expected_body_sha256": "455180cc7d11ccb5db3773ab9be746955080e0acedc52b719c45ff9335012eca",
       "metadata": {
         "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
         "author": "Anna Lubenchenko",
@@ -463,13 +463,14 @@
           }
         ],
         "source_refs": [
-          "https://github.com/ansea09/ai-operations-manager/blob/2bbbd804a4d722656b0a5149eb6681248c3e9989/skills/operations-manager/SKILL.md"
+          "https://github.com/ansea09/ai-operations-manager/blob/2bbbd804a4d722656b0a5149eb6681248c3e9989/skills/operations-manager/SKILL.md",
+          "source:AOM-FPF-METHOD-ROUTES-2026-12-01"
         ],
         "title": "Using AI Operations Manager",
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.6.0",
+        "unit_version": "0.7.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/using-ai-operations-manager.md"
@@ -562,7 +563,7 @@
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "2624f766e11e601cf16a5a5e4c38a738812607416d470618ef2c293a55afaf90",
+      "expected_body_sha256": "7ba197040b1b2384ebb1708c004be472a38ed218022c7974038c1103b4591895",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -593,13 +594,13 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.3.1",
+        "unit_version": "0.4.0",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"
     },
     {
-      "expected_body_sha256": "5af59e4a2ada810be5dca17de1c27d1c90b1ced846dc3feccca3703450edaa24",
+      "expected_body_sha256": "75c79bace7f56f303ad5d56fcebce735fb03919a54b98fa38c8077f49b35e936",
       "metadata": {
         "applicability": "A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.\nThe case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.",
         "author": "Anna Lubenchenko",
@@ -652,7 +653,7 @@
           "software-operations",
           "library-use"
         ],
-        "unit_version": "0.3.1",
+        "unit_version": "0.3.2",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-operations.md"

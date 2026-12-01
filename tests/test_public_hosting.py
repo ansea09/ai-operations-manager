@@ -130,6 +130,10 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn('ai-operations-manager-e6nn.onrender.com/healthz', connection.text)
             self.assertNotRegex((home.text + connection.text).lower(), r'\b(?:draft|preview)\b')
             self.assertIn('/skills/operations-manager/SKILL.md', connection.text)
+            companion = connection.text.split('<h2 id="fpf-tools">', 1)[1].split('</p>', 1)[0]
+            self.assertIn('works on its own', companion)
+            self.assertIn('href="https://fpf.tools/connect"', companion)
+            self.assertNotIn('fpf.tools', connection.text.split('<pre>', 1)[1].split('</pre>', 1)[0])
             self.assertIn('https://github.com/ansea09/ai-operations-manager/blob/main/corpus/en/overview/compose-patterns-through-receiving-results.md', connection.text)
             self.assertNotIn('href="/unit/OM.G04', connection.text)
             self.assertEqual({'ready':True}, (await web.get('/healthz')).json())
@@ -171,7 +175,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                         async with streamable_http_client(origin+'/mcp', http_client=http) as (read, write, _):
                             async with ClientSession(read, write) as client:
                                 initialized = await client.initialize()
-                                self.assertEqual('0.12.1', initialized.serverInfo.version)
+                                self.assertEqual('0.13.0', initialized.serverInfo.version)
                                 status = (await client.call_tool('get_corpus_status', {})).structuredContent
                                 self.assertEqual('ok', status['status']); self.assertEqual(self.public, status['snapshot'])
                                 result = (await client.call_tool('read_pattern', {'pattern_id': 'OM.P12', 'expected_snapshot': self.public})).structuredContent

@@ -605,6 +605,12 @@ def create_app(store, *, public=None):
             '<p>Optional English client skill: <a href="https://github.com/ansea09/ai-operations-manager/blob/main/skills/operations-manager/SKILL.md">Operations Manager</a>. '
             'The optional skill points to the same server guide. Server updates do not replace installed skill files; refresh the client connection if tool descriptions are cached. '
             'For operating-question routes, read the <a href="https://github.com/ansea09/ai-operations-manager/blob/main/corpus/en/overview/compose-patterns-through-receiving-results.md">published G04 guide</a>; a local subset may not include it.</p>'
+            '<h2 id="fpf-tools">Using FPF Tools alongside AOM</h2>'
+            '<p>AI Operations Manager works on its own. If you regularly need your assistant to compare '
+            'a method with its source or apply a method from another discipline, you can '
+            '<a href="https://fpf.tools/connect">connect FPF Tools</a> to the same assistant. '
+            'If both are already available in this chat, your assistant can use them together. '
+            'For a single source check, you can also open the cited method directly.</p>'
             '<p>The server uses no model API key. Your client model and this hosting service have separate costs.</p>'
             '<details><summary>Explicit MCP endpoint</summary><pre>' + escape(origin) + '/mcp</pre></details>',
             result['snapshot'])

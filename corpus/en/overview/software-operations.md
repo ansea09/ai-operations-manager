@@ -2,7 +2,7 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.3.1
+version: 0.3.2
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -64,6 +64,8 @@ When a team asks how small its tickets should be, find the next decision the cur
 When the recipient asks for a number such as “releases delivered”, use [P02, Qualify the Evidence](../patterns/OM.P02-qualify-the-evidence.md). Read the full method and use it to name the subject, counted event, audience, interval and evidence for the number going into the report. If the audience or completion rule is undecided, show how the answer changes with the rule and give the report owner the decision to settle. For example, an installation log can establish a successful run while an access check is still needed to count that site as served.
 
 For a progress report, say what travels through the chosen boundary and which entry and exit events count. Track a work item through coordination, an identified package through checks, and a usable release through availability to its audience. One release item may cover two candidate packages and three test runs. An audience availability claim requires its own observation. Read [flow units](../concepts/operations-concepts-and-distinctions.md#OM.G07:flow-unit-work-item-and-work-product) and [release candidates](../concepts/operations-concepts-and-distinctions.md#OM.G07:software-configuration-and-release-candidate) for identity and evidence. After a split, use the [forecasting and counting guidance](../concepts/classify-work-for-a-decision.md#OM.G02:forecast-and-count-after-decomposition) before carrying a historical service level expectation into the new population.
+
+A report about one release can often be settled from its scope, package and audience records. If several teams will reuse a common delivery measure, establish when each team's event qualifies for that measure. A supplier's `Done` and a customer's `Accepted` may represent different events for the same delivery. Follow the [cross-system mapping route](using-ai-operations-manager.md#OM.G05:when-to-use-fpf-tools) when the report owner needs a reusable rule. For a missing confirmation on this release, ask for the relevant receiving record.
 
 <a id="OM.G09:check-action-and-agreement"></a>
 ## What can start, and what has been agreed?

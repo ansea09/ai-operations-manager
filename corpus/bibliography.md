@@ -2,7 +2,7 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.3.1
+version: 0.4.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -209,6 +209,20 @@ Most units use the [Operations Management Principles Framework](https://github.c
 P11/P12 retain their separately pinned OPS.15.1 edition at `6888fbeafda36109c23755ae3bf8869c82d9cfc0`. P13/P14 retain their separately pinned pattern-use reasoning source at `d325a051ac7b2bb37cd870f90b4ed8b2d0426e58`. Their `source_refs` provide the relevant line ranges. These historical references identify the authoring basis, rather than a claim that it is the latest version.
 
 **Changes made in AOM:** the units turn selected source distinctions into English operating instructions, explanations, decision aids, receiving-result contracts and constructed examples. They add software/service conditions, counterexamples and explicit evidence limits. The attribution covers the selected contributions and adaptations. The original methods and their dependencies remain with the cited sources. No endorsement by the FPF author is implied.
+
+<a id="OM.G08:AOM-FPF-METHOD-ROUTES-2026-12-01"></a>
+### Editions and links for optional FPF methods
+
+The [AOM usage guide](en/overview/using-ai-operations-manager.md#OM.G05:when-to-use-fpf-tools) routes four questions to publications by Anatoly Levenchuk in the FPF Library. The questions, examples and recommendations in that guide are AOM adaptations. The four source passages listed below were consulted for these routes at FPF snapshot `20261126T210836Z-2911a9cddef818df`, source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`. The original FPF texts carry [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Source licensing notice](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/LICENSING.md).
+
+| Question | Edition consulted for the G05 route | Current FPF method |
+| --- | --- | --- |
+| What subject or event is a record being used to represent? | [Pinned OPS.3 passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L1198-L1383) | [OPS.3 in FPF Tools](https://fpf.tools/OPS.3) |
+| What correspondence can two sources support for this use? | [Pinned SIE.4 passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Engineering%20DPF%20Suite/SEMANTIC-INTEGRATION-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L848-L995) | [SIE.4 in FPF Tools](https://fpf.tools/SIE.4) |
+| How does the use of capacity relate to its cost? | [Pinned MA.2 passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/MANAGEMENT-ACCOUNTING-PRINCIPLES-FRAMEWORK.md?plain=1#L483-L598) | [MA.2 in FPF Tools](https://fpf.tools/MA.2) |
+| What grounds a decision to retain or change a way of operating? | [Pinned OPS.16 passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5277-L5566) | [OPS.16 in FPF Tools](https://fpf.tools/OPS.16) |
+
+To audit an existing AOM claim, follow the specific unit's source reference. For example, G02/G07 identify the [edition used for work units](#OM.G08:FPF-OPS-WORK-UNITS-9d38fbf), while P10 identifies an [earlier edition for practice-change trials](#OM.G08:FPF-OPS16-423f9d3). To apply a companion method today, use the current-method link and record the edition returned for that reading. A newer edition can be compared with the earlier one when the conclusion depends on a change.
 
 <a id="OM.G08:FPF-OPS-WORK-UNITS-9d38fbf"></a>
 ### OPS — work units, products and flow subjects
