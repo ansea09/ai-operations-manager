@@ -46,9 +46,16 @@ def _matching_entries(query, dictionary):
     return found
 
 
+@lru_cache(maxsize=1)
+def _question_word_forms():
+    return {variant: base for base, variants in _dictionary()[0]["word_forms"].items()
+            for variant in variants}
+
+
 def _word_sequence(value):
     # Boundary spaces make a contiguous phrase exact, including at either end.
-    return " " + " ".join(_words(value)) + " "
+    forms = _question_word_forms()
+    return " " + " ".join(forms.get(word, word) for word in _words(value)) + " "
 
 
 @lru_cache(maxsize=1)

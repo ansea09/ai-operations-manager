@@ -3,13 +3,57 @@
   "dictionary_version": "1.2.0",
   "definition": "An entry term is a reader's wording that can lead to an authored operating question. It is a discovery aid, not a synonym assertion, diagnosis, or instruction to apply a method.",
   "maintenance_rule": "An editor adds or changes an entry only with an observed wording problem, an available authored source section, an ordinary example, a boundary example, and a regression check. Keep the list small; review terminology with changes to its source sections. Do not add private case text.",
-  "matching_rule": "Match complete case-insensitive word sequences in the original query. Show at most two matching entries and two short English queries per entry. A working question matches an explicit phrase or at least one phrase from each group of a clue rule. Exclusions apply to the whole question. Never change the submitted query automatically.",
+  "matching_rule": "Match complete case-insensitive word sequences in the original query. Show at most two matching entries and two short English queries per entry. Working questions use the listed English word forms. A question matches an explicit phrase or one clue from each group in a rule, in any order. A single ambiguous symptom is insufficient. Exclusions apply to the whole question. Never change the submitted query automatically.",
   "empty_result_rule": "Zero literal matches describe this query and its filters in this edition. They establish neither the absence of a useful method nor a cause of the operating problem. Offer explicit recovery choices; the reader decides whether a route or term fits.",
   "default_entry_ids": ["work-request", "handover"],
   "routes": [
     {"section": "OM.G04:operating-questions", "label": "Browse operating questions"},
     {"section": "OM.G09:choose-the-method", "label": "Choose a method for software operations"}
   ],
+  "word_forms": {
+    "ask": ["asks", "asked", "asking"],
+    "block": ["blocked", "blocking"],
+    "change": ["changed", "changing", "changes"],
+    "clarify": ["clarifying", "clarified", "clarification"],
+    "commit": ["commits", "committed", "committing", "commitment", "commitments"],
+    "confirm": ["confirmed", "confirming", "confirmation"],
+    "count": ["counts", "counting", "counted"],
+    "date": ["dates"],
+    "deadline": ["deadlines"],
+    "deliver": ["delivers", "delivering", "delivered"],
+    "delivery": ["deliveries"],
+    "estimate": ["estimates", "estimated", "estimating"],
+    "expect": ["expected", "expects", "expecting"],
+    "forecast": ["forecasts", "forecasting"],
+    "handoff": ["handoffs", "handover", "handovers"],
+    "hour": ["hours"],
+    "log": ["logs", "logged", "logging"],
+    "maintain": ["maintains", "maintained", "maintaining", "maintenance"],
+    "miss": ["missed", "missing", "misses"],
+    "own": ["owns", "owned", "owning"],
+    "pick": ["picked", "picks", "picking"],
+    "promise": ["promises", "promised", "promising"],
+    "queue": ["queues", "queued"],
+    "receive": ["received", "receives", "receiving", "receipt"],
+    "record": ["records", "recorded", "recording"],
+    "release": ["releases", "released", "releasing"],
+    "request": ["requests", "requested", "requesting"],
+    "review": ["reviews", "reviewed", "reviewing"],
+    "schedule": ["schedules", "scheduled", "scheduling"],
+    "send": ["sent", "sends", "sending"],
+    "ship": ["ships", "shipped", "shipping", "shipment"],
+    "sign": ["signs", "signed", "signing"],
+    "slip": ["slipped", "slipping", "slips"],
+    "solve": ["solves", "solved", "solving"],
+    "spend": ["spends", "spent", "spending"],
+    "submit": ["submits", "submitted", "submitting"],
+    "ticket": ["tickets"],
+    "timesheet": ["timesheets"],
+    "tool": ["tools"],
+    "track": ["tracks", "tracked", "tracking"],
+    "use": ["uses", "used", "using"],
+    "wait": ["waiting", "waited", "waits"]
+  },
   "working_questions": [
     {
       "section": "OM.G04:delivery-promise",
@@ -18,6 +62,10 @@
       "phrases": ["promised date", "promise date", "delivery promise", "delivery commitment", "commitment date", "promised deadline", "promised delivery", "revised delivery date", "meet the deadline", "make the deadline", "hit the deadline", "stick to the deadline", "deadline at risk", "due date at risk"],
       "exclude": ["javascript promise", "promise all", "date format", "date parsing", "date picker"],
       "clues": [
+        [["date", "deadline", "timeframe", "timeline", "schedule", "on time", "this month", "this quarter", "end of month", "end of quarter"], ["commit", "promise", "can we meet", "can we make", "still make", "can we stick", "still realistic", "still achievable", "still feasible", "at risk", "push back", "slip", "give the customer", "tell the customer", "tell the client", "tell sales"]],
+        [["estimate", "forecast", "timeline", "target date", "delivery date", "release date", "ship date", "delivery window"], ["still", "revisit", "revise", "reassess", "update", "hold", "change", "slip", "feasible", "reliable", "realistic", "believe", "trust", "confidence", "stand by"]],
+        [["client", "customer", "sales", "stakeholder"], ["when", "what date", "which date", "by then", "by the", "this date", "that date", "a date", "the date", "deadline"], ["deliver", "ship", "ready", "finish", "launch", "tell", "confirm", "agree", "commit"]],
+        [["release", "delivery", "launch", "ship", "ready"], ["still on track", "still possible", "run late", "running late", "on schedule", "meet our target", "meet our original", "make our original", "push back", "slip"]],
         [["promise", "promised", "commit", "committed", "deliver", "ship", "release", "finish", "launch", "complete", "ready"], ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "next week", "this week", "on time", "in time", "on schedule", "in time for", "by tomorrow", "end of the month", "by the deadline"]],
         [["estimate", "forecast", "commit", "promise", "promising", "meet", "hit", "make", "honor", "honour", "keep", "miss"], ["delivery date", "due date", "target date", "release date", "deadline"]],
         [["when can we", "when will we", "when could we", "what date can we", "what date should we", "what date can i"], ["deliver", "ship", "promise", "commit", "finish", "release"]]
@@ -34,6 +82,9 @@
       "phrases": ["untracked work", "unrecorded work", "unplanned tooling work", "invisible work", "untracked hours", "unaccounted hours", "unlogged work", "unlogged hours", "missing effort", "untracked effort", "off the books work", "work nobody tracks"],
       "exclude": [],
       "clues": [
+        [["work", "hours", "effort", "workload", "labor", "labour", "capacity", "time", "upkeep", "maintenance"], ["unlogged", "unrecorded", "untracked", "uncounted", "unreported", "invisible", "off the books", "nobody log", "nobody record", "nobody track", "not log", "not record", "not track", "never record", "never log", "never track", "doesn t show", "does not show", "not on our board", "off the board", "outside the board", "missing from", "absent from", "not captured", "goes unnoticed"]],
+        [["tool", "tooling", "pipeline", "build setup", "build system", "test environment", "infrastructure", "maintenance", "upkeep", "interruptions", "support requests"], ["time", "effort", "hours", "capacity", "bandwidth", "workload", "a week", "our week"], ["spend", "take up", "take away", "eat into", "goes into", "go into", "how much", "how many", "account", "cost", "record", "track", "disappear", "disappearing", "vanish", "vanishing", "behind the scenes", "keep", "maintain"]],
+        [["board", "timesheet", "sprint report", "workload report", "work log"], ["invisible", "incomplete", "leaves out", "missing", "understate", "understates", "capture", "reflect", "omits", "doesn t show", "does not show"], ["support", "tool", "tooling", "maintenance", "upkeep", "engineering", "interruptions", "effort", "time", "work"]],
         [["developer", "developers", "engineering", "engineer", "engineers", "team", "staff"], ["time go", "time going", "time went", "hours go", "hours going", "hours went", "lost hours", "unaccounted time"]],
         [["tools", "tooling", "pipeline", "build system", "build scripts", "internal tools", "test harness", "build infrastructure"], ["time spent", "spending time", "spent time", "how much time", "time fixing", "time repairing", "hours", "effort", "work missing", "capacity", "time goes", "time on", "time maintaining", "time improving"]],
         [["tooling", "internal tools", "build system", "pipeline maintenance", "test harness"], ["trade off", "tradeoff", "invest", "investment", "afford", "budget", "allocate"]]
@@ -50,6 +101,9 @@
       "phrases": ["unclear brief", "vague brief", "ambiguous brief", "unclear task", "vague request", "poorly defined task", "unclear requirements", "unclear purpose", "request grounding", "request without context", "ticket without context", "what problem are we solving", "what problem are we trying to solve", "what are we trying to solve", "what is the user problem", "what problem does this solve", "request supposed to solve", "no task description", "empty task description", "task without description", "task has no description", "ticket without description"],
       "exclude": ["http request", "network request", "curl request"],
       "clues": [
+        [["brief", "request", "ticket", "task", "requirement", "requirements", "specification", "proposal", "backlog item", "user story", "feature"], ["vague", "ambiguous", "unclear", "underspecified", "ill defined", "poorly defined", "thin on detail", "too little detail", "lacks context", "has no context", "is it clear", "why is this needed", "what is missing", "what is it supposed to", "why do they want", "only says", "clarify"]],
+        [["ask", "request", "ticket", "proposal", "feature", "sponsor", "stakeholder", "brief", "business case"], ["solve", "fix", "address", "improve", "achieve", "benefit", "use", "outcome", "purpose", "problem", "need"], ["why", "what for", "what problem", "which problem", "who will", "who would", "who is", "who needs", "trying to", "supposed to", "unclear", "nobody knows", "not sure", "we don t know", "no one knows", "don t understand", "do we know"]],
+        [["who", "which team", "which person"], ["use the result", "needs the result", "use the output", "benefit from", "use this feature", "use this report"], ["request", "ticket", "proposed", "proposal", "ask", "supposed", "actually"]],
         [["request", "ticket", "task", "brief", "change", "requirement", "feature"], ["what problem", "which problem", "why are we", "why do we need", "who needs", "who will use", "who would use", "what is it for", "what is this for", "what outcome", "what is the point", "what is the purpose", "what purpose", "expected outcome", "expected result", "intended outcome", "what should it achieve", "unclear why", "unclear what", "only a title", "only has a title"]]
       ],
       "choices": [
@@ -64,6 +118,8 @@
       "phrases": ["waiting for approval", "awaiting approval", "wait for approval", "waiting on approval", "stuck in approvals", "stuck in approval", "awaiting sign off", "waiting for sign off", "pending sign off", "pending approval", "waiting for signoff", "approval queue", "approval backlog", "next owner", "who owns the next step", "who owns this now", "handoff", "hand off", "handover", "hand over"],
       "exclude": [],
       "clues": [
+        [["send", "submit", "handed over", "pass on", "pass it on", "signoff", "sign off", "approval", "review queue", "waiting on review"], ["who has", "who should", "who will", "who own", "whose", "next step", "next action", "pick it up", "pick this up", "acknowledge", "confirm receive", "accepted it", "got it", "take responsibility", "take ownership", "follow up", "waiting", "stuck", "no response", "no reply", "no word"]],
+        [["wait", "pending", "stuck", "blocked", "stalled", "sitting", "aging"], ["approval", "sign off", "signoff", "review queue", "reviewer", "awaiting review", "for review", "for a review"]],
         [["sent", "submitted", "forwarded", "passed", "handed", "queued"], ["who is responsible", "who owns", "whose turn", "who takes", "who picks", "next owner", "no confirmation", "no acknowledgement", "no acknowledgment"]],
         [["approval", "signoff", "sign off", "reviewer", "review queue", "qa queue"], ["still waiting", "still pending", "held up", "stalled", "taking so long", "next action", "who owns", "who is responsible", "what happens next"]]
       ],
