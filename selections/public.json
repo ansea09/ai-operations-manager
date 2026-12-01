@@ -438,7 +438,7 @@
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
     },
     {
-      "expected_body_sha256": "ac3c6bd8cee16acd83439274ef6d253dde916179911699af17728b4f788d5df2",
+      "expected_body_sha256": "4b31e5d938f512b6aa77dc551c378fc7b05a43754a1c2e21fd051adaf9bfba25",
       "metadata": {
         "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
         "author": "Anna Lubenchenko",
@@ -1644,7 +1644,7 @@
       "path": "corpus/en/patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md"
     },
     {
-      "expected_body_sha256": "49da2d0a8a29feb3d09d57903ba7522944a8502a2204e344dbca6dacd5da9575",
+      "expected_body_sha256": "089d3b605736eee95866053b6a60c1cff439e9204d1728e7b9155d4a05d2047a",
       "metadata": {
         "applicability": "A request's purpose, evidence, intended change or consequential unknowns are unclear or contested.\nThe practitioner needs to distinguish a sound inquiry from a premature implementation request.",
         "author": "Anna Lubenchenko",

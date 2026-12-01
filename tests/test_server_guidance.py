@@ -56,6 +56,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             response = await client.call_tool('read_section', self.args()); data = self.data(response)['data']
             self.assertIn('Write the known values in the product itself', data['text'])
             self.assertIn('the smallest check that can settle it', data['text'])
+            self.assertIn('start the inquiry record in this answer', data['text'])
             self.assertEqual(1,len(response.content))
             self.assertTrue(data['complete']); self.assertIsNone(data['next_offset'])
             self.assertEqual((self.source/'corpus/en/overview/using-ai-operations-manager.md').read_bytes(),data['text'].encode())

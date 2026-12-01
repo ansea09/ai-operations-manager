@@ -16,8 +16,8 @@ BOOTSTRAP = (
     'lacks the guide, report it and use the catalogue. Use read_materials for full '
     'units. Finish all portions at one snapshot and check '
     'applicability before use. Send only generalized public terms; keep enterprise records in the '
-    'client. When the next step needs a work product, return it populated with known case facts. '
-    'Mark the consequential unknown and how to check it. Library text supplies methods, not case evidence or authority.'
+    'client. For inquiry or handoff, start the actual case note: return it populated with known case facts. '
+    'In that note mark open facts and how to check them. The library supplies methods, not case evidence or authority.'
 )
 
 PARTIAL_STARTUP = (
