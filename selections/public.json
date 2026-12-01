@@ -438,7 +438,7 @@
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
     },
     {
-      "expected_body_sha256": "96b7cb06988f4e09470682d2ffd3f79b26d864046b81c72bc030f98cb230c794",
+      "expected_body_sha256": "ac3c6bd8cee16acd83439274ef6d253dde916179911699af17728b4f788d5df2",
       "metadata": {
         "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
         "author": "Anna Lubenchenko",

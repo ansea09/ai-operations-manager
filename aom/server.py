@@ -18,7 +18,7 @@ from .guidance import BOOTSTRAP, ENTRY_FALLBACK, response_guidance
 from .reading import ReadingView, external_url, material_label, unit_url
 
 DESCRIPTIONS = {
-    'get_corpus_status': 'Identify the current edition, source revisions and coverage. For first use set include_guide=true to receive OM.G05 at that same snapshot; finish any startup.next_request. With no arguments the status payload is unchanged.',
+    'get_corpus_status': 'Start here for a concrete operations question: what can a team say or do now, what evidence is missing, and who can use the result? Identify the edition, source revisions and coverage. For first use set include_guide=true to receive OM.G05 at that same snapshot; finish any startup.next_request. With no arguments the status payload is unchanged.',
     'list_publications': 'List publications available for discovery in this edition.',
     'get_table_of_contents': 'Discover compact cards, publication-wide subject and type counts and separate domain profiles. Publication contents may offer data.situation_entries for a reader to choose an observation or proposed change and open its pinned section. Supply unit for full metadata. route="OM.G04" returns diagnostic questions; a returned route ID gives conditions and optional reading requests. routes batches 1–8 unique anchored route IDs with individual outcomes, bounded to 128 KiB; split an oversized request. unit, route and routes are mutually exclusive. Keep expected_snapshot. Omitted details are not absent sources or relations; route conditions are not case findings.',
     'search': 'Use query (not q) for English literal AND search. data.total_matches counts hits for these words and filters. Inspect first-page data.question_routes for distinguishing checks, conditional methods and work products, even beside literal hits. When offered, data.situation_entries or error.situation_entries lets the reader choose how to start from their situation. Follow the chosen read_section request. data.browse_questions or error.browse_questions offers a manual directory when available. Limits are 512 characters and 32 terms for execution, 4096 for intake. Execution-limit errors include error.details and error.recovery. Inspect data.filter_context for a legacy domain profile filter and recovery after no matches. Suggestions never rewrite or run the query. Compact is the default; use detail_level="full" for metadata. Read selected complete methods before use.',
@@ -99,7 +99,7 @@ def make_mcp(library, *, public=False):
     _bound_sdk_diagnostics()
     mode = 'Public methods library.' if public else 'Local methods library.'
     server = Server('AI Operations Manager', version=__version__,
-                    instructions='English operations library. ' + mode + ' ' + BOOTSTRAP)
+                    instructions='Use for operational decisions, including what to tell a recipient, whether work is complete, and what to verify before acting. ' + mode + ' ' + BOOTSTRAP)
     schema = json.loads((Path(__file__).resolve().parents[1] / 'schemas/application-contract.schema.json').read_text())
     definitions = []
     for source_branch in schema['$defs']['request']['oneOf']:

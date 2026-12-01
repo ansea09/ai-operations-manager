@@ -117,10 +117,10 @@
       "sha256": "4805722ac70d76b903c67646ce593c5732f4cbf4c7fd31cc8c7126332fa4c58a"
     },
     {
-      "bytes": 5970,
+      "bytes": 5967,
       "license": "MIT",
       "path": "aom/guidance.py",
-      "sha256": "44ba0d25f46222ff4d8b43b47944976987da3acccdccc5d9782eb4ea7bcc5328"
+      "sha256": "a50c0aa389d81cfde2e73da4d663da709da59b28ec754cf3789de0494ad0b08f"
     },
     {
       "bytes": 8499,
@@ -171,10 +171,10 @@
       "sha256": "5e0fc146f50cd0bc5c9e856a69aa3b18411cb4ce6746810e1563432a40e17c4c"
     },
     {
-      "bytes": 62806,
+      "bytes": 63029,
       "license": "MIT",
       "path": "aom/server.py",
-      "sha256": "bc06300ebb6967146e698974508591ece9d01050614f380cd3f67b40a8ca3c4b"
+      "sha256": "b502c67898cb41e62fedc049d8f400778262c960aa6e526ed616eaef38c58795"
     },
     {
       "bytes": 21676,
@@ -339,10 +339,10 @@
       "sha256": "4d154921108f7baf8e4ee7f4a9b8334bf45cb1967d7794ca230e20b42d381cf1"
     },
     {
-      "bytes": 35255,
+      "bytes": 35569,
       "license": "CC-BY-4.0",
       "path": "corpus/en/overview/using-ai-operations-manager.md",
-      "sha256": "96b7cb06988f4e09470682d2ffd3f79b26d864046b81c72bc030f98cb230c794"
+      "sha256": "ac3c6bd8cee16acd83439274ef6d253dde916179911699af17728b4f788d5df2"
     },
     {
       "bytes": 18609,
@@ -696,7 +696,7 @@
       "bytes": 114593,
       "license": "MIT",
       "path": "selections/public.json",
-      "sha256": "7547c2c34b645303aa1cc51e9423e7b8f0ad508cccb11137ad6f99e5206df474"
+      "sha256": "1ec5c17c1ca437f78e0209f9458f9be62d3e31f7ecc818b1ad4e84ba439398a4"
     },
     {
       "bytes": 1719,
@@ -885,5 +885,5 @@
       "sha256": "dda9f46c1f9130c5e8bfdcddedb0779f8ba3e743cb999f5a67a2d3692fe7fed8"
     }
   ],
-  "content_id": "36b9c8b6677939db2d764edef59898d5f29f0ffd4b261c8cc6e7e1a807b44a50"
+  "content_id": "5a402a68e637654082d7b16d7d59b6ed8cba04c7074297b2d302ac85ab154bc3"
 }
