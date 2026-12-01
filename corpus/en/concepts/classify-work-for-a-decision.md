@@ -2,7 +2,7 @@
 id: OM.G02
 kind: guide
 title: Classify Work for a Decision
-version: 0.3.0
+version: 0.3.1
 language: en
 updated: 2026-12-01
 author: Anna Lubenchenko
@@ -90,7 +90,7 @@ In Jira Cloud the Releases feature manages Version records. An issue can name se
 | One work item to coordinate a release | The work of preparing and releasing a particular version for a named audience, its scope, responsibility, continuation rule and completion condition | Link the work that contributes to this result. The native Version record can represent the work item if the team adopts that convention and maintains the agreed information there or through links. |
 | A local work-item type called **Release** | The criterion for classifying release work items, such as the items for preparing versions 8 and 9 | Apply the type to those units. A Story, Bug or Task associated with either version retains its own type. |
 
-For example, one capability can arrive in several releases, and one release can carry changes for several initiatives. Use explicit links for contributions, dependencies and commitments. A version query identifies associated issues. Reconcile mirrored records before counting distinct work items. Class membership alone leaves open whether each linked item is part of the release scope or a dependency. A manifest supplies component versions. A package and evidence from its checks and availability support the release decision. An issue linked to two versions contributes one item to the combined population and incurs its actual work cost once. [Flow units](operations-concepts-and-distinctions.md#OM.G07:flow-unit-work-item-and-work-product) and [release candidates](operations-concepts-and-distinctions.md#OM.G07:software-configuration-and-release-candidate).
+For example, one capability can arrive in several releases, and one release can carry changes for several initiatives. Use explicit links for contributions, dependencies and commitments. For a report that needs a delivery count, read and apply [P02, Qualify the Evidence](../patterns/OM.P02-qualify-the-evidence.md) to establish the counted event and audience. A version query identifies associated issues. Reconcile mirrored records before counting distinct work items. Class membership alone leaves open whether each linked item is part of the release scope or a dependency. A manifest supplies component versions. A package and evidence from its checks and availability support the release decision. An issue linked to two versions contributes one item to the combined population and incurs its actual work cost once. [Flow units](operations-concepts-and-distinctions.md#OM.G07:flow-unit-work-item-and-work-product) and [release candidates](operations-concepts-and-distinctions.md#OM.G07:software-configuration-and-release-candidate).
 
 <a id="OM.G02:distinguish-why-work-was-outside-the-plan"></a>
 ## Distinguish why work was outside the plan

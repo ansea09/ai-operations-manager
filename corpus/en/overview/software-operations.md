@@ -2,7 +2,7 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.3.0
+version: 0.3.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -60,6 +60,8 @@ When the roadmap, tracker and release record disagree, write down the disputed c
 Start with the decision and its recipient. A delivery manager looking up all issues tagged for a version can use a saved view. A release owner deciding whether an audience can use a change needs the release scope, the actual package and the evidence for that audience. If someone must coordinate an overall result as contributions change, name its boundary, who owns the next decision, what can change within the same item and how the recipient will accept it. An existing Version record can represent that work under the team's agreement. Use the [version grouping and release coordination example](../concepts/classify-work-for-a-decision.md#OM.G02:version-group-release-item-and-release-type).
 
 When a team asks how small its tickets should be, find the next decision the current description leaves open. A separately tracked part can earn its place through an independently checkable result, a handoff, a dependency or a learning decision. Steps one person can already coordinate may fit a checklist. Keep integration, outstanding questions and the original waiting time visible. Use the [boundary decision](../concepts/classify-work-for-a-decision.md#OM.G02:choose-work-item-boundaries) and [decomposition method](../concepts/classify-work-for-a-decision.md#OM.G02:decompose-work-for-the-next-decision) to work out what to keep together.
+
+When the recipient asks for a number such as “releases delivered”, use [P02, Qualify the Evidence](../patterns/OM.P02-qualify-the-evidence.md). Read the full method and use it to name the subject, counted event, audience, interval and evidence for the number going into the report. If the audience or completion rule is undecided, show how the answer changes with the rule and give the report owner the decision to settle. For example, an installation log can establish a successful run while an access check is still needed to count that site as served.
 
 For a progress report, say what travels through the chosen boundary and which entry and exit events count. Track a work item through coordination, an identified package through checks, and a usable release through availability to its audience. One release item may cover two candidate packages and three test runs. An audience availability claim requires its own observation. Read [flow units](../concepts/operations-concepts-and-distinctions.md#OM.G07:flow-unit-work-item-and-work-product) and [release candidates](../concepts/operations-concepts-and-distinctions.md#OM.G07:software-configuration-and-release-candidate) for identity and evidence. After a split, use the [forecasting and counting guidance](../concepts/classify-work-for-a-decision.md#OM.G02:forecast-and-count-after-decomposition) before carrying a historical service level expectation into the new population.
 

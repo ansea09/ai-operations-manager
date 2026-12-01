@@ -60,7 +60,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_publication_labels_and_application_status(self):
         async with self.session() as (client, init):
             self.assertNotRegex(init.instructions.lower(), r"\b(?:draft|preview)\b")
-            self.assertEqual('0.12.0', init.serverInfo.version)
+            self.assertEqual('0.12.1', init.serverInfo.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
             self.assertEqual({'available_units': 38, 'required_units': 46}, status['completeness'])
@@ -69,7 +69,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('Application of methods to operational tasks.', status['validation']['scope'])
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
             self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
-                              'version': '0.12.0', 'language': 'en'}], pubs)
+                              'version': '0.12.1', 'language': 'en'}], pubs)
             tools = await client.list_tools()
             for tool in tools.tools:
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
@@ -132,6 +132,11 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             entry = 'OM.G09:choose-what-to-track'
             guide = self.data(await client.call_tool('read_section', {**args, 'section': entry}))['data']
             self.assertTrue(guide['complete'])
+            self.assertIn('../patterns/OM.P02-qualify-the-evidence.md', guide['text'])
+            evidence = self.data(await client.call_tool('read_pattern', {
+                'pattern_id': 'OM.P02', 'expected_snapshot': self.snapshot}))['data']
+            self.assertTrue(evidence['complete'])
+            self.assertEqual('OM.P02', evidence['id'])
             targets = {
                 'OM.G02:choose-work-item-boundaries',
                 'OM.G02:decompose-work-for-the-next-decision',
