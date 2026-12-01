@@ -2,7 +2,7 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.4.0
+version: 0.4.1
 language: en
 updated: 2026-12-01
 author: Anna Lubenchenko
@@ -64,6 +64,8 @@ Begin with the result the user needs and the consequential fact that remains ope
 | A dashboard signal, target or worsening metric prompts intervention (`service-portfolio`) | What does the quantity mean, which explanation is supported and what response rule applies? | G03 and P02 recover the signal's basis; P18 selects a supported response | M05, M12 or M13 can change the explanation. Correct a recording error when that settles the issue; keep necessary immediate protection available. |
 
 For evidence, workload or result terms used in several rows, consult the corresponding G07 entry and return to the selected full method. Topics are navigation facets, so a unit can belong to more than one. They do not define a compulsory order, a diagnosis or permission to act.
+
+For one delayed handoff, follow the existing transfer and recover its next operation. If the recipient instead needs a common rule for the next hundred handoffs across independently managed queues, the work product changes. A cross-system mapping needs a permitted use and exceptions. A proposed change to the handoff procedure needs conditions under which the teams would keep it. Choose the applicable [source and method for the new decision](using-ai-operations-manager.md#OM.G05:when-to-use-fpf-tools).
 
 <a id="OM.G04:diagnostic-routes"></a>
 ## Distinguish the result needed now

@@ -130,6 +130,10 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn('ai-operations-manager-e6nn.onrender.com/healthz', connection.text)
             self.assertNotRegex((home.text + connection.text).lower(), r'\b(?:draft|preview)\b')
             self.assertIn('/skills/operations-manager/SKILL.md', connection.text)
+            companion = connection.text.split('<h2 id="fpf-tools">', 1)[1].split('</p>', 1)[0]
+            self.assertIn('works on its own', companion)
+            self.assertIn('href="https://fpf.tools/connect"', companion)
+            self.assertNotIn('fpf.tools', connection.text.split('<pre>', 1)[1].split('</pre>', 1)[0])
             self.assertIn('https://github.com/ansea09/ai-operations-manager/blob/main/corpus/en/overview/compose-patterns-through-receiving-results.md', connection.text)
             self.assertNotIn('href="/unit/OM.G04', connection.text)
             self.assertEqual({'ready':True}, (await web.get('/healthz')).json())

@@ -2,7 +2,7 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.8.0
+version: 0.8.1
 language: en
 updated: 2026-12-01
 author: Anna Lubenchenko
@@ -20,6 +20,8 @@ source_refs:
   - id: AOM-CLIENT-SKILL-0.1.0
     description: Authored instructions migrated from the optional Operations Manager client skill; method-use rules and boundaries are preserved.
     url: https://github.com/ansea09/ai-operations-manager/blob/2bbbd804a4d722656b0a5149eb6681248c3e9989/skills/operations-manager/SKILL.md
+  - id: AOM-FPF-METHOD-ROUTES-2026-12-01
+    description: Authored routes to four optional FPF methods, their checked editions and current reading addresses for a specific receiving decision.
 relations:
   - type: explains
     target: OM.G04
@@ -121,6 +123,24 @@ After an `ok` response with no results:
 3. Keep the same snapshot during recovery. Normally one shorter query and one genuinely different formulation or filter correction are sufficient before inspecting the contents. This is a bounded default, not permission for an endless synonym loop. Stop when a full candidate fits the requested result, the relevant contents show a library gap, or a specific missing fact prevents selection. Disclose the limit and use an adequate external method when needed.
 
 A nonempty but irrelevant result is also insufficient: check its actual question and conditions before applying it. Finding P13 does not prove a bad request; finding P12 does not prove lost work. Short adequate requests, qualified existing results and owned queues remain valid positive evidence.
+
+<a id="OM.G05:when-to-use-fpf-tools"></a>
+## When to use FPF Tools
+
+FPF Tools is an optional second MCP connection in the user's assistant. Start with the operating result AOM can supply. Consult FPF when you can name a further question, the method that can answer it, and how its answer changes the work product. If the only gap is an enterprise fact, go to the person or record that could establish it. To find who received yesterday's handoff, for example, look for receipt, queue assignment or an acceptance event.
+
+| What the user needs | What to obtain from the source and how to use it |
+| --- | --- |
+| Verify where a consequential claim came from. For a bibliography link alone, G08 already supplies the citation. | For a counted unit, check [OPS.3](https://fpf.tools/OPS.3) against the [pinned OPS.3 and OPS.Reference §4 passages](../../bibliography.md#OM.G08:FPF-OPS-WORK-UNITS-9d38fbf). Attribute both requirements to that source. Give the identity rule (what counts as one and what counts as the same unit across records) and its receiving use (who uses the count for which decision). Then identify the application AOM added. G02 shows how a Jira Version record can represent the work of coordinating a release. The team decides whether to adopt that convention for its workflow. |
+| Define a reusable mapping across independently governed systems. | Use [SIE.4](https://fpf.tools/SIE.4) to establish whether one team's completion event can stand for another team's acceptance event **for the specified report**. Give the analyst the event on each side, the intended use and direction, the evidence or conditions under which the mapping holds, and how to handle exceptions or an unresolved match. |
+| Carry an operating finding into a decision owned by another discipline. | When finance needs to know whether released testing hours reduce expense, use [MA.2](https://fpf.tools/MA.2) to distinguish capacity made available, its next feasible use and a change in paid provision. Give the financial decision owner the comparison and the payment terms or purchasing decision still needed to support a savings claim. Use AOM alone for an ordinary scheduling question settled by the available windows. |
+| Design and evaluate a change to a recurring way of working. | For a team deciding whether a revised handoff rule should become standard across shifts, use [OPS.16](https://fpf.tools/OPS.16) to compare the existing and proposed rules, the conditions and extent of a trial, the observations that would distinguish improvement from shifted burden, and who can retain, revise or stop the change. One handoff can be recovered with P12. P10 supplies an AOM method for a bounded practice trial. |
+
+**If the FPF tools are available in this session**, use the applicable source directly for the requested work. Get the FPF library's own snapshot and read the selected full method with its `read_pattern` tool before applying it. Pin connected FPF reads to that snapshot and keep the AOM snapshot for AOM calls. For a historical claim, match the returned source revision to the one recorded in G08. If they differ, follow the pinned edition for the historical comparison. Cite the edition or passage you actually read and explain the difference it made to the user's result. Send only a public method ID or general search terms to the external service. Keep ticket keys, messages, names and business records in the client.
+
+**If FPF Tools is unavailable here**, give the supported AOM result and its next step. For a one-off check, link to the specific passage or method. If the user wants the assistant to perform that verification or expects repeated cross-source work, offer the [connection instructions](https://fpf.tools/connect) once and say which question the connection would resolve. State a failed or unavailable reading as such when the conclusion depends on it. Availability in this session says nothing about the user's other chats or account settings. A user who declines can continue with AOM. When the local evidence and AOM suffice, simply answer the question.
+
+The [edition and method links in G08](../../bibliography.md#OM.G08:AOM-FPF-METHOD-ROUTES-2026-12-01) distinguish the authoring basis of an AOM unit from the FPF method available for consultation today.
 
 <a id="OM.G05:apply-the-method-within-its-conditions"></a>
 ## Apply the method within its conditions

@@ -84,6 +84,35 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn('editorial_status: published', result['text'])
                 self.assertNotRegex(result['text'].lower(), r"\b(?:draft|preview)\b")
 
+    async def test_optional_fpf_routes_are_readable_from_a_standalone_client(self):
+        async with self.session() as (client, _):
+            args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}
+            route = 'OM.G05:when-to-use-fpf-tools'
+            sources = 'OM.G08:AOM-FPF-METHOD-ROUTES-2026-12-01'
+
+            async def read(section):
+                result = self.data(await client.call_tool('read_section', {**args, 'section': section}))
+                self.assertEqual('ok', result['status'])
+                self.assertTrue(result['data']['complete'])
+                return result['data']['text']
+
+            instructions = await read(route)
+            bibliography = await read(sources)
+            for method in ('OPS.3', 'SIE.4', 'MA.2', 'OPS.16'):
+                with self.subTest(method=method):
+                    self.assertIn(method, instructions)
+                    self.assertIn('https://fpf.tools/' + method, bibliography)
+            for section, text in ((route, instructions), (sources, bibliography)):
+                with self.subTest(section=section):
+                    row = next(line for line in text.splitlines()
+                               if line.startswith('|') and 'OPS.3' in line)
+                    for term in ('OPS.Reference §4', 'identity rule', 'receiving use',
+                                 'who uses the count for which decision', 'G02', 'convention'):
+                        self.assertIn(term, row)
+            for guide in ('OM.G04', 'OM.G09'):
+                self.assertIn('#' + route + ')', await read(guide))
+            self.assertEqual(7, len((await client.list_tools()).tools))
+
     async def test_tool_route_when_initialize_instructions_are_ignored(self):
         async with self.session() as (client,_):
             discovered = await client.list_tools(); self.assertEqual(8,len(discovered.tools))
