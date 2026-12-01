@@ -56,7 +56,7 @@ class SearchDiscoveryTests(unittest.TestCase):
                 self.assertEqual({}, recovery["active_filters"])
                 self.assertEqual("no_literal_matches", recovery["reason"])
                 routes = [row for row in recovery["suggestions"] if row["kind"] == "question_route"]
-                self.assertEqual({"OM.G04:operating-questions", "OM.G09:choose-the-method"},
+                self.assertEqual({"OM.G04:operating-questions", "OM.G09:choose-the-method", "OM.G10", "OM.G11"},
                                  {row["section"] for row in routes})
                 for row in routes:
                     self.assertEqual(self.snapshot, row["request"]["arguments"]["expected_snapshot"])
@@ -128,6 +128,8 @@ class SearchDiscoveryTests(unittest.TestCase):
             {"query": "work request", "detail_level": "full"},
             {"query": "QA", "kind": "pattern", "topic": "software-operations"},
             {"query": "handover"},
+            {"query": "OM.G10", "topic": "manufacturing-operations"},
+            {"query": "OM.G11", "topic": "plant-warehouse-operations"},
         ]
         for args in cases:
             with self.subTest(args=args):

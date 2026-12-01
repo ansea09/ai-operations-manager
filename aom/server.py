@@ -12,6 +12,7 @@ from urllib.parse import quote, urlencode
 from . import __version__
 from .admission import serving_policy
 from .common import AOMError, sha256_bytes
+from .discovery import profile_route, question_routes
 from .library import Library
 from .guidance import BOOTSTRAP, response_guidance
 from .reading import ReadingView, external_url, material_label, unit_url
@@ -20,7 +21,7 @@ DESCRIPTIONS = {
     'get_corpus_status': 'Identify the current edition, source revisions and corpus coverage.',
     'list_publications': 'List publications available for discovery in this edition.',
     'get_table_of_contents': 'Discover compact unit cards, topics and kinds in a publication. Counts summarize omitted detail. Supply unit with a returned card id to obtain its full authored relations, source references, resolved sources and addressable subsections. Keep expected_snapshot for connected reads; omitted details in the compact catalogue are not absent relationships or sources.',
-    'search': 'Find compact candidates using query (not q): short English literal words match with AND. Execution is limited to 512 characters and 32 terms; the input boundary is 4096 characters. An over-limit query within that boundary returns invalid_argument with error.details and error.recovery; no literal search was run. data.filter_context explains that software-operations locates a profile guide, not every software-applicable method, even when results are nonempty. detail_level defaults to compact; request full for complete candidate metadata, or use get_table_of_contents with a selected unit. Recovery suggestions are explicit choices; the original query is never silently rewritten. Check kind/topic filters after no matches. Read full methods; an irrelevant hit is not evidence.',
+    'search': 'Find compact candidates using query (not q): short English literal words match with AND. Execution is limited to 512 characters and 32 terms; the input boundary is 4096 characters. An over-limit query within that boundary returns invalid_argument with error.details and error.recovery; no literal search was run. data.filter_context explains that a domain profile topic locates its guide, not every method applicable to that work, even when results are nonempty. detail_level defaults to compact; request full for complete candidate metadata, or use get_table_of_contents with a selected unit. Recovery suggestions are explicit choices; the original query is never silently rewritten. Check kind/topic filters after no matches. Read full methods; an irrelevant hit is not evidence.',
     'read_pattern': 'Read a pattern by pattern_id with expected_snapshot. Omit limit and offset for the full body. For portions copy next_offset to offset until null, preserving the snapshot.',
     'read_section': 'Read a complete unit or an authored subsection address: publication, section and expected_snapshot are required. Optional through includes the ending subsection within the same unit. For the usage guide use AOM.Library and OM.G05. Omit limit and offset for full selected text; follow next_offset to offset for portions and retain the selection.',
     'backlinks': 'Find incoming mentions and authored relations, plus outgoing authored connections. Retain their condition, receiving result and reuse or stop boundary.',
@@ -224,7 +225,8 @@ def create_app(store, *, public=None, ready_snapshot=None):
         return '<a href="' + escape(url, quote=True) + '">' + escape(label) + '</a>'
 
     def topic_name(value):
-        return 'Software Operations profile' if value == 'software-operations' else value.replace('-', ' ').capitalize()
+        name = value.replace('-', ' ')
+        return name.title() + ' profile' if profile_route(value) else name.capitalize()
 
     def filter_form(facets, snapshot, *, query='', kind='', topic='', detail_level='compact', limit=20):
         def options(rows, selected, label):
@@ -243,7 +245,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
                 '"><input type="hidden" name="detail_level" value="' + escape(detail_level, quote=True) +
                 '"><input type="hidden" name="limit" value="' + escape(str(limit), quote=True) +
                 '"><button>Search</button></form><p class="meta">Search runs with at most 512 characters and 32 terms. '
-                'The Software Operations profile filter locates its guide. '
+                'Each domain profile filter locates its guide. '
                 'Choose an operating topic to find methods across material types.</p>')
 
     def card_html(card, snapshot, *, level=2, linked=True):
@@ -319,11 +321,15 @@ def create_app(store, *, public=None, ready_snapshot=None):
                 result[uid] = {row['id']: row for row in detail['data']['sections']}
         return result
 
-    def question_routes(sections, publication, snapshot):
-        routes = [('OM.G04:operating-questions', 'Choose from general operating questions'),
-                  ('OM.G09:choose-the-method', 'Choose a method for Software Operations')]
-        links = [anchor(unit_url(sid, publication, snapshot), label + ' (' + sid + ')')
-                 for sid, label in routes if sid in sections.get(sid.split(':')[0], {})]
+    def question_links(cards, sections, publication, snapshot):
+        if publication != 'AOM.Library':
+            return ''
+        links = []
+        for route in question_routes():
+            sid = route['section']
+            uid, _, subsection = sid.partition(':')
+            if uid in cards and (not subsection or sid in sections.get(uid, {})):
+                links.append(anchor(unit_url(sid, publication, snapshot), route['label'] + ' (' + sid + ')'))
         return ('<nav class="question-routes" aria-label="Operating questions"><p>' +
                 ' · '.join(links) + '</p></nav>') if links else ''
 
@@ -345,7 +351,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
         context = data.get('filter_context')
         if not context:
             return ''
-        return ('<aside class="recovery profile-context"><h2>About the software profile filter</h2><p>' +
+        return ('<aside class="recovery profile-context"><h2>About this profile filter</h2><p>' +
                 escape(context['notice']) + '</p>' + search_suggestions(context['suggestions'], snapshot) + '</aside>')
 
     def search_recovery(data, snapshot):
@@ -406,7 +412,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
         for uid, label in entries:
             if uid in cards:
                 content += '<article><h3>' + anchor(unit_url(uid, publication, snapshot), label) + '</h3><p>' + escape(cards[uid]['intended_use']) + '</p></article>'
-        content += '</div>' + question_routes(routes, publication, snapshot)
+        content += '</div>' + question_links(cards, routes, publication, snapshot)
         if publication == 'AOM.Library' and 'OM.G09' in cards:
             content += ('<section id="software-operations"><h2>Software Operations profile</h2><p>'
                         'For Project Managers, Delivery Managers and Operations Managers in IT. '
@@ -492,7 +498,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
             requested = view.linked_section_units(data['text']) | (set(cards) & {'OM.G04', 'OM.G08', 'OM.G09'})
             sections = await section_index(requested, args['publication'], snapshot, sections)
             view.sections = sections
-            content += question_routes(sections, args['publication'], snapshot)
+            content += question_links(cards, sections, args['publication'], snapshot)
             content += section_navigation(toc['data']['sections'], args['publication'], snapshot)
         else:
             view = ReadingView(card, [], snapshot)
@@ -642,7 +648,9 @@ def create_app(store, *, public=None, ready_snapshot=None):
             'The server supplies instructions; whether the client loads and follows them must be checked in that client.</p>'
             '<p>For Project, Delivery and Operations Managers in IT, ask the assistant to read the Software Operations '
             'profile (<code>OM.G09</code>) after the usage guide. Select a method for the current software change '
-            'or service decision. If a local edition lacks the profile, the guide also provides a general route.</p>'
+            'or service decision. For physical manufacturing decisions, read Manufacturing Operations '
+            '(<code>OM.G10</code>). For plant warehouse execution, read Plant Warehouse Operations '
+            '(<code>OM.G11</code>). If a local edition lacks the applicable profile, use the available general route.</p>'
             '<p>Optional English client skill: <a href="https://github.com/ansea09/ai-operations-manager/blob/main/skills/operations-manager/SKILL.md">Operations Manager</a>. '
             'The optional skill points to the same server guide. Server updates do not replace installed skill files; refresh the client connection if tool descriptions are cached. '
             'For operating-question routes, read the <a href="https://github.com/ansea09/ai-operations-manager/blob/main/corpus/en/overview/compose-patterns-through-receiving-results.md">published G04 guide</a>; a local subset may not include it.</p>'

@@ -1,6 +1,6 @@
 {
   "schema_version": "aom-search-entry-terms-v1",
-  "dictionary_version": "1.1.0",
+  "dictionary_version": "1.2.0",
   "definition": "An entry term is a reader's wording that can lead to an authored operating question. It is a discovery aid, not a synonym assertion, diagnosis, or instruction to apply a method.",
   "maintenance_rule": "An editor adds or changes an entry only with an observed wording problem, an available authored source section, an ordinary example, a boundary example, and a regression check. Keep the list small; review terminology with changes to its source sections. Do not add private case text.",
   "matching_rule": "Match complete case-insensitive word sequences in the original query. Show at most two matching entries and two short English queries per entry. Never change the submitted query or combine suggestions with its search terms automatically.",
@@ -8,7 +8,9 @@
   "default_entry_ids": ["work-request", "handover"],
   "routes": [
     {"section": "OM.G04:operating-questions", "label": "Browse operating questions"},
-    {"section": "OM.G09:choose-the-method", "label": "Choose a method for software operations"}
+    {"section": "OM.G09:choose-the-method", "label": "Choose a method for Software Operations", "topic": "software-operations"},
+    {"section": "OM.G10", "label": "Choose a method for manufacturing operations", "topic": "manufacturing-operations"},
+    {"section": "OM.G11", "label": "Choose a method for plant warehouse operations", "topic": "plant-warehouse-operations"}
   ],
   "entries": [
     {
