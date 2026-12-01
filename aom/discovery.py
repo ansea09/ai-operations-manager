@@ -38,7 +38,8 @@ def question_routes():
 def profile_route(topic):
     if not topic:
         return None
-    return next((route for route in question_routes() if route.get("topic") == topic), None)
+    return next((route for route in question_routes()
+                 if route.get("topic") == topic or topic in route.get("former_topics", ())), None)
 
 
 def _matching_entries(query, dictionary):
@@ -165,6 +166,9 @@ def profile_filter_context(args, snapshot, *, available_sections, rejected=False
     suggestions = [_question_route(route, snapshot)] if guide_available else []
     notice = (f"The {topic} topic locates its application guide and does not include every method applicable to this work."
               if guide_available else f"The application guide for {topic} is unavailable in this snapshot.")
+    if topic in route.get("former_topics", ()):
+        notice = (f"The {topic} filter was retired. Plant stock and line-side supply are covered by "
+                  f"{route['topic']}. Literal search uses the filter as submitted." if guide_available else notice)
     if not rejected:
         retry_args = {key: value for key, value in args.items() if key not in ("topic", "cursor")}
         retry_args["expected_snapshot"] = snapshot

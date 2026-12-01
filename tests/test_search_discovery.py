@@ -61,7 +61,7 @@ class SearchDiscoveryTests(unittest.TestCase):
         toc = response["data"]
         self.assertEqual("publication", toc["facets"]["count_scope"])
         expected = {"software-operations": "OM.G09", "manufacturing-operations": "OM.G10",
-                    "plant-warehouse-operations": "OM.G11"}
+                    "marketplace-fulfillment": "OM.G11"}
         self.assertTrue(expected.keys().isdisjoint(row["value"] for row in toc["facets"]["topics"]))
         self.assertEqual(sum(row["count"] for row in toc["facets"]["kinds"]), len(toc["sections"]))
         self.assertEqual(expected.keys(), {profile["id"] for profile in toc["profiles"]})
@@ -112,6 +112,38 @@ class SearchDiscoveryTests(unittest.TestCase):
                     self.assertTrue(response["data"]["complete"])
                 self.assertIn("neither the absence", recovery["notice"])
                 self.assertEqual("examples_to_choose_if_relevant", recovery["entry_mode"])
+
+    def test_marketplace_wording_recovers_the_profile_and_line_side_supply_stays_in_manufacturing(self):
+        for query in ("Our pickup point is full. Can we still promise tomorrow?",
+                      "Our parcels miss the linehaul cutoff", "Why can't the customer collect their order?", "PVZ"):
+            with self.subTest(query=query):
+                data = self.search(query)
+                recovery = data["recovery"]
+                self.assertEqual(query, recovery["effective_query"])
+                entry = next(entry for entry in recovery["entry_terms"] if entry["id"] == "marketplace-fulfillment")
+                self.assertEqual(["OM.G11"], entry["source_sections"])
+                matching = [choice["request"] for choice in recovery["suggestions"]
+                            if choice.get("entry_id") == entry["id"]]
+                self.assertTrue(matching)
+                for request in matching:
+                    result = self.library.call(request)
+                    self.assertEqual("OM.G11", result["data"]["results"][0]["id"])
+        plant = self.search("Where is the line-side kit for the next production run?")
+        self.assertEqual("OM.G10", plant["results"][0]["id"])
+        self.assertNotIn("marketplace-fulfillment", [
+            entry["id"] for entry in plant.get("recovery", {}).get("entry_terms", [])])
+
+    def test_former_plant_topic_offers_manufacturing_without_rewriting_literal_hits(self):
+        data = self.search("OM.G10", topic="plant-warehouse-operations")
+        self.assertEqual(0, data["total_matches"])
+        self.assertEqual("plant-warehouse-operations", data["recovery"]["active_filters"]["topic"])
+        context = data["filter_context"]
+        self.assertIn("retired", context["notice"])
+        retry, guide = context["suggestions"]
+        self.assertEqual("OM.G10", guide["request"]["arguments"]["section"])
+        self.assertNotIn("topic", retry["request"]["arguments"])
+        self.assertEqual(["OM.G10"], [row["id"] for row in self.library.call(retry["request"])["data"]["results"]])
+        self.assertEqual(self.snapshot, guide["request"]["arguments"]["expected_snapshot"])
 
     def test_handover_hints_do_not_expand_nonempty_literal_results(self):
         original = self.search("handover")
@@ -242,7 +274,7 @@ class SearchDiscoveryTests(unittest.TestCase):
             {"query": "QA", "kind": "pattern", "topic": "software-operations"},
             {"query": "handover"},
             {"query": "OM.G10", "topic": "manufacturing-operations"},
-            {"query": "OM.G11", "topic": "plant-warehouse-operations"},
+            {"query": "OM.G11", "topic": "marketplace-fulfillment"},
         ]
         for args in cases:
             with self.subTest(args=args):

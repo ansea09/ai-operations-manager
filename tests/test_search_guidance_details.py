@@ -102,7 +102,7 @@ class SearchGuidanceHelperTests(unittest.TestCase):
                          [row["kind"] for row in available_retry["suggestions"]])
 
     def test_independently_omitted_domain_profile_never_offers_a_missing_guide(self):
-        for topic, other in (("manufacturing-operations", "OM.G11"), ("plant-warehouse-operations", "OM.G10")):
+        for topic, other in (("manufacturing-operations", "OM.G11"), ("marketplace-fulfillment", "OM.G10")):
             args = {"query": "noresult", "topic": topic, "kind": "guide"}
             sections = {"OM.G04:operating-questions", other}
             with self.subTest(topic=topic):

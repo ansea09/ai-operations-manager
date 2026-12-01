@@ -172,8 +172,8 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('completion evidence', response.text)
             self.assertIn('acceptance condition', response.text)
 
-    async def test_production_profiles_are_reachable_from_startup_and_profile_filters(self):
-        profiles = {"manufacturing-operations": "OM.G10", "plant-warehouse-operations": "OM.G11"}
+    async def test_manufacturing_and_marketplace_profiles_are_reachable_from_startup_and_profile_filters(self):
+        profiles = {"manufacturing-operations": "OM.G10", "marketplace-fulfillment": "OM.G11"}
         async with self.session() as client:
             status = await client.call_tool('get_corpus_status', {})
             tools = await client.list_tools()
@@ -202,6 +202,14 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
             for topic, uid in profiles.items():
                 self.assertTrue(any(urlsplit(link).path == '/unit/' + uid for link in home.links))
                 self.assertFalse(any(parse_qs(urlsplit(link).query).get('topic') == [topic] for link in home.links))
+
+    async def test_former_plant_catalogue_link_shows_the_manufacturing_guide(self):
+        async with self.web() as web:
+            response = await web.get('/publication/AOM.Library', params={
+                'topic': 'plant-warehouse-operations', 'snapshot': self.snapshot})
+            self.assertEqual(200, response.status_code, response.text)
+            self.assertIn("covered by Manufacturing Operations", response.text)
+            self.assertEqual(["OM.G10"], SearchHTML(response.text).cards)
 
     async def test_mcp_situation_choices_are_pinned_and_keep_case_wording_out_of_guidance(self):
         async with self.session() as client:

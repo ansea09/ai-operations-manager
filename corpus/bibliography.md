@@ -2,7 +2,7 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.5.0
+version: 0.6.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -145,12 +145,17 @@ For production and warehouse decisions, G10 and G11 also draw on *Factory Physic
 <a id="OM.G08:Operations-Science-Applied-2026"></a>
 ### Operations Science Applied
 
-Mark Spearman, Jeff Bell and Ed Pound. *Operations Science Applied*. Hercher, first edition, 2026, eText ISBN 9781939297327. Chapters 1, 5–6 and 15–16 connect component readiness, release, shared capacity and different delivery commitments on the same product route. G10 and G11 use those mechanisms to examine what can be prepared before demand and what must still happen after an order arrives. [Publisher's electronic edition](https://www.vitalsource.com/products/operations-science-applied-mark-spearman-jeff-bell-ed-v9781939297327)
+Mark Spearman, Jeff Bell and Ed Pound. *Operations Science Applied*. Hercher, first edition, 2026, eText ISBN 9781939297327. Chapters 1, 5–6 and 15–16 connect component readiness, release, shared capacity and different delivery commitments on the same product route. G10 uses those mechanisms to examine what can be prepared before demand and what must still happen after an order arrives. [Publisher's electronic edition](https://www.vitalsource.com/products/operations-science-applied-mark-spearman-jeff-bell-ed-v9781939297327)
 
 <a id="OM.G08:Warehouse-Distribution-Science-2019"></a>
 ### Warehouse & Distribution Science
 
-John J. Bartholdi III and Steven T. Hackman. *Warehouse & Distribution Science*, release 0.98.1, Georgia Institute of Technology, 2019. Chapter 3 follows receiving, put-away, order picking, checking, packing and shipping. Chapter 4 covers warehouse records and move instructions. Chapters 7–8 distinguish replenishing the forward picking area from replenishing the facility. G11 connects these operations to material issue, the next usable window and the receiver’s acceptance. [Authors’ edition](https://www.warehouse-science.com/book/index.html)
+John J. Bartholdi III and Steven T. Hackman. *Warehouse & Distribution Science*, release 0.98.1, Georgia Institute of Technology, 2019. Chapter 3 follows receiving, put-away, order picking, checking, packing and shipping. Chapter 4 covers warehouse records and move instructions. Chapters 7–8 distinguish replenishing the forward picking area from replenishing the facility. G11 connects warehouse release and picking to the next network departure and receiving window. [Authors’ edition](https://www.warehouse-science.com/book/index.html)
+
+<a id="OM.G08:Marketplace-Operator-Documentation"></a>
+### Marketplace fulfillment, pickup and returns
+
+Yandex Market publishes seller, buyer and partner API documentation. G11 draws on the distinctions between marketplace-stocked, seller-packed and seller-delivered routes, between stock by region and stock in transit, and between pickup, partial refusal, uncollected orders, returns and refunds. These are examples of one operator’s service arrangements. The worked quantities, times and decisions in G11 are independently constructed. Check the terms of the service under consideration before offering a diversion, partial pickup or refund. [Fulfillment models](https://yandex.ru/support/marketplace/ru/introduction/models) · [Regional stock and transfers](https://yandex.ru/support/marketplace/ru/storage/logistics) · [Customer collection](https://market.yandex.ru/support/ru/order/delivery) · [Partial collection and returns](https://yandex.ru/dev/market/partner-api/doc/ru/step-by-step/returns) · [Refund and stock disposition](https://yandex.ru/support/marketplace/ru/orders/returns/fby)
 
 <a id="OM.G08:throughput-economics-2019"></a>
 ### Throughput Economics

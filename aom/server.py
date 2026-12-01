@@ -513,11 +513,17 @@ def create_app(store, *, public=None, ready_snapshot=None):
         facets = data.get('facets', {})
         subjects = {row['value'] for row in facets['topics']}
         profiles = {profile['id'] for profile in data['profiles']}
+        requested_topic = topic
+        route = profile_route(topic) if pub == 'AOM.Library' else None
+        if topic not in subjects | profiles and route and route['topic'] in profiles:
+            topic = route['topic']
         kinds = {row['value'] for row in facets['kinds']}
         if (kind and kind not in kinds) or (topic and topic not in subjects | profiles):
             return page('Library response', '<p>Unknown catalogue filter.</p>', snapshot, 400)
         rows = [row for row in data['sections'] if (not kind or row['kind'] == kind) and (not topic or topic in row.get('topics', []))]
         content = '<h1>Contents</h1>' + situation_navigation(data, snapshot) + profile_entry(data['profiles'], snapshot)
+        if topic != requested_topic:
+            content += '<p>The former ' + escape(topic_name(requested_topic)) + ' is covered by Manufacturing Operations.</p>'
         if topic in profiles:
             content += '<p>This profile filter selects its guide. ' + anchor(
                 contents_url(pub, snapshot, **({'kind': kind} if kind else {})), 'Browse without the profile filter') + '</p>'
@@ -769,8 +775,9 @@ def create_app(store, *, public=None, ready_snapshot=None):
             '<p>For Project, Delivery and Operations Managers in IT, ask the assistant to read the complete Software Operations '
             'profile (<code>OM.G09</code>) explicitly after the usage guide, using compact detail at the same snapshot. '
             'Select a method for the current software change '
-            'or service decision. For physical manufacturing, read Manufacturing Operations (<code>OM.G10</code>); '
-            'for plant warehouse work, read Plant Warehouse Operations (<code>OM.G11</code>). '
+            'or service decision. For production or line-side supply, read Manufacturing Operations (<code>OM.G10</code>). '
+            'For a marketplace or logistics provider handling seller shipments, distribution centers, pickup points '
+            'and returns, read Marketplace Fulfillment and Pickup Networks (<code>OM.G11</code>). '
             'If a local edition lacks the applicable profile, use the available general route.</p>'
             '<p>Optional English client skill: <a href="https://github.com/ansea09/ai-operations-manager/blob/main/skills/operations-manager/SKILL.md">Operations Manager</a>. '
             'The optional skill points to the same server guide. Server updates do not replace installed skill files; refresh the client connection if tool descriptions are cached. '

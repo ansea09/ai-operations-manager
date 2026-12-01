@@ -2058,6 +2058,7 @@
           "enum": [
             "software-operations",
             "manufacturing-operations",
+            "marketplace-fulfillment",
             "plant-warehouse-operations"
           ]
         },

@@ -2,7 +2,7 @@
 id: OM.G10
 kind: guide
 title: Manufacturing Operations
-version: 0.1.0
+version: 0.1.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -40,7 +40,7 @@ relations:
     note: Separates the feasible quantity and forecast from a delivery commitment agreed by the authorised parties.
   - type: explains
     target: OM.G11
-    note: Uses warehouse issue, stock availability and receiving evidence when a manufacturing promise depends on a material handover.
+    note: Follow finished goods into a marketplace distribution network when the promise extends to fulfillment or customer collection.
   - type: explains
     target: OM.P10
     note: Tests an operating change against accepted good output, due orders and consequences for the other families.
@@ -89,7 +89,7 @@ Trace one order from its drawing or approved repair instruction to the point of 
 
 For example, a rebuild uses three matched friction discs from one heat lot per clutch. The stockroom has thirteen released discs from heat A, three already assigned elsewhere, and two free from heat B. Dividing the twelve free discs by three suggests four clutches. The lot rule permits only three sets from A and none from B. The production lead can release three rebuilds if the routing and release rule permit a split and the remaining parts and resource window are ready. A fourth could use one more released disc from heat B. Using heat A would take two discs already reserved for the other order. A change to the matching rule requires approval. Give both quantities and due times to the person who can resolve the claim. An unapproved substitution, a purchase order or a receipt awaiting inspection cannot close that shortage. [P04, Prepare and Admit Work Proportionately](../patterns/OM.P04-prepare-and-admit-work-proportionately.md)
 
-For interchangeable components with fixed usage, take the smallest whole-number quotient of free usable pieces to pieces required across the bill. Matching and exclusivity constraints may reduce it further. Reconcile work already issued to the job as well as free stock, so a booked transfer is neither lost nor counted twice. A release for a subassembly has its own recipient and acceptance condition. The parent order remains open until the complete configuration can be accepted. For a coating mix, resin or another bulk material, trace mass or volume through yield and loss by lot. Check minimum charge and whole-batch quality release before treating a fraction as independently transferable. If the uncertainty is which warehouse location can supply a released lot, who will pick it or whether it will reach the cell before cutoff, continue with the warehouse guide. [G11, Plant Warehouse Operations](plant-warehouse-operations.md)
+For interchangeable components with fixed usage, take the smallest whole-number quotient of free usable pieces to pieces required across the bill. Matching and exclusivity constraints may reduce it further. Reconcile work already issued to the job as well as free stock, so a booked transfer is neither lost nor counted twice. A release for a subassembly has its own recipient and acceptance condition. The parent order remains open until the complete configuration can be accepted. For a coating mix, resin or another bulk material, trace mass or volume through yield and loss by lot. Check minimum charge and whole-batch quality release before treating a fraction as independently transferable. For line-side supply, check the released lot at its actual address, allocate competing reservations once and schedule the picker, lift and cart before the line's need time. Verify kit acceptance at the workstation. If the dock and line need the same lift, schedule both on one calendar and identify the commitment exposed by each sequence. For the onward journey of finished goods sold through a marketplace, follow the order into [Marketplace Fulfillment and Pickup Networks](marketplace-fulfillment.md).
 
 <a id="OM.G10:demand"></a>
 ## Which stage should the plant complete before the order arrives?
