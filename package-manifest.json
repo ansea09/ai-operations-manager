@@ -657,10 +657,10 @@
       "sha256": "b5814c2026bb9f5917b5b07c24490a7664425924960b44321213fb0c53fce042"
     },
     {
-      "bytes": 7564,
+      "bytes": 7980,
       "license": "MIT",
       "path": "scripts/start_public.py",
-      "sha256": "c31e2b7d6c491ee17e69ffa1f082f96751a44fea28610bb8dfb1e03472076743"
+      "sha256": "9300e39d2fe12d12c45b0a07c0b9d11c12a605c53c4888b8e14cf0ae40ba87fd"
     },
     {
       "bytes": 108979,
@@ -705,10 +705,10 @@
       "sha256": "a2b795978f3910ccd0bd011b22595248a43d3c5d417b6d06884b7c49ad0545f4"
     },
     {
-      "bytes": 11926,
+      "bytes": 12718,
       "license": "MIT",
       "path": "tests/test_diskless_release.py",
-      "sha256": "059d0328362ac8f6bcdd0095c34fa6ff757b752a2cd0c9700fee9181b2ab2fa5"
+      "sha256": "8ee75999fbcc71ca22ed7e1fb89a376cc794b148a92705bc1feaf59e0a75a039"
     },
     {
       "bytes": 5265,
@@ -837,5 +837,5 @@
       "sha256": "789edd77baa0953d23d6c1e5fa995109f16cf7b8364ddd2435dbc38b53dada20"
     }
   ],
-  "content_id": "c1a719c8f4f3fa583f4e085d69011396cdf0008acfa613a8fe4aaebfcc93e270"
+  "content_id": "44c7f7ed7a6d29e2653a32ec1935a79f5b5b0b51de98645b2b286c87247604ea"
 }

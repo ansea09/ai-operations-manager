@@ -190,6 +190,24 @@ class DisklessReleaseTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             start.configured_cursor_key(env)
 
+    def test_projected_render_key_stays_inside_the_secret_mount(self):
+        mount = self.case / 'secrets'
+        version = mount / '..revision'
+        version.mkdir(parents=True)
+        (version / 'cursor').write_text(KEY + '\n')
+        (mount / '..data').symlink_to(version.name)
+        cursor = mount / 'cursor'
+        cursor.symlink_to('..data/cursor')
+        env = {'AOM_CURSOR_KEY_FILE': str(cursor)}
+        with patch.object(start, 'RENDER_SECRETS', mount):
+            self.assertEqual(KEY, start.configured_cursor_key(env))
+            outside = self.case / 'another-key'
+            outside.write_text(KEY)
+            cursor.unlink()
+            cursor.symlink_to(outside)
+            with self.assertRaises(ValueError):
+                start.configured_cursor_key(env)
+
     def test_start_passes_exact_snapshot_to_readiness_and_stages_provider_key(self):
         env = {'AOM_PUBLIC_ORIGIN': 'https://library.example.org', 'AOM_STORE': str(self.store),
                'AOM_RELEASE_DIR': str(self.release), 'AOM_CURSOR_KEY_HEX': KEY}

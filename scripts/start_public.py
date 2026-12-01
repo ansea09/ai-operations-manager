@@ -12,6 +12,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+RENDER_SECRETS = Path('/etc/secrets')
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -75,6 +76,12 @@ def configured_cursor_key(env):
     path = Path(env['AOM_CURSOR_KEY_FILE'])
     if not path.is_absolute():
         raise ValueError('The cursor key file must use an absolute path.')
+    if path.parent == RENDER_SECRETS and path.is_symlink():
+        # Render projects secret files through links inside its managed mount.
+        target = path.resolve(strict=True)
+        if not target.is_relative_to(RENDER_SECRETS.resolve(strict=True)):
+            raise ValueError('The mounted key must resolve inside the provider secret directory.')
+        path = target
     fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
     with os.fdopen(fd, 'rb') as stream:
         if not stat.S_ISREG(os.fstat(fd).st_mode):
