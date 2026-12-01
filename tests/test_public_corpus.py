@@ -3,8 +3,10 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import math
 import re
 from pathlib import Path
+from statistics import mean, median
 import subprocess
 import sys
 import tempfile
@@ -18,7 +20,7 @@ from scripts.check_engineering_contracts import validate, schema_support
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTION = ROOT / "selections/public.json"
-REVISION = "aom-0.19.2-dbr-replenishment"
+REVISION = "aom-standing-on-bits"
 SPEC = importlib.util.spec_from_file_location("prepare_public_selection_for_tests", ROOT / "scripts/prepare_public_selection.py")
 PREPARE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PREPARE)
@@ -102,7 +104,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                 self.assertEqual(uid, data['reading_context']['full_unit']['section'])
                 self.assertEqual(text.count('\n', 0, span['start_character']) + 1, span['line_start'])
                 count += 1
-        self.assertEqual(433, count)
+        self.assertEqual(446, count)
 
     def test_every_source_identifier_resolves_to_the_single_bibliography(self):
         cards = self.call('get_table_of_contents', publication='AOM.Library', expected_snapshot=self.snapshot)['data']['sections']
@@ -123,14 +125,57 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                     self.assertEqual(self.snapshot, source['expected_snapshot'])
                     self.assertEqual('ok', self.read(source['section'])['status'])
                     references.add(source['reference'])
-        self.assertEqual(26, len(references))
+        self.assertEqual(27, len(references))
         # The other source IDs retain direct public URLs in admitted metadata.
         # Their authored IDs also remain individually addressable in the catalogue.
         authored = {ref for raw in self.original.values()
                     for ref in re.findall(r"^  - id: (.+)$", raw.decode('utf-8').split('---', 2)[1], re.M)}
-        self.assertEqual(44, len(authored))
+        self.assertEqual(45, len(authored))
         for reference in authored:
             self.assertEqual('ok', self.read('OM.G08:' + reference)['status'], reference)
+
+    def test_software_decisions_resolve_to_the_cited_standing_on_bits_pages(self):
+        sources = {
+            "OM.G09:two-level-release": ("bits-release", [17, 34, 35, 36, 38]),
+            "OM.G09:help-or-replan": ("bits-constraint", [25, 27, 29, 30, 31, 44, 45, 46, 48]),
+            "OM.G03:age-at-checkpoints": ("bits-age", [39, 62, 63, 64, 65]),
+            "OM.G09:portfolio-dependencies": ("bits-dependencies", [54, 55, 56]),
+            "OM.G09:critical-chain-software": ("bits-critical-chain", [49, 50]),
+            "OM.P12:escalation-return": ("bits-escalation", [13, 67, 68, 69]),
+        }
+        book = "OM.G08:TENDON-STANDING-ON-BITS-2022"
+        self.assertIn("978-99957-44-17-5", self.read(book)["data"]["text"])
+        index = (ROOT / "examples/standing-on-bits-pages.html").read_text(encoding="utf-8")
+        groups = dict(re.findall(r'<dt id="([^"]+)">[^<]+</dt>\s*<dd>(.*?)</dd>', index, re.S))
+        self.assertCountEqual(groups, [source for source, _ in sources.values()])
+        for decision, (source, printed_pages) in sources.items():
+            with self.subTest(decision=decision):
+                address = "OM.G08:" + source
+                self.assertIn("bibliography.md#" + address, self.read(decision)["data"]["text"])
+                passage = self.read(address)["data"]["text"]
+                self.assertIn("](#" + book + ")", passage)
+                self.assertIn("standing-on-bits-pages.html#" + source, passage)
+                links = re.findall(r'<a href="standingonbits\.pdf#page=(\d+)">(\d+)</a>', groups[source])
+                self.assertEqual([(printed + 1, printed) for printed in printed_pages],
+                                 [(int(sheet), int(label)) for sheet, label in links])
+
+    def test_checkpoint_example_uses_the_empirical_percentile_of_each_elapsed_time(self):
+        text = self.read("OM.G03:age-at-checkpoints")["data"]["text"]
+        elapsed = []
+        for row in text.splitlines():
+            if row.startswith("| To exit from "):
+                cells = row.strip("|").split("|")
+                values = list(map(float, cells[1:-1]))
+                rank = math.ceil(0.8 * len(values))
+                self.assertEqual(float(cells[-1]), sorted(values)[rank - 1])
+                elapsed.append(values)
+        self.assertEqual(3, len(elapsed))
+        self.assertEqual((7, 4), (mean(elapsed[-1]), median(elapsed[-1])))
+        stage_times = [elapsed[0]]
+        for earlier, later in zip(elapsed, elapsed[1:]):
+            stage_times.append([end - start for start, end in zip(earlier, later)])
+        self.assertEqual(5, sum(sorted(stage)[3] for stage in stage_times))
+        self.assertEqual(8, sorted(elapsed[-1])[3])
 
     def test_topic_filtering_precedes_pagination_and_is_independent_of_kind(self):
         def ids(**filters):

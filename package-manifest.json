@@ -249,10 +249,10 @@
       "sha256": "81ab423b210c1a331cf7e84d76e8ecf82b86906e473445810d77b4a05036dfd2"
     },
     {
-      "bytes": 42490,
+      "bytes": 46760,
       "license": "CC-BY-4.0",
       "path": "corpus/bibliography.md",
-      "sha256": "ed9fe266ca70a90ccba7f1051b421722aa3417a3b146d82523ee62d7223756db"
+      "sha256": "d74e54c5cccec2fb402f2ca61192122e58b72c1fbb4ceaaa79f5180a8d0cf9a0"
     },
     {
       "bytes": 7045,
@@ -303,10 +303,10 @@
       "sha256": "f673c0433c213f3db1b0ba1a303436ebe76afe0de5f1e61fbe16e02354ff12fc"
     },
     {
-      "bytes": 16471,
+      "bytes": 18586,
       "license": "CC-BY-4.0",
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md",
-      "sha256": "c4ef4f2433e663bdced6379d1df0471a5ff071106ed9fde2872015545bc3dcfb"
+      "sha256": "f4277c2c642be8e70ee0bb1081ddcf2152d990085d2e227c3ca3a50eb1a991c7"
     },
     {
       "bytes": 23282,
@@ -387,10 +387,10 @@
       "sha256": "e2ff344574c71ea8de0ad315fa97737692798a0471623def84cee0bc52d5f809"
     },
     {
-      "bytes": 28163,
+      "bytes": 35834,
       "license": "CC-BY-4.0",
       "path": "corpus/en/overview/software-operations.md",
-      "sha256": "a890f8d724b196b2ba18593155e007fe23397f4c3704a3136bc7f071d7b6a0ba"
+      "sha256": "64a675b1f815bc7c5abccd7b3eb6a60121b32741325280597b4e604b062d6c58"
     },
     {
       "bytes": 37773,
@@ -417,10 +417,10 @@
       "sha256": "57202b1431b2ca6d62ffb85da3204bb17c004a81497861e8d6ebd5a08753c624"
     },
     {
-      "bytes": 33728,
+      "bytes": 33944,
       "license": "CC-BY-4.0",
       "path": "corpus/en/patterns/OM.P05-protect-shared-capacity-and-control-release.md",
-      "sha256": "f072340ea0244055cb8076fa115b8028bdadb2b2e667632c98ae1c187331d2c7"
+      "sha256": "7372992915f0364643c059b30384575af5146717a53f75669d40bc06528f74e5"
     },
     {
       "bytes": 21371,
@@ -453,10 +453,10 @@
       "sha256": "30e019d6b8cd4efda7bd25efa471c61abd0768810d5c53fb5b137d97c8502125"
     },
     {
-      "bytes": 18346,
+      "bytes": 19976,
       "license": "CC-BY-4.0",
       "path": "corpus/en/patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md",
-      "sha256": "af8d71ab0e50ab3c080050a5b3d02e16cc7ea1399eda5970a148d549a16e7b9d"
+      "sha256": "234b0c5d93ae22547fe7386773ff3130f6b1e90ea96f236c92444ea0dc7ef077"
     },
     {
       "bytes": 19025,
@@ -495,10 +495,10 @@
       "sha256": "0d6b6fc1cbbe18ed871692bb9f9ac83c580fb71a012726ef137362bcf1704270"
     },
     {
-      "bytes": 18887,
+      "bytes": 19363,
       "license": "CC-BY-4.0",
       "path": "corpus/en/patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md",
-      "sha256": "5a5e17d9553c650136316d60b0dc794fd797288e9fb8b2e6a78df893f64aa234"
+      "sha256": "6d9b110ab4129939a983ce1183ed62347f8d73fea6284e76dda0c1312d46a780"
     },
     {
       "bytes": 13537,
@@ -681,6 +681,12 @@
       "sha256": "4e316dd304928df4b39e6b65bebe27490a5ab28d0d9f4497b578af58bc7d18bd"
     },
     {
+      "bytes": 2823,
+      "license": "MIT",
+      "path": "examples/standing-on-bits-pages.html",
+      "sha256": "f2c04d2edf7e765b6c39269f59609c80227190829923a8d31c19ff391dbdab81"
+    },
+    {
       "bytes": 1609,
       "license": "MIT",
       "path": "render.yaml",
@@ -759,10 +765,10 @@
       "sha256": "cc2d741512266b8f003d4e9c8ad30dc07c64a6d9ac08bcbb0b6b63578311cfba"
     },
     {
-      "bytes": 115305,
+      "bytes": 115444,
       "license": "MIT",
       "path": "selections/public.json",
-      "sha256": "0ead24d22db39c8fa383ff02704559eb6a23d08890725b3ea5a735e278c82490"
+      "sha256": "d7af2e5a34f8eacb354a4677830b6ea04239dca9bf38fc5d7069e3ea0758e7f6"
     },
     {
       "bytes": 1719,
@@ -873,10 +879,10 @@
       "sha256": "3edd366ae7ee1a6e9b12e482475b8010b90da1977bafbe4521a04a83c7b9d484"
     },
     {
-      "bytes": 18340,
+      "bytes": 21091,
       "license": "MIT",
       "path": "tests/test_public_corpus.py",
-      "sha256": "2de980b351736b7374483825379e45a92a1a874ee6ee88713fbf4e0e4e3a45c1"
+      "sha256": "dcd37667aa3f959209ac385d528520d49da6cb62297bde45301e8f9f164bce0c"
     },
     {
       "bytes": 41221,
@@ -969,5 +975,5 @@
       "sha256": "dda9f46c1f9130c5e8bfdcddedb0779f8ba3e743cb999f5a67a2d3692fe7fed8"
     }
   ],
-  "content_id": "aeadb5770eddfbd31ef7d1f81181912ad0d2868e88711601133578b898753220"
+  "content_id": "913ae8f92f26087f9c77c1ba29445415b2c61264e1055709057a130122062a08"
 }

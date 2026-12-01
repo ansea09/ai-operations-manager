@@ -2,14 +2,14 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.6.3
+version: 0.7.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
-updated: 2026-12-01
+updated: 2026-12-02
 topics:
   - library-use
 intended_use: Resolve an AOM source identifier to its author, edition, contribution and public source locator while preserving attribution and the source's scope.
@@ -112,6 +112,43 @@ In OM.P06, a date bound uses `P(completion date <= d)`; a minimum count uses `P(
 ## Flow, resource and economic sources
 
 The authoring work used selected sections of these sources, rather than claiming complete readings of all the books. Their contribution remains attributed when AOM supplies its own application, example or boundary check.
+
+<a id="OM.G08:TENDON-STANDING-ON-BITS-2022"></a>
+### Standing on Bits
+
+Steve Tendon, *Standing on Bits: Agile Software Engineering Management at Scale with the Theory of Constraints*. TameFlow Press, first edition, 17 January 2022. PDF ISBN 978-99957-44-17-5. [Publisher's edition](https://leanpub.com/standingonbits)
+
+The citations below use printed page numbers. In the 76-page PDF, printed page 1 is PDF page 2. To jump to the cited passages in your own copy, open the [page index included in the source package](../examples/standing-on-bits-pages.html) in a browser and select your PDF. You can also [download the page index from the project repository](https://github.com/ansea09/ai-operations-manager/raw/refs/heads/main/examples/standing-on-bits-pages.html). The index uses the book on your device.
+
+<a id="OM.G08:bits-release"></a>
+#### Two release signals — printed pp. 17, 34–36, 38
+
+Page 17 defines the MOVE. Pages 34–35 follow the item and package pulls through the two queues. Page 36 discusses sizing protection against the time needed to replenish. Page 38 distinguishes ready supply from the margin protecting the delivery date. Start the event sequence at PDF page 35 (`#page=35`). [Page links for this passage](../examples/standing-on-bits-pages.html#bits-release) · [Edition and PDF index](#OM.G08:TENDON-STANDING-ON-BITS-2022)
+
+<a id="OM.G08:bits-constraint"></a>
+#### Help a team or move the pacing point — printed pp. 25, 27, 29–31, 44–46, 48
+
+Page 27 looks back at time in each stage. Pages 29–31 assign prospective work to teams. Page 30 prints a multiplication where division is required. For items and items per week, the clearance scenario uses items divided by items per week, consistent with p. 25 (PDF pages 31 and 26). Pages 44–46 compare progress and margin over time for each package/team pair. Page 48 considers a lasting shift and the packages still to be ordered. [Page links for this passage](../examples/standing-on-bits-pages.html#bits-constraint) · [Edition and PDF index](#OM.G08:TENDON-STANDING-ON-BITS-2022)
+
+<a id="OM.G08:bits-age"></a>
+#### Cumulative age and empirical percentiles — printed pp. 39, 62–65
+
+Pages 63–64 use time from one start to each successive stage exit and distinguish waiting from processing. Page 65 connects the signal to help on a particular item. G03 uses the observed distribution in place of the shortcut from the mean on p. 39. The halfway rank discussed on p. 62 belongs to the median. The two numerical passages are PDF pages 40 and 63, and the stage diagram is PDF page 64. [Page links for this passage](../examples/standing-on-bits-pages.html#bits-age) · [Edition and PDF index](#OM.G08:TENDON-STANDING-ON-BITS-2022)
+
+<a id="OM.G08:bits-dependencies"></a>
+#### Dependencies and portfolio economics — printed pp. 54–56
+
+Pages 54–55 distinguish work that enables a sale, an observable outcome, development or delivery. Pages 55–56 consider shared architecture, exploratory spending and failure demand. The development and delivery distinction is on PDF page 56. [Page links for this passage](../examples/standing-on-bits-pages.html#bits-dependencies) · [Edition and PDF index](#OM.G08:TENDON-STANDING-ON-BITS-2022)
+
+<a id="OM.G08:bits-critical-chain"></a>
+#### Software packages within a critical-chain plan — printed pp. 49–50
+
+The diagram on PDF page 50 and the explanation on PDF page 51 connect the overall CCPM plan, the software package queue, and the teams that pull individual items. G09 applies the three decisions to an agreed test-stand handover. [Page links for this passage](../examples/standing-on-bits-pages.html#bits-critical-chain) · [Edition and PDF index](#OM.G08:TENDON-STANDING-ON-BITS-2022)
+
+<a id="OM.G08:bits-escalation"></a>
+#### Escalation and return to work — printed pp. 13, 67–69
+
+Page 13 names the reach, frequency and latency of feedback. Pages 67–69 follow a problem beyond the team's power to resolve and describe management's response. The response rules are on PDF page 70. P12 adds four observable events so a team can locate the delay in a particular episode. [Page links for this passage](../examples/standing-on-bits-pages.html#bits-escalation) · [Edition and PDF index](#OM.G08:TENDON-STANDING-ON-BITS-2022)
 
 <a id="OM.G08:Roser-Pull-2021"></a>
 ### All About Pull Production

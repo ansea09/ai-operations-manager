@@ -2,9 +2,9 @@
 id: OM.P12
 kind: pattern
 title: Reconcile Handoffs and Recover Orphaned Work
-version: 0.3.7
+version: 0.4.0
 language: en
-updated: 2026-12-01
+updated: 2026-12-02
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -17,6 +17,8 @@ applicability:
   - A request, completed contribution or expected acceptance has no reliable account of its next responsible step.
   - The practitioner can inspect the applicable handoff rule and evidence from the sending and receiving sides.
 source_refs:
+  - id: TENDON-STANDING-ON-BITS-2022
+    description: Pages 13 and 67–69 connect the reach, frequency and delay of feedback with management response when a team needs authority to act. The four-event escalation trace is an AOM application.
   - id: AOM-OPS-GUIDES-2026-11-26
     description: The bibliography identifies the guide sections and other sources used in this AOM extension.
   - id: AOM-R1R4-2026-11-26
@@ -82,6 +84,15 @@ For this pattern, an orphaned continuation is a required next action for which t
 | Result accepted | The stated result/version met the applicable acceptance basis | Every later obligation or customer outcome |
 
 These distinctions do not prescribe six mandatory tracker statuses or a new manual acknowledgement for every step. An existing queue or atomic transaction can establish several events when its actual rule and evidence support that interpretation. One performer can retain responsibility across actions without handing work to themselves. Final-result acceptance may also create a further obligation, such as deployment or support; follow it only when it belongs to the required result.
+
+<a id="OM.P12:escalation-return"></a>
+## Trace a blocker from discovery to resumed work
+
+When a team cannot remove a blocker within its authority, trace one case on one clock. Record when the team noticed the block, when the request reached the person empowered to resolve it, when the team received an answer it could act on, and when the blocked work actually resumed. If the team already has authority and a usable remedy, help it act directly.
+
+Suppose a tester detects blocked access at 09:00. The access owner receives the request at 09:15 and acknowledges it. At 09:45 the tester receives a working credential and permission to use it. Testing resumes in the next stand slot at 11:00. Routing took **15 minutes**, getting an executable answer back took **30 minutes**, and the wait after the answer took **75 minutes**. Protecting an earlier stand slot would address the largest interval in this case. If a reply only promises credentials, the answer is still outstanding. If credentials work but no test has restarted by the cutoff, record the ongoing wait and its owner.
+
+For recurring blocks, compare similar episodes over a stated window. Check who can notice the block, who can decide, how often they can respond and which interval accounts for the delay before changing the escalation route. [Standing on Bits, pp. 13, 67–69](../../bibliography.md#OM.G08:bits-escalation)
 
 <a id="OM.P12:inputs"></a>
 ## Minimum inputs
