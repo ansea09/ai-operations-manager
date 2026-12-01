@@ -1,0 +1,19 @@
+name: Ask a methodology question
+description: Ask the author about an operating decision, a method or the next step.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Your GitHub profile, question and replies will be public. Check [email availability](https://operationsmanagement.tools/feedback#private) before writing if the question or its answer could reveal confidential details. Return to this issue for the author's reply.
+  - type: textarea
+    id: question
+    attributes:
+      label: What question would help you decide what to do next?
+      description: Say what decision you face and where you are stuck. General terms are enough.
+    validations:
+      required: true
+  - type: input
+    id: method
+    attributes:
+      label: Which public AOM method or edition did you use?
+      description: Optional. A public material ID or version is enough.

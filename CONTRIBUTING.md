@@ -22,4 +22,6 @@ This statement is a contribution attestation, not a copyright assignment. Filing
 
 ## Report an issue or rights concern
 
-Use the channel through which you received this package to reach the maintainer; this package does not advertise a hosted issue tracker or dedicated reporting endpoint. For a reproducible defect, include the package content ID, Python version, command and relevant error, without secrets or private input. For a source or rights concern, identify the file or unit, the source and the requested correction. The maintainer can then inspect the actual edition and decide whether to correct it or stop serving it.
+For questions about a method or what happened when you used it, open the [contact page](https://operationsmanagement.tools/feedback). For a public report, use the [GitHub issue chooser](https://github.com/ansea09/ai-operations-manager/issues/new/choose). Your GitHub profile, report and replies will be visible to everyone. Use email for details you choose to share privately with the author. For a reproducible defect, include the package content ID, Python version, command and relevant error. Omit private inputs and secrets. For a rights concern, identify the file or unit, the source and the requested correction.
+
+When publishing a fork, update the contact links in the three files under `.github/ISSUE_TEMPLATE/` to identify the operator who will handle its feedback.

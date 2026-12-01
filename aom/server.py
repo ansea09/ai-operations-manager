@@ -95,7 +95,7 @@ def _inline_schema(value, document):
     return {'allOf': [resolved, siblings]} if siblings else resolved
 
 
-def make_mcp(library, *, public=False):
+def make_mcp(library, *, public=False, contact_guidance=''):
     from mcp.server.lowlevel import Server
     import mcp.types as types
     _bound_sdk_diagnostics()
@@ -103,6 +103,7 @@ def make_mcp(library, *, public=False):
     server = Server('AI Operations Manager', version=__version__, website_url=library.public_origin,
                     icons=[types.Icon(**icon(library.public_origin))],
                     instructions='Use for operational decisions, including what to tell a recipient, whether work is complete, and what to verify before acting. ' + mode + ' ' + BOOTSTRAP
+                    + (' ' + contact_guidance if contact_guidance else '')
                     + '\n\n' + EDITORIAL_GUIDANCE)
     schema = json.loads((Path(__file__).resolve().parents[1] / 'schemas/application-contract.schema.json').read_text())
     definitions = []
@@ -128,6 +129,8 @@ def make_mcp(library, *, public=False):
             return types.CallToolResult(content=[types.TextContent(type='text', text='Unsupported library operation.')], isError=True)
         content = [types.TextContent(type='text', text=json.dumps(result, ensure_ascii=False))]
         hint = response_guidance(result)
+        if contact_guidance and name == 'get_corpus_status' and result['status'] == 'ok':
+            hint = ' '.join(filter(None, (hint, contact_guidance)))
         if hint:
             content.append(types.TextContent(type='text', text='Client retrieval guidance (not source text): ' + hint))
         if name == 'get_corpus_status' and result['status'] == 'ok':
@@ -189,13 +192,17 @@ def create_app(store, *, public=None, ready_snapshot=None):
     from starlette.middleware.trustedhost import TrustedHostMiddleware
     import anyio
     from .snapshot import PUBLIC_SCOPE
+    from .feedback_routes import FeedbackRoutes
     from .hosting import PublicHosting, PublicBoundary
     if public is not None and not isinstance(public, PublicHosting):
         raise AOMError('invalid_argument', 'Unsupported public hosting configuration.')
     library = Library(Path(store), required_scope=PUBLIC_SCOPE if public is not None else None,
                       worker_limit=public.max_concurrent if public is not None else None,
                       public_origin=public.origin if public is not None else None)
-    mcp = make_mcp(library, public=public is not None)
+    managed_origins = ('https://operationsmanagement.tools', 'https://ai-operations-manager-e6nn.onrender.com')
+    official = public is not None and public.origin in managed_origins
+    feedback = FeedbackRoutes.from_environment(official=official)
+    mcp = make_mcp(library, public=public is not None, contact_guidance=feedback.guidance(library.public_origin))
     manager = StreamableHTTPSessionManager(mcp, stateless=True, json_response=True,
         security_settings=TransportSecuritySettings(allowed_hosts=list(public.authorities) if public else ['127.0.0.1:*', 'localhost:*', '[::1]:*'],
             allowed_origins=list(public.origins) if public else ['http://127.0.0.1:*', 'http://localhost:*', 'http://[::1]:*']))
@@ -205,8 +212,6 @@ def create_app(store, *, public=None, ready_snapshot=None):
     # This stateless endpoint never issues a session ID to terminate with DELETE.
     mcp_methods = ('GET', 'HEAD', 'POST', 'OPTIONS')
     catalog_path = CATALOG
-    managed_origins = ('https://operationsmanagement.tools', 'https://ai-operations-manager-e6nn.onrender.com')
-    official = public is not None and public.origin in managed_origins
 
     class Transport:
         async def __call__(self, scope, receive, send):
@@ -242,7 +247,8 @@ def create_app(store, *, public=None, ready_snapshot=None):
                 edition_data = corpus_status['data']
                 visible_snapshot = corpus_status['snapshot']
         body = layout(title, content, visible_snapshot, public=public is not None, section=section,
-                      catalogue=catalogue, search=search_form, version=version, official=official, edition_data=edition_data)
+                      catalogue=catalogue, search=search_form, version=version, official=official, edition_data=edition_data,
+                      contact_label=feedback.contact_label if feedback.enabled else '')
         policy = ("default-src 'none'; style-src 'self'; img-src 'self'; "
                   "font-src https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
         if section == 'connect':
@@ -484,8 +490,9 @@ def create_app(store, *, public=None, ready_snapshot=None):
             '> A read-only English library of operations management methods.\n\n'
             '## Connect\n\n'
             f'- [MCP endpoint]({origin}/mcp): Connect with Streamable HTTP and no authentication.\n'
-            f'- [Setup guide]({origin}/connect): Instructions for configuring an MCP client.\n\n'
-            'Call `get_corpus_status` with no arguments to verify the connection.\n\n' + BOOTSTRAP + '\n')
+            f'- [Setup guide]({origin}/connect): Instructions for configuring an MCP client.\n'
+            + (f'- [{feedback.contact_label}]({origin}/feedback): See available contact options.\n' if feedback.enabled else '')
+            + '\nCall `get_corpus_status` with no arguments to verify the connection.\n\n' + BOOTSTRAP + '\n')
 
     async def ai_catalog(request):
         origin = site_origin(request)
@@ -714,6 +721,8 @@ def create_app(store, *, public=None, ready_snapshot=None):
         if navigation_available:
             content += '<p class="meta">' + topic_links(card, snapshot) + '</p>'
         content += '<code>' + escape(card['id']) + ' v' + escape(card['unit_version']) + '</code></details>'
+        if feedback.enabled:
+            content += '<p>' + anchor('/feedback', feedback.contact_label + ' about this method') + '</p>'
         content += links
         content += '<details><summary>View source — exact canonical Markdown</summary><pre id="canonical-text">' + escape(data['text']) + '</pre></details>'
         content += routes + relationships(card, snapshot, cards) + sources(card, snapshot, sections)
@@ -915,8 +924,11 @@ def create_app(store, *, public=None, ready_snapshot=None):
     async def privacy(request):
         return await page('Request privacy', privacy_text, snapshot=None)
 
+    async def contact(request):
+        return await page('Contact and feedback', feedback.page(anchor), snapshot=None, search_form='', section='feedback')
+
     async def about(request):
-        return await page('About, provenance & feedback', about_library(), snapshot=None, search_form='')
+        return await page('About, provenance & feedback', about_library(feedback.contact_label if feedback.enabled else ''), snapshot=None, search_form='')
 
     async def editions(request):
         result = await invoke('get_corpus_status', {})
@@ -939,7 +951,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
         Route('/llms.txt', agent_guide), Route(catalog_path, ai_catalog),
         Route('/publication/{publication}', contents), Route('/unit/{unit}', unit),
         Route('/search', search), Route('/status', status), Route('/healthz', health),
-        Route('/connect', connect), Route('/privacy', privacy), *information_routes,
+        Route('/connect', connect), Route('/privacy', privacy), Route('/feedback', contact), *information_routes,
         Route('/mcp', Transport(), methods=mcp_methods)], lifespan=lifespan)
     app.state.library = library
 

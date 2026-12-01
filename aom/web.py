@@ -67,7 +67,9 @@ def publisher_footer(edition, edition_data):
     )
 
 
-def about_library():
+def about_library(contact_label=''):
+    contact = ('<p><a href="/feedback">' + escape(contact_label) + '</a> about applying a method.</p>'
+               if contact_label else '')
     return (
         '<article class="info-page"><h1>About, provenance &amp; feedback</h1>'
         '<h2 id="author">Anna Lubenchenko</h2><p>Anna Lubenchenko writes and maintains AI Operations Manager. '
@@ -78,7 +80,8 @@ def about_library():
         f'The <a href="{LICENSING}">source licences</a> explain how to credit and reuse the material.</p>'
         '<h2 id="feedback">Feedback</h2><p>For a public question or correction, '
         f'<a href="{SOURCE_REPO}/issues">open a GitHub issue</a>. Include the page URL or material ID, '
-        'the edition if known, and the change you are suggesting. Keep private details out of public issues.</p></article>'
+        'the edition if known, and the change you are suggesting. Keep private details out of public issues.</p>'
+        + contact + '</article>'
     )
 
 
@@ -99,7 +102,7 @@ def edition_page(status):
 
 
 def layout(title, content, snapshot, *, public, section='', catalogue='/catalogue', search=None, version='',
-           official=False, edition_data=None):
+           official=False, edition_data=None, contact_label=''):
     def nav_link(url, label, key):
         active = ' aria-current="page"' if key == section else ''
         return f'<a href="{escape(url, quote=True)}"{active}>{label}</a>'
@@ -108,6 +111,8 @@ def layout(title, content, snapshot, *, public, section='', catalogue='/catalogu
     if catalogue:
         navigation += nav_link(catalogue, 'Catalogue', 'catalogue')
     navigation += nav_link('/connect', 'Connect MCP', 'connect')
+    if contact_label:
+        navigation += nav_link('/feedback', escape(contact_label), 'feedback')
     discovery = 'Public methods library' if public else 'Local methods library'
     search_tools = search_box() if search is None else search
     if search_tools:
