@@ -591,10 +591,10 @@
       "sha256": "3bc906ff9d4565e0c0fcd52efaf4e4c2d9299ec4d204080acd6609f568d06d8b"
     },
     {
-      "bytes": 9829,
+      "bytes": 11849,
       "license": "CC-BY-4.0",
       "path": "docs/render-cutover.md",
-      "sha256": "1e9cdec76193386e88944c980622ab1e1a9cd15a435da41936145522f38e8d64"
+      "sha256": "19a77bbd3e45b3eb5926e38baccea4e970c9d751850d4dd3d563d3b61ee36bbf"
     },
     {
       "bytes": 2293,
@@ -747,10 +747,10 @@
       "sha256": "a85c4de02cad839b8f08bc6196d8cf2e67ed7f5414ac76e34bf5fbdd4d4f4dfd"
     },
     {
-      "bytes": 8337,
+      "bytes": 14196,
       "license": "MIT",
       "path": "scripts/probe_rollout.py",
-      "sha256": "b5814c2026bb9f5917b5b07c24490a7664425924960b44321213fb0c53fce042"
+      "sha256": "9b8bbbd39f87b0325d06e0bebafb8c783f55945d6f9d923efb7ccdfc4a5c0849"
     },
     {
       "bytes": 9929,
@@ -927,6 +927,12 @@
       "sha256": "8f51baadff0ed05f616ed684a1832344c65663a099c4e27df1e64133c7c1eb1b"
     },
     {
+      "path": "tests/test_rollout_probe.py",
+      "bytes": 8412,
+      "sha256": "1b167b90551e3f5fe8a38f9fb4f849af0cd102e739765cb14839cbce035e1e8a",
+      "license": "MIT"
+    },
+    {
       "bytes": 22240,
       "license": "MIT",
       "path": "tests/test_search_discovery.py",
@@ -963,5 +969,5 @@
       "sha256": "dda9f46c1f9130c5e8bfdcddedb0779f8ba3e743cb999f5a67a2d3692fe7fed8"
     }
   ],
-  "content_id": "d6028caf49196e363042cbc73964dc318d390790ce49e125f5ce7a3ac2e172eb"
+  "content_id": "989eb7819f0be90d7f4cbf635032d1d2c3ec47a165b9127d3fa0b386ccca25e1"
 }
