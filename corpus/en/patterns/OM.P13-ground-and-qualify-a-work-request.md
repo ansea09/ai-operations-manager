@@ -2,9 +2,9 @@
 id: OM.P13
 kind: pattern
 title: Ground and Qualify a Work Request
-version: 0.4.0
+version: 0.4.1
 language: en
-updated: 2026-11-30
+updated: 2026-12-01
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -148,9 +148,9 @@ Reopen the affected part when the operating condition, recipient/use, obligation
 
 The internal evaluation specification defines P13-A through P13-D and cross-cutting checks for formulation versus formatting, inquiry versus implementation, and changed grounds.
 
-The procedure is an AI Operations Manager design proposal from the user's requirement. It selectively uses the E.11.PUR distinctions between problem-frame fit and an actual problem, an expected and achieved result, current reusable grounds and repeated work, and recommendation and authorization. This does not claim to implement C.22.PFR or the complete FPF pattern-use protocol. E.11.PUR by Anatoly Levenchuk, FPF Library, was read in full through MCP FPF Tools at snapshot `20261119T222731Z-7829b2bb5a02c59d`, commit `d325a051ac7b2bb37cd870f90b4ed8b2d0426e58`; see the pinned source above and [licensing notice](https://github.com/ailev/FPF/blob/d325a051ac7b2bb37cd870f90b4ed8b2d0426e58/LICENSING.md). The examples are constructed.
+This AOM procedure uses the E.11.PUR distinctions between problem-frame fit and an actual problem, an expected and achieved result, current reusable grounds and repeated work, and recommendation and authorization. This does not claim to implement C.22.PFR or the complete FPF pattern-use protocol. E.11.PUR by Anatoly Levenchuk, FPF Library, was read in full through MCP FPF Tools at snapshot `20261119T222731Z-7829b2bb5a02c59d`, commit `d325a051ac7b2bb37cd870f90b4ed8b2d0426e58`; see the pinned source above and [licensing notice](https://github.com/ailev/FPF/blob/d325a051ac7b2bb37cd870f90b4ed8b2d0426e58/LICENSING.md). The examples are constructed.
 
-Version 0.2.0 adds the bounded R1–R4 application above and links to the new methods. The earlier source edition remains its historical basis; this extension does not requalify that source.
+Version 0.2.0 adds the bounded R1–R4 application above and links to the new methods. The extension draws on the earlier source edition cited above.
 
 Version 0.3.0 adds the reconsideration of continuing work, preserved results and actual commitment-change authority. Internal design input informed this extension.
 

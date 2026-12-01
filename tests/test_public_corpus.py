@@ -18,7 +18,7 @@ from scripts.check_engineering_contracts import validate, schema_support
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTION = ROOT / "selections/public.json"
-REVISION = "aom-0.19.0-free-author-email"
+REVISION = "aom-0.19.1-library-edition"
 SPEC = importlib.util.spec_from_file_location("prepare_public_selection_for_tests", ROOT / "scripts/prepare_public_selection.py")
 PREPARE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PREPARE)
@@ -172,6 +172,21 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                                  (meta["editorial_status"], meta["distribution"], meta["validation_refs"]))
         self.assertNotIn("validation", self.call("get_corpus_status")["data"])
 
+    def test_published_materials_omit_editorial_review_labels(self):
+        # Include source notes in frontmatter as well as the reader's prose.
+        labels = (
+            "received editorial review",
+            "does not requalify that source",
+            "checked independently during authoring",
+            "qualified guide findings",
+            "ai operations manager design proposal",
+            "authored proposals based on the user's design requirement",
+        )
+        for unit_id, original in self.original.items():
+            with self.subTest(unit=unit_id):
+                body = " ".join(original.decode("utf-8").casefold().split())
+                self.assertEqual([], [label for label in labels if label in body])
+
     def test_planned_body_is_unavailable_while_unknown_id_is_not_found(self):
         absent = {u["id"]: u for u in self.selection["unavailable_entries"]}
         self.assertEqual(8, len(absent))
@@ -205,7 +220,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
     def test_current_source_revision_and_metadata_mapping_are_explicit(self):
         self.assertEqual([{"id": "AOM.Library", "revision": REVISION}], self.selection["source_revisions"])
         self.assertEqual([{"id": "AOM.Library", "title": "AI Operations Manager",
-                           "version": "0.19.0", "language": "en"}], self.selection["publications"])
+                           "version": "0.19.1", "language": "en"}], self.selection["publications"])
         for unit in self.selection["units"]:
             with self.subTest(id=unit["metadata"]["id"]):
                 self.assertTrue(unit["path"].startswith("corpus/en/") or (unit["metadata"]["id"] == "OM.G08" and unit["path"] == "corpus/bibliography.md"))

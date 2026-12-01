@@ -2,7 +2,7 @@
 id: OM.P05
 kind: pattern
 title: Protect Shared Capacity and Control Release
-version: 0.2.6
+version: 0.2.7
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -23,7 +23,7 @@ source_refs:
   - id: TENDON-TAMEFLOW-2022
     description: Steve Tendon, The Book of TameFlow, edition 17 January 2022; chapters 8–9, 11, 13–14 and 17. Future workload, distinct buffer purposes and recovery alternatives are adapted without universal thresholds or gains.
   - id: AOM-OPS-GUIDES-2026-11-26
-    description: Internal authored synthesis of qualified guide findings; examples are constructed.
+    description: AOM draws on the operating guides listed in the bibliography. The examples are constructed.
   - id: FPF-OPS102-423f9d3
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3433-L3696
     description: Operations Management Principles Framework, 27 October 2026 edition; OPS.10.2, especially sections 4.2–4.6 and 5.2–5.4; source commit 423f9d3fef92bafec7b092b910e8ce056a0f607d.

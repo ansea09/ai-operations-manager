@@ -2,9 +2,9 @@
 id: OM.G01
 kind: guide
 title: From Team Work to Recipient Use
-version: 0.2.5
+version: 0.2.6
 language: en
-updated: 2026-11-30
+updated: 2026-12-01
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -19,7 +19,7 @@ applicability:
   - Several creation, delivery and use routes are being treated as one flow.
 source_refs:
   - id: AOM-OPS-GUIDES-2026-11-26
-    description: Authored extension from selectively reviewed operating guides and library sources; public sources and contribution limits are identified in the bibliography.
+    description: The bibliography identifies the guide sections and other sources used in this AOM extension.
   - id: FPF-OPS11.1-423f9d3
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180
   - id: AOM-R1R4-2026-11-26
