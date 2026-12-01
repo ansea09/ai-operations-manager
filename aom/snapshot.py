@@ -16,6 +16,7 @@ from urllib.parse import quote
 from .common import AOMError, canonical_bytes, sha256_bytes
 from .constraints import valid_identifier, valid_topic
 from .navigation import parse_sections
+from .diagnostic import INDEX_RULES, LEGACY_INDEX_RULES, search_text, validate_routes
 
 SELECTION_VERSION = "aom-i1-selection-v1"
 SNAPSHOT_VERSION = "aom-i1-snapshot-v1"
@@ -246,7 +247,7 @@ def _verify_manifest(snapshot_dir):
         _fail("Snapshot identity is invalid.", "unavailable")
     if HASH.fullmatch(folder.name) and folder.name != digest:
         _fail("Snapshot directory and identity disagree.", "unavailable")
-    if identity["canonicalization_rule"] != "aom-content-json-v1" or identity["index_rules_version"] != "sqlite-fts5-unicode61-v1" or identity["delivery_rules_version"] != "aom-exact-codepoints-v1":
+    if identity["canonicalization_rule"] != "aom-content-json-v1" or identity["index_rules_version"] not in {INDEX_RULES, LEGACY_INDEX_RULES} or identity["delivery_rules_version"] != "aom-exact-codepoints-v1":
         _fail("Snapshot rule versions are unsupported.", "unavailable")
     if envelope[0] in PUBLIC_SCOPES:
         _license_files(identity["license_files"])
@@ -349,7 +350,7 @@ def _verify_index(folder, manifest, bodies=None):
         if rows != [_row(u, bodies[u["id"]]) for u in units]:
             _fail("Search rows disagree with canonical content.", "unavailable")
         fts = connection.execute("SELECT id,title,text FROM search_index ORDER BY id").fetchall()
-        if fts != [(u["id"], u["title"], bodies[u["id"]]) for u in units]:
+        if fts != [(u["id"], u["title"], search_text(bodies[u['id']], u['id'], manifest['content_identity']['index_rules_version'])) for u in units]:
             _fail("FTS rows disagree with canonical content.", "unavailable")
 
 
@@ -375,6 +376,11 @@ def _verify_snapshot(snapshot_dir, check_index):
     if actual_files - expected_files or expected_files - actual_files - ({"index.sqlite"} if not check_index else set()):
         _fail("Snapshot package contains missing or unexpected files.", "unavailable")
     bodies = {u["id"]: _read_unit(folder, u) for u in manifest["units"]}
+    units = {unit['id']: unit for unit in manifest['units']}
+    unavailable = {entry['id'] for entry in manifest['content_identity'].get('unavailable_entries', [])}
+    if manifest['content_identity']['index_rules_version'] == INDEX_RULES:
+        for unit in manifest['units']:
+            validate_routes(bodies[unit['id']], unit, units, unavailable)
     if check_index:
         _verify_index(folder, manifest, bodies)
     return manifest

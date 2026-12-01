@@ -94,6 +94,8 @@ Once the recipient can act on the agreed scope, hand over the example and the ev
 
 Read the selected material in full. Several rows may describe the same ticket. Choose the one whose result someone needs next, and carry any established evidence forward.
 
+If the unresolved choice concerns the request's grounds, next action, receiving responsibility, completion evidence or waiting disposition, compare the [five compact routes in G04](compose-patterns-through-receiving-results.md#OM.G04:diagnostic-routes). Through MCP, request `get_table_of_contents(publication="AOM.Library", route="OM.G04", expected_snapshot=<current snapshot>)`, then inspect the relevant returned route. Use its decisive condition to choose the contribution needed now. Reuse an adequate agreement, accepted queue or completed check; a status or empty field alone cannot select the remedy. Continue directly when a sufficient result or known procedure settles the question. The decisions below remain available for the wider software operating scope.
+
 | What the manager needs to decide | What to check and what to return |
 | --- | --- |
 | **What problem are we solving, and what can start?** | When the receiving decision or intended behaviour is unclear, use [P13](../patterns/OM.P13-ground-and-qualify-a-work-request.md) to obtain the clarification that changes the work. With the purpose established, [P14](../patterns/OM.P14-select-a-method-and-prepare-the-next-step.md) prepares a method, inputs, next action, work product and recipient. Use [P04](../patterns/OM.P04-prepare-and-admit-work-proportionately.md) if permission and readiness to start remain open. |

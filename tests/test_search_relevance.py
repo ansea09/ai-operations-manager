@@ -227,7 +227,9 @@ class PublicSearchDiscoveryTests(unittest.TestCase):
 
     def test_unfiltered_public_queries_retain_useful_first_candidates(self):
         cases = {
-            "completion evidence": "OM.P14", "task completion evidence": "OM.P14",
+            # A general completion-evidence question can need qualification
+            # (P02) or a prepared continuation (P14); it does not prescribe P14.
+            "completion evidence": {"OM.P02", "OM.P14"}, "task completion evidence": "OM.P14",
             "resource window": "OM.P14", "QA result handoff": "OM.P12",
             "contract acceptance": "OM.P13", "work request missing": "OM.P13",
             "readiness admission": "OM.P04", "service fallback": "OM.P09",
@@ -238,7 +240,10 @@ class PublicSearchDiscoveryTests(unittest.TestCase):
                 response = self.library.call({"tool": "search", "arguments": {"query": query, "limit": 3}})
                 self.assertEqual("ok", response["status"], response)
                 ids = [row["id"] for row in response["data"]["results"]]
-                self.assertIn(expected, ids)
+                if isinstance(expected, set):
+                    self.assertTrue(expected.intersection(ids), ids)
+                else:
+                    self.assertIn(expected, ids)
                 reversed_query = " ".join(reversed(query.split()))
                 reversed_response = self.library.call({"tool": "search", "arguments": {"query": reversed_query, "limit": 3}})
                 self.assertEqual(ids, [row["id"] for row in reversed_response["data"]["results"]])

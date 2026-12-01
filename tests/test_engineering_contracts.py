@@ -102,6 +102,64 @@ class ContractMutationTests(unittest.TestCase):
         errors = checks.check_bundle(self.schema, self.bundle, self.relations)
         self.assertTrue(any('unsupported schema keyword' in e for e in errors), errors)
 
+    def test_diagnostic_choice_and_array_bounds_are_checked(self):
+        arguments = {'publication': 'AOM.Library', 'expected_snapshot': 'snapshot', 'route': 'OM.G04'}
+        request = {'tool': 'get_table_of_contents', 'arguments': arguments}
+        self.assertEqual([], checks.validate(request, self.schema['$defs']['request'], self.schema))
+        arguments['unit'] = 'OM.P13'
+        self.assertTrue(checks.validate(request, self.schema['$defs']['request'], self.schema))
+        arrays = {'type': 'array', 'minItems': 1, 'maxItems': 2, 'uniqueItems': True, 'items': {'type': 'string'}}
+        self.assertEqual([], checks.validate(['A', 'B'], arrays, arrays))
+        for value in ([], ['A', 'A'], ['A', 'B', 'C']):
+            self.assertTrue(checks.validate(value, arrays, arrays))
+
+    def test_material_batch_cannot_lose_a_requested_item(self):
+        self.case('CT31-read-materials-last')['exchange']['response']['data']['items'].pop(1)
+        self.assert_rejected('material items are missing, duplicated or out of request order')
+
+    def test_material_batch_cannot_reorder_requested_items(self):
+        items = self.case('CT31-read-materials-last')['exchange']['response']['data']['items']
+        items[0], items[1] = items[1], items[0]
+        self.assert_rejected('material items are missing, duplicated or out of request order')
+
+    def test_material_batch_keeps_explicit_unavailable_item(self):
+        self.case('CT31-read-materials-last')['exchange']['response']['data']['items'].pop()
+        self.assert_rejected('material batch loses items or has incorrect completion')
+
+    def test_material_batch_preserves_canonical_unicode_text(self):
+        read = self.case('CT30-read-materials-first')['exchange']['response']['data']['items'][0]['data']
+        read['text'] = read['text'].replace('café', 'cafe')
+        self.assert_rejected('material item FIX.P01 has incorrect read text')
+
+    def test_material_batch_hash_identifies_the_complete_body(self):
+        read = self.case('CT30-read-materials-first')['exchange']['response']['data']['items'][0]['data']
+        read['content_sha256'] = '0' * 64
+        self.assert_rejected('material item FIX.P01 has incorrect read content_sha256')
+
+    def test_material_batch_cannot_skip_characters_on_resume(self):
+        read = self.case('CT31-read-materials-last')['exchange']['response']['data']['items'][0]['data']
+        read['offset'] += 1
+        self.assert_rejected('material item FIX.P01 has incorrect read offset')
+
+    def test_material_batch_cannot_complete_a_partial_item(self):
+        read = self.case('CT30-read-materials-first')['exchange']['response']['data']['items'][0]['data']
+        read['complete'], read['next_offset'] = True, None
+        self.assert_rejected('material item FIX.P01 has incorrect read complete')
+
+    def test_material_continuation_preserves_requested_units(self):
+        following = self.case('CT30-read-materials-first')['exchange']['response']['data']['next_request']
+        following['arguments']['units'].reverse()
+        self.assert_rejected('material continuation changes identity, budget or text position')
+
+    def test_material_continuation_cursor_preserves_text_position(self):
+        self.bundle['cursor_bindings']['fixture-materials-part-2']['offset'] += 1
+        self.assert_rejected('material continuation changes identity, budget or text position')
+
+    def test_material_batch_budget_counts_the_entire_application_response(self):
+        response = self.case('CT31-read-materials-last')['exchange']['response']
+        response['data']['items'][-1]['error']['message'] = 'x' * 32768
+        self.assert_rejected('material batch exceeds its application JSON byte budget')
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -177,10 +177,14 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
         async with self.session() as client:
             status = await client.call_tool('get_corpus_status', {})
             tools = await client.list_tools()
+            self.assertTrue(all('OM.G05' in tool.description for tool in tools.tools))
+            usage = await client.call_tool('read_section', {
+                'publication': 'AOM.Library', 'section': 'OM.G05', 'expected_snapshot': self.snapshot})
+            self.assertTrue(usage.structuredContent['data']['complete'])
             for topic, uid in profiles.items():
                 with self.subTest(topic=topic):
                     self.assertIn(uid, status.content[1].text)
-                    self.assertTrue(all(uid in tool.description for tool in tools.tools))
+                    self.assertIn(uid, usage.structuredContent['data']['text'])
                     result = await client.call_tool('search', {
                         'query': uid, 'topic': topic, 'expected_snapshot': self.snapshot})
                     data = result.structuredContent['data']
