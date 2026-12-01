@@ -70,6 +70,9 @@ def ensure_policy(store):
 
 
 def serving_policy(store, snapshot):
+    from .release_policy import managed, decision
+    if managed(store):
+        return decision(snapshot)
     record = policy_record(store)
     item = record['decisions'].get(snapshot, {'disposition': 'available', 'reason': 'Local operation only; hosted-service admission is separate.',
                                             'decision_ref': 'local-default', 'replacement': None, 'recorded_at': None})
@@ -79,6 +82,9 @@ def serving_policy(store, snapshot):
 
 def record_disposition(store, snapshot, disposition, *, reason, decision_ref, expected_revision, replacement=None):
     from .store import _root, _id, _admin_lock, _snapshot_path
+    from .release_policy import managed
+    if managed(store):
+        raise AOMError("invalid_argument", "Update the independent publication control record for this release.")
     if (not _id(snapshot) or disposition not in FLAGS
             or not all(isinstance(x, str) and x.strip() and len(x) <= 2048 for x in (reason, decision_ref))
             or type(expected_revision) is not int or expected_revision < 0
