@@ -20,8 +20,36 @@ from aom.admission import serving_policy
 from aom.build import build
 from aom.common import AOMError, sha256_bytes
 from aom.hosting import PublicHosting
+from aom.release_policy import PublicationPolicyError
 from aom.snapshot import PUBLIC_SCOPE, _relative_file
 from aom.store import activate, status
+
+
+class StartupFailure(AOMError):
+    def __init__(self, phase, reason):
+        super().__init__('unavailable', 'Public startup refused; inspect the reported phase and reason.')
+        self.phase, self.reason = phase, reason
+
+
+@contextmanager
+def startup_phase(name):
+    """Keep useful diagnoses without exposing exception text, paths or secrets."""
+    try:
+        yield
+    except StartupFailure:
+        raise
+    except (AOMError, ValueError, OSError, TypeError, KeyError) as exc:
+        if isinstance(exc, PublicationPolicyError):
+            reason = exc.reason
+        elif isinstance(exc, AOMError):
+            reason = exc.code if exc.code in {'unavailable', 'invalid_argument', 'snapshot_mismatch'} else 'application_error'
+        else:
+            reason = 'io_error' if isinstance(exc, OSError) else 'invalid_configuration_or_artifact'
+        raise StartupFailure(name, reason) from exc
+
+
+def startup_event(event):
+    print(json.dumps(event), file=sys.stderr, flush=True)
 
 
 def configuration(env):
@@ -95,59 +123,75 @@ def stage_release(source, release, store, cursor_key_hex):
     from aom.release_policy import install_policy
     from scripts.build_release import release_snapshot
 
-    if not isinstance(cursor_key_hex, str) or not re.fullmatch('[0-9a-fA-F]{64}', cursor_key_hex):
-        raise ValueError('An explicit 32-byte cursor key is required.')
-    source = Path(source).resolve()
-    if not release or not isinstance(release, (str, Path)):
-        raise ValueError('A public release directory is required.')
-    release = source / release
-    folder, manifest_hash = release_snapshot(source, release)
-    store = Path(store)
-    if not store.is_absolute() or store.is_symlink():
-        raise ValueError('The instance store needs a real absolute directory.')
-    store = store.resolve()
-    if any(store.is_relative_to(p) or p.is_relative_to(store) for p in (source, release.resolve())):
-        raise ValueError('The instance store must be separate from source and release files.')
-    store.mkdir(parents=True, exist_ok=True, mode=0o700)
-    with tempfile.TemporaryDirectory(prefix='instance-', dir=store) as temporary:
-        instance = Path(temporary)
-        snapshot = folder.name
-        destination = instance / 'snapshots' / snapshot
-        shutil.copytree(folder, destination, symlinks=True)
-        # Check the exact staged manifest; activate verifies every body and the index
-        # before publishing current.json. No request can observe an incomplete store.
-        if sha256_bytes(_relative_file(destination, 'manifest.json').read_bytes()) != manifest_hash:
-            raise ValueError('The staged public release differs from its build.')
-        fd = os.open(instance / '.cursor-key', os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-        with os.fdopen(fd, 'wb') as stream:
-            stream.write(bytes.fromhex(cursor_key_hex))
-        install_policy(instance)
-        activate(instance, snapshot, None)
-        if not serving_policy(instance, snapshot)['serve']:
-            raise AOMError('unavailable', 'Current operating disposition forbids serving this release.')
+    with startup_phase('cursor_key'):
+        if not isinstance(cursor_key_hex, str) or not re.fullmatch('[0-9a-fA-F]{64}', cursor_key_hex):
+            raise ValueError('An explicit 32-byte cursor key is required.')
+    with startup_phase('release_artifact'):
+        source = Path(source).resolve()
+        if not release or not isinstance(release, (str, Path)):
+            raise ValueError('A public release directory is required.')
+        release = source / release
+        folder, manifest_hash = release_snapshot(source, release)
+    with startup_phase('release_store'):
+        store = Path(store)
+        if not store.is_absolute() or store.is_symlink():
+            raise ValueError('The instance store needs a real absolute directory.')
+        store = store.resolve()
+        if any(store.is_relative_to(p) or p.is_relative_to(store) for p in (source, release.resolve())):
+            raise ValueError('The instance store must be separate from source and release files.')
+        store.mkdir(parents=True, exist_ok=True, mode=0o700)
+        temporary = tempfile.TemporaryDirectory(prefix='instance-', dir=store)
+    with temporary:
+        with startup_phase('release_store'):
+            instance = Path(temporary.name)
+            snapshot = folder.name
+            destination = instance / 'snapshots' / snapshot
+            shutil.copytree(folder, destination, symlinks=True)
+            # Activate verifies all bodies and the index before publishing current.json.
+            if sha256_bytes(_relative_file(destination, 'manifest.json').read_bytes()) != manifest_hash:
+                raise ValueError('The staged public release differs from its build.')
+            fd = os.open(instance / '.cursor-key', os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            with os.fdopen(fd, 'wb') as stream:
+                stream.write(bytes.fromhex(cursor_key_hex))
+        with startup_phase('publication_policy'):
+            install_policy(instance, snapshot=snapshot, on_retry=startup_event)
+        with startup_phase('release_activation'):
+            activate(instance, snapshot, None)
+            if not serving_policy(instance, snapshot)['serve']:
+                raise AOMError('unavailable', 'Current operating disposition forbids serving this release.')
         yield instance, snapshot
 
 
 def main():
     try:
-        store, origin, bind, port, expected, additional_origins = configuration(os.environ)
+        with startup_phase('configuration'):
+            store, origin, bind, port, expected, additional_origins = configuration(os.environ)
         from aom.server import run_http
         if 'AOM_RELEASE_DIR' in os.environ:
-            if expected not in {None, 'none'}:
-                raise ValueError('A fresh instance cannot have an expected predecessor.')
+            with startup_phase('release_configuration'):
+                if expected not in {None, 'none'}:
+                    raise ValueError('A fresh instance cannot have an expected predecessor.')
+            with startup_phase('cursor_key'):
+                cursor_key = configured_cursor_key(os.environ)
             with stage_release(ROOT, os.environ['AOM_RELEASE_DIR'], store,
-                               configured_cursor_key(os.environ)) as (instance, snapshot):
+                               cursor_key) as (instance, snapshot):
                 print(json.dumps({'status': 'public_release_prepared', 'snapshot': snapshot}), flush=True)
-                run_http(instance, port, public_origin=origin, additional_origins=additional_origins,
-                         bind=bind, ready_snapshot=snapshot)
+                with startup_phase('listener'):
+                    run_http(instance, port, public_origin=origin, additional_origins=additional_origins,
+                             bind=bind, ready_snapshot=snapshot)
         else:
-            snapshot = prepare(ROOT, store, expected)
+            with startup_phase('persistent_store'):
+                snapshot = prepare(ROOT, store, expected)
             print(json.dumps({'status': 'public_source_prepared', 'snapshot': snapshot}), flush=True)
-            run_http(store, port, public_origin=origin, additional_origins=additional_origins, bind=bind)
+            with startup_phase('listener'):
+                run_http(store, port, public_origin=origin, additional_origins=additional_origins, bind=bind)
         return 0
-    except (AOMError, ValueError, OSError, TypeError, KeyError):
+    except (AOMError, ValueError, OSError, TypeError, KeyError) as exc:
         # Never print paths, environment values, raw input, or an exception traceback.
-        print(json.dumps({'status': 'startup_refused', 'message': 'Check origin, bind, store, release configuration, cursor key, snapshot and operating disposition.'}), file=sys.stderr)
+        startup_event({'status': 'startup_refused',
+                       'phase': exc.phase if isinstance(exc, StartupFailure) else 'startup',
+                       'reason': exc.reason if isinstance(exc, StartupFailure) else 'unexpected_startup_error',
+                       'message': 'Check the reported phase and reason before retrying the deployment.'})
         return 1
 
 
