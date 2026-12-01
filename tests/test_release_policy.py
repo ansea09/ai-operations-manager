@@ -15,7 +15,7 @@ from urllib.parse import parse_qs, urlsplit
 from aom import release_policy as policy
 from aom.admission import record_disposition, serving_policy
 from aom.build import build
-from aom.common import AOMError
+from aom.common import AOMError, canonical_bytes, sha256_bytes
 from aom.library import Library
 from aom.store import activate
 
@@ -70,6 +70,22 @@ class ReleasePolicyTests(unittest.TestCase):
             serving_policy(self.store, self.snapshot)
         self.assertEqual('unavailable', refused.exception.code)
         self.assertEqual('unavailable', self.call('read_pattern')['error']['code'])
+
+    def test_receipt_identifies_the_same_policy_snapshot_as_runtime_decisions(self):
+        original = policy.policy_receipt()
+        self.assertEqual({'revision': 1, 'sha256': sha256_bytes(canonical_bytes(json.loads(self.raw)))}, original)
+        self.assertNotEqual(sha256_bytes(self.raw), original['sha256'])
+        self.publish(2, 'withdrawn_from_discovery')
+        self.assertEqual(original, policy.policy_receipt())
+        self.assertEqual(1, self.open.call_count)
+        self.now += policy.FRESH_SECONDS
+        updated = policy.policy_receipt()
+        self.assertEqual({'revision': 2, 'sha256': sha256_bytes(canonical_bytes(json.loads(self.raw)))}, updated)
+        self.assertEqual(updated['revision'], policy.decision(self.snapshot)['revision'])
+        self.now += policy.FRESH_SECONDS
+        self.open.side_effect = OSError('offline')
+        with self.assertRaises(policy.PublicationPolicyError):
+            policy.policy_receipt()
 
     def test_warm_reads_follow_policy_refresh_without_changing_release_bytes(self):
         folder = self.store / 'snapshots' / self.snapshot
