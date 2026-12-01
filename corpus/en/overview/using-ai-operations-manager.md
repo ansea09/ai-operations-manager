@@ -2,7 +2,7 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.10.0
+version: 0.11.0
 language: en
 updated: 2026-12-01
 author: Anna Lubenchenko
@@ -179,6 +179,12 @@ For task formulation or method choice, distinguish readiness for inquiry from re
 State the supported conclusion with the grounds and calculations that matter, the boundary or rival that remains material, and a useful next step or reason to stop. Cite the IDs and versions actually read. Give the trade-off and revision condition when they affect the decision. Do not manufacture owners, probabilities, confirmations, a diagnosis or a fixed answer template to fill gaps.
 
 Deliver the product the user asked you to prepare. If the request is for a comparison, return its supported rows and consequential unknowns; naming a method for someone else to make that comparison is insufficient. If the request is only for a method recommendation, a qualified choice can suffice. Stop when the requested result is supported within its scope. Further reading or clarification should change that result, provide a required contribution or protect a necessary condition.
+
+When the next step needs a work product, put a usable first version in the answer. Use the user's requested form when given. Write the known values in the product itself, including what was observed or reported, what someone proposed, and what an agreement actually covers. A colleague should be able to use this record without copying facts from the surrounding explanation. A named role may be a proposed recipient; identify an unknown assignment explicitly when it matters.
+
+For a material gap, record what remains unknown, the smallest check that can settle it, and which decision depends on the result. Mark examples and possible causes as such. When an input is unavailable, give the part that can be prepared now. Use a short paragraph, a comparison row, or a check with its starting conditions and expected evidence as the work requires. For a straightforward lookup or a settled question, the direct answer can be sufficient.
+
+For example, a shift lead reports that two temperature readings arrived after dispatch and suggests adding an alert. A first decision note can already read: “Reported condition: two readings arrived after dispatch. Proposed change: alert the shift lead. Still open: was either reading available before the last safe dispatch decision? Compare the recording, receipt and dispatch times for one shipment. If the reading was available, test whether the alert would arrive in time. Otherwise examine how the reading is obtained.” The report supports an inquiry. Approval of the alert, the cause of the delay and the actual timestamps remain open.
 
 The server is read-only. This guide does not authorize writes to corporate systems or intervention in operations. Preserve each returned editorial and distribution status.
 

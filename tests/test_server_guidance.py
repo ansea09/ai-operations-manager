@@ -49,10 +49,13 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_http_bootstrap_complete_read_without_skills(self):
         async with self.session() as (client,init):
             self.assertIn('OM.G05', init.instructions)
+            self.assertIn('return it populated with known case facts', init.instructions)
             status = await client.call_tool('get_corpus_status', {})
             self.assertEqual(self.snapshot, self.data(status)['snapshot'])
             self.assertIn('Client retrieval guidance', status.content[1].text)
             response = await client.call_tool('read_section', self.args()); data = self.data(response)['data']
+            self.assertIn('Write the known values in the product itself', data['text'])
+            self.assertIn('the smallest check that can settle it', data['text'])
             self.assertEqual(1,len(response.content))
             self.assertTrue(data['complete']); self.assertIsNone(data['next_offset'])
             self.assertEqual((self.source/'corpus/en/overview/using-ai-operations-manager.md').read_bytes(),data['text'].encode())
@@ -60,7 +63,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_publication_labels_and_application_status(self):
         async with self.session() as (client, init):
             self.assertNotRegex(init.instructions.lower(), r"\b(?:draft|preview)\b")
-            self.assertEqual('0.17.0', init.serverInfo.version)
+            self.assertEqual('0.18.0', init.serverInfo.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
             self.assertEqual({'available_units': 40, 'required_units': 48}, status['completeness'])
@@ -69,7 +72,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('Application of methods to operational tasks.', status['validation']['scope'])
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
             self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
-                              'version': '0.17.0', 'language': 'en'}], pubs)
+                              'version': '0.18.0', 'language': 'en'}], pubs)
             tools = await client.list_tools()
             for tool in tools.tools:
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")

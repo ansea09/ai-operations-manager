@@ -2,7 +2,7 @@
 id: OM.P14
 kind: pattern
 title: Select a Method and Prepare the Next Step
-version: 0.4.5
+version: 0.5.0
 language: en
 updated: 2026-11-30
 author: Anna Lubenchenko
@@ -94,6 +94,8 @@ Unknown availability does not necessarily invalidate an approach, but it prevent
 
 <a id="OM.P14:result"></a>
 ## Return and dispositions
+
+Return the part of the next work product you can prepare now. For a check, fill in the starting condition already reported, what to compare, and the decision each outcome supports. Mark the outstanding observation and its source. A recipient should be able to start the check from this answer.
 
 Return **current question → selected approach and inspected grounds → serious alternative and full burden → next operation with inputs/capability → product and completion evidence → recipient/use/acceptance route → dependencies, unresolved readiness and authority → stop/recheck condition**. An existing adequate note can carry this information; a new form is optional.
 

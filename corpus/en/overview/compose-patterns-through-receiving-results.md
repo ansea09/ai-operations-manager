@@ -2,7 +2,7 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.6.0
+version: 0.7.0
 language: en
 updated: 2026-12-01
 author: Anna Lubenchenko
@@ -44,7 +44,7 @@ Use this guide to connect methods when their results serve one operating questio
 <a id="OM.G04:start-observation"></a>
 ## Describe what is happening
 
-“We only hear about a late order when the customer calls.” Start with one episode. Who needed to act, by when, and what happened to that person or their work? Use the observations already available. A useful first product might be a timeline showing the promise, the first visible warning, who received it and the last moment a response could have helped. Mark missing events as unknown.
+“We only hear about a late order when the customer calls.” Start with one episode. Who needed to act, by when, and what happened to that person or their work? Use the observations already available. A useful first product might be a timeline showing the promise, the first visible warning, who received it and the last moment a response could have helped. Put the known events directly into that timeline, including who reported them. Mark a missing event as unknown and name the record or observation that would locate it.
 
 If a warning reached the team while someone could still act, trace the decision or handoff. If the first warning came after that opportunity, check where an earlier signal could have been obtained. Keep possible explanations open until an observation can distinguish them. For a future risk, use a bounded scenario and identify what would make it observable.
 
@@ -57,7 +57,7 @@ Open [Ground the requested work](#OM.G04:diagnostic-ground-request) when the eff
 
 A shift lead may need time to reroute an order. Compare the first usable warning with the last rerouting opportunity on one order. A customer may instead require an agreed daily list of overdue orders. Prepare a sample for that recipient to check against the agreed fields and delivery time. The same dashboard can serve different decisions. An agreed deliverable can proceed to its remaining implementation or acceptance question.
 
-Open [Ground the requested work](#OM.G04:diagnostic-ground-request) when its use or recipient remains unclear. Open [Prepare the next useful step](#OM.G04:diagnostic-prepare-next-step) when the grounds support a test, design choice or delivery step. Name the product of that step and who can use it. Reuse an adequate existing result when available.
+Open [Ground the requested work](#OM.G04:diagnostic-ground-request) when its use or recipient remains unclear. Open [Prepare the next useful step](#OM.G04:diagnostic-prepare-next-step) when the grounds support a test, design choice or delivery step. Give the recipient a first version of that product. Enter the stated purpose, the proposed change and the scope of any agreement. For a missing fact, say where to check it and how it would change the decision. Reuse an adequate existing result when available.
 
 <a id="OM.G04:operating-questions"></a>
 ## Choose an operating question

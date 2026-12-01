@@ -1,8 +1,10 @@
 # AI Operations Manager
 
-**Version 0.17.0.** An open, read-only library of operations management methods, with an English corpus, a small HTML reader and Model Context Protocol (MCP) access. It helps a person or an MCP client inspect explanations, assumptions, examples and source references. Normal library operations use no LLM, model API key or enterprise connector.
+**Version 0.18.0.** An open, read-only library of operations management methods, with an English corpus, a small HTML reader and Model Context Protocol (MCP) access. It helps a person or an MCP client inspect explanations, assumptions, examples and source references. Normal library operations use no LLM, model API key or enterprise connector.
 
 The catalogue contains **48 units**. This edition publishes 40 in full and identifies 8 more as planned. The authored methods explain how to investigate operating situations, assess evidence and prepare the next useful result. Constructed examples illustrate their application. Read it at [the public library](https://operationsmanagement.tools/) or use [the MCP connection instructions](https://operationsmanagement.tools/connect). The source and deployment configurations are available in [the public repository](https://github.com/ansea09/ai-operations-manager).
+
+When an operating question needs a work product, the server guide asks the assistant to return a first version with the available case facts, what remains open and how to find out. See [Return the receiving result](corpus/en/overview/using-ai-operations-manager.md#OM.G05:return-the-receiving-result).
 
 ## Find the contribution your work needs
 
