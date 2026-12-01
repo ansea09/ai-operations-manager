@@ -2,7 +2,7 @@
 id: OM.P05
 kind: pattern
 title: Protect Shared Capacity and Control Release
-version: 0.2.6
+version: 0.2.7
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -154,7 +154,11 @@ Start with the result or operating window at risk. A time margin, prepared stock
 2. **Check usable provision in the required window.** For a DBR buffer, count eligible prepared input and the workload it can supply to the constraint. For a delivery buffer, preserve the required receiving event and the feasible work still ahead of it. For a capacity reserve, identify the qualified people or equipment, usable hours or rate, supporting inputs and access. For protective inventory, identify the eligible item, quantity, location and time. A contractor used in the baseline plan is planned provision; additional recovery requires an additional feasible window.
 3. **Check how protection is consumed and restored.** A ready item stops covering the next start when it enters processing; its replacement must become ready before supply runs out. Material supply must complete transport, inspection and release. Reserved capacity needs a recall or replacement that finishes in time. A deadline buffer is consumed by slippage against a fixed baseline; recovery may restore margin, but moving the promise requires separate authority. Count detection, decision, mobilisation and verification time in the response.
 4. **Compare feasible combinations and their costs.** Preparing more may protect a constrained window while increasing WIP, obsolescence or handling. Earlier completion may hold goods or work products longer. Holding qualified capacity can shorten recovery but has staffing and displaced-work consequences. Reducing avoidable variation or replenishment delay can reduce the protection needed. Use a queueing or inventory formula only within its stated assumptions; there is no universal percentage, equal-cost split or buffer size for every service.
-5. **Choose the signal and consequential action.** In CCPM project-buffer or TameFlow MOVE-buffer control, interpret consumption together with progress toward the protected result; a red signal is not itself proof that the date has already been missed. In DBR, act on threatened eligible supply to the constraint. For capacity, act before the last usable qualified window disappears. Carry the chosen quantity, action, owner and response window into the operating rule below.
+5. **Choose the signal and consequential action.** In CCPM project-buffer or TameFlow MOVE-buffer control, interpret consumption together with progress toward the protected result; a red signal is not itself proof that the date has already been missed. In DBR, distinguish the routine pull that triggers replenishment from a warning that the next eligible input may arrive too late. For capacity, act before the last usable qualified window disappears. Carry the chosen quantity, action, owner and response window into the operating rule below.
+
+**What starts DBR replenishment?** On Tendon's team board, the constraint takes an eligible item from *Waiting for* into *In process*. That pull sends the signal upstream. If the remaining ready supply is below target and the release conditions hold, the entrance can release the next fully prepared item. If the pull leaves supply at or above target, hold the additional release. Record the pull, any actual release, and the later arrival of eligible work at the constraint as distinct events. A portfolio commitment, completion of the item and customer acceptance each record something else.
+
+When someone reports “two hours of buffer,” establish which clock they mean. For DBR, compare the usable processing time covered by eligible input with the time needed for replenishment to reach the constraint. For MOVE, check progress, the agreed delivery date and feasible recovery. A red MOVE signal calls for a delivery review. The upstream DBR release still depends on the constraint's pull and the applicable release rule.
 
 TameFlow's **protective capacity** is additional capacity on nonconstraints that allows recovery without starving or delaying the constraint. A general incident-response reserve may protect another service and should say so. The book distinguishes both from capacity beyond productive and protective needs. Do not conclude that all idle time is removable excess, or that every reserve requires keeping the constraint idle.
 
@@ -188,12 +192,13 @@ An average rate, Little's Law or a checked deterministic sequence alone supplies
 <a id="OM.P05:constructed-replay-input-protection-and-deadline-protection-disagree"></a>
 ### Constructed replay: input protection and deadline protection disagree
 
-The supplied rule for a QA service retains at least two ready one-hour checks before Q, requires all inputs current, and reviews a lower level for possible replenishment. These values are hypothetical. At 09:00 there are two eligible ready checks, and Q has a two-hour window. A separate required external certificate for package K cannot arrive until 13:00; K's only joint acceptance window ends at noon, and no permitted substitute is available.
+The supplied rule for a QA service retains at least two ready one-hour checks before Q, requires all inputs current, and uses Q's pull to signal replenishment when the remaining ready supply falls below two. These values are hypothetical. At 09:00 there are two eligible ready checks, and Q has a two-hour window. A separate required external certificate for package K cannot arrive until 13:00; K's only joint acceptance window ends at noon, and no permitted substitute is available.
 
 | Observation/event | Ready-work buffer account | Commitment account and action |
 |---|---|---|
 | 09:00, two eligible checks ready | The supplied ready-input target is met | K still cannot be accepted by noon under the known certificate bound; route the service consequence through P06 now |
-| 10:00, first check completed; no replacement ready | One eligible check remains; apply the replenishment review rule | The earlier certificate finding still holds; completing another unrelated check cannot cure it |
+| 09:00, Q takes the first check into processing | One hour of work is now in process; one hour remains ready ahead of Q. This pull signals the entrance to replenish. Releasing a replacement there does not yet restore ready supply here | The missing certificate still blocks K |
+| 10:00, first check completed; no replacement ready and Q has yet to take the second | One eligible check remains waiting. Completion changes the processed count; the first replenishment signal was sent at 09:00 | The earlier certificate finding still holds; completing another unrelated check cannot cure it |
 | 10:15, a fresh item arrives without required access | It is prospective work, not eligible buffer stock | Obtain access or another ready candidate; do not count the arrival as restored protection |
 
 In the converse scenario K has a sufficiently supported later acceptance arrangement, but Q has no ready input for tomorrow's usable window and the earliest eligible replenishment is the day after. Delivery margin can coexist with imminent resource starvation. Respond to input preparation or the permissible allocation, rather than treating the favorable deadline status as proof that no action is needed. Neither example prescribes an obligation to keep a resource busy when the service has no useful ready demand.

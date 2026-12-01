@@ -249,10 +249,10 @@
       "sha256": "81ab423b210c1a331cf7e84d76e8ecf82b86906e473445810d77b4a05036dfd2"
     },
     {
-      "bytes": 42590,
+      "bytes": 42870,
       "license": "CC-BY-4.0",
       "path": "corpus/bibliography.md",
-      "sha256": "2d99d8aa043ea31c436a43706837926a363cf1d92609191b977a281fce28243f"
+      "sha256": "52ffbaccc37e4887df048fa26588c609e522307e25eb0009f14195aee226701e"
     },
     {
       "bytes": 7045,
@@ -297,10 +297,10 @@
       "sha256": "e96938595f8dcc1852f68bfcbae74d96997ccda194d31742fb7bd212955c021f"
     },
     {
-      "bytes": 25384,
+      "bytes": 26367,
       "license": "CC-BY-4.0",
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md",
-      "sha256": "d71af95a228028ccd6f1a2c51ac3e506fad3eff41665500dabc08175fe438cbc"
+      "sha256": "f673c0433c213f3db1b0ba1a303436ebe76afe0de5f1e61fbe16e02354ff12fc"
     },
     {
       "bytes": 16471,
@@ -417,10 +417,10 @@
       "sha256": "57202b1431b2ca6d62ffb85da3204bb17c004a81497861e8d6ebd5a08753c624"
     },
     {
-      "bytes": 32211,
+      "bytes": 33719,
       "license": "CC-BY-4.0",
       "path": "corpus/en/patterns/OM.P05-protect-shared-capacity-and-control-release.md",
-      "sha256": "401831fad7a2a2b095059aabc1bfcd4d6d76d380bc791c38dc61c95ffec0ae82"
+      "sha256": "dddb6bf2c0d48cd9f9894498692563140b563cb9c5e3e7eede95df9c7b55e01f"
     },
     {
       "bytes": 21362,
@@ -759,10 +759,10 @@
       "sha256": "cc2d741512266b8f003d4e9c8ad30dc07c64a6d9ac08bcbb0b6b63578311cfba"
     },
     {
-      "bytes": 115305,
+      "bytes": 115298,
       "license": "MIT",
       "path": "selections/public.json",
-      "sha256": "750296e84800dcb1e27dc6ff53d179e5eb2222d5d81883741192eda4a90a614a"
+      "sha256": "86ce1bf67c09825da67020a664f333d3f10a509c401829bdb5075dcae8cb9d36"
     },
     {
       "bytes": 1719,
@@ -873,10 +873,10 @@
       "sha256": "3edd366ae7ee1a6e9b12e482475b8010b90da1977bafbe4521a04a83c7b9d484"
     },
     {
-      "bytes": 17596,
+      "bytes": 17589,
       "license": "MIT",
       "path": "tests/test_public_corpus.py",
-      "sha256": "6c72d13758125bcfdd9d702182d295636193e9b9d3addd684ae7e243f7e8d646"
+      "sha256": "dcfc4424162a75b63849d5f0b55fd82d020be4e209ed277b31a504922736b8e8"
     },
     {
       "bytes": 41221,
@@ -963,5 +963,5 @@
       "sha256": "dda9f46c1f9130c5e8bfdcddedb0779f8ba3e743cb999f5a67a2d3692fe7fed8"
     }
   ],
-  "content_id": "d6028caf49196e363042cbc73964dc318d390790ce49e125f5ce7a3ac2e172eb"
+  "content_id": "c2f8199730fb6d402bd7b793a9a6f4a3d25364e265fae632d4eea3991c67b00c"
 }
