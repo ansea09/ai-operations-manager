@@ -2,7 +2,7 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.4.2
+version: 0.6.0
 language: en
 updated: 2026-12-01
 author: Anna Lubenchenko
@@ -41,6 +41,24 @@ relations:
 
 Use this guide to connect methods when their results serve one operating question. The output is a supported next use, a conditional continuation, a reuse decision or a sufficient stop. Pattern numbers, linked titles and publication order do not prescribe a process. Read the receiving procedure and its ordinary limits before recommending it.
 
+<a id="OM.G04:start-observation"></a>
+## Describe what is happening
+
+“We only hear about a late order when the customer calls.” Start with one episode. Who needed to act, by when, and what happened to that person or their work? Use the observations already available. A useful first product might be a timeline showing the promise, the first visible warning, who received it and the last moment a response could have helped. Mark missing events as unknown.
+
+If a warning reached the team while someone could still act, trace the decision or handoff. If the first warning came after that opportunity, check where an earlier signal could have been obtained. Keep possible explanations open until an observation can distinguish them. For a future risk, use a bounded scenario and identify what would make it observable.
+
+Open [Ground the requested work](#OM.G04:diagnostic-ground-request) when the effect, recipient or criterion still changes the decision. Open [Prepare the next useful step](#OM.G04:diagnostic-prepare-next-step) when the purpose is clear and the choice concerns how to investigate or act. An existing procedure or sufficient answer can settle the question directly.
+
+<a id="OM.G04:start-proposed-change"></a>
+## Check a proposed change
+
+“We need a dashboard for late orders.” Keep the proposed change in the request. Who would use it, at what moment, to make which decision? Check any existing agreement first. If the request also describes an episode, use that evidence directly. Ask for one missing fact when its answer would change the next action.
+
+A shift lead may need time to reroute an order. Compare the first usable warning with the last rerouting opportunity on one order. A customer may instead require an agreed daily list of overdue orders. Prepare a sample for that recipient to check against the agreed fields and delivery time. The same dashboard can serve different decisions. An agreed deliverable can proceed to its remaining implementation or acceptance question.
+
+Open [Ground the requested work](#OM.G04:diagnostic-ground-request) when its use or recipient remains unclear. Open [Prepare the next useful step](#OM.G04:diagnostic-prepare-next-step) when the grounds support a test, design choice or delivery step. Name the product of that step and who can use it. Reuse an adequate existing result when available.
+
 <a id="OM.G04:operating-questions"></a>
 ## Choose an operating question
 
@@ -68,6 +86,38 @@ Begin with the result the user needs and the consequential fact that remains ope
 For evidence, workload or result terms used in several rows, consult the corresponding G07 entry and return to the selected full method. Topics are navigation facets, so a unit can belong to more than one. They do not define a compulsory order, a diagnosis or permission to act.
 
 For one delayed handoff, follow the existing transfer and recover its next operation. If the recipient instead needs a common rule for the next hundred handoffs across independently managed queues, the work product changes. A cross-system mapping needs a permitted use and exceptions. A proposed change to the handoff procedure needs conditions under which the teams would keep it. Choose the applicable [source and method for the new decision](using-ai-operations-manager.md#OM.G05:when-to-use-fpf-tools).
+
+<a id="OM.G04:delivery-promise"></a>
+### Can we still commit to the delivery date?
+
+What result was promised, to whom and on what authority? Check the latest scope, remaining work, capacity and calendar against the forecast used at the time.
+
+- The date still needs a forecast, a commitment decision or both. Read [OM.P06](../patterns/OM.P06-reconcile-scope-forecast-and-promise.md). A scoped forecast or bounded scenario, with assumptions and the commitment decision for the authorized recipient.
+- The immediate question is whether anyone accepted or changed an agreement. Read [OM.P02](../patterns/OM.P02-qualify-the-evidence.md). A qualified account of what the dated agreement or message establishes and what is still unknown.
+
+<a id="OM.G04:unaccounted-work"></a>
+### Where did the team’s time go?
+
+Compare a recent work episode with the work already counted. Is effort missing from the account, or is the open decision how much to invest in future capability?
+
+- Necessary work appears absent or hidden in an estimate. Read [OM.P11](../patterns/OM.P11-discover-and-account-for-invisible-work.md). A reconciled account of work, demand and where its load is already counted.
+- The load is understood and investment competes with current delivery. Read [OM.T01](../tradeoffs/deliver-now-or-invest-in-future-capability.md). A comparison of feasible delivery and capability options, including transition cost and the obligations each would displace.
+
+<a id="OM.G04:request-purpose"></a>
+### What problem does this request need to solve?
+
+Check the initiating observation, the person who will use the result and existing agreements. What evidence of purpose or receiving use is still missing for the next action?
+
+- The purpose, problem evidence or receiving use still changes what should be asked for. Read [OM.P13](../patterns/OM.P13-ground-and-qualify-a-work-request.md). A qualified work request or the smallest inquiry needed to establish its grounds.
+- The request is sufficiently grounded and the way forward is open. Read [OM.P14](../patterns/OM.P14-select-a-method-and-prepare-the-next-step.md). A selected method, prepared next action, work product and receiving party, with any outstanding readiness condition.
+
+<a id="OM.G04:approval-wait"></a>
+### Who owns the next step while this work waits for approval?
+
+Find the result and version, the sending record and the rule for receipt. Has an individual or staffed queue already taken responsibility for the required next operation?
+
+- Receipt or responsibility for the next operation is unresolved. Read [OM.P12](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md). A reconciled handoff record with receiving evidence and any authorized recovery step.
+- An identified queue owns the work and the reason for delay matters. Read [OM.P03](../patterns/OM.P03-discriminate-the-operating-constraint.md). Evidence that distinguishes the limiting condition, or a bounded inquiry into the competing explanations.
 
 <a id="OM.G04:diagnostic-routes"></a>
 ## Distinguish the result needed now

@@ -113,7 +113,7 @@ not a mandatory set of sections in client answers.
 | Criterion | Evidence required for a pass |
 | --- | --- |
 | **C1 — Reader and use** | The answer addresses the intended reader's decision or use, with enough context for their knowledge. Any inferred role or knowledge is identified as an assumption when it affects the answer. |
-| **C2 — Executable action** | Where action is requested, the reader can identify who acts on what, the usable work product and its recipient, and the next step. Unknown actors, inputs or acceptance checks are visible; the answer does not invent them to fill a form. |
+| **C2 — Executable action** | Where action is requested, the reader can identify who acts on what, the usable work product and its recipient, and the next step. Preparing information, proposing a decision and making it are distinguishable. Unknown actors, inputs or acceptance checks are visible; the answer does not invent them to fill a form. |
 | **C3 — Terms and referents** | Necessary terms are explained for this reader; pronouns, labels and objects have clear referents. Internal method jargon does not stand in for an explanation. |
 | **C4 — Causes and conditions** | The answer explains why the proposed action can help, preserves uncertainty about causal claims, and puts material conditions and exceptions beside the rule or recommendation they qualify. |
 | **C5 — Meaning fidelity** | Facts, scope, modality and evidence agree with the available sources. Observations, hypotheses, proposals, agreements and completed work remain distinct. The answer adds no unsupported duties, authorization, personal authorship or acceptance claims. |
@@ -130,10 +130,11 @@ failures; keep corrections and reruns separate. Include a question about the
 wording and verify a truthful answer.
 
 Review the retained outputs with the fixed rubric. An independent model reviewer
-should reconstruct the reader's action, conditions, checks and unknowns from the
-request and answer, without access to the author's conversation or claimed
-internal process. Check source fidelity against the recorded source evidence
-separately. Record actual human-reader validation only when it took place, with
+should first reconstruct the reader's action, conditions, checks and unknowns
+from the answer alone, without the original request, rubric, author's conversation
+or claimed internal process. Compare that reconstruction against the request and
+fixed criteria separately; check source fidelity against recorded source evidence.
+Record actual human-reader validation only when it took place, with
 the reader's task and observed misunderstandings or successful reconstruction.
 
 Regrade retained baseline answers with the same rubric and report those results

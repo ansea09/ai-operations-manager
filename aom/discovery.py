@@ -56,6 +56,95 @@ def _matching_entries(query, dictionary):
     return found
 
 
+@lru_cache(maxsize=1)
+def _question_word_forms():
+    return {variant: base for base, variants in _dictionary()[0]["word_forms"].items()
+            for variant in variants}
+
+
+def _word_sequence(value):
+    # Boundary spaces make a contiguous phrase exact, including at either end.
+    forms = _question_word_forms()
+    return " " + " ".join(forms.get(word, word) for word in _words(value)) + " "
+
+
+@lru_cache(maxsize=1)
+def _question_index():
+    """Compile authored phrases once; never cache a reader's question."""
+    def phrases(values):
+        return tuple(_word_sequence(value) for value in values)
+
+    index = []
+    for card in _dictionary()[0]["working_questions"]:
+        clues = [tuple(phrases(group) for group in rule) for rule in card["clues"]]
+        index.append((card, phrases(card["phrases"]), clues, phrases(card["exclude"])))
+    return index
+
+
+def _matching_questions(query):
+    words = _word_sequence(query)
+
+    def has_any(phrases):
+        return any(phrase in words for phrase in phrases)
+
+    for card, aliases, clues, excluded in _question_index():
+        if has_any(excluded):
+            continue
+        if has_any(aliases) or any(all(has_any(group) for group in rule) for rule in clues):
+            yield card
+
+
+def work_question_match(query):
+    return next(_matching_questions(query), None) is not None
+
+
+def _read_section(section, snapshot):
+    return {"tool": "read_section", "arguments": {
+        "publication": "AOM.Library", "section": section, "expected_snapshot": snapshot}}
+
+
+def work_question_routes(query, available_sections, snapshot, *, units, kind=None, topic=None):
+    """Offer grounded routes separately from literal retrieval, respecting active filters."""
+    routes = []
+    for card in _matching_questions(query):
+        section = card["section"]
+        if section not in available_sections:
+            continue
+        choices = []
+        for choice in card["choices"]:
+            uid = choice["unit"]
+            unit = units.get(uid)
+            if unit is None or unit["publication"] != "AOM.Library":
+                continue
+            if (kind and unit["kind"] != kind) or (topic and topic not in unit["topics"]):
+                continue
+            choices.append({**choice, "title": unit["title"], "request": _read_section(uid, snapshot)})
+        if choices:
+            routes.append({"section": section, "question": card["question"], "check": card["check"],
+                           "request": _read_section(section, snapshot), "choices": choices})
+            if len(routes) >= _MAX_ENTRY_GROUPS:
+                break
+    return routes
+
+
+def situation_entries(available_sections, snapshot):
+    """Two optional starting points, each admitted by its canonical section in this edition."""
+    starts = (("OM.G04:start-observation", "Describe what is happening"),
+              ("OM.G04:start-proposed-change", "Check a proposed change"))
+    choices = [{"label": label, "request": _read_section(section, snapshot)}
+               for section, label in starts if section in available_sections]
+    if choices:
+        return {"scope": "publication", "selection": "reader_choice", "choices": choices}
+
+
+def browse_questions(available_sections, snapshot):
+    """An unranked publication directory, independent of submitted wording and filters."""
+    choices = [{"label": card["question"], "request": _read_section(card["section"], snapshot)}
+               for card in _dictionary()[0]["working_questions"] if card["section"] in available_sections]
+    if choices:
+        return {"scope": "publication", "selection": "reader_choice", "choices": choices}
+
+
 def recovery_needed(query, *, empty):
     return empty or bool(_matching_entries(query, _dictionary()[0]))
 
@@ -63,9 +152,7 @@ def recovery_needed(query, *, empty):
 def _question_route(route, snapshot):
     return {"kind": "question_route", "label": route["label"],
             "publication": "AOM.Library", "section": route["section"],
-            "request": {"tool": "read_section", "arguments": {
-                "publication": "AOM.Library", "section": route["section"],
-                "expected_snapshot": snapshot}}}
+            "request": _read_section(route["section"], snapshot)}
 
 
 def profile_filter_context(args, snapshot, *, available_sections, rejected=False):
@@ -83,7 +170,7 @@ def profile_filter_context(args, snapshot, *, available_sections, rejected=False
         retry_args["expected_snapshot"] = snapshot
         retry_args.setdefault("detail_level", "compact")
         retry_args.setdefault("limit", 20)
-        suggestions.append({"kind": "retry_without_profile_filter",
+        suggestions.insert(0, {"kind": "retry_without_profile_filter",
                             "label": "Retry the same query without the profile filter",
                             "request": {"tool": "search", "arguments": retry_args}})
     return {
@@ -127,6 +214,10 @@ def search_recovery(args, snapshot, *, empty, available_sections, rejected=False
             suggestions.append({"kind": "english_query", "label": label + suggested,
                                 "query": suggested, "entry_id": entry["id"],
                                 "request": {"tool": "search", "arguments": {**base, "query": suggested}}})
+    if selected_profile:
+        context = profile_filter_context(args, snapshot, available_sections=available_sections, rejected=rejected)
+        offered = [suggestion["request"] for suggestion in context["suggestions"]]
+        suggestions = [suggestion for suggestion in suggestions if suggestion["request"] not in offered]
     notice = ("The query exceeded a search limit and was rejected before literal search. "
               "No search was run. Choose a shorter English query or an available question route; "
               "these optional choices do not establish a cause or select a method.") if rejected else (

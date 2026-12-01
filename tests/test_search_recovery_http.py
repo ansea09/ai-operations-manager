@@ -189,7 +189,7 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                         'query': uid, 'topic': topic, 'expected_snapshot': self.snapshot})
                     data = result.structuredContent['data']
                     self.assertEqual([uid], [item['id'] for item in data['results']])
-                    guide, retry = data['filter_context']['suggestions']
+                    retry, guide = data['filter_context']['suggestions']
                     self.assertEqual(uid, guide['section'])
                     self.assertNotIn('topic', retry['request']['arguments'])
                     request = guide['request']
@@ -201,7 +201,28 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
             home = SearchHTML((await web.get('/')).text)
             for topic, uid in profiles.items():
                 self.assertTrue(any(urlsplit(link).path == '/unit/' + uid for link in home.links))
-                self.assertTrue(any(parse_qs(urlsplit(link).query).get('topic') == [topic] for link in home.links))
+                self.assertFalse(any(parse_qs(urlsplit(link).query).get('topic') == [topic] for link in home.links))
+
+    async def test_mcp_situation_choices_are_pinned_and_keep_case_wording_out_of_guidance(self):
+        async with self.session() as client:
+            descriptions = {tool.name: tool.description for tool in (await client.list_tools()).tools}
+            self.assertEqual(8, len(descriptions))
+            for tool in ('get_table_of_contents', 'search'):
+                self.assertIn('situation_entries', descriptions[tool])
+            catalog = await client.call_tool('get_table_of_contents', {
+                'publication': 'AOM.Library', 'expected_snapshot': self.snapshot})
+            menu = catalog.structuredContent['data']['situation_entries']
+            for query, key in [('glacier-marker', 'data'), ('context ' * 35, 'error')]:
+                response = await client.call_tool('search', {'query': query, 'expected_snapshot': self.snapshot})
+                self.assertEqual(menu, response.structuredContent[key]['situation_entries'])
+                self.assertIn(key + '.situation_entries', response.content[1].text)
+                self.assertNotIn(query, response.content[1].text)
+            for choice in menu['choices']:
+                request = choice['request']
+                read = await client.call_tool(request['tool'], request['arguments'])
+                self.assertFalse(read.isError)
+                self.assertEqual(self.snapshot, read.structuredContent['snapshot'])
+                self.assertTrue(read.structuredContent['data']['complete'])
 
     async def test_mcp_exposes_bounds_and_typed_recovery_guidance(self):
         async with self.session() as client:

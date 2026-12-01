@@ -26,7 +26,8 @@ from .constraints import (IDENTIFIER, SECTION_IDENTIFIER, valid_topic, QUERY_LIM
                           TOKEN_LIMIT, QUERY_INPUT_LIMIT, query_limit_details)
 from .snapshot import PUBLIC_SCOPE, PUBLIC_SCOPES, read_unit, verify_index, verify_snapshot
 from .search import make_snippet, search_phrase_query, search_terms
-from .discovery import profile_filter_context, profile_route, question_routes, recovery_needed, search_recovery
+from .discovery import (browse_questions, profile_filter_context, profile_route, question_routes, recovery_needed, search_recovery,
+                        situation_entries, work_question_match, work_question_routes)
 from .store import active_snapshot, cursor_secret
 from .navigation import (parse_sections, select_text, source_range, citation,
                          source_locator, matching_section, external_url, prose_start)
@@ -281,6 +282,11 @@ class Library:
                          "details": details,
                          "recovery": search_recovery(args, snapshot, empty=True,
                                                      available_sections=sections, rejected=True)}
+                if entries := situation_entries(sections, snapshot):
+                    error["situation_entries"] = entries
+                menu = browse_questions(sections, snapshot)
+                if menu:
+                    error["browse_questions"] = menu
                 context = profile_filter_context(args, snapshot, available_sections=sections, rejected=True)
                 if context:
                     error["filter_context"] = context
@@ -658,9 +664,27 @@ class Library:
                 kinds[card['kind']] = kinds.get(card['kind'], 0) + 1
                 for topic in card['topics']:
                     topics[topic] = topics.get(topic, 0) + 1
-            result = {'publication': publication, 'detail_level': 'compact', 'sections': cards,
-                      'facets': {'topics': [{'value': value, 'count': count} for value, count in sorted(topics.items())],
+            profiles = []
+            if publication == 'AOM.Library':
+                for route in question_routes():
+                    topic = route.get('topic')
+                    if not topic:
+                        continue
+                    topics.pop(topic, None)
+                    uid = route['section'].split(':', 1)[0]
+                    unit = units.get(uid)
+                    if unit and unit['publication'] == publication:
+                        profiles.append({'id': topic, 'title': unit['title'],
+                                         'request': {'tool': 'read_section', 'arguments': {
+                                             'publication': publication, 'section': uid, 'expected_snapshot': snapshot}}})
+            result = {'publication': publication, 'detail_level': 'compact', 'sections': cards, 'profiles': profiles,
+                      'facets': {'count_scope': 'publication',
+                                 'topics': [{'value': value, 'count': count} for value, count in sorted(topics.items())],
                                  'kinds': [{'value': value, 'count': count} for value, count in sorted(kinds.items())]}}
+            guide = units.get('OM.G04')
+            if publication == 'AOM.Library' and guide and guide['publication'] == publication:
+                if entries := situation_entries(self._section_ids(directory, guide), snapshot):
+                    result['situation_entries'] = entries
             if catalogue:
                 result['source_catalogue'] = catalogue['locator']
             return result
@@ -708,7 +732,7 @@ class Library:
             if not terms:
                 if position:
                     _invalid("Invalid continuation position.")
-                return self._search_result(directory, handle, args, snapshot, [], None)
+                return self._search_result(directory, handle, args, snapshot, [], None, 0)
             # Never interpret request text as FTS operators, SQL or paths.
             expression = " AND ".join('"' + term.replace('"', '""') + '"' for term in terms)
             select = ("SELECT u.id FROM search_index JOIN units AS u ON u.id = search_index.id "
@@ -745,6 +769,9 @@ class Library:
             # cross into Python, and only this page's bodies become snippets.
             ids = [row[0] for row in connection.execute(
                 select + ordering + " LIMIT ? OFFSET ?", (*values, *ranking_values, limit + 1, position))]
+            total_matches = position + len(ids)
+            if len(ids) > limit:
+                total_matches = connection.execute("SELECT count(*) FROM (" + select + ")", values).fetchone()[0]
         finally:
             connection.close()
         if position and not ids:
@@ -765,7 +792,10 @@ class Library:
                 result['matching_section'] = self._section_entry(section, text, unit, handle, snapshot)
             results.append(result)
         cursor = self._cursor("search", args, snapshot, position + limit) if len(ids) > limit else None
-        return self._search_result(directory, handle, args, snapshot, results, cursor)
+        return self._search_result(directory, handle, args, snapshot, results, cursor, total_matches)
+
+    def _section_ids(self, directory, unit):
+        return {row["id"] for row in parse_sections(self._text(directory, unit), unit["id"])}
 
     def _discovery_sections(self, directory, handle):
         # Verify authored route availability in this admitted immutable edition.
@@ -776,16 +806,32 @@ class Library:
             if unit and unit["publication"] == "AOM.Library":
                 sections.add(uid)
                 if subsection:
-                    sections.update(section["id"] for section in
-                                    parse_sections(self._text(directory, unit), uid))
+                    sections.update(self._section_ids(directory, unit))
         return sections
 
-    def _search_result(self, directory, handle, args, snapshot, results, cursor):
+    def _search_result(self, directory, handle, args, snapshot, results, cursor, total_matches):
         data = {"detail_level": args.get("detail_level", "compact"),
-                "results": results, "next_cursor": cursor}
-        needs_recovery = recovery_needed(args["query"], empty=not results)
-        if needs_recovery or profile_route(args.get("topic")):
+                "results": results, "next_cursor": cursor, "total_matches": total_matches}
+        query = args["query"]
+        known_item = bool(results) and (query in handle.units or
+                    query.strip().casefold() == results[0]["title"].casefold())
+        first_lookup = not known_item and not args.get("cursor")
+        show_questions = first_lookup and work_question_match(query)
+        show_directory = first_lookup and (not results or "?" in query or len(query.split()) >= 4)
+        needs_recovery = not known_item and recovery_needed(query, empty=not results)
+        if show_questions or show_directory or needs_recovery or profile_route(args.get("topic")):
             sections = self._discovery_sections(directory, handle)
+            if show_questions:
+                cards = work_question_routes(query, sections, snapshot, units=handle.units,
+                                            kind=args.get("kind"), topic=args.get("topic"))
+                if cards:
+                    data["question_routes"] = cards
+            if first_lookup and not results and (entries := situation_entries(sections, snapshot)):
+                data["situation_entries"] = entries
+            if show_directory and "question_routes" not in data:
+                menu = browse_questions(sections, snapshot)
+                if menu:
+                    data["browse_questions"] = menu
             if needs_recovery:
                 data["recovery"] = search_recovery(args, snapshot, empty=not results,
                                                    available_sections=sections)

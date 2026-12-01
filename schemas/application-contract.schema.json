@@ -977,6 +977,34 @@
                       "items": {
                         "$ref": "#/$defs/diagnostic_route_summary"
                       }
+                    },
+                    "situation_entries": {
+                      "$ref": "#/$defs/reader_choice_menu"
+                    },
+                    "profiles": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "title": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "request": {
+                            "$ref": "#/$defs/recovery_read_request"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "title",
+                          "request"
+                        ],
+                        "additionalProperties": false
+                      }
                     }
                   },
                   "required": [
@@ -1080,6 +1108,22 @@
                 },
                 "filter_context": {
                   "$ref": "#/$defs/profile_filter_context"
+                },
+                "total_matches": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "question_routes": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/work_question_route"
+                  }
+                },
+                "situation_entries": {
+                  "$ref": "#/$defs/reader_choice_menu"
+                },
+                "browse_questions": {
+                  "$ref": "#/$defs/browse_questions"
                 }
               },
               "required": [
@@ -1311,6 +1355,12 @@
                 },
                 "filter_context": {
                   "$ref": "#/$defs/profile_filter_context"
+                },
+                "situation_entries": {
+                  "$ref": "#/$defs/reader_choice_menu"
+                },
+                "browse_questions": {
+                  "$ref": "#/$defs/browse_questions"
                 }
               },
               "required": [
@@ -1489,6 +1539,9 @@
             ],
             "additionalProperties": false
           }
+        },
+        "count_scope": {
+          "const": "publication"
         }
       },
       "required": [
@@ -2002,7 +2055,11 @@
       "type": "object",
       "properties": {
         "topic": {
-          "enum": ["software-operations", "manufacturing-operations", "plant-warehouse-operations"]
+          "enum": [
+            "software-operations",
+            "manufacturing-operations",
+            "plant-warehouse-operations"
+          ]
         },
         "role": {
           "const": "profile_locator"
@@ -2879,6 +2936,107 @@
       ],
       "additionalProperties": false,
       "description": "Full diagnostic route views in request order with explicit item errors; the entire application JSON response has a 131072-byte UTF-8 ceiling using json.dumps(..., ensure_ascii=False) and default separators."
+    },
+    "work_question_route": {
+      "type": "object",
+      "properties": {
+        "section": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "check": {
+          "type": "string",
+          "minLength": 1
+        },
+        "request": {
+          "$ref": "#/$defs/recovery_read_request"
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "unit": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+              },
+              "when": {
+                "type": "string",
+                "minLength": 1
+              },
+              "work_product": {
+                "type": "string",
+                "minLength": 1
+              },
+              "request": {
+                "$ref": "#/$defs/recovery_read_request"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "unit",
+              "title",
+              "when",
+              "work_product",
+              "request"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "section",
+        "question",
+        "check",
+        "request",
+        "choices"
+      ],
+      "additionalProperties": false
+    },
+    "browse_questions": {"$ref": "#/$defs/reader_choice_menu"},
+    "reader_choice_menu": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "const": "publication"
+        },
+        "selection": {
+          "const": "reader_choice"
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "request": {
+                "$ref": "#/$defs/recovery_read_request"
+              }
+            },
+            "required": [
+              "label",
+              "request"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "scope",
+        "selection",
+        "choices"
+      ],
+      "additionalProperties": false
     }
   }
 }

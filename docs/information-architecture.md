@@ -1,6 +1,6 @@
 # Finding and connecting operations methods
 
-Version 0.11.0 · 1 December 2026
+Version 0.17.0 · 1 December 2026
 
 ## Purpose and readers
 
@@ -26,6 +26,22 @@ Operations managers use the subject overview and question routes to select a use
 A topic is independent of a material's kind. The authored topic vocabulary is `work-requests`, `flow-capacity`, `commitments-forecasting`, `handoffs-acceptance`, `practice-capability`, `service-portfolio`, `library-use`, `software-operations`, `manufacturing-operations` and `plant-warehouse-operations`. Each domain topic locates its guide. Follow its links to full methods across topics. A unit can contribute to several topics. The catalogue reports the values and counts available in the selected edition, so clients can discover filters without guessing them.
 
 Question routes are conditional. An old task can be waiting in an accepted queue, lack an accepted recipient, have a changed commitment or have an unreliable record. Those situations require different contributions. A sufficient existing result can finish the inquiry. The route does not infer a diagnosis from a matching title or impose a universal sequence of patterns.
+
+## Starting with a situation in 0.17.0
+
+The two situation entries address what a reader knows on arrival. One begins with an observed episode. The other preserves a suggested change while checking the decision it would support. Both lead to the same canonical methods for grounding a request and preparing a next step. A mixed account can use both kinds of information. A direct lookup or an already sufficient agreement can proceed immediately.
+
+The site offers the entries beside discovery and after a zero-hit search. The MCP catalogue and empty-search result supply equivalent, snapshot-pinned reading requests under `situation_entries` when the selected edition contains the sections. These publication-wide choices are independent of the query and active filters. Literal hit counts, working-question suggestions and direct material retrieval retain their separate meanings. The opening guide tells a URL-only assistant how to use the entries in conversation.
+
+## Finding a method from a working question in 0.16.0
+
+A manager can enter the library with an ID, a decision to make, or a saved citation. Exact identifiers and titles lead to materials in the selected edition. A short description of a decision can also surface an authored question with conditional methods and the product each method supplies. Read its distinguishing check before selecting the full method. The first routes cover delivery promises, unaccounted work, the purpose of a request and waiting for approval. The release vocabulary is version 1.3.0. The four cards can appear alongside literal matches or after a search with zero matches.
+
+Readers who get no literal hits, enter a longer question without a recognized decision, or reach the execution limit can browse the same working questions explicitly. The directory uses the selected edition and is labeled as a manual choice across the publication. Retrieval evaluation counts a direct route and a manual choice separately.
+
+The catalogue offers operating profiles as separate starting points. Subject and kind counts describe the publication. Search reports the number of literal matches after applying its query and filters. Existing requests carrying the software profile topic still receive an explanation and a repeat search that removes that filter.
+
+An edition-pinned web citation whose snapshot is no longer active keeps its edition warning. Where the current public library permits discovery and reading, the reader offers an explicit link to the current material and preserves the selected section or range when available.
 
 ## Canonical texts and derived views
 

@@ -13,6 +13,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from aom.build import build
 from aom.hosting import PublicHosting
+from aom.navigation import select_text
 from aom.store import activate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -106,10 +107,33 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn('name="topic"', response.text)
         self.assertNotRegex(response.text.lower(), r'\b(?:draft|preview)\b')
         self.assertIn('Software Operations profile', response.text)
-        self.assertIn('profile filter locates its guide', response.text)
+        self.assertIn('I work in IT', response.text)
+        self.assertNotIn('<option value="software-operations"', response.text)
+        self.assertIn('Filter counts cover the full publication', response.text)
         for sid in ('OM.G04:operating-questions', 'OM.G09:choose-the-method'):
             route = next(url for url in page.links if urlsplit(url).path == '/unit/' + sid)
             self.assertEqual([self.snapshot], parse_qs(urlsplit(route).query)['snapshot'])
+
+    async def test_situation_starts_on_home_catalogue_and_empty_search_open_the_exact_sections(self):
+        async with self.web() as web:
+            for path, args in [('/', {}), ('/publication/AOM.Library', self.params()),
+                               ('/search', {'q': 'glacier-marker', 'kind': 'pattern'})]:
+                with self.subTest(path=path):
+                    response = await web.get(path, params=args)
+                    page = self.html(response)
+                    self.assertIn('<h2>Start with your situation</h2>', response.text)
+                    for sid, label in [('OM.G04:start-observation', 'Describe what is happening'),
+                                       ('OM.G04:start-proposed-change', 'Check a proposed change')]:
+                        self.assertIn(label, page.labels)
+                        url, = [link for link in page.links if urlsplit(link).path == '/unit/' + sid]
+                        self.assertEqual({'publication': ['AOM.Library'], 'snapshot': [self.snapshot]},
+                                         parse_qs(urlsplit(url).query))
+                        read = self.html(await web.get(url))
+                        expected, _ = select_text(self.source('OM.G04'), 'OM.G04', sid)
+                        self.assertEqual(expected, ''.join(read.canonical))
+                        for next_section in ('diagnostic-ground-request', 'diagnostic-prepare-next-step'):
+                            self.assertTrue(any(urlsplit(link).path == '/unit/OM.G04:' + next_section
+                                                for link in read.links))
 
     async def test_catalogue_type_and_topic_are_independent_filters(self):
         async with self.web() as web:
@@ -124,6 +148,18 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                 invalid = await web.get('/publication/AOM.Library', params=self.params(**args))
                 self.assertEqual(400, invalid.status_code)
                 self.assertIn('Unknown catalogue filter', invalid.text)
+
+    async def test_profile_entry_and_legacy_bookmark_remain_distinct_from_subjects(self):
+        async with self.web() as web:
+            catalogue = await web.get('/publication/AOM.Library', params=self.params())
+            self.assertIn('I work in IT', catalogue.text)
+            self.assertNotIn('<option value="software-operations"', catalogue.text)
+            old = await web.get('/publication/AOM.Library', params=self.params(topic='software-operations'))
+            self.assertEqual(['OM.G09'], self.html(old).card_ids)
+            self.assertIn('Browse without the profile filter', old.text)
+            old = await web.get('/publication/AOM.Library', params=self.params(topic='software-operations', kind='pattern'))
+            self.assertEqual([], self.html(old).card_ids)
+            self.assertIn('0 materials', old.text)
 
     async def test_complete_read_preserves_source_and_exposes_sections_relations_sources(self):
         async with self.web() as web:
@@ -194,6 +230,9 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             clear = [url for url in page.links if urlsplit(url).path == '/search'
                      and parse_qs(urlsplit(url).query).get('q') == ['QA']]
             self.assertEqual(2, len(clear))
+            self.assertIn('0 matching materials', response.text)
+            self.assertEqual(1, sum(urlsplit(url).path == '/unit/OM.G09:choose-the-method' for url in page.links))
+            self.assertEqual(['pattern'], parse_qs(urlsplit(clear[0]).query).get('kind'))
             clear_all = next(url for url in clear if 'kind' not in parse_qs(urlsplit(url).query))
             cleared = parse_qs(urlsplit(clear_all).query)
             self.assertNotIn('topic', cleared)
@@ -236,6 +275,56 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                     response = await web.get(path, params=args)
                     self.assertEqual(409, response.status_code)
                     self.assertNotIn('canonical-text', response.text)
+
+    async def test_manual_directory_on_empty_and_rejected_search_links_to_readable_cards(self):
+        async with self.web() as web:
+            for query, code in [("glacier-marker", 200), ("context " * 35, 400)]:
+                response = await web.get('/search', params={'q': query})
+                self.assertEqual(code, response.status_code)
+                self.assertIn('Browse the publication by working question', response.text)
+                page = ReaderHTML()
+                page.feed(response.text)
+                target, = [url for url in page.links if urlsplit(url).path == '/unit/OM.G04:request-purpose']
+                self.assertEqual([self.snapshot], parse_qs(urlsplit(target).query)['snapshot'])
+                card = self.html(await web.get(target))
+                self.assertTrue(any(urlsplit(url).path == '/unit/OM.P13' for url in card.links))
+
+    async def test_stale_citations_offer_only_a_verified_current_view(self):
+        first, last = re.findall(r'<a id="(OM.P13:[A-Za-z0-9._-]+)"></a>', self.source('OM.P13'))[:2]
+        stale = '0' * 64
+        async with self.web() as web:
+            for start, end, target, target_end in (
+                ('OM.P13', None, 'OM.P13', None),
+                (first, None, first, None),
+                (first, last, first, last),
+                ('OM.P13:retired-section', None, 'OM.P13', None),
+                (first, 'OM.P13:retired-section', 'OM.P13', None),
+                ('OM.P999', None, None, None),
+                ('OM.M01', None, None, None),  # planned, absent from the edition
+            ):
+                with self.subTest(start=start, end=end):
+                    params = self.params(snapshot=stale)
+                    if end:
+                        params['through'] = end
+                    response = await web.get('/unit/' + start, params=params)
+                    self.assertEqual(409, response.status_code)
+                    self.assertNotIn('Location', response.headers)
+                    view = ReaderHTML()
+                    view.feed(response.text)
+                    links = [url for url in view.links if urlsplit(url).path.startswith('/unit/')]
+                    self.assertEqual([], view.canonical)
+                    if target is None:
+                        self.assertEqual([], links)
+                        continue
+                    self.assertIn(stale, response.text)
+                    self.assertEqual(1, len(links))
+                    parts = urlsplit(links[0])
+                    self.assertEqual('/unit/' + target, parts.path)
+                    query = {'snapshot': [self.snapshot], 'publication': ['AOM.Library']}
+                    if target_end:
+                        query['through'] = [target_end]
+                    self.assertEqual(query, parse_qs(parts.query))
+                    self.assertTrue(self.html(await web.get(links[0])).canonical)
 
     async def test_cards_relations_and_sources_cannot_inject_active_markup(self):
         original = self.app.state.library.call

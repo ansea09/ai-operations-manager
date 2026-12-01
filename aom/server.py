@@ -21,8 +21,8 @@ from .reading import ReadingView, external_url, material_label, unit_url
 DESCRIPTIONS = {
     'get_corpus_status': 'Identify the current edition, source revisions and coverage. For first use set include_guide=true to receive OM.G05 at that same snapshot; finish any startup.next_request. With no arguments the status payload is unchanged.',
     'list_publications': 'List publications available for discovery in this edition.',
-    'get_table_of_contents': 'Discover compact cards and facets, or full metadata with unit. route="OM.G04" returns diagnostic questions; a returned route ID gives conditions and optional reading requests. routes batches 1–8 unique anchored route IDs with individual outcomes, bounded to 128 KiB; split an oversized request. unit, route and routes are mutually exclusive. Keep expected_snapshot. Omitted details are not absent sources or relations; route conditions are not case findings.',
-    'search': 'Find candidates using query (not q): short English literal terms match with AND. Limits: 512 characters and 32 terms for execution, 4096 for intake; execution-limit errors include error.recovery. detail_level defaults to compact; full adds detailed metadata. Inspect data.filter_context: a domain profile topic locates its guide, not every applicable method; inspect recovery after no matches. Suggestions never rewrite or run the query. Read selected complete methods; hits are not evidence.',
+    'get_table_of_contents': 'Discover compact cards, publication-wide subject and type counts and separate domain profiles. Publication contents may offer data.situation_entries for a reader to choose an observation or proposed change and open its pinned section. Supply unit for full metadata. route="OM.G04" returns diagnostic questions; a returned route ID gives conditions and optional reading requests. routes batches 1–8 unique anchored route IDs with individual outcomes, bounded to 128 KiB; split an oversized request. unit, route and routes are mutually exclusive. Keep expected_snapshot. Omitted details are not absent sources or relations; route conditions are not case findings.',
+    'search': 'Use query (not q) for English literal AND search. data.total_matches counts hits for these words and filters. Inspect first-page data.question_routes for distinguishing checks, conditional methods and work products, even beside literal hits. When offered, data.situation_entries or error.situation_entries lets the reader choose how to start from their situation. Follow the chosen read_section request. data.browse_questions or error.browse_questions offers a manual directory when available. Limits are 512 characters and 32 terms for execution, 4096 for intake. Execution-limit errors include error.details and error.recovery. Inspect data.filter_context for a legacy domain profile filter and recovery after no matches. Suggestions never rewrite or run the query. Compact is the default; use detail_level="full" for metadata. Read selected complete methods before use.',
     'read_pattern': 'Read pattern_id at expected_snapshot. Use detail_level="compact" for canonical text with compact metadata and a metadata_request; default full preserves detailed metadata. Omit limit and offset for the full body; otherwise assemble portions using next_offset. Use read_materials for several selected complete units.',
     'read_section': 'Read publication and section at expected_snapshot; optional through selects an inclusive range within one unit. Use detail_level="compact" for canonical text with compact metadata; default full preserves detailed metadata. Omit limit and offset for all selected text; otherwise assemble portions using next_offset. A complete section is not a complete unit. Use read_materials for selected complete units.',
     'read_materials': 'Read 1–16 unique full unit IDs in one publication at expected_snapshot. detail_level defaults to compact; full adds detailed metadata without changing canonical text. max_bytes bounds application JSON (4096–131072; default 32768). Inspect each item status, assemble text portions, and follow the exact next_request until complete. Keep snapshot, units, level and budget unchanged with cursor. Read only needed units; complete delivery is not proof of reading or application.',
@@ -254,6 +254,17 @@ def create_app(store, *, public=None, ready_snapshot=None):
         name = value.replace('-', ' ')
         return name.title() + ' profile' if profile_route(value) else name.capitalize()
 
+    def profile_entry(profiles, snapshot, *, linked=()):
+        links = []
+        for profile in profiles:
+            args = profile['request']['arguments']
+            if args['section'] not in linked:
+                label = profile['title'] + ' profile'
+                if profile['id'] == 'software-operations':
+                    label = 'I work in IT: ' + label
+                links.append(anchor(unit_url(args['section'], args['publication'], snapshot), label))
+        return '<nav aria-label="Operating profiles">' + ' · '.join(links) + '</nav>' if links else ''
+
     def filter_form(facets, snapshot, *, query='', kind='', topic='', detail_level='compact', limit=20):
         def options(rows, selected, label):
             current = ('<option value="' + escape(selected, quote=True) + '" selected>' +
@@ -266,20 +277,20 @@ def create_app(store, *, public=None, ready_snapshot=None):
         return ('<form action="/search"><label>Find a method <input name="q" maxlength="4096" value="' +
                 escape(query, quote=True) + '"></label><label>Material type <select name="kind">' +
                 options(facets.get('kinds', []), kind, 'All types') + '</select></label>' +
-                '<label>Operating topic or profile <select name="topic">' + options(facets.get('topics', []), topic, 'All topics and profiles') +
+                '<label>Operating topic <select name="topic">' + options(facets.get('topics', []), topic, 'All topics') +
                 '</select></label><input type="hidden" name="snapshot" value="' + escape(snapshot, quote=True) +
                 '"><input type="hidden" name="detail_level" value="' + escape(detail_level, quote=True) +
                 '"><input type="hidden" name="limit" value="' + escape(str(limit), quote=True) +
                 '"><button>Search</button></form><p class="meta">Search runs with at most 512 characters and 32 terms. '
-                'Each domain profile filter locates its guide. '
-                'Choose an operating topic to find methods across material types.</p>')
+                'Filter counts cover the full publication.</p>')
 
     def card_html(card, snapshot, *, level=2, linked=True):
         uid, title = card['id'], card['title']
         publication = card['publication']
         heading = anchor(unit_url(uid, publication, snapshot), title) if linked else escape(title)
         topics = ' · '.join(anchor(contents_url(publication, snapshot, topic=topic), topic_name(topic))
-                            for topic in card.get('topics', []))
+                            for topic in card.get('topics', [])
+                            if publication != 'AOM.Library' or not profile_route(topic))
         content = ('<article data-unit="' + escape(uid, quote=True) + '"><h' + str(level) + '>' + heading +
                    '</h' + str(level) + '><p class="meta"><code>' + escape(uid) + '</code> · ' +
                    escape(card['kind']) + (' · ' + topics if topics else '') + '</p>')
@@ -347,17 +358,51 @@ def create_app(store, *, public=None, ready_snapshot=None):
                 result[uid] = {row['id']: row for row in detail['data']['sections']}
         return result
 
-    def question_links(cards, sections, publication, snapshot):
+    def question_links(cards, sections, publication, snapshot, *, linked=()):
         if publication != 'AOM.Library':
             return ''
         links = []
         for route in question_routes():
             sid = route['section']
             uid, _, subsection = sid.partition(':')
-            if uid in cards and (not subsection or sid in sections.get(uid, {})):
+            if sid not in linked and uid in cards and (not subsection or sid in sections.get(uid, {})):
                 links.append(anchor(unit_url(sid, publication, snapshot), route['label'] + ' (' + sid + ')'))
         return ('<nav class="question-routes" aria-label="Operating questions"><p>' +
                 ' · '.join(links) + '</p></nav>') if links else ''
+
+    def search_work_questions(data, snapshot):
+        routes = data.get('question_routes', [])
+        if not routes:
+            return ''
+        cards = []
+        for route in routes:
+            args = route['request']['arguments']
+            question = anchor(unit_url(args['section'], args['publication'], snapshot), route['question'])
+            choices = []
+            for choice in route['choices']:
+                target = choice['request']['arguments']
+                method = anchor(unit_url(target['section'], target['publication'], snapshot),
+                                choice['title'] + ' (' + choice['unit'] + ')')
+                choices.append('<li>' + escape(choice['when']) + ' ' + method + ' — ' +
+                               escape(choice['work_product']) + '</li>')
+            cards.append('<article><h3>' + question + '</h3><p>' + escape(route['check']) +
+                         '</p><ul>' + ''.join(choices) + '</ul></article>')
+        return '<section aria-label="Working questions"><h2>Working questions</h2>' + ''.join(cards) + '</section>'
+
+    def situation_navigation(data, snapshot):
+        entries = data.get('situation_entries')
+        if not entries:
+            return ''
+        return ('<nav aria-label="Start with your situation"><h2>Start with your situation</h2>' +
+                search_suggestions(entries['choices'], snapshot) + '</nav>')
+
+    def search_question_directory(data, snapshot):
+        menu = data.get('browse_questions')
+        if not menu:
+            return ''
+        return ('<details><summary>Browse the publication by working question</summary>'
+                '<p>Choose a question if it describes your decision. These are directory entries '
+                'for the whole publication.</p>' + search_suggestions(menu['choices'], snapshot) + '</details>')
 
     def search_suggestions(suggestions, snapshot):
         links = []
@@ -434,18 +479,25 @@ def create_app(store, *, public=None, ready_snapshot=None):
         content = ('<h1>Operations methods library</h1>'
                    '<p>Connect operating commitments, work, shared resources and the result a recipient can use. '
                    'Find a method for the question in front of you, read its conditions and choose a sufficient next result.</p>'
+                   + situation_navigation(catalogue['data'], snapshot) +
                    '<h2>Start with your work</h2><div class="entries">')
         for uid, label in entries:
             if uid in cards:
                 content += '<article><h3>' + anchor(unit_url(uid, publication, snapshot), label) + '</h3><p>' + escape(cards[uid]['intended_use']) + '</p></article>'
-        content += '</div>' + question_links(cards, routes, publication, snapshot)
-        if publication == 'AOM.Library' and 'OM.G09' in cards:
-            content += ('<section id="software-operations"><h2>Software Operations profile</h2><p>'
-                        'For Project Managers, Delivery Managers and Operations Managers in IT. '
-                        'Start here for software delivery, release acceptance and running a customer service.</p><p>' +
-                        anchor(unit_url('OM.G09', publication, snapshot), 'Read the Software Operations profile') +
-                        '</p></section>')
-        content += '<h2>Explore by operating topic or profile</h2><ul class="topics">'
+        profile_ids = {profile['request']['arguments']['section'] for profile in catalogue['data']['profiles']}
+        content += '</div>' + question_links(cards, routes, publication, snapshot, linked=profile_ids)
+        for profile in catalogue['data']['profiles']:
+            uid = profile['request']['arguments']['section']
+            heading = profile['title']
+            description = cards[uid]['intended_use']
+            if profile['id'] == 'software-operations':
+                heading = 'I work in IT'
+                description = ('For Project Managers, Delivery Managers and Operations Managers in IT. '
+                               'Start here for software delivery, release acceptance and running a customer service.')
+            content += ('<section id="' + escape(profile['id'], quote=True) + '"><h2>' + escape(heading) +
+                        '</h2><p>' + escape(description) + '</p><p>' + anchor(unit_url(uid, publication, snapshot),
+                        'Read the ' + profile['title'] + ' profile') + '</p></section>')
+        content += '<h2>Explore by operating topic</h2><ul class="topics">'
         facets = catalogue['data'].get('facets', {})
         for row in facets.get('topics', []):
             content += '<li>' + anchor(contents_url(publication, snapshot, topic=row['value']),
@@ -464,18 +516,24 @@ def create_app(store, *, public=None, ready_snapshot=None):
         data = result['data']
         kind, topic = request.query_params.get('kind', ''), request.query_params.get('topic', '')
         facets = data.get('facets', {})
-        for value, name in ((kind, 'kinds'), (topic, 'topics')):
-            if value and value not in {row['value'] for row in facets.get(name, [])}:
-                return page('Library response', '<p>Unknown catalogue filter.</p>', snapshot, 400)
+        subjects = {row['value'] for row in facets['topics']}
+        profiles = {profile['id'] for profile in data['profiles']}
+        kinds = {row['value'] for row in facets['kinds']}
+        if (kind and kind not in kinds) or (topic and topic not in subjects | profiles):
+            return page('Library response', '<p>Unknown catalogue filter.</p>', snapshot, 400)
         rows = [row for row in data['sections'] if (not kind or row['kind'] == kind) and (not topic or topic in row.get('topics', []))]
-        content = '<h1>Contents</h1><p>Choose by operating topic, profile or material type. The catalogue order is not an execution sequence.</p>'
+        content = '<h1>Contents</h1>' + situation_navigation(data, snapshot) + profile_entry(data['profiles'], snapshot)
+        if topic in profiles:
+            content += '<p>This profile filter selects its guide. ' + anchor(
+                contents_url(pub, snapshot, **({'kind': kind} if kind else {})), 'Browse without the profile filter') + '</p>'
         content += '<p>' + anchor(contents_url(pub, snapshot), 'All materials') + '</p><ul class="topics">'
         for row in facets.get('topics', []):
-            content += '<li>' + anchor(contents_url(pub, snapshot, topic=row['value']), topic_name(row['value']) + ' (' + str(row['count']) + ')') + '</li>'
+            content += '<li>' + anchor(contents_url(pub, snapshot, topic=row['value'], **({'kind': kind} if kind else {})), topic_name(row['value']) + ' (' + str(row['count']) + ')') + '</li>'
         content += '</ul><p>Material types: ' + ' · '.join(
             anchor(contents_url(pub, snapshot, kind=row['value'], **({'topic': topic} if topic else {})),
                    topic_name(row['value'])) for row in facets.get('kinds', [])) + '</p>'
-        content += '<p>' + str(len(rows)) + ' materials' + (' · ' + escape(topic_name(topic)) if topic else '') + '</p>'
+        content += '<p>' + str(len(rows)) + (' material' if len(rows) == 1 else ' materials') + (
+            ' · ' + escape(topic_name(topic)) if topic else '') + '</p>'
         for category in ('guide', 'model', 'pattern', 'tradeoff', 'case'):
             members = [row for row in rows if row['kind'] == category]
             if members:
@@ -484,12 +542,42 @@ def create_app(store, *, public=None, ready_snapshot=None):
                 content += ''.join(card_html(row, snapshot, level=3) for row in members) + '</section>'
         return page('Contents', content, snapshot, search_form=filter_form(facets, snapshot, kind=kind, topic=topic))
 
+    async def stale_unit(args, mismatch):
+        snapshot = mismatch['snapshot']
+        section = args['section']
+        uid = section.split(':', 1)[0]
+        publication = args['publication']
+        # A link to another edition is discovery. An exact read may still be
+        # permitted after catalogue withdrawal, but cannot authorize that link.
+        toc = await invoke('get_table_of_contents', {
+            'publication': publication, 'unit': uid, 'expected_snapshot': snapshot})
+        if toc['status'] != 'ok':
+            return error(mismatch)
+        through = args.get('through')
+        note = ''
+        if section != uid or through is not None:
+            # Validate the original slice with the same rules as a real read,
+            # including range order and aliases, against this precise edition.
+            selected = await invoke('read_section', {**args, 'expected_snapshot': snapshot, 'limit': 1})
+            if selected['status'] != 'ok':
+                if selected['error']['code'] not in ('invalid_argument', 'not_found'):
+                    return error(mismatch)
+                section, through = uid, None
+                note = '<p>The original selection has no matching view in this edition. Open the complete material below.</p>'
+        label = 'Open the current edition of ' + section + (' through ' + through if through else '')
+        content = ('<h1>Edition changed</h1><p>This citation refers to snapshot <code>'
+                   + escape(args['expected_snapshot']) + '</code>.</p>' + note + '<p>'
+                   + anchor(unit_url(section, publication, snapshot, through=through), label) + '</p>')
+        return page('Edition changed', content, snapshot, status=409)
+
     async def unit(request: Request):
         args = {'publication': request.query_params.get('publication', ''),
             'section': request.path_params['unit'], 'expected_snapshot': request.query_params.get('snapshot', '')}
         if 'through' in request.query_params:
             args['through'] = request.query_params['through']
         result = await invoke('read_section', args)
+        if result['status'] == 'error' and result['error']['code'] == 'snapshot_mismatch':
+            return await stale_unit(args, result)
         if result['status'] != 'ok': return error(result)
         data, snapshot = result['data'], result['snapshot']
         card = data['unit']
@@ -570,8 +658,14 @@ def create_app(store, *, public=None, ready_snapshot=None):
                        escape(str(received['characters'])) + ' characters and ' + escape(str(received['terms'])) +
                        ' terms. Choose a shorter query or one of the available routes below.</p>')
         else:
-            content = '<h1>Search results</h1><p>Search uses English literal terms with AND matching. Read the candidate’s conditions before applying it.</p>'
+            count = data['total_matches']
+            content = ('<h1>Search results</h1><p>' + str(count) +
+                       (' matching material' if count == 1 else ' matching materials') +
+                       ' for these words and filters.</p>')
         content += search_filter_context(data, snapshot)
+        content += search_work_questions(data, snapshot)
+        content += situation_navigation(data, snapshot)
+        content += search_question_directory(data, snapshot)
         content += search_recovery(data, snapshot)
         for row in data.get('results', []):
             content += card_html(row['unit'], snapshot)
@@ -584,6 +678,9 @@ def create_app(store, *, public=None, ready_snapshot=None):
                         'that a useful method is absent. Choose a shorter English query, clear filters '
                         'or follow an available operating question. Read the selected method before applying it.</p>')
         content += '<p>' + anchor(contents_url(publication, snapshot), 'Browse available topics and materials') + '</p>'
+        if not data.get('filter_context'):
+            linked = {row.get('section') for row in data.get('recovery', {}).get('suggestions', [])}
+            content += profile_entry(catalogue['data']['profiles'], snapshot, linked=linked)
         cursor = data.get('next_cursor')
         if cursor:
             parameters = {'q': args['query'], 'cursor': cursor, 'snapshot': snapshot,
