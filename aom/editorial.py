@@ -14,7 +14,8 @@ where they will use the result. Mark a consequential assumption about their
 knowledge or role. Start with the decision or result they need.
 Ask only when a material gap prevents a useful answer. If someone will forward
 a message or act from a heading or table row, make that fragment usable on its
-own: keep the status, permitted action and any condition that changes it there.
+own: keep the status, permitted action, any limit on authority and any condition
+that changes the action there.
 
 Explain what is happening, to which work or system, who acts when known, and
 why the proposed action could help. Distinguish observations, causal hypotheses,

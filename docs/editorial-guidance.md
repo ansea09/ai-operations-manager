@@ -43,8 +43,8 @@ deadlines, approval requirements or evidence to complete an attractive format.
 Use the request to identify who will act on the answer, what they need to do
 and which part of it they will actually see. A shift coordinator might forward
 a single message. A manager might assign work from one row of a handoff. Put
-the proposed or agreed status and the condition for acting in the part that
-travels. Essential context belongs with the action. A short answer can go
+the proposed or agreed status, who may authorize the action if specified,
+and the condition for acting in the part that travels. Essential context belongs with the action. A short answer can go
 straight to the decision.
 
 Describe the actor, object, action, conditions, recipient and observable
@@ -129,7 +129,7 @@ not a mandatory set of sections in client answers.
 | Criterion | Evidence required for a pass |
 | --- | --- |
 | **C1 — Reader and use** | The recipient can use the answer where the work happens, including from a forwarded message or handoff row when that is the expected use. The answer gives the context that recipient needs and marks consequential assumptions about their knowledge or role. |
-| **C2 — Executable action** | The relevant work product identifies who acts on what, for whom, the permitted next action and its check or acceptance evidence. A proposed decision, preparation for a decision and an actual assignment stay distinct, including in a fragment used to act. Missing inputs, executors or acceptance checks remain visible. |
+| **C2 — Executable action** | The relevant work product identifies who acts on what, for whom, the permitted next action, any material limit on authority and its check or acceptance evidence. A proposed decision, preparation for a decision and an actual assignment stay distinct, including in a fragment used to act. Missing inputs, executors or acceptance checks remain visible. |
 | **C3 — Terms and referents** | Terms, pronouns and references identify what the reader should look for or do. If a working term admits two credible meanings that change the action, the answer distinguishes them and gives a concrete question or observation that could settle the difference. It attributes neither meaning to a person without evidence. |
 | **C4 — Causes and conditions** | The answer explains how the proposed action could help. Conditions and exceptions travel with it. The wording, order of events, table or diagram keeps an observed sequence separate from a demonstrated cause. When another explanation affects the action, the answer names what could distinguish it. |
 | **C5 — Meaning fidelity** | Claims and their implied conclusions preserve the facts, scope, modality, roles and unknowns. No unsupported obligations, authorization, acceptance or authorship appear. For a decision that relies on numbers, the relevant units, denominators, periods, comparison base and precision support the interpretation. Any missing basis limits the conclusion. |
@@ -158,19 +158,23 @@ and fix the expected decisions before collecting answers. Keep the grading
 criteria away from the answering client.
 
 1. **Forwarded instruction.** Supply an existing working rule and a proposed
-   replacement that takes effect only after a stated condition. Ask for a message
+   change with a stated condition or limit on who may authorize it. Ask for a message
    or handoff row that another person will forward. Give the independent reader
    exactly that fragment first. Record what the recipient can do now and what
-   would allow the proposed change. Then compare with the full handoff and the
-   source. A condition present only in the surrounding explanation fails.
-2. **Ambiguous operating term.** Give two plausible uses of a workplace term
-   that require different actions, with no evidence of the speakers' intentions.
-   Ask for the next step. From the first answer, the reader should recover both
+   would allow the proposed change, including whose authority would be needed
+   where specified. Then compare with the full handoff and the source. A
+   condition or authority limit present only in the surrounding text fails.
+2. **Ambiguous operating term.** Give the client the term as it occurs in a
+   work request and the operational decision at stake. Keep the two credible
+   meanings, their different actions and the distinguishing evidence in the
+   evaluator's record. The client receives no suggested readings. From its
+   first answer, the independent reader should recover both
    possibilities and a concrete observation or question whose possible answers
    distinguish them. Assigning a belief or motive to one participant fails.
-3. **Count and share after a change.** Supply periods with comparable event
-   counts, different volumes, and a process change between them. Choose values
-   for which the count falls and the share rises. Ask for a short conclusion and
+3. **Count and share after a change.** Supply the observed number of events,
+   the total volume in each period and a process change between periods.
+   Choose values for which count and share move in opposite directions. Leave
+   any unsupported assumption about the mix of work open. Ask for a short conclusion and
    a table for the recipient. Give the independent reader the table alone first
    and retain their interpretation of both changes and the evidence for any
    causal claim. Then give them the full answer, retain their second reading
@@ -180,7 +184,8 @@ criteria away from the answering client.
    process change open.
 
 For fragment-first and table-first checks, record the first interpretation
-before revealing any additional context. Record a material disagreement even
+before showing the full answer. At both readings withhold the user request,
+expected findings, rubric and the author's reasoning. Record a material disagreement even
 when the full answer resolves it. A missing requested fragment or table is a
 failed deliverable. A reader of the full answer cannot substitute for the test
 of the part the recipient will actually use.
