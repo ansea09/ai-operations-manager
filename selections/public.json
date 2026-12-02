@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "a157ea2b583fa0ac52f7a39cc0c27b41d5c0f30ac9d654c39be5f2db91437f4b"
+      "sha256": "3d29274f8d26c2efa64a3ccf97807f11879e787bfa9a18854af4f9412414c103"
     }
   ],
   "publications": [
@@ -35,14 +35,14 @@
       "id": "AOM.Library",
       "language": "en",
       "title": "AI Operations Manager",
-      "version": "0.24.0"
+      "version": "0.25.0"
     }
   ],
   "scope": "authored_public_library_v1",
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.24.0-combined-rc2"
+      "revision": "aom-0.25.0-software-decision-subprofiles"
     }
   ],
   "unavailable_entries": [
@@ -183,14 +183,14 @@
       "path": "corpus/en/cases/OM.C02-reconstructing-a-flow-from-events.md"
     },
     {
-      "expected_body_sha256": "caa09b53d55351e68e0b8ca4b80570423a46d2690da937eba223bfb53920bf99",
+      "expected_body_sha256": "b939f17e317075e24c8dec883991c8ebe3c7e18cef3c8b0997c1f993b1b77352",
       "metadata": {
-        "applicability": "New delivery creates continuing demand on the same specialist needed by accepted future build work.\nA proposed handoff or additional contributor changes both transition and continuing resource requirements.",
+        "applicability": "New delivery creates continuing demand on the same specialist needed by accepted future build work.\nA proposed handoff or additional contributor changes both transition and continuing resource requirements.\nA customer group needs onboarding and continuing service across periods, with a payment due before or after the customer's advance.",
         "author": "Anna Lubenchenko",
         "distribution": "public",
         "editorial_status": "published",
         "id": "OM.C03",
-        "intended_use": "Follow a post-launch service obligation through future workload, a capacity bound, a qualified handoff and checked alternative schedules.",
+        "intended_use": "Compare the future workload of a launch or a new customer group with qualified capacity, existing commitments and funds available on the required dates.",
         "kind": "case",
         "language": "en",
         "license": "CC-BY-4.0",
@@ -219,6 +219,7 @@
         ],
         "source_refs": [
           "source:AOM-SEVEN-BOOKS-2026-11-26",
+          "https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/MANAGEMENT-ACCOUNTING-PRINCIPLES-FRAMEWORK.md?plain=1#L1343-L1518",
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6056-L6292"
         ],
         "title": "Portfolio Build, Run and Protected Capacity",
@@ -227,7 +228,7 @@
           "practice-capability",
           "flow-capacity"
         ],
-        "unit_version": "0.1.4",
+        "unit_version": "0.1.5",
         "validation_refs": []
       },
       "path": "corpus/en/cases/OM.C03-portfolio-starts-and-operating-load.md"
@@ -431,7 +432,7 @@
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
     },
     {
-      "expected_body_sha256": "ce3c16476acb1ff6fe21f5280a9410d2bd4f58030a09132483717e03d91ab99c",
+      "expected_body_sha256": "2c2467e0590e0165f7c2ff729db71750dee944d8cca1c4b96d9f14372a2af42b",
       "metadata": {
         "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
         "author": "Anna Lubenchenko",
@@ -478,7 +479,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.15.1",
+        "unit_version": "0.16.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/using-ai-operations-manager.md"
@@ -574,7 +575,7 @@
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "a157ea2b583fa0ac52f7a39cc0c27b41d5c0f30ac9d654c39be5f2db91437f4b",
+      "expected_body_sha256": "3d29274f8d26c2efa64a3ccf97807f11879e787bfa9a18854af4f9412414c103",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -605,25 +606,35 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.11.0",
+        "unit_version": "0.12.0",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"
     },
     {
-      "expected_body_sha256": "d0aee60d4aea025a860524b9306a4d2c53d86faa997affac9e882dfa253d50d6",
+      "expected_body_sha256": "c7dfc837241a99a81f5197929c483f7b4e967f557d71ddbb27841b0fa14c3408",
       "metadata": {
         "applicability": "A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.\nThe case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.",
         "author": "Anna Lubenchenko",
         "distribution": "public",
         "editorial_status": "published",
         "id": "OM.G09",
-        "intended_use": "Help IT project, delivery and operations managers choose the next decision about a software change, its release or the service that must keep running.",
+        "intended_use": "Help people delivering software, managing products or enabling product teams choose a method for a commitment, an investment, a change in practice or continuing service.",
         "kind": "guide",
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
         "relations": [
+          {
+            "note": "Routes an existing or proposed delivery commitment to its scope, date, acceptance and authorized decision.",
+            "relation_type": "explains",
+            "target": "OM.G13"
+          },
+          {
+            "note": "Routes a product investment or a change to product-team practice to its recipient, evidence and continuation decision.",
+            "relation_type": "explains",
+            "target": "OM.G14"
+          },
           {
             "note": "Selects a grouping or separately coordinated scope and checks the consequences of a changed boundary.",
             "relation_type": "explains",
@@ -661,6 +672,7 @@
           }
         ],
         "source_refs": [
+          "source:software-decision-subprofiles",
           "source:SOURCE-SOFTWARE-OPERATIONS-PROFILE",
           "source:AOM-WORK-ITEM-BOUNDARIES-2026-12-01",
           "source:TENDON-TAMEFLOW-2022",
@@ -671,7 +683,7 @@
           "software-operations",
           "library-use"
         ],
-        "unit_version": "0.5.1",
+        "unit_version": "0.6.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-operations.md"
@@ -873,6 +885,104 @@
         "validation_refs": []
       },
       "path": "corpus/en/overview/maintenance-field-service-operations.md"
+    },
+    {
+      "expected_body_sha256": "4a48b2ed2db0cd861ee2ca12b1491287acb94b0013e69b18b4bb9212e8f4b8cd",
+      "metadata": {
+        "applicability": "A customer, sponsor or receiving service needs a defined software result under proposed or agreed conditions.\nSeveral commitments compete for the same qualified person, supplier or acceptance window.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "published",
+        "id": "OM.G13",
+        "intended_use": "Prepare a supportable delivery promise, protect an existing obligation or put a specific change to the person who can agree it.",
+        "kind": "guide",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Turn a forecast under stated conditions into an input for the person who can make or revise a promise.",
+            "relation_type": "explains",
+            "target": "OM.P06"
+          },
+          {
+            "note": "Identify which commitment an expedited use of shared capacity would displace.",
+            "relation_type": "explains",
+            "target": "OM.P07"
+          },
+          {
+            "note": "Compare keeping the present arrangement with buying or reserving an eligible delivery window.",
+            "relation_type": "explains",
+            "target": "OM.P09"
+          },
+          {
+            "note": "Reconcile several delivery claims with continuing service on the same calendar.",
+            "relation_type": "explains",
+            "target": "OM.P19"
+          }
+        ],
+        "source_refs": [
+          "source:SOURCE-SOFTWARE-OPERATIONS-PROFILE",
+          "source:software-decision-subprofiles"
+        ],
+        "title": "Project Organizations: Project & Program Delivery",
+        "topics": [
+          "commitments-forecasting",
+          "service-portfolio"
+        ],
+        "unit_version": "0.1.0",
+        "validation_refs": []
+      },
+      "path": "corpus/en/overview/software-project-organizations.md"
+    },
+    {
+      "expected_body_sha256": "a34a0bc6702a724eaebb64c5c1f77de4e8a0b87f6964ea28d66c96ca2f3c877d",
+      "metadata": {
+        "applicability": "A product decision concerns adoption, customer terms or continuing service across a product's life.\nProduct teams use internal tools, coaching or common practices, and someone must decide whether to support, change or extend them.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "published",
+        "id": "OM.G14",
+        "intended_use": "Decide whether to invest in a product change for a customer group or change how product teams do their work, then identify the evidence and provision needed to continue.",
+        "kind": "guide",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Set a baseline and compare feasible changes before extending a pilot to another group.",
+            "relation_type": "explains",
+            "target": "OM.P10"
+          },
+          {
+            "note": "Trace an internal tool or work product into the next recipient's actual decision.",
+            "relation_type": "explains",
+            "target": "OM.P16"
+          },
+          {
+            "note": "Distinguish supported practice, independent use on new work and retained capability.",
+            "relation_type": "explains",
+            "target": "OM.P17"
+          },
+          {
+            "note": "Reconcile new customer cohorts and ongoing service with the same scarce people and budget.",
+            "relation_type": "explains",
+            "target": "OM.P19"
+          }
+        ],
+        "source_refs": [
+          "source:SOURCE-SOFTWARE-OPERATIONS-PROFILE",
+          "source:software-decision-subprofiles"
+        ],
+        "title": "Product Organizations: Product Management & Product Operations",
+        "topics": [
+          "practice-capability",
+          "service-portfolio"
+        ],
+        "unit_version": "0.1.0",
+        "validation_refs": []
+      },
+      "path": "corpus/en/overview/software-product-organizations.md"
     },
     {
       "expected_body_sha256": "d55d2c9d956796eab6bfd43022ba27d4161a6cb2c1fee8ff676f608a739bc9ea",
@@ -1638,7 +1748,7 @@
       "path": "corpus/en/patterns/OM.P07-admit-an-expedite-and-account-for-displacement.md"
     },
     {
-      "expected_body_sha256": "92dec3ec3d8419e22f96125a6e0560cd6f589d8d309764bcfe02a1033a7cd63e",
+      "expected_body_sha256": "9f6e7ad6061c7297a17f29a0dc4e8fb6979a51d57b5139804ff97ca4eee49dfa",
       "metadata": {
         "applicability": "Earlier service, added capacity, reduced scope, deferral or another provider must be compared under current obligations.\nReleased hours, contribution per hour or a positive eventual cash result are being used to justify an operating choice.",
         "author": "Anna Lubenchenko",
@@ -1676,6 +1786,7 @@
         ],
         "source_refs": [
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4642-L4862",
+          "https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/DECISION-DESIGN-PRINCIPLES-FRAMEWORK.md?plain=1#L2209-L2441",
           "source:AOM-OPS-GUIDES-2026-11-26"
         ],
         "title": "Compare Service and Fallback Options",
@@ -1683,7 +1794,7 @@
           "service-portfolio",
           "practice-capability"
         ],
-        "unit_version": "0.1.7",
+        "unit_version": "0.1.8",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P09-compare-service-and-fallback-options.md"
@@ -2189,7 +2300,7 @@
       "path": "corpus/en/patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md"
     },
     {
-      "expected_body_sha256": "db1682b1842c063610a90b54a6817f566ccb1a7f9376895ec73b95af49f766eb",
+      "expected_body_sha256": "840605f1e69e5ca46f6dfbd3081442ec93f232aac8aba492e2d2edee694f975c",
       "metadata": {
         "applicability": "Individually reasonable admission, service, improvement or financial decisions cannot coexist under the same resource and protection conditions.\nNew releases create future operating demand or a proposed reallocation moves burden to another commitment or recipient.",
         "author": "Anna Lubenchenko",
@@ -2243,6 +2354,7 @@
         ],
         "source_refs": [
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6056-L6292",
+          "https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/MANAGEMENT-ACCOUNTING-PRINCIPLES-FRAMEWORK.md?plain=1#L1343-L1518",
           "source:TENDON-TAMEFLOW-2022",
           "source:CIO-TAMEFLOW-2014",
           "source:AOM-SEVEN-BOOKS-2026-11-26"
@@ -2253,7 +2365,7 @@
           "flow-capacity",
           "commitments-forecasting"
         ],
-        "unit_version": "0.1.8",
+        "unit_version": "0.1.9",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md"

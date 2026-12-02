@@ -2,7 +2,7 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.11.0
+version: 0.12.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -361,6 +361,25 @@ Anna Lubenchenko, Software Operations DPF and work-item metamodel, editions of 3
 C01, C02 and C03 are constructed teaching cases. Their quantities, actors, calendars, receiving rules and changed conditions are supplied assumptions.
 
 The source-family identifiers `AOM-SEVEN-BOOKS-2026-11-26`, `AOM-OPS-GUIDES-2026-11-26`, `AOM-R1R4-2026-11-26` and `AOM-user-design-input-2026-11-20` record authoring lineage. The seven-book contribution is described above. The other identifiers record design questions informed by selected guides, private discussions or the owner's requirements; they are not public evidence datasets or licenses for another participant's expression. The package contains the newly authored AOM explanations and constructed cases, with their public methodological sources credited separately. It excludes raw course text, source books, discussion transcripts, participant quotations, client facts and private source locators.
+
+<a id="OM.G08:software-decision-subprofiles"></a>
+## Sources for project delivery, product decisions and enablement
+
+The two software guides apply Anna Lubenchenko’s Decision Making, Finance, monetization and Software Operations methods to a delivery promise, investment for a customer segment, and improvement of product-team work. The commercial comparison distinguishes the recipient of the service, the payer, the basis for the charge, acceptance, billing and collection. The investment comparison retains the decision date, cost of learning, continuing service, cash available to the payer and the authority to spend it. The examples, terms and quantities are constructed for this library.
+
+Anatoly Levenchuk, FPF Library, edition `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`: [PSDA.9](https://fpf.tools/PSDA.9) supports testing which assumption can change a decision; [MA.4](https://fpf.tools/MA.4) and [MA.8](https://fpf.tools/MA.8) distinguish dated cash from operating results and follow customer obligations over time; [HCD.12](https://fpf.tools/HCD.12) supplies the distinction between performance on a familiar task and transfer under changed conditions. [Source licence](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/LICENSING.md)
+
+For the limits of contribution per constraint hour and the conditions under which labor payments change, see [Schragenheim, Camp and Surace](#OM.G08:throughput-economics-2019) and [Bragg](#OM.G08:throughput-accounting-2007). The operating comparison uses feasible work and actual payment terms; releasing a salaried hour alone does not change payroll.
+
+<a id="OM.G08:FPF-PSDA9-9d38fbf"></a>
+### Testing whether further evidence could change a decision
+
+Anatoly Levenchuk, [PSDA.9, Test Robustness and Sensitivity of Decision Alternatives and Their Comparison](https://fpf.tools/PSDA.9). The edition and its use in P09 appear in [the subprofile sources](#OM.G08:software-decision-subprofiles).
+
+<a id="OM.G08:FPF-MA8-9d38fbf"></a>
+### Accounting for customers over time
+
+Anatoly Levenchuk, [MA.8, Account for Customer and Product Economics Over Time](https://fpf.tools/MA.8). P19 and the constructed C03 case use the customer group’s age and terms to place continuing obligations on a calendar. [Edition and application](#OM.G08:software-decision-subprofiles)
 
 <a id="OM.G08:source-identifiers-and-exact-editions"></a>
 ## Source identifiers and exact editions

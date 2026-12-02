@@ -1,6 +1,6 @@
 # Finding and connecting operations methods
 
-Version 0.23.0 · 2 December 2026
+Version 0.25.0 · 2 December 2026
 
 ## Purpose and readers
 
@@ -8,9 +8,15 @@ The library helps a person or assistant move from an operating question to an ap
 
 Operations managers use the subject overview and question routes to select a useful contribution. Readers checking a distinction can open the concept index and the supplying method. MCP clients can discover the same cards, topic values, section addresses and relations. Contributors maintain the authored texts and their explicit metadata; the builder derives the catalogue and search representation from those sources.
 
+## Software decisions within one domain
+
+The homepage and catalogue list two optional readings under Software Operations. [Project Organizations](../corpus/en/overview/software-project-organizations.md) covers a proposed or existing commitment. [Product Organizations](../corpus/en/overview/software-product-organizations.md) covers a product investment and the work of enabling product teams. An integration can call for both a customer delivery and a separate decision to invest for a segment. Ordinary software service questions can use G09 directly. In an MCP edition where a child guide is present, its catalogue entry under the software profile carries the full reading request pinned to that snapshot.
+
+To check selection, give fresh clients the same proposed integration twice, varying only the department name. Their decisions should agree. Change only the evidence of an accepted delivery date and check that the agent protects the commitment and names the recipient of any change request. In a hybrid case also ask for the wider investment decision. For enablement, compare time to first draft with time until engineering can use the document and include the reviewer's workload.
+
 ## One publication, several ways to enter
 
-`AOM.Library` remains the publication. It contains 43 readable units: 17 patterns, nine causal models, twelve guides, three cases and two trade-off accounts. Six separately declared planned units remain unavailable. Existing unit IDs continue to identify the same contributions.
+`AOM.Library` remains the publication. It contains 45 readable units: 17 patterns, nine causal models, fourteen guides, three cases and two trade-off accounts. Six separately declared planned units remain unavailable. Existing unit IDs continue to identify the same contributions.
 
 | Entry | Contribution |
 | --- | --- |

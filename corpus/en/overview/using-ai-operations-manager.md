@@ -2,7 +2,7 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.15.1
+version: 0.16.0
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -112,7 +112,7 @@ The user chooses what to send, opens their own mail app, reviews the address, me
 <a id="OM.G05:choose-the-operating-profile"></a>
 ## Choose the operating profile
 
-For a Project Manager, Delivery Manager or Operations Manager working in IT, read [Software Operations (OM.G09)](software-operations.md) immediately after this guide. Use it also when the question clearly concerns delivering software or running an IT service, even if the person gives no job title. Explicitly call `read_section` with publication `AOM.Library`, section `OM.G09`, `detail_level: "compact"` and the same `expected_snapshot`, omitting reading limits for the complete profile. A `read_materials` request selecting only OM.G09 is also available when a bounded response is needed. Startup does not load the profile automatically. Start there before a general search or catalogue read. Use the decision in front of the manager to choose the relevant full method.
+For a Project Manager, Delivery Manager or Operations Manager working in IT, read [Software Operations (OM.G09)](software-operations.md) immediately after this guide. Use it also when the question clearly concerns delivering software or running an IT service, even if the person gives no job title. Explicitly call `read_section` with publication `AOM.Library`, section `OM.G09`, `detail_level: "compact"` and the same `expected_snapshot`, omitting reading limits for the complete profile. A `read_materials` request selecting only OM.G09 is also available when a bounded response is needed. Startup does not load the profile automatically. Start there before a general search or catalogue read. Use the decision in front of the manager to choose the relevant full method. Product investment and enablement of a software product team also enter through G09. Under its Software Operations entry the publication catalogue lists available subprofiles with pinned reading requests. Read [Project & Program Delivery (G13)](software-project-organizations.md) for a customer or sponsor commitment and [Product Management & Product Operations (G14)](software-product-organizations.md) for a product investment or a decision about how product teams work. For a hybrid case read both and give each decision to its actual recipient. A change of department name alone preserves the route. For a routine incident or handoff use the applicable common method directly from G09. If a subprofile is outside the selected edition, use G09 and the available method and state the scope of that reading.
 
 For factory production, plant stores or line-side supply, read [Manufacturing Operations (OM.G10)](manufacturing-operations.md). For marketplace fulfillment or logistics as a service, start with [Marketplace Fulfillment and Pickup Networks (OM.G11)](marketplace-fulfillment.md). Use it for seller inbound, stock allocation, warehouses, distribution or sortation centers, transport, pickup points and returns.
 

@@ -11,6 +11,7 @@ from unittest.mock import patch
 from aom.admission import record_disposition
 from aom.build import build
 from aom.store import activate
+from scripts.check_engineering_contracts import validate
 SDK = importlib.util.find_spec('mcp') is not None and importlib.util.find_spec('httpx') is not None
 if SDK:
     import httpx
@@ -66,27 +67,30 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_publication_labels_and_application_status(self):
         async with self.session() as (client, init):
             self.assertNotRegex(init.instructions.lower(), r"\b(?:draft|preview)\b")
-            self.assertEqual('0.24.0-rc.3', init.serverInfo.version)
+            self.assertEqual('0.25.0', init.serverInfo.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
-            self.assertEqual({'available_units': 43, 'required_units': 49}, status['completeness'])
+            self.assertEqual({'available_units': 45, 'required_units': 51}, status['completeness'])
             self.assertNotIn('validation', status)
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
             self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
-                              'version': '0.24.0', 'language': 'en'}], pubs)
+                              'version': '0.25.0', 'language': 'en'}], pubs)
             tools = await client.list_tools()
             for tool in tools.tools:
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
             contents = self.data(await client.call_tool('get_table_of_contents', {
                 'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}))['data']['sections']
-            self.assertEqual(43, len(contents))
+            self.assertEqual(45, len(contents))
             for unit in contents:
                 result = self.data(await client.call_tool('read_section', {
                     'publication': 'AOM.Library', 'section': unit['id'],
                     'expected_snapshot': self.snapshot}))['data']
                 self.assertTrue(result['complete'])
                 self.assertIn('editorial_status: published', result['text'])
-                self.assertNotRegex(result['text'].lower(), r"\b(?:draft|preview)\b")
+                header, body = result['text'].split('---', 2)[1:]
+                self.assertNotRegex(header.lower(), r"(?m)^(?:editorial_status|distribution):.*\b(?:draft|preview)\b")
+                # A draft PRD can be a work product within a published method.
+                self.assertNotRegex(body.lower(), r"(?im)^(?:#{1,6}\s+)?(?:publication status|editorial status|status)\s*:\s*(?:draft|preview)\b")
 
     async def test_optional_fpf_routes_are_readable_from_a_standalone_client(self):
         async with self.session() as (client, _):
@@ -179,6 +183,52 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 'pattern_id': route['target'], 'expected_snapshot': snapshot}))['data']
             self.assertTrue(handoff['complete'])
             self.assertEqual('OM.P12', handoff['unit']['id'])
+
+    async def test_software_subprofiles_are_optional_pinned_reads_under_the_domain(self):
+        async with self.session() as (client, init):
+            args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}
+            response = self.data(await client.call_tool('get_table_of_contents', args))
+            schema = json.loads((ROOT / 'schemas/application-contract.schema.json').read_text())
+            self.assertEqual([], validate(response, schema['$defs']['response'], schema))
+            profiles = {row['id']: row for row in response['data']['profiles']}
+            self.assertEqual(len(profiles), 4)
+            software = profiles.pop('software-operations')
+            self.assertEqual('OM.G09', software['request']['arguments']['section'])
+            self.assertFalse(any('subprofiles' in row for row in profiles.values()))
+            self.assertEqual(['OM.G13', 'OM.G14'], [row['request']['arguments']['section']
+                                                   for row in software['subprofiles']])
+            for choice in software['subprofiles']:
+                request = choice['request']
+                uid = request['arguments']['section']
+                self.assertIn(uid, init.instructions)
+                self.assertEqual({'tool': 'read_section', 'arguments': {**args, 'section': uid}}, request)
+                read = self.data(await client.call_tool(request['tool'], request['arguments']))
+                self.assertEqual(self.snapshot, read['snapshot'])
+                self.assertTrue(read['data']['complete'])
+                self.assertEqual(choice['label'], read['data']['unit']['title'])
+
+    async def test_subset_offers_only_the_software_subprofile_it_can_read(self):
+        selection = json.loads((self.source / 'selections/public.json').read_text())
+        product = next(unit for unit in selection['units'] if unit['metadata']['id'] == 'OM.G14')
+        selection['units'].remove(product)
+        selection['unavailable_entries'].append({
+            'id': 'OM.G14', 'kind': 'guide', 'status': 'unavailable', 'reason': 'Omitted in this edition.'})
+        path = Path('subset-selection.json')
+        (self.source / path).write_text(json.dumps(selection))
+        snapshot = build(self.source, path, self.store)['snapshot']
+        activate(self.store, snapshot, self.snapshot)
+        async with self.session() as (client, _):
+            args = {'publication': 'AOM.Library', 'expected_snapshot': snapshot}
+            catalogue = self.data(await client.call_tool('get_table_of_contents', args))['data']
+            software = next(row for row in catalogue['profiles'] if row['id'] == 'software-operations')
+            project, = software['subprofiles']
+            self.assertEqual({**args, 'section': 'OM.G13'}, project['request']['arguments'])
+            missing = self.data(await client.call_tool('read_section', {**args, 'section': 'OM.G14'}))
+            self.assertEqual('unavailable', missing['error']['code'])
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=self.app), base_url=self.origin) as web:
+            page = await web.get('/')
+            self.assertIn('/unit/OM.G13?', page.text)
+            self.assertNotIn('/unit/OM.G14?', page.text)
 
     async def test_work_item_decisions_are_reachable_from_the_software_profile(self):
         async with self.session() as (client, _):

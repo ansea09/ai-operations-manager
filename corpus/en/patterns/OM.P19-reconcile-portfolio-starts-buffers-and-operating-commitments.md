@@ -2,7 +2,7 @@
 id: OM.P19
 kind: pattern
 title: Reconcile Portfolio Starts, Buffers and Operating Commitments
-version: 0.1.8
+version: 0.1.9
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -23,6 +23,9 @@ source_refs:
   - id: FPF-OPS19-423f9d3
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6056-L6292
     description: OPS.19, Reconcile Simultaneous Operating Work Across Cases and Scales; complete body read through MCP FPF Tools in snapshot 20261125T054841Z-7b084255babf17c2.
+  - id: FPF-MA8-9d38fbf
+    url: https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/MANAGEMENT-ACCOUNTING-PRINCIPLES-FRAMEWORK.md?plain=1#L1343-L1518
+    description: MA.8, customer and product economics over time, including cohort terms and later service.
   - id: TENDON-TAMEFLOW-2022
     description: Steve Tendon, The Book of TameFlow, edition 17 January 2022; chapters 8–9, 12–17, especially future workload pp. 127–133, protection pp. 226–230, and execution/governance pp. 248–270.
   - id: CIO-TAMEFLOW-2014
@@ -121,6 +124,15 @@ Check the donor's current and prospective work, skill, access, setup and hand-ba
 For a reserve, establish whether the applicable policy permits borrowing and whether recall can preserve the protected response. If not, compare another arrangement. For time margin, check the actual dependency chain and available response: adding nominal days cannot recreate a missed earlier review or funding window. For money, inspect whether an authorized payment can obtain the needed qualified provision in time. These are different operating changes.
 
 When a current constraint appears to move, distinguish a changed workload/capacity regime from one transient disruption or a stale monitoring basis. Use P18/P03 only for the unanswered interpretation. Preserve independently sufficient protection while investigating; do not repeatedly move starts and people solely to follow the latest red point.
+
+<a id="OM.P19:customer-cohorts"></a>
+## Can we support the next customer group when its work overlaps earlier commitments?
+
+Group customers only where their starting date, terms or service needs materially change the choice. Put each group's onboarding, support and eventual exit work on the same dated calendar as service already sold. Identify which duties continue if new sales stop. Check the actual qualified windows, protected capacity and any work the start would displace. Separate observed service demand from assumptions about future uptake, renewals or support.
+
+When choosing the mix of paid work, contribution per hour on one scarce resource can help if there is attainable demand, the same resource limits both arrangements and the others can absorb the new load. A second scarce skill, a purchased capacity block or displaced sales can reverse that ranking. Compare the whole feasible plans over the same dates: sales less the costs that actually vary with those sales, changes in operating expense, and any additional investment. Preserve previously accepted orders when sequencing the selected work. The number of tickets closed does not establish sales. [Throughput Economics, scope of the ratio](../../bibliography.md#OM.G08:throughput-economics-2019)
+
+For each feasible schedule, show the payer's available funds when a required payment falls due. Include the terms and dates for receipts, the obligations those funds must already cover, and who can authorize a purchase or provide financing. If intake fits but a second month's support collides with an existing promise, return the schedule conflict to the service owner. If the calendar fits but an advance would arrive too late, return the dated shortfall to the funding decision holder. Reopen the affected option when provision, authority or terms change. See the [worked capacity and funding comparison](../cases/OM.C03-portfolio-starts-and-operating-load.md#OM.C03:customer-cohorts-and-cash) and [MA.8 on customer economics over time](https://fpf.tools/MA.8).
 
 <a id="OM.P19:result"></a>
 ## Return and stopping boundary

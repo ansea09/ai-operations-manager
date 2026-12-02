@@ -151,6 +151,20 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             route = next(url for url in page.links if urlsplit(url).path == '/unit/' + sid)
             self.assertEqual([self.snapshot], parse_qs(urlsplit(route).query)['snapshot'])
 
+    async def test_home_links_both_decision_guides_from_inside_software_operations(self):
+        async with self.web() as web:
+            home = await web.get('/')
+            self.html(home)
+            _, software_card = home.text.split('<article id="software-operations">', 1)
+            card = ReaderHTML()
+            card.feed(software_card.split('</article>', 1)[0])
+            for uid in ('OM.G13', 'OM.G14'):
+                title = self.units[uid]['metadata']['title']
+                url = card.href_for(title)
+                self.assertEqual('/unit/' + uid, urlsplit(url).path)
+                self.assertEqual([self.snapshot], parse_qs(urlsplit(url).query)['snapshot'])
+                self.assertEqual(self.source(uid), ''.join(self.html(await web.get(url)).canonical))
+
     async def test_home_card_opens_the_introduction_and_its_reading_and_connection_links(self):
         async with self.web() as web:
             response = await web.get('/')

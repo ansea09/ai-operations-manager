@@ -2,7 +2,7 @@
 id: OM.P09
 kind: pattern
 title: Compare Service and Fallback Options
-version: 0.1.7
+version: 0.1.8
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -21,6 +21,9 @@ applicability:
 source_refs:
   - id: FPF-OPS14-423f9d3
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4642-L4862
+  - id: FPF-PSDA9-9d38fbf
+    url: https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/DECISION-DESIGN-PRINCIPLES-FRAMEWORK.md?plain=1#L2209-L2441
+    description: PSDA.9, conditions under which a finding holds or reverses and when further information can change a decision.
   - id: AOM-OPS-GUIDES-2026-11-26
     description: Internal design input for the operating comparison and constructed cases.
 relations:
@@ -78,6 +81,15 @@ An unknown input can leave a bounded option conditional. Do not invent demand, p
 6. **Check avoidability and dates.** Identify which future payment really changes and when. Released salaried hours can support other work or protection while salary remains payable. A cancelable hourly purchase can genuinely reduce payments when its terms allow cancellation and no required replacement cost offsets the reduction. Keep unchanged flows when needed to establish the payer's actual cash position. Compare advances and later receipts with uncommitted funds and other obligations on each date; show consequential flows just outside the horizon.
 7. **Test the assumptions that could reverse the choice.** Use supported scenarios for demand, acceptance, resource loss, returns, expense steps or payment delay. Recalculate resource feasibility as well as money under the same scenario for each option. Do not manufacture probabilities or use a favorable demand assumption only for the preferred option. Seek a further check only if its attainable contribution justifies its burden.
 8. **Return the choice and its execution conditions.** Recommend, retain a conditional preference, make the price of a service trade-off explicit or return the exact missing result. Name the actual authority and any unresolved permission, funding or provision. After authorized action, compare the relevant actual service and flows with the assumptions; reopen only dependent conclusions.
+
+<a id="OM.P09:information-before-commitment"></a>
+## Can a check change the decision before the offer expires?
+
+Identify the last point at which the decision holder can still choose differently. Give them the actions available today, the specific observation a check could supply, and what they could do after each result, including an inconclusive one. Compare acting now with waiting for that observation. Include the check's cost, the service or specialist time it consumes and any option that expires during the wait. If every result leads to the same action, or the result will arrive after commitment, stop the inquiry for this decision. It can still inform a later purchase or rollout.
+
+**Constructed example.** A verification provider offers a slot until Friday noon. Booking it commits the buyer to a nonrefundable charge. A Thursday replay using an existing test window can establish whether the current service meets the customer's acceptance condition. If it passes, decline the offered slot; if it fails, the authorized buyer can book the slot while it is available. If the replay is inconclusive, use the agreed service fallback or return the unresolved exposure to the decision holder before noon. Compare the replay's burden and delay with what could actually be avoided or protected. If the identical replay first reports on Monday, decide on Friday using the evidence then available, or secure different terms before relying on the replay.
+
+When the option is to hold a **free specialist window** for a possible later request, first remove the hours already promised or protected for incident response. Compare the attainable result from the request in hand with what holding the remaining window preserves, when that window expires, and what happens if no other request appears. If the likelihood of later demand is unknown, show which demand or value would reverse the choice and leave its likelihood open. The portfolio owner's preference for a future request cannot free an already committed window. [PSDA.9 — test which assumptions change the choice](https://fpf.tools/PSDA.9)
 
 <a id="OM.P09:result"></a>
 ## Return and short path
