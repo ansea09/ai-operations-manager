@@ -11,6 +11,7 @@ GITHUB_REPO = re.compile(r'[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?/[A-Za-z
 EMAIL_LOCAL = re.compile(r'[A-Za-z0-9_+-]+(?:\.[A-Za-z0-9_+-]+)*')
 EMAIL_DOMAIN = re.compile(r'(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}')
 REPLY_WINDOW = 'within 14 calendar days of receiving your email'
+MATERIAL_LABELS = {'case': 'case', 'guide': 'guide', 'model': 'model', 'pattern': 'method', 'tradeoff': 'trade-off'}
 
 
 def _valid_mailbox(address):
@@ -66,12 +67,21 @@ class FeedbackRoutes:
                 'Use only facts the user can share, omit identifiers and end with one question about the decision. '
                 + options + 'Give ' + origin + '/feedback so the user can review and send the message themselves.')
 
-    def page(self, anchor):
+    def page(self, anchor, material=None):
         if not self.enabled:
             return ('<article class="info-page"><h1>Contact the operator</h1>'
                     '<p>Ask the person who provided this installation how to get in touch.</p></article>')
         recipient = escape(self.recipient)
         content = '<article class="info-page"><h1>' + self.contact_label + '</h1>'
+        mention = ''
+        github_hint = ''
+        if material is not None:
+            material_id = escape(material['id'])
+            label = MATERIAL_LABELS[material['kind']]
+            content += ('<p>Your question is about the ' + label + ' <strong>' + escape(material['title']) +
+                        '</strong> (<code>' + material_id + '</code>).</p>')
+            mention = 'Mention the public AOM ' + label + ' ' + material_id + '. '
+            github_hint = ' You can enter <code>' + material_id + '</code> in the optional material field.'
         if self.email:
             reply_time = ' Expect a written reply ' + REPLY_WINDOW + '.' if self.reply_within_14_days else ''
             content += ('<section id="private"><h2>Ask a question by email for free</h2><p>Describe the decision you face, '
@@ -80,7 +90,7 @@ class FeedbackRoutes:
                         'Your email providers handle the correspondence. Leave out names, company records and other identifying details.</p>'
                         '<details><summary>Draft the email with your AI assistant</summary>'
                         '<p>In the chat where you worked on the case, ask:</p><blockquote>'
-                        'Help me write to ' + recipient + ' about the decision we discussed. Suggest a subject and a short '
+                        'Help me write to ' + recipient + ' about the decision we discussed. ' + mention + 'Suggest a subject and a short '
                         'email in my language. Use only details I can share and finish with one question about what to do next. '
                         'Show me the draft so I can edit it.</blockquote></details>'
                         '<p>Open a blank email to ' + anchor('mailto:' + self.email, self.email) +
@@ -94,7 +104,7 @@ class FeedbackRoutes:
             base = 'https://github.com/' + self.repo + '/issues/new?template='
             content += ('<section id="public"><h2>Public questions and feedback on GitHub</h2>'
                         '<p>Your profile, question and replies are public. Share only an example everyone may read. '
-                        'Return to the same issue for any replies.</p><p>' +
+                        'Return to the same issue for any replies.' + github_hint + '</p><p>' +
                         anchor(base + 'question.yml', 'Ask a public question') + ' · ' +
                         anchor(base + 'outcome.yml', 'Report a problem or share an outcome') + '</p></section>')
         return content + '</article>'

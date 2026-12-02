@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from aom.admission import record_disposition
 from aom.build import build
 from aom.feedback_routes import FeedbackRoutes
 from aom.store import activate
@@ -79,6 +80,44 @@ class ConfigurationTests(unittest.TestCase):
 
 @unittest.skipUnless(httpx, 'Install serving dependencies for the contact HTTP and MCP tests.')
 class ContactTests(unittest.IsolatedAsyncioTestCase):
+    async def test_material_question_carries_only_the_public_unit_id_to_the_contact_page(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {'AOM_FEEDBACK_EMAIL': MAILBOX}, clear=True):
+            store = Path(tmp) / 'store'
+            snapshot = build(ROOT, Path('selections/public.json'), store)['snapshot']
+            activate(store, snapshot, None)
+            app = create_app(store, public=PublicHosting(ORIGIN, burst=1000, rate_per_second=1000))
+            async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=ORIGIN) as web:
+                for section, kind in (('OM.C02', 'case'), ('OM.C02:answer-the-hour-5-question', 'case'),
+                                      ('OM.M05', 'model'), ('OM.G09', 'guide'), ('OM.P12', 'method'),
+                                      ('OM.T01', 'trade-off')):
+                    with self.subTest(section=section):
+                        uid = section.split(':')[0]
+                        material = await web.get('/unit/' + section, params={'publication': 'AOM.Library', 'snapshot': snapshot})
+                        self.assertEqual(200, material.status_code)
+                        self.assertIn(f'href="/feedback?material={uid}">Ask about this {kind}</a>', material.text)
+                context = await web.get('/feedback?material=OM.C02&q=private-case-marker')
+                self.assertEqual(200, context.status_code)
+                self.assertIn('Your question is about the case', context.text)
+                self.assertIn('Reconstructing a Flow from Events', context.text)
+                self.assertIn('Mention the public AOM case OM.C02.', context.text)
+                self.assertIn('enter <code>OM.C02</code> in the optional material field', context.text)
+                links = PageLinks(context.text).links
+                self.assertIn('mailto:' + MAILBOX, links)
+                self.assertTrue(all('OM.C02' not in url for url in links if url.startswith(('https://github.com/', 'mailto:'))))
+                self.assertNotIn('private-case-marker', context.text)
+                for query in ('material=OM.Z999', 'material=OM.P08', 'material=OM.C02%3Aanswer-the-hour-5-question',
+                              'material=OM.C02&material=OM.M05', 'material=private-case-marker'):
+                    with self.subTest(query=query):
+                        generic = await web.get('/feedback?' + query)
+                        self.assertEqual(200, generic.status_code)
+                        self.assertNotIn('Your question is about the', generic.text)
+                        self.assertNotIn('private-case-marker', generic.text)
+                record_disposition(store, snapshot, 'withdrawn_from_discovery', reason='Test discovery',
+                                   decision_ref='test', expected_revision=0)
+                generic = await web.get('/feedback?material=OM.C02')
+                self.assertNotIn('OM.C02', generic.text)
+                self.assertIn('mailto:' + MAILBOX, PageLinks(generic.text).links)
+
     async def test_free_email_can_be_read_without_the_corpus_and_opens_a_blank_draft(self):
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {'AOM_FEEDBACK_EMAIL': MAILBOX}, clear=True):
             app = create_app(Path(tmp), public=PublicHosting(ORIGIN))

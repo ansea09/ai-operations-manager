@@ -1452,6 +1452,7 @@
               "properties": {
                 "code": { "const": "invalid_argument" },
                 "message": { "type": "string", "minLength": 1 },
+                "recovery": { "$ref": "#/$defs/section_read_request" },
                 "details": {
                   "type": "object",
                   "required": ["reason", "expected_kind", "actual_kind"],

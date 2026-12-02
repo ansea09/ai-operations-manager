@@ -14,6 +14,7 @@ from .web import ASSETS, BOOK, CATALOG, MARK_IMAGE, about_library, edition_page,
 from .admission import serving_policy
 from .archives import archived_source
 from .common import AOMError, sha256_bytes
+from .constraints import valid_identifier
 from .discovery import profile_route, question_routes
 from .editorial import EDITORIAL_GUIDANCE
 from .library import Library
@@ -200,7 +201,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
     from starlette.middleware.trustedhost import TrustedHostMiddleware
     import anyio
     from .snapshot import PUBLIC_SCOPE
-    from .feedback_routes import FeedbackRoutes
+    from .feedback_routes import FeedbackRoutes, MATERIAL_LABELS
     from .hosting import PublicHosting, PublicBoundary
     if public is not None and not isinstance(public, PublicHosting):
         raise AOMError('invalid_argument', 'Unsupported public hosting configuration.')
@@ -708,6 +709,21 @@ def create_app(store, *, public=None, ready_snapshot=None):
                    + escape(args['expected_snapshot']) + '</code>.</p>' + historical + current)
         return await page('Edition changed', content, snapshot, status=409)
 
+    def material_references(request, card, args, snapshot, shareable):
+        section, publication, through = args['section'], card['publication'], args.get('through')
+        origin = public.origin if public else site_origin(request)
+        content = '<div class="material-references">'
+        if shareable:
+            current = origin + unit_url(section, publication, through=through)
+            content += ('<details id="share-material"><summary>Share current material</summary>'
+                        '<p>Copy this link to share the current version.</p>' +
+                        anchor(current, current) + '</details>')
+        pinned = origin + unit_url(section, publication, snapshot, through=through)
+        selection = section + (' through ' + through if through else '')
+        citation = f"{card['title']} ({selection}), version {card['unit_version']}. {publication}."
+        return (content + '<details id="cite-edition"><summary>Cite this edition</summary><p>' +
+                escape(citation) + ' ' + anchor(pinned, pinned) + '</p></details></div>')
+
     async def resolve_unit_read(args):
         # A current link is discovery. Only its explicit, pinned counterpart
         # may still be readable after an edition is withdrawn from discovery.
@@ -733,19 +749,33 @@ def create_app(store, *, public=None, ready_snapshot=None):
             listing.update(expected_snapshot=snapshot, cursor=cursor)
 
     async def unit(request: Request):
+        query = request.query_params
+        if any(len(query.getlist(key)) > 1 for key in ('snapshot', 'publication', 'through')):
+            return await page('Invalid material link', '<p>Use each address parameter only once.</p>', status=400)
         args = {'section': request.path_params['unit']}
-        if 'publication' in request.query_params:
-            args['publication'] = request.query_params['publication']
-        if 'snapshot' in request.query_params:
-            args['expected_snapshot'] = request.query_params['snapshot']
-        if 'through' in request.query_params:
-            args['through'] = request.query_params['through']
-        if 'publication' in args and 'expected_snapshot' in args:
-            result = await invoke('read_section', args)
-            if result['status'] == 'error' and result['error']['code'] == 'snapshot_mismatch':
-                return await stale_unit(args, result)
-        else:
+        for key in ('publication', 'through'):
+            if key in query:
+                args[key] = query[key]
+        if 'snapshot' in query:
+            args['expected_snapshot'] = query['snapshot']
+            if 'publication' in args:
+                result = await invoke('read_section', args)
+                if result['status'] == 'error' and result['error']['code'] == 'snapshot_mismatch':
+                    return await stale_unit(args, result)
+            else:
+                result = await resolve_unit_read(args)
+            return await unit_at(request, args, result, current=False)
+
+        # Discovery and rendering share an edition. Retry a floating link once on rollover.
+        for _ in range(2):
             result = await resolve_unit_read(args)
+            response = await unit_at(request, dict(args), result, current=True)
+            if response.status_code != 409:
+                return response
+        return await page('Edition changed', '<p>The edition changed during this request. Reopen the current material link.</p>',
+                          status=503)
+
+    async def unit_at(request, args, result, *, current):
         if result['status'] != 'ok': return await error(result)
         data, snapshot = result['data'], result['snapshot']
         card = data['unit']
@@ -755,7 +785,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
                      if toc['status'] == 'ok' else toc)
         navigation_available = catalogue['status'] == 'ok'
         if not navigation_available:
-            if catalogue['error']['code'] != 'unavailable': return await error(catalogue)
+            if current or catalogue['error']['code'] != 'unavailable': return await error(catalogue)
             # Discovery may be withdrawn while known material remains readable.
             # Recheck the read so full withdrawal or an edition change cannot be
             # hidden by treating an unavailable catalogue as optional navigation.
@@ -796,15 +826,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
         if 'through' in args:
             content += ' through <code>' + escape(args['through']) + '</code>'
         content += ' · Edition <code>' + escape(snapshot[:12]) + '</code></p>'
-        cite = unit_url(args['section'], args['publication'], snapshot, through=args.get('through'))
-        if navigation_available:
-            current = '/unit/' + quote(args['section'], safe=':._-')
-            if 'through' in args:
-                current += '?' + urlencode({'through': args['through']})
-            share = anchor(current, 'Share current selection' if selected else 'Share current material')
-            content += '<p class="aux-links">' + share + ' ' + anchor(cite, 'Cite this edition') + '</p>'
-        else:
-            content += '<p>' + anchor(cite, 'Cite this edition') + '</p>'
+        content += material_references(request, card, args, snapshot, navigation_available)
         if selected:
             content += '<p class="hint">' + escape(data['reading_context']['notice']) + '</p>'
         rendered, links = view.render(data['text'], page_heading=title)
@@ -819,7 +841,11 @@ def create_app(store, *, public=None, ready_snapshot=None):
             content += '<p class="meta">' + topic_links(card, snapshot) + '</p>'
         content += '<code>' + escape(card['id']) + ' v' + escape(card['unit_version']) + '</code></details>'
         if feedback.enabled:
-            content += '<p>' + anchor('/feedback', feedback.contact_label + ' about this method') + '</p>'
+            if public is not None and navigation_available:
+                contact_url = '/feedback?' + urlencode({'material': card['id']})
+                content += '<p>' + anchor(contact_url, 'Ask about this ' + MATERIAL_LABELS[card['kind']]) + '</p>'
+            else:
+                content += '<p>' + anchor('/feedback', feedback.contact_label) + '</p>'
         content += links
         content += '<details><summary>View source — exact canonical Markdown</summary><pre id="canonical-text">' + escape(data['text']) + '</pre></details>'
         content += routes + relationships(card, snapshot, cards) + sources(card, snapshot, sections)
@@ -1041,7 +1067,16 @@ def create_app(store, *, public=None, ready_snapshot=None):
         return await page('Request privacy', privacy_text, snapshot=None)
 
     async def contact(request):
-        return await page('Contact and feedback', feedback.page(anchor), snapshot=None, search_form='', section='feedback')
+        material = None
+        ids = request.query_params.getlist('material')
+        if feedback.enabled and public is not None and len(ids) == 1 and valid_identifier(ids[0]):
+            result = await invoke('search', {'query': ids[0], 'limit': 1})
+            if result['status'] == 'ok':
+                rows = result['data']['results']
+                if rows and rows[0]['id'] == ids[0]:
+                    material = rows[0]['unit']
+        return await page('Contact and feedback', feedback.page(anchor, material), snapshot=None,
+                          search_form='', section='feedback')
 
     async def about(request):
         return await page('About, provenance & feedback', about_library(feedback.contact_label if feedback.enabled else ''), snapshot=None, search_form='')

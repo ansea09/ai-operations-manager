@@ -297,8 +297,11 @@ class Library:
             if self.required_scope is not None and not admitted:
                 snapshot = "unavailable"
             error = exc.as_dict()
-            if tool == "read_pattern" and exc.next_request is not None and policy["discover"]:
-                error["recovery"] = exc.next_request
+            if tool == "read_pattern" and exc.next_request is not None:
+                if policy["discover"]:
+                    error["recovery"] = exc.next_request
+                else:
+                    error = {"code": "not_found", "message": "Pattern not found in this edition."}
             return {"tool": tool, "status": "error", "snapshot": snapshot, "error": error}
         except (OSError, ValueError, KeyError, TypeError, sqlite3.Error, UnicodeError):
             if self.required_scope is not None and not admitted:

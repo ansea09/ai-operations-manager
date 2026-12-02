@@ -164,6 +164,10 @@ main { overflow-wrap: anywhere; padding-block: 2rem; }
 .local-nav li code { display: block; font-size: var(--text-label); color: var(--slate); }
 .reader-main { min-width: 0; }
 .reader-main h1 { margin: .2em 0; }
+.material-references { margin-block: .6rem 1rem; font-size: var(--text-ui); }
+.material-references details { margin: 0; }
+.material-references p { margin: .2rem 0 .5rem; }
+.material-references a { overflow-wrap: anywhere; }
 .reading-body { max-width: 65ch; margin: 1.35rem 0; font: var(--text-reading)/1.6 var(--serif); }
 .reading-body h2 { margin: 1.5em 0 .35em; }
 .reading-body table { display: block; max-width: 100%; overflow: auto; border-collapse: collapse; font: var(--text-ui)/1.5 var(--sans); }
