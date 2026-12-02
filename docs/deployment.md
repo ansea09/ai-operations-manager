@@ -25,6 +25,8 @@ Both templates use Python 3.13.5 and the locked serving dependencies. Render run
 | `AOM_RELEASE_DIR` | Set to `.aom-release` on Render to start from the built snapshot. |
 | `AOM_CURSOR_KEY_HEX` or `AOM_CURSOR_KEY_FILE` | Supply the same private 32-byte key as 64 hexadecimal characters to all instances. Choose exactly one source. |
 | `AOM_RELEASE_POLICY_URL` | Stable operator-controlled HTTPS address for current publication decisions, independent of the application release. |
+| `AOM_RELEASE_POLICY_RESERVE_URL` | Optional second HTTPS origin for [signed publication decisions](render-cutover.md#two-delivery-origins). In this mode both URLs serve signed copies. |
+| `AOM_RELEASE_POLICY_VERIFY_KEY` | Ed25519 public key in lowercase hex. Configure it together with the reserve URL. |
 | `AOM_FEEDBACK_EMAIL` | Optional public-facing mailbox for free questions. Set in the service environment when the recipient is ready to reply. See [author email](author-feedback.md) for setup and checks. |
 | `AOM_FEEDBACK_14_DAY_REPLY` | Set to `1` on another installation to offer a reply within 14 calendar days of receipt. The official instance has this window for Anna’s configured mailbox. |
 | `AOM_FEEDBACK_RECIPIENT`, `AOM_FEEDBACK_PUBLIC_REPO` | Recipient name and optional public GitHub repository for an independent installation. |

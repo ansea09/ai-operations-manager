@@ -8,10 +8,20 @@ import json
 class AOMError(Exception):
     """An intentionally safe, English error for the application or local CLI."""
 
-    def __init__(self, code: str, message: str):
+    def __init__(self, code: str, message: str, *, details=None, next_request=None):
         super().__init__(message)
         self.code = code
         self.message = message
+        self.details = details
+        self.next_request = next_request
+
+    def as_dict(self):
+        error = {"code": self.code, "message": self.message}
+        if self.details is not None:
+            error["details"] = self.details
+        if self.next_request is not None:
+            error["next_request"] = self.next_request
+        return error
 
 
 def canonical_bytes(value) -> bytes:

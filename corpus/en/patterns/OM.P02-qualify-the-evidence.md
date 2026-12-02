@@ -2,9 +2,9 @@
 id: OM.P02
 kind: pattern
 title: Qualify the Evidence
-version: 0.1.5
+version: 0.1.6
 language: en
-updated: 2026-11-30
+updated: 2026-12-02
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -14,6 +14,7 @@ topics:
   - flow-capacity
   - commitments-forecasting
 intended_use: Establish what an operating record, account or calculation supports for the receiving question, and return a usable conclusion, bound or precise evidence gap.
+receiving_result: "An evidence note shows the decision maker what the records establish for this question, what can only be bounded and which missing observation could change the answer."
 applicability:
   - An operating decision depends on records whose meaning, coverage, timing or applicability is uncertain.
   - Two measurements disagree, or an apparently improved metric may reflect changed counting rather than changed service.

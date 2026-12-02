@@ -176,8 +176,18 @@ def check_bundle(schema, bundle, relation_types):
             expected_error = 'not_found'
         elif tool in ('read_pattern', 'read_section', 'backlinks'):
             uid = args.get('pattern_id', args.get('section', args.get('id')))
-            if uid not in units or (tool == 'read_pattern' and units[uid]['kind'] != 'pattern'):
+            if uid not in units:
                 expected_error = 'not_found'
+            elif tool == 'read_pattern' and units[uid]['kind'] != 'pattern':
+                expected_error = 'invalid_argument'
+                error = response.get('error', {})
+                if error.get('details', {}).get('actual_kind') != units[uid]['kind']:
+                    errors.append(f'{name}: wrong-kind error must identify the admitted material kind')
+                corrected = {'publication': units[uid]['publication'], 'section': uid,
+                             'expected_snapshot': context['snapshot']}
+                corrected.update({key: args[key] for key in ('offset', 'limit', 'detail_level') if key in args})
+                if error.get('next_request') != {'tool': 'read_section', 'arguments': corrected}:
+                    errors.append(f'{name}: wrong-kind recovery changes the material, edition or reading options')
             elif tool == 'read_section' and units[uid]['publication'] != args['publication']:
                 expected_error = 'not_found'
             elif tool.startswith('read_') and args.get('offset', 0) > len(units[uid]['text']):

@@ -27,8 +27,9 @@ class WorkingQuestionTests(unittest.TestCase):
             ("Is the existing timeline realistic with our new scope?", "OM.P06", "OM.P02"),
             ("Do our timesheets capture the upkeep of the test environment?", "OM.P11", "OM.T01"),
             ("The request for another report is ambiguous.", "OM.P13", "OM.P14"),
+            ("Help us describe the problem before choosing a solution.", "OM.P13", "OM.P02"),
+            ("I'm not sure where to begin with this situation.", "OM.P13", "OM.P02"),
             ("A sponsor asked for a feature; who would actually use it?", "OM.P13", "OM.P14"),
-            ("The package was sent yesterday. Who should pick it up?", "OM.P12", "OM.P03"),
             ("promised date", "OM.P06", "OM.P02"),
             ("Can we still promise Friday?", "OM.P06", "OM.P02"),
             ("Do we have enough people to ship next week?", "OM.P06", "OM.P02"),
@@ -53,13 +54,28 @@ class WorkingQuestionTests(unittest.TestCase):
                         "publication": "AOM.Library", "section": choice["unit"],
                         "expected_snapshot": SNAPSHOT}}, choice["request"])
 
+    def test_general_handoff_starts_with_receipt_and_due_time(self):
+        for query in ("The package was sent yesterday. Who should pick it up?",
+                      "Who should pick up the work after we send it?",
+                      "The permit packet left our desk yesterday. Should we chase it?",
+                      "handover"):
+            with self.subTest(query=query):
+                route, = self.routes(query)
+                self.assertEqual("OM.G04:diagnostic-assess-waiting", route["section"])
+                self.assertIn("accepted responsibility for this version", route["question"])
+                self.assertIn("due", route["check"])
+                self.assertEqual(["OM.P12"], [choice["unit"] for choice in route["choices"]])
+        route, = self.routes("I handed it over for approval. Who owns the next step?")
+        self.assertEqual("OM.G04:approval-wait", route["section"])
+
     def test_a_signal_or_a_similar_token_does_not_identify_a_decision(self):
         for query in ("javascript promise all returns a date", "date picker release friday",
                       "untracked workforce", "schedule a meeting with our customer",
                       "How do I parse an HTTP request to fix this issue?",
                       "What is the release date of this guide?", "Where can I log in to the tool?", "what problem does the HTTP request solve",
                       "developer tooling command reference", "time zones in the build pipeline",
-                      "Friday", "approval", "work request", "OM.P12", "UUID timestamp conversion"):
+                      "Friday", "approval", "work request", "OM.P12", "UUID timestamp conversion",
+                      "Where do I start learning Python?", "Describe the problem in my algebra homework."):
             with self.subTest(query=query):
                 self.assertFalse(work_question_match(query))
                 self.assertEqual([], self.routes(query))
@@ -98,6 +114,28 @@ class WorkingQuestionTests(unittest.TestCase):
         self.assertEqual([], self.routes(query, topic="software-operations", kind="pattern"))
         self.assertLessEqual(len(self.routes("untracked work, waiting for approval and a promised date")), 2)
 
+    def test_approval_reminder_opens_the_available_decision_before_optional_methods(self):
+        short = "OM.G04:approval-wait"
+        detail = "OM.G04:diagnostic-assess-waiting"
+        query = "Should I send a reminder for the approval?"
+        sections = {short, detail}
+        card, = work_question_routes(query, sections, SNAPSHOT, units=self.units)
+        self.assertEqual(short, card["request"]["arguments"]["section"])
+        expected_request = {"tool": "read_section", "arguments": {
+            "publication": "AOM.Library", "section": detail, "expected_snapshot": SNAPSHOT}}
+        self.assertEqual({"label": "Decide whether to follow up now", "request": expected_request},
+                         card["decision_guide"])
+        self.assertEqual(["OM.P12", "OM.P03"], [choice["unit"] for choice in card["choices"]])
+        self.assertIn("keep the existing arrangement", card["check"])
+        guide_only = {"OM.G04": self.units["OM.G04"]}
+        guide_card, = work_question_routes(query, sections, SNAPSHOT, units=guide_only, kind="guide")
+        self.assertEqual([], guide_card["choices"])
+        self.assertEqual(card["decision_guide"], guide_card["decision_guide"])
+        self.assertEqual([], work_question_routes(query, sections, SNAPSHOT, units=guide_only, kind="pattern"))
+        self.assertNotIn("decision_guide", work_question_routes(query, {short}, SNAPSHOT, units=self.units)[0])
+        for unrelated in ("Set a reminder for lunch", "How do I turn off reminder notifications?"):
+            self.assertFalse(work_question_match(unrelated))
+
     def test_every_compact_route_agrees_with_its_canonical_readable_section(self):
         guide = (ROOT / "corpus/en/overview/compose-patterns-through-receiving-results.md").read_text()
         sections = parse_sections(guide, "OM.G04")
@@ -105,7 +143,7 @@ class WorkingQuestionTests(unittest.TestCase):
         for card in self.cards:
             with self.subTest(route=card["section"]):
                 body, _ = select_text(guide, "OM.G04", card["section"], sections=sections)
-                self.assertIn("### " + card["question"], body)
+                self.assertIn(card["question"], body)
                 self.assertIn(card["check"], body)
                 for choice in card["choices"]:
                     self.assertIn(choice["when"], body)

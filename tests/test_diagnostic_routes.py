@@ -82,6 +82,22 @@ class RouteSourceTests(unittest.TestCase):
         self.assertEqual([], parse_routes(legacy, 'FIX.G01'))
         self.assertEqual(legacy, search_text(legacy, 'FIX.G01', INDEX_RULES))
 
+    def test_only_admitted_top_level_method_result_leaves_search_text(self):
+        before = "---\r\nnested:\r\n  receiving_result: nested example\r\n"
+        after = "\r\ntitle: Retained\r\n---\r\nreceiving_result: part of prose\r\n"
+        forms = ('receiving_result: An editorial sentence.',
+                 "'receiving_result': >-\r\n  An editorial\r\n  sentence.",
+                 '"receiving_result": "An editorial\r\n  sentence."')
+        for rules in (LEGACY_INDEX_RULES, INDEX_RULES):
+            for field in forms:
+                text = before + field + '\r\n' + after
+                with self.subTest(rules=rules, field=field):
+                    self.assertEqual(text, search_text(text, 'FIX.P01', rules, {'kind': 'pattern'}))
+                    self.assertEqual(before + after, search_text(text, 'FIX.P01', rules,
+                                     {'kind': 'pattern', 'receiving_result': 'An editorial sentence.'}))
+            raw = '# Unstructured body\nreceiving_result: part of prose\n'
+            self.assertEqual(raw, search_text(raw, 'FIX.P01', rules, {'receiving_result': 'Editorial.'}))
+
 
 class RouteSnapshotTests(unittest.TestCase):
     def setUp(self):
@@ -94,6 +110,27 @@ class RouteSnapshotTests(unittest.TestCase):
         self.new = build(self.source, Path('selection.json'), self.store)['snapshot']
         activate(self.store, self.old, None); activate(self.store, self.new, self.old)
         self.library = Library(self.store, public_origin='https://library.example')
+
+    def test_admission_changes_the_search_index_without_rewriting_the_canonical_body(self):
+        pattern = self.source / 'corpus/en/FIX.P01.md'
+        original = pattern.read_text()
+        body = '---\nreceiving_result: Quillshade report\n---\n' + original
+        pattern.write_text(body)
+        historical = build(self.source, Path('selection.json'), self.store)['snapshot']
+        activate(self.store, historical, self.new)
+        request = {'tool': 'search', 'arguments': {'query': 'quillshade'}}
+        old_hits = self.library.call(request)['data']['results']
+        self.assertEqual(['FIX.P01'], [hit['id'] for hit in old_hits])
+
+        path = self.source / 'selection.json'
+        selection = json.loads(path.read_text())
+        method = next(u for u in selection['units'] if u['metadata']['id'] == 'FIX.P01')
+        method['metadata']['receiving_result'] = 'Quillshade report'
+        path.write_text(json.dumps(selection))
+        current = build(self.source, path, self.store)['snapshot']
+        activate(self.store, current, historical)
+        self.assertEqual([], self.library.call(request)['data']['results'])
+        self.assertEqual(body, (self.store / 'snapshots' / current / 'content/FIX.P01.md').read_text())
 
     def call(self, route=None, **extra):
         args = {'publication': 'FIX.LIBRARY', 'expected_snapshot': self.new, **extra}

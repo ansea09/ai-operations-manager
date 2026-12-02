@@ -106,6 +106,9 @@
         "snippet": {
           "type": "string"
         },
+        "method_fit": {
+          "$ref": "#/$defs/method_fit"
+        },
         "citation": {
           "$ref": "#/$defs/citation"
         },
@@ -123,6 +126,45 @@
         "snippet",
         "citation"
       ],
+      "additionalProperties": false
+    },
+    "method_fit": {
+      "description": "The pattern's authored applicability and the work product its recipient can use. When the pattern has one authored onward branch and its target is available in this publication, continuation describes when to follow it and when to stop.",
+      "type": "object",
+      "required": ["when", "work_product"],
+      "properties": {
+        "when": {
+          "type": "string",
+          "minLength": 1
+        },
+        "work_product": {
+          "type": "string",
+          "minLength": 1
+        },
+        "continuation": {
+          "type": "object",
+          "required": ["target", "condition", "result", "reuse_or_stop"],
+          "properties": {
+            "target": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+            },
+            "condition": {
+              "type": "string",
+              "minLength": 1
+            },
+            "result": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reuse_or_stop": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      },
       "additionalProperties": false
     },
     "publication": {
@@ -654,59 +696,7 @@
           "additionalProperties": false
         },
         {
-          "type": "object",
-          "properties": {
-            "tool": {
-              "const": "read_section"
-            },
-            "arguments": {
-              "type": "object",
-              "properties": {
-                "publication": {
-                  "type": "string",
-                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
-                },
-                "section": {
-                  "type": "string",
-                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
-                },
-                "expected_snapshot": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "offset": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "limit": {
-                  "type": "integer",
-                  "minimum": 1
-                },
-                "through": {
-                  "type": "string",
-                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
-                },
-                "detail_level": {
-                  "enum": [
-                    "compact",
-                    "full"
-                  ],
-                  "description": "Omitted means full for backward compatibility. Compact preserves text, citations, offsets and reading context while replacing expanded unit metadata with its compact summary and an explicit metadata_request."
-                }
-              },
-              "required": [
-                "publication",
-                "section",
-                "expected_snapshot"
-              ],
-              "additionalProperties": false
-            }
-          },
-          "required": [
-            "tool",
-            "arguments"
-          ],
-          "additionalProperties": false
+          "$ref": "#/$defs/section_read_request"
         },
         {
           "$ref": "#/$defs/read_materials_request"
@@ -743,6 +733,61 @@
           "additionalProperties": false
         }
       ]
+    },
+    "section_read_request": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "const": "read_section"
+        },
+        "arguments": {
+          "type": "object",
+          "properties": {
+            "publication": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+            },
+            "section": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+            },
+            "expected_snapshot": {
+              "type": "string",
+              "minLength": 1
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "through": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+            },
+            "detail_level": {
+              "enum": [
+                "compact",
+                "full"
+              ],
+              "description": "Omitted means full for backward compatibility. Compact preserves text, citations, offsets and reading context while replacing expanded unit metadata with its compact summary and an explicit metadata_request."
+            }
+          },
+          "required": [
+            "publication",
+            "section",
+            "expected_snapshot"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "tool",
+        "arguments"
+      ],
+      "additionalProperties": false
     },
     "response": {
       "oneOf": [
@@ -1298,6 +1343,49 @@
           "type": "object",
           "properties": {
             "tool": {
+              "const": "read_pattern"
+            },
+            "status": {
+              "const": "error"
+            },
+            "snapshot": {
+              "type": "string",
+              "minLength": 1
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "const": "invalid_argument"
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "recovery": {
+                  "$ref": "#/$defs/section_read_request"
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "recovery"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "tool",
+            "status",
+            "snapshot",
+            "error"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tool": {
               "const": "search"
             },
             "status": {
@@ -1348,6 +1436,58 @@
             "snapshot",
             "error"
           ],
+          "additionalProperties": false
+        },
+        {
+          "description": "A readable unit was found by ID. Its kind requires read_section. The suggested call uses the same edition and any explicitly requested reading options.",
+          "type": "object",
+          "required": ["tool", "status", "snapshot", "error"],
+          "properties": {
+            "tool": { "const": "read_pattern" },
+            "status": { "const": "error" },
+            "snapshot": { "type": "string", "minLength": 1 },
+            "error": {
+              "type": "object",
+              "required": ["code", "message", "details", "next_request"],
+              "properties": {
+                "code": { "const": "invalid_argument" },
+                "message": { "type": "string", "minLength": 1 },
+                "recovery": { "$ref": "#/$defs/section_read_request" },
+                "details": {
+                  "type": "object",
+                  "required": ["reason", "expected_kind", "actual_kind"],
+                  "properties": {
+                    "reason": { "const": "wrong_material_kind" },
+                    "expected_kind": { "const": "pattern" },
+                    "actual_kind": { "enum": ["case", "guide", "model", "tradeoff"] }
+                  },
+                  "additionalProperties": false
+                },
+                "next_request": {
+                  "type": "object",
+                  "required": ["tool", "arguments"],
+                  "properties": {
+                    "tool": { "const": "read_section" },
+                    "arguments": {
+                      "type": "object",
+                      "required": ["publication", "section", "expected_snapshot"],
+                      "properties": {
+                        "publication": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])" },
+                        "section": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])" },
+                        "expected_snapshot": { "type": "string", "minLength": 1 },
+                        "detail_level": { "enum": ["compact", "full"] },
+                        "offset": { "type": "integer", "minimum": 0 },
+                        "limit": { "type": "integer", "minimum": 1 }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            }
+          },
           "additionalProperties": false
         }
       ]
@@ -2031,6 +2171,7 @@
             "marketplace-fulfillment",
             "maintenance-field-service",
             "scheduled-walk-in-service",
+            "case-transaction",
             "plant-warehouse-operations"
           ]
         },
@@ -2928,6 +3069,7 @@
         "request": {
           "$ref": "#/$defs/recovery_read_request"
         },
+        "decision_guide": {"$ref": "#/$defs/reader_choice"},
         "choices": {
           "type": "array",
           "items": {
@@ -2974,6 +3116,23 @@
       "additionalProperties": false
     },
     "browse_questions": {"$ref": "#/$defs/reader_choice_menu"},
+    "reader_choice": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "request": {
+          "$ref": "#/$defs/recovery_read_request"
+        }
+      },
+      "required": [
+        "label",
+        "request"
+      ],
+      "additionalProperties": false
+    },
     "reader_choice_menu": {
       "type": "object",
       "properties": {
@@ -2985,23 +3144,7 @@
         },
         "choices": {
           "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "label": {
-                "type": "string",
-                "minLength": 1
-              },
-              "request": {
-                "$ref": "#/$defs/recovery_read_request"
-              }
-            },
-            "required": [
-              "label",
-              "request"
-            ],
-            "additionalProperties": false
-          }
+          "items": {"$ref": "#/$defs/reader_choice"}
         }
       },
       "required": [

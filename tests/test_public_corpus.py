@@ -20,7 +20,7 @@ from scripts.check_engineering_contracts import validate, schema_support
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTION = ROOT / "selections/public.json"
-REVISION = "aom-marketplace-service-terms"
+REVISION = "aom-case-transaction-profile"
 SPEC = importlib.util.spec_from_file_location("prepare_public_selection_for_tests", ROOT / "scripts/prepare_public_selection.py")
 PREPARE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PREPARE)
@@ -88,6 +88,25 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                     self.assertEqual(self.snapshot, response["snapshot"])
                     self.assertEqual(entry.get("section", entry.get("unit")), response["data"]["section"])
 
+    def test_startup_scenario_links_open_their_own_sections_in_order(self):
+        guide = "OM.G05"
+        chooser = guide + ":choose-a-scenario"
+        sections = [guide + ":" + slug for slug in ("plan-work", "answer-in-progress", "prepare-case-review")]
+        startup = self.call("get_corpus_status", include_guide=True)["data"]["startup"]
+        first_text = startup["items"][0]["data"]["text"]
+        menu = self.read(chooser)["data"]["text"]
+        self.assertIn(menu, first_text)
+        self.assertEqual(sections, re.findall(r"\]\(#(OM\.G05:[^)]+)\)", menu))
+        for section in sections:
+            with self.subTest(section=section):
+                response = self.read(section)
+                self.assertEqual("ok", response["status"])
+                self.assertEqual(self.snapshot, response["snapshot"])
+                result = response["data"]
+                self.assertTrue(result["complete"])
+                self.assertEqual(section, result["section"])
+                self.assertEqual(guide, result["parent_unit"])
+
     def test_every_authored_subsection_resolves_to_exact_canonical_positions(self):
         count = 0
         for uid, raw in self.original.items():
@@ -104,7 +123,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                 self.assertEqual(uid, data['reading_context']['full_unit']['section'])
                 self.assertEqual(text.count('\n', 0, span['start_character']) + 1, span['line_start'])
                 count += 1
-        self.assertEqual(514, count)
+        self.assertEqual(537, count)
 
     def test_every_source_identifier_resolves_to_the_single_bibliography(self):
         cards = self.call('get_table_of_contents', publication='AOM.Library', expected_snapshot=self.snapshot)['data']['sections']
@@ -125,12 +144,12 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                     self.assertEqual(self.snapshot, source['expected_snapshot'])
                     self.assertEqual('ok', self.read(source['section'])['status'])
                     references.add(source['reference'])
-        self.assertEqual(47, len(references))
+        self.assertEqual(52, len(references))
         # The other source IDs retain direct public URLs in admitted metadata.
         # Their authored IDs also remain individually addressable in the catalogue.
         authored = {ref for raw in self.original.values()
                     for ref in re.findall(r"^  - id: (.+)$", raw.decode('utf-8').split('---', 2)[1], re.M)}
-        self.assertEqual(65, len(authored))
+        self.assertEqual(70, len(authored))
         for reference in authored:
             self.assertEqual('ok', self.read('OM.G08:' + reference)['status'], reference)
 
@@ -207,8 +226,8 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                                  ids(topic=topic, kind='pattern'))
 
     def test_all_published_bodies_read_in_full_without_rewriting_frontmatter_or_status(self):
-        self.assertEqual(44, len(self.selection["units"]))
-        self.assertEqual(44, len(self.manifest["units"]))
+        self.assertEqual(45, len(self.selection["units"]))
+        self.assertEqual(45, len(self.manifest["units"]))
         self.assertEqual("authored_public_library_v1", self.manifest["content_identity"]["scope"])
         for unit in self.selection["units"]:
             meta = unit["metadata"]
@@ -275,14 +294,16 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
     def test_current_source_revision_and_metadata_mapping_are_explicit(self):
         self.assertEqual([{"id": "AOM.Library", "revision": REVISION}], self.selection["source_revisions"])
         self.assertEqual([{"id": "AOM.Library", "title": "AI Operations Manager",
-                           "version": "0.23.0", "language": "en"}], self.selection["publications"])
+                           "version": "0.24.0", "language": "en"}], self.selection["publications"])
         for unit in self.selection["units"]:
             with self.subTest(id=unit["metadata"]["id"]):
                 self.assertTrue(unit["path"].startswith("corpus/en/") or (unit["metadata"]["id"] == "OM.G08" and unit["path"] == "corpus/bibliography.md"))
                 self.assertTrue(unit["metadata"]["topics"])
-                self.assertTrue(set(unit["metadata"]["topics"]) <= {"work-requests", "flow-capacity", "commitments-forecasting", "handoffs-acceptance", "practice-capability", "service-portfolio", "library-use", "software-operations", "manufacturing-operations", "marketplace-fulfillment", "maintenance-field-service", "scheduled-walk-in-service"})
+                self.assertTrue(set(unit["metadata"]["topics"]) <= {"work-requests", "flow-capacity", "commitments-forecasting", "handoffs-acceptance", "practice-capability", "service-portfolio", "library-use", "software-operations", "manufacturing-operations", "marketplace-fulfillment", "maintenance-field-service", "scheduled-walk-in-service", "case-transaction"})
                 self.assertTrue(all(s.startswith(("source:", "https://")) for s in unit["metadata"]["source_refs"]))
-                self.assertEqual(16, len(unit["metadata"]))
+                metadata = unit["metadata"]
+                self.assertEqual(metadata["kind"] == "pattern", "receiving_result" in metadata)
+                self.assertEqual(17 if metadata["kind"] == "pattern" else 16, len(metadata))
 
 
 @unittest.skipUnless(HAS_YAML, "Optional PyYAML authoring dependency is not installed")
@@ -320,6 +341,16 @@ class PublicSelectionPreparationTests(unittest.TestCase):
     def test_legacy_public_frontmatter_normalizes_to_the_current_metadata(self):
         legacy = self.raw.replace(b"kind: pattern", b"kind: pattern\nvalidation_refs: []", 1)
         self.assertEqual(PREPARE.parse_metadata(self.raw), PREPARE.parse_metadata(legacy))
+
+    def test_receiving_result_is_optional_but_only_patterns_can_supply_prose(self):
+        old = b"".join(line for line in self.raw.splitlines(keepends=True)
+                       if not line.startswith(b"receiving_result:"))
+        self.assertNotIn("receiving_result", PREPARE.parse_metadata(old))
+        for row in (b"receiving_result: ''", b"receiving_result: [a, b]"):
+            with self.subTest(row=row), self.assertRaisesRegex(ValueError, "receiving result"):
+                PREPARE.parse_metadata(old.replace(b"kind: pattern", b"kind: pattern\n" + row, 1))
+        with self.assertRaisesRegex(ValueError, "receiving result"):
+            PREPARE.parse_metadata(self.raw.replace(b"kind: pattern", b"kind: guide", 1))
 
     def test_unsupported_fields_and_status_claims_are_rejected(self):
         mutations = [self.raw.replace(b"kind: pattern", b"kind: pattern\nunknown: discarded", 1),

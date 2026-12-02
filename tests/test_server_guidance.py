@@ -51,6 +51,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
         async with self.session() as (client,init):
             self.assertIn('OM.G05', init.instructions)
             self.assertIn('return it populated with known case facts', init.instructions)
+            self.assertIn('Suggest one next step unprompted', init.instructions)
             status = await client.call_tool('get_corpus_status', {})
             self.assertEqual(self.snapshot, self.data(status)['snapshot'])
             self.assertIn('Client retrieval guidance', status.content[1].text)
@@ -65,20 +66,20 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_publication_labels_and_application_status(self):
         async with self.session() as (client, init):
             self.assertNotRegex(init.instructions.lower(), r"\b(?:draft|preview)\b")
-            self.assertEqual('0.23.0', init.serverInfo.version)
+            self.assertEqual('0.24.0', init.serverInfo.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
-            self.assertEqual({'available_units': 44, 'required_units': 50}, status['completeness'])
+            self.assertEqual({'available_units': 45, 'required_units': 51}, status['completeness'])
             self.assertNotIn('validation', status)
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
             self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
-                              'version': '0.23.0', 'language': 'en'}], pubs)
+                              'version': '0.24.0', 'language': 'en'}], pubs)
             tools = await client.list_tools()
             for tool in tools.tools:
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
             contents = self.data(await client.call_tool('get_table_of_contents', {
                 'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}))['data']['sections']
-            self.assertEqual(44, len(contents))
+            self.assertEqual(45, len(contents))
             for unit in contents:
                 result = self.data(await client.call_tool('read_section', {
                     'publication': 'AOM.Library', 'section': unit['id'],
@@ -101,10 +102,17 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
 
             instructions = await read(route)
             bibliography = await read(sources)
-            for method in ('OPS.3', 'SIE.4', 'MA.2', 'OPS.16'):
+            for method in ('C.22.2', 'OPS.3', 'SIE.4', 'MA.2', 'OPS.16'):
                 with self.subTest(method=method):
                     self.assertIn(method, instructions)
                     self.assertIn('https://fpf.tools/' + method, bibliography)
+            self.assertIn('once during problem framing, without waiting for the user to ask', instructions)
+            self.assertIn('continue with AOM', instructions)
+            self.assertIn('If a connected FPF tool fails', instructions)
+            framing = await read('OM.G04:frame-the-problem')
+            self.assertIn('A first **problem statement**', framing)
+            self.assertIn('in their own words before choosing a remedy', framing)
+            self.assertIn('even if the person only described events', framing)
             for section, text in ((route, instructions), (sources, bibliography)):
                 with self.subTest(section=section):
                     row = next(line for line in text.splitlines()
@@ -123,6 +131,20 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn('OM.G05',tool.description); self.assertIn('get_corpus_status',tool.description)
                 self.assertTrue(tool.annotations.readOnlyHint)
             self.assertEqual('ok',self.data(await client.call_tool('read_section',self.args()))['status'])
+
+    async def test_three_first_use_choices_are_discoverable_without_skills(self):
+        async with self.session() as (client, initialized):
+            discovered = await client.list_tools()
+            status_tool = next(tool for tool in discovered.tools if tool.name == 'get_corpus_status')
+            status = await client.call_tool('get_corpus_status', {})
+            self.assertNotIn('startup', self.data(status)['data'])
+            for surface in (initialized.instructions, status_tool.description, status.content[1].text):
+                choices = ['plan personal or team work', 'answer a question about work in progress',
+                           'prepare a case review with colleagues or a client']
+                positions = [surface.index(choice) for choice in choices]
+                self.assertEqual(sorted(positions), positions)
+                self.assertIn('Handle specific requests directly', surface)
+                self.assertIn('include_guide=true', surface)
 
     async def test_software_operations_route_is_discoverable_without_a_skill(self):
         async with self.session() as (client, init):
@@ -350,6 +372,60 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertFalse(first['complete'])
             last = self.data(await client.call_tool('read_section',{**self.args(),'offset':first['next_offset']}))['data']
             self.assertTrue(last['complete']); self.assertEqual(complete['text'],first['text']+last['text'])
+
+    async def test_read_pattern_returns_a_replayable_read_for_each_other_kind(self):
+        selection = json.loads((self.source / 'selections/public.json').read_text())
+        paths = {u['metadata']['id']: self.source / u['path'] for u in selection['units']}
+        async with self.session() as (client, _):
+            for uid, kind, options in (
+                    ('OM.C02', 'case', {}), ('OM.M05', 'model', {}),
+                    ('OM.G09', 'guide', {'detail_level': 'compact', 'offset': 17, 'limit': 40}),
+                    ('OM.T01', 'tradeoff', {'detail_level': 'full'})):
+                with self.subTest(uid=uid):
+                    reply = await client.call_tool('read_pattern', {
+                        'pattern_id': uid, 'expected_snapshot': self.snapshot, **options})
+                    self.assertTrue(reply.isError)
+                    result = self.data(reply)
+                    self.assertEqual('error', result['status'])
+                    self.assertEqual(self.snapshot, result['snapshot'])
+                    error = result['error']
+                    self.assertEqual('invalid_argument', error['code'])
+                    self.assertEqual({'reason': 'wrong_material_kind', 'expected_kind': 'pattern',
+                                      'actual_kind': kind}, error['details'])
+                    for word in (uid, kind, 'read_section'):
+                        self.assertIn(word, error['message'])
+                    request = error['next_request']
+                    self.assertEqual({'tool': 'read_section', 'arguments': {
+                        'publication': 'AOM.Library', 'section': uid, 'expected_snapshot': self.snapshot,
+                        **options}}, request)
+                    read = await client.call_tool(request['tool'], request['arguments'])
+                    self.assertFalse(read.isError)
+                    result = self.data(read)
+                    self.assertEqual(self.snapshot, result['snapshot'])
+                    data = result['data']
+                    self.assertEqual((uid, kind), (data['id'], data['kind']))
+                    body = paths[uid].read_bytes().decode('utf-8')
+                    start = options.get('offset', 0)
+                    self.assertEqual(body[start:start + options.get('limit', len(body))], data['text'])
+                    self.assertEqual('limit' not in options, data['complete'])
+
+    async def test_read_pattern_only_offers_recovery_for_an_available_unit_at_this_snapshot(self):
+        async with self.session() as (client, _):
+            for uid, snapshot, code in (('OM.UNKNOWN', self.snapshot, 'not_found'),
+                                        ('OM.M01', self.snapshot, 'unavailable'),
+                                        ('OM.C02', '0' * 64, 'snapshot_mismatch'),
+                                        ('OM.P12', self.snapshot, None)):
+                with self.subTest(uid=uid):
+                    reply = await client.call_tool('read_pattern', {'pattern_id': uid, 'expected_snapshot': snapshot})
+                    self.assertEqual(code is not None, reply.isError)
+                    result = self.data(reply)
+                    if code is None:
+                        self.assertEqual('pattern', result['data']['kind'])
+                    else:
+                        self.assertEqual(code, result['error']['code'])
+                        self.assertNotIn('next_request', result['error'])
+                        self.assertNotIn('details', result['error'])
+
     async def test_changed_guide_and_rollback(self):
         from aom.common import sha256_bytes
         guide = self.source/'corpus/en/overview/using-ai-operations-manager.md'; old = guide.read_bytes()
@@ -382,6 +458,12 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             response = await client.call_tool('read_section',{**self.args(),'expected_snapshot':snapshot})
             self.assertEqual('not_found',self.data(response)['error']['code'])
             self.assertEqual('ok',self.data(await client.call_tool('read_pattern',dict(pattern_id='FIX.P01',expected_snapshot=snapshot)))['status'])
+            mismatch = self.data(await client.call_tool('read_pattern', {
+                'pattern_id': 'FIX.M01', 'expected_snapshot': snapshot}))
+            request = mismatch['error']['next_request']
+            self.assertEqual('FIX.LIBRARY', request['arguments']['publication'])
+            model = self.data(await client.call_tool(request['tool'], request['arguments']))['data']
+            self.assertEqual(('FIX.M01', 'model'), (model['id'], model['kind']))
     async def test_stdio_without_skill_directory(self):
         params = StdioServerParameters(command=sys.executable,args=['-B','-m','aom','stdio','--store',str(self.store)],cwd=str(self.source))
         async with stdio_client(params) as (read,write):

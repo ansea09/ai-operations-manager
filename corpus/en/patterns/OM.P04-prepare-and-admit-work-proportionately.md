@@ -2,18 +2,19 @@
 id: OM.P04
 kind: pattern
 title: Prepare and Admit Work Proportionately
-version: 0.1.5
+version: 0.1.6
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-11-30
+updated: 2026-12-02
 editorial_status: published
 distribution: public
 topics:
   - work-requests
   - flow-capacity
 intended_use: Prepare the next useful operation and make or propose a bounded admission decision using current inputs, qualified provision, receiving conditions and actual authority.
+receiving_result: "A start decision or proposal tells the team which operation can begin, under what conditions, and what input, permission or usable window is still missing if it must wait."
 applicability:
   - A grounded request and suitable method need an operational readiness or start decision.
   - Preparation, slicing or an inquiry could make the next result usable sooner without removing required outcome or protection conditions.

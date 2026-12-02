@@ -65,6 +65,14 @@ class SearchRelevanceTests(unittest.TestCase):
     def test_title_relevance_outweighs_repeated_incidental_body_mentions(self):
         self.assertEqual(["FIX.TITLE", "FIX.BODY"], self.ids("approach rareterm"))
 
+    def test_older_pattern_without_an_authored_work_product_keeps_its_search_card(self):
+        for detail in ("compact", "full"):
+            with self.subTest(detail=detail):
+                row, = self.search("FIX.P01", detail_level=detail)["results"]
+                self.assertEqual("FIX.P01", row["id"])
+                self.assertTrue(row["snippet"])
+                self.assertNotIn("method_fit", row)
+
     def test_more_distinct_title_matches_rank_first(self):
         self.assertEqual(["FIX.BOTH", "FIX.ONE"], self.ids("repair widget"))
 
@@ -207,6 +215,38 @@ class PublicSearchDiscoveryTests(unittest.TestCase):
         cls.manifest = build(ROOT, Path("selections/public.json"), store)
         activate(store, cls.manifest["snapshot"], None)
         cls.library = Library(store)
+
+    def test_pattern_keeps_its_own_result_when_continuation_is_outside_the_publication(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source, store = Path(tmp) / "source", Path(tmp) / "store"
+            shutil.copytree(ROOT / "corpus", source / "corpus")
+            plan = json.loads((ROOT / "selections/public.json").read_text())
+            for reference in plan["license_files"]:
+                destination = source / reference["path"]
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / reference["path"], destination)
+            p11 = next(u for u in plan["units"] if u["metadata"]["id"] == "OM.P11")
+            p12 = next(u["metadata"] for u in plan["units"] if u["metadata"]["id"] == "OM.P12")
+            plan["publications"].append(dict(plan["publications"][0], id="Second.Publication"))
+            p11["metadata"]["publication"] = "Second.Publication"
+            previous = None
+            for target in ("other publication", "unavailable"):
+                with self.subTest(target=target):
+                    if target == "unavailable":
+                        plan["units"].remove(p11)
+                        plan["unavailable_entries"].append({
+                            "id": "OM.P11", "kind": "pattern", "status": "unavailable",
+                            "reason": "Omitted from this test edition."})
+                    (source / "selection.json").write_text(json.dumps(plan))
+                    snapshot = build(source, Path("selection.json"), store)["snapshot"]
+                    activate(store, snapshot, previous)
+                    previous = snapshot
+                    answer = Library(store).call({"tool": "search", "arguments": {
+                        "query": "OM.P12", "expected_snapshot": snapshot}})
+                    self.assertEqual("ok", answer["status"], answer)
+                    hit, = answer["data"]["results"]
+                    self.assertEqual({"when": p12["applicability"], "work_product": p12["receiving_result"]},
+                                     hit["method_fit"])
 
     def test_named_discovery_tasks_retrieve_the_intended_entry_first(self):
         cases = {"method selection": "OM.P14", "next step": "OM.P14",

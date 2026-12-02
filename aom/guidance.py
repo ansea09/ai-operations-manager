@@ -1,21 +1,23 @@
 """Client navigation, separate from canonical corpus text and application data."""
 
 ENTRY_FALLBACK = (
-    'First method use: get_corpus_status(include_guide=true), then fully read OM.G05 and any continuation. '
-    'Reuse a complete reading only with the same edition and available context.'
+    'First use: get_corpus_status(include_guide=true). Read all of OM.G05 and any continuation. '
+    'Reuse in that edition while fully in context.'
+)
+
+SCENARIO_ENTRY = (
+    'Without a specific task, offer to plan personal or team work, answer a question about work in progress, '
+    'or prepare a case review with colleagues or a client. Handle specific requests directly.'
 )
 
 BOOTSTRAP = (
-    ENTRY_FALLBACK + ' No skill required. Read the full profile for the receiving result: '
-    'Software Operations (OM.G09) for software delivery or IT service; Manufacturing Operations (OM.G10); Marketplace Fulfillment and Pickup '
-    'Networks (OM.G11); Maintenance & Field Service Operations (OM.G12); Scheduled and Walk-in Service Operations (OM.G13) '
-    'for appointments, arrivals and joint customer-provider availability. For other domains or if the profile is unavailable, '
-    'use route="OM.G04". Its problem entries cover late orders, displaced promises and repeat contact. '
-    'See data.situation_entries for observations or proposed changes. If this subset lacks the guide, report it and '
-    'use the catalogue. Use read_materials for full units at one snapshot. Check applicability. '
-    'Use only public search terms. For an inquiry or handoff, start the case note: '
-    'return it populated with known case facts, open facts and how to check them. '
-    'The library provides methods; authority and evidence come from the case.'
+    ENTRY_FALLBACK + ' ' + SCENARIO_ENTRY + ' Frame problems with one episode in the user’s words. '
+    'Use FPF Tools if connected or offer its connection once. Suggest one next step unprompted. '
+    'Read full profiles by result: OM.G09 Software Operations (software delivery or IT service), OM.G10 Manufacturing Operations, '
+    'OM.G11 Marketplace Fulfillment and Pickup Networks, OM.G12 Maintenance & Field Service Operations, OM.G13 Scheduled and Walk-in Service Operations, OM.G14 Case and Transaction Operations. '
+    'For other domains or if the profile is unavailable use route="OM.G04". See data.situation_entries. If this subset lacks the guide, use the catalogue. '
+    'Use read_materials for full methods at one snapshot. Use public queries. For a case note, '
+    'return it populated with known case facts, open facts and how to check them. The case supplies evidence and authority.'
 )
 
 PARTIAL_STARTUP = (

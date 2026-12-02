@@ -20,6 +20,12 @@ def valid_topic(value):
             and bool(value.strip()) and "\x00" not in value)
 
 
+def valid_receiving_result(kind, value):
+    """An optional, authored sentence or paragraph for a method search result."""
+    return (kind == "pattern" and isinstance(value, str) and bool(value.strip())
+            and "\x00" not in value and len(value.splitlines()) == 1)
+
+
 def valid_section_identifier(value):
     return isinstance(value, str) and SECTION_IDENTIFIER.fullmatch(value) is not None
 

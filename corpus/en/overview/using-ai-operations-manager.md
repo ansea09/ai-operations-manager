@@ -2,7 +2,7 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.14.1
+version: 0.16.0
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -23,6 +23,9 @@ source_refs:
   - id: AOM-FPF-METHOD-ROUTES-2026-12-01
     description: Authored routes to four optional FPF methods, their checked editions and current reading addresses for a specific receiving decision.
 relations:
+  - type: explains
+    target: OM.G14
+    note: Routes administrative cases through evidence, authority, execution, communication and the recipient's usable result.
   - type: explains
     target: OM.G10
     note: Points a plant planning or production decision to its manufacturing profile.
@@ -48,6 +51,47 @@ relations:
 Use this guide when applying the library to a user's question. It is the canonical usage instruction for the server and the optional client skill. A compatible MCP connection supplies access to this text; no separate skill installation is required. The client's governing instructions and the user's authorized scope continue to apply. Receiving this text does not grant authority to act on an enterprise.
 
 Start with the result the user needs and its recipient, scope and time window. A request may need a bounded assessment, a calculation, a better question, a prepared next step or an operating choice; it need not require an intervention.
+
+<a id="OM.G05:choose-a-scenario"></a>
+## Choose how to use the library
+
+When someone asks what they can do with AOM or wants help getting started, offer these choices in their language, with planning first:
+
+1. [Plan my work or my team’s work](#OM.G05:plan-work).
+2. [Help me answer a question about work already in progress](#OM.G05:answer-in-progress).
+3. [Help me prepare a case review with colleagues or a client](#OM.G05:prepare-case-review).
+
+When the person has already described a task, use it directly. Someone asking for a sprint plan has already chosen team planning. Other operating questions can go straight to an applicable profile or method. AOM supplies public methods. Calendars, trackers, names, internal links and case records belong in the authorized client context. Send only general method questions to the public library.
+
+<a id="OM.G05:plan-work"></a>
+## Plan personal or team work
+
+If the scope is open, ask “Would you like to plan your own work for today or the coming week, or your team’s work for one week, two weeks, or a sprint?” Use any scope and dates already given.
+
+**Personal planning.** Offer to connect a calendar, a personal task tracker if the person has one, or both to the assistant. Use sources already connected with permission. A list in chat also works. A calendar shows fixed commitments, so ask what results matter if only the calendar is available. A task list shows recorded work, so check usable time if only the list is available. With both sources, resolve gaps that affect the plan. A blank calendar slot may still be needed for travel or preparation.
+
+- For a **day plan**, return a first action, the result to finish, a usable window and what can wait.
+- For a **week plan**, identify the results due, who needs them, dependencies, usable windows and what would trigger replanning. In a constructed example, a client will choose between two options on Thursday and a colleague holds one price. Request it early and prepare the parts of the comparison already supported. [Prepare the next step](../patterns/OM.P14-select-a-method-and-prepare-the-next-step.md).
+
+**Team planning.** As soon as team planning is chosen, offer to connect the team’s task tracker to the assistant through MCP or another available integration or API. Use an existing authorized connection when available. Identify the team or board if ambiguous. With no connection, use a dated export, spreadsheet or pasted list for this plan. If there is no suitable MCP server for the tracker, offer to help build a read-only connector to the existing tracker for future cycles. The team can plan today from the information already available.
+
+Start with the period goal, accepted work and commitments. For a sprint use the team’s actual dates and goal. Check dependencies, review windows, support duty and absences with the team or its authorized shared calendar or roster. Give the team a proposed plan showing what to finish or start, what to defer and any decision still open. In a constructed example, a qualified reviewer’s only window is reserved for a promised delivery. Show which preparation for a new request can proceed and whose delivery would move if the team reallocates the slot. [Check readiness](../patterns/OM.P04-prepare-and-admit-work-proportionately.md) and [protect shared capacity](../patterns/OM.P05-protect-shared-capacity-and-control-release.md) where those decisions arise.
+
+Return a plan the person or team can use with the facts in hand. Mark missing inputs, the check needed and the choice that depends on each. The person chooses their schedule and the team agrees its commitments. If asked to update an external calendar or tracker, show the proposed changes and apply only the selected changes through an authorized, write-capable client connection.
+
+<a id="OM.G05:answer-in-progress"></a>
+## Answer a question about work already in progress
+
+Identify the recipient, what they need to know and what is known about this particular item. Write the message they can receive now. If one fact would change the answer, give the user the exact internal question or record to check. Use outstanding work, constraints and any existing commitment when assessing a date. [Reconcile the forecast and the promise](../patterns/OM.P06-reconcile-scope-forecast-and-promise.md).
+
+In a constructed example, a request arrived at 09:00 and is still open at 11:00. Ten completed requests averaged six hours. A customer reply could say “We received your request at 09:00. It is still open at 11:00, and we don’t yet have a confirmed ready time.” The internal question is “Where is this request now, what work remains and when can it take place?” The six-hour average alone cannot establish a 15:00 delivery time. [See the worked example on open and completed work](../cases/OM.C02-reconstructing-a-flow-from-events.md).
+
+<a id="OM.G05:prepare-case-review"></a>
+## Prepare a case review with colleagues or a client
+
+Ask what the participants observed, which explanations or changes they propose and what they need to decide. Use any answers already given to prepare a facilitator’s brief. Include the decision, the accounts to compare, evidence that could distinguish them, and the action supported by each outcome. Leave room to record what participants actually decide and any follow-up they agree to.
+
+In a constructed example, one team reports that requests disappear after transfer and the receiving team says they are waiting within its service window. Bring one version of one request, the receiving queue’s rule, any receipt and the next action’s agreed time or trigger. If the queue accepted the request and the action is still within its window, explain the wait. If acceptance is unclear, check responsibility with the receiving team. If the accepted action is due, ask about that action. Record the finding for this request and any remaining uncertainty before generalizing to other transfers. [Reconcile the handoff](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md).
 
 <a id="OM.G05:start-through-the-connected-server"></a>
 ## Start through the connected server
@@ -82,12 +126,18 @@ For maintaining or restoring a physical asset, read [Maintenance & Field Service
 
 For appointments and walk-ins that need customer and provider participation in the same usable window, read [Scheduled & Walk-in Service Operations (OM.G13)](scheduled-walk-in-service-operations.md). Use it to align participants and resources, handle booking, lateness and cancellations, decide whether a walk-in can be served before the next booking, and follow the promised result through completion. The service's actual priority, accessibility and professional conditions remain in force.
 
+For access requests, expense reimbursements, administrative claims or account corrections, read [Case & Transaction Operations (OM.G14)](case-transaction-operations.md). Trace the requested result through sufficient evidence, an authorized decision, executed effects and delivery. It keeps return iterations, original waiting and remaining duties visible. A software, repair or fulfillment ticket does not select this profile merely because it is called a case.
+
 Choose by the decision and the user's requested scope. A software release at a factory can still belong in G09. For an unspecified domain or an explicitly general question, follow [OM.G04](compose-patterns-through-receiving-results.md). If a relevant guide is missing from the selected edition, identify the gap and continue with the applicable material in its catalogue.
 
 <a id="OM.G05:choose-a-supported-continuation"></a>
 ## Resolve the consequential choice
 
 Accept the user's own wording and language. For an account of events use [Describe what is happening](compose-patterns-through-receiving-results.md#OM.G04:start-observation). For a requested tool, report or process use [Check a proposed change](compose-patterns-through-receiving-results.md#OM.G04:start-proposed-change). Read the relevant entry directly at the current snapshot when it will help. A mixed account can supply both the episode and the suggested change. Use those details immediately. A known material, a settled requirement or an adequate procedure can be followed directly.
+
+If the user is unsure where to start, invite them to describe one time something went differently than someone needed. If they already gave an episode, use it now. When the problem is still open, give them a first problem statement in their language using the facts they supplied. Name whose work was affected, what was needed and what happened. Mark a consequential unknown. Keep any proposed remedy or suspected cause in the account as such. Before selecting a remedy, ask the user to restate or correct the consequential part in their own words. Show what their answer would change and use it in the revised statement. A yes/no request for approval leaves the wording to the assistant. Reuse a clear formulation the user has already given. A settled commitment or immediate protective action can proceed on its existing grounds.
+
+For an open inquiry, suggest one concrete next step in the same reply, even when the user only reports a situation. Say what to look at or try and what its result would change. If no episode is available yet, inviting one instance is the next step. A suggestion leaves the decision to act with the user. If the user explicitly asks for the formulation alone, deliver it and stop there. Apply the [FPF Tools guidance](#OM.G05:when-to-use-fpf-tools) whenever you are helping the user frame a problem.
 
 Separate the observation, its consequence for a recipient, a possible explanation and the proposed action. For late orders despite busy teams, cascading urgent work, or repeat calls after closure, follow the corresponding G04 problem card from the observation entry or search. Read the applicable model or method fully and put the known case facts into its first product. State separately what produced the observed result and what would have to change for the proposed response to help. If the conditions are indistinguishable, give the decision-changing observation; if the decision is already settled, proceed under its existing conditions. Identify the open decision, check available evidence, and ask only for a fact that would change what happens next. Where the cause is open, give a discriminating observation and a usable first product. Where the requirement is settled, prepare the next delivery or acceptance step. Name the recipient and how they will use the product.
 
@@ -107,6 +157,8 @@ Call `get_table_of_contents(publication="AOM.Library", expected_snapshot=<curren
 For the subject overview, read [G06: Operations Management — Purpose and Architecture](operations-management-purpose-and-architecture.md). For a term whose meaning affects the decision, use [G07: Operations Concepts and Distinctions](../concepts/operations-concepts-and-distinctions.md). [G04](compose-patterns-through-receiving-results.md) routes operating situations to conditional candidate methods. [G08: Public Sources and Attribution](../../bibliography.md) identifies source editions, contributions and exact source identifiers.
 
 Search also defaults to `detail_level: "compact"`. Its cards preserve purpose, applicability, source path, relation/source counts, the source excerpt and any matching-section locator. Request `detail_level: "full"` only when the detailed records for those results are needed, or request one selected unit through the catalogue. The query, literal matching and ranking are the same in both modes; changing the detail level requires restarting pagination.
+
+When a search hit includes `method_fit`, compare `when` with the facts you have and `work_product` with what the next person needs. If a continuation is shown, check its condition before following it. For example, after a handoff has been accounted for, use P11 only if the reconciliation uncovered work missing from the operating account. If the handoff question is settled and the relevant work is accounted for, stop there.
 
 The catalogue lists subject topics separately from operating profiles. Choose a profile in `data.profiles` when the industry or type of work is known. A profile is a starting point for choosing methods across topics. Counts in `data.facets` refer to the whole publication. On a search response, `data.total_matches` is the number of literal matches for the submitted query and active filters, across all pages.
 
@@ -151,7 +203,7 @@ When a first search returns no literal hits, or a plain-language question lacks 
 
 An empty successful search includes `data.recovery`: the original query, active filters and explicit next requests pinned to the same snapshot. Choose a relevant action rather than execute every suggestion. A retry without filters retains the query. English wording suggestions come from a small authored vocabulary; they may also appear beside nonempty results when the query matches that vocabulary. They never change the submitted query or establish a diagnosis. Their dictionary version and digest identify a serving-release resource separately from the corpus snapshot. The available question routes depend on which guides and sections are present in that snapshot.
 
-For the profile topics `software-operations`, `manufacturing-operations`, `marketplace-fulfillment`, `maintenance-field-service` and `scheduled-walk-in-service`, inspect `data.filter_context` even when a search returns results. Each topic locates a guide that leads to methods across operating topics. The context identifies the available guide and offers an explicit `retry_without_profile_filter` request. That request keeps the query, kind, effective `detail_level`, limit and snapshot, and removes the topic and cursor. Use it when the profile filter excludes the methods you need. Changing the filter starts a new search, so an earlier cursor cannot be carried forward. The retired `plant-warehouse-operations` filter has a reading suggestion for G10. Use `manufacturing-operations` for plant materials, `marketplace-fulfillment` for distribution and pickup networks, `maintenance-field-service` for physical-asset maintenance and restoration, and `scheduled-walk-in-service` for appointments and walk-ins requiring customer participation.
+For the profile topics `software-operations`, `manufacturing-operations`, `marketplace-fulfillment`, `maintenance-field-service`, `scheduled-walk-in-service` and `case-transaction`, inspect `data.filter_context` even when a search returns results. Each topic locates a guide that leads to methods across operating topics. The context identifies the available guide and offers an explicit `retry_without_profile_filter` request. That request keeps the query, kind, effective `detail_level`, limit and snapshot, and removes the topic and cursor. Use it when the profile filter excludes the methods you need. Changing the filter starts a new search, so an earlier cursor cannot be carried forward. The retired `plant-warehouse-operations` filter has a reading suggestion for G10. Use `manufacturing-operations` for plant materials, `marketplace-fulfillment` for distribution and pickup networks, `maintenance-field-service` for physical-asset maintenance and restoration, `scheduled-walk-in-service` for appointments and walk-ins requiring customer participation, and `case-transaction` for administrative decisions and executed account-state changes.
 
 Keep an executed query within 512 Unicode characters and 32 raw alphanumeric word occurrences. The count uses sequences of Unicode letters and numbers, with underscores as separators; repeated words count toward the limit before search deduplicates them. The intake ceiling is 4,096 characters. For an otherwise valid request within that ceiling but over an execution limit, the server returns `invalid_argument` with the actual top-level snapshot. `error.details` reports the limits, received counts and `search_executed: false`. `error.recovery` preserves the original query with `effective_query: null` and provides optional shorter queries or available question routes pinned to that snapshot. Select a relevant request or formulate a shorter query explicitly; the server does not truncate or execute it for you. `error.filter_context`, when present, explains the profile and may offer its guide route, but does not repeat the invalid query without the topic. Input above 4,096 characters receives a bounded generic validation error. Reduce that input before retrying.
 
@@ -170,6 +222,7 @@ FPF Tools is an optional second MCP connection in the user's assistant. Start wi
 
 | What the user needs | What to obtain from the source and how to use it |
 | --- | --- |
+| Put an operating problem into words before choosing a remedy. | Use [C.22.2 ProblemCard](https://fpf.tools/C.22.2) to help the user identify whose work is affected, under what conditions, what they needed and what was observed. Offer a case-specific first formulation and ask them to reword the part that would change the inquiry. |
 | Verify where a consequential claim came from. For a bibliography link alone, G08 already supplies the citation. | For a counted unit, check [OPS.3](https://fpf.tools/OPS.3) against the [pinned OPS.3 and OPS.Reference §4 passages](../../bibliography.md#OM.G08:FPF-OPS-WORK-UNITS-9d38fbf). Attribute both requirements to that source. Give the identity rule (what counts as one and what counts as the same unit across records) and its receiving use (who uses the count for which decision). Then identify the application AOM added. G02 shows how a Jira Version record can represent the work of coordinating a release. The team decides whether to adopt that convention for its workflow. |
 | Define a reusable mapping across independently governed systems. | Use [SIE.4](https://fpf.tools/SIE.4) to establish whether one team's completion event can stand for another team's acceptance event **for the specified report**. Give the analyst the event on each side, the intended use and direction, the evidence or conditions under which the mapping holds, and how to handle exceptions or an unresolved match. |
 | Carry an operating finding into a decision owned by another discipline. | When finance needs to know whether released testing hours reduce expense, use [MA.2](https://fpf.tools/MA.2) to distinguish capacity made available, its next feasible use and a change in paid provision. Give the financial decision owner the comparison and the payment terms or purchasing decision still needed to support a savings claim. Use AOM alone for an ordinary scheduling question settled by the available windows. |
@@ -177,7 +230,9 @@ FPF Tools is an optional second MCP connection in the user's assistant. Start wi
 
 **If the FPF tools are available in this session**, use the applicable source directly for the requested work. Get the FPF library's own snapshot and read the selected full method with its `read_pattern` tool before applying it. Pin connected FPF reads to that snapshot and keep the AOM snapshot for AOM calls. For a historical claim, match the returned source revision to the one recorded in G08. If they differ, follow the pinned edition for the historical comparison. Cite the edition or passage you actually read and explain the difference it made to the user's result. Send only a public method ID or general search terms to the external service. Keep ticket keys, messages, names and business records in the client.
 
-**If FPF Tools is unavailable here**, give the supported AOM result and its next step. For a one-off check, link to the specific passage or method. If the user wants the assistant to perform that verification or expects repeated cross-source work, offer the [connection instructions](https://fpf.tools/connect) once and say which question the connection would resolve. State a failed or unavailable reading as such when the conclusion depends on it. Availability in this session says nothing about the user's other chats or account settings. A user who declines can continue with AOM. When the local evidence and AOM suffice, simply answer the question.
+**If this assistant has no FPF Tools connection available**, offer the [connection instructions](https://fpf.tools/connect) once during problem framing, without waiting for the user to ask. Explain the concrete benefit in their language. For the late order, the ProblemCard can help them say whether they needed an earlier warning or an earlier delivery. Deliver the current AOM formulation and a useful next step in the same reply. Continue with AOM if they decline and leave the offer there. If a connected FPF tool fails to return the method, report the failed lookup when relevant and continue with AOM. A failed read does not establish that a connection is missing.
+
+For the other source questions above, a link to the specific passage can serve a one-off check. Offer the connection once if the user wants the assistant to verify the source or expects repeated cross-source work. For ordinary operating work that AOM and the local evidence settle, simply answer.
 
 The [edition and method links in G08](../../bibliography.md#OM.G08:AOM-FPF-METHOD-ROUTES-2026-12-01) distinguish the authoring basis of an AOM unit from the FPF method available for consultation today.
 

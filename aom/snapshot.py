@@ -12,7 +12,7 @@ import re
 import sqlite3
 from urllib.parse import quote
 from .common import AOMError, canonical_bytes, sha256_bytes
-from .constraints import valid_identifier, valid_topic
+from .constraints import valid_identifier, valid_receiving_result, valid_topic
 from .navigation import parse_sections
 from .diagnostic import INDEX_RULES, LEGACY_INDEX_RULES, search_text, validate_routes
 
@@ -107,8 +107,10 @@ def _publication(row):
 def _metadata(row, publication_ids, scope="synthetic_i1"):
     """Validate the delivery shape, without any source-profile authoring gate."""
     fields = METADATA_FIELDS | ({"license", "author"} if scope in PUBLIC_SCOPES else set())
-    if not isinstance(row, dict) or set(row) != fields:
+    if not isinstance(row, dict) or set(row) - {"receiving_result"} != fields:
         _fail("Unit metadata shape is invalid.")
+    if "receiving_result" in row and not valid_receiving_result(row["kind"], row["receiving_result"]):
+        _fail("A receiving result must be a non-empty paragraph on a pattern.")
     if not valid_identifier(row["id"]):
         _fail("Unit identifier is invalid or exceeds the shared bound.")
     if row["kind"] not in KINDS or row["publication"] not in publication_ids:
@@ -348,7 +350,11 @@ def _verify_index(folder, manifest, bodies=None):
         if rows != [_row(u, bodies[u["id"]]) for u in units]:
             _fail("Search rows disagree with canonical content.", "unavailable")
         fts = connection.execute("SELECT id,title,text FROM search_index ORDER BY id").fetchall()
-        if fts != [(u["id"], u["title"], search_text(bodies[u['id']], u['id'], manifest['content_identity']['index_rules_version'])) for u in units]:
+        identity = manifest['content_identity']
+        expected = [(u['id'], u['title'], search_text(bodies[u['id']], u['id'],
+                     identity['index_rules_version'], entry['metadata']))
+                    for u, entry in zip(units, identity['admitted_entries'])]
+        if fts != expected:
             _fail("FTS rows disagree with canonical content.", "unavailable")
 
 

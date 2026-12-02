@@ -14,18 +14,20 @@ from .web import ASSETS, BOOK, CATALOG, MARK_IMAGE, about_library, edition_page,
 from .admission import serving_policy
 from .archives import archived_source
 from .common import AOMError, sha256_bytes
+from .constraints import valid_identifier
 from .discovery import profile_route, question_routes
 from .editorial import EDITORIAL_GUIDANCE
 from .library import Library
-from .guidance import BOOTSTRAP, ENTRY_FALLBACK, response_guidance
+from .guidance import BOOTSTRAP, ENTRY_FALLBACK, SCENARIO_ENTRY, response_guidance
 from .reading import ReadingView, external_url, material_label, unit_url
 
 DESCRIPTIONS = {
-    'get_corpus_status': 'Start here for a concrete operations question: what can a team say or do now, what evidence is missing, and who can use the result? Identify the edition, source revisions and coverage. For first use set include_guide=true to receive OM.G05 at that same snapshot; finish any startup.next_request. With no arguments the status payload is unchanged.',
+    'get_corpus_status': (SCENARIO_ENTRY + ' Identify the edition, source revisions and coverage. Set include_guide=true '
+                          'to receive OM.G05 at that snapshot; finish any startup.next_request. Omit the argument for status only.'),
     'list_publications': 'List publications available for discovery in this edition.',
     'get_table_of_contents': 'Discover compact cards, publication-wide subject and type counts and separate domain profiles. Publication contents may offer data.situation_entries for a reader to choose an observation or proposed change and open its pinned section. Supply unit for full metadata. route="OM.G04" returns diagnostic questions; a returned route ID gives conditions and optional reading requests. routes batches 1–8 unique anchored route IDs with individual outcomes, bounded to 128 KiB; split an oversized request. unit, route and routes are mutually exclusive. Keep expected_snapshot. Omitted details are not absent sources or relations; route conditions are not case findings.',
-    'search': 'Use query (not q) for English literal AND search. data.total_matches counts hits for these words and filters. Inspect first-page data.question_routes for distinguishing checks, conditional methods and work products, even beside literal hits. When offered, data.situation_entries or error.situation_entries lets the reader choose how to start from their situation. Follow the chosen read_section request. data.browse_questions or error.browse_questions offers a manual directory when available. Limits are 512 characters and 32 terms for execution, 4096 for intake. Execution-limit errors include error.details and error.recovery. Inspect data.filter_context for a legacy domain profile filter and recovery after no matches. Suggestions never rewrite or run the query. Compact is the default; use detail_level="full" for metadata. Read selected complete methods before use.',
-    'read_pattern': 'Read pattern_id at expected_snapshot. Use detail_level="compact" for canonical text with compact metadata and a metadata_request; default full preserves detailed metadata. Omit limit and offset for the full body; otherwise assemble portions using next_offset. Use read_materials for several selected complete units.',
+    'search': 'Use query (not q) for English literal AND search. data.total_matches counts hits for these words and filters. Use method_fit.when and method_fit.work_product to check the case and recipient’s need. Follow a continuation only if its condition holds. Inspect first-page data.question_routes for distinguishing checks, conditional methods and work products, even beside literal hits. When offered, data.situation_entries or error.situation_entries lets the reader choose how to start from their situation. Follow the chosen read_section request. data.browse_questions or error.browse_questions offers a manual directory when available. Limits are 512 characters and 32 terms for execution, 4096 for intake. Execution-limit errors include error.details and error.recovery. Inspect data.filter_context for a legacy domain profile filter and recovery after no matches. Suggestions never rewrite or run the query. Compact is the default; use detail_level="full" for metadata. Read selected complete methods before use.',
+    'read_pattern': 'Read a pattern by pattern_id at expected_snapshot. For a known case, model, guide or tradeoff, follow the read_section call in error.next_request. Use detail_level="compact" for canonical text with compact metadata and a metadata_request; default full preserves detailed metadata. Omit limit and offset for the full body; otherwise assemble portions using next_offset. Use read_materials for several selected complete units.',
     'read_section': 'Read publication and section at expected_snapshot; optional through selects an inclusive range within one unit. Use detail_level="compact" for canonical text with compact metadata; default full preserves detailed metadata. Omit limit and offset for all selected text; otherwise assemble portions using next_offset. A complete section is not a complete unit. Use read_materials for selected complete units.',
     'read_materials': 'Read 1–16 unique full unit IDs in one publication at expected_snapshot. detail_level defaults to compact; full adds detailed metadata without changing canonical text. max_bytes bounds application JSON (4096–131072; default 32768). Inspect each item status, assemble text portions, and follow the exact next_request until complete. Keep snapshot, units, level and budget unchanged with cursor. Read only needed units; complete delivery is not proof of reading or application.',
     'backlinks': 'Find incoming mentions and authored relations, plus outgoing authored connections. Retain their condition, receiving result and reuse or stop boundary.',
@@ -103,7 +105,7 @@ def make_mcp(library, *, public=False, contact_guidance=''):
     mode = 'Public methods library.' if public else 'Local methods library.'
     server = Server('AI Operations Manager', version=__version__, website_url=library.public_origin,
                     icons=[types.Icon(**icon(library.public_origin))],
-                    instructions='Use for operational decisions, including what to tell a recipient, whether work is complete, and what to verify before acting. ' + mode + ' ' + BOOTSTRAP
+                    instructions='Use for operational decisions, including what to tell a recipient, whether work is complete, and what to verify before acting. ' + mode + ' No installed skill is required. ' + BOOTSTRAP
                     + (' ' + contact_guidance if contact_guidance else '')
                     + '\n\n' + EDITORIAL_GUIDANCE)
     schema = json.loads((Path(__file__).resolve().parents[1] / 'schemas/application-contract.schema.json').read_text())
@@ -199,7 +201,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
     from starlette.middleware.trustedhost import TrustedHostMiddleware
     import anyio
     from .snapshot import PUBLIC_SCOPE
-    from .feedback_routes import FeedbackRoutes
+    from .feedback_routes import FeedbackRoutes, MATERIAL_LABELS
     from .hosting import PublicHosting, PublicBoundary
     if public is not None and not isinstance(public, PublicHosting):
         raise AOMError('invalid_argument', 'Unsupported public hosting configuration.')
@@ -333,17 +335,33 @@ def create_app(store, *, public=None, ready_snapshot=None):
                           for topic in card.get('topics', [])
                           if card['publication'] != 'AOM.Library' or not profile_route(topic))
 
-    def card_html(card, snapshot, *, level=2, snippet=None):
+    def method_fit_html(fit, publication, snapshot):
+        content = ('<dl class="method-fit"><dt>Use this when</dt><dd>' +
+                   escape(fit['when']).replace('\n', '<br>') + '</dd>'
+                   '<dt>What you can hand over</dt><dd>' + escape(fit['work_product']) + '</dd></dl>')
+        continuation = fit.get('continuation')
+        if continuation:
+            target = continuation['target']
+            content += ('<details><summary>When to continue to ' + escape(target) + '</summary>'
+                        '<dl class="method-fit"><dt>Continue when</dt><dd>' + escape(continuation['condition']) +
+                        '</dd><dt>What to pass to the next method</dt><dd>' + escape(continuation['result']) +
+                        '</dd><dt>When to reuse the result or stop</dt><dd>' + escape(continuation['reuse_or_stop']) +
+                        '</dd></dl>' + anchor(unit_url(target, publication, snapshot), 'Read ' + target) + '</details>')
+        return content
+
+    def card_html(card, snapshot, *, level=2, snippet=None, method_fit=None):
         uid = card['id']
         heading = anchor(unit_url(uid, card['publication'], snapshot), card['title'])
         content = ('<article class="material-card" data-unit="' + escape(uid, quote=True) +
                    '"><div class="id">' + escape(uid) + ' · ' + escape(topic_name(card['kind'])) +
                    '</div><h' + str(level) + '>' + heading + '</h' + str(level) + '>')
+        if method_fit:
+            content += method_fit_html(method_fit, card['publication'], snapshot)
         description = snippet if snippet is not None else card.get('intended_use')
         if description:
             content += '<p>' + escape(description) + '</p>'
         topics = topic_links(card, snapshot)
-        if card.get('applicability'):
+        if not method_fit and card.get('applicability'):
             content += ('<details><summary>When this material is useful</summary><p>' +
                         escape(card['applicability']).replace('\n', '<br>') + '</p>' +
                         ('<p class="meta">' + topics + '</p>' if topics else '') + '</details>')
@@ -428,6 +446,11 @@ def create_app(store, *, public=None, ready_snapshot=None):
         for route in routes:
             args = route['request']['arguments']
             question = anchor(unit_url(args['section'], args['publication'], snapshot), route['question'])
+            decision_link = ''
+            if guide := route.get('decision_guide'):
+                target = guide['request']['arguments']
+                decision_link = '<p>' + anchor(unit_url(target['section'], target['publication'], snapshot),
+                                              guide['label']) + '</p>'
             choices = []
             for choice in route['choices']:
                 target = choice['request']['arguments']
@@ -435,9 +458,13 @@ def create_app(store, *, public=None, ready_snapshot=None):
                                 choice['title'] + ' (' + choice['unit'] + ')')
                 choices.append('<li>' + escape(choice['when']) + ' ' + method + ' — ' +
                                escape(choice['work_product']) + '</li>')
+            methods = '<ul>' + ''.join(choices) + '</ul>' if choices else ''
             cards.append('<article><h3>' + question + '</h3><p>' + escape(route['check']) +
-                         '</p><ul>' + ''.join(choices) + '</ul></article>')
-        return '<section aria-label="Working questions"><h2>Working questions</h2>' + ''.join(cards) + '</section>'
+                         '</p>' + decision_link + methods + '</article>')
+        heading = 'Working questions'
+        if data['total_matches'] == 0:
+            heading = 'A working question to consider' if len(cards) == 1 else 'Working questions to consider'
+        return '<section aria-label="Working questions"><h2>' + heading + '</h2>' + ''.join(cards) + '</section>'
 
     def situation_navigation(data, snapshot):
         entries = data.get('situation_entries')
@@ -540,8 +567,9 @@ def create_app(store, *, public=None, ready_snapshot=None):
         cards = {row['id']: row for row in catalogue['data']['sections']}
         url = contents_url(publication, snapshot)
         if request.url.path == '/introduction':
-            sections = await section_index(set(cards) & {'OM.G04'}, publication, snapshot)
-            reading_urls = {sid: unit_url(sid, publication, snapshot) for sid in sections.get('OM.G04', {})}
+            sections = await section_index(set(cards) & {'OM.G04', 'OM.G05'}, publication, snapshot)
+            reading_urls = {sid: unit_url(sid, publication, snapshot)
+                            for guide_sections in sections.values() for sid in guide_sections}
             if 'OM.C02' in cards:
                 reading_urls['OM.C02'] = unit_url('OM.C02', publication, snapshot)
             content = home_introduction(url, reading_urls, show_book='OM.G04' in cards)
@@ -554,8 +582,9 @@ def create_app(store, *, public=None, ready_snapshot=None):
         facets = catalogue['data'].get('facets', {})
         content = ('<div class="hero"><div class="hero-copy"><div class="kicker">' + escape(publication) + '</div>'
                    '<h1>Operations methods <em>library</em></h1>'
-                   '<p class="lead">Find a method for the operating decision in front of you. '
-                   'Start with what you have observed or with a change someone has proposed.</p>'
+                   '<p class="lead">Unsure where to start? Describe the problem in your own words. '
+                   'Pick one occasion when work went differently than someone needed. '
+                   'You can also start with a change someone has proposed.</p>'
                    + situation_navigation(catalogue['data'], snapshot) + '</div>'
                    + (BOOK if 'OM.G04' in cards else '') + '</div>' + filter_form(facets, snapshot) +
                    '<a class="intro-card" href="/introduction"><strong>What is AI Operations Manager?</strong>'
@@ -580,7 +609,8 @@ def create_app(store, *, public=None, ready_snapshot=None):
                            'manufacturing-operations': 'Production and line-side supply.',
                            'marketplace-fulfillment': 'Seller handover through customer collection.',
                            'maintenance-field-service': 'Physical-asset maintenance, feasible visits and verified restoration.',
-                           'scheduled-walk-in-service': 'Appointments, walk-ins and joint customer-provider availability.'
+                           'scheduled-walk-in-service': 'Appointments, walk-ins and joint customer-provider availability.',
+                           'case-transaction': 'Administrative cases: evidence, authorized decisions, execution and usable results.'
                            }.get(profile['id'], cards[uid]['intended_use'])
             content += ('<article id="' + escape(profile['id'], quote=True) + '"><span class="id">' + escape(uid) +
                         '</span><h3><a aria-label="' + escape(heading + ' profile', quote=True) + '" href="' +
@@ -682,23 +712,81 @@ def create_app(store, *, public=None, ready_snapshot=None):
                    + escape(args['expected_snapshot']) + '</code>.</p>' + historical + current)
         return await page('Edition changed', content, snapshot, status=409)
 
+    def material_references(request, card, args, snapshot, shareable):
+        section, publication, through = args['section'], card['publication'], args.get('through')
+        origin = public.origin if public else site_origin(request)
+        content = '<div class="material-references">'
+        if shareable:
+            current = origin + unit_url(section, publication, through=through)
+            content += ('<details id="share-material"><summary>Share current material</summary>'
+                        '<p>Copy this link to share the current version.</p>' +
+                        anchor(current, current) + '</details>')
+        pinned = origin + unit_url(section, publication, snapshot, through=through)
+        selection = section + (' through ' + through if through else '')
+        citation = f"{card['title']} ({selection}), version {card['unit_version']}. {publication}."
+        return (content + '<details id="cite-edition"><summary>Cite this edition</summary><p>' +
+                escape(citation) + ' ' + anchor(pinned, pinned) + '</p></details></div>')
+
+    async def resolve_unit_read(args):
+        # A current link is discovery. Only its explicit, pinned counterpart
+        # may still be readable after an edition is withdrawn from discovery.
+        listing = {'limit': 100}
+        if 'expected_snapshot' in args:
+            listing['expected_snapshot'] = args['expected_snapshot']
+        while True:
+            result = await invoke('list_publications', listing)
+            if result['status'] != 'ok':
+                return result
+            snapshot = result['snapshot']
+            if 'publication' in args:
+                return await invoke('read_section', {**args, 'expected_snapshot': snapshot})
+            for publication in result['data']['publications']:
+                read = await invoke('read_section', {**args, 'publication': publication['id'],
+                                                     'expected_snapshot': snapshot})
+                if read['status'] == 'ok' or read['error']['code'] != 'not_found':
+                    return read
+            cursor = result['data']['next_cursor']
+            if cursor is None:
+                return {'tool': 'read_section', 'snapshot': snapshot, 'status': 'error',
+                        'error': {'code': 'not_found', 'message': 'Material or section not found in this edition.'}}
+            listing.update(expected_snapshot=snapshot, cursor=cursor)
+
     async def unit(request: Request):
-        args = {'publication': request.query_params.get('publication', ''),
-            'section': request.path_params['unit'], 'expected_snapshot': request.query_params.get('snapshot', '')}
-        if 'through' in request.query_params:
-            args['through'] = request.query_params['through']
-        result = await invoke('read_section', args)
-        if result['status'] == 'error' and result['error']['code'] == 'snapshot_mismatch':
-            return await stale_unit(args, result)
+        query = request.query_params
+        args = {'section': request.path_params['unit']}
+        for key, name in [('publication', 'publication'), ('snapshot', 'expected_snapshot'), ('through', 'through')]:
+            values = query.getlist(key)
+            if values:
+                if len(values) != 1 or not values[0]:
+                    return await page('Invalid material link', '<p>Supply a single nonempty value for each address parameter.</p>',
+                                      status=400)
+                args[name] = values[0]
+        if 'snapshot' in query and 'publication' in query:
+            result = await invoke('read_section', args)
+            if result['status'] == 'error' and result['error']['code'] == 'snapshot_mismatch':
+                return await stale_unit(args, result)
+            return await render_unit(request, args, result, discovery=False)
+
+        # Retry a floating link if its edition changes between lookup and rendering.
+        for _ in range(2):
+            result = await resolve_unit_read(args)
+            response = await render_unit(request, args, result, discovery=True)
+            if response.status_code != 409 or 'snapshot' in query:
+                return response
+        return await page('Edition changed', '<p>The edition changed during this request. Reopen the current material link.</p>',
+                          status=503)
+
+    async def render_unit(request, args, result, *, discovery):
         if result['status'] != 'ok': return await error(result)
         data, snapshot = result['data'], result['snapshot']
         card = data['unit']
+        args = dict(args, publication=card['publication'], expected_snapshot=snapshot)
         toc = await invoke('get_table_of_contents', {'publication': args['publication'], 'unit': card['id'], 'expected_snapshot': snapshot})
         catalogue = (await invoke('get_table_of_contents', {'publication': args['publication'], 'expected_snapshot': snapshot})
                      if toc['status'] == 'ok' else toc)
         navigation_available = catalogue['status'] == 'ok'
         if not navigation_available:
-            if catalogue['error']['code'] != 'unavailable': return await error(catalogue)
+            if discovery or catalogue['error']['code'] != 'unavailable': return await error(catalogue)
             # Discovery may be withdrawn while known material remains readable.
             # Recheck the read so full withdrawal or an edition change cannot be
             # hidden by treating an unavailable catalogue as optional navigation.
@@ -739,6 +827,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
         if 'through' in args:
             content += ' through <code>' + escape(args['through']) + '</code>'
         content += ' · Edition <code>' + escape(snapshot[:12]) + '</code></p>'
+        content += material_references(request, card, args, snapshot, navigation_available)
         if selected:
             content += '<p class="hint">' + escape(data['reading_context']['notice']) + '</p>'
         rendered, links = view.render(data['text'], page_heading=title)
@@ -753,7 +842,11 @@ def create_app(store, *, public=None, ready_snapshot=None):
             content += '<p class="meta">' + topic_links(card, snapshot) + '</p>'
         content += '<code>' + escape(card['id']) + ' v' + escape(card['unit_version']) + '</code></details>'
         if feedback.enabled:
-            content += '<p>' + anchor('/feedback', feedback.contact_label + ' about this method') + '</p>'
+            if public is not None and navigation_available:
+                contact_url = '/feedback?' + urlencode({'material': card['id']})
+                content += '<p>' + anchor(contact_url, 'Ask about this ' + MATERIAL_LABELS[card['kind']]) + '</p>'
+            else:
+                content += '<p>' + anchor('/feedback', feedback.contact_label) + '</p>'
         content += links
         content += '<details><summary>View source — exact canonical Markdown</summary><pre id="canonical-text">' + escape(data['text']) + '</pre></details>'
         content += routes + relationships(card, snapshot, cards) + sources(card, snapshot, sections)
@@ -798,19 +891,27 @@ def create_app(store, *, public=None, ready_snapshot=None):
                        ' terms. Choose a shorter query or one of the available routes below.</p>')
         else:
             count = data['total_matches']
-            content = ('<h1>Search results</h1><p>' + str(count) +
-                       (' matching material' if count == 1 else ' matching materials') +
-                       ' for these words and filters.</p>')
+            if count:
+                noun = 'material' if count == 1 else 'materials'
+                summary = f'{count} matching {noun} for these words and filters.'
+            else:
+                summary = 'No material matched all the search words and filters.'
+            content = '<h1>Search results</h1><p>' + summary + '</p>'
+        questions = search_work_questions(data, snapshot)
+        empty = not rejected and data['total_matches'] == 0
+        if empty:
+            content += questions
         content += filter_form(catalogue['data'].get('facets', {}), snapshot, query=args['query'],
                                kind=args.get('kind', ''), topic=args.get('topic', ''),
                                detail_level=args['detail_level'], limit=args['limit'])
         content += search_filter_context(data, snapshot)
-        content += search_work_questions(data, snapshot)
+        if not empty:
+            content += questions
         content += situation_navigation(data, snapshot)
         content += search_question_directory(data, snapshot)
         content += search_recovery(data, snapshot)
         for row in data.get('results', []):
-            content += card_html(row['unit'], snapshot, snippet=row['snippet'])
+            content += card_html(row['unit'], snapshot, snippet=row['snippet'], method_fit=row.get('method_fit'))
             matching = row.get('matching_section')
             if matching:
                 content += '<p>' + anchor(unit_url(matching.get('section', matching.get('id', '')), row['citation']['publication'], snapshot), 'Read the matching section') + '</p>'
@@ -890,10 +991,12 @@ def create_app(store, *, public=None, ready_snapshot=None):
             <p><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Claude’s guide to custom connectors</a></p>
         """ if public else ''
         snapshot = result['snapshot']
-        guide = await invoke('get_table_of_contents', {'publication': 'AOM.Library', 'unit': 'OM.G05',
-                                                       'expected_snapshot': snapshot})
+        catalogue = await invoke('get_table_of_contents', {'publication': 'AOM.Library', 'expected_snapshot': snapshot})
+        available = {card['id'] for card in catalogue['data']['sections']} if catalogue['status'] == 'ok' else set()
         guide_link = (anchor(unit_url('OM.G05', 'AOM.Library', snapshot), 'Read the usage guide')
-                      if guide['status'] == 'ok' else '')
+                      if 'OM.G05' in available else '')
+        example_link = (anchor(unit_url('OM.C02', 'AOM.Library', snapshot), 'See the worked example')
+                        if 'OM.C02' in available else '')
         return await page('Connect to AI Operations Manager',
             '<section class="connect"><nav class="breadcrumb" aria-label="Connection location"><a href="/">Library</a> / Connect MCP</nav>'
             '<div class="kicker">Model Context Protocol</div><h1>Connect your MCP client</h1>'
@@ -907,15 +1010,24 @@ def create_app(store, *, public=None, ready_snapshot=None):
             'Do not send client records, personal data or secrets.</p>'
             '<details><summary>Explicit MCP endpoint</summary><pre>' + escape(origin) + '/mcp</pre></details>'
             '<nav class="aux-links" aria-label="Client instructions">' + guide_link +
-            '<a href="#codex">Connect from Codex</a>' + ('<a href="#claude">Connect from claude.ai</a>' if public else '') + '</nav>'
+            '<a href="#codex">Connect from Codex</a>' + ('<a href="#claude">Connect from claude.ai</a>' if public else '') +
+            '<a href="#first-question">Try a working question</a></nav>'
             '<h2 id="codex">Connect from Codex</h2>'
             '<p>Paste this prompt into the Codex chat where you want to use the library.</p>'
             '<pre>' + escape(codex_prompt) + '</pre>' + claude_guide +
-            '<h2>Use the library</h2>'
+            '<h2 id="first-question">Try a working question</h2>'
+            '<p>Once connected, paste this question into your assistant. No skill installation is required.</p>'
+            '<pre id="question-text" tabindex="-1">Use AI Operations Manager. Our report shows the average completion time '
+            'for closed requests. A customer wants to know when their open request will be ready. '
+            'What can I tell them now, and what should I check first?</pre>'
+            '<div class="actions"><button class="button secondary" id="copy-question" type="button" hidden>Copy question</button>' +
+            example_link + '</div><div id="question-copy-status" class="copy-status" role="status"></div>'
             '<p>Test the connection by asking your client to call <code>get_corpus_status</code> '
             'and <code>list_publications</code>, then read a complete method. '
             'Use each method with the evidence and applicability conditions stated in its text.</p>'
-            '<p>No skill installation is required. Ask your assistant: Use AI Operations Manager, read its usage guide, then help with my task.</p>'
+            '<p>No skill installation is required. You can start by telling your assistant about one incident. '
+            'For example, “Use AI Operations Manager. Yesterday a customer told us their order was late. '
+            'That was the first our shift lead heard of it.”</p>'
             '<p>For first use call <code>get_corpus_status</code> with <code>include_guide: true</code>. '
             'Read <code>OM.G05</code> in <code>data.startup</code> and follow any <code>next_request</code> '
             'until the guide is complete. It uses the same snapshot as status. If a local subset lacks it, report that limit. '
@@ -931,13 +1043,15 @@ def create_app(store, *, public=None, ready_snapshot=None):
             'It covers diagnosis, service visits, parts and access, and evidence of restored function. '
             'For appointments, walk-ins and joint customer-provider availability, read Scheduled and Walk-in Service Operations '
             '(<code>OM.G13</code>). It distinguishes a booking, arrival, readiness and completed service. '
+            'For administrative requests, access, expense claims and account corrections, read Case and Transaction Operations '
+            '(<code>OM.G14</code>). It follows evidence, authority, execution and the recipient\'s usable result. '
             'Choose the profile by the result and decision rather than the organization\'s industry. '
             'If a local edition lacks the applicable profile, use the available general route.</p>'
             '<p>Optional English client skill: <a href="https://github.com/ansea09/ai-operations-manager/blob/main/skills/operations-manager/SKILL.md">Operations Manager</a>. '
             'The optional skill points to the same server guide. Server updates do not replace installed skill files; refresh the client connection if tool descriptions are cached. '
             'For operating-question routes, read the <a href="https://github.com/ansea09/ai-operations-manager/blob/main/corpus/en/overview/compose-patterns-through-receiving-results.md">published G04 guide</a>; a local subset may not include it.</p>'
             '<h2 id="fpf-tools">Using FPF Tools alongside AOM</h2>'
-            '<p>AI Operations Manager works on its own. If you regularly need your assistant to compare '
+            '<p>AI Operations Manager works on its own. To help you put an operating problem into words, compare '
             'a method with its source or apply a method from another discipline, you can '
             '<a href="https://fpf.tools/connect">connect FPF Tools</a> to the same assistant. '
             'If both are already available in this chat, your assistant can use them together. '
@@ -961,7 +1075,16 @@ def create_app(store, *, public=None, ready_snapshot=None):
         return await page('Request privacy', privacy_text, snapshot=None)
 
     async def contact(request):
-        return await page('Contact and feedback', feedback.page(anchor), snapshot=None, search_form='', section='feedback')
+        material = None
+        ids = request.query_params.getlist('material')
+        if feedback.enabled and public is not None and len(ids) == 1 and valid_identifier(ids[0]):
+            result = await invoke('search', {'query': ids[0], 'limit': 1})
+            if result['status'] == 'ok':
+                rows = result['data']['results']
+                if rows and rows[0]['id'] == ids[0]:
+                    material = rows[0]['unit']
+        return await page('Contact and feedback', feedback.page(anchor, material), snapshot=None,
+                          search_form='', section='feedback')
 
     async def about(request):
         return await page('About, provenance & feedback', about_library(feedback.contact_label if feedback.enabled else ''), snapshot=None, search_form='')

@@ -2,7 +2,7 @@
 id: OM.P07
 kind: pattern
 title: Admit an Expedite and Account for Displacement
-version: 0.2.0
+version: 0.2.1
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -14,6 +14,7 @@ topics:
   - commitments-forecasting
   - service-portfolio
 intended_use: Resolve an urgent work claim under the applicable rule while accounting for actual capability, displaced work, recovery and affected commitments.
+receiving_result: "An urgency decision tells the responder what can proceed or must wait. The person responsible for any displaced promise can see what needs recovery or renegotiation."
 applicability:
   - Further delay can change a named consequence and a faster response competes with current work.
   - Repeated urgent claims or conflicting priority rules make the effective resource choice unclear.

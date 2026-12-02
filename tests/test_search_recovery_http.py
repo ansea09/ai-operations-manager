@@ -174,7 +174,7 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_domain_profiles_are_reachable_from_startup_and_profile_filters(self):
         profiles = {"manufacturing-operations": "OM.G10", "marketplace-fulfillment": "OM.G11",
-                    "maintenance-field-service": "OM.G12", "scheduled-walk-in-service": "OM.G13"}
+                    "maintenance-field-service": "OM.G12", "scheduled-walk-in-service": "OM.G13", "case-transaction": "OM.G14"}
         async with self.session() as client:
             status = await client.call_tool('get_corpus_status', {})
             tools = await client.list_tools()
@@ -197,7 +197,8 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(self.snapshot, request['arguments']['expected_snapshot'])
                     read = await client.call_tool(request['tool'], request['arguments'])
                     filename = {'OM.G12': 'maintenance-field-service-operations.md',
-                                'OM.G13': 'scheduled-walk-in-service-operations.md'}.get(uid, topic + '.md')
+                                'OM.G13': 'scheduled-walk-in-service-operations.md',
+                                'OM.G14': 'case-transaction-operations.md'}.get(uid, topic + '.md')
                     source = ROOT / 'corpus/en/overview' / filename
                     self.assertEqual(source.read_text(), read.structuredContent['data']['text'])
         async with self.web() as web:
@@ -211,6 +212,7 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
             connect = await web.get('/connect')
             self.assertIn('OM.G12', connect.text)
             self.assertIn('OM.G13', connect.text)
+            self.assertIn('OM.G14', connect.text)
             self.assertIn('Choose the profile by the result and decision', connect.text)
 
     async def test_maintenance_empty_search_keeps_its_query_and_exposes_the_full_profile(self):
@@ -280,6 +282,45 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                 self.assertFalse(read.isError)
                 self.assertEqual(self.snapshot, read.structuredContent['snapshot'])
                 self.assertTrue(read.structuredContent['data']['complete'])
+
+    async def test_mcp_search_shows_pattern_fit_and_conditional_continuations(self):
+        schema = json.loads((ROOT / 'schemas/application-contract.schema.json').read_text())
+        selection = json.loads((ROOT / 'selections/public.json').read_text())
+        materials = {u['metadata']['id']: u['metadata'] for u in selection['units']}
+        async with self.session() as client:
+            async def search(query, **arguments):
+                response = await client.call_tool('search', {
+                    'query': query, 'expected_snapshot': self.snapshot, **arguments})
+                self.assertFalse(response.isError)
+                value = response.structuredContent
+                self.assertEqual(value, json.loads(response.content[0].text))
+                self.assertEqual([], validate(value, schema['$defs']['response'], schema))
+                return value['data']
+
+            for source in (m for m in materials.values() if m['kind'] == 'pattern'):
+                uid = source['id']
+                with self.subTest(unit=uid):
+                    row, = (await search(uid))['results']
+                    expected = {'when': source['applicability'], 'work_product': source['receiving_result']}
+                    onward = [r for r in source['relations'] if r['relation_type'] == 'continues_with']
+                    if (len(onward) == 1 and onward[0]['target'] in materials and
+                            materials[onward[0]['target']]['publication'] == source['publication']):
+                        expected['continuation'] = {key: onward[0][key] for key in
+                                                    ('target', 'condition', 'result', 'reuse_or_stop')}
+                    self.assertEqual(expected, row['method_fit'])
+
+            handoffs = (await search('QA result handoff', limit=3))['results']
+            compact = next(row for row in handoffs if row['id'] == 'OM.P12')
+            self.assertEqual('OM.P11', compact['method_fit']['continuation']['target'])
+            full, = (await search('OM.P12', detail_level='full'))['results']
+            self.assertEqual(compact['method_fit'], full['method_fit'])
+            guide, = (await search('OM.G04'))['results']
+            self.assertNotIn('method_fit', guide)
+
+            first_two = (await search('work', kind='pattern', limit=2))['results']
+            first = await search('work', kind='pattern', limit=1)
+            second = await search('work', kind='pattern', limit=1, cursor=first['next_cursor'])
+            self.assertEqual(first_two, first['results'] + second['results'])
 
     async def test_mcp_exposes_bounds_and_typed_recovery_guidance(self):
         async with self.session() as client:

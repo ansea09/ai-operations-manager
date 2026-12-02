@@ -140,7 +140,7 @@ class SearchGuidanceHelperTests(unittest.TestCase):
         self.assertIn("status", entries["completion-evidence"]["boundary"])
         self.assertIn("completed child tasks alone do not establish", entries["completion-evidence"]["boundary"])
         self.assertIn("not an acceptance event", entries["completion-evidence"]["boundary"])
-        self.assertLessEqual(len(entries), 10)
+        self.assertLessEqual(len(entries), 11)
         self.assertTrue(all(len(entry["queries"]) <= 2 for entry in entries.values()))
 
     def test_scheduled_service_entry_uses_complete_phrases_and_available_sources(self):

@@ -2,7 +2,7 @@
 id: OM.P17
 kind: pattern
 title: Establish and Verify Practice Adoption
-version: 0.2.6
+version: 0.2.7
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -14,6 +14,7 @@ topics:
   - practice-capability
   - handoffs-acceptance
 intended_use: Determine what a stated practitioner population actually selects, uses or retains under named conditions and prepare justified support or revision when requested.
+receiving_result: "An adoption account shows the person reviewing the practice who used or retained it, in which cases and period, and what evidence or support is still needed."
 applicability:
   - A procedure, training session or rollout is being treated as evidence that a working practice is in use.
   - A receiving team needs support, continuation or a narrower practice claim after handover, changed conditions or a failed eligible case.

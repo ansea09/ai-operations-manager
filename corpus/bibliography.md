@@ -2,7 +2,7 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.14.0
+version: 0.15.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -232,6 +232,8 @@ G12 uses the complete nine-file local dossier for six additional decisions: work
 
 G11 extends its network application using the complete nine-file dossier: work composition and accepted versus prospective demand (Bookshelf pp. 169–186 and 299–304); joint readiness and dependence (24–25, 87–110 and 219–220); replenishment position and usable lead time (86–116); batch transfer and pre-admission waiting (124–140, 193–203 and 246–250); execution, changed conditions and model discrepancies (150–168 and 208–214); qualified capacity lead time (253–264 and 311–316); and the stock/cash transition (222–227 and 340–342). The distinction between physical event time and recording time follows the measurement discussion (35–40). G11 supplies its own examples and conditions, without importing the dossier's illustrative numerical gains or disputed formula renderings.
 
+G14 uses the complete nine-file dossier for re-entry and original waiting (Bookshelf pp. 187–200), eligible resources and operating conditions (208–214), excess control points (239–242), delivery and communication work (261–269), and incomplete packages and receiving acceptance (275–281). These are administrative adaptations. A return iteration is not automatically new demand; a shorter admitted queue is not necessarily a shorter recipient wait. The constructed load and cutoff examples do not reproduce source-company data or prescribe universal queueing parameters.
+
 <a id="OM.G08:Warehouse-Distribution-Science-2019"></a>
 ### Warehouse & Distribution Science
 
@@ -315,10 +317,11 @@ P11/P12 retain their separately pinned OPS.15.1 edition at `6888fbeafda36109c237
 <a id="OM.G08:AOM-FPF-METHOD-ROUTES-2026-12-01"></a>
 ### Editions and links for optional FPF methods
 
-The [AOM usage guide](en/overview/using-ai-operations-manager.md#OM.G05:when-to-use-fpf-tools) routes four questions to publications by Anatoly Levenchuk in the FPF Library. The questions, examples and recommendations in that guide are AOM adaptations. The source passages listed below were consulted for these routes at FPF snapshot `20261126T210836Z-2911a9cddef818df`, source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`. The original FPF texts carry [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Source licensing notice](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/LICENSING.md).
+The [AOM usage guide](en/overview/using-ai-operations-manager.md#OM.G05:when-to-use-fpf-tools) connects these questions to publications by Anatoly Levenchuk in the FPF Library. The questions, examples and recommendations in the AOM guides are adaptations. The source passages listed below were consulted for these routes at FPF snapshot `20261126T210836Z-2911a9cddef818df`, source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`. The original FPF texts carry [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Source licensing notice](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/LICENSING.md).
 
 | Question | Edition consulted for the G05 route | Current FPF method |
 | --- | --- | --- |
+| How can we describe the operating problem before choosing a remedy? | The [problem-shaping selector](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L833-L841) and [C.22.2 ProblemCard](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L66845-L67550) informed the G04 episode and the G05 instructions. Both passages were consulted on 2 December 2026. | [C.22.2 in FPF Tools](https://fpf.tools/C.22.2) |
 | What does the source require for a counted unit? | [Pinned OPS.3 passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L1198-L1383) and [OPS.Reference §4](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L396-L402) pair the identity rule for one unit with its receiving use (who uses the count for which decision). G02 applies this distinction to a Jira Version record. Using it to represent release coordination depends on the team adopting that convention. | [OPS.3 in FPF Tools](https://fpf.tools/OPS.3) |
 | What correspondence can two sources support for this use? | [Pinned SIE.4 passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Engineering%20DPF%20Suite/SEMANTIC-INTEGRATION-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L848-L995) | [SIE.4 in FPF Tools](https://fpf.tools/SIE.4) |
 | How does the use of capacity relate to its cost? | [Pinned MA.2 passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/MANAGEMENT-ACCOUNTING-PRINCIPLES-FRAMEWORK.md?plain=1#L483-L598) | [MA.2 in FPF Tools](https://fpf.tools/MA.2) |
@@ -612,6 +615,8 @@ G12 reuses the dossier to distinguish provider, performer and payer; maintained 
 
 G11 uses the complete E10 dossier to separate third-party performance from an effective transfer of obligation, proposed from effective changes, paid availability from discrete performance, and fulfillment from remaining goods or money duties. A parcel handoff, a notice or a system status has the effect established by the actual arrangement. The profile does not infer jurisdiction-specific rights or a universal requirement for a new signature.
 
+G14 uses the complete E10 dossier to distinguish an owed decision from its execution, third-party performance from transfer of duty, effective changes from proposals, and monetary settlement from recorded closure. The dossier itself has a retained whole-text reading record; this profile does not claim a new whole reading of the underlying textbook or provide current jurisdiction-specific legal advice.
+
 <a id="OM.G08:PHILLIPS-PRICING-2021"></a>
 ### Pricing and Revenue Optimization
 
@@ -662,3 +667,38 @@ G11 uses the stated economic-choice contribution and a fresh complete reading of
 Anatoly Levenchuk, *Operations Management Principles Framework*, source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`, read through MCP FPF Tools at snapshot `20261126T210836Z-2911a9cddef818df`. The complete OPS.10, OPS.12 and OPS.14 methods support qualified provision at the required time, the work and protected conditions of affected participants, and feasible whole alternatives with changed payments, displacement and dated funding. G11 supplies the marketplace applications and constructed cases. The methods do not determine the terms of an actual buyer, seller, carrier or partner agreement.
 
 [OPS.10](https://fpf.tools/OPS.10) · [OPS.12, retained passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4183-L4412) · [OPS.14, retained passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4642-L4862) · [Pinned source edition](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+<a id="OM.G08:FPF-CASE-COMMITMENTS-9d38fbf"></a>
+### Commitments, permissions, communication and case completion
+
+Anatoly Levenchuk, FPF Library, source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`, MCP snapshot `20261126T210836Z-2911a9cddef818df`, CC BY 4.0. Complete methods read through MCP FPF Tools for G14: [A.2.8](https://fpf.tools/A.2.8), [A.2.8.PER](https://fpf.tools/A.2.8.PER), [A.2.9](https://fpf.tools/A.2.9), [OPS.11.1](https://fpf.tools/OPS.11.1) and [OPS.13](https://fpf.tools/OPS.13).
+
+G14 adapts distinctions among a duty, permission, usable authority, performed work, a communicative act, its institutional effect and the recipient's result. Current standing rules can suffice; no universal extra approval, acknowledgment or contract form is added. OPS supplies receiving acceptance and commitments supported by eligible resources and time. The administrative examples are authored constructions using their supplied terms, not statements about the legal effect of an actual organization's records.
+
+<a id="OM.G08:HUERTA-DE-SOTO-AUSTRIAN-I-2024"></a>
+### Lectures in Austrian Economics — Volume I
+
+Jesús Huerta de Soto, *Lectures in Austrian Economics, Volume I: Human Action, Competition Theory, Entrepreneurship, and Price Theory*. Palgrave Macmillan / Springer Nature Switzerland AG, corrected publication 2024. Print ISBN 978-3-031-63885-5; eBook ISBN 978-3-031-63886-2. [Publisher DOI](https://doi.org/10.1007/978-3-031-63886-2).
+
+G14 uses a purpose-bound dossier and selected original passages: one-based physical PDF pages 27–40, 54–59, 64–70, 84–97, 103–111 and 236–239. These support authored adaptations distinguishing the desired result from its means, available local knowledge from a shared label, alternative uses of scarce resources, and a choice under uncertainty from its later outcome. The whole-book contents were mapped; this is not a complete substantive reading. The book's categorical objections to statistics and Bayesian inference, broader political claims and philosophical claims about empirical verification are not adopted. AOM retains qualified measurement and forecasting. No source-book text or dossier is distributed here.
+
+<a id="OM.G08:HUERTA-DE-SOTO-AUSTRIAN-II-2024"></a>
+### Lectures in Austrian Economics — Volume II
+
+Jesús Huerta de Soto, *Lectures in Austrian Economics, Volume II: Monetary Policy, Capital Theory, Business Cycles and Interventionism*. Palgrave Macmillan / Springer Nature Switzerland AG, 2024. Print ISBN 978-3-031-75098-4; eBook ISBN 978-3-031-75099-1. [Publisher DOI](https://doi.org/10.1007/978-3-031-75099-1).
+
+G14 uses a purpose-bound dossier and selected original passages: one-based physical PDF pages 50–69, 119–126, 155–164 and 170. The administrative adaptation distinguishes custody, permission, entitlement, usable funds, identity or authorized equivalence, and provision through the stages of a service. The whole-book contents were mapped; no cover-to-cover substantive reading is claimed. Banking-law conclusions, invalidity or criminality claims, universal reserve prescriptions and macroeconomic recommendations are not transferred to AOM. The actual governing arrangement determines the effect of a case transaction. No source-book text or dossier is distributed here.
+
+<a id="OM.G08:ILYAKHOV-YASNO-PONYATNO-2021"></a>
+### Ясно, понятно — recipient context and useful communication
+
+Maxim Ilyakhov, *Ясно, понятно. Как доносить мысли и убеждать людей с помощью слов* (*Clear and Understandable*), Alpina Publisher, 2021, expanded electronic edition. G14 uses selected complete textual sections at physical PDF pages 57–61, 117–123 and 450–453 in the supplied 456-page edition. These concern the reader's purpose, useful action and the limits of apparent clarity. Figure-only content was not independently reviewed for this contribution.
+
+The authored case application supplies sufficient context for the actual recipient, preserves conditions and unknowns, and checks whether a message supports a useful receiving action. Clarity does not establish truth, consent, authority or execution. Neither a ban on legitimate notifications nor universal claims about readers' psychology are inferred. The book and its illustrations are not included in this package.
+
+<a id="OM.G08:ILYAKHOV-TEKST-PO-POLOCHKAM-2022"></a>
+### Текст по полочкам — actionable correspondence
+
+Maxim Ilyakhov, *Текст по полочкам. Краткое пособие по деловой переписке*, electronic edition, 2022. G14 uses selected complete textual sections at physical PDF pages 13–16, 42–46 and 128–130 in the supplied 155-page edition. These concern separately actionable requests, context for the reader and a task's result, timing, inputs and receiving use.
+
+The case application retains identity across correspondence, makes independent actions discernible and prepares a practical next step. It does not impose a separate case per message, mandatory acknowledgment, a universal right to decline or authority created by wording. Examples are newly authored; the original book and figures are not reproduced.

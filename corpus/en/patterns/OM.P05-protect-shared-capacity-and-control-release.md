@@ -2,7 +2,7 @@
 id: OM.P05
 kind: pattern
 title: Protect Shared Capacity and Control Release
-version: 0.2.10
+version: 0.2.11
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -14,6 +14,7 @@ topics:
   - flow-capacity
   - service-portfolio
 intended_use: Construct a feasible use of shared capacity and an explicit release rule while retaining returns, protected service and affected commitments.
+receiving_result: "A schedule and release rule show the queue or resource owner what fits. If the work cannot fit or feasibility is unresolved, the owner gets the limiting bound or the next check."
 applicability:
   - Several works or services claim the same capability or resource window.
   - A new start, return, batch policy or WIP change could alter what can be completed.

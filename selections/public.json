@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "9b51be2161b354589aecafdd4fed0dab2b37352dc694be04839affc7f94ac945"
+      "sha256": "a6436582fd6945e5e70aa073374b2fb414159cc988d7149222e5d1806b71adbd"
     }
   ],
   "publications": [
@@ -35,14 +35,14 @@
       "id": "AOM.Library",
       "language": "en",
       "title": "AI Operations Manager",
-      "version": "0.23.0"
+      "version": "0.24.0"
     }
   ],
   "scope": "authored_public_library_v1",
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-marketplace-service-terms"
+      "revision": "aom-case-transaction-profile"
     }
   ],
   "unavailable_entries": [
@@ -383,9 +383,9 @@
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
     },
     {
-      "expected_body_sha256": "e0db510710ffb86daf401af186b2f9f23275ec0519b0eff57303cf127b9bb3ca",
+      "expected_body_sha256": "47c26c2aefa2e4bb2b954961cd96254935ad4d3440e460d68de78be0113ad1c5",
       "metadata": {
-        "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.\nA reader describes a delivery delay, displaced commitment or repeat contact and needs to distinguish possible explanations.\nA reader needs English software search entry points for a work request, build failure or QA handoff.",
+        "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.\nSomeone needs to describe a problem before choosing a remedy or deciding what to investigate.\nA reader describes a delivery delay, displaced commitment or repeat contact and needs to distinguish possible explanations.\nA reader needs English software search entry points for a work request, build failure or QA handoff.",
         "author": "Anna Lubenchenko",
         "distribution": "public",
         "editorial_status": "published",
@@ -408,6 +408,7 @@
           }
         ],
         "source_refs": [
+          "source:AOM-FPF-METHOD-ROUTES-2026-12-01",
           "source:FPF-OPERATING-DIAGNOSIS-9d38fbf",
           "source:DECISION-QUALITY-FRAME",
           "source:HERNAN-ROBINS-WHAT-IF",
@@ -424,13 +425,13 @@
           "practice-capability",
           "service-portfolio"
         ],
-        "unit_version": "0.9.1",
+        "unit_version": "0.11.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
     },
     {
-      "expected_body_sha256": "2dba15e79c593785aeb3418c2253dd3c464945c45e0849e20e24d062172078aa",
+      "expected_body_sha256": "86333c664525e452b003caa61a497d4c560ad6ee5d2fffec6a1fe207a112662c",
       "metadata": {
         "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
         "author": "Anna Lubenchenko",
@@ -443,6 +444,11 @@
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
         "relations": [
+          {
+            "note": "Routes administrative cases through evidence, authority, execution, communication and the recipient's usable result.",
+            "relation_type": "explains",
+            "target": "OM.G14"
+          },
           {
             "note": "Points a plant planning or production decision to its manufacturing profile.",
             "relation_type": "explains",
@@ -482,7 +488,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.14.1",
+        "unit_version": "0.16.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/using-ai-operations-manager.md"
@@ -578,7 +584,7 @@
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "9b51be2161b354589aecafdd4fed0dab2b37352dc694be04839affc7f94ac945",
+      "expected_body_sha256": "a6436582fd6945e5e70aa073374b2fb414159cc988d7149222e5d1806b71adbd",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -609,7 +615,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.14.0",
+        "unit_version": "0.15.0",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"
@@ -1019,6 +1025,94 @@
       "path": "corpus/en/overview/scheduled-walk-in-service-operations.md"
     },
     {
+      "expected_body_sha256": "47beeb284b84bdeea36c858876c9b7438238e0eae5f16b563cbf064c995206ce",
+      "metadata": {
+        "applicability": "Access requests, expense reimbursements, customer-record corrections, claims or similar cases require decisions and changes to administrative or account state.\nA queue or closed ticket leaves unclear what was decided, what actually changed, what the recipient can use or who must continue the work.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "published",
+        "id": "OM.G14",
+        "intended_use": "Follow an administrative case from the recipient's request through sufficient evidence, an authorized decision, executed effects and a usable result, while managing returns, shared capacity, communication and outstanding obligations.",
+        "kind": "guide",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Establish the change or decision the requester needs, its recipient, constraints and evidence of a usable result.",
+            "relation_type": "explains",
+            "target": "OM.P13"
+          },
+          {
+            "note": "Choose the next useful operation and prepare its inputs, performer, work product and receiving use.",
+            "relation_type": "explains",
+            "target": "OM.P14"
+          },
+          {
+            "note": "Separate recorded status, evidence, authorized decision, executed effect and remaining unknowns.",
+            "relation_type": "explains",
+            "target": "OM.P02"
+          },
+          {
+            "note": "Prepare and admit the next useful case operation without hiding received demand or requiring all final inputs before investigation.",
+            "relation_type": "explains",
+            "target": "OM.P04"
+          },
+          {
+            "note": "Fit clarification, review, execution and communication into eligible resource windows and preserve existing commitments.",
+            "relation_type": "explains",
+            "target": "OM.P05"
+          },
+          {
+            "note": "Reconcile the promised decision or completed transaction with actual terms, remaining work and feasible timing.",
+            "relation_type": "explains",
+            "target": "OM.P06"
+          },
+          {
+            "note": "Compare authorized, feasible continuations with recipient effort, displaced work and dated financial consequences.",
+            "relation_type": "explains",
+            "target": "OM.P09"
+          },
+          {
+            "note": "Recover work done through correspondence, exception handling, reconciliation and support outside the visible queue.",
+            "relation_type": "explains",
+            "target": "OM.P11"
+          },
+          {
+            "note": "Make the receiving operation and any remaining responsibility visible across internal and external handoffs.",
+            "relation_type": "explains",
+            "target": "OM.P12"
+          },
+          {
+            "note": "Follow the result into the recipient's actual use where closure evidence leaves that question open.",
+            "relation_type": "explains",
+            "target": "OM.P16"
+          },
+          {
+            "note": "Interpret aging, returns and closure signals using their event populations and an actionable response window.",
+            "relation_type": "explains",
+            "target": "OM.P18"
+          }
+        ],
+        "source_refs": [
+          "source:Operations-Science-Applied-2026",
+          "source:FPF-CASE-COMMITMENTS-9d38fbf",
+          "source:GROMOV-TOLOLAEVA-OBLIGATIONS-2025",
+          "source:HUERTA-DE-SOTO-AUSTRIAN-I-2024",
+          "source:HUERTA-DE-SOTO-AUSTRIAN-II-2024",
+          "source:ILYAKHOV-YASNO-PONYATNO-2021",
+          "source:ILYAKHOV-TEKST-PO-POLOCHKAM-2022"
+        ],
+        "title": "Case and Transaction Operations",
+        "topics": [
+          "case-transaction"
+        ],
+        "unit_version": "0.1.0",
+        "validation_refs": []
+      },
+      "path": "corpus/en/overview/case-transaction-operations.md"
+    },
+    {
       "expected_body_sha256": "d55d2c9d956796eab6bfd43022ba27d4161a6cb2c1fee8ff676f608a739bc9ea",
       "metadata": {
         "applicability": "A delivery is late or a queue is growing, and changing capacity, preparation, release or acceptance would have different consequences.\nA local change appears to shorten waiting, and the recipient needs to know where the elapsed time went.",
@@ -1418,7 +1512,7 @@
       "path": "corpus/en/models/OM.M13-targets-distort-work-and-reporting.md"
     },
     {
-      "expected_body_sha256": "403239f824fbe0c3d2f96542e9ed4ed8754fd961c9ed9f3cdd4ce6e100ca00c8",
+      "expected_body_sha256": "d8cec4fb9473edbd6243d2a69529b403ecaffcc401973d1eb599673bf92c6fbd",
       "metadata": {
         "applicability": "An operating decision depends on records whose meaning, coverage, timing or applicability is uncertain.\nTwo measurements disagree, or an apparently improved metric may reflect changed counting rather than changed service.",
         "author": "Anna Lubenchenko",
@@ -1430,6 +1524,7 @@
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
+        "receiving_result": "An evidence note shows the decision maker what the records establish for this question, what can only be bounded and which missing observation could change the answer.",
         "relations": [
           {
             "note": "Distinguish changed service from changed records, boundaries and selected populations.",
@@ -1469,13 +1564,13 @@
           "flow-capacity",
           "commitments-forecasting"
         ],
-        "unit_version": "0.1.5",
+        "unit_version": "0.1.6",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P02-qualify-the-evidence.md"
     },
     {
-      "expected_body_sha256": "b292d0f3ec79736412e723e874828d235778d66114593c1db7ff8dadf0e0b12c",
+      "expected_body_sha256": "4f4cd8af9b4a15b6f1794971ce7f497b42a7c0373513668d14febec2d3e7b65e",
       "metadata": {
         "applicability": "A required result is delayed, unavailable or restricted and the explanation changes the operating response.\nA sufficient resource or dependency bound may settle the question without a new experiment.",
         "author": "Anna Lubenchenko",
@@ -1487,6 +1582,7 @@
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
+        "receiving_result": "A diagnosis gives the decision maker a supported explanation or capacity bound, the response it warrants, or the observation still needed to distinguish competing causes.",
         "relations": [
           {
             "note": "Comparing ready work with qualified windows and receipt separates a capacity shortfall from input or posting delays.",
@@ -1527,13 +1623,13 @@
         "topics": [
           "flow-capacity"
         ],
-        "unit_version": "0.2.0",
+        "unit_version": "0.2.1",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P03-discriminate-the-operating-constraint.md"
     },
     {
-      "expected_body_sha256": "57202b1431b2ca6d62ffb85da3204bb17c004a81497861e8d6ebd5a08753c624",
+      "expected_body_sha256": "bd8a4b0dc6c0b17a468c981362332c57ebb289eb311b676e31ea37c813a3cc5e",
       "metadata": {
         "applicability": "A grounded request and suitable method need an operational readiness or start decision.\nPreparation, slicing or an inquiry could make the next result usable sooner without removing required outcome or protection conditions.",
         "author": "Anna Lubenchenko",
@@ -1545,6 +1641,7 @@
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
+        "receiving_result": "A start decision or proposal tells the team which operation can begin, under what conditions, and what input, permission or usable window is still missing if it must wait.",
         "relations": [
           {
             "condition": "Admission depends on a material unresolved purpose or intended-result question.",
@@ -1589,13 +1686,13 @@
           "work-requests",
           "flow-capacity"
         ],
-        "unit_version": "0.1.5",
+        "unit_version": "0.1.6",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P04-prepare-and-admit-work-proportionately.md"
     },
     {
-      "expected_body_sha256": "d711fed06d91e091fbeb753eecdcbfef9c6273bd234cb6adfb4e11fab9d2eb12",
+      "expected_body_sha256": "42f00fa81dc55d1231dc632d758e2752713ff22b1482eee17d3c70a2e77cc884",
       "metadata": {
         "applicability": "Several works or services claim the same capability or resource window.\nA new start, return, batch policy or WIP change could alter what can be completed.",
         "author": "Anna Lubenchenko",
@@ -1607,6 +1704,7 @@
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
+        "receiving_result": "A schedule and release rule show the queue or resource owner what fits. If the work cannot fit or feasibility is unresolved, the owner gets the limiting bound or the next check.",
         "relations": [
           {
             "condition": "Checked local arrangements conflict across cases, services or consequential future horizons.",
@@ -1656,13 +1754,13 @@
           "flow-capacity",
           "service-portfolio"
         ],
-        "unit_version": "0.2.10",
+        "unit_version": "0.2.11",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P05-protect-shared-capacity-and-control-release.md"
     },
     {
-      "expected_body_sha256": "c3a1477718b9935b1401e0de59fe57454e5ce056f5be3155f0435b3cebee1d33",
+      "expected_body_sha256": "9e1011b4b84f58786092bd3ac0681c31b8e543fafacd7e24d79994c94bb5adf7",
       "metadata": {
         "applicability": "A proposed date or scope needs support from remaining work, calendars and a suitable history or scenario.\nAn existing promise is at risk because its scope, dependencies, available resources or forecasting basis changed.",
         "author": "Anna Lubenchenko",
@@ -1674,6 +1772,7 @@
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
+        "receiving_result": "A scoped forecast, bounded scenario or specific evidence gap helps the person responsible for the promise decide what can be offered under the current terms.",
         "relations": [
           {
             "condition": "The forecast or bounded scenario depends on an unresolved feasible resource sequence or impossibility bound.",
@@ -1711,13 +1810,13 @@
           "commitments-forecasting",
           "flow-capacity"
         ],
-        "unit_version": "0.2.7",
+        "unit_version": "0.2.8",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P06-reconcile-scope-forecast-and-promise.md"
     },
     {
-      "expected_body_sha256": "bad640949e0ac6730bb46ec1bc92311cdb5e324ad19a5904d234568091ba529f",
+      "expected_body_sha256": "d8d30d167da52c38977b2d3f54a5f569b58ca8b5fe491bf022fff744c7dc6188",
       "metadata": {
         "applicability": "Further delay can change a named consequence and a faster response competes with current work.\nRepeated urgent claims or conflicting priority rules make the effective resource choice unclear.",
         "author": "Anna Lubenchenko",
@@ -1729,6 +1828,7 @@
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
+        "receiving_result": "An urgency decision tells the responder what can proceed or must wait. The person responsible for any displaced promise can see what needs recovery or renegotiation.",
         "relations": [
           {
             "note": "Tracing the prior slot and feasible recovery shows whether the urgent request displaced an existing commitment.",
@@ -1770,13 +1870,13 @@
           "commitments-forecasting",
           "service-portfolio"
         ],
-        "unit_version": "0.2.0",
+        "unit_version": "0.2.1",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P07-admit-an-expedite-and-account-for-displacement.md"
     },
     {
-      "expected_body_sha256": "5ee926542506c975750864684149d25c11e8306615aea75018f7d6ea78acebb6",
+      "expected_body_sha256": "92dec3ec3d8419e22f96125a6e0560cd6f589d8d309764bcfe02a1033a7cd63e",
       "metadata": {
         "applicability": "Earlier service, added capacity, reduced scope, deferral or another provider must be compared under current obligations.\nReleased hours, contribution per hour or a positive eventual cash result are being used to justify an operating choice.",
         "author": "Anna Lubenchenko",
@@ -1788,6 +1888,7 @@
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
+        "receiving_result": "A comparison of feasible service options, costs, commitments and fallback conditions lets the service owner choose an option or identify the trade-off still open.",
         "relations": [
           {
             "condition": "Comparing service alternatives depends on shared-resource feasibility not already supported.",
@@ -1820,13 +1921,13 @@
           "service-portfolio",
           "practice-capability"
         ],
-        "unit_version": "0.1.6",
+        "unit_version": "0.1.7",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P09-compare-service-and-fallback-options.md"
     },
     {
-      "expected_body_sha256": "b2127ec8f8f90b36444828a2d0edb6f2102524620b380d9b97cf2479f518b986",
+      "expected_body_sha256": "38f0469fc6ff5d960bdf5d32b76adb31865597862959f77657f157df64acd55d",
       "metadata": {
         "applicability": "A proposed change needs a bounded comparison with current practice and a decision about its intended use.\nA favorable pilot is being treated as proof of cause, independent practice or readiness for wider deployment.",
         "author": "Anna Lubenchenko",
@@ -1838,6 +1939,7 @@
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
+        "receiving_result": "A decision note shows the person reviewing the change what evidence supports keeping, revising or stopping it, how far that conclusion applies and what remains unresolved.",
         "relations": [
           {
             "condition": "The practice-change comparison relies on observations whose meaning, coverage or applicability is unresolved.",
@@ -1872,13 +1974,13 @@
         "topics": [
           "practice-capability"
         ],
-        "unit_version": "0.1.6",
+        "unit_version": "0.1.7",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P10-test-a-practice-change-and-decide-what-to-keep.md"
     },
     {
-      "expected_body_sha256": "30e019d6b8cd4efda7bd25efa471c61abd0768810d5c53fb5b137d97c8502125",
+      "expected_body_sha256": "e143f848a4ea9e908b6bed34d97ec62534ccf76101fd29debd81b5ee392a7612",
       "metadata": {
         "applicability": "A plan, tracker or outcome report omits work that may affect the receiving decision.\nThe practitioner can inspect relevant work evidence and clarify its meaning with participants.",
         "author": "Anna Lubenchenko",
@@ -1890,6 +1992,7 @@
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
+        "receiving_result": "A reconciled work account shows the planner what was omitted, what was already counted, and what is still needed or unverified, so the plan can be updated without double counting.",
         "relations": [
           {
             "condition": "The work reconciliation identifies a necessary continuation without established responsibility.",
@@ -1928,13 +2031,13 @@
           "flow-capacity",
           "work-requests"
         ],
-        "unit_version": "0.3.6",
+        "unit_version": "0.3.7",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P11-discover-and-account-for-invisible-work.md"
     },
     {
-      "expected_body_sha256": "d653d19da44b3fbc9b4cb9853354597b5cf6003fc0c95680423eafd9b25bbdce",
+      "expected_body_sha256": "fa4a0a4a00d7fcf8975720638b0bb351020f9112b56058ab0e4f6f63d8cfa5fc",
       "metadata": {
         "applicability": "A request, completed contribution or expected acceptance has no reliable account of its next responsible step.\nThe practitioner can inspect the applicable handoff rule and evidence from the sending and receiving sides.",
         "author": "Anna Lubenchenko",
@@ -1946,6 +2049,7 @@
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
+        "receiving_result": "A handoff account tells the teams who has the next action for this version, what evidence is missing if responsibility is unclear, and what repair an unclaimed action needs.",
         "relations": [
           {
             "condition": "Handoff recovery reveals consequential coordination or enabling work missing from the operating account.",
@@ -1975,13 +2079,13 @@
         "topics": [
           "handoffs-acceptance"
         ],
-        "unit_version": "0.4.1",
+        "unit_version": "0.4.2",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md"
     },
     {
-      "expected_body_sha256": "ea3f2b65d0cbba153b8fb08fda86c48816ab3a251552c99773b40731d8876d7c",
+      "expected_body_sha256": "60af919bb2d1c174cc91a1f3d0e270dc36d53e61739fd5fe42421ea5704e8f15",
       "metadata": {
         "applicability": "A request's purpose, evidence, intended change or consequential unknowns are unclear or contested.\nThe practitioner needs to distinguish a sound inquiry from a premature implementation request.",
         "author": "Anna Lubenchenko",
@@ -1993,6 +2097,7 @@
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
+        "receiving_result": "A qualified request tells the team which next step the evidence supports, whether it can only investigate for now, and what clarification would change that decision.",
         "relations": [
           {
             "condition": "The request is sufficiently grounded and the method or prepared next step remains unresolved.",
@@ -2018,13 +2123,13 @@
         "topics": [
           "work-requests"
         ],
-        "unit_version": "0.4.2",
+        "unit_version": "0.4.3",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P13-ground-and-qualify-a-work-request.md"
     },
     {
-      "expected_body_sha256": "51c932bc19776861d7dba5d8c17f12494140f4b1de7470ad43035d659c166513",
+      "expected_body_sha256": "2fefef4ab13faee2e872eea4157880fa06677b8e5af559df250aded00694d976",
       "metadata": {
         "applicability": "A sufficiently grounded request leaves the method or actionable next step unresolved.\nSeveral approaches, an existing result or a conditional continuation may serve the current decision.",
         "author": "Anna Lubenchenko",
@@ -2036,6 +2141,7 @@
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
+        "receiving_result": "A next-step note gives the performer an approach and a usable starting point, and tells the recipient what to expect, what can be reused and what remains open.",
         "relations": [
           {
             "condition": "A material grounding gap prevents a justified method choice or continuation.",
@@ -2074,13 +2180,13 @@
           "work-requests",
           "practice-capability"
         ],
-        "unit_version": "0.5.2",
+        "unit_version": "0.5.3",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P14-select-a-method-and-prepare-the-next-step.md"
     },
     {
-      "expected_body_sha256": "ca2c3faab184bc6d2b4669e44a681678cc981962351d3ce5a8714477552d0601",
+      "expected_body_sha256": "dca9e42b2ee674aa0254331f4460037ffa0d9a1ec8b2bb25542a874445235612",
       "metadata": {
         "applicability": "A team can describe its tasks but cannot connect them to a recipient's usable result or continuing service.\nAccounts, diagrams, tracker records or actual episodes disagree about a consequential route, resource or completion condition.",
         "author": "Anna Lubenchenko",
@@ -2092,6 +2198,7 @@
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
+        "receiving_result": "An account of how the work reaches its recipient shows the decision maker which handoffs, resources and acceptance conditions support the result and which connections remain uncertain.",
         "relations": [
           {
             "condition": "A material purpose or receiving-use gap prevents choosing the scope of the operating reconstruction.",
@@ -2128,13 +2235,13 @@
           "handoffs-acceptance",
           "service-portfolio"
         ],
-        "unit_version": "0.3.7",
+        "unit_version": "0.3.8",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P15-reconstruct-the-operating-arrangement.md"
     },
     {
-      "expected_body_sha256": "cfa9eb1da9eb2f07d157067aac092ebe9646bf6c60828df35f833ea1762d86e7",
+      "expected_body_sha256": "a4099ee8dd1e0c7df1cacb57d881fa2902f3c114d73e1f52f9787b80f645a768",
       "metadata": {
         "applicability": "A product has been delivered or accepted but its use and adaptations remain consequentially unclear.\nRepeated downstream repair or inconsistent versions may arise between the supplied product and the conditions of use.",
         "author": "Anna Lubenchenko",
@@ -2146,6 +2253,7 @@
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
+        "receiving_result": "An account of one receiving episode shows how the recipient used or adapted the product, so those reviewing it can judge whether it fits that use and what needs follow-up.",
         "relations": [
           {
             "note": "Compare uncontrolled drift with supported adaptation and other explanations of the receiving difficulty.",
@@ -2179,13 +2287,13 @@
           "handoffs-acceptance",
           "practice-capability"
         ],
-        "unit_version": "0.1.6",
+        "unit_version": "0.1.7",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P16-trace-a-work-product-into-actual-use.md"
     },
     {
-      "expected_body_sha256": "e9b8914e873bb05d63cd8e0d0b77c26b10a2cd0cae6802a61d13b335e0c7b114",
+      "expected_body_sha256": "f64024c1c2df08f5a24c7fcaf669f0d34964ca04eb46ede9070dc32930733ce4",
       "metadata": {
         "applicability": "A procedure, training session or rollout is being treated as evidence that a working practice is in use.\nA receiving team needs support, continuation or a narrower practice claim after handover, changed conditions or a failed eligible case.",
         "author": "Anna Lubenchenko",
@@ -2197,6 +2305,7 @@
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
+        "receiving_result": "An adoption account shows the person reviewing the practice who used or retained it, in which cases and period, and what evidence or support is still needed.",
         "relations": [
           {
             "condition": "The bounded adoption account leaves a requested decision to retain, revise, narrow or stop a practice change.",
@@ -2231,13 +2340,13 @@
           "practice-capability",
           "handoffs-acceptance"
         ],
-        "unit_version": "0.2.6",
+        "unit_version": "0.2.7",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P17-establish-and-verify-practice-adoption.md"
     },
     {
-      "expected_body_sha256": "0d6b6fc1cbbe18ed871692bb9f9ac83c580fb71a012726ef137362bcf1704270",
+      "expected_body_sha256": "257ec377af3a340dbd5216351f8c862a49f5b7c4ee74dee3fdfada7dfd4758d3",
       "metadata": {
         "applicability": "A defect, target miss, monitoring signal, service loss or incident needs interpretation and a possible operating response.\nA team may be treating process stability, output acceptance, restored service and prevention as one status.",
         "author": "Anna Lubenchenko",
@@ -2249,6 +2358,7 @@
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
+        "receiving_result": "An assessment tells the decision maker what the signal establishes, which response the applicable rule permits, and what to check before restarting or reviewing the work.",
         "relations": [
           {
             "note": "Distinguish reactive correction of ordinary variation from a real change that needs investigation or protection.",
@@ -2311,13 +2421,13 @@
           "service-portfolio",
           "flow-capacity"
         ],
-        "unit_version": "0.2.6",
+        "unit_version": "0.2.7",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md"
     },
     {
-      "expected_body_sha256": "89001ce88f93c16fd3c09dd9ba58c8f1238f058ba3a510eaa0bfbdf9a0615135",
+      "expected_body_sha256": "db1682b1842c063610a90b54a6817f566ccb1a7f9376895ec73b95af49f766eb",
       "metadata": {
         "applicability": "Individually reasonable admission, service, improvement or financial decisions cannot coexist under the same resource and protection conditions.\nNew releases create future operating demand or a proposed reallocation moves burden to another commitment or recipient.",
         "author": "Anna Lubenchenko",
@@ -2329,6 +2439,7 @@
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
+        "receiving_result": "A comparison of feasible plans and their effects on existing commitments lets the decision holder choose what to start, hold or decline, or identify what still prevents a choice.",
         "relations": [
           {
             "condition": "The cross-case choice depends on unresolved common-resource feasibility, reserve terms or displacement.",
@@ -2380,7 +2491,7 @@
           "flow-capacity",
           "commitments-forecasting"
         ],
-        "unit_version": "0.1.7",
+        "unit_version": "0.1.8",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md"

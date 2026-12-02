@@ -106,7 +106,18 @@ class LibraryRuntimeTests(unittest.TestCase):
                 self.assertEqual(unit["kind"], response["data"]["kind"])
                 search = self.call("search", query=unit["id"], kind=unit["kind"])
                 self.assertEqual([unit["id"]], [row["id"] for row in search["data"]["results"]])
-        self.assert_error(self.call("read_pattern", pattern_id=next(u["id"] for u in self.manifest["units"] if u["kind"] == "model"), expected_snapshot=self.snapshot), "not_found")
+        model = next(u for u in self.manifest["units"] if u["kind"] == "model")
+        error = self.call("read_pattern", pattern_id=model["id"], expected_snapshot=self.snapshot,
+                          detail_level="compact", limit=5, offset=2)
+        self.assert_error(error, "invalid_argument")
+        self.assertIn("model", error["error"]["message"])
+        self.assertEqual("model", error["error"]["details"]["actual_kind"])
+        self.assertEqual(error["error"]["next_request"], error["error"]["recovery"])
+        recovery = error["error"]["recovery"]
+        self.assertEqual(recovery, {"tool": "read_section", "arguments": {
+            "publication": model["publication"], "section": model["id"], "expected_snapshot": self.snapshot,
+            "detail_level": "compact", "limit": 5, "offset": 2}})
+        self.assertEqual(self.call(recovery["tool"], **recovery["arguments"])["data"]["id"], model["id"])
 
     def test_real_fts_search_is_not_the_synthetic_contract_oracle(self):
         result = self.call("search", query="queue")

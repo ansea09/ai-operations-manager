@@ -2,7 +2,7 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.9.1
+version: 0.11.0
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -22,9 +22,12 @@ intended_use: Select a useful continuation from an obtained result and changed c
 applicability:
   - Several methods are relevant but their actual input and result dependencies are unclear.
   - A new observation or result changes the appropriate continuation.
+  - Someone needs to describe a problem before choosing a remedy or deciding what to investigate.
   - A reader describes a delivery delay, displaced commitment or repeat contact and needs to distinguish possible explanations.
   - A reader needs English software search entry points for a work request, build failure or QA handoff.
 source_refs:
+  - id: AOM-FPF-METHOD-ROUTES-2026-12-01
+    description: FPF Core C.22.2 informs the distinction between the observed situation, the affected work and the condition used to judge it.
   - id: FPF-OPERATING-DIAGNOSIS-9d38fbf
   - id: DECISION-QUALITY-FRAME
   - id: HERNAN-ROBINS-WHAT-IF
@@ -48,7 +51,21 @@ Use this guide to connect methods when their results serve one operating questio
 <a id="OM.G04:start-observation"></a>
 ## Describe what is happening
 
-“We only hear about a late order when the customer calls.” Start with one episode. Who needed to act, by when, and what happened to that person or their work? Use the observations already available. A useful first product might be a timeline showing the promise, the first visible warning, who received it and the last moment a response could have helped. Put the known events directly into that timeline, including who reported them. Mark a missing event as unknown and name the record or observation that would locate it.
+Unsure where to start? Describe the problem in your own words. One occasion is enough. What happened, who felt the effect, and what did they need to happen? You can begin with a complaint, a suspected cause or an idea for a fix. You can also say which part you do not yet know.
+
+<a id="OM.G04:frame-the-problem"></a>
+### How can I describe the problem before choosing a solution?
+
+Start with one episode. Whose work was affected, what did they need, and what actually happened? Keep the person's original account. Put the problem into one sentence they could correct or share on its own. Keep a proposed tool or suspected cause alongside it until the evidence supports its role.
+
+“We need a dashboard. Yesterday the customer called after noon to say the order was late. That was the first our shift lead heard of it.” A first **problem statement** could be “On yesterday’s order the shift lead learned of the delay from the customer after noon. We do not yet know whether the lead could still reroute the order then.”
+
+Ask the person to reframe what matters in their own words before choosing a remedy. Here, ask “Which difficulty should the sentence capture for your shift, and how would you put it in your words? Was it when the lead heard, when the order arrived, or something else?” Use the correction in the next version. If their account already states the affected work and the gap clearly, use it. A problem statement can be the whole requested result.
+
+When the inquiry is open, volunteer one specific next step even if the person only described events. For this order, suggest comparing the first warning the lead could use with the last time dispatch could change the route. If the user needs a record, enter the known events in a timeline and identify the dispatch entry that could fill the gap. For help framing the problem with FPF Tools, follow the [connection and method guidance](using-ai-operations-manager.md#OM.G05:when-to-use-fpf-tools).
+
+- The intended result or the person who needs it is still unclear. Read [OM.P13](../patterns/OM.P13-ground-and-qualify-a-work-request.md). A problem statement naming the affected work and the result needed.
+- The affected work is clear but accounts disagree about what happened. Read [OM.P02](../patterns/OM.P02-qualify-the-evidence.md). A comparison of the accounts and the observation that could settle the difference.
 
 If a warning reached the team while someone could still act, trace the decision or handoff. If the first warning came after that opportunity, check where an earlier signal could have been obtained. Keep possible explanations open until an observation can distinguish them. For a future risk, use a bounded scenario and identify what would make it observable.
 
@@ -79,6 +96,8 @@ For a production planner deciding which order can enter a cell, or a plant manag
 For a physical asset that needs diagnosis, planned maintenance or restoration, open [Maintenance & Field Service Operations (OM.G12)](maintenance-field-service-operations.md). It connects the required function to the feasible visit, intervention and evidence of restoration. Choose by the decision, so a dispatch software release still uses G09 and a production promise affected by downtime may also need G10. Follow the method that supplies the missing result.
 
 For an appointment, walk-in, late arrival or cancellation where the customer and provider must meet in a usable window, open [Scheduled & Walk-in Service Operations (OM.G13)](scheduled-walk-in-service-operations.md). It distinguishes booking, attendance, readiness and the promised result, then connects the immediate admission or service decision to the relevant method.
+
+For an administrative request, access decision, expense reimbursement, claim disposition or account correction, open [Case & Transaction Operations (OM.G14)](case-transaction-operations.md). It separates received information, sufficient evidence, authority, execution and the recipient’s usable result. Choose by that result; preparing a case review with colleagues remains a general usage scenario, not a reason to select this profile.
 
 Begin with the result the user needs and the consequential fact that remains open. The routes below connect familiar situations to questions the library can answer. Several routes may contribute to one result; choose the missing contribution and reuse a sufficient current account. The [purpose guide G06](operations-management-purpose-and-architecture.md) explains the whole operating practice, while the [concept index G07](../concepts/operations-concepts-and-distinctions.md) resolves terms whose meaning changes the route.
 
@@ -165,7 +184,15 @@ Check the initiating observation, the person who will use the result and existin
 <a id="OM.G04:approval-wait"></a>
 ### Who owns the next step while this work waits for approval?
 
-Find the result and version, the sending record and the rule for receipt. Has an individual or staffed queue already taken responsibility for the required next operation?
+Check whether the receiving person or queue accepted this version and whether the agreed time or trigger for the next action has arrived. If responsibility is established and the action is not yet due, keep the existing arrangement while its conditions hold.
+
+Should we follow up now or wait until the agreed review time? [Decide whether to follow up now](#OM.G04:diagnostic-assess-waiting).
+
+- **Acceptance is unclear.** Check the receiving record under the agreed transfer rule. Entry into an owned queue can establish responsibility for this version. If receipt or responsibility is still unclear, ask the receiving team to confirm it.
+- **The work was accepted and the action is still ahead.** If the agreed time or trigger has yet to arrive and the service conditions still hold, keep the existing arrangement. No reminder is needed now.
+- **The agreed action is due.** Check whether it already took place. If it is still outstanding, ask the responsible person or queue about that specific action. A missed review alone leaves the accepted responsibility in place.
+
+If the agreed time or trigger is unknown, check the agreement before deciding that the action is overdue. Stop when you can answer whether to follow up. Choose a method only if one of these questions remains open.
 
 - Receipt or responsibility for the next operation is unresolved. Read [OM.P12](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md). A reconciled handoff record with receiving evidence and any authorized recovery step.
 - An identified queue owns the work and the reason for delay matters. Read [OM.P03](../patterns/OM.P03-discriminate-the-operating-constraint.md). Evidence that distinguishes the limiting condition, or a bounded inquiry into the competing explanations.
@@ -248,11 +275,13 @@ Through MCP, request the compact directory with `get_table_of_contents(publicati
 | result_and_use | A supported waiting disposition with the responsible queue or role, continuation condition and any decision that must now be prepared. |
 | fit_conditions | The user needs to judge a wait against the actual receiving rule, readiness condition, service obligation or review trigger. |
 | exclusion_conditions | Age or status alone cannot establish lost work, a capacity shortage or a valid wait. A request for technical cause requires the relevant technical evidence. |
-| discriminating_question | Who has taken responsibility for the next action, and is it due yet? |
-| branch_consequences | If the receiving person or queue is responsible under the agreement and the next action is not due, keep the existing arrangement while its service conditions hold. If responsibility is unclear, check receipt and ownership with the receiving team. If the agreed time has passed or the triggering event has occurred, ask the responsible person or queue for the action now due. A missed review alone does not undo acceptance. |
+| discriminating_question | Has the receiving person or queue accepted responsibility for this version of the work? If so, is their next action due under the agreed time or trigger? |
+| branch_consequences | If the receiving person or queue is responsible under the agreement and the next action is not due, keep the existing arrangement while its service conditions hold. If responsibility is unclear, check receipt and ownership with the receiving team. If the agreed time has arrived or the triggering event has occurred, check whether the action took place. If it is still outstanding, ask the responsible person or queue for the action now due. A missed review alone does not undo acceptance. |
 | reuse_or_stop | Keep a functioning queue and its current evidence. Stop when the waiting disposition answers the question; use P14 only if preparing the due action remains unresolved. |
 | method_refs | OM.P12, OM.P14 |
 | example_section | OM.G04:contrast-assess-waiting |
+
+Unsure who accepted this version? Use [OM.P12](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md) to prepare a handoff inquiry. The message identifies the version and asks the receiving team to confirm responsibility for the next action.
 
 <a id="OM.G04:contrast-ground-request"></a>
 ## Example: an empty description with or without sufficient grounds

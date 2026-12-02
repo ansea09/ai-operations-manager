@@ -2,7 +2,7 @@
 id: OM.P14
 kind: pattern
 title: Select a Method and Prepare the Next Step
-version: 0.5.2
+version: 0.5.3
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -14,6 +14,7 @@ topics:
   - work-requests
   - practice-capability
 intended_use: Select a justified way to obtain the next useful result and prepare a bounded continuation with a work product and receiving use.
+receiving_result: "A next-step note gives the performer an approach and a usable starting point, and tells the recipient what to expect, what can be reused and what remains open."
 applicability:
   - A sufficiently grounded request leaves the method or actionable next step unresolved.
   - Several approaches, an existing result or a conditional continuation may serve the current decision.

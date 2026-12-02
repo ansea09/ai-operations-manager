@@ -2,7 +2,7 @@
 id: OM.P12
 kind: pattern
 title: Reconcile Handoffs and Recover Orphaned Work
-version: 0.4.1
+version: 0.4.2
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -13,6 +13,7 @@ distribution: public
 topics:
   - handoffs-acceptance
 intended_use: Find necessary continuations without established responsibility and restore a supported next step.
+receiving_result: "A handoff account tells the teams who has the next action for this version, what evidence is missing if responsibility is unclear, and what repair an unclaimed action needs."
 applicability:
   - A request, completed contribution or expected acceptance has no reliable account of its next responsible step.
   - The practitioner can inspect the applicable handoff rule and evidence from the sending and receiving sides.

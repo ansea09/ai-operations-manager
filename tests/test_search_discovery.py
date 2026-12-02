@@ -62,7 +62,7 @@ class SearchDiscoveryTests(unittest.TestCase):
         self.assertEqual("publication", toc["facets"]["count_scope"])
         expected = {"software-operations": "OM.G09", "manufacturing-operations": "OM.G10",
                     "marketplace-fulfillment": "OM.G11", "maintenance-field-service": "OM.G12",
-                    "scheduled-walk-in-service": "OM.G13"}
+                    "scheduled-walk-in-service": "OM.G13", "case-transaction": "OM.G14"}
         self.assertTrue(expected.keys().isdisjoint(row["value"] for row in toc["facets"]["topics"]))
         self.assertEqual(sum(row["count"] for row in toc["facets"]["kinds"]), len(toc["sections"]))
         self.assertEqual(expected.keys(), {profile["id"] for profile in toc["profiles"]})
@@ -104,7 +104,7 @@ class SearchDiscoveryTests(unittest.TestCase):
                 self.assertEqual({}, recovery["active_filters"])
                 self.assertEqual("no_literal_matches", recovery["reason"])
                 routes = [row for row in recovery["suggestions"] if row["kind"] == "question_route"]
-                self.assertEqual({"OM.G04:operating-questions", "OM.G09:choose-the-method", "OM.G10", "OM.G11", "OM.G12", "OM.G13"},
+                self.assertEqual({"OM.G04:operating-questions", "OM.G09:choose-the-method", "OM.G10", "OM.G11", "OM.G12", "OM.G13", "OM.G14"},
                                  {row["section"] for row in routes})
                 for row in routes:
                     self.assertEqual(self.snapshot, row["request"]["arguments"]["expected_snapshot"])
@@ -287,9 +287,19 @@ class SearchDiscoveryTests(unittest.TestCase):
             self.assertTrue(reply["data"]["complete"])
             self.assertEqual(target.get("section", target.get("unit")), reply["data"]["section"])
 
+    def test_request_to_describe_the_problem_opens_the_framing_question(self):
+        query = "Help us describe the problem before choosing a solution."
+        route, = self.search(query)["question_routes"]
+        self.assertEqual("OM.G04:frame-the-problem", route["section"])
+        reply = self.library.call(route["request"])
+        self.assertEqual(self.snapshot, reply["snapshot"])
+        self.assertTrue(reply["data"]["complete"])
+        self.assertIn("Which difficulty should the sentence capture", reply["data"]["text"])
+
     def test_manual_directory_is_unranked_and_opens_current_sections(self):
         expected = {"delivery-promise", "unaccounted-work", "request-purpose", "approval-wait",
-                    "problem-late-orders", "problem-expedite-displacement", "problem-repeat-contact"}
+                    "diagnostic-assess-waiting", "problem-late-orders", "problem-expedite-displacement",
+                    "problem-repeat-contact", "frame-the-problem"}
         for query in ("glacier-marker", "What does the library contain?", "context " * 35):
             with self.subTest(query=query):
                 response = self.library.call({"tool": "search", "arguments": {"query": query}})
@@ -358,7 +368,7 @@ class SearchDiscoveryTests(unittest.TestCase):
         dictionary = json.loads(DICTIONARY_PATH.read_text())
         self.assertTrue(dictionary["definition"])
         self.assertTrue(dictionary["maintenance_rule"])
-        self.assertLessEqual(len(dictionary["entries"]), 10)
+        self.assertLessEqual(len(dictionary["entries"]), 11)
         for entry in dictionary["entries"]:
             for field in ("definition", "boundary", "ordinary_example", "boundary_example"):
                 self.assertTrue(entry[field])
