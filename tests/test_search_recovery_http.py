@@ -172,8 +172,9 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('completion evidence', response.text)
             self.assertIn('acceptance condition', response.text)
 
-    async def test_manufacturing_and_marketplace_profiles_are_reachable_from_startup_and_profile_filters(self):
-        profiles = {"manufacturing-operations": "OM.G10", "marketplace-fulfillment": "OM.G11"}
+    async def test_domain_profiles_are_reachable_from_startup_and_profile_filters(self):
+        profiles = {"manufacturing-operations": "OM.G10", "marketplace-fulfillment": "OM.G11",
+                    "maintenance-field-service": "OM.G12"}
         async with self.session() as client:
             status = await client.call_tool('get_corpus_status', {})
             tools = await client.list_tools()
@@ -195,13 +196,36 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                     request = guide['request']
                     self.assertEqual(self.snapshot, request['arguments']['expected_snapshot'])
                     read = await client.call_tool(request['tool'], request['arguments'])
-                    source = ROOT / 'corpus/en/overview' / (topic + '.md')
+                    filename = 'maintenance-field-service-operations.md' if uid == 'OM.G12' else topic + '.md'
+                    source = ROOT / 'corpus/en/overview' / filename
                     self.assertEqual(source.read_text(), read.structuredContent['data']['text'])
         async with self.web() as web:
-            home = SearchHTML((await web.get('/')).text)
+            response = await web.get('/')
+            home = SearchHTML(response.text)
             for topic, uid in profiles.items():
                 self.assertTrue(any(urlsplit(link).path == '/unit/' + uid for link in home.links))
                 self.assertFalse(any(parse_qs(urlsplit(link).query).get('topic') == [topic] for link in home.links))
+            self.assertIn('Physical-asset maintenance, feasible visits and verified restoration.', response.text)
+            connect = await web.get('/connect')
+            self.assertIn('OM.G12', connect.text)
+            self.assertIn('Choose the profile by the result and decision', connect.text)
+
+    async def test_maintenance_empty_search_keeps_its_query_and_exposes_the_full_profile(self):
+        async with self.web() as web:
+            query = 'Why did our technician visit leave the asset unavailable?'
+            response = await web.get('/search', params={
+                'q': query, 'topic': 'maintenance-field-service', 'kind': 'pattern',
+                'snapshot': self.snapshot})
+            self.assertEqual(200, response.status_code)
+            page = SearchHTML(response.text)
+            self.assertEqual([], page.cards)
+            self.assertEqual(query, page.inputs['q']['value'])
+            self.assertIn('does not include every method', response.text)
+            guide = next(link for link in page.links if urlsplit(link).path == '/unit/OM.G12')
+            self.assertEqual([self.snapshot], parse_qs(urlsplit(guide).query)['snapshot'])
+            reading = await web.get(guide)
+            self.assertEqual(200, reading.status_code)
+            self.assertIn('Maintenance and Field Service Operations', reading.text)
 
     async def test_former_plant_catalogue_link_shows_the_manufacturing_guide(self):
         async with self.web() as web:

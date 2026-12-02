@@ -19,6 +19,7 @@ The corpus refers to the First Principles Framework and the identified original 
 - [FPF revision d325a051ac7b2bb37cd870f90b4ed8b2d0426e58](https://github.com/ailev/FPF/blob/d325a051ac7b2bb37cd870f90b4ed8b2d0426e58/LICENSING.md).
 - [Engineering DPF Suite baseline used by the Software Operations profile](https://github.com/ailev/FPF/blob/453144eda2870a14d47fd9c066deeb0405eee86f/LICENSING.md).
 - [Operations Management revision used in Software Operations for work admission and commitments](https://github.com/ailev/FPF/blob/f2bc67dd6f3d8525bc63965a98165abf59b48e2f/LICENSING.md).
+- [FPF revision used for the Maintenance & Field Service profile and current method routes](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/LICENSING.md).
 
 Where the corpus reuses or adapts framework expression, that material retains its CC BY 4.0 attribution. AOM presents selected concepts in its own unit structure, explanations and constructed operations examples; it is not an unchanged copy or an official FPF publication. Unit source references and the [bibliography](corpus/bibliography.md) identify the relevant framework edition and use. The upstream grant does not relicense imported literature, separately credited material or repository tools, and citing FPF does not by itself determine the license of an independently authored work.
 

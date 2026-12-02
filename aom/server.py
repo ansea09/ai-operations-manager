@@ -571,7 +571,8 @@ def create_app(store, *, public=None, ready_snapshot=None):
             heading = profile['title']
             description = {'software-operations': 'I work in IT. For Project Managers, Delivery Managers and Operations Managers in IT.',
                            'manufacturing-operations': 'Production and line-side supply.',
-                           'marketplace-fulfillment': 'Seller handover through customer collection.'
+                           'marketplace-fulfillment': 'Seller handover through customer collection.',
+                           'maintenance-field-service': 'Physical-asset maintenance, feasible visits and verified restoration.'
                            }.get(profile['id'], cards[uid]['intended_use'])
             content += ('<article id="' + escape(profile['id'], quote=True) + '"><span class="id">' + escape(uid) +
                         '</span><h3><a aria-label="' + escape(heading + ' profile', quote=True) + '" href="' +
@@ -906,6 +907,9 @@ def create_app(store, *, public=None, ready_snapshot=None):
             'or service decision. For production or line-side supply, read Manufacturing Operations (<code>OM.G10</code>). '
             'For a marketplace or logistics provider handling seller shipments, distribution centers, pickup points '
             'and returns, read Marketplace Fulfillment and Pickup Networks (<code>OM.G11</code>). '
+            'For maintaining or restoring a physical asset, read Maintenance &amp; Field Service Operations (<code>OM.G12</code>). '
+            'It covers diagnosis, service visits, parts and access, and evidence of restored function. '
+            'Choose the profile by the result and decision rather than the organization\'s industry. '
             'If a local edition lacks the applicable profile, use the available general route.</p>'
             '<p>Optional English client skill: <a href="https://github.com/ansea09/ai-operations-manager/blob/main/skills/operations-manager/SKILL.md">Operations Manager</a>. '
             'The optional skill points to the same server guide. Server updates do not replace installed skill files; refresh the client connection if tool descriptions are cached. '
