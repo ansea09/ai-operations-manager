@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "e43e052497afd0adcb258585eeb8ac5d35e4ec49ca0fa1cf7378bb860449a458"
+      "sha256": "c3c59aabbbc1476eef4a0978bd43920ed0788e3fa385dd50e935f3ee225b46d7"
     }
   ],
   "publications": [
@@ -42,7 +42,7 @@
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-scheduled-walk-in-service-commitments"
+      "revision": "aom-maintenance-service-terms"
     }
   ],
   "unavailable_entries": [
@@ -578,7 +578,7 @@
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "e43e052497afd0adcb258585eeb8ac5d35e4ec49ca0fa1cf7378bb860449a458",
+      "expected_body_sha256": "c3c59aabbbc1476eef4a0978bd43920ed0788e3fa385dd50e935f3ee225b46d7",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -609,7 +609,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.12.0",
+        "unit_version": "0.13.0",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"
@@ -798,7 +798,7 @@
       "path": "corpus/en/overview/marketplace-fulfillment.md"
     },
     {
-      "expected_body_sha256": "59efa5860559001c88915c84ca99f281c52d145a482193f21d9fb12b5d80a199",
+      "expected_body_sha256": "0e4412e5892751e02590b97d45064d2370c0f83b1a086f6c2351e86d3e28ed92",
       "metadata": {
         "applicability": "A maintenance planner, service coordinator or asset operator must maintain or restore a physical asset in its actual operating context.\nPlanned and corrective work share technicians, spares, tools, site access, travel or permissible intervention windows, in the field or a service depot.",
         "author": "Anna Lubenchenko",
@@ -811,6 +811,16 @@
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
         "relations": [
+          {
+            "note": "Compare complete service and fallback arrangements with recipient effort, actual changes in expense, funding dates and remaining obligations.",
+            "relation_type": "explains",
+            "target": "OM.P09"
+          },
+          {
+            "note": "Change an operating or replenishment rule when the identified discrepancy warrants it, preserving current service and the transition needed to apply the new rule.",
+            "relation_type": "explains",
+            "target": "OM.P10"
+          },
           {
             "note": "Establish readiness for the next diagnostic, repair or verification operation without requiring its future result in advance.",
             "relation_type": "explains",
@@ -867,13 +877,24 @@
           "source:FPF-OPS-MAINTENANCE-9d38fbf",
           "source:factory-physics-2008",
           "source:TENDON-TAMEFLOW-2022",
-          "source:ZABELLE-BUILT-TO-FAIL-2024"
+          "source:ZABELLE-BUILT-TO-FAIL-2024",
+          "source:Operations-Science-Applied-2026",
+          "source:AOM-DECISION-DPF-0.6-SERVICE",
+          "source:AOM-MARKETING-DPF-0.3-SERVICE",
+          "source:AOM-FINANCE-DPF-0.3-SERVICE",
+          "source:AOM-MONETIZATION-DPF-0.6-SERVICE",
+          "source:AOM-ECONOMICS-DOSSIER-2026",
+          "source:GROMOV-TOLOLAEVA-OBLIGATIONS-2025",
+          "source:PHILLIPS-PRICING-2021",
+          "source:FPF-SERVICE-CHOICE-9d38fbf",
+          "source:FPF-FIN2-9d38fbf",
+          "source:FPF-ECO-SERVICE-9d38fbf"
         ],
         "title": "Maintenance and Field Service Operations",
         "topics": [
           "maintenance-field-service"
         ],
-        "unit_version": "0.2.0",
+        "unit_version": "0.3.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/maintenance-field-service-operations.md"

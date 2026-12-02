@@ -2,7 +2,7 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.12.0
+version: 0.13.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -227,6 +227,8 @@ Mark Spearman, Jeff Bell and Ed Pound. *Operations Science Applied*. Hercher, fi
 The buffer revision uses Anna Lubenchenko's local *Operations Science Applied* dossier, including its source locators and formula caveats. This identifies the reading basis; the dossier and underlying book are not distributed in the public package. The AOM prose and schedules are authored adaptations, not reported results from the book's companies. Specific queueing and inventory approximations, numerical utilisation targets, equal-cost conditions and reported scenario gains are not universal design rules. The profile examples do not rely on the edition's disputed formula renderings or arithmetic.
 
 G13 also uses the dossier’s accounts of chapters 16–17, Bookshelf pp. 255–269, and the service cases St. Mary’s, pp. 311–316, and Highland, pp. 317–322. They support joint resource availability, completion beyond the local visit, qualified pooling and reserve protecting a named start. The two-hour Highland gap is a case-specific arrangement, not a universal scheduling rule. Modeled financial values are not observed earnings; overlapping cases in Hospital Operations and this book are not independent replications. This extension reads the complete local dossier and its locators, not a newly obtained original book transcript.
+
+G12 uses the complete nine-file local dossier for six additional decisions: workload whose scope emerges during dismantling (Bookshelf pp. 22–31, 177–186 and 299–304); joint readiness of kits and converging results (24–25, 87–90, 108–110 and 219–220); replenishment position and time until supply is usable (86–94, 99–101 and 110–116); a discrepancy in execution, operating conditions or the model (150–168); the lead time to qualified capacity (253–264 and 311–316); and the stock and cash transition to a changed policy (222–227 and 341–342). These are conditional field-service adaptations. They do not add a new failure distribution, stock formula, reserve target or whole-fleet availability estimate. The original book was not newly read in full for this revision.
 
 <a id="OM.G08:Warehouse-Distribution-Science-2019"></a>
 ### Warehouse & Distribution Science
@@ -557,25 +559,35 @@ Anatoly Levenchuk, *Operations Management Principles Framework*, source commit `
 
 Anna Lubenchenko, *Decision Making DPF*, edition 0.6. G13 uses the complete selected local methods DM.01–07, DM.09–10 and DM.13–16: framing the current decision, feasible alternatives, consequences, uncertainty, a worthwhile information check and reconsideration when conditions change. The service adaptation keeps ordinary decisions possible under adequate current evidence; it does not require a trial for every booking. These are the local DPF identifiers, not PSDA identifiers in the FPF Library. The underlying local package is not included here.
 
+G12 reuses this source contribution for actual recipient criteria, feasible service arrangements and the provision needed for an action, especially DM.02, DM.03 and DM.13. Its existing bounded diagnosis route remains usable without a new investigation or mandatory trial.
+
 <a id="OM.G08:AOM-MARKETING-DPF-0.3-SERVICE"></a>
 ### Marketing DPF — useful service, participation and the complete offer
 
 Anna Lubenchenko, *Marketing DPF*, edition 0.3. G13 uses the complete selected local methods MKT.2, MKT.4, MKT.5, MKT.11, MKT.13 and MKT.14, with forms T2, T6 and T7. The contribution is the customer's useful result and alternatives, participation and assistance, the full offer, and the distinction among communication, what was supplied and what the recipient obtained. Customer preparation and policy-change examples are newly authored. Local MKT identifiers are edition-specific and differ from those in Anatoly Levenchuk's FPF publication. The local package and its underlying book texts are not distributed here.
+
+G12 applies the customer-contribution and assistance distinction to a technically qualified service: preparation, transport, access and participation must be attainable in the offered arrangement. Explaining an instruction, supplying missing means and changing an unsuitable offer are different continuations. The depot-transport example is constructed.
 
 <a id="OM.G08:AOM-FINANCE-DPF-0.3-SERVICE"></a>
 ### Finance DPF — the paying party and money available by date
 
 Anna Lubenchenko, *Finance DPF*, edition 0.3, selected installed development edition of 1 December 2026. G13 uses the complete FDP.01, FDP.03 and FDP.04 methods: whose money and obligations are being considered, when funds are usable, and the complete feasible economic alternative. The constructed supplier-payment example adapts those distinctions to an operating service. It does not prescribe a reserve percentage or equate an eventually profitable service with adequate funding. The local package is not distributed here.
 
+G12 uses the same FDP.01, FDP.03 and FDP.04 distinction for a payment needed before procurement, shipment or mobilization, and for the cash path during a stock-policy transition. Its exchange-funding example keeps the price, advance, remaining receipt, cash balance and qualified capability separate.
+
 <a id="OM.G08:AOM-MONETIZATION-DPF-0.6-SERVICE"></a>
 ### Monetization DPF — promised provision, terms and remaining duties
 
 Anna Lubenchenko, *Monetization DPF*, edition 0.6, 20 November 2026. G13 uses the complete selected MON.07–10, MON.15–18, MON.21 and MON.24 methods. Their service contribution connects what is offered and paid for, participating parties, effective terms, changes and remaining obligations, guarantees, scarce capacity and booking-policy consequences. G13 supplies original service examples and keeps customer usefulness, operating feasibility, funding and authority distinct. Neither every booking nor every payment requires the full monetization framework. The local package is not distributed here.
 
+G12 applies these methods to the promised repair or maintained service capability, a partner performing work, a proposed versus effective scope or price change, and duties remaining after restoration or agreed exit. The whole exchange comparison includes the actual continuing work and payment consequences rather than the visit alone.
+
 <a id="OM.G08:AOM-ECONOMICS-DOSSIER-2026"></a>
 ### Economics research dossier — source map for monetization
 
 Anna Lubenchenko, *Economics: foundations for a new monetization DPF*, research dossier, 20 November 2026, retained in the Monetization DPF 0.6 source package. This dossier maps 24 books and their methodological contributions. It was read as a source map for G13; it is not presented as a separately installed Economics DPF or as a new complete reading of all 24 books. The obligations and pricing dossiers below supply the specific additional service contributions. The source dossier and book transcripts are not included in the public package.
+
+G12 reuses this source map for the economic and obligation contribution; current FPF ECO remains a separately identified source. This reuse does not claim another whole reading of the underlying books.
 
 <a id="OM.G08:GROMOV-TOLOLAEVA-OBLIGATIONS-2025"></a>
 ### Obligations and Contract Law
@@ -584,12 +596,16 @@ A. A. Gromov and N. V. Tololaeva, *Obligations and Contract Law: A Course of Lec
 
 G13 uses the complete E10 source dossier in Monetization DPF 0.6 and selected original transcript passages corresponding to PDF pages 93–96, 202, 214, 218, 221–222 and 354. The adapted contribution distinguishes parties, promised performance and availability, replacement or transfer, and duties remaining after a change. The examples use their explicitly supplied terms. No statutory cancellation charge, general refund entitlement or legal classification of a particular service is inferred from the book. The original book and dossier are not reproduced.
 
+G12 reuses the dossier to distinguish provider, performer and payer; maintained availability from a particular repair; an effective change from a proposed estimate; and technical restoration from settlement or discharge of remaining duties. Its cases use stipulated terms, not a legal opinion about a particular service contract.
+
 <a id="OM.G08:PHILLIPS-PRICING-2021"></a>
 ### Pricing and Revenue Optimization
 
 Robert L. Phillips, *Pricing and Revenue Optimization*, second edition. Stanford University Press, 2021. ISBN 978-1-5036-1000-2.
 
 G13 uses the complete E13 source dossier in Monetization DPF 0.6 and selected original transcript passages corresponding to PDF pages 46–48, 296–297, 308, 316 and 322. The service contribution is a booking as a conditional customer commitment and an overbooking comparison with distinct attendance, refusal, refund and additional compensation states. G13 declares its own constructed payment convention and supplied service terms; it does not import an overbooking percentage, an unqualified historical attendance rate or a universal right to refuse service. The source's pricing models are not appointment-feasibility or authority tests. The original book and dossier are not reproduced.
+
+G12 reuses the dossier contribution about the scope and conditions of a customer commitment. A technically justified repair change does not by itself establish a new price agreement; terms for new service offers remain distinct from obligations already accepted.
 
 <a id="OM.G08:FPF-SERVICE-CHOICE-9d38fbf"></a>
 ### FPF decision design and marketing — an attainable choice and promised result
@@ -598,6 +614,8 @@ Anatoly Levenchuk, FPF Library, source commit `9d38fbfe4ce5b72d8fe05e839cbca0025
 
 [PSDA.7, retained passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/DECISION-DESIGN-PRINCIPLES-FRAMEWORK.md?plain=1#L1773-L1967) · [MKT.4, retained passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/MARKETING-PRINCIPLES-FRAMEWORK.md?plain=1#L803-L1028) · [MKT.11, retained passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/MARKETING-PRINCIPLES-FRAMEWORK.md?plain=1#L1975-L2173).
 
+G12 reuses these complete source readings for a decision the recipient can actually make and the customer contribution and assistance that make the service arrangement usable. This does not replace its technical maintenance methods.
+
 <a id="OM.G08:FPF-FIN2-9d38fbf"></a>
 ### FIN.2 — dates, usable money and single counting
 
@@ -605,9 +623,13 @@ Anatoly Levenchuk, *Corporate Finance Principles Framework*, source commit `9d38
 
 [FIN.2, retained passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/CORPORATE-FINANCE-PRINCIPLES-FRAMEWORK.md?plain=1#L469-L645).
 
+G12 applies the same dated-money distinction to pre-dispatch funding and later settlement, preserving the advance as part of the unchanged service price.
+
 <a id="OM.G08:FPF-ECO-SERVICE-9d38fbf"></a>
 ### ECO — alternatives and conditional economic consequences
 
 Anatoly Levenchuk, *Economic Reasoning and Coordination Principles Framework*, source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`, snapshot `20261126T210836Z-2911a9cddef818df`, CC BY 4.0. The complete ECO.1 and ECO.5 methods were read through MCP FPF Tools. They support comparing attainable alternatives and their conditional economic consequences. G13 distinguishes protecting an accepted appointment from holding an uncommitted window, and a monetary estimate from permission or physical feasibility. This current FPF publication is identified separately from the local economics research dossier.
 
 [ECO.1, retained passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/ECONOMIC-REASONING-AND-COORDINATION-PRINCIPLES-FRAMEWORK.md?plain=1#L258-L356) · [ECO.5, retained passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/ECONOMIC-REASONING-AND-COORDINATION-PRINCIPLES-FRAMEWORK.md?plain=1#L632-L757).
+
+G12 uses this contribution in whole repair, exchange and fallback comparisons. Partner recovery is a separate conditional claim, and released time changes cash expense only when an actual payment changes.
