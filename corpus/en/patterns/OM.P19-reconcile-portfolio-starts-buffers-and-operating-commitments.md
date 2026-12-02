@@ -2,7 +2,7 @@
 id: OM.P19
 kind: pattern
 title: Reconcile Portfolio Starts, Buffers and Operating Commitments
-version: 0.1.9
+version: 0.1.10
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -29,7 +29,7 @@ source_refs:
   - id: TENDON-TAMEFLOW-2022
     description: Steve Tendon, The Book of TameFlow, edition 17 January 2022; chapters 8–9, 12–17, especially future workload pp. 127–133, protection pp. 226–230, and execution/governance pp. 248–270.
   - id: CIO-TAMEFLOW-2014
-    description: The CIO's Guide to Breakthrough Project Portfolio Performance, supplied 2014 edition; chapters 2–4, 6 and 8. Qualified full-reading findings support build/run demand and portfolio protection as design inputs.
+    description: The CIO's Guide to Breakthrough Project Portfolio Performance, 2014 edition, chapters 2–4, 6 and 8. These chapters inform the guide’s treatment of build and run demand and portfolio protection.
   - id: AOM-SEVEN-BOOKS-2026-11-26
     description: Authored application informed by the cited seven-book sources; public editions, bounded contributions and transfer limits are identified in the bibliography.
 relations:

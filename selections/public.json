@@ -1028,7 +1028,7 @@
       "path": "corpus/en/models/OM.M02-readiness-variability-and-queueing.md"
     },
     {
-      "expected_body_sha256": "a4b0aae139fb47b219f7ada16d5951f5a40e56c39622066a48e0b9275d1390e1",
+      "expected_body_sha256": "d34bc0b78f7ac5bee8431e0d5329ea463603a3b3b55307230ee0e66655d8ffb9",
       "metadata": {
         "applicability": "A plan treats several functions, stations or projects as independently resourced although they use the same people, equipment or windows.\nVisible queues or elapsed status durations are being used to infer resource use, future availability or a capacity deficit.",
         "author": "Anna Lubenchenko",
@@ -1068,7 +1068,7 @@
           "flow-capacity",
           "service-portfolio"
         ],
-        "unit_version": "0.1.5",
+        "unit_version": "0.1.6",
         "validation_refs": []
       },
       "path": "corpus/en/models/OM.M03-shared-capacity-active-work-and-waiting.md"
@@ -2046,7 +2046,7 @@
       "path": "corpus/en/patterns/OM.P14-select-a-method-and-prepare-the-next-step.md"
     },
     {
-      "expected_body_sha256": "c192d64615aa3ac01eec2b31d53643602767939ce0f3f4ee72347c811f0e4918",
+      "expected_body_sha256": "cd39fd1c874b2f4823e27206232d55744a2d59de0bbdc650039249724e953832",
       "metadata": {
         "applicability": "A team can describe its tasks but cannot connect them to a recipient's usable result or continuing service.\nAccounts, diagrams, tracker records or actual episodes disagree about a consequential route, resource or completion condition.",
         "author": "Anna Lubenchenko",
@@ -2284,7 +2284,7 @@
       "path": "corpus/en/patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md"
     },
     {
-      "expected_body_sha256": "840605f1e69e5ca46f6dfbd3081442ec93f232aac8aba492e2d2edee694f975c",
+      "expected_body_sha256": "6ab7036ec40693b23cf55c9692f305d35e8183ad592bd3afc573a448bcca7891",
       "metadata": {
         "applicability": "Individually reasonable admission, service, improvement or financial decisions cannot coexist under the same resource and protection conditions.\nNew releases create future operating demand or a proposed reallocation moves burden to another commitment or recipient.",
         "author": "Anna Lubenchenko",
@@ -2349,7 +2349,7 @@
           "flow-capacity",
           "commitments-forecasting"
         ],
-        "unit_version": "0.1.9",
+        "unit_version": "0.1.10",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md"

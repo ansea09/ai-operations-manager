@@ -2,12 +2,12 @@
 id: OM.M03
 kind: model
 title: Shared Capacity, Active Work and Waiting
-version: 0.1.5
+version: 0.1.6
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-11-30
+updated: 2026-12-02
 editorial_status: published
 distribution: public
 topics:
@@ -23,7 +23,7 @@ source_refs:
   - id: TENDON-TAMEFLOW-2022
     description: Steve Tendon, The Book of TameFlow, edition 17 January 2022; chapters 3–4, 6, 8 and 14, especially pp. 127–131 and 226–230.
   - id: CIO-TAMEFLOW-2014
-    description: The CIO's Guide to Breakthrough Project Portfolio Performance, supplied 2014 edition; chapter 2, When IT Is the System Constraint. Qualified full-reading findings identify the build-to-run demand mechanism; no book gain or universal ratio is adopted.
+    description: The CIO's Guide to Breakthrough Project Portfolio Performance, 2014 edition, chapter 2, When IT Is the System Constraint. The chapter describes the build-to-run demand mechanism; no book gain or universal ratio is adopted.
   - id: FPF-OPS19-423f9d3
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6056-L6292
 relations:
