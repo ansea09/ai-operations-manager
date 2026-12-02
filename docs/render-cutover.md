@@ -39,9 +39,54 @@ Set the private pagination key on each instance from the same Render secret. Pre
 5. Render exposes permanent disk deletion. Omitting the disk from a Blueprint does not prove detachment. Verify the production backup, independent restoration, staging rehearsal, working release-mode deployment, forward recovery path and current resource identity before authorizing that deletion. Verify the service details afterwards. Keep both hostnames attached to this service.
 6. Repeat a rolling deployment on the diskless production service with probes for both URLs. Record real MCP operations throughout and distinguish unobserved intervals from successful samples. Keep the independent backup. Remove or suspend the temporary service when the rehearsal is complete. [Render disk limits](https://render.com/docs/disks#disk-limitations-and-considerations).
 
+## Check the publication decision from Render before deploying
+
+For each release to the existing service, test the candidate, publish its snapshot in the independent publication record and record the revision that admits it. The operator and Render can receive different copies of that record during propagation. For the 0.19.1 release, GitHub returned the new decision to the operator while the replacement instance reported `policy_snapshot_unlisted` throughout its 60-second startup window.
+
+From a clean checkout of the approved Git commit, use an authenticated GitHub CLI and Render CLI. Set `AOM_SERVICE_ID` to the target service ID, `AOM_COMMIT` to the full approved Git SHA and `AOM_POLICY_REVISION` to the policy revision that admitted the candidate. Run the preflight on its own to see whether Render is ready.
+
+```sh
+python -B scripts/deploy_render.py --service "$AOM_SERVICE_ID" \
+  --commit "$AOM_COMMIT" --min-revision "$AOM_POLICY_REVISION"
+```
+
+The command builds the corpus snapshot from that checkout and checks that the published decision permits both activation and serving. It asks the running Render service for `GET /ops/publication-policy`. This read-only route returns the revision and SHA-256 of the policy document the instance currently accepts. The command compares both values with the operator's copy. An older revision can mean that the decision is still propagating. A document with the same revision and a different digest requires investigation.
+
+Start the rollout probe below, then submit the release through the same command.
+
+```sh
+python -B scripts/deploy_render.py --service "$AOM_SERVICE_ID" \
+  --commit "$AOM_COMMIT" --min-revision "$AOM_POLICY_REVISION" --deploy
+```
+
+This second invocation checks again before requesting the exact commit. If the check fails, inspect the decision for that snapshot and the response from the target service. A successful check on the operator's machine, either domain's `/healthz`, or a fixed wait cannot substitute for the policy read on Render. If the submission's outcome is uncertain, check Render's deploy history for the commit and deploy ID before taking further action.
+
+### Installing the preflight on an older running service
+
+An instance running a version that predates the receipt route returns HTTP 404. For that transition, open the existing service's **Shell** in the Render dashboard. In the command below, substitute the snapshot from the tested build and the revision of its published decision. Run it in the current instance immediately before submitting the approved commit.
+
+```sh
+python -B - CANDIDATE_SNAPSHOT POLICY_REVISION <<'PY'
+import sys
+from aom.admission import FLAGS
+from aom.common import canonical_bytes, sha256_bytes
+from aom.release_policy import _current
+
+snapshot, minimum = sys.argv[1:]
+policy = _current(refresh=True, timeout=5)
+decision = policy["editions"][snapshot]
+serve, _, activate = FLAGS[decision["disposition"]]
+if policy["revision"] < int(minimum) or not (serve and activate):
+    raise SystemExit("This instance cannot confirm the release.")
+print(snapshot, policy["revision"], sha256_bytes(canonical_bytes(policy)))
+PY
+```
+
+Compare the printed revision and digest with the current operator decision. The digest is SHA-256 over the parsed policy serialized by `aom.common.canonical_bytes`. Submit the release only when the command succeeds and all three values match the release record. Once the running version serves the receipt route, use the automated command for subsequent releases. An unexpected 404 on that version stops the release.
+
 ## Later releases and rollback
 
-Build and validate the source package and both client-facing operations. Publish an explicit decision for the new snapshot, retain the permitted previous release and deploy the exact tested commit. Keep the same cursor secret. On a failure before readiness, leave traffic on the healthy edition and inspect the candidate. Keep the two URLs and TLS settings serving through the same Render service.
+The replacement instance checks permission again at startup. The policy may have changed since preflight, or the replacement may read it through a different cache. Keep the same cursor secret, both hostnames and TLS settings. If the replacement fails before readiness, the healthy instance continues serving while the operator inspects the candidate.
 
 From a monitoring host with the locked serving dependencies installed, start the probe before triggering the deployment and continue until the new instance has served requests on both addresses. For example, sample for ten minutes with:
 

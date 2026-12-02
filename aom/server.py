@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 from urllib.parse import quote, urlencode
 
-from . import __version__
+from . import __version__, release_policy
 from .web import ASSETS, BOOK, CATALOG, MARK_IMAGE, about_library, edition_page, icon, layout, search_box
 from .admission import serving_policy
 from .common import AOMError, sha256_bytes
@@ -946,11 +946,31 @@ def create_app(store, *, public=None, ready_snapshot=None):
         result = await invoke('get_corpus_status', {})
         return JSONResponse(result, status_code=200 if result['status'] == 'ok' else 503, headers={'Cache-Control': 'no-store'})
 
+    class PublicationPolicyReceipt:
+        async def __call__(self, scope, receive, send):
+            headers = {'Cache-Control': 'no-store'}
+            if not release_policy.managed(library.store):
+                response = Response(status_code=404, headers=headers)
+            elif scope['method'] != 'GET':
+                response = Response(status_code=405, headers={**headers, 'Allow': 'GET'})
+            # The stream yields an empty chunk at EOF. Reject a body on its first bytes.
+            elif scope.get('query_string') or await anext(Request(scope, receive).stream()):
+                response = Response(status_code=400, headers=headers)
+            else:
+                try:
+                    receipt = await anyio.to_thread.run_sync(release_policy.policy_receipt)
+                except AOMError:
+                    response = Response(status_code=503, headers=headers)
+                else:
+                    response = JSONResponse(receipt, headers=headers)
+            await response(scope, receive, send)
+
     information_routes = [Route('/about', about), Route('/editions', editions)] if official else []
     app = Starlette(routes=[Route('/', home), Route('/catalogue', catalogue_entry), Route('/assets/{name}', asset),
         Route('/llms.txt', agent_guide), Route(catalog_path, ai_catalog),
         Route('/publication/{publication}', contents), Route('/unit/{unit}', unit),
         Route('/search', search), Route('/status', status), Route('/healthz', health),
+        Route('/ops/publication-policy', PublicationPolicyReceipt()),
         Route('/connect', connect), Route('/privacy', privacy), Route('/feedback', contact), *information_routes,
         Route('/mcp', Transport(), methods=mcp_methods)], lifespan=lifespan)
     app.state.library = library

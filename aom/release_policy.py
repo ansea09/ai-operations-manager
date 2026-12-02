@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from .admission import FLAGS
-from .common import AOMError
+from .common import AOMError, canonical_bytes, sha256_bytes
 
 FRESH_SECONDS = 30
 FETCH_TIMEOUT = 2
@@ -183,6 +183,12 @@ def install_policy(store, *, snapshot=None, on_retry=None):
     else:
         wait_for_publication(snapshot, on_retry=on_retry)
     (Path(store) / ".release-policy").write_text(FORMAT + "\n", encoding="ascii")
+
+
+def policy_receipt():
+    """Identify the policy this process currently accepts under its normal TTL."""
+    doc = _current()
+    return {"revision": doc["revision"], "sha256": sha256_bytes(canonical_bytes(doc))}
 
 
 def decision(snapshot, *, refresh=False, timeout=FETCH_TIMEOUT):
