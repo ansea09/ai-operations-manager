@@ -174,7 +174,7 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_domain_profiles_are_reachable_from_startup_and_profile_filters(self):
         profiles = {"manufacturing-operations": "OM.G10", "marketplace-fulfillment": "OM.G11",
-                    "maintenance-field-service": "OM.G12"}
+                    "maintenance-field-service": "OM.G12", "scheduled-walk-in-service": "OM.G13"}
         async with self.session() as client:
             status = await client.call_tool('get_corpus_status', {})
             tools = await client.list_tools()
@@ -196,7 +196,8 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                     request = guide['request']
                     self.assertEqual(self.snapshot, request['arguments']['expected_snapshot'])
                     read = await client.call_tool(request['tool'], request['arguments'])
-                    filename = 'maintenance-field-service-operations.md' if uid == 'OM.G12' else topic + '.md'
+                    filename = {'OM.G12': 'maintenance-field-service-operations.md',
+                                'OM.G13': 'scheduled-walk-in-service-operations.md'}.get(uid, topic + '.md')
                     source = ROOT / 'corpus/en/overview' / filename
                     self.assertEqual(source.read_text(), read.structuredContent['data']['text'])
         async with self.web() as web:
@@ -206,8 +207,10 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                 self.assertTrue(any(urlsplit(link).path == '/unit/' + uid for link in home.links))
                 self.assertFalse(any(parse_qs(urlsplit(link).query).get('topic') == [topic] for link in home.links))
             self.assertIn('Physical-asset maintenance, feasible visits and verified restoration.', response.text)
+            self.assertIn('Appointments, walk-ins and joint customer-provider availability.', response.text)
             connect = await web.get('/connect')
             self.assertIn('OM.G12', connect.text)
+            self.assertIn('OM.G13', connect.text)
             self.assertIn('Choose the profile by the result and decision', connect.text)
 
     async def test_maintenance_empty_search_keeps_its_query_and_exposes_the_full_profile(self):
@@ -226,6 +229,28 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
             reading = await web.get(guide)
             self.assertEqual(200, reading.status_code)
             self.assertIn('Maintenance and Field Service Operations', reading.text)
+
+    async def test_scheduled_service_search_preserves_russian_wording_and_shared_method_retry(self):
+        async with self.web() as web:
+            query = 'Можно ли принять клиента без записи перед следующим приёмом?'
+            response = await web.get('/search', params={
+                'q': query, 'topic': 'scheduled-walk-in-service', 'kind': 'pattern',
+                'snapshot': self.snapshot})
+            self.assertEqual(200, response.status_code)
+            page = SearchHTML(response.text)
+            self.assertEqual([], page.cards)
+            self.assertEqual(query, page.inputs['q']['value'])
+            self.assertIn('does not include every method', response.text)
+            guide = next(link for link in page.links if urlsplit(link).path == '/unit/OM.G13')
+            self.assertEqual([self.snapshot], parse_qs(urlsplit(guide).query)['snapshot'])
+            reading = await web.get(guide)
+            self.assertEqual(200, reading.status_code)
+            self.assertIn('Scheduled and Walk-in Service Operations', reading.text)
+            retry = next(link for link in page.links if urlsplit(link).path == '/search'
+                         and parse_qs(urlsplit(link).query).get('q') == [query]
+                         and parse_qs(urlsplit(link).query).get('kind') == ['pattern'])
+            self.assertNotIn('topic', parse_qs(urlsplit(retry).query))
+            self.assert_pinned_links(page)
 
     async def test_former_plant_catalogue_link_shows_the_manufacturing_guide(self):
         async with self.web() as web:

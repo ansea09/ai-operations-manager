@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "2aa9c25c6c883b11817a7431e8018279068c3d3ae471cbbd3f425e360b33c1ea"
+      "sha256": "68553cdaff388672781928741f1663c49d47ff456f0324a76d0c999e85c2b9ae"
     }
   ],
   "publications": [
@@ -42,7 +42,7 @@
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.23.0-operating-problem-diagnosis"
+      "revision": "aom-scheduled-walk-in-service-profile"
     }
   ],
   "unavailable_entries": [
@@ -383,7 +383,7 @@
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
     },
     {
-      "expected_body_sha256": "0ccde70da96f9f079e66c72b7827a451ed0e43227e00d5ce9cbdabfcc07d1ff9",
+      "expected_body_sha256": "e0db510710ffb86daf401af186b2f9f23275ec0519b0eff57303cf127b9bb3ca",
       "metadata": {
         "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.\nA reader describes a delivery delay, displaced commitment or repeat contact and needs to distinguish possible explanations.\nA reader needs English software search entry points for a work request, build failure or QA handoff.",
         "author": "Anna Lubenchenko",
@@ -424,13 +424,13 @@
           "practice-capability",
           "service-portfolio"
         ],
-        "unit_version": "0.9.0",
+        "unit_version": "0.9.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
     },
     {
-      "expected_body_sha256": "fbe67e733894d4fe17f1473a13a3187e249a7c84592ce06bc6bca6e348ac8ee5",
+      "expected_body_sha256": "2dba15e79c593785aeb3418c2253dd3c464945c45e0849e20e24d062172078aa",
       "metadata": {
         "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
         "author": "Anna Lubenchenko",
@@ -459,6 +459,11 @@
             "target": "OM.G12"
           },
           {
+            "note": "Routes appointments, walk-ins and time-bound customer participation to coordinated participants and resources, usable windows and service promises.",
+            "relation_type": "explains",
+            "target": "OM.G13"
+          },
+          {
             "note": "Explains how to retrieve and use conditional navigation guidance while preserving the original operating question.",
             "relation_type": "explains",
             "target": "OM.G04"
@@ -477,7 +482,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.14.0",
+        "unit_version": "0.14.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/using-ai-operations-manager.md"
@@ -573,7 +578,7 @@
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "2aa9c25c6c883b11817a7431e8018279068c3d3ae471cbbd3f425e360b33c1ea",
+      "expected_body_sha256": "68553cdaff388672781928741f1663c49d47ff456f0324a76d0c999e85c2b9ae",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -604,7 +609,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.10.0",
+        "unit_version": "0.11.0",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"
@@ -872,6 +877,79 @@
         "validation_refs": []
       },
       "path": "corpus/en/overview/maintenance-field-service-operations.md"
+    },
+    {
+      "expected_body_sha256": "39233da423866476e53b3c805c1d1d66267617b986e1848e466afb47b4465b94",
+      "metadata": {
+        "applicability": "A service coordinator combines appointments, walk-ins, late arrivals, cancellations or repeat visits with time-bound customer participation.\nBooking capacity, actual attendance, service readiness and delivery of the promised result require different operating decisions.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "published",
+        "id": "OM.G13",
+        "intended_use": "Decide what appointment or walk-in service can proceed or be promised when customers, qualified staff and other resources must meet in a usable window, while preserving existing obligations and the time to the promised result.",
+        "kind": "guide",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Prepare and admit the next useful service operation, including a diagnostic visit whose eventual remedy is unknown.",
+            "relation_type": "explains",
+            "target": "OM.P04"
+          },
+          {
+            "note": "Fit customer participation, qualified staff, space, equipment and turnover into usable windows while protecting existing commitments.",
+            "relation_type": "explains",
+            "target": "OM.P05"
+          },
+          {
+            "note": "Distinguish a booking, a conditional outlook and an agreed start or result promise, including changes after a missed window.",
+            "relation_type": "explains",
+            "target": "OM.P06"
+          },
+          {
+            "note": "Apply the actual priority rule to an urgent arrival and account for displaced appointments and recovery.",
+            "relation_type": "explains",
+            "target": "OM.P07"
+          },
+          {
+            "note": "Carry the case and remaining responsibility from reception through the service and any later result delivery.",
+            "relation_type": "explains",
+            "target": "OM.P12"
+          },
+          {
+            "note": "Preserve request, booking, arrival, readiness, start and result events, including unfinished waits and cancellations.",
+            "relation_type": "explains",
+            "target": "OM.P02"
+          },
+          {
+            "note": "Explain how shared service capacity and future arrivals can create waiting even while the current station is free.",
+            "relation_type": "uses_model",
+            "target": "OM.M03"
+          },
+          {
+            "note": "Recover the consequential service route and joint-resource arrangement when the booking calendar omits them.",
+            "relation_type": "explains",
+            "target": "OM.P15"
+          }
+        ],
+        "source_refs": [
+          "source:HOPP-LOVEJOY-HOSPITAL-2013",
+          "source:Operations-Science-Applied-2026",
+          "source:ZABELLE-BUILT-TO-FAIL-2024",
+          "source:TENDON-TAMEFLOW-2022",
+          "source:TENDON-MUELLER-HYPER-PRODUCTIVE-2015",
+          "source:TAMEFLOW-PATTERNS-2016-02-18",
+          "source:FPF-OPS-SCHEDULED-SERVICE-9d38fbf"
+        ],
+        "title": "Scheduled and Walk-in Service Operations",
+        "topics": [
+          "scheduled-walk-in-service"
+        ],
+        "unit_version": "0.1.0",
+        "validation_refs": []
+      },
+      "path": "corpus/en/overview/scheduled-walk-in-service-operations.md"
     },
     {
       "expected_body_sha256": "d55d2c9d956796eab6bfd43022ba27d4161a6cb2c1fee8ff676f608a739bc9ea",

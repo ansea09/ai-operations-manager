@@ -1,6 +1,6 @@
 {
   "schema_version": "aom-search-entry-terms-v1",
-  "dictionary_version": "1.6.0",
+  "dictionary_version": "1.7.0",
   "definition": "An entry term is a reader's wording that can lead to an authored operating question. It is a discovery aid, not a synonym assertion, diagnosis, or instruction to apply a method.",
   "maintenance_rule": "An editor adds or changes an entry only with an observed wording problem, an available authored source section, an ordinary example, a boundary example, and a regression check. Keep the list small; review terminology with changes to its source sections. Do not add private case text.",
   "matching_rule": "Match complete case-insensitive word sequences in the original query. Show at most two matching entries and two short English queries per entry. Working questions use the listed English word forms. A question matches an explicit phrase or one clue from each group in a rule, in any order. A single ambiguous symptom is insufficient. Exclusions apply to the whole question. Never change the submitted query automatically.",
@@ -11,7 +11,8 @@
     {"section": "OM.G09:choose-the-method", "label": "Choose a method for Software Operations", "topic": "software-operations"},
     {"section": "OM.G10", "label": "Choose a method for manufacturing operations", "topic": "manufacturing-operations", "former_topics": ["plant-warehouse-operations"]},
     {"section": "OM.G11", "label": "Choose a method for marketplace fulfillment and pickup networks", "topic": "marketplace-fulfillment"},
-    {"section": "OM.G12", "label": "Choose a method for maintenance and field service operations", "topic": "maintenance-field-service"}
+    {"section": "OM.G12", "label": "Choose a method for maintenance and field service operations", "topic": "maintenance-field-service"},
+    {"section": "OM.G13", "label": "Choose a method for scheduled and walk-in service operations", "topic": "scheduled-walk-in-service"}
   ],
   "word_forms": {
     "order": ["orders"],
@@ -187,6 +188,16 @@
     }
   ],
   "entries": [
+    {
+      "id": "scheduled-walk-in-service",
+      "input_terms": ["appointment", "appointments", "walk-in", "walk-ins", "no-show", "no-shows", "booked slot", "service slot", "joint availability", "customer arrival", "client arrival", "по записи", "без записи", "живая очередь", "живой очереди", "неявка клиента", "клиент не пришел", "клиент не пришёл", "запись на прием", "запись на приём", "окно приема", "окно приёма"],
+      "definition": "Connect an appointment or walk-in request to the customer's presence, qualified provider, resources and time window needed for service together.",
+      "boundary": "A booking, arrival or apparently free slot alone does not establish readiness, completed service or permission to displace an existing appointment. Choose by the decision: a scheduling software release belongs in Software Operations; a professional priority remains with its authorized decision maker.",
+      "queries": ["walk-in", "scheduled service"],
+      "source_sections": ["OM.G13"],
+      "ordinary_example": "A walk-in arrives before the next appointment. Can the provider complete service and restore the required room and equipment in time?",
+      "boundary_example": "An appointment-booking company asks whether its scheduling software release is ready. Use Software Operations for the software delivery decision."
+    },
     {
       "id": "maintenance-field-service",
       "input_terms": ["field service", "service visit", "technician visit", "equipment repair", "asset restoration", "preventive maintenance", "preventative maintenance", "planned maintenance", "condition-based maintenance", "onsite repair", "on-site repair", "on site repair"],

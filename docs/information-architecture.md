@@ -184,3 +184,11 @@ This design follows the distinction between publication assembly and semantic re
 These grounds do not require another Suite, embeddings or duplicate publications. The implementation uses the distinctions needed by this operations library while retaining its own model, pattern, guide, case and trade-off forms.
 
 © 2026 Anna Lubenchenko. [CC BY 4.0](../LICENSES/CC-BY-4.0.txt).
+
+## Scheduled and walk-in service profile
+
+G13 adds the `scheduled-walk-in-service` profile topic for decisions requiring customer and provider participation in a usable time window. It distinguishes the service case, booking, arrival, readiness, operation and promised result. Its entry routes lead to P04/P05/P06/P07/P12/P02 and the shared-capacity account, preserving existing method IDs and the other profiles. G04, G05, the reader, bootstrap guidance and search recovery point to the same canonical guide.
+
+This topic locates G13; it does not claim that every applicable method has that tag. Profile-filter context offers the complete guide and an explicit query retry without the topic. The entry dictionary adds bounded English and Russian appointment/walk-in wording; suggestions never rewrite or execute the query. Generic service wording and asset-restoration questions retain their other routes.
+
+Acceptance checks cover inclusion in the explicit selection, full exact reading, source and relation resolution, direct and recovered discovery, profile-filter recovery with preserved query parameters, missing-profile behavior and rendered guide links. Source review and constructed decision pairs separately check feasible and conflicting walk-ins, joint calendars, released versus merely unattended bookings, diagnostic readiness, downstream delivery and preservation of customer waiting. These checks establish the stated candidate behavior; they are not a report of a production deployment or field outcomes.

@@ -2,7 +2,7 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.10.0
+version: 0.11.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -49,6 +49,8 @@ Steve Tendon, *The Book of TameFlow*.
 
 **Contribution used in AOM:** M03/M11/P19 distinguish active work, prospective workload and later operating demand. P04/P05/T01 use preparation and the distinction between productive, protective and excess capacity. P05/P06/P18/P19 preserve different buffer purposes and actual response windows. G07 and the G09–G11 domain applications distinguish ready-input protection before a constraint (DBR), shared deadline protection (CCPM project and TameFlow MOVE buffers), and additional capacity on nonconstraints that can recover disturbances (protective capacity). On pp. 142 and 184, Tendon describes DBR as a time buffer because the ready supply must cover the interval until replenishment reaches the constraint. His team-board signal is the constraint taking an item into processing. Chapter 13's comparison of consumption with progress is retained without adopting every CCPM planning practice. A generic calendar gap is not automatically that control arrangement; a general incident-response reserve is not automatically TameFlow protective capacity. M13/P18 examine consequences of reporting and responses. G12 uses the preparation-at-joins account and the distinction between protective and excess capacity, qualified by its next-operation and response-window conditions. Fixed ratios, promised gains, universal constraint rules and unqualified claims of cost-free capacity are not adopted.
 
+G13 additionally uses chapter 2, printed pp. 43–45, and chapter 3, pp. 47–48, to preserve customer waiting outside the admitted process; chapter 11, pp. 173–174, and chapter 14, pp. 230–232, for right-sized preparation and inputs needed at later operations; and chapter 15 for separately useful exploratory work. These are selected original passages. A diagnostic visit can be ready before its eventual remedy is known. Customer effort is not assumed free, and the complete return from temporary use of protected capacity comes from OPS.8.2 rather than from TameFlow alone.
+
 <a id="OM.G08:TAMEFLOW-PATTERNS-2016-02-18"></a>
 ### TameFlow Patterns
 
@@ -57,6 +59,8 @@ Steve Tendon, *TameFlow Patterns: How to Design Organizations that Flow*.
 **Edition and sections:** 18 February 2016; the available unfinished 45-page installment; chapter 1, *Patterns and Pattern Languages*, especially pp. 3–9 and 19–33
 
 **Contribution used in AOM:** G04 uses context, forces, resulting context, related patterns and confidence assessment to motivate conditional composition. Its receiving-result contracts and branching examples are authored AOM additions. The brief phrase “more to come” marks the source's unfinished boundary; this edition is not a complete later practice catalogue.
+
+G13 uses the same context-sensitive pattern contribution and checks changed conditions. The 2016 installment supplies no appointment, no-show or overbooking model.
 
 <a id="OM.G08:CIO-TAMEFLOW-2014"></a>
 ### The CIO's Guide to Breakthrough Project Portfolio Performance
@@ -112,6 +116,14 @@ In OM.P06, a date bound uses `P(completion date <= d)`; a minimum count uses `P(
 ## Flow, resource and economic sources
 
 The authoring work used selected sections of these sources, rather than claiming complete readings of all the books. Their contribution remains attributed when AOM supplies its own application, example or boundary check.
+
+<a id="OM.G08:TENDON-MUELLER-HYPER-PRODUCTIVE-2015"></a>
+### Hyper-Productive Knowledge Work Performance
+
+Steve Tendon and Wolfram Müller, *Hyper-Productive Knowledge Work Performance: The TameFlow Approach and Its Application to Scrum and Kanban*. J. Ross Publishing, 2015. ISBN 9781604271065.
+
+**Edition and contribution:** Selected original passages from chapter 18 on Drum-Buffer-Rope and Kanban distinguish a replenishment signal from system permission to admit more work. G13 adapts that distinction to service admission: a temporarily free station does not by itself support another commitment. Its service schedules are AOM constructions; software boards, tokens, fixed buffer sizes and universal FIFO are not imposed.
+
 
 <a id="OM.G08:TENDON-STANDING-ON-BITS-2022"></a>
 ### Standing on Bits
@@ -192,6 +204,17 @@ Todd R. Zabelle, *Built to Fail: Why Construction Projects Take So Long, Cost To
 
 The maintenance and depot examples are AOM constructions. The complete outage conditions also use MNT.7; the connected operating account uses OPS.11.1. The book's reported project gains, stock horizons, WIP limits and standardization proportions do not supply service promises or operating limits for another asset. Shorter work at one location can create demand elsewhere. A modular exchange needs a qualified technical basis; a program relying on a repairable pool also needs replenishment that supports its continuing promises. Other arrangements retain their actual supply and disposition routes. Construction completion does not by itself establish readiness of the service that will use the facility. No reported project comparison is presented as an isolated causal estimate for one control change.
 
+G13 also uses selected original passages in chapter 4, physical PDF pp. 108–112 and 116–117, chapter 5, pp. 168–169, and chapter 6, pp. 196–197. These support conditional adaptations of capacity and arrival variability, next-operation readiness, service-dependent protection and bunching created by scheduling policy. Construction timing conventions and project effect estimates are not transferred to appointment services.
+
+<a id="OM.G08:HOPP-LOVEJOY-HOSPITAL-2013"></a>
+### Hospital Operations
+
+Wallace J. Hopp and William S. Lovejoy, *Hospital Operations: Principles of High Efficiency Health Care*. FT Press, ©2013, first printing November 2012. ISBN 9780132908665.
+
+**Edition and sections:** The local dossier and selected original passages: §4.2.3.1–3, printed pp. 260–263; §4.3.2.2–3, pp. 268–270; §5.2.4.2, pp. 367–369; §5.4.2.1–2, pp. 396–402; synchronization discussion p. 410; Appendix A, pp. 566–570. These locate the preparation, booking, arrival and service questions; the hospital-specific clinical and professional rules remain outside this operating profile.
+
+**Contribution used in AOM:** G13 distinguishes waiting until an appointment from waiting during the visit, checks simultaneous resources and necessary downstream provision, separates offered places from confirmed bookings, and follows the promised result after contact ends. Reassignment needs the actual cancellation or allocation rule. Fairness and governing priority remain conditions, not conclusions from a utilization or cost calculation. Source thresholds, scheduling examples and clinical choices are not general service prescriptions. A source arithmetic error on printed p. 501 is not used; G13 uses independently constructed, checked numbers. The source book and dossier are not included in this package.
+
 <a id="OM.G08:Operations-Science-Applied-2026"></a>
 ### Operations Science Applied
 
@@ -202,6 +225,8 @@ Mark Spearman, Jeff Bell and Ed Pound. *Operations Science Applied*. Hercher, fi
 **Contribution used in AOM:** G07/P05 distinguish the means of protection and compare feasible combinations. G10 applies this distinction to make-to-stock, assemble-to-order, make-to-order and uncertain engineering or repair routes. G11 applies it to regional availability, parcel flow, departures and pickup-point intake: stock can precede demand, while a particular customer's delivery still requires usable processing and transport capacity. Both profiles retain the full time until replenishment becomes usable, competing claims, the distinction between service measures, and the effect of changed demand or mix.
 
 The buffer revision uses Anna Lubenchenko's local *Operations Science Applied* dossier, including its source locators and formula caveats. This identifies the reading basis; the dossier and underlying book are not distributed in the public package. The AOM prose and schedules are authored adaptations, not reported results from the book's companies. Specific queueing and inventory approximations, numerical utilisation targets, equal-cost conditions and reported scenario gains are not universal design rules. The profile examples do not rely on the edition's disputed formula renderings or arithmetic.
+
+G13 also uses the dossier’s accounts of chapters 16–17, Bookshelf pp. 255–269, and the service cases St. Mary’s, pp. 311–316, and Highland, pp. 317–322. They support joint resource availability, completion beyond the local visit, qualified pooling and reserve protecting a named start. The two-hour Highland gap is a case-specific arrangement, not a universal scheduling rule. Modeled financial values are not observed earnings; overlapping cases in Hospital Operations and this book are not independent replications. This extension reads the complete local dossier and its locators, not a newly obtained original book transcript.
 
 <a id="OM.G08:Warehouse-Distribution-Science-2019"></a>
 ### Warehouse & Distribution Science
@@ -518,3 +543,10 @@ Anatoly Levenchuk, FPF Library, CC BY 4.0. OPS.9 — constraint inquiry supplies
 Anatoly Levenchuk, FPF Library, CC BY 4.0. FPF E.11.PUR — pattern-use reasoning supplies the source contribution named by the referencing AOM unit. The pinned publication link preserves the source commit and line range; a later edition does not silently replace that authoring basis.
 
 [Public source and retained edition](https://github.com/ailev/FPF/blob/d325a051ac7b2bb37cd870f90b4ed8b2d0426e58/FPF-Spec.md?plain=1#L110526-L110971).
+
+<a id="OM.G08:FPF-OPS-SCHEDULED-SERVICE-9d38fbf"></a>
+### Operating support for scheduled and walk-in services
+
+Anatoly Levenchuk, *Operations Management Principles Framework*, source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`, MCP FPF Tools snapshot `20261126T210836Z-2911a9cddef818df`. The complete OPS.8.2, OPS.10.2 and OPS.13 methods were read for G13. Their contribution is temporary use of reserve with a complete return to protected service, joint resource/calendar feasibility, and service commitments preserving scope, uncertainty and authority. G13 adds customer participation, appointment and walk-in routes and constructed receiving products. Existing AOM methods retain their own source editions.
+
+[OPS.8.2, retained passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L2572-L2786) · [OPS.10.2, retained passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3433-L3696) · [OPS.13, retained passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4413-L4639) · [Current OPS in FPF Tools](https://fpf.tools/OPS) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

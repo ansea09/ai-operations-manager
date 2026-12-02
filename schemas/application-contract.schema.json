@@ -2030,6 +2030,7 @@
             "manufacturing-operations",
             "marketplace-fulfillment",
             "maintenance-field-service",
+            "scheduled-walk-in-service",
             "plant-warehouse-operations"
           ]
         },
