@@ -76,8 +76,8 @@ def home_introduction(catalogue_url, reading_urls, *, show_book):
         '<a href="/connect">Connect your AI assistant</a></p></div></section>'
     )
     starts = (
-        ('OM.G04:start-observation', 'If something is happening and you want to understand why, start with '
-         'what you have observed.', 'Investigate an observed problem'),
+        ('OM.G04:start-observation', 'Unsure where to start? Describe one problem in your own words. '
+         'What happened and who needed things to go differently?', 'Investigate an observed problem'),
         ('OM.G04:start-proposed-change', 'If someone has already suggested a change, start with the proposal '
          'and the result they expect it to produce.', 'Assess a proposed change'),
         ('OM.C02', 'If you would like to see a method in use first, follow a worked example. A service owner '

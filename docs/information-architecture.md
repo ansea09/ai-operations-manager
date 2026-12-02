@@ -46,6 +46,8 @@ The two situation entries address what a reader knows on arrival. One begins wit
 
 The site offers the entries beside discovery and after a zero-hit search. The MCP catalogue and empty-search result supply equivalent, snapshot-pinned reading requests under `situation_entries` when the selected edition contains the sections. These publication-wide choices are independent of the query and active filters. Literal hit counts, working-question suggestions and direct material retrieval retain their separate meanings. The opening guide tells a URL-only assistant how to use the entries in conversation.
 
+Readers who want to describe a problem before choosing a solution can also find the [framing question](../corpus/en/overview/compose-patterns-through-receiving-results.md#OM.G04:frame-the-problem) in search and the working-question directory. It opens inside the observation entry. The first usable result is a problem statement the user can correct in their own words.
+
 ## Deciding whether an approval needs a reminder
 
 The approval question in search has a direct link to the waiting decision before its method choices. MCP clients can follow the optional `data.question_routes[].decision_guide.request` at the returned snapshot. The short approval page also explains the three possible actions. Confirm responsibility if receipt is unclear, keep the agreement while its conditions hold and the next action is still ahead, or check whether a due action has already happened and follow up if it remains outstanding. P12 helps reconcile an unresolved handoff. P03 applies when the team also needs to explain a delay.

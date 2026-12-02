@@ -11,13 +11,13 @@ SCENARIO_ENTRY = (
 )
 
 BOOTSTRAP = (
-    ENTRY_FALLBACK + ' ' + SCENARIO_ENTRY + ' Choose a full profile by result: OM.G09 Software Operations; '
-    'OM.G10 Manufacturing Operations; OM.G11 Marketplace Fulfillment and Pickup Networks; '
-    'OM.G12 Maintenance & Field Service Operations. Otherwise use route="OM.G04" for late orders, displaced promises '
-    'or repeat contact; data.situation_entries covers observations and proposed changes. If the guide is unavailable, '
-    'say so and use the catalogue. Read applicable methods fully at one snapshot with read_materials. '
-    'Use public search terms. Keep enterprise records in the client. Populate the case note with known facts, '
-    'open facts and how to check them. AOM supplies methods; the case supplies evidence and authority.'
+    ENTRY_FALLBACK + ' ' + SCENARIO_ENTRY + ' For problem framing, invite one episode in the user’s words. '
+    'Use FPF Tools if connected or offer its connection once. Suggest one next step unprompted. '
+    'Read the full profile by result: OM.G09 Software Operations, OM.G10 Manufacturing Operations, '
+    'OM.G11 Marketplace Fulfillment and Pickup Networks, OM.G12 Maintenance & Field Service Operations. '
+    'Otherwise use route="OM.G04"; see data.situation_entries. If a guide is unavailable, say so and use the catalogue. '
+    'Read applicable methods fully at one snapshot with read_materials. Use public search terms. For a case note, '
+    'return it populated with known case facts, open facts and how to check them. The case supplies evidence and authority.'
 )
 
 PARTIAL_STARTUP = (

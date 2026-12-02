@@ -255,6 +255,8 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                     response = await web.get(path, params=args)
                     page = self.html(response)
                     self.assertIn('<h2>Start with your situation</h2>', response.text)
+                    if path in ('/', '/introduction'):
+                        self.assertIn('Unsure where to start?', response.text)
                     starts = [
                         ('OM.G04:start-observation',
                          'Investigate an observed problem' if path == '/introduction' else 'Describe what is happening'),

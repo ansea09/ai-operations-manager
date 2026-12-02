@@ -152,6 +152,21 @@
       ]
     },
     {
+      "section": "OM.G04:frame-the-problem",
+      "question": "How can I describe the problem before choosing a solution?",
+      "check": "Start with one episode. Whose work was affected, what did they need, and what actually happened?",
+      "phrases": ["describe the problem", "describe our problem", "describe an operating problem", "frame the problem", "reframe the problem", "put the problem into words", "formulate the problem", "write a problem statement", "a better problem statement"],
+      "exclude": ["math problem", "algebra", "homework", "coding exercise", "problem statement parser", "translate the problem statement"],
+      "clues": [
+        [["where to start", "where to begin", "where do i start", "how do we start", "where should we begin", "how do i describe", "how can i describe"], ["operating problem", "operational problem", "this situation", "what happened at work", "problem at work"]],
+        [["problem statement", "problem formulation", "our problem", "the issue"], ["reword", "reframe", "put into words", "formulate", "help us describe", "struggling to describe"]]
+      ],
+      "choices": [
+        {"unit": "OM.P13", "when": "The intended result or the person who needs it is still unclear.", "work_product": "A problem statement naming the affected work and the result needed."},
+        {"unit": "OM.P02", "when": "The affected work is clear but accounts disagree about what happened.", "work_product": "A comparison of the accounts and the observation that could settle the difference."}
+      ]
+    },
+    {
       "section": "OM.G04:request-purpose",
       "question": "What problem does this request need to solve?",
       "check": "Check the initiating observation, the person who will use the result and existing agreements. What evidence of purpose or receiving use is still missing for the next action?",
