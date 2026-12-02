@@ -213,7 +213,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             for origin in settings.origins:
                 async with self.web(app, origin, {'X-Forwarded-Host': 'untrusted.example'}) as http:
                     home = await http.get('/')
-                    self.assertIn('<h1>Operations methods <em>library</em></h1>', home.text)
+                    self.assertIn('<h1>AI Operations Manager</h1>', home.text)
                     self.assertIn('Accept', home.headers['vary'])
                     catalog_path = re.fullmatch(r'<([^>]+)>; rel="ai-catalog"', home.headers['link'])[1]
                     self.assertIn(f'rel="ai-catalog" href="{catalog_path}"', home.text)

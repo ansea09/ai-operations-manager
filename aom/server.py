@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import quote, urlencode
 
 from . import __version__, release_policy
-from .web import ASSETS, BOOK, CATALOG, MARK_IMAGE, about_library, edition_page, icon, layout, search_box
+from .web import ASSETS, CATALOG, MARK_IMAGE, about_library, edition_page, home_introduction, icon, layout, search_box
 from .admission import serving_policy
 from .common import AOMError, sha256_bytes
 from .discovery import profile_route, question_routes
@@ -533,17 +533,15 @@ def create_app(store, *, public=None, ready_snapshot=None):
         cards = {row['id']: row for row in catalogue['data']['sections']}
         routes = await section_index(set(cards) & {'OM.G04', 'OM.G09'}, publication, snapshot)
         entries = [('OM.G06', 'Understand the operating manager’s work', 'See how work, commitments and resources fit together.'),
-                   ('OM.G04', 'Start with an operating question', 'Choose a method by the result you need next.'),
+                   ('OM.G04', 'Compose patterns through receiving results', 'Choose a method by the result you need next.'),
                    ('OM.G07', 'Find a concept or distinction', 'Clarify a term when its meaning changes a decision.')]
         url = contents_url(publication, snapshot)
         facets = catalogue['data'].get('facets', {})
-        content = ('<div class="hero"><div class="hero-copy"><div class="kicker">' + escape(publication) + '</div>'
-                   '<h1>Operations methods <em>library</em></h1>'
-                   '<p class="lead">Find a method for the operating decision in front of you. '
-                   'Start with what you have observed or with a change someone has proposed.</p>'
-                   + situation_navigation(catalogue['data'], snapshot) + '</div>'
-                   + (BOOK if 'OM.G04' in cards else '') + '</div>' + filter_form(facets, snapshot) +
-                   '<section class="home-section"><div class="section-heading"><h2>Start with your work</h2>' +
+        reading_urls = {sid: unit_url(sid, publication, snapshot) for sid in routes.get('OM.G04', {})}
+        if 'OM.C02' in cards:
+            reading_urls['OM.C02'] = unit_url('OM.C02', publication, snapshot)
+        content = (home_introduction(url, reading_urls, show_book='OM.G04' in cards) + filter_form(facets, snapshot) +
+                   '<section class="home-section"><div class="section-heading"><h2>Library guides</h2>' +
                    anchor(url, f'All {len(cards)} materials') + '</div><div class="entries">')
         for uid, label, description in entries:
             if uid in cards:
@@ -569,9 +567,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
                         escape(description) + '</p></article>')
         if profile_ids:
             content += '</div></section>'
-        content += ('<aside class="agent-strip"><h2>Use the library with your assistant</h2>'
-                    '<a href="/connect">Connect MCP</a></aside>' +
-                    question_links(cards, routes, publication, snapshot, linked=profile_ids) +
+        content += (question_links(cards, routes, publication, snapshot, linked=profile_ids) +
                     '<details><summary>Explore by operating topic</summary><ul class="topics">')
         for row in facets.get('topics', []):
             content += '<li>' + anchor(contents_url(publication, snapshot, topic=row['value']),
