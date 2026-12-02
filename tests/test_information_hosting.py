@@ -39,6 +39,7 @@ class ReaderHTML(HTMLParser):
         self.tags.append(tag)
         if tag == 'a' and 'href' in attrs:
             self.links.append(attrs['href'])
+            self.labels.append('')
             self.in_link = True
         if tag == 'article' and 'data-unit' in attrs:
             self.card_ids.append(attrs['data-unit'])
@@ -55,7 +56,11 @@ class ReaderHTML(HTMLParser):
         if self.in_canonical:
             self.canonical.append(data)
         if self.in_link:
-            self.labels.append(data)
+            self.labels[-1] += data
+
+    def href_for(self, label):
+        href, = [url for text, url in zip(self.labels, self.links, strict=True) if text == label]
+        return href
 
 
 @unittest.skipUnless(SDK, 'Install serving dependencies for reader routes.')
@@ -114,6 +119,37 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             route = next(url for url in page.links if urlsplit(url).path == '/unit/' + sid)
             self.assertEqual([self.snapshot], parse_qs(urlsplit(route).query)['snapshot'])
 
+    async def test_home_links_open_the_catalogue_connection_instructions_and_worked_case(self):
+        async with self.web() as web:
+            home = self.html(await web.get('/'))
+            catalogue = await web.get(home.href_for('Browse the methods'), follow_redirects=True)
+            self.assertEqual('/publication/AOM.Library', catalogue.url.path)
+            self.assertEqual(set(self.units), set(self.html(catalogue).card_ids))
+
+            connect = await web.get(home.href_for('Connect your AI assistant'))
+            self.assertEqual('/connect', connect.url.path)
+            self.assertEqual(200, connect.status_code)
+            self.assertIn('Connect your MCP client', connect.text)
+            self.assertIn(self.settings.origin + '/mcp', connect.text)
+
+            case = await web.get(home.href_for('Read the worked example'))
+            self.assertEqual('/unit/OM.C02', case.url.path)
+            self.assertEqual(self.snapshot, case.url.params['snapshot'])
+            self.assertEqual(self.source('OM.C02'), ''.join(self.html(case).canonical))
+
+    async def test_home_omits_situation_and_case_links_for_a_subset_without_them(self):
+        subset = build(ROOT / 'examples/i1/s1', Path('selection.json'), self.store)['snapshot']
+        activate(self.store, subset, self.snapshot)
+        app = create_app(self.store)
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://localhost') as web:
+            response = await web.get('/')
+        self.assertEqual(200, response.status_code)
+        page = ReaderHTML()
+        page.feed(response.text)
+        for label in ('Investigate an observed problem', 'Assess a proposed change', 'Read the worked example'):
+            self.assertNotIn(label, page.labels)
+        self.assertFalse(any(urlsplit(url).path.startswith('/unit/OM.') for url in page.links))
+
     async def test_situation_starts_on_home_catalogue_and_empty_search_open_the_exact_sections(self):
         async with self.web() as web:
             for path, args in [('/', {}), ('/publication/AOM.Library', self.params()),
@@ -122,10 +158,15 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                     response = await web.get(path, params=args)
                     page = self.html(response)
                     self.assertIn('<h2>Start with your situation</h2>', response.text)
-                    for sid, label in [('OM.G04:start-observation', 'Describe what is happening'),
-                                       ('OM.G04:start-proposed-change', 'Check a proposed change')]:
-                        self.assertIn(label, page.labels)
-                        url, = [link for link in page.links if urlsplit(link).path == '/unit/' + sid]
+                    starts = [
+                        ('OM.G04:start-observation',
+                         'Investigate an observed problem' if path == '/' else 'Describe what is happening'),
+                        ('OM.G04:start-proposed-change',
+                         'Assess a proposed change' if path == '/' else 'Check a proposed change'),
+                    ]
+                    for sid, label in starts:
+                        url = page.href_for(label)
+                        self.assertEqual('/unit/' + sid, urlsplit(url).path)
                         self.assertEqual({'publication': ['AOM.Library'], 'snapshot': [self.snapshot]},
                                          parse_qs(urlsplit(url).query))
                         read = self.html(await web.get(url))

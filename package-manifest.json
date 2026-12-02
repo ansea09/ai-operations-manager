@@ -112,8 +112,8 @@
     },
     {
       "path": "aom/assets/library.css",
-      "bytes": 15107,
-      "sha256": "d6f0b99784f2e94029c7bfb0d886e81b84a68a04e9cf5fc02f45f9e3c4b112dc",
+      "bytes": 14915,
+      "sha256": "f698b803d35f3b8ffc574dd40ff83df19ef5737f6174db1643e26589c5b0a9ef",
       "license": "MIT"
     },
     {
@@ -219,10 +219,10 @@
       "sha256": "5e0fc146f50cd0bc5c9e856a69aa3b18411cb4ce6746810e1563432a40e17c4c"
     },
     {
-      "bytes": 72709,
+      "bytes": 72336,
       "license": "MIT",
       "path": "aom/server.py",
-      "sha256": "7a31de7bc69ea33fb096eda23649084ce67ad97786b5268106ea6f6702241fe6"
+      "sha256": "d976b2fa0064eef64b38adf12e6f409505fb8ff739d5be5357d87c3b7a74328d"
     },
     {
       "bytes": 21676,
@@ -238,8 +238,8 @@
     },
     {
       "path": "aom/web.py",
-      "bytes": 7887,
-      "sha256": "4550b6bbb8b6c09c20bf835f2b3cf803832bb87d2b1dcd1619f2c29b141382f3",
+      "bytes": 11962,
+      "sha256": "a4b915489f947419006226edbed3765a39fdc1195560e183659b99b35868cf86",
       "license": "MIT"
     },
     {
@@ -879,10 +879,10 @@
       "sha256": "ad5b66186271c79cb8d38ce35910b5828e7fcaf22606f52655b2f8a48e3da67f"
     },
     {
-      "bytes": 21674,
+      "bytes": 23917,
       "license": "MIT",
       "path": "tests/test_information_hosting.py",
-      "sha256": "0a2214aea95b3c4e4e41ed3a8f8a85d6f10c34979fbe37c66d5102d09280d061"
+      "sha256": "b45684866c837091c406f04eabdec3e1c3b25fd2683db13b59f13f0895645a76"
     },
     {
       "bytes": 13602,
@@ -897,10 +897,10 @@
       "sha256": "c6ce34f7477dc4e332325b7fb5079bca443263dfa1d7bad072aaca628836a38e"
     },
     {
-      "bytes": 43001,
+      "bytes": 42987,
       "license": "MIT",
       "path": "tests/test_public_hosting.py",
-      "sha256": "ef412ac7854b626ab2e522a720498dd7a08eae3089ca08ae455aa10ebef7ec91"
+      "sha256": "8772a7c33fcc73e3f5f1ee08e5f690ee89ca7cd932f5a864fe2e4c464fc67869"
     },
     {
       "bytes": 8765,
@@ -987,5 +987,5 @@
       "sha256": "dda9f46c1f9130c5e8bfdcddedb0779f8ba3e743cb999f5a67a2d3692fe7fed8"
     }
   ],
-  "content_id": "ecab53595f5e23caff8beeb63ee06384e06e0af6512b8402ed238ffd7e10ec66"
+  "content_id": "517cd885d8af66eabd72b824a70692282fb549259d4ee656c88788deca2340db"
 }
