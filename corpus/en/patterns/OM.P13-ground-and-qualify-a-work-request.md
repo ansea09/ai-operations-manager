@@ -2,7 +2,7 @@
 id: OM.P13
 kind: pattern
 title: Ground and Qualify a Work Request
-version: 0.4.2
+version: 0.4.3
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -17,14 +17,10 @@ applicability:
   - A request's purpose, evidence, intended change or consequential unknowns are unclear or contested.
   - The practitioner needs to distinguish a sound inquiry from a premature implementation request.
 source_refs:
-  - id: AOM-OPS-GUIDES-2026-11-26
-    description: Internal design input for reconsidering continuing work; examples are constructed.
-  - id: AOM-R1R4-2026-11-26
-    description: Internal authored extension from discussion material; examples are constructed.
+  - id: AOM-OPERATING-GUIDES
+    description: The guide describes when to reconsider continuing work. The examples are constructed.
   - id: FPF-PUR-d325a051
     url: https://github.com/ailev/FPF/blob/d325a051ac7b2bb37cd870f90b4ed8b2d0426e58/FPF-Spec.md?plain=1#L110526-L110971
-  - id: AOM-user-design-input-2026-11-20
-    description: Request to check grounding, the problem being addressed, the work product and its receiving use before selecting a method and preparing work.
 relations:
   - type: continues_with
     target: OM.P14
@@ -148,9 +144,9 @@ The internal evaluation specification defines P13-A through P13-D and cross-cutt
 
 This AOM procedure uses the E.11.PUR distinctions between problem-frame fit and an actual problem, an expected and achieved result, current reusable grounds and repeated work, and recommendation and authorization. This does not claim to implement C.22.PFR or the complete FPF pattern-use protocol. E.11.PUR by Anatoly Levenchuk, FPF Library, was read in full through MCP FPF Tools at snapshot `20261119T222731Z-7829b2bb5a02c59d`, commit `d325a051ac7b2bb37cd870f90b4ed8b2d0426e58`; see the pinned source above and [licensing notice](https://github.com/ailev/FPF/blob/d325a051ac7b2bb37cd870f90b4ed8b2d0426e58/LICENSING.md). The examples are constructed.
 
-Version 0.2.0 adds the bounded R1–R4 application above and links to the new methods. The extension draws on the earlier source edition cited above.
+Version 0.2.0 added the application above and links to related methods.
 
-Version 0.3.0 adds the reconsideration of continuing work, preserved results and actual commitment-change authority. Internal design input informed this extension.
+Version 0.3.0 adds the reconsideration of continuing work, preserved results and actual commitment-change authority.
 
 <a id="OM.P13:attribution"></a>
 ## Attribution and source scope

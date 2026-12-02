@@ -2,7 +2,7 @@
 id: OM.P12
 kind: pattern
 title: Reconcile Handoffs and Recover Orphaned Work
-version: 0.4.1
+version: 0.4.2
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -19,14 +19,10 @@ applicability:
 source_refs:
   - id: TENDON-STANDING-ON-BITS-2022
     description: Pages 13 and 67–69 connect the reach, frequency and delay of feedback with management response when a team needs authority to act. The four-event escalation trace is an AOM application.
-  - id: AOM-OPS-GUIDES-2026-11-26
+  - id: AOM-OPERATING-GUIDES
     description: The bibliography identifies the guide sections and other sources used in this AOM extension.
-  - id: AOM-R1R4-2026-11-26
-    description: Internal authored extension from discussion material; examples are constructed.
   - id: FPF-OPS-15-1-6888fbea
     url: https://github.com/ailev/FPF/blob/6888fbeafda36109c23755ae3bf8869c82d9cfc0/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5057-L5265
-  - id: AOM-user-design-input-2026-11-20
-    description: Request to detect lost work where handoff or acceptance of responsibility is not established.
 relations:
   - type: continues_with
     target: OM.P11
@@ -165,7 +161,7 @@ The evaluation specification includes P12-A through P12-D: confirmed unclaimed r
 
 The distinction between an event, its record, its participation in several cases and the scope of a completion claim reuses OPS.15.1 by Anatoly Levenchuk, FPF Library, read through MCP FPF Tools at snapshot `20261119T202929Z-3964e08513d7fa2d`, source commit `6888fbeafda36109c23755ae3bf8869c82d9cfc0`. Anna Lubenchenko wrote the handoff procedure and event vocabulary for AI Operations Manager. Use the receiving team’s own policy to determine who can accept the handoff. Examples are constructed. Source licensing is recorded in the [pinned FPF licensing notice](https://github.com/ailev/FPF/blob/6888fbeafda36109c23755ae3bf8869c82d9cfc0/LICENSING.md).
 
-Version 0.2.0 adds the bounded R1–R4 application above and links to the new methods. The extension draws on the earlier source edition cited above.
+Version 0.2.0 added the application above and links to related methods.
 
 <a id="OM.P12:attribution"></a>
 ## Attribution and source scope

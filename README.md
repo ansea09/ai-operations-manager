@@ -1,6 +1,6 @@
 # AI Operations Manager
 
-**Version 0.23.0.** An open, read-only library of operations management methods, with an English corpus, a small HTML reader and Model Context Protocol (MCP) access. It helps a person or an MCP client inspect explanations, assumptions, examples and source references. Normal library operations use no LLM, model API key or enterprise connector.
+**Version 0.25.0.** An open, read-only library of operations management methods, with an English corpus, a small HTML reader and Model Context Protocol (MCP) access. It helps a person or an MCP client inspect explanations, assumptions, examples and source references. Normal library operations use no LLM, model API key or enterprise connector.
 
 Have a question about a decision or how to apply a method? [Ask the author](https://operationsmanagement.tools/feedback) for a free reply by email within 14 calendar days of receipt. You can ask your AI assistant to help write the question in your language, edit it and send it yourself. Use the [GitHub issue chooser](https://github.com/ansea09/ai-operations-manager/issues/new/choose) if you want a public discussion.
 
@@ -71,7 +71,7 @@ Configure the same command and arguments in your client with the package root as
 
 Open `https://operationsmanagement.tools/` to read the library, or give the same address to a Streamable HTTP MCP client. Choose **No sign-in** if the client asks. An agent starting from the homepage can follow the `ai-catalog` link to the Server Card and use the URL in `remotes`. A client that sends MCP requests directly to the site address can connect there as well. For first use, call `get_corpus_status` with `include_guide: true` to obtain status and a bounded reading of [Using AI Operations Manager (OM.G05)](corpus/en/overview/using-ai-operations-manager.md).
 
-The existing endpoint `https://ai-operations-manager-e6nn.onrender.com/mcp` remains available. Both direct addresses passed real HTTPS and MCP checks on 29 November 2026; see the [launch record](docs/launch-readiness.md). They serve the same corpus and server instructions, and each `/connect` page displays its own MCP URL. Existing Render-URL connections can continue using that address.
+The service is also available at its [Render MCP address](https://ai-operations-manager-e6nn.onrender.com/mcp). Both public addresses serve the same library.
 
 The startup guide in `data.startup` uses the same top-level `snapshot` as status. Inspect its item status and follow any exact `next_request` until all guide portions have been assembled and read. The combined application JSON is bounded to 32,768 bytes. A missing guide does not make status fail; report the startup item error. For a software delivery or IT operations decision, explicitly read all of `OM.G09` next at the same snapshot, using compact detail, then select the full method that fits the decision. Startup does not load G09 or the whole library automatically. For a general operating question, follow G05 to the relevant methods.
 
@@ -97,19 +97,19 @@ Follow the [deployment guide](docs/deployment.md) for the selected managed Rende
 
 The explicit public profile admits only licensed public-library snapshots on every reading request. It checks the configured HTTPS authority and browser Origin, limits request size, slow body receipt, concurrent work and aggregate request rate, and exposes no administrative HTTP commands. It does not require OAuth or an API key because all served material is public. Infrastructure administration still requires the operator's normal credentials.
 
-The Render Blueprint runs one instance in Oregon. It sets `AOM_PUBLIC_ORIGIN=https://operationsmanagement.tools`, derives the Render alias from `RENDER_EXTERNAL_URL` and allows the exact `www` hostname for provider health checks. At startup the process checks the bundled release in `AOM_RELEASE_DIR`, obtains its current publication decision from the configured HTTPS source and activates the snapshot in a private directory under `/tmp/aom-instances`. The publication record survives instance replacement and application rollback. See the [Render rollout guide](docs/render-cutover.md) for the ingress settings, readiness checks and rollback procedure.
+For a Render installation, choose the region, capacity and domains for that installation. Configure the public origin and any additional hostnames before starting the service.
 
 For a manually managed persistent store, follow the [deployment guide](docs/deployment.md). This mode uses an absolute `AOM_STORE` outside the checkout and requires `AOM_EXPECTED_CURRENT` to replace an active edition.
 
-Read the [privacy boundary](docs/privacy.md) before sending queries. Client applications send tool arguments to the server; use public or generalized search terms. The library itself makes no model calls. Hosting, bandwidth and the client's chosen model remain separate costs. The [launch record](docs/launch-readiness.md) distinguishes completed source/implementation checks from the actual host, DNS, TLS and external-client checks still required.
+Read the [privacy notice](docs/privacy.md) before sending a query. Use public or generalized search terms. Hosting, bandwidth and the client’s model are separate costs.
 
 ## Inspect the edition and its sources
 
 [package-manifest.json](package-manifest.json) records the files, SHA-256 digests, licenses and `content_id` of the source package. A built snapshot has its own identity, which accompanies library responses. These identities serve different purposes: the package identifies the delivered sources, while the snapshot identifies the selected reading edition.
 
-When a saved reading link names an older edition, the reader offers **Open the cited edition** if the original source is recorded and its current publication decision permits the exact read. The link identifies a Git commit and, for a section or range, its original lines. The displayed SHA-256 covers the complete source file. An MCP client receives the same link in the guidance for an exact `read_section` or `read_pattern` request that returns `snapshot_mismatch`. The active edition remains available through its own reading link when the material is still listed.
+When a saved reading link names an older edition, the reader offers **Open the cited edition** if the source file remains available for citation and its current publication decision permits the exact read. The link identifies a Git commit and, for a section or range, its original lines. The displayed SHA-256 covers the complete source file. An MCP client receives the same link in the guidance for an exact `read_section` or `read_pattern` request that returns `snapshot_mismatch`. The active edition remains available through its own reading link when the material is still listed.
 
-Read the [bibliography](corpus/bibliography.md) alongside each unit's source references. It distinguishes authored explanations from the source works on which they draw. The package contains the selected corpus and its notices, not the private library, book copies, client records or internal evaluation answers.
+Read the [bibliography](corpus/bibliography.md) alongside each unit’s source references. It identifies the source works and explains their contributions to the methods and teaching examples.
 
 Keep the exact source archive and manifest when you need to reproduce this edition. Rebuild and activate from those sources using the commands above. The local `rollback` command can reactivate a previously activated snapshot when you supply the current hash as `--expected-current` and the earlier hash as `--snapshot`. It checks the target and its current operating disposition.
 

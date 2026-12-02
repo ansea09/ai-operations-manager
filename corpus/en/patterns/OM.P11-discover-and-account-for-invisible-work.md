@@ -2,9 +2,9 @@
 id: OM.P11
 kind: pattern
 title: Discover and Account for Invisible Work
-version: 0.3.6
+version: 0.3.7
 language: en
-updated: 2026-12-01
+updated: 2026-12-02
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -19,14 +19,10 @@ applicability:
   - A plan, tracker or outcome report omits work that may affect the receiving decision.
   - The practitioner can inspect relevant work evidence and clarify its meaning with participants.
 source_refs:
-  - id: AOM-OPS-GUIDES-2026-11-26
+  - id: AOM-OPERATING-GUIDES
     description: The bibliography identifies the guide sections and other sources used in this AOM extension.
-  - id: AOM-R1R4-2026-11-26
-    description: Internal authored extension from discussion material; examples are constructed.
   - id: FPF-OPS-15-1-6888fbea
     url: https://github.com/ailev/FPF/blob/6888fbeafda36109c23755ae3bf8869c82d9cfc0/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5057-L5265
-  - id: AOM-user-design-input-2026-11-20
-    description: Request to make developer-tool improvements and other invisible work discoverable in the operating account.
 relations:
   - type: continues_with
     target: OM.P12
@@ -147,7 +143,7 @@ The evaluation specification includes P11-A through P11-D: necessary tooling, wo
 
 The event/record, shared-occurrence and observation-boundary distinctions reuse OPS.15.1 by Anatoly Levenchuk, FPF Library, read through MCP FPF Tools at snapshot `20261119T202929Z-3964e08513d7fa2d`, source commit `6888fbeafda36109c23755ae3bf8869c82d9cfc0`. Anna Lubenchenko wrote the discovery and reconciliation procedure for AI Operations Manager. Source licensing is recorded in the [pinned FPF licensing notice](https://github.com/ailev/FPF/blob/6888fbeafda36109c23755ae3bf8869c82d9cfc0/LICENSING.md).
 
-Version 0.2.0 adds the bounded R1–R4 application above and links to the new methods. The extension draws on the earlier source edition cited above.
+Version 0.2.0 added the application above and links to related methods.
 
 <a id="OM.P11:attribution"></a>
 ## Attribution and source scope

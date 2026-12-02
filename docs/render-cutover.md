@@ -1,6 +1,6 @@
 # Rolling out the public library on Render
 
-The application release contains the corpus and its SQLite search index. Render starts a replacement instance while the current instance serves requests. Each process verifies the packaged snapshot against the release selection, obtains the current publication decision and uses a private temporary store. The readiness endpoint exercises a known search and a complete canonical read for the expected edition. Keep the existing Render service, region, custom domains and enabled Render subdomain when migrating. [Render deploy sequence](https://render.com/docs/deploys#zero-downtime-deploys) and [health checks](https://render.com/docs/health-checks).
+The application release contains the corpus and its SQLite search index. Render starts a replacement instance while the current instance serves requests. Each process verifies the packaged snapshot against the release selection, obtains the current publication decision and uses a private temporary store. The readiness endpoint exercises a known search and a complete canonical read for the expected edition. Check the domains and service selected for the migration. [Render deploy sequence](https://render.com/docs/deploys#zero-downtime-deploys) and [health checks](https://render.com/docs/health-checks).
 
 ## Publication decisions and cursors
 
@@ -41,7 +41,7 @@ Set the private pagination key on each instance from the same Render secret. Pre
 
 ## Check the publication decision from Render before deploying
 
-For each release to the existing service, test the candidate, publish its snapshot in the independent publication record and record the revision that admits it. The operator and Render can receive different copies of that record during propagation. For the 0.19.1 release, GitHub returned the new decision to the operator while the replacement instance reported `policy_snapshot_unlisted` throughout its 60-second startup window.
+For each release to the existing service, test the candidate, publish its snapshot in the independent publication record and record the revision that admits it. The operator and Render can receive different copies of that record during propagation.
 
 From a clean checkout of the approved Git commit, use an authenticated GitHub CLI and Render CLI. Set `AOM_SERVICE_ID` to the target service ID, `AOM_COMMIT` to the full approved Git SHA and `AOM_POLICY_REVISION` to the policy revision that admitted the candidate. Run the preflight on its own to see whether Render is ready.
 
@@ -104,4 +104,4 @@ The default seven-second MCP response deadline includes connection establishment
 
 For rollback, choose a tested release-mode deployment whose snapshot still permits activation under the current policy. Check origins, secret configuration, the policy URL and availability of the target artifact. Render restores several deploy-specific settings. An older disk-dependent command requires the archived disk-store recovery path. Verify the actual deploy and run search and full read after switching. [Render rollback semantics](https://render.com/docs/rollbacks).
 
-One paid instance addresses planned replacement. Availability during an unexpected instance or regional failure requires a separately sized redundancy design.
+Size redundancy for the availability requirements of your installation.

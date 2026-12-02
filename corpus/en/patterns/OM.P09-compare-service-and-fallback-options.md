@@ -2,7 +2,7 @@
 id: OM.P09
 kind: pattern
 title: Compare Service and Fallback Options
-version: 0.1.6
+version: 0.1.7
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -20,8 +20,8 @@ applicability:
 source_refs:
   - id: FPF-OPS14-423f9d3
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4642-L4862
-  - id: AOM-OPS-GUIDES-2026-11-26
-    description: Internal design input for the operating comparison and constructed cases.
+  - id: AOM-OPERATING-GUIDES
+    description: The guide compares the available service arrangements under the assumptions of each example.
 relations:
   - type: requires_result
     target: OM.P05

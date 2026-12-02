@@ -176,7 +176,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                         async with streamable_http_client(origin+'/mcp', http_client=http) as (read, write, _):
                             async with ClientSession(read, write) as client:
                                 initialized = await client.initialize()
-                                self.assertEqual('0.23.0', initialized.serverInfo.version)
+                                self.assertEqual('0.25.0', initialized.serverInfo.version)
                                 status = (await client.call_tool('get_corpus_status', {})).structuredContent
                                 self.assertEqual('ok', status['status']); self.assertEqual(self.public, status['snapshot'])
                                 result = (await client.call_tool('read_pattern', {'pattern_id': 'OM.P12', 'expected_snapshot': self.public})).structuredContent
@@ -409,8 +409,13 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(reply.structuredContent, json.loads(reply.content[0].text))
                 self.assertIn(target, reply.content[1].text)
                 self.assertIn(digest, reply.content[1].text)
-                pattern = await client.call_tool('read_pattern', {'pattern_id': 'OM.P12', 'expected_snapshot': old})
-                self.assertIn(base + 'corpus/en/patterns/OM.P12-', pattern.content[1].text)
+                pattern = await client.call_tool('read_pattern', {'pattern_id': 'OM.P02', 'expected_snapshot': old})
+                self.assertIn(base + 'corpus/en/patterns/OM.P02-', pattern.content[1].text)
+                withdrawn = await client.call_tool('read_pattern', {'pattern_id': 'OM.P12', 'expected_snapshot': old})
+                self.assertNotIn('/blob/', withdrawn.content[1].text)
+                page = await web.get('/unit/OM.P12', params={'snapshot': old, 'publication': publication})
+                self.assertEqual(409, page.status_code)
+                self.assertNotIn('Open the cited edition', page.text)
                 for change in ({'publication': 'Other'}, {'section': 'OM.G05:missing'},
                                {'section': through, 'through': section}, {'section': 'OM.G05'},
                                {'through': 'OM.P12:use'}, {'expected_snapshot': '0' * 64}):
@@ -514,7 +519,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             response = await web.get('/privacy')
             self.assertEqual(200, response.status_code)
             self.assertIn('operator of this instance', response.text)
-            self.assertNotIn('Oregon', response.text)
+            self.assertNotIn('Render hosts the public library', response.text)
             self.assertNotIn('rel="author"', response.text)
 
     async def test_dual_origins_reject_spoofed_hosts_and_origins_for_health_and_mcp(self):

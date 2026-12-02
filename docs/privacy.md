@@ -13,7 +13,7 @@
 
 <h2>Hosting and logs</h2>
 
-<p>Render hosts the public library in Oregon, United States. Its network and TLS infrastructure handles connections to both addresses and can process connection metadata, including client IP addresses. Published material and indexes are loaded from a release bundle. The library keeps no feedback conversations. Render describes its own processing in its <a href="https://render.com/privacy">privacy policy</a> and its <a href="https://render.com/docs/logging">logging documentation</a>. Other installations have their own operators and hosting arrangements.</p>
+<p>Render hosts the public library in the United States. Its network and TLS infrastructure handles connections to both addresses and can process connection metadata, including client IP addresses. Published material and indexes are loaded from a release bundle. The library keeps no feedback conversations. Render describes its own processing in its <a href="https://render.com/privacy">privacy policy</a> and its <a href="https://render.com/docs/logging">logging documentation</a>. Other installations have their own operators and hosting arrangements.</p>
 
 <h2>Contact the operator</h2>
 

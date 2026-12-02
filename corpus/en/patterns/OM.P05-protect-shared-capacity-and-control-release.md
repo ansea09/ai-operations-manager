@@ -2,7 +2,7 @@
 id: OM.P05
 kind: pattern
 title: Protect Shared Capacity and Control Release
-version: 0.2.10
+version: 0.2.11
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -22,7 +22,7 @@ source_refs:
     description: Authored application informed by the cited seven-book sources; public editions, bounded contributions and transfer limits are identified in the bibliography.
   - id: TENDON-TAMEFLOW-2022
     description: Steve Tendon, The Book of TameFlow, edition 17 January 2022; chapters 8–9, 11, 13–14 and 17. Future workload, distinct buffer purposes and recovery alternatives are adapted without universal thresholds or gains.
-  - id: AOM-OPS-GUIDES-2026-11-26
+  - id: AOM-OPERATING-GUIDES
     description: AOM draws on the operating guides listed in the bibliography. The examples are constructed.
   - id: FPF-OPS102-423f9d3
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3433-L3696
@@ -32,7 +32,7 @@ source_refs:
   - id: Pound-Bell-Spearman-2014
     description: Edward S. Pound, Jeffrey H. Bell and Mark L. Spearman, Factory Physics for Managers, 2014, Chapter 4 Practical Math for Managers; cycle-time components, CONWIP and batching sections.
   - id: Operations-Science-Applied-2026
-    description: Chapters 3, 9 and 12–13 connect inventory, time and capacity protection to the service promise, replenishment and changing costs; the author's local dossier supplies the selected reading.
+    description: Chapters 3, 9 and 12–13 connect inventory, time and capacity protection to the service promise, replenishment and changing costs.
   - id: FPF-OPS8-9d38fbf
     description: OPS.8 distinguishes a queue from useful protection and requires eligible content, timely replenishment and a feasible response.
 relations:
@@ -237,7 +237,7 @@ OPS.10.2, by Anatoly Levenchuk, was fully read through MCP FPF Tools in source r
 
 Development cases must vary operation order, calendar continuity, permit/return events and production-versus-transfer batching.
 
-Version 0.2.6 adds the choice and recovery of time, ready-work, capacity and inventory protection. It uses the complete OPS.8 pattern at commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`, TameFlow chapters 11 and 13–14, and selected *Operations Science Applied* sections through the author's local dossier. The constructed time-versus-capacity check changes the qualified window while retaining the same deadline margin. Domain applications also vary eligible stock, receiving closure and physical space.
+Version 0.2.6 adds the choice and recovery of time, ready-work, capacity and inventory protection. It uses the complete OPS.8 pattern at commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`, TameFlow chapters 11 and 13–14, and selected *Operations Science Applied* sections. The constructed time-versus-capacity check changes the qualified window while retaining the same deadline margin. Domain applications also vary eligible stock, receiving closure and physical space.
 
 Version 0.2.0 (26 November 2026) adds explicit buffer operating fields, a replay separating ready-input protection from acceptance risk, future resource visits and a qualified comparison of recovery routes. The [public bibliography](../../bibliography.md) identifies the sources and rejected universal claims, including the retained Roser, Factory Physics and TameFlow contributions. New development branches must vary buffer eligibility, shared margin, missing access, donor interruption and independent qualified provision.
 

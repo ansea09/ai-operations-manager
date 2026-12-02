@@ -2,7 +2,7 @@
 id: OM.P06
 kind: pattern
 title: Reconcile Scope, Forecast and Promise
-version: 0.2.7
+version: 0.2.8
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -18,7 +18,7 @@ applicability:
   - A proposed date or scope needs support from remaining work, calendars and a suitable history or scenario.
   - An existing promise is at risk because its scope, dependencies, available resources or forecasting basis changed.
 source_refs:
-  - id: AOM-OPS-GUIDES-2026-11-26
+  - id: AOM-OPERATING-GUIDES
     description: AOM draws on the operating guides listed in the bibliography. The examples and calculations are constructed.
   - id: FPF-OPS13-423f9d3
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4413-L4639

@@ -21,7 +21,7 @@ In an exported source package, [package-manifest.json](package-manifest.json) li
 
 These licenses apply to different materials. They do not allow a recipient to choose MIT for a corpus chapter or CC BY for application code. Narrative text does not become MIT merely because a test reads it; machine-oriented JSON contracts and selection metadata are MIT as identified above.
 
-If you are reading a larger authoring checkout, this grant covers only owned files explicitly selected as sources in `public-package/export-plan.json`, under the corresponding destination rules above, plus this `LICENSE`, `LICENSING.md`, the project-authored parts of `THIRD_PARTY_NOTICES.md` and the preserved license files. The public README and contribution guide are stored under `public-package/` there and copied to the package root. No grant is made for unselected files. In particular, `research/`, `evaluations/`, internal engineering reports and audits, private source books, recordings, transcripts, client information and Git history are excluded. A reference to an excluded work does not include or license it.
+The manifest identifies the files covered by this grant. References to other works do not include those works in the grant.
 
 ## Reuse software
 
@@ -41,7 +41,7 @@ CC BY 4.0 does not require a derivative to use the same license, but it does req
 
 ## Sources, corrections and withdrawal
 
-The [bibliography](corpus/bibliography.md) identifies sources used in the authored methods. Books, framework texts, course materials and other cited works retain their own rights. Citation, access to a source and a license to redistribute its expression are separate matters. The package distributes the selected AOM work and its notices; it does not distribute source-book scans, course recordings or private evidence.
+The [bibliography](corpus/bibliography.md) identifies sources used in the authored methods. Books, framework texts, course materials and other cited works retain their own rights. Citation, access to a source and a license to redistribute its expression are separate matters. The package distributes the selected AOM work with its attribution and licensing notices.
 
 A maintainer may correct a unit or stop distributing an edition. This does not revoke a compliant recipient's existing open license. Local availability and operating dispositions control what an instance serves; they do not amend MIT or CC BY 4.0.
 
