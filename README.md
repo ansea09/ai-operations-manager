@@ -97,6 +97,8 @@ The optional English [Operations Manager skill](skills/operations-manager/SKILL.
 
 For an operating situation, the [entry guide in G04](corpus/en/overview/compose-patterns-through-receiving-results.md) offers conditional search routes, including software work. Use a short general query; after a successful empty response, preserve the question, shorten the query and check filters. For an execution-limit error, inspect `error.details` and choose a suitable request in `error.recovery` or formulate a shorter query explicitly. An unrelated nonempty result also needs an applicability check. OM.G05 explains when to recover, use another source or stop; these routes do not diagnose a technical failure by themselves.
 
+For intermittent network failures, see [MCP client resilience](docs/client-resilience.md): connection limits, a bounded read-only retry, separate observation points and an explicit local reserve.
+
 ## Prepare an internet service
 
 Follow the [deployment guide](docs/deployment.md) for the selected managed Render service; a Linux VPS is documented as a portability fallback. Both use one English library: a website for people, `/connect` for connection information, `/mcp` for Streamable HTTP clients, `/status` for the source edition and `/healthz` for readiness. This arrangement takes the public reading model of [fpf.tools](https://fpf.tools/connect) as a reference; AI Operations Manager is an independent project.

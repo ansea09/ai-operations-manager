@@ -148,3 +148,5 @@ The default seven-second MCP response deadline includes connection establishment
 For rollback, choose a tested release-mode deployment whose snapshot still permits activation under the current policy. Check origins, secret configuration, the policy URL and availability of the target artifact. Render restores several deploy-specific settings. An older disk-dependent command requires the archived disk-store recovery path. Verify the actual deploy and run search and full read after switching. [Render rollback semantics](https://render.com/docs/rollbacks).
 
 One paid instance addresses planned replacement. Availability during an unexpected instance or regional failure requires a separately sized redundancy design.
+
+For separate client-path and independent-network observations, bounded operational retries and an explicit local stdio reserve, see [MCP client resilience](client-resilience.md). The default probe remains diagnostic; endpoint summaries preserve first-attempt failures even when an operational retry succeeds.

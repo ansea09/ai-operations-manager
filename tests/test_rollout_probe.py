@@ -1,11 +1,17 @@
 """Observe real MCP SDK sequencing and connection reuse, including slow discovery."""
 import asyncio
 from contextlib import redirect_stdout
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 import importlib.util
+import hashlib
 import io
+import ipaddress
 import json
 from pathlib import Path
+import ssl
+import tempfile
+import time
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -34,6 +40,228 @@ def rpc_result(value):
 
 @unittest.skipUnless(SDK, 'Install pinned serving dependencies to exercise the probe.')
 class ProbeTests(unittest.IsolatedAsyncioTestCase):
+    def settings(self, **overrides):
+        return SimpleNamespace(**{'mode': 'operational', 'observation_point': 'client',
+            'timeout': .2, 'connect_timeout': .1, 'sample_timeout': 2,
+            'retry_delay': .01, **overrides})
+
+    def tool_reply(self, value, *, bad_digest=False):
+        if value['method'] != 'tools/call':
+            return rpc_result(value)
+        name = value['params']['name']
+        text = 'Usage guide fixture'
+        data = {'completeness': {'available_units': 40}} if name == 'get_corpus_status' else (
+            {'results': [{'id': probe.GUIDE}]} if name == 'search' else
+            {'id': probe.GUIDE, 'text': text, 'complete': True, 'offset': 0,
+             'next_offset': None, 'total_characters': len(text),
+             'content_sha256': 'bad' if bad_digest else hashlib.sha256(text.encode()).hexdigest()})
+        content = {'tool': name, 'status': 'ok', 'snapshot': 'a' * 64, 'data': data}
+        return {'jsonrpc': '2.0', 'id': value['id'], 'result': {
+            'content': [{'type': 'text', 'text': json.dumps(content)}], 'structuredContent': content}}
+
+    async def fixture_probe(self, *, failures=1, mode='operational', bad_digest=False,
+                            slow=False, sample_timeout=2):
+        calls = []
+        initializations = 0
+
+        async def handle(request):
+            nonlocal initializations
+            value = json.loads(request.content)
+            calls.append(value['method'])
+            if value['method'] == 'initialize':
+                initializations += 1
+                if initializations <= failures:
+                    raise httpx.ConnectTimeout('private diagnostic detail')
+            if slow:
+                await asyncio.sleep(1)
+            if value['method'] == 'notifications/initialized':
+                return httpx.Response(202)
+            return httpx.Response(200, json=self.tool_reply(value, bad_digest=bad_digest))
+
+        base = httpx.AsyncClient
+        def factory(**kwargs):
+            return base(transport=httpx.MockTransport(handle), **kwargs)
+        output = io.StringIO()
+        start = time.monotonic()
+        with patch.object(probe.httpx, 'AsyncClient', factory), redirect_stdout(output):
+            result = await probe.resilient_sample('https://library.example/mcp', 1,
+                self.settings(mode=mode, sample_timeout=sample_timeout))
+        rows = [json.loads(line) for line in output.getvalue().splitlines()]
+        return result, rows, initializations, time.monotonic() - start
+
+    async def test_one_transient_failure_recovers_and_preserves_the_first_error(self):
+        result, rows, starts, _ = await self.fixture_probe()
+        self.assertTrue(result['ok'])
+        self.assertFalse(result['first_attempt_ok'])
+        self.assertTrue(result['recovered_after_retry'])
+        self.assertEqual(2, starts)
+        failures = [r for r in rows if r['outcome'] == 'failed']
+        self.assertTrue(failures)
+        self.assertTrue(all(r['network_attempt'] == 1 for r in failures))
+        final = rows[-1]
+        self.assertEqual('sample_summary', final['operation'])
+        self.assertEqual(2, final['network_attempts'])
+        self.assertTrue(final['recovered_after_retry'])
+        self.assertEqual('client', final['observation_point'])
+        self.assertNotIn('private diagnostic detail', json.dumps(rows))
+
+    async def test_diagnostic_mode_does_not_retry(self):
+        result, rows, starts, _ = await self.fixture_probe(mode='diagnostic')
+        self.assertFalse(result['ok'])
+        self.assertEqual(1, starts)
+        self.assertFalse(any(r['operation'] == 'retry' for r in rows))
+
+    async def test_no_third_attempt_after_repeated_transport_failures(self):
+        result, rows, starts, _ = await self.fixture_probe(failures=10)
+        self.assertFalse(result['ok'])
+        self.assertEqual(2, starts)
+        self.assertEqual(2, rows[-1]['network_attempts'])
+
+    async def test_invalid_content_is_not_retried_or_mistaken_for_a_network_error(self):
+        result, rows, starts, _ = await self.fixture_probe(failures=0, bad_digest=True)
+        self.assertFalse(result['ok'])
+        self.assertEqual(1, starts)
+        self.assertEqual('non_retryable_failure', rows[-1]['stop_reason'])
+        self.assertTrue(any(r.get('reason') == 'invalid_response' for r in rows))
+
+    async def test_whole_session_deadline_includes_wait_and_cleanup(self):
+        result, rows, starts, elapsed = await self.fixture_probe(failures=0, slow=True, sample_timeout=.05)
+        self.assertFalse(result['ok'])
+        self.assertEqual(1, starts)
+        self.assertLess(elapsed, .5)
+        self.assertEqual('sample_deadline', rows[-1]['stop_reason'])
+        self.assertTrue(any(r.get('timeout_kind') == 'sample_budget' for r in rows))
+
+    async def test_certificate_application_and_mixed_group_failures_are_not_retryable(self):
+        cert = ssl.SSLCertVerificationError('private certificate detail')
+        wrapped = httpx.ConnectError('private URL')
+        wrapped.__cause__ = cert
+        for error in [wrapped, ValueError('bad content'), httpx.PoolTimeout('capacity'),
+                      ExceptionGroup('mixed', [httpx.ConnectTimeout('temporary'), cert])]:
+            self.assertFalse(probe.transient_failure(error))
+
+    async def test_stalled_tls_keeps_actual_peer_and_client_hello(self):
+        stopped = asyncio.Event()
+        accepted = asyncio.Event()
+        tasks = set()
+
+        async def serve(reader, writer):
+            task = asyncio.current_task()
+            tasks.add(task)
+            try:
+                header = await reader.readexactly(5)
+                self.assertEqual(22, header[0])  # TLS handshake record.
+                accepted.set()
+                await stopped.wait()  # Intentionally send no ServerHello.
+            finally:
+                writer.close()
+                await writer.wait_closed()
+                tasks.discard(task)
+
+        server = await asyncio.start_server(serve, '127.0.0.1', 0)
+        port = server.sockets[0].getsockname()[1]
+        output = io.StringIO()
+        try:
+            with redirect_stdout(output):
+                ok = await probe.sample(f'https://127.0.0.1:{port}/mcp', 1, .2)
+            self.assertFalse(ok)
+            self.assertTrue(accepted.is_set())
+            rows = [json.loads(line) for line in output.getvalue().splitlines()]
+            request = next(r for r in rows if r['outcome'] == 'failed')['http_requests'][0]
+            self.assertEqual({'ip': '127.0.0.1', 'port': port, 'ip_version': 4}, request['peer'])
+            self.assertEqual('start_tls', request['phase'])
+            messages = request['tls']['messages']
+            self.assertTrue(any(m['direction'] == 'write' and m['message'] == 'client_hello' for m in messages))
+            self.assertFalse(any(m['direction'] == 'read' for m in messages))
+            self.assertNotIn('version', request['tls'])  # No invented negotiation.
+            self.assertEqual(ssl.CERT_REQUIRED, request['tls']['verify_mode'])
+            self.assertTrue(request['tls']['check_hostname'])
+        finally:
+            stopped.set()
+            server.close()
+            await server.wait_closed()
+            if tasks:
+                await asyncio.gather(*tasks)
+
+    async def test_real_verified_tls_records_negotiation_and_certificate_digest(self):
+        from cryptography import x509
+        from cryptography.hazmat.primitives import hashes, serialization
+        from cryptography.hazmat.primitives.asymmetric import ec
+        key = ec.generate_private_key(ec.SECP256R1())
+        name = x509.Name([x509.NameAttribute(x509.oid.NameOID.COMMON_NAME, 'private-fixture-subject')])
+        now = datetime.now(timezone.utc)
+        cert = (x509.CertificateBuilder().subject_name(name).issuer_name(name).public_key(key.public_key())
+                .serial_number(x509.random_serial_number()).not_valid_before(now - timedelta(minutes=1))
+                .not_valid_after(now + timedelta(days=1))
+                .add_extension(x509.SubjectAlternativeName([x509.IPAddress(ipaddress.ip_address('127.0.0.1'))]), False)
+                .sign(key, hashes.SHA256()))
+        tasks = set()
+
+        async def serve(reader, writer):
+            task = asyncio.current_task()
+            tasks.add(task)
+            try:
+                await reader.readuntil(b'\r\n\r\n')
+                writer.write(b'HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\n{}')
+                await writer.drain()
+            finally:
+                writer.close()
+                try:
+                    await writer.wait_closed()
+                except ConnectionError:
+                    pass
+                tasks.discard(task)
+
+        with tempfile.TemporaryDirectory() as directory:
+            cert_path, key_path = Path(directory) / 'cert.pem', Path(directory) / 'key.pem'
+            cert_path.write_bytes(cert.public_bytes(serialization.Encoding.PEM))
+            key_path.write_bytes(key.private_bytes(serialization.Encoding.PEM,
+                serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
+            server_context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+            server_context.load_cert_chain(cert_path, key_path)
+            server_context.set_alpn_protocols(['http/1.1'])
+            client_context = ssl.create_default_context(cafile=str(cert_path))
+            trace = probe.ProbeTrace()
+            with patch.object(probe.httpx, 'create_ssl_context', return_value=client_context):
+                verify = trace.ssl_context()
+            server = await asyncio.start_server(serve, '127.0.0.1', 0, ssl=server_context)
+            port = server.sockets[0].getsockname()[1]
+            try:
+                async with httpx.AsyncClient(verify=verify, timeout=2,
+                        event_hooks={'request': [trace.request], 'response': [trace.response]}) as client:
+                    await client.post(f'https://127.0.0.1:{port}/mcp', json={'method': 'initialize'})
+            finally:
+                server.close()
+                await server.wait_closed()
+                if tasks:
+                    await asyncio.gather(*tasks)
+        row = trace.since(0)['http_requests'][0]
+        self.assertEqual('127.0.0.1', row['peer']['ip'])
+        tls = row['tls']
+        self.assertIn(tls['version'], ('TLSv1.2', 'TLSv1.3'))
+        self.assertTrue(tls['cipher'])
+        self.assertEqual('http/1.1', tls['alpn'])
+        self.assertEqual(cert.fingerprint(hashes.SHA256()).hex(), tls['certificate_sha256'])
+        self.assertTrue(any(m['direction'] == 'read' and m['message'] == 'server_hello' for m in tls['messages']))
+        self.assertTrue(any(m['direction'] == 'read' and m['message'] == 'finished' for m in tls['messages']))
+        self.assertNotIn('private-fixture-subject', json.dumps(row))
+        self.assertNotIn('PRIVATE KEY', json.dumps(row))
+
+    async def test_handshake_payloads_are_ignored_and_message_log_is_bounded(self):
+        trace = probe.ProbeTrace()
+        request = httpx.Request('POST', 'https://example.test', json={'method': 'initialize'})
+        await trace.request(request)
+        await request.extensions['trace']('connection.start_tls.started', {})
+        for _ in range(50):
+            trace.tls_message(None, 'read', 0x304, 22, 11, b'private-certificate-payload')
+        result = trace.since(0)
+        tls = result['http_requests'][0]['tls']
+        self.assertEqual(32, len(tls['messages']))
+        self.assertTrue(tls['messages_truncated'])
+        self.assertNotIn('private-', json.dumps(result))
+        trace.active_tls['row']['tls']['messages'].clear()
+        self.assertEqual(32, len(tls['messages']))  # Snapshot remains immutable.
+
     async def test_consuming_202_reuses_one_connection_with_actual_sdk(self):
         # This is a real HTTP/1.1 socket. ASGI/MockTransport cannot establish
         # whether a response reached EOF and returned its connection to the pool.
