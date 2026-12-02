@@ -1,7 +1,11 @@
 """Exercise the operator's deployment gate without making network requests."""
-from contextlib import contextmanager
+from contextlib import contextmanager, ExitStack
 from copy import deepcopy
 import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -96,12 +100,12 @@ class RenderPreflightTests(unittest.TestCase):
 
     def test_service_id_origin_and_repository_must_match(self):
         service = {'type': 'web_service', 'id': SERVICE, 'repo': 'https://github.com/'+gate.REPO,
-                   'branch': 'main', 'serviceDetails': {'url': ORIGIN}}
+                   'branch': 'main', 'serviceDetails': {'url': ORIGIN}, 'autoDeploy': 'no', 'autoDeployTrigger': 'off'}
         with patch.object(gate, 'command', return_value=json.dumps([{'service': service}])):
             self.assertEqual(ORIGIN, gate.service_origin(SERVICE))
             with self.assertRaises(gate.Refused):
                 gate.service_origin('srv-different')
-        for key, value in [('repo', 'https://github.com/example/other'), ('branch', 'other'),
+        for key, value in [('repo', 'https://github.com/example/other'), ('branch', 'other'), ('autoDeploy', 'yes'), ('autoDeployTrigger', 'commit'),
                            ('serviceDetails', {'url': 'https://test-library.onrender.com.other.com'}),
                            ('serviceDetails', {'url': 'http://test-library.onrender.com'})]:
             with self.subTest(key=key), patch.object(gate, 'command', return_value=json.dumps([{'service': dict(service, **{key:value})}])):
@@ -122,33 +126,225 @@ class RenderPreflightTests(unittest.TestCase):
                 with self.assertRaises(gate.Refused):
                     gate.check_queue(SERVICE, COMMIT)
 
-    def test_check_only_and_single_submission(self):
-        args = SimpleNamespace(service=SERVICE, commit=COMMIT, wait_seconds=5, min_revision=3, deploy=False)
-        result = {'id': 'dep-example', 'status':'build_in_progress','commit':{'id':COMMIT}}
-        with patch.object(gate, 'candidate_snapshot', return_value=SNAPSHOT), \
-                patch.object(gate, 'service_origin', return_value=ORIGIN), \
-                patch.object(gate, 'github', return_value=COMMIT), patch.object(gate, 'check_queue') as queue, \
-                patch.object(gate, 'matching_policy', return_value=receipt(POLICY)) as observe, \
-                patch.object(gate, 'command', return_value=json.dumps(result)) as submit:
-            self.assertEqual('preflight_passed', gate.run(args)['status'])
-            submit.assert_not_called()
-            queue.assert_not_called()
-            args.deploy = True
-            self.assertEqual('dep-example', gate.run(args)['deploy_id'])
-            self.assertEqual(2, observe.call_count)
-            self.assertEqual(2, queue.call_count)
-            submit.assert_called_once()
-            self.assertEqual(SERVICE, submit.call_args.args[0][3])
-            submit.reset_mock()
-            submit.side_effect = gate.Refused('timeout')
-            with self.assertRaisesRegex(gate.Refused, 'outcome is unknown'):
-                gate.run(args)
-            submit.assert_called_once()
-            submit.reset_mock()
-            observe.side_effect = gate.Refused('policy unavailable')
-            with self.assertRaisesRegex(gate.Refused, 'policy unavailable'):
-                gate.run(args)
-            submit.assert_not_called()
+
+class ControlledReleaseTests(unittest.TestCase):
+    def setUp(self):
+        stack = ExitStack()
+        self.addCleanup(stack.close)
+        self.root = Path(stack.enter_context(tempfile.TemporaryDirectory())).resolve()
+        self.trials = self.root / 'trials'
+        self.trials.mkdir()
+        self.args = SimpleNamespace(service=SERVICE, commit=COMMIT, wait_seconds=5, deploy_wait_seconds=5,
+                                    min_revision=3, deploy=True, resume=False,
+                                    trial_run=self.trials, trial_controller=None)
+        self.controller = self.root / 'controller' / 'scripts' / 'release_client_gate.py'
+        self.controller.parent.mkdir(parents=True)
+        self.controller.write_text("""import argparse, json
+from pathlib import Path
+parser = argparse.ArgumentParser()
+parser.add_argument('phase')
+for name in ('run','commit','snapshot','service'):
+    parser.add_argument('--' + name)
+parser.add_argument('--deploy-id')
+parser.add_argument('--live-observed-at')
+a = parser.parse_args()
+run = Path(a.run)
+with (run / 'phases').open('a') as f:
+    print(a.phase, file=f)
+if (run / ('fail-' + a.phase)).exists():
+    raise SystemExit(1)
+result = dict(commit=a.commit, snapshot=a.snapshot, service=a.service, plan_sha256='f'*64,
+              status='admitted' if a.phase == 'admit' else 'public_verified')
+if a.phase == 'public':
+    assert a.deploy_id and a.live_observed_at
+    result.update(deploy_id=a.deploy_id, live_observed_at=a.live_observed_at)
+override = run / ('override-' + a.phase)
+if override.exists():
+    result.update(json.loads(override.read_text()))
+print(json.dumps(result))
+""")
+        repo = self.controller.parents[1]
+        def git(*args):
+            return subprocess.check_output(['git', '-C', str(repo), *args], text=True).strip()
+        git('init', '-q')
+        git('add', 'scripts')
+        git('-c', 'user.name=AOM test', '-c', 'user.email=test@invalid', '-c', 'commit.gpgsign=false',
+            'commit', '-qm', 'test controller')
+        self.config = self.root / 'config' / 'ai-operations-manager' / 'release-controller.json'
+        self.config.parent.mkdir(parents=True, mode=0o700)
+        self.config.write_text(json.dumps({'path': str(self.controller), 'revision': git('rev-parse', 'HEAD')}))
+        stack.enter_context(patch.dict(os.environ, {'XDG_CONFIG_HOME': str(self.root/'config'),
+                                                   'XDG_STATE_HOME': str(self.root/'state')}))
+        self.build = stack.enter_context(patch.object(gate, 'candidate_snapshot', return_value=SNAPSHOT))
+        stack.enter_context(patch.object(gate, 'service_origin', return_value=ORIGIN))
+        self.main = stack.enter_context(patch.object(gate, 'github', return_value=COMMIT))
+        self.witness = stack.enter_context(patch.object(gate, 'matching_policy', return_value=receipt(POLICY)))
+        self.created = []
+        self.history = [{'id': 'dep-old', 'status': 'live', 'commit': {'id': '1'*40}}]
+        self.status = 'live'
+        self.unknown = False
+        real_command = gate.command
+        def provider(args, *a, **kw):
+            if args[0] == 'git':
+                return real_command(args, *a, **kw)
+            self.assertEqual(['render', 'deploys'], args[:2])
+            self.assertEqual(SERVICE, args[3])
+            if args[2] == 'list':
+                return json.dumps(self.history)
+            self.assertEqual(['create', SERVICE, '--commit', COMMIT, '--confirm', '--output', 'json'], args[2:])
+            self.assertEqual('submitting', self.record()['status'])
+            self.assertTrue((gate.operator_state_dir() / (SERVICE + '.pending')).exists())
+            self.created.append(args)
+            self.history[-1]['status'] = 'deactivated'
+            row = {'id': 'dep-new', 'status': self.status, 'commit': {'id': COMMIT}}
+            self.history.insert(0, row)
+            if self.unknown:
+                raise gate.Refused('timeout')
+            return json.dumps(row)
+        stack.enter_context(patch.object(gate, 'command', side_effect=provider))
+
+    def phases(self):
+        path = self.trials / 'phases'
+        return path.read_text().splitlines() if path.exists() else []
+
+    def record(self):
+        return json.loads((self.trials / 'render-deployment.json').read_text())
+
+    def resume(self):
+        self.args.deploy = False
+        self.args.resume = True
+        return gate.run(self.args)
+
+    def test_dry_run_works_without_installed_controller_or_trials(self):
+        self.args.deploy = False
+        self.args.trial_run = None
+        self.config.unlink()
+        self.assertEqual('preflight_passed', gate.run(self.args)['status'])
+        self.assertEqual([], self.created)
+        self.assertEqual([], self.phases())
+
+    def test_only_admitted_exact_release_goes_live_and_runs_public(self):
+        result = gate.run(self.args)
+        self.assertEqual(('public_verified', 'dep-new', 'f'*64),
+                         (result['status'], result['deploy_id'], result['plan_sha256']))
+        self.assertEqual(['admit', 'admit', 'public'], self.phases())
+        self.assertEqual(1, len(self.created))
+        self.assertEqual('public_verified', self.record()['status'])
+        with self.assertRaisesRegex(gate.Refused, '--resume'):
+            gate.run(self.args)
+        self.assertEqual(1, len(self.created))
+
+    def test_no_uninstalled_dirty_or_alternative_controller(self):
+        self.args.trial_controller = self.root / 'other'
+        with self.assertRaisesRegex(gate.Refused, 'installed'):
+            gate.run(self.args)
+        self.args.trial_controller = None
+        self.controller.write_text('raise SystemExit(0)')
+        with self.assertRaisesRegex(gate.Refused, 'clean'):
+            gate.run(self.args)
+        self.config.unlink()
+        with self.assertRaisesRegex(gate.Refused, 'Install'):
+            gate.run(self.args)
+        self.assertEqual([], self.created)
+
+    def test_candidate_denial_wrong_receipt_and_changed_policy_never_submit(self):
+        flag = self.trials / 'fail-admit'
+        flag.touch()
+        with self.assertRaisesRegex(gate.Refused, 'admit'):
+            gate.run(self.args)
+        flag.unlink()
+        override = self.trials / 'override-admit'
+        for values in ({'commit': 'c'*40}, {'snapshot': '0'*64}, {'service': 'srv-other'},
+                       {'status': 'public_verified'}, {'plan_sha256': 'no'}):
+            with self.subTest(values=values):
+                override.write_text(json.dumps(values))
+                with self.assertRaisesRegex(gate.Refused, 'receipt'):
+                    gate.run(self.args)
+        override.unlink()
+        self.witness.side_effect = gate.Refused('policy unavailable')
+        with self.assertRaisesRegex(gate.Refused, 'policy unavailable'):
+            gate.run(self.args)
+        self.assertEqual([], self.created)
+
+    def test_main_change_blocks_submission(self):
+        self.main.side_effect = [COMMIT, 'c'*40]
+        with self.assertRaisesRegex(gate.Refused, 'changed'):
+            gate.run(self.args)
+        self.assertEqual([], self.created)
+
+    def test_pending_content_review_keeps_live_record_and_resumes_without_deploy(self):
+        fail = self.trials / 'fail-public'
+        fail.touch()
+        with self.assertRaisesRegex(gate.Refused, 'public'):
+            gate.run(self.args)
+        self.assertEqual('live_pending_public', self.record()['status'])
+        fail.unlink()
+        override = self.trials / 'override-public'
+        override.write_text(json.dumps({'plan_sha256': '0'*64}))
+        with self.assertRaisesRegex(gate.Refused, 'frozen plan'):
+            self.resume()
+        for mismatch in ({'deploy_id':'dep-old'}, {'live_observed_at':'2025-01-01T00:00:00+00:00'}):
+            override.write_text(json.dumps(mismatch))
+            with self.assertRaisesRegex(gate.Refused, 'receipt'):
+                self.resume()
+        witness = self.record()['live_observed_at']
+        mirror = self.trials / 'render-deployment.json'
+        mirror.write_text(json.dumps(dict(self.record(), live_observed_at='2025-01-01T00:00:00+00:00')))
+        override.unlink()
+        self.assertEqual('public_verified', self.resume()['status'])
+        self.assertEqual(witness, self.record()['live_observed_at'])
+        self.assertEqual(1, len(self.created))
+
+    def test_unknown_submission_reserves_service_across_runs_and_resumes_once(self):
+        self.unknown = True
+        with self.assertRaisesRegex(gate.Refused, 'unknown'):
+            gate.run(self.args)
+        self.assertEqual('submitting', self.record()['status'])
+        other = self.root / 'other-run'
+        other.mkdir()
+        self.args.trial_run = other
+        with self.assertRaisesRegex(gate.Refused, 'unresolved'):
+            gate.run(self.args)
+        self.args.trial_run = self.trials
+        row = self.history.pop(0)
+        with self.assertRaisesRegex(gate.Refused, 'no unique'):
+            self.resume()
+        self.history.extend([row, dict(row, id='dep-other')])
+        with self.assertRaisesRegex(gate.Refused, 'no unique'):
+            self.resume()
+        self.history.pop()
+        self.assertEqual('public_verified', self.resume()['status'])
+        self.assertEqual(1, len(self.created))
+
+    def test_no_public_on_failed_or_unconfirmed_live_deploy(self):
+        self.status = 'build_failed'
+        with self.assertRaisesRegex(gate.Refused, 'build_failed'):
+            gate.run(self.args)
+        self.assertNotIn('public', self.phases())
+        with self.assertRaisesRegex(gate.Refused, 'No active service reservation'):
+            self.resume()
+        self.assertNotIn('public', self.phases())
+        self.assertEqual(1, len(self.created))
+
+    def test_wait_timeout_resumes_exact_id(self):
+        self.status = 'build_in_progress'
+        with patch.object(gate.time, 'monotonic', side_effect=[0., 6.]):
+            with self.assertRaisesRegex(gate.Refused, 'not yet live'):
+                gate.run(self.args)
+        self.assertNotIn('public', self.phases())
+        self.history[0]['status'] = 'live'
+        self.history[0]['commit']['id'] = '0'*40
+        with self.assertRaisesRegex(gate.Refused, 'deploy ID and commit'):
+            self.resume()
+        self.history[0]['commit']['id'] = COMMIT
+        self.assertEqual('public_verified', self.resume()['status'])
+        self.assertEqual(1, len(self.created))
+
+    def test_service_lock_blocks_concurrent_invocation(self):
+        with gate.service_lock(SERVICE):
+            with self.assertRaisesRegex(gate.Refused, 'Another release'):
+                gate.run(self.args)
+        self.assertEqual([], self.created)
 
 
 if __name__ == '__main__':
