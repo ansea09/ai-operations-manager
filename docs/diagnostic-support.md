@@ -10,6 +10,8 @@ The canonical definitions and constructed contrastive examples are in [G04](../c
 
 When the inquiry is open, the assistant offers one concrete next step in the same reply even if the user only reported events. With no episode yet, the first step is to invite one. With conflicting accounts, the next step may be to compare the event each person saw. During framing, an assistant with FPF Tools reads C.22.2. An assistant without it offers the connection once and can continue the conversation with AOM. The [usage guide](../corpus/en/overview/using-ai-operations-manager.md#OM.G05:when-to-use-fpf-tools) describes both cases.
 
+In edition 0.25.0, ask what changed for the recipient immediately after the episode and what they expect if it recurs. Before recommending a method, help the user estimate how much improvement is possible under the conditions they described. Use a count, a range, a bound or a qualitative consequence according to the evidence. Identify the case group and period behind a number. A proposal's additional effect depends on what that proposal could change compared with current practice.
+
 ### Check the first reply to an account of events
 
 Connect only AOM by URL in a client with no local skills. Give the assistant a short account such as “Use AI Operations Manager. Dispatch says we need a shared screen. Yesterday a driver learned that a pickup had moved before the coordinator on duty did. I’m unsure where to begin.” Let the assistant choose its own wording, searches and next move.

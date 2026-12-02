@@ -584,7 +584,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
         content = ('<div class="hero"><div class="hero-copy"><div class="kicker">' + escape(publication) + '</div>'
                    '<h1>Operations methods <em>library</em></h1>'
                    '<p class="lead">Unsure where to start? Describe the problem in your own words. '
-                   'Pick one occasion when work went differently than someone needed. '
+                   'Pick one occasion. What happened, and what did it change for the person who needed the result? '
                    'You can also start with a change someone has proposed.</p>'
                    + situation_navigation(catalogue['data'], snapshot) + '</div>'
                    + (BOOK if 'OM.G04' in cards else '') + '</div>' + filter_form(facets, snapshot) +

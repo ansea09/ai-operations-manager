@@ -117,6 +117,10 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('A first **problem statement**', framing)
             self.assertIn('in their own words before choosing a remedy', framing)
             self.assertIn('even if the person only described events', framing)
+            usage = await read('OM.G05:choose-a-supported-continuation')
+            for passage in (framing, usage):
+                self.assertLess(passage.index('After the episode, ask about consequences.'),
+                                passage.index('Before choosing a method, ask about the scale of possible improvement.'))
             for section, text in ((route, instructions), (sources, bibliography)):
                 with self.subTest(section=section):
                     row = next(line for line in text.splitlines()

@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "3d29274f8d26c2efa64a3ccf97807f11879e787bfa9a18854af4f9412414c103"
+      "sha256": "fed0fa0bc6915ee7ae5d20e1884c38ba85cfd48c52d0edf917d93cb28a985ebc"
     }
   ],
   "publications": [
@@ -42,7 +42,7 @@
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.25.0-software-decision-subprofiles"
+      "revision": "aom-0.25.0-software-subprofiles-problem-framing"
     }
   ],
   "unavailable_entries": [
@@ -384,7 +384,7 @@
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
     },
     {
-      "expected_body_sha256": "cf40b4459baed70f23c81d3e2f78bcd53a09f4022888fba7a9000af643370032",
+      "expected_body_sha256": "9f4edbbf63424074592c4681b3f112e9fef82a1e43689d66aa8c0d9de7bbf460",
       "metadata": {
         "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.\nSomeone needs to describe a problem before choosing a remedy or deciding what to investigate.\nA reader describes a delivery delay, displaced commitment or repeat contact and needs to distinguish possible explanations.\nA reader needs English software search entry points for a work request, build failure or QA handoff.",
         "author": "Anna Lubenchenko",
@@ -426,13 +426,13 @@
           "practice-capability",
           "service-portfolio"
         ],
-        "unit_version": "0.10.1",
+        "unit_version": "0.11.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
     },
     {
-      "expected_body_sha256": "2c2467e0590e0165f7c2ff729db71750dee944d8cca1c4b96d9f14372a2af42b",
+      "expected_body_sha256": "5b50b304afe6adbd373669ac0e6a74a15190421ab31e421edc4b8c951a51b04f",
       "metadata": {
         "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
         "author": "Anna Lubenchenko",
@@ -479,7 +479,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.16.0",
+        "unit_version": "0.17.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/using-ai-operations-manager.md"
@@ -575,7 +575,7 @@
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "3d29274f8d26c2efa64a3ccf97807f11879e787bfa9a18854af4f9412414c103",
+      "expected_body_sha256": "fed0fa0bc6915ee7ae5d20e1884c38ba85cfd48c52d0edf917d93cb28a985ebc",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -606,7 +606,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.12.0",
+        "unit_version": "0.12.1",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"

@@ -2,7 +2,7 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.12.0
+version: 0.12.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -290,6 +290,7 @@ The [AOM usage guide](en/overview/using-ai-operations-manager.md#OM.G05:when-to-
 
 | Question | Edition consulted for the G05 route | Current FPF method |
 | --- | --- | --- |
+| What consequence makes this problem worth investigating, and at what scale? | [C.40.PC, sections 4.3–4.5](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L92333-L92531) asks what difference would matter for the recipient, on what horizon and under what burdens. G04 and G05 apply this to an operating episode before selecting a method. | [C.40.PC in FPF Tools](https://fpf.tools/C.40.PC) |
 | How can we describe the operating problem before choosing a remedy? | The [problem-shaping selector](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L833-L841) and [C.22.2 ProblemCard](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L66845-L67550) informed the G04 episode and the G05 instructions. Both passages were consulted on 2 December 2026. | [C.22.2 in FPF Tools](https://fpf.tools/C.22.2) |
 | What does the source require for a counted unit? | [Pinned OPS.3 passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L1198-L1383) and [OPS.Reference §4](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L396-L402) pair the identity rule for one unit with its receiving use (who uses the count for which decision). G02 applies this distinction to a Jira Version record. Using it to represent release coordination depends on the team adopting that convention. | [OPS.3 in FPF Tools](https://fpf.tools/OPS.3) |
 | What correspondence can two sources support for this use? | [Pinned SIE.4 passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Engineering%20DPF%20Suite/SEMANTIC-INTEGRATION-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L848-L995) | [SIE.4 in FPF Tools](https://fpf.tools/SIE.4) |

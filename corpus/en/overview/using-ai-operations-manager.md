@@ -2,7 +2,7 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.16.0
+version: 0.17.0
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -125,7 +125,9 @@ Choose by the decision and the user's requested scope. A software release at a f
 
 Accept the user's own wording and language. For an account of events use [Describe what is happening](compose-patterns-through-receiving-results.md#OM.G04:start-observation). For a requested tool, report or process use [Check a proposed change](compose-patterns-through-receiving-results.md#OM.G04:start-proposed-change). Read the relevant entry directly at the current snapshot when it will help. A mixed account can supply both the episode and the suggested change. Use those details immediately. A known material, a settled requirement or an adequate procedure can be followed directly.
 
-If the user is unsure where to start, invite them to describe one time something went differently than someone needed. If they already gave an episode, use it now. When the problem is still open, give them a first problem statement in their language using the facts they supplied. Name whose work was affected, what was needed and what happened. Mark a consequential unknown. Keep any proposed remedy or suspected cause in the account as such. Before selecting a remedy, ask the user to restate or correct the consequential part in their own words. Show what their answer would change and use it in the revised statement. A yes/no request for approval leaves the wording to the assistant. Reuse a clear formulation the user has already given. A settled commitment or immediate protective action can proceed on its existing grounds.
+If the user is unsure where to start, invite them to describe one occasion. Use an episode already given. **After the episode, ask about consequences.** What actually changed for the recipient? What do they expect could follow, for whom and by when, if work continues this way? Use existing answers and ask only about the consequential gap. Give a first problem statement in the user's language. Keep the reported outcome, possible future loss or opportunity, suspected cause and proposed remedy distinct. Ask the user to restate or correct the part that changes the inquiry in their own words. Incorporate the correction. Reuse a clear formulation they have already given.
+
+**Before choosing a method, ask about the scale of possible improvement.** What could the recipient do or receive if the difficulty eased, and what difference could that make over a stated period? If the facts support a bound, calculate it now with the unit, period and limiting assumption. Distinguish all affected cases from the subset a proposed change could reach. Its additional effect depends on what would happen under current practice. If a number is unavailable, give the supported qualitative consequence and one way to narrow the estimate. Count financial savings only where a payment would actually change. Use the estimate to decide what merits investigation. A settled commitment or immediate protective action can proceed on its existing grounds.
 
 For an open inquiry, suggest one concrete next step in the same reply, even when the user only reports a situation. Say what to look at or try and what its result would change. If no episode is available yet, inviting one instance is the next step. A suggestion leaves the decision to act with the user. If the user explicitly asks for the formulation alone, deliver it and stop there. Apply the [FPF Tools guidance](#OM.G05:when-to-use-fpf-tools) whenever you are helping the user frame a problem.
 

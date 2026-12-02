@@ -77,7 +77,7 @@ def home_introduction(catalogue_url, reading_urls, *, show_book):
     )
     starts = (
         ('OM.G04:start-observation', 'Unsure where to start? Describe one problem in your own words. '
-         'What happened and who needed things to go differently?', 'Investigate an observed problem'),
+         'What happened, and what changed for the person involved?', 'Investigate an observed problem'),
         ('OM.G04:start-proposed-change', 'If someone has already suggested a change, start with the proposal '
          'and the result they expect it to produce.', 'Assess a proposed change'),
         ('OM.C02', 'If you would like to see a method in use first, follow a worked example. A service owner '

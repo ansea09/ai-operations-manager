@@ -1,6 +1,6 @@
 {
   "schema_version": "aom-search-entry-terms-v1",
-  "dictionary_version": "1.9.0",
+  "dictionary_version": "1.9.1",
   "definition": "An entry term is a reader's wording that can lead to an authored operating question. It is a discovery aid, not a synonym assertion, diagnosis, or instruction to apply a method.",
   "maintenance_rule": "An editor adds or changes an entry only with an observed wording problem, an available authored source section, an ordinary example, a boundary example, and a regression check. Keep the list small; review terminology with changes to its source sections. Do not add private case text.",
   "matching_rule": "Match complete case-insensitive word sequences in the original query. Show at most two matching entries and two short English queries per entry. Working questions use the listed English word forms. A question matches an explicit phrase or one clue from each group in a rule, in any order. A single ambiguous symptom is insufficient. Exclusions apply to the whole question. Never change the submitted query automatically.",
@@ -154,7 +154,7 @@
     {
       "section": "OM.G04:frame-the-problem",
       "question": "How can I describe the problem before choosing a solution?",
-      "check": "Start with one episode. Whose work was affected, what did they need, and what actually happened?",
+      "check": "What changed for the person who needed the result? If this keeps happening, what could follow, and by when?",
       "phrases": ["describe the problem", "describe our problem", "describe an operating problem", "frame the problem", "reframe the problem", "put the problem into words", "formulate the problem", "write a problem statement", "a better problem statement"],
       "exclude": ["math problem", "algebra", "homework", "coding exercise", "problem statement parser", "translate the problem statement"],
       "clues": [

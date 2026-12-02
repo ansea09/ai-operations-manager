@@ -11,15 +11,15 @@ SCENARIO_ENTRY = (
 )
 
 BOOTSTRAP = (
-    ENTRY_FALLBACK + ' ' + SCENARIO_ENTRY + ' For framing, ask for one episode in the user’s words. '
-    'Use FPF Tools if connected or offer connection once. Suggest one next step unprompted. '
+    ENTRY_FALLBACK + ' ' + SCENARIO_ENTRY + ' Frame an episode in the user’s words. Ask what changed, then how much could improve before choosing a method. '
+    'Use FPF Tools if connected or offer it once. Suggest one next step unprompted. '
     'For software delivery, IT service or product work read OM.G09 Software Operations. Add OM.G13 for project commitments, '
-    'OM.G14 for product investment or enablement, both for distinct decisions. Read OM.G10 for manufacturing, '
-    'OM.G11 for marketplace fulfillment and pickup, OM.G12 for maintenance and field service. '
+    'OM.G14 for product investment or enablement, both if relevant. OM.G10 covers manufacturing, '
+    'OM.G11 marketplace fulfillment and pickup, OM.G12 maintenance and field service. '
     'For other domains or if the profile is unavailable use route="OM.G04". See data.situation_entries. '
-    'If this subset lacks the guide, use the catalogue. Use read_materials for full methods at one snapshot. '
-    'Use public search terms. For a case note, return it populated with known case facts, open facts and how to check them. '
-    'The case supplies evidence and authority.'
+    'If this subset lacks the guide, use the catalogue. Use read_materials at one snapshot. '
+    'Search in public terms. For a case note, return it populated with known case facts, gaps and how to check them. '
+    'Use case evidence and authority.'
 )
 
 PARTIAL_STARTUP = (
