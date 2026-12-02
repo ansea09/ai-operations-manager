@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "68553cdaff388672781928741f1663c49d47ff456f0324a76d0c999e85c2b9ae"
+      "sha256": "e43e052497afd0adcb258585eeb8ac5d35e4ec49ca0fa1cf7378bb860449a458"
     }
   ],
   "publications": [
@@ -42,7 +42,7 @@
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-scheduled-walk-in-service-profile"
+      "revision": "aom-scheduled-walk-in-service-commitments"
     }
   ],
   "unavailable_entries": [
@@ -578,7 +578,7 @@
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "68553cdaff388672781928741f1663c49d47ff456f0324a76d0c999e85c2b9ae",
+      "expected_body_sha256": "e43e052497afd0adcb258585eeb8ac5d35e4ec49ca0fa1cf7378bb860449a458",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -609,7 +609,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.11.0",
+        "unit_version": "0.12.0",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"
@@ -879,7 +879,7 @@
       "path": "corpus/en/overview/maintenance-field-service-operations.md"
     },
     {
-      "expected_body_sha256": "39233da423866476e53b3c805c1d1d66267617b986e1848e466afb47b4465b94",
+      "expected_body_sha256": "85e8ea28149f8fc9bd23bf175507422f95c73a9800488d6676836ad3ed5005fb",
       "metadata": {
         "applicability": "A service coordinator combines appointments, walk-ins, late arrivals, cancellations or repeat visits with time-bound customer participation.\nBooking capacity, actual attendance, service readiness and delivery of the promised result require different operating decisions.",
         "author": "Anna Lubenchenko",
@@ -892,6 +892,16 @@
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
         "relations": [
+          {
+            "note": "Compare feasible service and fallback choices with customer burden, displaced commitments, changed payments and funding dates.",
+            "relation_type": "explains",
+            "target": "OM.P09"
+          },
+          {
+            "note": "Investigate a consequential assumption in a proposed booking or offer change only when the obtainable result warrants the work, preserving current service terms.",
+            "relation_type": "explains",
+            "target": "OM.P10"
+          },
           {
             "note": "Prepare and admit the next useful service operation, including a diagnostic visit whose eventual remedy is unknown.",
             "relation_type": "explains",
@@ -940,13 +950,23 @@
           "source:TENDON-TAMEFLOW-2022",
           "source:TENDON-MUELLER-HYPER-PRODUCTIVE-2015",
           "source:TAMEFLOW-PATTERNS-2016-02-18",
-          "source:FPF-OPS-SCHEDULED-SERVICE-9d38fbf"
+          "source:FPF-OPS-SCHEDULED-SERVICE-9d38fbf",
+          "source:AOM-DECISION-DPF-0.6-SERVICE",
+          "source:AOM-MARKETING-DPF-0.3-SERVICE",
+          "source:FPF-SERVICE-CHOICE-9d38fbf",
+          "source:AOM-FINANCE-DPF-0.3-SERVICE",
+          "source:FPF-FIN2-9d38fbf",
+          "source:GROMOV-TOLOLAEVA-OBLIGATIONS-2025",
+          "source:PHILLIPS-PRICING-2021",
+          "source:AOM-ECONOMICS-DOSSIER-2026",
+          "source:AOM-MONETIZATION-DPF-0.6-SERVICE",
+          "source:FPF-ECO-SERVICE-9d38fbf"
         ],
         "title": "Scheduled and Walk-in Service Operations",
         "topics": [
           "scheduled-walk-in-service"
         ],
-        "unit_version": "0.1.0",
+        "unit_version": "0.2.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/scheduled-walk-in-service-operations.md"
