@@ -537,8 +537,9 @@ def create_app(store, *, public=None, ready_snapshot=None):
         cards = {row['id']: row for row in catalogue['data']['sections']}
         url = contents_url(publication, snapshot)
         if request.url.path == '/introduction':
-            sections = await section_index(set(cards) & {'OM.G04'}, publication, snapshot)
-            reading_urls = {sid: unit_url(sid, publication, snapshot) for sid in sections.get('OM.G04', {})}
+            sections = await section_index(set(cards) & {'OM.G04', 'OM.G05'}, publication, snapshot)
+            reading_urls = {sid: unit_url(sid, publication, snapshot)
+                            for guide_sections in sections.values() for sid in guide_sections}
             if 'OM.C02' in cards:
                 reading_urls['OM.C02'] = unit_url('OM.C02', publication, snapshot)
             content = home_introduction(url, reading_urls, show_book='OM.G04' in cards)

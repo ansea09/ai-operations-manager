@@ -164,6 +164,30 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(self.snapshot, case.url.params['snapshot'])
             self.assertEqual(self.source('OM.C02'), ''.join(self.html(case).canonical))
 
+    async def test_introduction_offers_assistant_scenarios_after_the_definition(self):
+        scenarios = [
+            ('Plan your work or your team’s work', 'OM.G05:plan-work'),
+            ('Answer a question about work in progress', 'OM.G05:answer-in-progress'),
+            ('Prepare a case review with colleagues or a client', 'OM.G05:prepare-case-review'),
+        ]
+        async with self.web() as web:
+            response = await web.get('/introduction')
+            introduction = self.html(response)
+            heading = 'What can you do with your AI assistant?'
+            self.assertLess(response.text.index('An open library of methods'), response.text.index(heading))
+            self.assertLess(response.text.index(heading), response.text.index(scenarios[0][0]))
+            labels = [label for label, _ in scenarios]
+            self.assertEqual(labels, [label for label in introduction.labels if label in labels])
+            for label, section in scenarios:
+                with self.subTest(section=section):
+                    url = urlsplit(introduction.href_for(label))
+                    self.assertEqual('/unit/' + section, url.path)
+                    self.assertEqual({'publication': ['AOM.Library'], 'snapshot': [self.snapshot]},
+                                     parse_qs(url.query))
+                    material = self.html(await web.get(url.geturl()))
+                    expected, _ = select_text(self.source('OM.G05'), 'OM.G05', section)
+                    self.assertEqual(expected, ''.join(material.canonical))
+
     async def test_home_card_and_introduction_work_for_an_edition_without_situations_or_case(self):
         subset = build(ROOT / 'examples/i1/s1', Path('selection.json'), self.store)['snapshot']
         activate(self.store, subset, self.snapshot)
@@ -177,6 +201,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             response = await web.get(card)
             self.assertEqual(200, response.status_code)
             self.assertEqual(subset, response.headers['X-AOM-Snapshot'])
+            self.assertNotIn('assistant-scenarios', response.text)
             introduction = ReaderHTML()
             introduction.feed(response.text)
             catalogue = await web.get(introduction.href_for('Browse the methods'), follow_redirects=True)
