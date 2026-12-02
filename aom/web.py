@@ -19,6 +19,60 @@ BOOK = (
 )
 
 
+def home_introduction(catalogue_url, reading_urls, *, show_book):
+    introduction = (
+        '<div class="hero"><div class="hero-copy"><h1>AI Operations Manager</h1>'
+        '<p class="lead"><strong>An open library of methods for operations managers and the people who plan, run, '
+        'and improve day-to-day work.</strong> You can read the library on this website or connect your AI assistant '
+        'to the same collection.</p>'
+        '<p>Operations managers decide what work can start, how to use people’s time and shared equipment, '
+        'and what the organization can promise its customers. Those decisions involve trade-offs. '
+        'Taking an urgent order may delay an order you have already promised. Keeping some capacity free gives you '
+        'room to respond when priorities change, but that flexibility comes at a cost.</p>'
+        '<p>The library helps you understand how work moves through an operation, investigate why a problem occurs, '
+        'and judge which trade-offs make sense in your situation.</p></div>'
+        + (BOOK if show_book else '') + '</div>'
+    )
+    uses = (
+        '<section class="home-section"><h2>What can you use the library for?</h2><ul class="home-uses">'
+        '<li><strong>Learn how operations work.</strong> Explore how demand, capacity, queues, and handoffs '
+        'affect the time it takes to deliver what someone needs.</li>'
+        '<li><strong>Investigate a problem.</strong> Start with something you have observed, such as work waiting '
+        'between teams. Identify the possible causes and what you could check to tell them apart.</li>'
+        '<li><strong>Assess a proposed change.</strong> Work out which problem the change is meant to solve, '
+        'who would be affected, and how you would tell whether it helped.</li>'
+        '<li><strong>Prepare the next step.</strong> Choose a method, clarify what you need to produce, and '
+        'agree with the person receiving the work on what they need in order to use it.</li></ul></section>'
+    )
+    access = (
+        '<section class="home-section"><h2>Two ways to use the library</h2><div class="home-ways">'
+        '<p><strong>Read it on this website.</strong> Start with a question from your work or browse a subject '
+        'you want to understand. Each method explains when it applies, what information you need, and how '
+        'to use the result. <a href="' + escape(catalogue_url, quote=True) + '">Browse the methods</a></p>'
+        '<p><strong>Use it with your AI assistant.</strong> Connect a compatible assistant through the Model '
+        'Context Protocol (MCP), then ask your question in your own words. Your assistant can find and read '
+        'a method, apply it to the facts you provide, and help you prepare something you can use — for example, '
+        'a note setting out what you know and what still needs checking before a decision. '
+        '<a href="/connect">Connect your AI assistant</a></p></div></section>'
+    )
+    starts = (
+        ('OM.G04:start-observation', 'If something is happening and you want to understand why, start with '
+         'what you have observed.', 'Investigate an observed problem'),
+        ('OM.G04:start-proposed-change', 'If someone has already suggested a change, start with the proposal '
+         'and the result they expect it to produce.', 'Assess a proposed change'),
+        ('OM.C02', 'If you would like to see a method in use first, follow a worked example. A service owner '
+         'has an average completion time for past requests. What can they tell someone whose request is still open?',
+         'Read the worked example'),
+    )
+    choices = ''.join(
+        f'<p>{description} <a href="{escape(reading_urls[uid], quote=True)}">{label}</a></p>'
+        for uid, description, label in starts if uid in reading_urls
+    )
+    situation = ('<section class="home-section home-situation"><h2>Start with your situation</h2>' +
+                 choices + '</section>') if choices else ''
+    return introduction + uses + access + situation
+
+
 def icon(origin=None):
     src = origin + MARK if origin else 'data:image/svg+xml;base64,' + b64encode((ASSETS / 'mark.svg').read_bytes()).decode('ascii')
     return {'src': src, 'mimeType': 'image/svg+xml', 'sizes': ['any']}
@@ -67,7 +121,9 @@ def publisher_footer(edition, edition_data):
     )
 
 
-def about_library():
+def about_library(contact_label=''):
+    contact = ('<p><a href="/feedback">' + escape(contact_label) + '</a> about applying a method.</p>'
+               if contact_label else '')
     return (
         '<article class="info-page"><h1>About, provenance &amp; feedback</h1>'
         '<h2 id="author">Anna Lubenchenko</h2><p>Anna Lubenchenko writes and maintains AI Operations Manager. '
@@ -78,7 +134,8 @@ def about_library():
         f'The <a href="{LICENSING}">source licences</a> explain how to credit and reuse the material.</p>'
         '<h2 id="feedback">Feedback</h2><p>For a public question or correction, '
         f'<a href="{SOURCE_REPO}/issues">open a GitHub issue</a>. Include the page URL or material ID, '
-        'the edition if known, and the change you are suggesting. Keep private details out of public issues.</p></article>'
+        'the edition if known, and the change you are suggesting. Keep private details out of public issues.</p>'
+        + contact + '</article>'
     )
 
 
@@ -99,7 +156,7 @@ def edition_page(status):
 
 
 def layout(title, content, snapshot, *, public, section='', catalogue='/catalogue', search=None, version='',
-           official=False, edition_data=None):
+           official=False, edition_data=None, contact_label=''):
     def nav_link(url, label, key):
         active = ' aria-current="page"' if key == section else ''
         return f'<a href="{escape(url, quote=True)}"{active}>{label}</a>'
@@ -108,6 +165,8 @@ def layout(title, content, snapshot, *, public, section='', catalogue='/catalogu
     if catalogue:
         navigation += nav_link(catalogue, 'Catalogue', 'catalogue')
     navigation += nav_link('/connect', 'Connect MCP', 'connect')
+    if contact_label:
+        navigation += nav_link('/feedback', escape(contact_label), 'feedback')
     discovery = 'Public methods library' if public else 'Local methods library'
     search_tools = search_box() if search is None else search
     if search_tools:

@@ -2,12 +2,12 @@
 id: OM.M11
 kind: model
 title: Scarce Expertise and Deferred Capability Work
-version: 0.3.5
+version: 0.3.6
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-11-30
+updated: 2026-12-01
 editorial_status: published
 distribution: public
 topics:
@@ -26,7 +26,7 @@ source_refs:
   - id: TENDON-TAMEFLOW-2022
     description: Steve Tendon, The Book of TameFlow, edition 17 January 2022; chapters 8 and 14, future workload and productive/protective/excess capacity. No fixed reserve or universal gain is adopted.
   - id: AOM-OPS-GUIDES-2026-11-26
-    description: Authored extension from selectively reviewed operating guides and library sources; public sources and contribution limits are identified in the bibliography.
+    description: The bibliography identifies the guide sections and other sources used in this AOM extension.
   - id: FPF-OPS11.1-423f9d3
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180
   - id: FPF-OPS20-423f9d3

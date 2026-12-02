@@ -176,7 +176,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                         async with streamable_http_client(origin+'/mcp', http_client=http) as (read, write, _):
                             async with ClientSession(read, write) as client:
                                 initialized = await client.initialize()
-                                self.assertEqual('0.18.0', initialized.serverInfo.version)
+                                self.assertEqual('0.21.0', initialized.serverInfo.version)
                                 status = (await client.call_tool('get_corpus_status', {})).structuredContent
                                 self.assertEqual('ok', status['status']); self.assertEqual(self.public, status['snapshot'])
                                 result = (await client.call_tool('read_pattern', {'pattern_id': 'OM.P12', 'expected_snapshot': self.public})).structuredContent
@@ -213,7 +213,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             for origin in settings.origins:
                 async with self.web(app, origin, {'X-Forwarded-Host': 'untrusted.example'}) as http:
                     home = await http.get('/')
-                    self.assertIn('<h1>Operations methods <em>library</em></h1>', home.text)
+                    self.assertIn('<h1>AI Operations Manager</h1>', home.text)
                     self.assertIn('Accept', home.headers['vary'])
                     catalog_path = re.fullmatch(r'<([^>]+)>; rel="ai-catalog"', home.headers['link'])[1]
                     self.assertIn(f'rel="ai-catalog" href="{catalog_path}"', home.text)
@@ -272,6 +272,36 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                         result = (await client.call_tool('get_corpus_status', {})).structuredContent
                         self.assertEqual('ok', result['status'])
                         self.assertEqual(self.public, result['snapshot'])
+
+    async def test_publication_policy_receipt_is_read_only_and_not_cached_by_clients(self):
+        path = '/ops/publication-policy'
+        receipt = {'revision': 2, 'sha256': 'a' * 64}
+        async with self.web() as web:
+            with patch('aom.release_policy.policy_receipt', return_value=receipt) as read:
+                response = await web.get(path)
+                self.assertEqual(404, response.status_code)
+                self.assertEqual('no-store', response.headers['Cache-Control'])
+                (self.store / '.release-policy').touch()
+                for method, target, data, expected in (
+                    ('GET', path + '?snapshot=example', None, 400),
+                    ('GET', path, b'unexpected body', 400),
+                    ('POST', path, None, 405),
+                ):
+                    with self.subTest(method=method, target=target):
+                        response = await web.request(method, target, content=data)
+                        self.assertEqual(expected, response.status_code)
+                        self.assertEqual('no-store', response.headers['Cache-Control'])
+                read.assert_not_called()
+                response = await web.get(path)
+                self.assertEqual(200, response.status_code)
+                self.assertEqual(receipt, response.json())
+                self.assertEqual('no-store', response.headers['Cache-Control'])
+                read.assert_called_once_with()
+                read.side_effect = AOMError('unavailable', 'Upstream details')
+                response = await web.get(path)
+                self.assertEqual(503, response.status_code)
+                self.assertEqual(b'', response.content)
+                self.assertEqual('no-store', response.headers['Cache-Control'])
 
     async def test_release_health_checks_the_exact_edition_and_detects_warm_data_loss(self):
         release = create_app(self.store, public=self.settings, ready_snapshot=self.public)

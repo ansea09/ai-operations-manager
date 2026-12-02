@@ -1,0 +1,28 @@
+name: Report a problem or share an outcome
+description: Tell the maintainer where a method fell short or what happened after using it.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Your GitHub profile, report and replies will be public. For a private email instead, check [email availability](https://operationsmanagement.tools/feedback#private). Case publication in a post or advertisement is a separate decision.
+  - type: textarea
+    id: observation
+    attributes:
+      label: What happened, or where did you get stuck?
+      description: A general observation is enough. Leave out client records and identifying details.
+    validations:
+      required: true
+  - type: dropdown
+    id: use
+    attributes:
+      label: Were you able to use the method for your decision?
+      options:
+        - "Yes"
+        - "Partly"
+        - "No"
+        - "Too early to tell"
+  - type: input
+    id: method
+    attributes:
+      label: Which public AOM method or edition did you use?
+      description: Optional. A public material ID or version is enough.

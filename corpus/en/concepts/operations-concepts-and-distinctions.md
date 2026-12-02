@@ -2,7 +2,7 @@
 id: OM.G07
 kind: guide
 title: Operations Concepts and Distinctions
-version: 0.2.1
+version: 0.2.2
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -24,7 +24,7 @@ source_refs:
   - id: AOM-WORK-ITEM-BOUNDARIES-2026-12-01
     description: Authored decision criteria for choosing work-item boundaries and preserving the receiving result when several items contribute to it.
   - id: TENDON-TAMEFLOW-2022
-    description: Chapters 11 and 13–14 distinguish DBR input protection, CCPM/MOVE deadline protection and protective capacity on nonconstraints.
+    description: Chapters 9, 11 and 13–14 distinguish DBR input protection, CCPM/MOVE deadline protection and protective capacity on nonconstraints.
   - id: Operations-Science-Applied-2026
     description: Chapters 3, 9 and 12–13 distinguish inventory, time and capacity protection and the service and cost conditions for choosing their combination.
   - id: FPF-OPS8-9d38fbf
@@ -138,9 +138,13 @@ Distinguish **what provides the protection** from **where and why it is used**. 
 | Provision or arrangement | What it protects and how to recognize it | What it does not establish |
 |---|---|---|
 | Time margin; CCPM project or TameFlow MOVE buffer when that arrangement is used | Room between planned completion of the relevant work and the required receiving event. CCPM/MOVE execution control relates consumption of the shared margin to progress and a feasible response. | The calendar interval supplies no qualified labour or equipment. An arbitrary gap before a date is not by itself a managed CCPM/MOVE buffer. |
-| Prepared-work buffer before a constraint; DBR buffer in that arrangement | Enough eligible input to protect the constraint's useful operating window while input is replenished. Observe ready work, its demand on the constraint and replenishment coverage. | Incomplete requests, obsolete inputs and excess backlog do not establish this protection. Coverage expressed in hours still describes input protection, not deadline margin. |
+| Drum-Buffer-Rope (DBR) buffer at the constraint | Enough eligible input to protect the constraint's useful operating window while input is replenished. Observe ready work, its demand on the constraint and replenishment coverage. | Incomplete requests, obsolete inputs and excess backlog do not establish this protection. Coverage expressed in hours still describes input protection, not deadline margin. |
 | Capacity reserve or protected availability | Qualified people, equipment or other provision available for the specified response in a usable window. In TameFlow, **protective capacity** specifically means additional capacity on nonconstraints to recover disturbances and sustain the constraint. | A named substitute, unqualified idle time or a contractor without an available window is not usable reserve. Capacity beyond productive and protective needs is **excess capacity** in TameFlow's distinction. |
 | Material or finished-goods stock held for protection | Eligible stock protects availability during variable demand or replenishment. A safety-stock policy identifies its protection relative to the replenishment model. | All on-hand inventory is not safety stock. Reserved, quarantined or inaccessible goods are not free supply for a new claim. This stock is not necessarily a DBR buffer. |
+
+Why does Steve Tendon call the DBR buffer a **time buffer**? On his board, work ready for the constraining operation sits in its *Waiting for* column. That work buys time: the constraint can keep working while the next eligible input travels from release to the constraint. To size the buffer, ask how long replenishment takes and how much usable work the constraint needs over that interval. A target expressed in cards represents a desired minimum supply. If jobs vary in size, check the processing time they actually cover.
+
+The TameFlow **MOVE buffer** protects a different event: delivery of the target scope by the agreed date. Its consumption is read against progress toward delivery. Both buffers can operate in the same flow. A fully supplied constraint can still miss a handoff; a MOVE warning can arise while the constraint has ample input. [Follow a DBR pull from the board to replenishment](../patterns/OM.P05-protect-shared-capacity-and-control-release.md#OM.P05:choose-buffer-protection).
 
 The label **resource buffer** is ambiguous across methods and local practice. Establish whether it means held capacity, prepared input or a resource-readiness signal. A signal requesting an executor's presence and the executor's actual availability are different things. Use **capacity reserve** when the intended meaning is usable reserved capacity.
 

@@ -2,14 +2,14 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.6.1
+version: 0.7.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
-updated: 2026-12-01
+updated: 2026-12-02
 topics:
   - library-use
 intended_use: Resolve an AOM source identifier to its author, edition, contribution and public source locator while preserving attribution and the source's scope.
@@ -38,16 +38,16 @@ Anna Lubenchenko's original AOM text is licensed under [Creative Commons Attribu
 <a id="OM.G08:seven-book-sources"></a>
 ## Seven-book sources
 
-These are the editions used in the authoring work. The available texts of these seven editions were read in full; this does not claim a complete later edition or verification of every illustration, source anecdote or reported effect.
+The author read the available texts of these seven editions in full. Each entry identifies the contribution used in AOM.
 
 <a id="OM.G08:TENDON-TAMEFLOW-2022"></a>
 ### The Book of TameFlow
 
 Steve Tendon, *The Book of TameFlow*.
 
-**Edition and sections:** 17 January 2022; chapters 3–4 and 6; chapter 8, especially pp. 127–133; chapters 9, 11 and 13; chapter 12, pp. 195–204; chapter 14, pp. 226–230; chapter 15, pp. 242–244; chapters 16–17
+**Edition and sections:** 17 January 2022; chapters 3–4 and 6; chapter 8, especially pp. 127–133; chapter 9, pp. 140–142; chapter 11, pp. 182–185; chapter 12, pp. 195–204; chapter 13, pp. 217–218; chapter 14, pp. 226–230; chapter 15, pp. 242–244; chapters 16–17
 
-**Contribution used in AOM:** M03/M11/P19 distinguish active work, prospective workload and later operating demand. P04/P05/T01 use preparation and the distinction between productive, protective and excess capacity. P05/P06/P18/P19 preserve different buffer purposes and actual response windows. G07 and the G09–G11 domain applications distinguish ready-input protection before a constraint (DBR), shared deadline protection (CCPM project and TameFlow MOVE buffers), and additional capacity on nonconstraints that can recover disturbances (protective capacity). Chapter 13's comparison of consumption with progress is retained without adopting every CCPM planning practice. A generic calendar gap is not automatically that control arrangement; a general incident-response reserve is not automatically TameFlow protective capacity. M13/P18 examine consequences of reporting and responses. Fixed ratios, promised gains, universal constraint rules and unqualified claims of cost-free capacity are not adopted.
+**Contribution used in AOM:** M03/M11/P19 distinguish active work, prospective workload and later operating demand. P04/P05/T01 use preparation and the distinction between productive, protective and excess capacity. P05/P06/P18/P19 preserve different buffer purposes and actual response windows. G07 and the G09–G11 domain applications distinguish ready-input protection before a constraint (DBR), shared deadline protection (CCPM project and TameFlow MOVE buffers), and additional capacity on nonconstraints that can recover disturbances (protective capacity). On pp. 142 and 184, Tendon describes DBR as a time buffer because the ready supply must cover the interval until replenishment reaches the constraint. His team-board signal is the constraint taking an item into processing. Chapter 13's comparison of consumption with progress is retained without adopting every CCPM planning practice. A generic calendar gap is not automatically that control arrangement; a general incident-response reserve is not automatically TameFlow protective capacity. M13/P18 examine consequences of reporting and responses. Fixed ratios, promised gains, universal constraint rules and unqualified claims of cost-free capacity are not adopted.
 
 <a id="OM.G08:TAMEFLOW-PATTERNS-2016-02-18"></a>
 ### TameFlow Patterns
@@ -106,12 +106,49 @@ Daniel Vacanti and Will Seele, *Flow Metrics for Scrum Teams*.
 
 The source contributions above retain several important limits. Reducing internal WIP can move waiting upstream without increasing accepted output or reducing a recipient's original wait. Work-item counts do not establish resource demand. More simulation draws do not repair unsuitable observations or a bad forecasting model. Buffer colors, fixed percentages, minimum sample counts, equal-size items and one-item-per-developer rules are not universal AOM requirements.
 
-Several numerical distinctions in P06 were checked independently during authoring. A date bound uses `P(completion date <= d)`; a minimum count uses `P(count >= k)`. Age is cutoff minus start under the declared clock. A ratio of aggregate active time to elapsed time does not alone determine a duration percentile. For continuous exchangeable observations with almost surely distinct ranks, the unconditional probability that the next value falls between the minimum and maximum of eleven previous values is `10/12`, not 90%. This statement does not supply a general sample-size threshold or calibration claim. The corpus keeps its independently calculated examples and explicit assumptions instead of transferring an unsupported numerical promise from a source.
+In OM.P06, a date bound uses `P(completion date <= d)`; a minimum count uses `P(count >= k)`. Age is cutoff minus start under the declared clock. A ratio of aggregate active time to elapsed time does not alone determine a duration percentile. For continuous exchangeable observations with almost surely distinct ranks, the unconditional probability that the next value falls between the minimum and maximum of eleven previous values is `10/12`, not 90%. This statement does not supply a general sample-size threshold or calibration claim.
 
 <a id="OM.G08:flow-resource-and-economic-sources"></a>
 ## Flow, resource and economic sources
 
 The authoring work used selected sections of these sources, rather than claiming complete readings of all the books. Their contribution remains attributed when AOM supplies its own application, example or boundary check.
+
+<a id="OM.G08:TENDON-STANDING-ON-BITS-2022"></a>
+### Standing on Bits
+
+Steve Tendon, *Standing on Bits: Agile Software Engineering Management at Scale with the Theory of Constraints*. TameFlow Press, first edition, 17 January 2022. PDF ISBN 978-99957-44-17-5. [Publisher's edition](https://leanpub.com/standingonbits)
+
+The citations below use printed page numbers. In the 76-page PDF, printed page 1 is PDF page 2. To jump to the cited passages in your own copy, open the [page index included in the source package](../examples/standing-on-bits-pages.html) in a browser and select your PDF. You can also [download the page index from the project repository](https://github.com/ansea09/ai-operations-manager/raw/refs/heads/main/examples/standing-on-bits-pages.html). The index uses the book on your device.
+
+<a id="OM.G08:bits-release"></a>
+#### Two release signals — printed pp. 17, 34–36, 38
+
+Page 17 defines the MOVE. Pages 34–35 follow the item and package pulls through the two queues. Page 36 discusses sizing protection against the time needed to replenish. Page 38 distinguishes ready supply from the margin protecting the delivery date. Start the event sequence at PDF page 35 (`#page=35`). [Page links for this passage](../examples/standing-on-bits-pages.html#bits-release) · [Edition and PDF index](#OM.G08:TENDON-STANDING-ON-BITS-2022)
+
+<a id="OM.G08:bits-constraint"></a>
+#### Help a team or move the pacing point — printed pp. 25, 27, 29–31, 44–46, 48
+
+Page 27 looks back at time in each stage. Pages 29–31 assign prospective work to teams. Page 30 prints a multiplication where division is required. For items and items per week, the clearance scenario uses items divided by items per week, consistent with p. 25 (PDF pages 31 and 26). Pages 44–46 compare progress and margin over time for each package/team pair. Page 48 considers a lasting shift and the packages still to be ordered. [Page links for this passage](../examples/standing-on-bits-pages.html#bits-constraint) · [Edition and PDF index](#OM.G08:TENDON-STANDING-ON-BITS-2022)
+
+<a id="OM.G08:bits-age"></a>
+#### Cumulative age and empirical percentiles — printed pp. 39, 62–65
+
+Pages 63–64 use time from one start to each successive stage exit and distinguish waiting from processing. Page 65 connects the signal to help on a particular item. G03 uses the observed distribution in place of the shortcut from the mean on p. 39. The halfway rank discussed on p. 62 belongs to the median. The two numerical passages are PDF pages 40 and 63, and the stage diagram is PDF page 64. [Page links for this passage](../examples/standing-on-bits-pages.html#bits-age) · [Edition and PDF index](#OM.G08:TENDON-STANDING-ON-BITS-2022)
+
+<a id="OM.G08:bits-dependencies"></a>
+#### Dependencies and portfolio economics — printed pp. 54–56
+
+Pages 54–55 distinguish work that enables a sale, an observable outcome, development or delivery. Pages 55–56 consider shared architecture, exploratory spending and failure demand. The development and delivery distinction is on PDF page 56. [Page links for this passage](../examples/standing-on-bits-pages.html#bits-dependencies) · [Edition and PDF index](#OM.G08:TENDON-STANDING-ON-BITS-2022)
+
+<a id="OM.G08:bits-critical-chain"></a>
+#### Software packages within a critical-chain plan — printed pp. 49–50
+
+The diagram on PDF page 50 and the explanation on PDF page 51 connect the overall CCPM plan, the software package queue, and the teams that pull individual items. G09 applies the three decisions to an agreed test-stand handover. [Page links for this passage](../examples/standing-on-bits-pages.html#bits-critical-chain) · [Edition and PDF index](#OM.G08:TENDON-STANDING-ON-BITS-2022)
+
+<a id="OM.G08:bits-escalation"></a>
+#### Escalation and return to work — printed pp. 13, 67–69
+
+Page 13 names the reach, frequency and latency of feedback. Pages 67–69 follow a problem beyond the team's power to resolve and describe management's response. The response rules are on PDF page 70. P12 adds four observable events so a team can locate the delay in a particular episode. [Page links for this passage](../examples/standing-on-bits-pages.html#bits-escalation) · [Edition and PDF index](#OM.G08:TENDON-STANDING-ON-BITS-2022)
 
 <a id="OM.G08:Roser-Pull-2021"></a>
 ### All About Pull Production
@@ -290,7 +327,7 @@ A reference written as `source:<ID>` resolves to the section `OM.G08:<ID>`. Book
 
 Anna Lubenchenko, *Software Operations — Engineering Suite Application Profile*, edition 1.3.0 (15 October 2026), and *Software Operations DPF*, edition 0.2.0 (21 September 2026). The profile connects software demand, change, release and receiver acceptance. Its domain patterns trace a selected result across work items (SOPS.1), reconcile claims made in different tools (SOPS.3) and distinguish accepted delivery from an outcome that still needs an observer (SOPS.4).
 
-For G09, AOM selected the decisions an IT project, delivery or operations manager can act on, wrote the routes and examples in English and linked each route to an existing AOM method. The AOM editorial work on task formulation, handoff, acceptance and flow supplied the questions used to test those decisions. Examples in G09 are constructed.
+For G09, AOM selected the decisions an IT project, delivery or operations manager can act on, wrote the routes and examples in English and linked each route to an existing AOM method. The routes use AOM questions about task formulation, handoff, acceptance and flow. Examples in G09 are constructed.
 
 The underlying *Engineering DPF Suite* is by Anatoly Levenchuk and is licensed under CC BY 4.0. The profile retains its September baseline for shared engineering concepts and the October Operations Management revision for selected decisions including work admission and commitments. [Engineering DPF Suite, retained September edition](https://github.com/ailev/FPF/tree/453144eda2870a14d47fd9c066deeb0405eee86f/Engineering%20DPF%20Suite). [Operations Management, selected October edition](https://github.com/ailev/FPF/blob/f2bc67dd6f3d8525bc63965a98165abf59b48e2f/Engineering%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 

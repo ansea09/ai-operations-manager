@@ -5,14 +5,17 @@ from io import BytesIO
 import json
 import os
 from pathlib import Path
+import ssl
 import tempfile
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError, URLError
+from urllib.parse import parse_qs, urlsplit
 
 from aom import release_policy as policy
 from aom.admission import record_disposition, serving_policy
 from aom.build import build
-from aom.common import AOMError
+from aom.common import AOMError, canonical_bytes, sha256_bytes
 from aom.library import Library
 from aom.store import activate
 
@@ -41,11 +44,14 @@ class ReleasePolicyTests(unittest.TestCase):
         self.snapshot = build(ROOT / 'examples/i1/s1', Path('selection.json'), self.store)['snapshot']
         activate(self.store, self.snapshot, None)
         self.library = Library(self.store)
-        stack.enter_context(patch.multiple(policy, _source=None, _last=None, _expires=0.0, _retry_after=0.0))
+        stack.enter_context(patch.multiple(policy, _source=None, _last=None, _expires=0.0,
+                                          _retry_after=0.0, _last_failure=None))
         self.now = 100
         clock = stack.enter_context(patch.object(policy, 'time'))
         clock.monotonic.side_effect = lambda: self.now
         clock.time.return_value = 900
+        self.clock = clock
+        clock.sleep.side_effect = lambda seconds: setattr(self, 'now', self.now + seconds)
         self.open = stack.enter_context(patch.object(policy, 'build_opener')).return_value.open
         self.open.side_effect = lambda *args, **kwargs: Response(self.raw, str(len(self.raw)))
         self.publish(1, 'available')
@@ -64,6 +70,22 @@ class ReleasePolicyTests(unittest.TestCase):
             serving_policy(self.store, self.snapshot)
         self.assertEqual('unavailable', refused.exception.code)
         self.assertEqual('unavailable', self.call('read_pattern')['error']['code'])
+
+    def test_receipt_identifies_the_same_policy_snapshot_as_runtime_decisions(self):
+        original = policy.policy_receipt()
+        self.assertEqual({'revision': 1, 'sha256': sha256_bytes(canonical_bytes(json.loads(self.raw)))}, original)
+        self.assertNotEqual(sha256_bytes(self.raw), original['sha256'])
+        self.publish(2, 'withdrawn_from_discovery')
+        self.assertEqual(original, policy.policy_receipt())
+        self.assertEqual(1, self.open.call_count)
+        self.now += policy.FRESH_SECONDS
+        updated = policy.policy_receipt()
+        self.assertEqual({'revision': 2, 'sha256': sha256_bytes(canonical_bytes(json.loads(self.raw)))}, updated)
+        self.assertEqual(updated['revision'], policy.decision(self.snapshot)['revision'])
+        self.now += policy.FRESH_SECONDS
+        self.open.side_effect = OSError('offline')
+        with self.assertRaises(policy.PublicationPolicyError):
+            policy.policy_receipt()
 
     def test_warm_reads_follow_policy_refresh_without_changing_release_bytes(self):
         folder = self.store / 'snapshots' / self.snapshot
@@ -178,3 +200,100 @@ class ReleasePolicyTests(unittest.TestCase):
         self.open.side_effect = OSError('new source offline')
         self.assert_closed()
         self.assertEqual(2, self.open.call_count)
+
+    def test_startup_recovers_from_timeout_and_unlisted_edition_with_fresh_requests(self):
+        empty = json.dumps({'format': policy.FORMAT, 'revision': 2, 'editions': {}}).encode()
+        self.publish(3, 'available')
+        self.open.reset_mock()
+        self.open.side_effect = [TimeoutError('private transport detail'), Response(empty), Response(self.raw)]
+        events = []
+        result = policy.wait_for_publication(self.snapshot, on_retry=events.append)
+        self.assertTrue(result['activate'])
+        self.assertEqual(3, result['revision'])
+        self.assertEqual(103, self.now)
+        self.assertEqual(['policy_fetch_timeout', 'policy_snapshot_unlisted'], [e['reason'] for e in events])
+        self.assertEqual([1, 2], [e['retry_in_seconds'] for e in events])
+        requests = self.open.call_args_list
+        self.assertEqual(3, len(requests))
+        keys = [parse_qs(urlsplit(call.args[0].full_url).query) for call in requests]
+        self.assertTrue(all(set(key) == {'aom_interval', 'aom_refresh'} for key in keys))
+        self.assertEqual(3, len({key['aom_refresh'][0] for key in keys}))
+        self.assertTrue(all(call.kwargs['timeout'] == policy.STARTUP_FETCH_TIMEOUT for call in requests))
+        self.assertNotIn('private transport detail', json.dumps(events))
+
+    def test_startup_stops_at_budget_without_reusing_an_earlier_permit(self):
+        self.open.reset_mock()
+        self.open.side_effect = OSError('offline')
+        events = []
+        with self.assertRaises(policy.PublicationPolicyError) as refused:
+            policy.wait_for_publication(self.snapshot, on_retry=events.append)
+        self.assertEqual('policy_startup_deadline_exceeded', refused.exception.reason)
+        self.assertEqual(100 + policy.STARTUP_WAIT_SECONDS, self.now)
+        self.assertLess(self.open.call_count, 15)
+        self.assertTrue(events)
+        self.assert_closed()
+
+    def test_startup_checks_deadline_after_fetch_and_reduces_final_attempt_timeout(self):
+        observed = []
+
+        def timeout(*args, **kwargs):
+            observed.append(kwargs['timeout'])
+            self.now += kwargs['timeout']
+            raise TimeoutError()
+
+        self.open.side_effect = timeout
+        with patch.object(policy, 'STARTUP_WAIT_SECONDS', 37), self.assertRaises(policy.PublicationPolicyError):
+            policy.wait_for_publication(self.snapshot)
+        self.assertEqual(137, self.now)
+        self.assertLess(observed[-1], policy.STARTUP_FETCH_TIMEOUT)
+        self.assertTrue(all(0 < timeout <= policy.STARTUP_FETCH_TIMEOUT for timeout in observed))
+
+        def late_response(*args, **kwargs):
+            self.now += policy.STARTUP_WAIT_SECONDS
+            return Response(self.raw)
+
+        self.open.side_effect = late_response
+        with self.assertRaises(policy.PublicationPolicyError):
+            policy.wait_for_publication(self.snapshot)
+
+    def test_startup_does_not_retry_invalid_control_tls_or_explicit_denial(self):
+        cases = [(Response(b'{}'), 'policy_document_invalid'),
+                 (URLError(ssl.SSLCertVerificationError('private certificate detail')), 'policy_tls_verification_failed'),
+                 (HTTPError(URL, 403, 'private response', {}, None), 'policy_http_403')]
+        for disposition in ('unavailable', 'republication_blocked'):
+            self.publish(2, disposition)
+            cases.append((Response(self.raw), 'policy_activation_forbidden'))
+        for response, reason in cases:
+            with self.subTest(reason=reason), patch.multiple(policy, _last=None, _expires=0.0):
+                self.open.reset_mock()
+                self.clock.sleep.reset_mock()
+                self.open.side_effect = [response]
+                events = []
+                with self.assertRaises(policy.PublicationPolicyError) as refused:
+                    policy.wait_for_publication(self.snapshot, on_retry=events.append)
+                self.assertEqual(reason, refused.exception.reason)
+                self.assertEqual(1, self.open.call_count)
+                self.clock.sleep.assert_not_called()
+                self.assertEqual([], events)
+
+    def test_startup_cannot_bypass_revision_monotonicity_or_missing_source(self):
+        self.publish(1, 'withdrawn_from_discovery')
+        with self.assertRaises(policy.PublicationPolicyError) as refused:
+            policy.wait_for_publication(self.snapshot)
+        self.assertEqual('policy_revision_conflict', refused.exception.reason)
+        self.clock.sleep.assert_not_called()
+        del os.environ['AOM_RELEASE_POLICY_URL']
+        with self.assertRaises(policy.PublicationPolicyError) as refused:
+            policy.wait_for_publication(self.snapshot)
+        self.assertEqual('policy_source_missing', refused.exception.reason)
+        self.clock.sleep.assert_not_called()
+
+    def test_startup_retries_service_unavailable_but_honors_subsequent_denial(self):
+        self.publish(2, 'republication_blocked')
+        self.open.reset_mock()
+        self.open.side_effect = [HTTPError(URL, 503, 'private upstream failure', {}, None), Response(self.raw)]
+        with self.assertRaises(policy.PublicationPolicyError) as refused:
+            policy.wait_for_publication(self.snapshot)
+        self.assertEqual('policy_activation_forbidden', refused.exception.reason)
+        self.assertEqual(2, self.open.call_count)
+        self.assertEqual(101, self.now)

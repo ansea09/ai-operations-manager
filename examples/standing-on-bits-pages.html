@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standing on Bits — cited pages</title>
+<main>
+<h1>Standing on Bits — cited pages</h1>
+<p>Steve Tendon, first edition, 17 January 2022. PDF ISBN 978-99957-44-17-5. <a href="https://leanpub.com/standingonbits">Publisher's edition</a>.</p>
+<p>Choose your PDF, or save this index beside <code>standingonbits.pdf</code>. Each link opens a printed page in your copy. The cover is PDF page 1.</p>
+<label>Book PDF <input id="book" type="file" accept=".pdf,application/pdf"></label>
+<dl id="pages">
+<dt id="bits-release">Two release signals</dt>
+<dd><a href="standingonbits.pdf#page=18">17</a>, <a href="standingonbits.pdf#page=35">34</a>, <a href="standingonbits.pdf#page=36">35</a>, <a href="standingonbits.pdf#page=37">36</a>, <a href="standingonbits.pdf#page=39">38</a></dd>
+<dt id="bits-constraint">Help today or change the pacing point</dt>
+<dd><a href="standingonbits.pdf#page=26">25</a>, <a href="standingonbits.pdf#page=28">27</a>, <a href="standingonbits.pdf#page=30">29</a>, <a href="standingonbits.pdf#page=31">30</a>, <a href="standingonbits.pdf#page=32">31</a>, <a href="standingonbits.pdf#page=45">44</a>, <a href="standingonbits.pdf#page=46">45</a>, <a href="standingonbits.pdf#page=47">46</a>, <a href="standingonbits.pdf#page=49">48</a></dd>
+<dt id="bits-age">Cumulative age and percentiles</dt>
+<dd><a href="standingonbits.pdf#page=40">39</a>, <a href="standingonbits.pdf#page=63">62</a>, <a href="standingonbits.pdf#page=64">63</a>, <a href="standingonbits.pdf#page=65">64</a>, <a href="standingonbits.pdf#page=66">65</a></dd>
+<dt id="bits-dependencies">Dependencies and portfolio economics</dt>
+<dd><a href="standingonbits.pdf#page=55">54</a>, <a href="standingonbits.pdf#page=56">55</a>, <a href="standingonbits.pdf#page=57">56</a></dd>
+<dt id="bits-critical-chain">Software within a critical-chain plan</dt>
+<dd><a href="standingonbits.pdf#page=50">49</a>, <a href="standingonbits.pdf#page=51">50</a></dd>
+<dt id="bits-escalation">Escalation and return to work</dt>
+<dd><a href="standingonbits.pdf#page=14">13</a>, <a href="standingonbits.pdf#page=68">67</a>, <a href="standingonbits.pdf#page=69">68</a>, <a href="standingonbits.pdf#page=70">69</a></dd>
+</dl>
+</main>
+<script>
+const book = document.getElementById('book');
+const links = document.querySelectorAll('#pages a');
+let selectedCopy;
+book.addEventListener('change', () => {
+    if (selectedCopy) URL.revokeObjectURL(selectedCopy);
+    selectedCopy = book.files.length ? URL.createObjectURL(book.files[0]) : undefined;
+    for (const link of links) {
+        link.href = (selectedCopy || 'standingonbits.pdf') + link.hash;
+        link.target = '_blank';
+        link.rel = 'noopener';
+    }
+});
+</script>
+</html>

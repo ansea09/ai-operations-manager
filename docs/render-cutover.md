@@ -22,6 +22,12 @@ An unlisted snapshot cannot start. The dispositions use the existing admission r
 
 The server caches a successful policy read for at most 30 seconds per process. Allow for source publication and network propagation. When refresh fails, requests requiring a decision fail closed until the source recovers. Monitor this dependency alongside the application. For an urgent change, verify the effective behavior on each public address. Routinely test that withdrawing discovery retains authorized direct access. A service pinned to an obsolete policy URL would break the rollback guarantee.
 
+At startup, the instance waits for its own snapshot's publication decision before activation or opening the HTTP listener. Transient transport failures, HTTP 408/429/500/502/503/504 and an unlisted snapshot are retried within a 60-second budget. Requests use a five-second timeout, shortened to the remaining budget; pauses increase from one to two, four and then eight seconds. Each attempt bypasses the process cache and adds a fresh CDN query key. It retains the last observed revision so a retry cannot accept an older or inconsistently rewritten decision. This tolerates short source outages and delayed publication without requiring a new Render deployment. It does not guarantee recovery from a longer outage or a source that keeps returning stale data.
+
+An explicit activation or serving prohibition, invalid policy document, conflicting revision, missing or invalid policy URL, failed TLS certificate verification or other HTTP error stops startup immediately. A retry never substitutes a local approval, an expired permit or an empty policy. Runtime refresh keeps its existing two-second timeout and fail-closed behavior; startup waiting does not extend the lifetime of a running instance's permit.
+
+Inspect the structured startup log before repeating a failed deployment. `startup_retry` names the reason, snapshot, attempt and next delay. `startup_refused` names the failed phase and reason, without exception text, credentials or filesystem paths. `publication_policy` distinguishes a missing decision (`policy_snapshot_unlisted`, visible in retry records), transport errors, an explicit prohibition (`policy_activation_forbidden`) and a revision conflict (`policy_revision_conflict`). `policy_startup_deadline_exceeded` means the retry budget was exhausted; use the preceding retry records to find the underlying condition. Other phases identify configuration, cursor key, release artifact, staging store, activation, persistent-store preparation or listener setup. A failed artifact or key check requires correcting that input; a new deployment alone does not correct it. Keep these records with the exact deploy ID and commit. A generic `startup_refused` from an older version cannot establish which of these conditions occurred.
+
 Set the private pagination key on each instance from the same Render secret. Preserve the current 32-byte key when migrating. Newly generated keys belong to independent test installations. Pagination across replacement instances is supported for the same snapshot and compatible cursor rules. On an edition change, a client receiving snapshot_mismatch obtains the active snapshot and restarts the affected operation.
 
 ## First migration from a Render disk
@@ -33,9 +39,54 @@ Set the private pagination key on each instance from the same Render secret. Pre
 5. Render exposes permanent disk deletion. Omitting the disk from a Blueprint does not prove detachment. Verify the production backup, independent restoration, staging rehearsal, working release-mode deployment, forward recovery path and current resource identity before authorizing that deletion. Verify the service details afterwards. Keep both hostnames attached to this service.
 6. Repeat a rolling deployment on the diskless production service with probes for both URLs. Record real MCP operations throughout and distinguish unobserved intervals from successful samples. Keep the independent backup. Remove or suspend the temporary service when the rehearsal is complete. [Render disk limits](https://render.com/docs/disks#disk-limitations-and-considerations).
 
+## Check the publication decision from Render before deploying
+
+For each release to the existing service, test the candidate, publish its snapshot in the independent publication record and record the revision that admits it. The operator and Render can receive different copies of that record during propagation. For the 0.19.1 release, GitHub returned the new decision to the operator while the replacement instance reported `policy_snapshot_unlisted` throughout its 60-second startup window.
+
+From a clean checkout of the approved Git commit, use an authenticated GitHub CLI and Render CLI. Set `AOM_SERVICE_ID` to the target service ID, `AOM_COMMIT` to the full approved Git SHA and `AOM_POLICY_REVISION` to the policy revision that admitted the candidate. Run the preflight on its own to see whether Render is ready.
+
+```sh
+python -B scripts/deploy_render.py --service "$AOM_SERVICE_ID" \
+  --commit "$AOM_COMMIT" --min-revision "$AOM_POLICY_REVISION"
+```
+
+The command builds the corpus snapshot from that checkout and checks that the published decision permits both activation and serving. It asks the running Render service for `GET /ops/publication-policy`. This read-only route returns the revision and SHA-256 of the policy document the instance currently accepts. The command compares both values with the operator's copy. An older revision can mean that the decision is still propagating. A document with the same revision and a different digest requires investigation.
+
+Start the rollout probe below, then submit the release through the same command.
+
+```sh
+python -B scripts/deploy_render.py --service "$AOM_SERVICE_ID" \
+  --commit "$AOM_COMMIT" --min-revision "$AOM_POLICY_REVISION" --deploy
+```
+
+This second invocation checks again before requesting the exact commit. If the check fails, inspect the decision for that snapshot and the response from the target service. A successful check on the operator's machine, either domain's `/healthz`, or a fixed wait cannot substitute for the policy read on Render. If the submission's outcome is uncertain, check Render's deploy history for the commit and deploy ID before taking further action.
+
+### Installing the preflight on an older running service
+
+An instance running a version that predates the receipt route returns HTTP 404. For that transition, open the existing service's **Shell** in the Render dashboard. In the command below, substitute the snapshot from the tested build and the revision of its published decision. Run it in the current instance immediately before submitting the approved commit.
+
+```sh
+python -B - CANDIDATE_SNAPSHOT POLICY_REVISION <<'PY'
+import sys
+from aom.admission import FLAGS
+from aom.common import canonical_bytes, sha256_bytes
+from aom.release_policy import _current
+
+snapshot, minimum = sys.argv[1:]
+policy = _current(refresh=True, timeout=5)
+decision = policy["editions"][snapshot]
+serve, _, activate = FLAGS[decision["disposition"]]
+if policy["revision"] < int(minimum) or not (serve and activate):
+    raise SystemExit("This instance cannot confirm the release.")
+print(snapshot, policy["revision"], sha256_bytes(canonical_bytes(policy)))
+PY
+```
+
+Compare the printed revision and digest with the current operator decision. The digest is SHA-256 over the parsed policy serialized by `aom.common.canonical_bytes`. Submit the release only when the command succeeds and all three values match the release record. Once the running version serves the receipt route, use the automated command for subsequent releases. An unexpected 404 on that version stops the release.
+
 ## Later releases and rollback
 
-Build and validate the source package and both client-facing operations. Publish an explicit decision for the new snapshot, retain the permitted previous release and deploy the exact tested commit. Keep the same cursor secret. On a failure before readiness, leave traffic on the healthy edition and inspect the candidate. Keep the two URLs and TLS settings serving through the same Render service.
+The replacement instance checks permission again at startup. The policy may have changed since preflight, or the replacement may read it through a different cache. Keep the same cursor secret, both hostnames and TLS settings. If the replacement fails before readiness, the healthy instance continues serving while the operator inspects the candidate.
 
 From a monitoring host with the locked serving dependencies installed, start the probe before triggering the deployment and continue until the new instance has served requests on both addresses. For example, sample for ten minutes with:
 
@@ -45,7 +96,11 @@ python -B scripts/probe_rollout.py --duration 600 --interval 3 \
   --url https://ai-operations-manager-e6nn.onrender.com/mcp
 ```
 
-The JSON Lines output records timestamps, endpoint, operation and outcome. Each sample initializes an MCP client, checks the active edition, searches for the usage guide and verifies the digest of its complete text. A snapshot change permits one retry against a newly acquired edition. Keep the log with the exact Render deploy IDs and inspect failed samples and gaps. Increase the observation window if the deployment is still in progress.
+The JSON Lines output records timestamps, endpoint, operation and outcome. Each sample opens a fresh HTTP client and separately measures MCP initialization, tool discovery (`tools/list`), the active edition, a search for the usage guide and the digest of its complete text. Discovery is explicit because the pinned SDK otherwise fetches the tool list inside the first successful `call_tool`: that combined duration or failure cannot be attributed to `get_corpus_status` alone. The probe consumes the bounded HTTP 202 response to the initialization notification so the SDK can reuse the connection for subsequent requests. A snapshot change permits one retry against a newly acquired edition. Keep the log with the exact Render deploy IDs and inspect failed samples and gaps. Increase the observation window if the deployment is still in progress.
+
+For a failed operation, inspect `timeout_kind` and `http_requests`. The latter records allowlisted RPC/tool names, HTTP status when received, elapsed time, the last observed transport phase and phase durations. It keeps no arguments, response bodies, arbitrary headers or exception text. `connect_tcp` includes name resolution; `start_tls` measures the TLS handshake; `receive_response_headers` includes the network, provider ingress and server wait, so it is not an application execution measurement. When interrupted, the phase elapsed time describes the observation at the deadline. A missing HTTP record means no HTTP request was observed by the hook; it does not establish a server outage.
+
+The default seven-second MCP response deadline includes connection establishment and TLS after the SDK has queued the RPC. The same number also configures HTTP connect/read/write/pool timeouts; those phase limits are not additional time beyond the MCP deadline. A six-second handshake can therefore leave less than one second for the response. Keep the threshold explicit when comparing runs. Raising it changes the availability test and cannot establish that network delays were repaired. Ordinary failures remain failures, without automatic retry; skipped dependent operations are not successes. Compare a cold connection with subsequent calls on that connection, and use an independent monitoring location when distinguishing the monitoring host's network path from a service-wide failure. Provider logs and metrics must refer to the same observation window. A later successful sample does not erase a failed one.
 
 For rollback, choose a tested release-mode deployment whose snapshot still permits activation under the current policy. Check origins, secret configuration, the policy URL and availability of the target artifact. Render restores several deploy-specific settings. An older disk-dependent command requires the archived disk-store recovery path. Verify the actual deploy and run search and full read after switching. [Render rollback semantics](https://render.com/docs/rollbacks).
 

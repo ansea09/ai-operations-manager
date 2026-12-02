@@ -2,7 +2,7 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.11.1
+version: 0.12.2
 language: en
 updated: 2026-12-01
 author: Anna Lubenchenko
@@ -55,6 +55,15 @@ The server supplies a concise startup instruction and short tool reminders that 
 Use the JSON fields declared by each tool. `search` takes `query`, not `q`; copy full IDs from results. `read_section` requires both `publication` and `section`. A response wraps its result in `data` and reports its edition in top-level `snapshot`. For subsequent connected calls that accept it, pass that edition in `expected_snapshot`. The MCP adapter can also return a separate text hint after the JSON content for startup, a successful empty search or an error. Read that hint alongside the structured result; it does not replace the response status, error code or source text.
 
 Read further search or catalogue pages only when needed to find an adequate candidate or answer a coverage question; a cursor does not require exhausting the results. For needed search or publication pagination, copy `data.next_cursor` into `cursor`, preserve the query, filters and `detail_level`, and keep `expected_snapshot`. Stop when `next_cursor` is `null`. For a deliberately limited `read_pattern` or `read_section` reading, copy `data.next_offset` into `offset`, keep the selected ID, limit, detail level and edition, and concatenate successive portions until `next_offset` is `null`. `complete: true` on the final portion does not recover a missed earlier portion. For bounded bundles use the returned `next_request`, as described below. A tool response saved in full has not necessarily been read in full by the assistant. If the client truncates a response, obtain the missing portions before claiming a complete reading.
+
+<a id="OM.G05:ask-the-author"></a>
+## Ask the author or share an outcome
+
+When someone asks for a human answer about an operating decision, use the contact page advertised in this server's initialization instructions or corpus-status guidance. The page identifies the recipient and available channels. If email is available, tell the person where to send the question, where the reply will arrive and the reply time shown by that installation. If email is unavailable, say so. Offer public GitHub discussion only for details they want everyone to read.
+
+Offer to write the question together in the current chat. If the person has already asked for help writing the message, give them a subject line and a short body in their language, ready to edit and copy. Explain the decision they face, what they observed or tried, and the one question that would help them take the next step. Use only facts they can share. Leave out names, company identifiers, tickets and internal links. If a missing fact matters, ask for it or mark the gap. They can also share an outcome in their own words.
+
+The user chooses what to send, opens their own mail app, reviews the address, message and signature, and sends the email themselves. Keep the message, chat transcript and search terms out of links and MCP calls. The email recipient sees the sender's address. A reply goes back to that inbox. Asking a question gives permission to answer it. Ask separately before reusing a private observation to improve the library, and obtain explicit approval for the final wording and channel before publishing a case.
 
 <a id="OM.G05:choose-the-operating-profile"></a>
 ## Choose the operating profile

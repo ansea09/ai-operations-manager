@@ -2,9 +2,9 @@
 id: OM.P03
 kind: pattern
 title: Discriminate the Operating Constraint
-version: 0.1.5
+version: 0.1.6
 language: en
-updated: 2026-11-30
+updated: 2026-12-01
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -18,7 +18,7 @@ applicability:
   - A sufficient resource or dependency bound may settle the question without a new experiment.
 source_refs:
   - id: AOM-OPS-GUIDES-2026-11-26
-    description: Internal authored synthesis of qualified guide findings; examples are constructed.
+    description: AOM draws on the operating guides listed in the bibliography. The examples are constructed.
   - id: FPF-OPS9-423f9d3
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L2787-L3006
     description: Operations Management Principles Framework, 27 October 2026 edition; OPS.9, especially sections 4.2–4.6 and 5.2–5.4; source commit 423f9d3fef92bafec7b092b910e8ce056a0f607d.
@@ -123,7 +123,7 @@ Diagnosis grants no staffing, release, priority or spending authority. An alread
 <a id="OM.P03:grounds"></a>
 ## Grounds and checks
 
-OPS.9 and C.28, by Anatoly Levenchuk, were read in full through MCP FPF Tools in the source research at snapshot `20261125T054841Z-7b084255babf17c2`, source commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. This method reuses those qualified findings for constraint discrimination, sufficient bounds and the separation of explanation from intervention. The procedure and examples are authored domain adaptations; they do not implement a general causal estimator. FPF original material is attributed under its [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
+OPS.9 and C.28, by Anatoly Levenchuk, were read in full through MCP FPF Tools in the source research at snapshot `20261125T054841Z-7b084255babf17c2`, source commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. This method draws on OPS.9 and C.28 for constraint discrimination, sufficient bounds and the separation of explanation from intervention. The procedure and examples are authored domain adaptations; they do not implement a general causal estimator. FPF original material is attributed under its [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
 
 Development cases must challenge a changed bottleneck/readiness condition, the sufficient-bound short path, an intervention that shifts the measurement boundary, and an authorized service revision.
 

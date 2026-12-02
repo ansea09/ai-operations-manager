@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask the author by email
+    url: https://operationsmanagement.tools/feedback#private
+    about: See the email address and reply time before sharing a private question.
