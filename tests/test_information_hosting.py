@@ -472,7 +472,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                     short = '/unit/' + uid
                     current = self.html(await web.get(short))
                     share, citation = self.share_and_cite(current)
-                    self.assertEqual(urlsplit(share).path, short)
+                    self.assertEqual((short, ''), (urlsplit(share).path, urlsplit(share).query))
                     self.assertEqual(''.join(current.canonical), self.source(uid))
                     self.assertEqual(parse_qs(urlsplit(citation).query),
                                      {'publication': ['AOM.Library'], 'snapshot': [self.snapshot]})
@@ -506,7 +506,8 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.snapshot = next_snapshot
             current = self.html(await web.get(short))
             self.assertEqual(first.canonical, current.canonical)
-            _, citation = self.share_and_cite(current)
+            share, citation = self.share_and_cite(current)
+            self.assertEqual({'publication': [new_publication]}, parse_qs(urlsplit(share).query))
             self.assertEqual({'publication': [new_publication], 'snapshot': [next_snapshot]},
                              parse_qs(urlsplit(citation).query))
             self.assertEqual(current.canonical, self.html(await web.get(citation)).canonical)

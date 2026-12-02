@@ -2,7 +2,7 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.10.0
+version: 0.10.1
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -180,15 +180,15 @@ Check the initiating observation, the person who will use the result and existin
 <a id="OM.G04:approval-wait"></a>
 ### Who owns the next step while this work waits for approval?
 
-Check whether the receiving person or queue accepted this version and whether the agreed time or trigger for the next action has arrived. If responsibility is established and the action is not yet due, keep the existing arrangement while its conditions hold. [Decide whether to follow up now](#OM.G04:diagnostic-assess-waiting).
+Check whether the receiving person or queue accepted this version and whether the agreed time or trigger for the next action has arrived. If responsibility is established and the action is not yet due, keep the existing arrangement while its conditions hold.
+
+Should we follow up now or wait until the agreed review time? [Decide whether to follow up now](#OM.G04:diagnostic-assess-waiting).
 
 - **Acceptance is unclear.** Check the receiving record under the agreed transfer rule. Entry into an owned queue can establish responsibility for this version. If receipt or responsibility is still unclear, ask the receiving team to confirm it.
 - **The work was accepted and the action is still ahead.** If the agreed time or trigger has yet to arrive and the service conditions still hold, keep the existing arrangement. No reminder is needed now.
 - **The agreed action is due.** Check whether it already took place. If it is still outstanding, ask the responsible person or queue about that specific action. A missed review alone leaves the accepted responsibility in place.
 
 If the agreed time or trigger is unknown, check the agreement before deciding that the action is overdue. Stop when you can answer whether to follow up. Choose a method only if one of these questions remains open.
-
-Should we follow up now or wait until the agreed review time? [Check responsibility and when the action is due](#OM.G04:diagnostic-assess-waiting).
 
 - Receipt or responsibility for the next operation is unresolved. Read [OM.P12](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md). A reconciled handoff record with receiving evidence and any authorized recovery step.
 - An identified queue owns the work and the reason for delay matters. Read [OM.P03](../patterns/OM.P03-discriminate-the-operating-constraint.md). Evidence that distinguishes the limiting condition, or a bounded inquiry into the competing explanations.

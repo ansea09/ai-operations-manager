@@ -383,7 +383,7 @@
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
     },
     {
-      "expected_body_sha256": "9ae96fd3bf9540558c9c3a99890cdcf855ee537703f4893f21616f4e271ab18c",
+      "expected_body_sha256": "cf40b4459baed70f23c81d3e2f78bcd53a09f4022888fba7a9000af643370032",
       "metadata": {
         "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.\nSomeone needs to describe a problem before choosing a remedy or deciding what to investigate.\nA reader describes a delivery delay, displaced commitment or repeat contact and needs to distinguish possible explanations.\nA reader needs English software search entry points for a work request, build failure or QA handoff.",
         "author": "Anna Lubenchenko",
@@ -425,13 +425,13 @@
           "practice-capability",
           "service-portfolio"
         ],
-        "unit_version": "0.10.0",
+        "unit_version": "0.10.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
     },
     {
-      "expected_body_sha256": "1e6bb1be4810eefcdd84e8da961f347c133dfceec60c01471f29645c939fbbd0",
+      "expected_body_sha256": "ce3c16476acb1ff6fe21f5280a9410d2bd4f58030a09132483717e03d91ab99c",
       "metadata": {
         "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
         "author": "Anna Lubenchenko",
@@ -478,7 +478,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.15.0",
+        "unit_version": "0.15.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/using-ai-operations-manager.md"

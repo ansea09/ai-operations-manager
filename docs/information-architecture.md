@@ -66,7 +66,7 @@ The choice of what to show draws on two FPF methods. E.11.PUR asks whether the c
 
 A reader can enter G04 through an observed problem. The busy-team, urgent-work and repeat-contact questions each identify the receiving result, competing mechanisms, a distinguishing observation and a conditional next use. M02 explains readiness, variation and waiting. M06 explains displacement and the recovery of commitments. Repeat contact draws on M05, P02 and P16. Each explanation can serve more than one problem or profile. A known fact can settle a local decision while the cause of a recurring loss remains open.
 
-The existing working-question contract delivers these cards on the website and through MCP. The dictionary matches combined clues in the reader’s wording. A matched card carries a pinned section and optional full reads. A user can also browse all seven questions without a match. A literal hit count describes that search, and an offered route is a choice the reader can inspect. The compact material catalogue and the five detailed routes for related handoff and task questions retain their original purposes.
+The existing working-question contract delivers these cards on the website and through MCP. The dictionary matches combined clues in the reader’s wording. A matched card carries a pinned section and optional full reads. Readers can also browse the full directory of working questions. A literal hit count describes that search, and an offered route is a choice the reader can inspect. The compact material catalogue and the five detailed routes for related handoff and task questions retain their original purposes.
 
 ## Finding a method from a working question in 0.16.0
 
@@ -78,9 +78,9 @@ The catalogue offers operating profiles as separate starting points. Subject and
 
 An edition-pinned web citation whose snapshot is no longer active keeps its edition warning. Where the current public library permits discovery and reading, the reader offers an explicit link to the current material and preserves the selected section or range when available.
 
-## Sharing a material and following a working question
+## Starting with a working question
 
-A short link such as `/unit/OM.C02` opens the discoverable material in the current edition. Use **Share current material** when the recipient should see the latest text, or **Cite this edition** when their claim depends on the text you read. A citation keeps the publication, snapshot and any selected section or range. For MCP clients, `read_pattern` accepts patterns. For a known, discoverable case, model or guide, its error includes a `read_section` request for the same snapshot.
+The introduction page and the MCP startup guide offer the same three starting points in order. Readers can plan personal or team work, answer a question about work in progress, or prepare a case review. Each choice opens its section in OM.G05. An assistant can go straight to a task the user has already described.
 
 An empty search can still surface a working question. When someone asks who takes over after work is sent, the receipt and the agreed review time determine the next action. The general handoff question opens that choice directly. A question explicitly about approval keeps its own entry and links to the same choice. On the website the literal result count and the suggested working question appear separately.
 
@@ -98,7 +98,7 @@ Source references with public URLs retain those destinations. A `source:ID` can 
 
 Unit IDs retain their existing meaning. Authored anchors immediately before Markdown headings give important sections stable addresses of the form `OM.P13:section-name`. The address is written in the source; moving a section or changing its heading does not require renaming it. Contributors preserve existing anchors or provide a deliberate alias when an address still refers to the same contribution.
 
-**Share current material** gives the reader a link such as `/unit/OM.C02`. It opens the case in the edition available for discovery when the recipient follows the link. The short form uses the `AOM.Library` publication. Links for other publications include their publication ID. **Cite this edition** gives the reader a citation with the material title, ID, unit version, publication and a link pinned to the displayed snapshot. Both actions preserve the section or range being read. Public installations use their configured public origin for these links, including when accessed through a hostname alias.
+**Share current material** gives the reader a link such as `/unit/OM.C02`. It opens the case in the edition available for discovery when the recipient follows the link. A link with only the material ID follows that ID across discoverable publications, even if the material moves. Share links generated for materials outside `AOM.Library` include their publication ID. **Cite this edition** gives the reader a citation with the material title, ID, unit version, publication and a link pinned to the displayed snapshot. Both actions preserve the section or range being read. Public installations use their configured public origin for these links, including when accessed through a hostname alias.
 
 After an edition change, an older citation opens the edition-change page. It can offer the archived source when available and permitted, or a separate link to the current material. A current link opens the current text directly. Known pinned materials can still be read and cited when the operator withdraws the edition from discovery.
 

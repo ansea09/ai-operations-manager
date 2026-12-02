@@ -298,10 +298,10 @@ class Library:
                 snapshot = "unavailable"
             error = exc.as_dict()
             if tool == "read_pattern" and exc.next_request is not None:
-                if policy["discover"]:
-                    error["recovery"] = exc.next_request
+                if not policy["discover"]:
+                    error = {"code": "not_found", "message": "Unit not found in this edition."}
                 else:
-                    error = {"code": "not_found", "message": "Pattern not found in this edition."}
+                    error["recovery"] = exc.next_request
             return {"tool": tool, "status": "error", "snapshot": snapshot, "error": error}
         except (OSError, ValueError, KeyError, TypeError, sqlite3.Error, UnicodeError):
             if self.required_scope is not None and not admitted:

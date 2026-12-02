@@ -2,7 +2,7 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.15.0
+version: 0.15.1
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko

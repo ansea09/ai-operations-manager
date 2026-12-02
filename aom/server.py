@@ -751,42 +751,40 @@ def create_app(store, *, public=None, ready_snapshot=None):
 
     async def unit(request: Request):
         query = request.query_params
-        if any(len(query.getlist(key)) > 1 for key in ('snapshot', 'publication', 'through')):
-            return await page('Invalid material link', '<p>Use each address parameter only once.</p>', status=400)
         args = {'section': request.path_params['unit']}
-        for key in ('publication', 'through'):
-            if key in query:
-                args[key] = query[key]
-        if 'snapshot' in query:
-            args['expected_snapshot'] = query['snapshot']
-            if 'publication' in args:
-                result = await invoke('read_section', args)
-                if result['status'] == 'error' and result['error']['code'] == 'snapshot_mismatch':
-                    return await stale_unit(args, result)
-            else:
-                result = await resolve_unit_read(args)
-            return await unit_at(request, args, result, current=False)
+        for key, name in [('publication', 'publication'), ('snapshot', 'expected_snapshot'), ('through', 'through')]:
+            values = query.getlist(key)
+            if values:
+                if len(values) != 1 or not values[0]:
+                    return await page('Invalid material link', '<p>Supply a single nonempty value for each address parameter.</p>',
+                                      status=400)
+                args[name] = values[0]
+        if 'snapshot' in query and 'publication' in query:
+            result = await invoke('read_section', args)
+            if result['status'] == 'error' and result['error']['code'] == 'snapshot_mismatch':
+                return await stale_unit(args, result)
+            return await render_unit(request, args, result, discovery=False)
 
-        # Discovery and rendering share an edition. Retry a floating link once on rollover.
+        # Retry a floating link if its edition changes between lookup and rendering.
         for _ in range(2):
             result = await resolve_unit_read(args)
-            response = await unit_at(request, dict(args), result, current=True)
-            if response.status_code != 409:
+            response = await render_unit(request, args, result, discovery=True)
+            if response.status_code != 409 or 'snapshot' in query:
                 return response
         return await page('Edition changed', '<p>The edition changed during this request. Reopen the current material link.</p>',
                           status=503)
 
-    async def unit_at(request, args, result, *, current):
+    async def render_unit(request, args, result, *, discovery):
         if result['status'] != 'ok': return await error(result)
         data, snapshot = result['data'], result['snapshot']
         card = data['unit']
-        args.update(publication=card['publication'], expected_snapshot=snapshot)
+        args = dict(args, publication=card['publication'], expected_snapshot=snapshot)
         toc = await invoke('get_table_of_contents', {'publication': args['publication'], 'unit': card['id'], 'expected_snapshot': snapshot})
         catalogue = (await invoke('get_table_of_contents', {'publication': args['publication'], 'expected_snapshot': snapshot})
                      if toc['status'] == 'ok' else toc)
         navigation_available = catalogue['status'] == 'ok'
         if not navigation_available:
-            if current or catalogue['error']['code'] != 'unavailable': return await error(catalogue)
+            if discovery or catalogue['error']['code'] != 'unavailable': return await error(catalogue)
             # Discovery may be withdrawn while known material remains readable.
             # Recheck the read so full withdrawal or an edition change cannot be
             # hidden by treating an unavailable catalogue as optional navigation.
