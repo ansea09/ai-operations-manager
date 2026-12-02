@@ -327,10 +327,10 @@
       "license": "CC-BY-4.0"
     },
     {
-      "bytes": 14072,
+      "bytes": 14044,
       "license": "CC-BY-4.0",
       "path": "corpus/en/models/OM.M03-shared-capacity-active-work-and-waiting.md",
-      "sha256": "a4b0aae139fb47b219f7ada16d5951f5a40e56c39622066a48e0b9275d1390e1"
+      "sha256": "d34bc0b78f7ac5bee8431e0d5329ea463603a3b3b55307230ee0e66655d8ffb9"
     },
     {
       "bytes": 16774,
@@ -495,10 +495,10 @@
       "sha256": "57891600f1e00295ab4214163e2bdab32a0c562a9b8a0ca0e446bba2e76d9182"
     },
     {
-      "bytes": 17321,
+      "bytes": 17238,
       "license": "CC-BY-4.0",
       "path": "corpus/en/patterns/OM.P15-reconstruct-the-operating-arrangement.md",
-      "sha256": "e99c1b2fe2d54a90b764067156f8db84b303e316da2b84e157d61e8de7985a8d"
+      "sha256": "17245c4dbb51c0cb649b9ac200c0b288eb960ab312c79c255dbca549405e26cc"
     },
     {
       "bytes": 12935,
@@ -519,10 +519,10 @@
       "sha256": "0847d7611be6895d432d1c6d5e1671292211f6aba09cc322a073502e18268230"
     },
     {
-      "bytes": 19694,
+      "bytes": 19681,
       "license": "CC-BY-4.0",
       "path": "corpus/en/patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md",
-      "sha256": "89001ce88f93c16fd3c09dd9ba58c8f1238f058ba3a510eaa0bfbdf9a0615135"
+      "sha256": "7341d11ef0c17f14b835b46a7489d68b0fd99c61e714dd424b8e18fc8aadae73"
     },
     {
       "bytes": 13433,
@@ -802,20 +802,20 @@
     },
     {
       "path": "selections/citation-archive.json",
-      "bytes": 92432,
-      "sha256": "9e192c7c58982d9742e943bf8792da524b61ece459fb679d94ef35f1ec024d9a",
+      "bytes": 85036,
+      "sha256": "ee0025fce9c190785c358dd613228e10ed61438dd43c3fcc7ded8f0245ccf43a",
       "license": "MIT"
     },
     {
       "bytes": 123003,
       "license": "MIT",
       "path": "selections/public.json",
-      "sha256": "a2cddde9a305217fa66e14553dcef1b65681626f893c58a5a650b8a1322ca909"
+      "sha256": "e928ad65b87a2bfacf138d9a0bb72b04b52fd6708f400407c6419aa2c9c32799"
     },
     {
       "path": "selections/withdrawn-source-digests.json",
-      "sha256": "a94b84debb2aabdda66fa050fb677ec130db5e420afa33f41ae6ab91bdc78c16",
-      "bytes": 5393,
+      "sha256": "a2d994fa499da99028ec6aa4c9195164b3b4928a2e548d30e485cd00fb0aa1dc",
+      "bytes": 5743,
       "license": "MIT"
     },
     {
@@ -1035,5 +1035,5 @@
       "sha256": "c62b6ecb6d658c43ca6524a502e6984e0aa809c6126e666e44c4fa30278da543"
     }
   ],
-  "content_id": "b107eceea4370ee1c6b15650568470697d5abb18b31b2c41f5278f77b172597e"
+  "content_id": "3a23ab3798aca9983e140bf29f4e7c8f2fe9f08d3cddaee8610ce262fa4321d7"
 }
