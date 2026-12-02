@@ -94,7 +94,7 @@ main { overflow-wrap: anywhere; padding-block: 2rem; }
 .card-id { border-bottom: 1px solid #91a19c; padding-bottom: 4%; font: 500 max(1rem,4.7cqw)/1 var(--mono); letter-spacing: .09em; }
 .card-title { margin: 5% 0; font: 500 max(1.55rem,12cqw)/.98 var(--serif); letter-spacing: -.06em; }
 .card-lines { width: 64%; height: 1px; background: linear-gradient(90deg,#8b9d99 70%,transparent 70% 80%,var(--navy) 80%); }
-.method-search { padding: 1.05rem 0 .85rem; margin: 1rem 0; border-block: 1px solid var(--rule); }
+.method-search { padding: 1.05rem 0 .85rem; margin: 1rem 0; }
 .hero + .method-search { margin-top: 0; }
 .search-row, .copy-row { display: flex; align-items: stretch; gap: .6rem; }
 .search-field { flex: 1; min-width: 0; display: flex; align-items: center; gap: .75rem; background: var(--sheet); border: 1px solid #899ba2; border-radius: 4px; padding-inline: .8rem; }
