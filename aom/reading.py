@@ -12,6 +12,7 @@ from urllib.parse import quote, unquote, urlencode, urlsplit
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
+from .diagnostic import FIELDS as ROUTE_FIELDS
 from .navigation import parse_sections, prose_start
 
 
@@ -54,6 +55,33 @@ def _prose(text, uid):
         offset = end
     result.append(text[offset:])
     return ''.join(result)
+
+
+def _present_route_tables(tokens):
+    """Lead with the same question and choices the MCP returns for this edition."""
+    presented = []
+    start = 0
+    for token in tokens:
+        if token.type == 'table_open':
+            start = len(presented)
+        presented.append(token)
+        if token.type != 'table_close':
+            continue
+        cells = [cell.content for cell in presented[start:] if cell.type == 'inline']
+        if cells[:2] != ['Field', 'Content'] or len(cells) != 2 * (1 + len(ROUTE_FIELDS)):
+            continue
+        fields = dict(zip(cells[2::2], cells[3::2]))
+        if fields.keys() != ROUTE_FIELDS:
+            continue
+        before = Token('html_block', '', 0)
+        before.content = ('<p><strong>' + escape(fields['discriminating_question']) + '</strong></p>\n'
+                          '<p>' + escape(fields['branch_consequences']) + '</p>\n'
+                          '<details><summary>Applicability, exceptions and method references</summary>\n')
+        after = Token('html_block', '', 0)
+        after.content = '</details>\n'
+        presented.insert(start, before)
+        presented.append(after)
+    return presented
 
 
 class ReadingView:
@@ -159,6 +187,8 @@ class ReadingView:
                     children.append(child)
                 index += 1
             token.children = children
+        if self.card['id'] == 'OM.G04':
+            tokens = _present_route_tables(tokens)
         body = parser.renderer.render(tokens, parser.options, {})
         link_index = ('<details><summary>Links from this text</summary><ul>' + ''.join(
             '<li><a href="' + escape(url, quote=True) + '">' + escape(label) + '</a></li>'

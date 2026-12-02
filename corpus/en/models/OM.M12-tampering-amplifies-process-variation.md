@@ -2,9 +2,9 @@
 id: OM.M12
 kind: model
 title: Reactive Adjustment Can Amplify Process Variation
-version: 0.1.4
+version: 0.1.5
 language: en
-updated: 2026-11-30
+updated: 2026-12-02
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -38,12 +38,12 @@ relations:
 
 # OM.M12 — Reactive Adjustment Can Amplify Process Variation
 
-This authored causal model describes a mechanism that can occur under stated conditions. Its examples and analytical illustration are constructed.
+A result falls below target, so a manager moves people, changes the work order or adjusts a setting. When the next result disappoints, should the manager adjust again? Check whether an operating condition changed and what the first adjustment did to the work. A known service failure may already require an immediate response.
 
 <a id="OM.M12:question"></a>
 ## Question and boundary
 
-A result falls below a target, so a manager moves people, changes the work order or adjusts a setting. The next result also disappoints, and another correction follows. The question is whether these corrections address a changed operating condition or introduce avoidable disturbance into an otherwise unchanged process.
+Repeated corrections can disturb a process even while its operating conditions stay the same. Compare that possibility with a change that calls for intervention. Handle any immediate protection required by the service rule while deciding how to run the recurring process.
 
 Ordinary variation means variation consistent with the process and observation model currently supported by evidence. A special cause means a condition outside that established account. Neither label identifies a person to blame. An absence of a monitoring signal is also weaker than proof that nothing changed: the monitor may be insensitive to the change that matters.
 
@@ -58,7 +58,7 @@ The candidate feedback is:
 
 The proposed amplification depends on what the intervention changes, its timing and the dynamics of the operation. A well-designed controller can reduce variation. A configuration correction can remove a real fault. This model must therefore be tested against the actual response rule, rather than applied to every act of feedback.
 
-A deliberately simple analytical illustration shows why the mechanism is possible. Suppose an output is `y[t] = μ + x[t] + ε[t]`, where `μ` is the desired center, `x[t]` is an adjustable setting, and the disturbances `ε[t]` are independent with zero mean and variance `σ²`. Holding `x[t] = 0` gives output variance `σ²`. Now apply the rule `x[t+1] = x[t] − (y[t] − μ)`: offset the entire latest observed error. Substitution gives `x[t+1] = −ε[t]`, so the next output error is `ε[t+1] − ε[t]`, with variance `2σ²`. This result follows only from the supplied additive, independent, immediate-response model. It is not an estimated effect for software work, where dependencies, delays and nonlinear responses may change the result.
+**Constructed analytical illustration.** Suppose an output is `y[t] = μ + x[t] + ε[t]`, where `μ` is the desired center, `x[t]` is an adjustable setting, and the disturbances `ε[t]` are independent with zero mean and variance `σ²`. Holding `x[t] = 0` gives output variance `σ²`. Now apply the rule `x[t+1] = x[t] − (y[t] − μ)`: offset the entire latest observed error. Substitution gives `x[t+1] = −ε[t]`, so the next output error is `ε[t+1] − ε[t]`, with variance `2σ²`. This result follows only from the supplied additive, independent, immediate-response model. It is not an estimated effect for software work, where dependencies, delays and nonlinear responses may change the result.
 
 To investigate a real operation, obtain the following minimum inputs, or name the missing contribution that prevents the dependent conclusion:
 
@@ -108,13 +108,11 @@ Return **result and requirement → comparable population and baseline → actua
 The ordinary short path is an adequate current observation interpreted under an applicable policy: apply the policy and record its scoped result. No new statistical study is required when it cannot change the needed decision. Stop when the receiving decision is supported or its material missing basis is explicit. Reopen the affected claim after a changed population, configuration, baseline, dependency, response rule or detection need; a newly observed protection breach reopens its immediate response regardless of the monitor.
 
 <a id="OM.M12:grounds"></a>
-## Grounds and checks
+## Sources and scope of the explanation
 
 Neave's 2014 Russian edition, chapter 4, supplies the tampering distinction and preserves immediate required responses while questioning unsupported preventive adjustment. The adaptation here does not transfer the book's historical proportions of systemic versus individual causes to software services. NIST/SEMATECH section 6.3.2 supports keeping process limits separate from specifications and reconsidering a baseline for a justified process change; its illustrative sample sizes and chart rules are not adopted as universal thresholds.
 
 OPS.18 supplies the separation between process monitoring, acceptance, restoration and prevention, together with authority, protected conditions and restart evidence. Its complete body was read through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. Attribution: Anatoly Levenchuk, FPF Library; see the [source licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The analytical illustration, software case and selection procedure are authored applications.
-
-Evaluation cases M12-A/B/C test reactive correction of ordinary variation, a known failure requiring immediate protection, and changed grouping or case mix invalidating the old monitoring use. They must retain the distinction between stability and acceptability and avoid treating a changed target as a changed process baseline.
 
 <a id="OM.M12:attribution"></a>
 ## Attribution and source scope

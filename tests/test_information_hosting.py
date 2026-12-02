@@ -1,5 +1,6 @@
 """Reader routes expose one canonical corpus through useful, safe navigation."""
 from copy import deepcopy
+from html import escape
 from html.parser import HTMLParser
 import hashlib
 import importlib.util
@@ -12,6 +13,7 @@ from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
 from aom.build import build
+from aom.diagnostic import parse_routes
 from aom.hosting import PublicHosting
 from aom.navigation import select_text
 from aom.store import activate
@@ -316,6 +318,27 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn('table', page.tags)
                 self.assertIn('Selected section:', response.text)
                 self.assertTrue(any(urlsplit(url).path == '/unit/' + sid.split(':')[0] for url in page.links))
+
+    async def test_diagnostic_reader_leads_with_the_authored_choice_on_each_reading_surface(self):
+        routes = parse_routes(self.source('OM.G04'), 'OM.G04')
+        self.assertEqual(len(routes), 5)
+        async with self.web() as web:
+            complete = await web.get('/unit/OM.G04', params=self.params())
+            self.assertEqual(''.join(self.html(complete).canonical), self.source('OM.G04'))
+            for route in routes:
+                section = await web.get('/unit/' + route['id'], params=self.params())
+                canonical = ''.join(self.html(section).canonical)
+                self.assertIn('| discriminating_question |', canonical)
+                self.assertIn(canonical, self.source('OM.G04'))
+                question = escape(route['discriminating_question'])
+                choices = escape(route['branch_consequences'])
+                for page in (section, complete):
+                    start = page.text.index('<p><strong>' + question + '</strong></p>')
+                    end = page.text.index('</details>', start)
+                    visible, disclosure = page.text[start:end].split('<details>', 1)
+                    self.assertIn(choices, visible)
+                    self.assertNotIn('exclusion_conditions', visible)
+                    self.assertIn('<td>exclusion_conditions</td>', disclosure)
 
     async def test_empty_filtered_search_offers_query_preserving_clear_and_question_routes(self):
         async with self.web() as web:
