@@ -35,7 +35,7 @@ class ReserveReaderTests(unittest.TestCase):
             "AOM_RELEASE_POLICY_URL": PRIMARY, "AOM_RELEASE_POLICY_RESERVE_URL": RESERVE,
             "AOM_RELEASE_POLICY_VERIFY_KEY": self.key.public_key().public_bytes_raw().hex()}))
         stack.enter_context(patch.multiple(reader, _source=None, _last=None, _expires=0, _signed_until=0,
-                                          _retry_after=0, _last_failure=None, _clock_offset=None))
+                                          _retry_after=0, _last_failure=None, _lease_clock=reader._LeaseClock()))
         self.wall, self.tick = 1000, 50
         self.clock = stack.enter_context(patch.object(reader, "time"))
         self.clock.time.side_effect = lambda: self.wall
@@ -96,6 +96,72 @@ class ReserveReaderTests(unittest.TestCase):
         with self.assertRaises(reader.PublicationPolicyError) as denied:
             reader.decision(SNAPSHOT)
         self.assertEqual("policy_lease_expired", denied.exception.reason)
+
+    def test_reserve_recovers_after_clock_correction_only_on_a_new_signed_statement(self):
+        self.sources[PRIMARY] = TimeoutError()
+        self.assertTrue(reader.decision(SNAPSHOT)["serve"])
+        self.advance(1)
+        self.wall += 49
+        with self.assertRaises(reader.PublicationPolicyError) as error:
+            reader.decision(SNAPSHOT)
+        self.assertEqual("policy_lease_expired", error.exception.reason)
+        self.advance(4)
+        self.wall -= 49
+        with self.assertRaises(reader.PublicationPolicyError) as error:
+            reader.decision(SNAPSHOT)
+        self.assertEqual("policy_lease_expired", error.exception.reason)
+        self.advance(2)
+        self.sources[RESERVE] = self.lease(1)
+        self.assertTrue(reader.decision(SNAPSHOT)["serve"])
+        self.advance(30)
+        self.sources[RESERVE] = self.lease(2, "unavailable")
+        self.assertFalse(reader.decision(SNAPSHOT)["serve"])
+        self.sources[PRIMARY] = self.lease(1)
+        self.assertFalse(reader.decision(SNAPSHOT, refresh=True)["serve"])
+
+    def test_clock_already_far_ahead_on_first_read_does_not_poison_bootstrap(self):
+        self.wall += 3600
+        with self.assertRaises(reader.PublicationPolicyError):
+            reader.decision(SNAPSHOT)
+        self.advance(3)
+        self.wall -= 3600
+        self.sources[RESERVE] = self.lease(1)
+        self.assertTrue(reader.decision(SNAPSHOT)["serve"])
+
+    def test_small_forward_step_cannot_narrow_all_subsequent_windows(self):
+        self.assertTrue(reader.decision(SNAPSHOT)["serve"])
+        self.advance(1)
+        self.wall += 27
+        self.assertTrue(reader.decision(SNAPSHOT, refresh=True)["serve"])
+        self.wall -= 27
+        self.advance(2)
+        with self.assertRaises(reader.PublicationPolicyError) as error:
+            reader.decision(SNAPSHOT)
+        self.assertEqual("policy_lease_expired", error.exception.reason)
+        self.advance(10)
+        self.sources[RESERVE] = self.lease(1, age=3)
+        self.assertTrue(reader.decision(SNAPSHOT)["serve"])
+
+    def test_refresh_failure_and_switching_origins_preserve_observed_lifetimes(self):
+        self.assertTrue(reader.decision(SNAPSHOT)["serve"])
+        self.advance(1)
+        self.wall += 20
+        # Both issue times are valid at the fast wall, with different deadlines.
+        for issued in (1001, 1006):
+            self.sources[PRIMARY] = signed_lease(document(1), issued, self.key)
+            self.assertTrue(reader.decision(SNAPSHOT, refresh=True)["serve"])
+        self.sources[PRIMARY] = self.sources[RESERVE] = TimeoutError()
+        with self.assertRaises(reader.PublicationPolicyError):
+            reader.decision(SNAPSHOT, refresh=True)
+        self.wall -= 20
+        self.advance(10)
+        self.sources[RESERVE] = signed_lease(document(1), 1001, self.key)
+        with self.assertRaises(reader.PublicationPolicyError) as error:
+            reader.decision(SNAPSHOT)
+        self.assertEqual("policy_lease_expired", error.exception.reason)
+        self.advance(2)
+        self.sources[RESERVE] = self.lease(1)
+        self.assertTrue(reader.decision(SNAPSHOT)["serve"])
 
     def test_returning_primary_cannot_undo_a_withdrawal_seen_via_reserve(self):
         self.sources = {PRIMARY: OSError(), RESERVE: self.lease(2, "unavailable")}

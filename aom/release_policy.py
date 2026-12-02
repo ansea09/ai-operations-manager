@@ -23,7 +23,6 @@ _source = None
 _last = None
 _expires = 0.0
 _signed_until = 0
-_clock_offset = None
 _retry_after = 0.0
 _last_failure = None
 
@@ -122,14 +121,49 @@ def _check_revision(doc):
         raise PublicationPolicyError("policy_revision_conflict")
 
 
-def _lease_now():
-    """Do not extend a signed permit if the wall clock steps backwards while serving."""
-    global _clock_offset
-    tick = time.monotonic()
-    offset = time.time() - tick
-    if _clock_offset is None or offset > _clock_offset:
-        _clock_offset = offset
-    return tick + _clock_offset
+class _LeaseClock:
+    """Track signed windows for one authority. The caller holds _lock."""
+
+    def __init__(self):
+        self.offset = None
+        self.expired_until = 0
+        self.deadlines = {}
+
+    def now(self, tick):
+        wall = time.time()
+        return wall if self.offset is None else max(wall, tick + self.offset)
+
+    def retire(self, until):
+        if until > self.expired_until:
+            self.expired_until = until
+            self.deadlines = {end: tick for end, tick in self.deadlines.items() if end > until}
+
+    def check(self, tick):
+        now = self.now(tick)
+        # Absolute expiry and the shortest observed monotonic lifetime both apply.
+        expired = max((end for end, deadline in self.deadlines.items()
+                       if now >= end or tick >= deadline), default=0)
+        self.retire(expired)
+        return now
+
+    def accept(self, until, tick):
+        now = self.check(tick)
+        if until <= self.expired_until or now >= until:
+            raise ExpiredLease(until)
+        deadline = tick + (until - now)
+        if until in self.deadlines:
+            deadline = min(deadline, self.deadlines[until])
+        # Bootstrap on a valid receipt. Only the issuer can advance the running
+        # time reference after that; a fast local wall sample cannot ratchet it up.
+        if self.offset is None:
+            self.offset = now - tick
+        else:
+            self.offset = max(self.offset, (until - FRESH_SECONDS) - tick)
+        self.deadlines[until] = deadline
+        return deadline
+
+
+_lease_clock = _LeaseClock()
 
 
 def _replicated(primary, reserve, key_hex, timeout):
@@ -146,16 +180,20 @@ def _replicated(primary, reserve, key_hex, timeout):
             raise PublicationPolicyError("policy_fetch_timeout", retryable=True)
         try:
             raw = _read_bytes(url, remaining if index else remaining / 2, True, MAX_LEASE_BYTES)
-            doc, until = read_lease(raw, key, _lease_now())
+            doc, until = read_lease(raw, key, _lease_clock.check(time.monotonic()))
             if _last is not None and doc["revision"] < _last["revision"]:
                 raise PublicationPolicyError("policy_replica_behind", retryable=True)
             _check_revision(doc)
-            if time.monotonic() >= deadline:
+            tick = time.monotonic()
+            if tick >= deadline:
                 raise PublicationPolicyError("policy_fetch_timeout", retryable=True)
-            return doc, until
+            return doc, until, _lease_clock.accept(until, tick)
+        except ExpiredLease as exc:
+            _lease_clock.retire(exc.until)
+            if index:
+                raise PublicationPolicyError("policy_lease_expired", retryable=True) from exc
         except (ValueError, OSError, HTTPException, AOMError) as exc:
-            failure = (PublicationPolicyError("policy_lease_expired", retryable=True)
-                       if isinstance(exc, ExpiredLease) else _failure(exc))
+            failure = _failure(exc)
             if index or not failure.retryable:
                 if failure is exc:
                     raise
@@ -163,7 +201,7 @@ def _replicated(primary, reserve, key_hex, timeout):
 
 
 def _current(*, refresh=False, timeout=FETCH_TIMEOUT):
-    global _source, _last, _expires, _signed_until, _retry_after, _last_failure
+    global _source, _last, _expires, _signed_until, _retry_after, _last_failure, _lease_clock
     url = os.environ.get("AOM_RELEASE_POLICY_URL", "")
     reserve = os.environ.get("AOM_RELEASE_POLICY_RESERVE_URL", "")
     key_hex = os.environ.get("AOM_RELEASE_POLICY_VERIFY_KEY", "")
@@ -174,9 +212,12 @@ def _current(*, refresh=False, timeout=FETCH_TIMEOUT):
         if _source != source:
             _source, _last, _expires, _signed_until, _retry_after = source, None, 0.0, 0, 0.0
             _last_failure = None
+            _lease_clock = _LeaseClock()
         now = time.monotonic()
+        if _signed_until:
+            _lease_clock.check(now)
         if (not refresh and _last is not None and now < _expires
-                and (not _signed_until or _lease_now() < _signed_until)):
+                and (not _signed_until or _signed_until > _lease_clock.expired_until)):
             return _last
         if not refresh and now < _retry_after:
             reason, retryable = _last_failure or ("policy_refresh_backoff", True)
@@ -185,11 +226,8 @@ def _current(*, refresh=False, timeout=FETCH_TIMEOUT):
             if bool(reserve) != bool(key_hex):
                 raise PublicationPolicyError("policy_configuration_invalid")
             if reserve:
-                latest, until = _replicated(url, reserve, key_hex, timeout)
-                remaining = until - _lease_now()
-                if remaining <= 0:
-                    raise PublicationPolicyError("policy_lease_expired", retryable=True)
-                expires = min(now + FRESH_SECONDS, time.monotonic() + remaining)
+                latest, until, deadline = _replicated(url, reserve, key_hex, timeout)
+                expires = min(now + FRESH_SECONDS, deadline)
             else:
                 latest = _fetch(url, timeout=timeout, refresh=refresh)
                 _check_revision(latest)

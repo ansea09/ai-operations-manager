@@ -54,6 +54,10 @@ def validate_policy(doc):
 class ExpiredLease(ValueError):
     """The origin has an authentic statement outside its validity window."""
 
+    def __init__(self, until):
+        super().__init__("Publication lease expired.")
+        self.until = until
+
 
 def verification_key(value):
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
@@ -91,5 +95,5 @@ def read_lease(raw, key, now):
         raise ValueError("Publication lease has an invalid issue time.")
     until = issued + FRESH_SECONDS
     if now >= until:
-        raise ExpiredLease("Publication lease expired.")
+        raise ExpiredLease(until)
     return doc, until
