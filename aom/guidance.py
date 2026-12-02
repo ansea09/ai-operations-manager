@@ -6,19 +6,20 @@ ENTRY_FALLBACK = (
 )
 
 SCENARIO_ENTRY = (
-    'Without a specific task, offer to plan personal or team work, answer a question about work in progress, '
+    'Without a task, offer to plan personal or team work, answer a question about work in progress, '
     'or prepare a case review with colleagues or a client. Handle specific requests directly.'
 )
 
 BOOTSTRAP = (
-    ENTRY_FALLBACK + ' ' + SCENARIO_ENTRY + ' Frame an episode in the user’s words. Ask what changed, then how much could improve before choosing a method. '
+    ENTRY_FALLBACK + ' ' + SCENARIO_ENTRY + ' Frame the user’s episode; ask what changed and how much could improve before choosing a method. '
     'Use FPF Tools if connected or offer it once. Suggest one next step unprompted. '
-    'For software delivery, IT service or product work read OM.G09 Software Operations. Add OM.G13 for project commitments, '
-    'OM.G14 for product investment or enablement, both if relevant. OM.G10 covers manufacturing, '
-    'OM.G11 marketplace fulfillment and pickup, OM.G12 maintenance and field service. '
-    'For other domains or if the profile is unavailable use route="OM.G04". See data.situation_entries. '
+    'For software delivery, IT service or product work read OM.G09 Software Operations; add OM.G13 for project commitments, '
+    'OM.G14 for product investment or enablement, both if relevant. '
+    'OM.G10: manufacturing; OM.G11: fulfillment; OM.G12: maintenance and field service; '
+    'OM.G15: appointments and walk-ins; OM.G16: administrative cases. '
+    'For other domains or if the profile is unavailable, use route="OM.G04". See data.situation_entries. '
     'If this subset lacks the guide, use the catalogue. Use read_materials at one snapshot. '
-    'Search in public terms. For a case note, return it populated with known case facts, gaps and how to check them. '
+    'Use public terms. For a case note, return it populated with known case facts, gaps and how to check them. '
     'Use case evidence and authority.'
 )
 

@@ -2,7 +2,7 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.17.0
+version: 0.18.0
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -24,6 +24,9 @@ source_refs:
     description: Authored routes to four optional FPF methods, their checked editions and current reading addresses for a specific receiving decision.
 relations:
   - type: explains
+    target: OM.G16
+    note: Routes administrative cases through evidence, authority, execution, communication and the recipient's usable result.
+  - type: explains
     target: OM.G10
     note: Points a plant planning or production decision to its manufacturing profile.
   - type: explains
@@ -32,6 +35,9 @@ relations:
   - type: explains
     target: OM.G12
     note: Routes physical-asset maintenance, service visits and restoration decisions to the maintenance and field service profile.
+  - type: explains
+    target: OM.G15
+    note: Routes appointments, walk-ins and time-bound customer participation to coordinated participants and resources, usable windows and service promises.
   - type: explains
     target: OM.G04
     note: Explains how to retrieve and use conditional navigation guidance while preserving the original operating question.
@@ -118,6 +124,10 @@ For factory production, plant stores or line-side supply, read [Manufacturing Op
 
 For maintaining or restoring a physical asset, read [Maintenance & Field Service Operations (OM.G12)](maintenance-field-service-operations.md). Use it to distinguish a diagnostic visit from a restoration promise, align qualified people, parts, travel and site access, or establish whether the required function has been restored. Choose by the result and promise under review. A software change at a marketplace or a field service company may belong in Software Operations; production output affected by equipment downtime may also need Manufacturing Operations. Retrieve the chosen guide with `read_section`, publication `AOM.Library` and the same snapshot.
 
+For appointments and walk-ins that need customer and provider participation in the same usable window, read [Scheduled & Walk-in Service Operations (OM.G15)](scheduled-walk-in-service-operations.md). Use it to align participants and resources, handle booking, lateness and cancellations, decide whether a walk-in can be served before the next booking, and follow the promised result through completion. The service's actual priority, accessibility and professional conditions remain in force.
+
+For access requests, expense reimbursements, administrative claims or account corrections, read [Case & Transaction Operations (OM.G16)](case-transaction-operations.md). Trace the requested result through sufficient evidence, an authorized decision, executed effects and delivery. It keeps return iterations, original waiting and remaining duties visible. A software, repair or fulfillment ticket does not select this profile merely because it is called a case.
+
 Choose by the decision and the user's requested scope. A software release at a factory can still belong in G09. For an unspecified domain or an explicitly general question, follow [OM.G04](compose-patterns-through-receiving-results.md). If a relevant guide is missing from the selected edition, identify the gap and continue with the applicable material in its catalogue.
 
 <a id="OM.G05:choose-a-supported-continuation"></a>
@@ -195,7 +205,7 @@ When a first search returns no literal hits, or a plain-language question lacks 
 
 An empty successful search includes `data.recovery`: the original query, active filters and explicit next requests pinned to the same snapshot. Choose a relevant action rather than execute every suggestion. A retry without filters retains the query. English wording suggestions come from a small authored vocabulary; they may also appear beside nonempty results when the query matches that vocabulary. They never change the submitted query or establish a diagnosis. Their dictionary version and digest identify a serving-release resource separately from the corpus snapshot. The available question routes depend on which guides and sections are present in that snapshot.
 
-For the profile topics `software-operations`, `manufacturing-operations`, `marketplace-fulfillment` and `maintenance-field-service`, inspect `data.filter_context` even when a search returns results. Each topic locates a guide that leads to methods across operating topics. The context identifies the available guide and offers an explicit `retry_without_profile_filter` request. That request keeps the query, kind, effective `detail_level`, limit and snapshot, and removes the topic and cursor. Use it when the profile filter excludes the methods you need. Changing the filter starts a new search, so an earlier cursor cannot be carried forward. The retired `plant-warehouse-operations` filter has a reading suggestion for G10. Use `manufacturing-operations` for plant materials, `marketplace-fulfillment` for distribution and pickup networks, and `maintenance-field-service` for physical-asset maintenance and restoration.
+For the profile topics `software-operations`, `manufacturing-operations`, `marketplace-fulfillment`, `maintenance-field-service`, `scheduled-walk-in-service` and `case-transaction`, inspect `data.filter_context` even when a search returns results. Each topic locates a guide that leads to methods across operating topics. The context identifies the available guide and offers an explicit `retry_without_profile_filter` request. That request keeps the query, kind, effective `detail_level`, limit and snapshot, and removes the topic and cursor. Use it when the profile filter excludes the methods you need. Changing the filter starts a new search, so an earlier cursor cannot be carried forward. The retired `plant-warehouse-operations` filter has a reading suggestion for G10. Use `manufacturing-operations` for plant materials, `marketplace-fulfillment` for distribution and pickup networks, `maintenance-field-service` for physical-asset maintenance and restoration, `scheduled-walk-in-service` for appointments and walk-ins requiring customer participation, and `case-transaction` for administrative decisions and executed account-state changes.
 
 Keep an executed query within 512 Unicode characters and 32 raw alphanumeric word occurrences. The count uses sequences of Unicode letters and numbers, with underscores as separators; repeated words count toward the limit before search deduplicates them. The intake ceiling is 4,096 characters. For an otherwise valid request within that ceiling but over an execution limit, the server returns `invalid_argument` with the actual top-level snapshot. `error.details` reports the limits, received counts and `search_executed: false`. `error.recovery` preserves the original query with `effective_query: null` and provides optional shorter queries or available question routes pinned to that snapshot. Select a relevant request or formulate a shorter query explicitly; the server does not truncate or execute it for you. `error.filter_context`, when present, explains the profile and may offer its guide route, but does not repeat the invalid query without the topic. Input above 4,096 characters receives a bounded generic validation error. Reduce that input before retrying.
 

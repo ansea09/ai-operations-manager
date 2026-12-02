@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "67a9209562e6307ca0daa1003f7b32d39ae9cd3bb9e79eeba6de10f915be0ea0"
+      "sha256": "2177c9a35cb051b70f49b4bda99e2c4382bbf34a2c5e7a942bea2c3d70a021a2"
     }
   ],
   "publications": [
@@ -42,7 +42,7 @@
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.25.0-public-sources"
+      "revision": "aom-0.25.0-operating-profiles"
     }
   ],
   "unavailable_entries": [
@@ -382,7 +382,7 @@
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
     },
     {
-      "expected_body_sha256": "9f4edbbf63424074592c4681b3f112e9fef82a1e43689d66aa8c0d9de7bbf460",
+      "expected_body_sha256": "21db73cb1f4d04ff51c619dc232e1150da2dfba9d3165a5351795f01d4e75ac7",
       "metadata": {
         "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.\nSomeone needs to describe a problem before choosing a remedy or deciding what to investigate.\nA reader describes a delivery delay, displaced commitment or repeat contact and needs to distinguish possible explanations.\nA reader needs English software search entry points for a work request, build failure or QA handoff.",
         "author": "Anna Lubenchenko",
@@ -430,7 +430,7 @@
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
     },
     {
-      "expected_body_sha256": "5b50b304afe6adbd373669ac0e6a74a15190421ab31e421edc4b8c951a51b04f",
+      "expected_body_sha256": "c874022f697313e155dfcc511ea0409504a07ff1e50b97c677609043e109b99d",
       "metadata": {
         "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
         "author": "Anna Lubenchenko",
@@ -443,6 +443,11 @@
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
         "relations": [
+          {
+            "note": "Routes administrative cases through evidence, authority, execution, communication and the recipient's usable result.",
+            "relation_type": "explains",
+            "target": "OM.G16"
+          },
           {
             "note": "Points a plant planning or production decision to its manufacturing profile.",
             "relation_type": "explains",
@@ -457,6 +462,11 @@
             "note": "Routes physical-asset maintenance, service visits and restoration decisions to the maintenance and field service profile.",
             "relation_type": "explains",
             "target": "OM.G12"
+          },
+          {
+            "note": "Routes appointments, walk-ins and time-bound customer participation to coordinated participants and resources, usable windows and service promises.",
+            "relation_type": "explains",
+            "target": "OM.G15"
           },
           {
             "note": "Explains how to retrieve and use conditional navigation guidance while preserving the original operating question.",
@@ -477,7 +487,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.17.0",
+        "unit_version": "0.18.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/using-ai-operations-manager.md"
@@ -573,7 +583,7 @@
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "67a9209562e6307ca0daa1003f7b32d39ae9cd3bb9e79eeba6de10f915be0ea0",
+      "expected_body_sha256": "2177c9a35cb051b70f49b4bda99e2c4382bbf34a2c5e7a942bea2c3d70a021a2",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -604,7 +614,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.12.2",
+        "unit_version": "0.15.0",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"
@@ -748,7 +758,7 @@
       "path": "corpus/en/overview/manufacturing-operations.md"
     },
     {
-      "expected_body_sha256": "00c8b863a8db12a348948d446e5dced613af59ed03cdf2364c45b6d46cb8ab55",
+      "expected_body_sha256": "5b479bdb3b3f0f3dd061a7a11379755975c4ee080c338a88c534a7dd4981b907",
       "metadata": {
         "applicability": "A marketplace, fulfillment provider or parcel network operates logistics as a service to sellers, buyers or merchants.\nA decision spans seller supply, inventory placement, warehouses, distribution or sortation centers, transport, pickup points, home delivery or reverse logistics.",
         "author": "Anna Lubenchenko",
@@ -761,6 +771,21 @@
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
         "relations": [
+          {
+            "note": "Compare complete fulfillment and recovery arrangements, including customer effort, partner terms, payment dates and displaced promises.",
+            "relation_type": "explains",
+            "target": "OM.P09"
+          },
+          {
+            "note": "Distinguish execution, changed conditions and a deficient operating rule before choosing a correction or a useful trial.",
+            "relation_type": "explains",
+            "target": "OM.P10"
+          },
+          {
+            "note": "Recover return handling, customer assistance and recovery work when parcel counts conceal demand on shared people and windows.",
+            "relation_type": "explains",
+            "target": "OM.P11"
+          },
           {
             "note": "Locate the limiting handoff by comparing due parcels with ready work and the next node's actual intake.",
             "relation_type": "explains",
@@ -792,19 +817,29 @@
           "source:factory-physics-2008",
           "source:Marketplace-Operator-Documentation",
           "source:Operations-Science-Applied-2026",
-          "source:TENDON-TAMEFLOW-2022"
+          "source:TENDON-TAMEFLOW-2022",
+          "source:AOM-DECISION-DPF-0.6-SERVICE",
+          "source:AOM-MARKETING-DPF-0.3-SERVICE",
+          "source:AOM-FINANCE-DPF-0.3-SERVICE",
+          "source:AOM-MONETIZATION-DPF-0.6-SERVICE",
+          "source:GROMOV-TOLOLAEVA-OBLIGATIONS-2025",
+          "source:PHILLIPS-PRICING-2021",
+          "source:FPF-SERVICE-CHOICE-9d38fbf",
+          "source:FPF-FIN2-9d38fbf",
+          "source:FPF-ECO-SERVICE-9d38fbf",
+          "source:FPF-OPS-MARKETPLACE-9d38fbf"
         ],
         "title": "Marketplace Fulfillment and Pickup Networks",
         "topics": [
           "marketplace-fulfillment"
         ],
-        "unit_version": "0.2.2",
+        "unit_version": "0.3.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/marketplace-fulfillment.md"
     },
     {
-      "expected_body_sha256": "8b73a835f44667df20f1576064c41b491dba48240d667a8bf652529c7c318bf4",
+      "expected_body_sha256": "e6a270cdd7a2554442a713bfc95a039c39820c18646e8aae1bf8b8d47a484efc",
       "metadata": {
         "applicability": "A maintenance planner, service coordinator or asset operator must maintain or restore a physical asset in its actual operating context.\nPlanned and corrective work share technicians, spares, tools, site access, travel or permissible intervention windows, in the field or a service depot.",
         "author": "Anna Lubenchenko",
@@ -817,6 +852,16 @@
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
         "relations": [
+          {
+            "note": "Compare complete service and fallback arrangements with recipient effort, actual changes in expense, funding dates and remaining obligations.",
+            "relation_type": "explains",
+            "target": "OM.P09"
+          },
+          {
+            "note": "Change an operating or replenishment rule when the identified discrepancy warrants it, preserving current service and the transition needed to apply the new rule.",
+            "relation_type": "explains",
+            "target": "OM.P10"
+          },
           {
             "note": "Establish readiness for the next diagnostic, repair or verification operation without requiring its future result in advance.",
             "relation_type": "explains",
@@ -873,13 +918,23 @@
           "source:FPF-OPS-MAINTENANCE-9d38fbf",
           "source:factory-physics-2008",
           "source:TENDON-TAMEFLOW-2022",
-          "source:ZABELLE-BUILT-TO-FAIL-2024"
+          "source:ZABELLE-BUILT-TO-FAIL-2024",
+          "source:Operations-Science-Applied-2026",
+          "source:AOM-DECISION-DPF-0.6-SERVICE",
+          "source:AOM-MARKETING-DPF-0.3-SERVICE",
+          "source:AOM-FINANCE-DPF-0.3-SERVICE",
+          "source:AOM-MONETIZATION-DPF-0.6-SERVICE",
+          "source:GROMOV-TOLOLAEVA-OBLIGATIONS-2025",
+          "source:PHILLIPS-PRICING-2021",
+          "source:FPF-SERVICE-CHOICE-9d38fbf",
+          "source:FPF-FIN2-9d38fbf",
+          "source:FPF-ECO-SERVICE-9d38fbf"
         ],
         "title": "Maintenance and Field Service Operations",
         "topics": [
           "maintenance-field-service"
         ],
-        "unit_version": "0.2.1",
+        "unit_version": "0.3.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/maintenance-field-service-operations.md"
@@ -981,6 +1036,186 @@
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-product-organizations.md"
+    },
+    {
+      "expected_body_sha256": "a0c51b2d5592b8505c8375ea6a9e046495fc56e43a11039e4a152aecd1fa5cf0",
+      "metadata": {
+        "applicability": "A service coordinator combines appointments, walk-ins, late arrivals, cancellations or repeat visits with time-bound customer participation.\nBooking capacity, actual attendance, service readiness and delivery of the promised result require different operating decisions.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "published",
+        "id": "OM.G15",
+        "intended_use": "Decide what appointment or walk-in service can proceed or be promised when customers, qualified staff and other resources must meet in a usable window, while preserving existing obligations and the time to the promised result.",
+        "kind": "guide",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Compare feasible service and fallback choices with customer burden, displaced commitments, changed payments and funding dates.",
+            "relation_type": "explains",
+            "target": "OM.P09"
+          },
+          {
+            "note": "Investigate a consequential assumption in a proposed booking or offer change only when the obtainable result warrants the work, preserving current service terms.",
+            "relation_type": "explains",
+            "target": "OM.P10"
+          },
+          {
+            "note": "Prepare and admit the next useful service operation, including a diagnostic visit whose eventual remedy is unknown.",
+            "relation_type": "explains",
+            "target": "OM.P04"
+          },
+          {
+            "note": "Fit customer participation, qualified staff, space, equipment and turnover into usable windows while protecting existing commitments.",
+            "relation_type": "explains",
+            "target": "OM.P05"
+          },
+          {
+            "note": "Distinguish a booking, a conditional outlook and an agreed start or result promise, including changes after a missed window.",
+            "relation_type": "explains",
+            "target": "OM.P06"
+          },
+          {
+            "note": "Apply the actual priority rule to an urgent arrival and account for displaced appointments and recovery.",
+            "relation_type": "explains",
+            "target": "OM.P07"
+          },
+          {
+            "note": "Carry the case and remaining responsibility from reception through the service and any later result delivery.",
+            "relation_type": "explains",
+            "target": "OM.P12"
+          },
+          {
+            "note": "Preserve request, booking, arrival, readiness, start and result events, including unfinished waits and cancellations.",
+            "relation_type": "explains",
+            "target": "OM.P02"
+          },
+          {
+            "note": "Explain how shared service capacity and future arrivals can create waiting even while the current station is free.",
+            "relation_type": "uses_model",
+            "target": "OM.M03"
+          },
+          {
+            "note": "Recover the consequential service route and joint-resource arrangement when the booking calendar omits them.",
+            "relation_type": "explains",
+            "target": "OM.P15"
+          }
+        ],
+        "source_refs": [
+          "source:HOPP-LOVEJOY-HOSPITAL-2013",
+          "source:Operations-Science-Applied-2026",
+          "source:ZABELLE-BUILT-TO-FAIL-2024",
+          "source:TENDON-TAMEFLOW-2022",
+          "source:TENDON-MUELLER-HYPER-PRODUCTIVE-2015",
+          "source:TAMEFLOW-PATTERNS-2016-02-18",
+          "source:FPF-OPS-SCHEDULED-SERVICE-9d38fbf",
+          "source:AOM-DECISION-DPF-0.6-SERVICE",
+          "source:AOM-MARKETING-DPF-0.3-SERVICE",
+          "source:FPF-SERVICE-CHOICE-9d38fbf",
+          "source:AOM-FINANCE-DPF-0.3-SERVICE",
+          "source:FPF-FIN2-9d38fbf",
+          "source:GROMOV-TOLOLAEVA-OBLIGATIONS-2025",
+          "source:PHILLIPS-PRICING-2021",
+          "source:AOM-MONETIZATION-DPF-0.6-SERVICE",
+          "source:FPF-ECO-SERVICE-9d38fbf"
+        ],
+        "title": "Scheduled and Walk-in Service Operations",
+        "topics": [
+          "scheduled-walk-in-service"
+        ],
+        "unit_version": "0.2.0",
+        "validation_refs": []
+      },
+      "path": "corpus/en/overview/scheduled-walk-in-service-operations.md"
+    },
+    {
+      "expected_body_sha256": "6c1599c9ed8ea07e8f5566a156b918ac88bf767b6ae09feabc70014e552c52be",
+      "metadata": {
+        "applicability": "Access requests, expense reimbursements, customer-record corrections, claims or similar cases require decisions and changes to administrative or account state.\nA queue or closed ticket leaves unclear what was decided, what actually changed, what the recipient can use or who must continue the work.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "published",
+        "id": "OM.G16",
+        "intended_use": "Follow an administrative case from the recipient's request through sufficient evidence, an authorized decision, executed effects and a usable result, while managing returns, shared capacity, communication and outstanding obligations.",
+        "kind": "guide",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Establish the change or decision the requester needs, its recipient, constraints and evidence of a usable result.",
+            "relation_type": "explains",
+            "target": "OM.P13"
+          },
+          {
+            "note": "Choose the next useful operation and prepare its inputs, performer, work product and receiving use.",
+            "relation_type": "explains",
+            "target": "OM.P14"
+          },
+          {
+            "note": "Separate recorded status, evidence, authorized decision, executed effect and remaining unknowns.",
+            "relation_type": "explains",
+            "target": "OM.P02"
+          },
+          {
+            "note": "Prepare and admit the next useful case operation without hiding received demand or requiring all final inputs before investigation.",
+            "relation_type": "explains",
+            "target": "OM.P04"
+          },
+          {
+            "note": "Fit clarification, review, execution and communication into eligible resource windows and preserve existing commitments.",
+            "relation_type": "explains",
+            "target": "OM.P05"
+          },
+          {
+            "note": "Reconcile the promised decision or completed transaction with actual terms, remaining work and feasible timing.",
+            "relation_type": "explains",
+            "target": "OM.P06"
+          },
+          {
+            "note": "Compare authorized, feasible continuations with recipient effort, displaced work and dated financial consequences.",
+            "relation_type": "explains",
+            "target": "OM.P09"
+          },
+          {
+            "note": "Recover work done through correspondence, exception handling, reconciliation and support outside the visible queue.",
+            "relation_type": "explains",
+            "target": "OM.P11"
+          },
+          {
+            "note": "Make the receiving operation and any remaining responsibility visible across internal and external handoffs.",
+            "relation_type": "explains",
+            "target": "OM.P12"
+          },
+          {
+            "note": "Follow the result into the recipient's actual use where closure evidence leaves that question open.",
+            "relation_type": "explains",
+            "target": "OM.P16"
+          },
+          {
+            "note": "Interpret aging, returns and closure signals using their event populations and an actionable response window.",
+            "relation_type": "explains",
+            "target": "OM.P18"
+          }
+        ],
+        "source_refs": [
+          "source:Operations-Science-Applied-2026",
+          "source:FPF-CASE-COMMITMENTS-9d38fbf",
+          "source:GROMOV-TOLOLAEVA-OBLIGATIONS-2025",
+          "source:HUERTA-DE-SOTO-AUSTRIAN-I-2024",
+          "source:HUERTA-DE-SOTO-AUSTRIAN-II-2024",
+          "source:ILYAKHOV-YASNO-PONYATNO-2021",
+          "source:ILYAKHOV-TEKST-PO-POLOCHKAM-2022"
+        ],
+        "title": "Case and Transaction Operations",
+        "topics": [
+          "case-transaction"
+        ],
+        "unit_version": "0.1.0",
+        "validation_refs": []
+      },
+      "path": "corpus/en/overview/case-transaction-operations.md"
     },
     {
       "expected_body_sha256": "d55d2c9d956796eab6bfd43022ba27d4161a6cb2c1fee8ff676f608a739bc9ea",

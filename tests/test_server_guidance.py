@@ -70,7 +70,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('0.25.0', init.serverInfo.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
-            self.assertEqual({'available_units': 45, 'required_units': 51}, status['completeness'])
+            self.assertEqual({'available_units': 47, 'required_units': 53}, status['completeness'])
             self.assertNotIn('validation', status)
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
             self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
@@ -80,7 +80,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
             contents = self.data(await client.call_tool('get_table_of_contents', {
                 'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}))['data']['sections']
-            self.assertEqual(45, len(contents))
+            self.assertEqual(47, len(contents))
             for unit in contents:
                 result = self.data(await client.call_tool('read_section', {
                     'publication': 'AOM.Library', 'section': unit['id'],
@@ -195,7 +195,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             schema = json.loads((ROOT / 'schemas/application-contract.schema.json').read_text())
             self.assertEqual([], validate(response, schema['$defs']['response'], schema))
             profiles = {row['id']: row for row in response['data']['profiles']}
-            self.assertEqual(len(profiles), 4)
+            self.assertEqual(len(profiles), 6)
             software = profiles.pop('software-operations')
             self.assertEqual('OM.G09', software['request']['arguments']['section'])
             self.assertFalse(any('subprofiles' in row for row in profiles.values()))

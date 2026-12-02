@@ -99,6 +99,10 @@ For a production planner deciding which order can enter a cell, or a plant manag
 
 For a physical asset that needs diagnosis, planned maintenance or restoration, open [Maintenance & Field Service Operations (OM.G12)](maintenance-field-service-operations.md). It connects the required function to the feasible visit, intervention and evidence of restoration. Choose by the decision, so a dispatch software release still uses G09 and a production promise affected by downtime may also need G10. Follow the method that supplies the missing result.
 
+For an appointment, walk-in, late arrival or cancellation where the customer and provider must meet in a usable window, open [Scheduled & Walk-in Service Operations (OM.G15)](scheduled-walk-in-service-operations.md). It distinguishes booking, attendance, readiness and the promised result, then connects the immediate admission or service decision to the relevant method.
+
+For an administrative request, access decision, expense reimbursement, claim disposition or account correction, open [Case & Transaction Operations (OM.G16)](case-transaction-operations.md). It separates received information, sufficient evidence, authority, execution and the recipient’s usable result. Choose by that result; preparing a case review with colleagues remains a general usage scenario, not a reason to select this profile.
+
 Begin with the result the user needs and the consequential fact that remains open. The routes below connect familiar situations to questions the library can answer. Several routes may contribute to one result; choose the missing contribution and reuse a sufficient current account. The [purpose guide G06](operations-management-purpose-and-architecture.md) explains the whole operating practice, while the [concept index G07](../concepts/operations-concepts-and-distinctions.md) resolves terms whose meaning changes the route.
 
 | Situation and topic | Question to establish | Candidate and useful first result | Branch, reuse or stopping condition |

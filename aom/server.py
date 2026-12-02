@@ -609,7 +609,9 @@ def create_app(store, *, public=None, ready_snapshot=None):
             description = {'software-operations': 'I work in IT. For Project Managers, Delivery Managers, Operations Managers in IT and product operations teams.',
                            'manufacturing-operations': 'Production and line-side supply.',
                            'marketplace-fulfillment': 'Seller handover through customer collection.',
-                           'maintenance-field-service': 'Physical-asset maintenance, feasible visits and verified restoration.'
+                           'maintenance-field-service': 'Physical-asset maintenance, feasible visits and verified restoration.',
+                           'scheduled-walk-in-service': 'Appointments, walk-ins and joint customer-provider availability.',
+                           'case-transaction': 'Administrative cases: evidence, authorized decisions, execution and usable results.'
                            }.get(profile['id'], cards[uid]['intended_use'])
             content += ('<article id="' + escape(profile['id'], quote=True) + '"><span class="id">' + escape(uid) +
                         '</span><h3><a aria-label="' + escape(heading + ' profile', quote=True) + '" href="' +
@@ -1042,6 +1044,10 @@ def create_app(store, *, public=None, ready_snapshot=None):
             'and returns, read Marketplace Fulfillment and Pickup Networks (<code>OM.G11</code>). '
             'For maintaining or restoring a physical asset, read Maintenance &amp; Field Service Operations (<code>OM.G12</code>). '
             'It covers diagnosis, service visits, parts and access, and evidence of restored function. '
+            'For appointments, walk-ins and joint customer-provider availability, read Scheduled and Walk-in Service Operations '
+            '(<code>OM.G15</code>). It distinguishes a booking, arrival, readiness and completed service. '
+            'For administrative requests, access, expense claims and account corrections, read Case and Transaction Operations '
+            '(<code>OM.G16</code>). It follows evidence, authority, execution and the recipient\'s usable result. '
             'Choose the profile by the result and decision rather than the organization\'s industry. '
             'If a local edition lacks the applicable profile, use the available general route.</p>'
             '<p>Optional English client skill: <a href="https://github.com/ansea09/ai-operations-manager/blob/main/skills/operations-manager/SKILL.md">Operations Manager</a>. '
