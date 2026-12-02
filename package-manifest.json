@@ -75,10 +75,10 @@
       "sha256": "62dc64cfda265b11480f15c81006c083bb41f348cf8e6fe54cf34d82d0e1ee65"
     },
     {
-      "bytes": 24640,
+      "bytes": 24660,
       "license": "CC-BY-4.0",
       "path": "README.md",
-      "sha256": "3bc2ef0fe1055b46966c4a8b7f1a2f3c5a75a9a4ca3b756c48d0abb285f68dd7"
+      "sha256": "6fb861c24c2ca0e3d590009d8cc11a3e7ad880478644b00bcc9b7cc29e96e79f"
     },
     {
       "bytes": 5365,
@@ -574,8 +574,8 @@
     },
     {
       "path": "docs/diagnostic-support.md",
-      "sha256": "8798e37ae49db627d212967721601cc823722a7a1c47c5e5d4b60804e6877756",
-      "bytes": 10140,
+      "sha256": "66c6e1912661a65313cb729914dd61955857322d8e66145dcf9515ddd3f44d9b",
+      "bytes": 11147,
       "license": "CC-BY-4.0"
     },
     {
@@ -1029,5 +1029,5 @@
       "sha256": "a81b7ac1224751679a1546a1eafec104dfe556d53740b4d821de5bfd00d6c74a"
     }
   ],
-  "content_id": "5ac689c108a2c41b4196e5e643b09ebab91711c086a954ac5022778f0570ecb8"
+  "content_id": "fc818cf405b0a45730f7c8211c9be99a4570d2da92ccf74660e3f92aededfc2b"
 }

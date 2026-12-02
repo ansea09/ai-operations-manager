@@ -10,6 +10,12 @@ The canonical definitions and constructed contrastive examples are in [G04](../c
 
 When the inquiry is open, the assistant offers one concrete next step in the same reply even if the user only reported events. With no episode yet, the first step is to invite one. With conflicting accounts, the next step may be to compare the event each person saw. During framing, an assistant with FPF Tools reads C.22.2. An assistant without it offers the connection once and can continue the conversation with AOM. The [usage guide](../corpus/en/overview/using-ai-operations-manager.md#OM.G05:when-to-use-fpf-tools) describes both cases.
 
+### Check the first reply to an account of events
+
+Connect only AOM by URL in a client with no local skills. Give the assistant a short account such as “Use AI Operations Manager. Dispatch says we need a shared screen. Yesterday a driver learned that a pickup had moved before the coordinator on duty did. I’m unsure where to begin.” Let the assistant choose its own wording, searches and next move.
+
+In one Russian-language run of this constructed case with G04 0.10.0 and G05 0.15.0, the assistant recorded the order in which the two people heard and left the effect on the shift open. It invited the user to finish “When the pickup moved, what mattered to our shift was …” in their own words. It also suggested comparing when the news became available with the last moment the coordinator could act. The reply offered the FPF connection and explained what the ProblemCard would help the shift express. Judge another reply by those four outcomes. The words and selected AOM methods can vary.
+
 ## Enter with a recurring operating problem
 
 Open the observation entry in G04 or search using the reader’s description. Version 0.23.0 adds three working questions to the existing directory. Late orders despite busy teams lead to M02 and P03. Urgent jobs followed by missed promises lead to M06 and P07. Repeat customer contact after ticket closure leads to M05, P02 and P16. The search response supplies the check and the receiving product beside each conditional choice. Follow the pinned request and read the applicable material in full. An available factual timeline may already settle the question.
