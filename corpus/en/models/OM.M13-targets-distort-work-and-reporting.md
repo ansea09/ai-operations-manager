@@ -2,7 +2,7 @@
 id: OM.M13
 kind: model
 title: Targets Can Distort Work and Reporting
-version: 0.2.5
+version: 0.2.6
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -26,8 +26,8 @@ source_refs:
     description: Bjarte Bogsnes, Implementing Beyond Budgeting—Unlocking the Performance Potential, second edition, Wiley, 2016, chapter 4, pp. 139–142; ISBN 978-1-119-15247-7. Distinct purposes of targets, forecasts and resource allocation.
   - id: FPF-OPS18-423f9d3
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5814-L6055
-  - id: AOM-OPS-GUIDES-2026-11-26
-    description: Internal design input from a review of operations guides and source literature; public sources and contribution limits are identified in the bibliography. Examples below are constructed.
+  - id: AOM-OPERATING-GUIDES
+    description: See the bibliography for the sources used in this model. The examples are constructed.
 relations:
   - type: explains
     target: OM.P18

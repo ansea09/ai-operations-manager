@@ -1011,6 +1011,11 @@
                           },
                           "request": {
                             "$ref": "#/$defs/recovery_read_request"
+                          },
+                          "subprofiles": {
+                            "type": "array",
+                            "minItems": 1,
+                            "items": {"$ref": "#/$defs/reader_choice"}
                           }
                         },
                         "required": [
@@ -2170,6 +2175,8 @@
             "manufacturing-operations",
             "marketplace-fulfillment",
             "maintenance-field-service",
+            "scheduled-walk-in-service",
+            "case-transaction",
             "plant-warehouse-operations"
           ]
         },

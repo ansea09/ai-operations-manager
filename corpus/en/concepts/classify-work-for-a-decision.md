@@ -2,9 +2,9 @@
 id: OM.G02
 kind: guide
 title: Classify Work for a Decision
-version: 0.3.1
+version: 0.3.2
 language: en
-updated: 2026-12-01
+updated: 2026-12-02
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -19,10 +19,8 @@ applicability:
   - Someone needs to coordinate a shared result, identify a useful next part or interpret a change in completion counts.
   - New tracker fields are proposed without a defined receiving decision.
 source_refs:
-  - id: AOM-OPS-GUIDES-2026-11-26
-    description: Internal design input for decision-specific origins of unplanned work; no universal partition or allowance is asserted.
-  - id: AOM-R1R4-2026-11-26
-    description: Authored synthesis from internal design discussions; no universal classification is asserted.
+  - id: AOM-OPERATING-GUIDES
+    description: The guide distinguishes origins of unplanned work according to the decision at hand.
   - id: FPF-OPS-WORK-UNITS-9d38fbf
     description: OPS.3 and OPS.Reference section 4 distinguish the work unit, the product, the event and its record.
   - id: ATLASSIAN-JIRA-VERSIONS-2026-11-30

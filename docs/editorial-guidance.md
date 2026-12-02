@@ -98,9 +98,7 @@ support the draft and cannot establish that an actual reader understood it.
 
 ## Publication and access boundaries
 
-Only the limited, non-confidential recommendations are shipped. The full personal
-voice profile and the private examples used to develop it are not package inputs.
-No personal profile needs to be installed on the server or supplied to clients.
+The MCP adapter supplies the editorial guidance when a client connects. Readers can use the library without installing a profile.
 
 The recommendations are absent from the corpus selection, library catalogue,
 full-text search index, canonical read results, website pages and `/llms.txt`.

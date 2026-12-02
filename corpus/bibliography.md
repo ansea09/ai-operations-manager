@@ -2,7 +2,7 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.11.0
+version: 0.15.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -17,9 +17,9 @@ applicability:
   - A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.
   - An author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.
 source_refs:
-  - id: AOM-PUBLIC-CORPUS-0.6.0
-    url: https://github.com/ansea09/ai-operations-manager/tree/4bc12265587cc9211f33f42cc89224844e6a7102/corpus
-    description: Anna Lubenchenko, AI Operations Manager public corpus, release 0.6.0; source references and authored contribution accounts retained in this bibliography.
+  - id: AOM-PUBLIC-CORPUS
+    url: https://operationsmanagement.tools/catalogue
+    description: Anna Lubenchenko, AI Operations Manager. The catalogue identifies the published materials whose sources are listed here.
 relations:
   - type: explains
     target: OM.G06
@@ -33,7 +33,7 @@ relations:
 
 This bibliography identifies the sources behind the English AI Operations Manager library and the contribution used from each. Use the edition, section and contribution listed here to trace a particular claim.
 
-Anna Lubenchenko's original AOM text is licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). That credit applies to the newly authored AOM expression, explanations and constructed examples. The source authors below retain credit for their work. The AOM license does not license third-party books, course text, illustrations, recordings, participant contributions or client information. Those source materials are not included in this package. `distribution: public` permits distribution of the selected source texts; `editorial_status: published` records their release as authored text.
+Anna Lubenchenko's original AOM text is licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). That credit applies to the newly authored AOM expression, explanations and constructed examples. The source authors below retain credit for their work. Third-party works retain their own licenses. `distribution: public` permits distribution of the selected source texts; `editorial_status: published` records their release as authored text.
 
 <a id="OM.G08:seven-book-sources"></a>
 ## Seven-book sources
@@ -49,6 +49,8 @@ Steve Tendon, *The Book of TameFlow*.
 
 **Contribution used in AOM:** M03/M11/P19 distinguish active work, prospective workload and later operating demand. P04/P05/T01 use preparation and the distinction between productive, protective and excess capacity. P05/P06/P18/P19 preserve different buffer purposes and actual response windows. G07 and the G09–G11 domain applications distinguish ready-input protection before a constraint (DBR), shared deadline protection (CCPM project and TameFlow MOVE buffers), and additional capacity on nonconstraints that can recover disturbances (protective capacity). On pp. 142 and 184, Tendon describes DBR as a time buffer because the ready supply must cover the interval until replenishment reaches the constraint. His team-board signal is the constraint taking an item into processing. Chapter 13's comparison of consumption with progress is retained without adopting every CCPM planning practice. A generic calendar gap is not automatically that control arrangement; a general incident-response reserve is not automatically TameFlow protective capacity. M13/P18 examine consequences of reporting and responses. G12 uses the preparation-at-joins account and the distinction between protective and excess capacity, qualified by its next-operation and response-window conditions. Fixed ratios, promised gains, universal constraint rules and unqualified claims of cost-free capacity are not adopted.
 
+G15 additionally uses chapter 2, printed pp. 43–45, and chapter 3, pp. 47–48, to preserve customer waiting outside the admitted process; chapter 11, pp. 173–174, and chapter 14, pp. 230–232, for right-sized preparation and inputs needed at later operations; and chapter 15 for separately useful exploratory work. These are selected original passages. A diagnostic visit can be ready before its eventual remedy is known. Customer effort is not assumed free, and the complete return from temporary use of protected capacity comes from OPS.8.2 rather than from TameFlow alone.
+
 <a id="OM.G08:TAMEFLOW-PATTERNS-2016-02-18"></a>
 ### TameFlow Patterns
 
@@ -57,6 +59,8 @@ Steve Tendon, *TameFlow Patterns: How to Design Organizations that Flow*.
 **Edition and sections:** 18 February 2016; the available unfinished 45-page installment; chapter 1, *Patterns and Pattern Languages*, especially pp. 3–9 and 19–33
 
 **Contribution used in AOM:** G04 uses context, forces, resulting context, related patterns and confidence assessment to motivate conditional composition. Its receiving-result contracts and branching examples are authored AOM additions. The brief phrase “more to come” marks the source's unfinished boundary; this edition is not a complete later practice catalogue.
+
+G15 uses the same context-sensitive pattern contribution and checks changed conditions. The 2016 installment supplies no appointment, no-show or overbooking model.
 
 <a id="OM.G08:CIO-TAMEFLOW-2014"></a>
 ### The CIO's Guide to Breakthrough Project Portfolio Performance
@@ -112,6 +116,14 @@ In OM.P06, a date bound uses `P(completion date <= d)`; a minimum count uses `P(
 ## Flow, resource and economic sources
 
 The authoring work used selected sections of these sources, rather than claiming complete readings of all the books. Their contribution remains attributed when AOM supplies its own application, example or boundary check.
+
+<a id="OM.G08:TENDON-MUELLER-HYPER-PRODUCTIVE-2015"></a>
+### Hyper-Productive Knowledge Work Performance
+
+Steve Tendon and Wolfram Müller, *Hyper-Productive Knowledge Work Performance: The TameFlow Approach and Its Application to Scrum and Kanban*. J. Ross Publishing, 2015. ISBN 9781604271065.
+
+**Edition and contribution:** Selected original passages from chapter 18 on Drum-Buffer-Rope and Kanban distinguish a replenishment signal from system permission to admit more work. G15 adapts that distinction to service admission: a temporarily free station does not by itself support another commitment. Its service schedules are AOM constructions; software boards, tokens, fixed buffer sizes and universal FIFO are not imposed.
+
 
 <a id="OM.G08:TENDON-STANDING-ON-BITS-2022"></a>
 ### Standing on Bits
@@ -186,11 +198,22 @@ G12 uses the selected maintenance comparison in *Factory Physics*, third edition
 
 Todd R. Zabelle, *Built to Fail: Why Construction Projects Take So Long, Cost Too Much, and How to Fix It*. Forbes Books, 2024. Print ISBN 979-8-88750-158-1; electronic ISBN 979-8-88750-159-8.
 
-**Edition and sections:** Selected original passages from the supplied PDF: chapter 3, physical PDF pp. 89–94; chapter 4, pp. 111–115, 141–145 and 154–159; chapter 5, pp. 165–176; chapter 6, pp. 206–210; chapter 7, pp. 224–231; chapter 9, pp. 264–276; chapter 10, pp. 291–295. Physical PDF positions are used here rather than invented printed-page equivalents. The local Operations DPF dossier supplied the reading map; it and the book are not distributed in this package.
+**Edition and sections:** PDF page references for the cited edition: chapter 3, physical PDF pp. 89–94; chapter 4, pp. 111–115, 141–145 and 154–159; chapter 5, pp. 165–176; chapter 6, pp. 206–210; chapter 7, pp. 224–231; chapter 9, pp. 264–276; chapter 10, pp. 291–295. These numbers refer to pages in the PDF.
 
 **Contribution used in AOM:** G12 adapts the distinction between local work progress and a usable functional system, production release through shared downstream operations, preparation of constrained execution windows, staged supply and kitting, and comparison of product/process arrangements. Commercial and reporting consequences are treated as hypotheses to examine using the actual service terms and evidence. P15, P05, M03 and M13 provide the existing AOM methods used by these routes; this citation does not create a separate universal construction method.
 
 The maintenance and depot examples are AOM constructions. The complete outage conditions also use MNT.7; the connected operating account uses OPS.11.1. The book's reported project gains, stock horizons, WIP limits and standardization proportions do not supply service promises or operating limits for another asset. Shorter work at one location can create demand elsewhere. A modular exchange needs a qualified technical basis; a program relying on a repairable pool also needs replenishment that supports its continuing promises. Other arrangements retain their actual supply and disposition routes. Construction completion does not by itself establish readiness of the service that will use the facility. No reported project comparison is presented as an isolated causal estimate for one control change.
+
+G15 also uses selected original passages in chapter 4, physical PDF pp. 108–112 and 116–117, chapter 5, pp. 168–169, and chapter 6, pp. 196–197. These support conditional adaptations of capacity and arrival variability, next-operation readiness, service-dependent protection and bunching created by scheduling policy. Construction timing conventions and project effect estimates are not transferred to appointment services.
+
+<a id="OM.G08:HOPP-LOVEJOY-HOSPITAL-2013"></a>
+### Hospital Operations
+
+Wallace J. Hopp and William S. Lovejoy, *Hospital Operations: Principles of High Efficiency Health Care*. FT Press, ©2013, first printing November 2012. ISBN 9780132908665.
+
+**Edition and sections:** Selected passages: §4.2.3.1–3, printed pp. 260–263; §4.3.2.2–3, pp. 268–270; §5.2.4.2, pp. 367–369; §5.4.2.1–2, pp. 396–402; synchronization discussion p. 410; Appendix A, pp. 566–570. These locate the preparation, booking, arrival and service questions; the hospital-specific clinical and professional rules remain outside this operating profile.
+
+**Contribution used in AOM:** G15 distinguishes waiting until an appointment from waiting during the visit, checks simultaneous resources and necessary downstream provision, separates offered places from confirmed bookings, and follows the promised result after contact ends. Reassignment needs the actual cancellation or allocation rule. Fairness and governing priority remain conditions, not conclusions from a utilization or cost calculation. Source thresholds, scheduling examples and clinical choices are not general service prescriptions. A source arithmetic error on printed p. 501 is not used; G15 uses independently constructed, checked numbers.
 
 <a id="OM.G08:Operations-Science-Applied-2026"></a>
 ### Operations Science Applied
@@ -201,7 +224,15 @@ Mark Spearman, Jeff Bell and Ed Pound. *Operations Science Applied*. Hercher, fi
 
 **Contribution used in AOM:** G07/P05 distinguish the means of protection and compare feasible combinations. G10 applies this distinction to make-to-stock, assemble-to-order, make-to-order and uncertain engineering or repair routes. G11 applies it to regional availability, parcel flow, departures and pickup-point intake: stock can precede demand, while a particular customer's delivery still requires usable processing and transport capacity. Both profiles retain the full time until replenishment becomes usable, competing claims, the distinction between service measures, and the effect of changed demand or mix.
 
-The buffer revision uses Anna Lubenchenko's local *Operations Science Applied* dossier, including its source locators and formula caveats. This identifies the reading basis; the dossier and underlying book are not distributed in the public package. The AOM prose and schedules are authored adaptations, not reported results from the book's companies. Specific queueing and inventory approximations, numerical utilisation targets, equal-cost conditions and reported scenario gains are not universal design rules. The profile examples do not rely on the edition's disputed formula renderings or arithmetic.
+AOM’s schedules and examples are authored adaptations of the cited chapters. Specific queueing and inventory approximations, numerical utilisation targets, equal-cost conditions and reported scenario gains are not universal design rules. The profile examples do not rely on the edition's disputed formula renderings or arithmetic.
+
+G15 also applies the contributions in chapters 16–17, Bookshelf pp. 255–269, and the service cases St. Mary’s, pp. 311–316, and Highland, pp. 317–322. They support joint resource availability, completion beyond the local visit, qualified pooling and reserve protecting a named start. The two-hour Highland gap is a case-specific arrangement, not a universal scheduling rule. Modeled financial values are not observed earnings; overlapping cases in Hospital Operations and this book are not independent replications.
+
+G12 adapts the source contributions to six additional decisions: workload whose scope emerges during dismantling (Bookshelf pp. 22–31, 177–186 and 299–304); joint readiness of kits and converging results (24–25, 87–90, 108–110 and 219–220); replenishment position and time until supply is usable (86–94, 99–101 and 110–116); a discrepancy in execution, operating conditions or the model (150–168); the lead time to qualified capacity (253–264 and 311–316); and the stock and cash transition to a changed policy (222–227 and 341–342). These are conditional field-service adaptations. They do not add a new failure distribution, stock formula, reserve target or whole-fleet availability estimate.
+
+G11 extends its network application using these source contributions: work composition and accepted versus prospective demand (Bookshelf pp. 169–186 and 299–304); joint readiness and dependence (24–25, 87–110 and 219–220); replenishment position and usable lead time (86–116); batch transfer and pre-admission waiting (124–140, 193–203 and 246–250); execution, changed conditions and model discrepancies (150–168 and 208–214); qualified capacity lead time (253–264 and 311–316); and the stock/cash transition (222–227 and 340–342). The distinction between physical event time and recording time follows the measurement discussion (35–40). G11 supplies its own examples and conditions, without importing reported numerical gains or disputed formula renderings.
+
+G16 applies the source contributions concerning re-entry and original waiting (Bookshelf pp. 187–200), eligible resources and operating conditions (208–214), excess control points (239–242), delivery and communication work (261–269), and incomplete packages and receiving acceptance (275–281). These are administrative adaptations. A return iteration is not automatically new demand; a shorter admitted queue is not necessarily a shorter recipient wait. The constructed load and cutoff examples do not reproduce source-company data or prescribe universal queueing parameters.
 
 <a id="OM.G08:Warehouse-Distribution-Science-2019"></a>
 ### Warehouse & Distribution Science
@@ -290,6 +321,7 @@ The [AOM usage guide](en/overview/using-ai-operations-manager.md#OM.G05:when-to-
 
 | Question | Edition consulted for the G05 route | Current FPF method |
 | --- | --- | --- |
+| What consequence makes this problem worth investigating, and at what scale? | [C.40.PC, sections 4.3–4.5](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L92333-L92531) asks what difference would matter for the recipient, on what horizon and under what burdens. G04 and G05 apply this to an operating episode before selecting a method. | [C.40.PC in FPF Tools](https://fpf.tools/C.40.PC) |
 | How can we describe the operating problem before choosing a remedy? | The [problem-shaping selector](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L833-L841) and [C.22.2 ProblemCard](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L66845-L67550) informed the G04 episode and the G05 instructions. Both passages were consulted on 2 December 2026. | [C.22.2 in FPF Tools](https://fpf.tools/C.22.2) |
 | What does the source require for a counted unit? | [Pinned OPS.3 passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L1198-L1383) and [OPS.Reference §4](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L396-L402) pair the identity rule for one unit with its receiving use (who uses the count for which decision). G02 applies this distinction to a Jira Version record. Using it to represent release coordination depends on the team adopting that convention. | [OPS.3 in FPF Tools](https://fpf.tools/OPS.3) |
 | What correspondence can two sources support for this use? | [Pinned SIE.4 passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Engineering%20DPF%20Suite/SEMANTIC-INTEGRATION-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L848-L995) | [SIE.4 in FPF Tools](https://fpf.tools/SIE.4) |
@@ -325,7 +357,7 @@ G12 adapts MNT.2 (maintenance-policy choice), MNT.4 (condition interpretation), 
 <a id="OM.G08:FPF-OPS-MAINTENANCE-9d38fbf"></a>
 ### Operating support for maintenance and field service
 
-Anatoly Levenchuk, *Operations Management Principles Framework*, source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`, read through MCP FPF Tools at snapshot `20261126T210836Z-2911a9cddef818df`. G12 uses OPS.6, OPS.8, OPS.10.2, OPS.11.1, OPS.13, OPS.15.1 and OPS.18 for the next permissible action, readiness and buffers, joint resource windows, connected operating accounts, service commitments, event-derived quantities and the response to quality or reliability evidence. The seven selected methods were read in full for the original profile and this revision. The field-service applications are AOM adaptations; existing AOM methods retain their own cited editions.
+Anatoly Levenchuk, *Operations Management Principles Framework*, source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`. G12 uses OPS.6, OPS.8, OPS.10.2, OPS.11.1, OPS.13, OPS.15.1 and OPS.18 for the next permissible action, readiness and buffers, joint resource windows, connected operating accounts, service commitments, event-derived quantities and the response to quality or reliability evidence. The seven selected methods were read in full for the original profile and this revision. The field-service applications are AOM adaptations; existing AOM methods retain their own cited editions.
 
 The scope of a promise remains distinct from a forecast. Hours available do not establish a feasible sequence, and an internal replan does not release an existing service obligation. Measurement retains the asset, episode, visit, event boundaries and unfinished work relevant to the decision. [Pinned OPS edition](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md) · [Current OPS in FPF Tools](https://fpf.tools/OPS) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
@@ -337,7 +369,7 @@ Anatoly Levenchuk, *Operations Management Principles Framework*, OPS.8, retained
 <a id="OM.G08:FPF-OPS-WORK-UNITS-9d38fbf"></a>
 ### OPS — work units, products and flow subjects
 
-Anatoly Levenchuk, FPF Library, CC BY 4.0. OPS.3 and OPS.Reference section 4, source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`; read through MCP FPF Tools, snapshot `20261126T210836Z-2911a9cddef818df`.
+Anatoly Levenchuk, FPF Library, CC BY 4.0. OPS.3 and OPS.Reference section 4, source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`; read through MCP FPF Tools.
 
 **Contribution used in AOM:** G02/G07 distinguish work items, cases, products, events and records, and preserve identity and receiving use for a counted unit. Their software configuration, candidate and Jira mapping is an authored application of these distinctions; the source does not prescribe a universal Release work-item type.
 
@@ -353,14 +385,31 @@ Atlassian, official Jira Cloud documentation, checked 30 November 2026. [Enable 
 <a id="OM.G08:AOM-WORK-ITEM-BOUNDARIES-2026-12-01"></a>
 ### Choosing a work-item boundary
 
-Anna Lubenchenko, Software Operations DPF and work-item metamodel, editions of 30 November and 1 December 2026. The public English adaptation in G02, G07 and G09 develops decision rules for grouping, coordinating a whole, choosing a useful part and preserving history and counting rules when its boundary changes. The software examples are constructed. The [decision guide](en/concepts/classify-work-for-a-decision.md#OM.G02:choose-work-item-boundaries) sets out the method and the conditions for applying it.
+In G02, G07 and G09, Anna Lubenchenko develops decision rules for grouping, coordinating a whole, choosing a useful part and preserving history and counting rules when its boundary changes. The software examples are constructed. The [decision guide](en/concepts/classify-work-for-a-decision.md#OM.G02:choose-work-item-boundaries) sets out the method and the conditions for applying it.
 
-<a id="OM.G08:authored-examples-and-private-design-input"></a>
-## Authored examples and private design input
+<a id="OM.G08:teaching-cases"></a>
+## Teaching cases
 
 C01, C02 and C03 are constructed teaching cases. Their quantities, actors, calendars, receiving rules and changed conditions are supplied assumptions.
 
-The source-family identifiers `AOM-SEVEN-BOOKS-2026-11-26`, `AOM-OPS-GUIDES-2026-11-26`, `AOM-R1R4-2026-11-26` and `AOM-user-design-input-2026-11-20` record authoring lineage. The seven-book contribution is described above. The other identifiers record design questions informed by selected guides, private discussions or the owner's requirements; they are not public evidence datasets or licenses for another participant's expression. The package contains the newly authored AOM explanations and constructed cases, with their public methodological sources credited separately. It excludes raw course text, source books, discussion transcripts, participant quotations, client facts and private source locators.
+<a id="OM.G08:software-decision-subprofiles"></a>
+## Sources for project delivery, product decisions and enablement
+
+In the two software guides, Anna Lubenchenko applies the cited decision, accounting and engineering principles to a delivery promise, investment for a customer segment, and improvement of product-team work. The commercial comparison distinguishes the recipient of the service, the payer, the basis for the charge, acceptance, billing and collection. The investment comparison retains the decision date, cost of learning, continuing service, cash available to the payer and the authority to spend it. The examples, terms and quantities are constructed for this library.
+
+Anatoly Levenchuk, FPF Library, edition `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`: [PSDA.9](https://fpf.tools/PSDA.9) supports testing which assumption can change a decision; [MA.4](https://fpf.tools/MA.4) and [MA.8](https://fpf.tools/MA.8) distinguish dated cash from operating results and follow customer obligations over time; [HCD.12](https://fpf.tools/HCD.12) supplies the distinction between performance on a familiar task and transfer under changed conditions. [Source licence](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/LICENSING.md)
+
+For the limits of contribution per constraint hour and the conditions under which labor payments change, see [Schragenheim, Camp and Surace](#OM.G08:throughput-economics-2019) and [Bragg](#OM.G08:throughput-accounting-2007). The operating comparison uses feasible work and actual payment terms; releasing a salaried hour alone does not change payroll.
+
+<a id="OM.G08:FPF-PSDA9-9d38fbf"></a>
+### Testing whether further evidence could change a decision
+
+Anatoly Levenchuk, [PSDA.9, Test Robustness and Sensitivity of Decision Alternatives and Their Comparison](https://fpf.tools/PSDA.9). The edition and its use in P09 appear in [the subprofile sources](#OM.G08:software-decision-subprofiles).
+
+<a id="OM.G08:FPF-MA8-9d38fbf"></a>
+### Accounting for customers over time
+
+Anatoly Levenchuk, [MA.8, Account for Customer and Product Economics Over Time](https://fpf.tools/MA.8). P19 and the constructed C03 case use the customer group’s age and terms to place continuing obligations on a calendar. [Edition and application](#OM.G08:software-decision-subprofiles)
 
 <a id="OM.G08:source-identifiers-and-exact-editions"></a>
 ## Source identifiers and exact editions
@@ -370,7 +419,7 @@ A reference written as `source:<ID>` resolves to the section `OM.G08:<ID>`. Book
 <a id="OM.G08:SOURCE-SOFTWARE-OPERATIONS-PROFILE"></a>
 ### Software Operations profile and domain patterns
 
-Anna Lubenchenko, *Software Operations — Engineering Suite Application Profile*, edition 1.3.0 (15 October 2026), and *Software Operations DPF*, edition 0.2.0 (21 September 2026). The profile connects software demand, change, release and receiver acceptance. Its domain patterns trace a selected result across work items (SOPS.1), reconcile claims made in different tools (SOPS.3) and distinguish accepted delivery from an outcome that still needs an observer (SOPS.4).
+Anna Lubenchenko’s Software Operations guide connects software demand, change, release and receiver acceptance. It follows a result across work items, reconciles claims made in different tools and distinguishes accepted delivery from an outcome that still needs an observer.
 
 For G09, AOM selected the decisions an IT project, delivery or operations manager can act on, wrote the routes and examples in English and linked each route to an existing AOM method. The routes use AOM questions about task formulation, handoff, acceptance and flow. Examples in G09 are constructed.
 
@@ -388,32 +437,22 @@ Anna Lubenchenko, Operations Manager client skill 0.1.0, AI Operations Manager. 
 
 Anna Lubenchenko, AI Operations Manager, 30 November 2026. Authored synthesis connecting the existing operating methods, causal models, trade-offs and receiving-result guidance in G06 and G07. The entries in those guides point back to the full AOM units; this synthesis does not change their source editions or replace their procedures.
 
-<a id="OM.G08:AOM-OPS-GUIDES-2026-11-26"></a>
+<a id="OM.G08:AOM-OPERATING-GUIDES"></a>
 ### AOM operating-guide synthesis
 
 Anna Lubenchenko, AI Operations Manager, 26 November 2026. Authored operating-guide synthesis covering evidence, receiving work, shared resources, signals and operating choices. The public FPF and book entries identify the methodological source contributions; the AOM units supply their own procedures and constructed examples.
 
-<a id="OM.G08:AOM-PUBLIC-CORPUS-0.6.0"></a>
-### AI Operations Manager public corpus 0.6.0
+<a id="OM.G08:AOM-PUBLIC-CORPUS"></a>
+### AI Operations Manager public corpus
 
-Anna Lubenchenko, AI Operations Manager, public release 0.6.0, CC BY 4.0 for authored corpus text. The source references and contribution accounts in that corpus are the basis retained by this bibliography.
+Anna Lubenchenko, AI Operations Manager. The catalogue lists the published AOM materials. Each material identifies the sources that informed its explanations and constructed examples. Authored corpus text is licensed under CC BY 4.0.
 
-[Public source and retained edition](https://github.com/ansea09/ai-operations-manager/tree/4bc12265587cc9211f33f42cc89224844e6a7102/corpus).
-
-<a id="OM.G08:AOM-R1R4-2026-11-26"></a>
-### AOM R1–R4 design synthesis
-
-Anna Lubenchenko, AI Operations Manager, 26 November 2026. Identifier for the authored R1–R4 design synthesis used in the receiving-work, practice, capability and task-setting material. Its published contribution consists of the AOM explanations and constructed examples identified in the referencing units.
+[Published catalogue](https://operationsmanagement.tools/catalogue).
 
 <a id="OM.G08:AOM-SEVEN-BOOKS-2026-11-26"></a>
 ### AOM integration of the seven-book sources
 
 Anna Lubenchenko, AI Operations Manager, 26 November 2026. Authored integration of the seven editions identified in the seven-book section of this bibliography. The identifier connects the resulting operating explanations, examples and receiving-result contracts to that source family; the individual books retain their authors and edition-specific contributions.
-
-<a id="OM.G08:AOM-user-design-input-2026-11-20"></a>
-### AOM work-request and continuation requirements
-
-Anna Lubenchenko, AI Operations Manager design requirements, 20 November 2026. The requirements distinguish invisible work, an unclaimed necessary continuation, a grounded task formulation and preparation of a method with its next work product and recipient. P11–P14 contain the resulting authored methods.
 
 <a id="OM.G08:FPF-A3.2.DE-423f9d3"></a>
 ### FPF A.3.2.DE — a description for its intended use
@@ -519,3 +558,146 @@ Anatoly Levenchuk, FPF Library, CC BY 4.0. OPS.9 — constraint inquiry supplies
 Anatoly Levenchuk, FPF Library, CC BY 4.0. FPF E.11.PUR — pattern-use reasoning supplies the source contribution named by the referencing AOM unit. The pinned publication link preserves the source commit and line range; a later edition does not silently replace that authoring basis.
 
 [Public source and retained edition](https://github.com/ailev/FPF/blob/d325a051ac7b2bb37cd870f90b4ed8b2d0426e58/FPF-Spec.md?plain=1#L110526-L110971).
+
+<a id="OM.G08:FPF-OPS-SCHEDULED-SERVICE-9d38fbf"></a>
+### Operating support for scheduled and walk-in services
+
+Anatoly Levenchuk, *Operations Management Principles Framework*, source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`. OPS.8.2, OPS.10.2 and OPS.13 contribute to G15 through temporary use of reserve with a complete return to protected service, joint resource/calendar feasibility, and service commitments preserving scope, uncertainty and authority. G15 adds customer participation, appointment and walk-in routes and constructed receiving products. Existing AOM methods retain their own source editions.
+
+[OPS.8.2, retained passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L2572-L2786) · [OPS.10.2, retained passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3433-L3696) · [OPS.13, retained passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4413-L4639) · [Current OPS in FPF Tools](https://fpf.tools/OPS) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+
+<a id="OM.G08:AOM-DECISION-DPF-0.6-SERVICE"></a>
+### Decision Making DPF — service choices and useful information
+
+Anna Lubenchenko, *Decision Making DPF*, edition 0.6. G15 uses the selected methods DM.01–07, DM.09–10 and DM.13–16: framing the current decision, feasible alternatives, consequences, uncertainty, a worthwhile information check and reconsideration when conditions change. The service adaptation keeps ordinary decisions possible under adequate current evidence; it does not require a trial for every booking. These are Anna Lubenchenko’s DPF identifiers, not PSDA identifiers in the FPF Library.
+
+G12 reuses this source contribution for actual recipient criteria, feasible service arrangements and the provision needed for an action, especially DM.02, DM.03 and DM.13. Its existing bounded diagnosis route remains usable without a new investigation or mandatory trial.
+
+G11 uses the selected methods for a real network choice, evidence that can arrive before the last useful action, feasible continuation and bounded review of a changed assumption. Decision quality, execution and resulting service remain distinct; an adequate existing comparison needs no compulsory experiment.
+
+<a id="OM.G08:AOM-MARKETING-DPF-0.3-SERVICE"></a>
+### Marketing DPF — useful service, participation and the complete offer
+
+Anna Lubenchenko, *Marketing DPF*, edition 0.3. G15 uses the selected methods MKT.2, MKT.4, MKT.5, MKT.11, MKT.13 and MKT.14, with forms T2, T6 and T7. The contribution is the customer's useful result and alternatives, participation and assistance, the full offer, and the distinction among communication, what was supplied and what the recipient obtained. Customer preparation and policy-change examples are newly authored. These MKT identifiers are edition-specific and differ from those in Anatoly Levenchuk's FPF publication.
+
+G12 applies the customer-contribution and assistance distinction to a technically qualified service: preparation, transport, access and participation must be attainable in the offered arrangement. Explaining an instruction, supplying missing means and changing an unsuitable offer are different continuations. The depot-transport example is constructed.
+
+G11 applies MKT.4 from this edition, MKT.11, MKT.13 and MKT.14 to the buyer's and seller's attainable contribution, the complete offer and assistance, interpretation of refusal or non-collection, and evidence for changing or expanding service. A reminder is not a substitute for missing means, and an observed outcome does not establish a recipient's motive.
+
+<a id="OM.G08:AOM-FINANCE-DPF-0.3-SERVICE"></a>
+### Finance DPF — the paying party and money available by date
+
+Anna Lubenchenko, *Finance DPF*, edition 0.3, 1 December 2026. G15 uses the complete FDP.01, FDP.03 and FDP.04 methods: whose money and obligations are being considered, when funds are usable, and the complete feasible economic alternative. The constructed supplier-payment example adapts those distinctions to an operating service. It does not prescribe a reserve percentage or equate an eventually profitable service with adequate funding.
+
+G12 uses the same FDP.01, FDP.03 and FDP.04 distinction for a payment needed before procurement, shipment or mobilization, and for the cash path during a stock-policy transition. Its exchange-funding example keeps the price, advance, remaining receipt, cash balance and qualified capability separate.
+
+G11 uses FDP.01, FDP.03 and FDP.04 for party-specific money, funds usable by a cutoff, refunds and later recovery, whole service alternatives and transition funding. Order value and money held in a platform account do not by themselves establish the operator's revenue or spending means; the actual arrangement governs. Its refund example uses stipulated terms and constructed amounts.
+
+<a id="OM.G08:AOM-MONETIZATION-DPF-0.6-SERVICE"></a>
+### Monetization DPF — promised provision, terms and remaining duties
+
+Anna Lubenchenko, *Monetization DPF*, edition 0.6, 20 November 2026. G15 uses the complete selected MON.07–10, MON.15–18, MON.21 and MON.24 methods. Their service contribution connects what is offered and paid for, participating parties, effective terms, changes and remaining obligations, guarantees, scarce capacity and booking-policy consequences. G15 supplies original service examples and keeps customer usefulness, operating feasibility, funding and authority distinct. Neither every booking nor every payment requires the full monetization framework.
+
+G12 applies these methods to the promised repair or maintained service capability, a partner performing work, a proposed versus effective scope or price change, and duties remaining after restoration or agreed exit. The whole exchange comparison includes the actual continuing work and payment consequences rather than the visit alone.
+
+G11 additionally uses the complete MON.14 platform-economics method alongside selected MON.07–10 and MON.15–18 and the bounded allocation contribution of MON.21. It distinguishes commercial and physical units, roles and claims across participants, paid capability and performed work, effective changes, remaining duties and the full joint workload. New-offer admission does not erase obligations already accepted.
+
+<a id="OM.G08:GROMOV-TOLOLAEVA-OBLIGATIONS-2025"></a>
+### Obligations and Contract Law
+
+A. A. Gromov and N. V. Tololaeva, *Obligations and Contract Law: A Course of Lectures* (Russian title: *Обязательственное и договорное право: курс лекций*). Moscow: Statut, 2025, 362 pp. ISBN 978-5-8354-2080-3.
+
+G15 uses selected passages corresponding to PDF pages 93–96, 202, 214, 218, 221–222 and 354. The adapted contribution distinguishes parties, promised performance and availability, replacement or transfer, and duties remaining after a change. The examples use their explicitly supplied terms. No statutory cancellation charge, general refund entitlement or legal classification of a particular service is inferred from the book.
+
+G12 applies these distinctions to provider, performer and payer; maintained availability from a particular repair; an effective change from a proposed estimate; and technical restoration from settlement or discharge of remaining duties. Its cases use stipulated terms, not a legal opinion about a particular service contract.
+
+G11 applies these distinctions to separate third-party performance from an effective transfer of obligation, proposed from effective changes, paid availability from discrete performance, and fulfillment from remaining goods or money duties. A parcel handoff, a notice or a system status has the effect established by the actual arrangement. The profile does not infer jurisdiction-specific rights or a universal requirement for a new signature.
+
+G16 applies these distinctions to separate an owed decision from its execution, third-party performance from transfer of duty, effective changes from proposals, and monetary settlement from recorded closure. The profile does not supply a jurisdiction-specific legal determination.
+
+<a id="OM.G08:PHILLIPS-PRICING-2021"></a>
+### Pricing and Revenue Optimization
+
+Robert L. Phillips, *Pricing and Revenue Optimization*, second edition. Stanford University Press, 2021. ISBN 978-1-5036-1000-2.
+
+G15 uses selected passages corresponding to PDF pages 46–48, 296–297, 308, 316 and 322. The service contribution is a booking as a conditional customer commitment and an overbooking comparison with distinct attendance, refusal, refund and additional compensation states. G15 declares its own constructed payment convention and supplied service terms; it does not import an overbooking percentage, an unqualified historical attendance rate or a universal right to refuse service. The source's pricing models are not appointment-feasibility or authority tests.
+
+G12 adapts the source contribution about the scope and conditions of a customer commitment. A technically justified repair change does not by itself establish a new price agreement; terms for new service offers remain distinct from obligations already accepted.
+
+G11 retains the source's bounded conditional-commitment distinction in future-offer admission and changes to existing promises. It does not introduce an overbooking model, optimize parcel prices, or infer authority to displace an accepted order from a higher prospective contribution.
+
+<a id="OM.G08:FPF-SERVICE-CHOICE-9d38fbf"></a>
+### FPF decision design and marketing — an attainable choice and promised result
+
+Anatoly Levenchuk, FPF Library, source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`, CC BY 4.0. PSDA.7, MKT.4 and MKT.11 contribute to the G15 extension through an attainable next decision and alignment of choice, promise and execution. G15's customer-preparation and booking examples are authored adaptations. These MKT identifiers belong to the FPF publication, separately from Anna Lubenchenko’s Marketing DPF 0.3 above.
+
+[PSDA.7, retained passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/DECISION-DESIGN-PRINCIPLES-FRAMEWORK.md?plain=1#L1773-L1967) · [MKT.4, retained passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/MARKETING-PRINCIPLES-FRAMEWORK.md?plain=1#L803-L1028) · [MKT.11, retained passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/MARKETING-PRINCIPLES-FRAMEWORK.md?plain=1#L1975-L2173).
+
+G12 applies this contribution to a decision the recipient can actually make and the customer contribution and assistance that make the service arrangement usable. This does not replace its technical maintenance methods.
+
+G11 reuses the stated PSDA and MKT contributions for an attainable next decision, meaningful customer participation and alignment of the offered and supplied service. Its examples are constructed network adaptations, not cases reported by these sources.
+
+<a id="OM.G08:FPF-FIN2-9d38fbf"></a>
+### FIN.2 — dates, usable money and single counting
+
+Anatoly Levenchuk, *Corporate Finance Principles Framework*, source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`, CC BY 4.0. FIN.2 supplies the dated cash account, actual availability, and advances and remaining settlement counted once. G15's 80/100/200 service example is constructed and retains separate tests of resources and authority.
+
+[FIN.2, retained passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/CORPORATE-FINANCE-PRINCIPLES-FRAMEWORK.md?plain=1#L469-L645).
+
+G12 applies the same dated-money distinction to pre-dispatch funding and later settlement, preserving the advance as part of the unchanged service price.
+
+G11 reuses FIN.2 for the party and date of usable funds, single counting in settlement, and the difference between a refund due now and later partner recovery. The refund duty and access to money are stipulated inputs, not conclusions of the arithmetic.
+
+<a id="OM.G08:FPF-ECO-SERVICE-9d38fbf"></a>
+### ECO — alternatives and conditional economic consequences
+
+Anatoly Levenchuk, *Economic Reasoning and Coordination Principles Framework*, source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`, CC BY 4.0. ECO.1 and ECO.5 support comparing attainable alternatives and their conditional economic consequences. G15 distinguishes protecting an accepted appointment from holding an uncommitted window, and a monetary estimate from permission or physical feasibility.
+
+[ECO.1, retained passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/ECONOMIC-REASONING-AND-COORDINATION-PRINCIPLES-FRAMEWORK.md?plain=1#L258-L356) · [ECO.5, retained passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/ECONOMIC-REASONING-AND-COORDINATION-PRINCIPLES-FRAMEWORK.md?plain=1#L632-L757).
+
+G12 uses this contribution in whole repair, exchange and fallback comparisons. Partner recovery is a separate conditional claim, and released time changes cash expense only when an actual payment changes.
+
+G11 uses the stated economic-choice contribution and ECO.5 for the participant who chooses an action, participation versus performance incentives, a proxy that can improve without the intended service, and the means to honor a promised consequence. Raising a common fixed fee need not change the relative reward for different actions. A poor result alone does not establish manipulation.
+
+<a id="OM.G08:FPF-OPS-MARKETPLACE-9d38fbf"></a>
+### Operating provision and consequences in fulfillment networks
+
+Anatoly Levenchuk, *Operations Management Principles Framework*, source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`. The complete OPS.10, OPS.12 and OPS.14 methods support qualified provision at the required time, the work and protected conditions of affected participants, and feasible whole alternatives with changed payments, displacement and dated funding. G11 supplies the marketplace applications and constructed cases. The methods do not determine the terms of an actual buyer, seller, carrier or partner agreement.
+
+[OPS.10](https://fpf.tools/OPS.10) · [OPS.12, retained passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4183-L4412) · [OPS.14, retained passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4642-L4862) · [Pinned source edition](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+<a id="OM.G08:FPF-CASE-COMMITMENTS-9d38fbf"></a>
+### Commitments, permissions, communication and case completion
+
+Anatoly Levenchuk, FPF Library, source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`, CC BY 4.0. Methods contributing to G16: [A.2.8](https://fpf.tools/A.2.8), [A.2.8.PER](https://fpf.tools/A.2.8.PER), [A.2.9](https://fpf.tools/A.2.9), [OPS.11.1](https://fpf.tools/OPS.11.1) and [OPS.13](https://fpf.tools/OPS.13).
+
+G16 adapts distinctions among a duty, permission, usable authority, performed work, a communicative act, its institutional effect and the recipient's result. Current standing rules can suffice; no universal extra approval, acknowledgment or contract form is added. OPS supplies receiving acceptance and commitments supported by eligible resources and time. The administrative examples are authored constructions using their supplied terms, not statements about the legal effect of an actual organization's records.
+
+<a id="OM.G08:HUERTA-DE-SOTO-AUSTRIAN-I-2024"></a>
+### Lectures in Austrian Economics — Volume I
+
+Jesús Huerta de Soto, *Lectures in Austrian Economics, Volume I: Human Action, Competition Theory, Entrepreneurship, and Price Theory*. Palgrave Macmillan / Springer Nature Switzerland AG, corrected publication 2024. Print ISBN 978-3-031-63885-5; eBook ISBN 978-3-031-63886-2. [Publisher DOI](https://doi.org/10.1007/978-3-031-63886-2).
+
+G16 uses selected passages: one-based physical PDF pages 27–40, 54–59, 64–70, 84–97, 103–111 and 236–239. These support authored adaptations distinguishing the desired result from its means, available local knowledge from a shared label, alternative uses of scarce resources, and a choice under uncertainty from its later outcome. The book's categorical objections to statistics and Bayesian inference, broader political claims and philosophical claims about empirical verification are not adopted. AOM retains qualified measurement and forecasting.
+
+<a id="OM.G08:HUERTA-DE-SOTO-AUSTRIAN-II-2024"></a>
+### Lectures in Austrian Economics — Volume II
+
+Jesús Huerta de Soto, *Lectures in Austrian Economics, Volume II: Monetary Policy, Capital Theory, Business Cycles and Interventionism*. Palgrave Macmillan / Springer Nature Switzerland AG, 2024. Print ISBN 978-3-031-75098-4; eBook ISBN 978-3-031-75099-1. [Publisher DOI](https://doi.org/10.1007/978-3-031-75099-1).
+
+G16 uses selected passages: one-based physical PDF pages 50–69, 119–126, 155–164 and 170. The administrative adaptation distinguishes custody, permission, entitlement, usable funds, identity or authorized equivalence, and provision through the stages of a service. Banking-law conclusions, invalidity or criminality claims, universal reserve prescriptions and macroeconomic recommendations are not transferred to AOM. The actual governing arrangement determines the effect of a case transaction.
+
+<a id="OM.G08:ILYAKHOV-YASNO-PONYATNO-2021"></a>
+### Ясно, понятно — recipient context and useful communication
+
+Maxim Ilyakhov, *Ясно, понятно. Как доносить мысли и убеждать людей с помощью слов* (*Clear and Understandable*), Alpina Publisher, 2021, expanded electronic edition. G16 uses selected complete textual sections at physical PDF pages 57–61, 117–123 and 450–453 in the supplied 456-page edition. These concern the reader's purpose, useful action and the limits of apparent clarity. Figure-only content was not independently reviewed for this contribution.
+
+The authored case application supplies sufficient context for the actual recipient, preserves conditions and unknowns, and checks whether a message supports a useful receiving action. Clarity does not establish truth, consent, authority or execution. Neither a ban on legitimate notifications nor universal claims about readers' psychology are inferred.
+
+<a id="OM.G08:ILYAKHOV-TEKST-PO-POLOCHKAM-2022"></a>
+### Текст по полочкам — actionable correspondence
+
+Maxim Ilyakhov, *Текст по полочкам. Краткое пособие по деловой переписке*, electronic edition, 2022. G16 uses selected complete textual sections at physical PDF pages 13–16, 42–46 and 128–130 in the supplied 155-page edition. These concern separately actionable requests, context for the reader and a task's result, timing, inputs and receiving use.
+
+The case application retains identity across correspondence, makes independent actions discernible and prepares a practical next step. It does not impose a separate case per message, mandatory acknowledgment, a universal right to decline or authority created by wording. Examples are newly authored.

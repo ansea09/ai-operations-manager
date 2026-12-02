@@ -2,7 +2,7 @@
 id: OM.P03
 kind: pattern
 title: Discriminate the Operating Constraint
-version: 0.2.1
+version: 0.2.2
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -18,7 +18,7 @@ applicability:
   - A required result is delayed, unavailable or restricted and the explanation changes the operating response.
   - A sufficient resource or dependency bound may settle the question without a new experiment.
 source_refs:
-  - id: AOM-OPS-GUIDES-2026-11-26
+  - id: AOM-OPERATING-GUIDES
     description: AOM draws on the operating guides listed in the bibliography. The examples are constructed.
   - id: FPF-OPS9-423f9d3
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L2787-L3006

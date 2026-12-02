@@ -1,6 +1,6 @@
 # Finding and connecting operations methods
 
-Version 0.23.0 · 2 December 2026
+Version 0.25.0 · 2 December 2026
 
 ## Purpose and readers
 
@@ -8,9 +8,15 @@ The library helps a person or assistant move from an operating question to an ap
 
 Operations managers use the subject overview and question routes to select a useful contribution. Readers checking a distinction can open the concept index and the supplying method. MCP clients can discover the same cards, topic values, section addresses and relations. Contributors maintain the authored texts and their explicit metadata; the builder derives the catalogue and search representation from those sources.
 
+## Software decisions within one domain
+
+The homepage and catalogue list two optional readings under Software Operations. [Project Organizations](../corpus/en/overview/software-project-organizations.md) covers a proposed or existing commitment. [Product Organizations](../corpus/en/overview/software-product-organizations.md) covers a product investment and the work of enabling product teams. An integration can call for both a customer delivery and a separate decision to invest for a segment. Ordinary software service questions can use G09 directly. In an MCP edition where a child guide is present, its catalogue entry under the software profile carries the full reading request pinned to that snapshot.
+
+To check selection, give fresh clients the same proposed integration twice, varying only the department name. Their decisions should agree. Change only the evidence of an accepted delivery date and check that the agent protects the commitment and names the recipient of any change request. In a hybrid case also ask for the wider investment decision. For enablement, compare time to first draft with time until engineering can use the document and include the reviewer's workload.
+
 ## One publication, several ways to enter
 
-`AOM.Library` remains the publication. It contains 43 readable units: 17 patterns, nine causal models, twelve guides, three cases and two trade-off accounts. Six separately declared planned units remain unavailable. Existing unit IDs continue to identify the same contributions.
+`AOM.Library` remains the publication. It contains 45 readable units: 17 patterns, nine causal models, fourteen guides, three cases and two trade-off accounts. Six separately declared planned units remain unavailable. Existing unit IDs continue to identify the same contributions.
 
 | Entry | Contribution |
 | --- | --- |
@@ -142,7 +148,7 @@ A successful search using a domain profile topic includes `data.filter_context`,
 
 The entry vocabulary is version 1.2.0 with seven groups and routes to the available domain guides. The new `missing-task-description` and `completion-evidence` groups supply bounded wording choices beside matching empty or nonempty queries. An absent description does not establish unreadiness when an accepted specification supplies the needed context; completed child tasks do not establish acceptance of the parent result. The vocabulary retains those boundaries and source sections. Its version and digest identify the serving resource separately from a corpus snapshot. Neither vocabulary help nor profile context changes the original query automatically.
 
-G05 now explains these search contracts. The release retains the seven tools, complete G05/G09 reading requirements, optional client skill, canonical method conditions, attribution, relations and snapshot/rollback semantics. It adds no model runtime, semantic retrieval, client records or private source material.
+G05 now explains these search contracts. The release retains the seven tools, complete G05/G09 reading requirements, optional client skill, canonical method conditions, attribution, relations and snapshot/rollback semantics.
 
 Acceptance for 0.11.0 is planned to check the following before a verification result is recorded:
 
@@ -214,3 +220,17 @@ This design follows the distinction between publication assembly and semantic re
 These grounds do not require another Suite, embeddings or duplicate publications. The implementation uses the distinctions needed by this operations library while retaining its own model, pattern, guide, case and trade-off forms.
 
 © 2026 Anna Lubenchenko. [CC BY 4.0](../LICENSES/CC-BY-4.0.txt).
+
+## Scheduled and walk-in service profile
+
+G15 adds the `scheduled-walk-in-service` profile topic for decisions requiring customer and provider participation in a usable time window. It distinguishes the service case, booking, arrival, readiness, operation and promised result. Its entry routes lead to P04/P05/P06/P07/P12/P02 and the shared-capacity account, preserving existing method IDs and the other profiles. G04, G05, the reader, bootstrap guidance and search recovery point to the same canonical guide.
+
+This topic locates G15; it does not claim that every applicable method has that tag. Profile-filter context offers the complete guide and an explicit query retry without the topic. The entry dictionary adds bounded English and Russian appointment/walk-in wording; suggestions never rewrite or execute the query. Generic service wording and asset-restoration questions retain their other routes.
+
+Acceptance checks cover inclusion in the explicit selection, full exact reading, source and relation resolution, direct and recovered discovery, profile-filter recovery with preserved query parameters, missing-profile behavior and rendered guide links. Source review and constructed decision pairs separately check feasible and conflicting walk-ins, joint calendars, released versus merely unattended bookings, diagnostic readiness, downstream delivery and preservation of customer waiting. These checks establish the stated candidate behavior; they are not a report of a production deployment or field outcomes.
+
+## Case and transaction profile
+
+G16 adds the `case-transaction` locator for administrative requests, access, expense claims, claim dispositions and account corrections. Its receiving result connects sufficient evidence, an authorized decision, executed effects and a usable outcome. It does not select every work item called a case or every technical database transaction. A case-review conversation remains a general usage scenario.
+
+G04, G05, startup instructions, the catalogue, profile reader and connection page lead to the same canonical guide. Bounded English and Russian entry phrases can offer G16 beside literal search results or after an empty result; they do not change the query or decide the method. The profile filter offers a pinned complete guide and a retry without that filter so shared methods remain reachable. An unavailable G16 produces no fabricated reading address. Source attribution and detailed relations remain available on demand.

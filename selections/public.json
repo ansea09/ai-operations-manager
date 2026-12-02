@@ -3,7 +3,7 @@
   "license_files": [
     {
       "path": "LICENSE",
-      "sha256": "2d5efa323ec1fda1d230ef1b184092f7906c69b10adce8419a6bf4428b97883b"
+      "sha256": "759c81e09ec0baf4e8e3c5a2ccc4e67c1bf51175d16e3d656dd37686017e699e"
     },
     {
       "path": "LICENSES/CC-BY-4.0.txt",
@@ -19,7 +19,7 @@
     },
     {
       "path": "LICENSING.md",
-      "sha256": "62dc64cfda265b11480f15c81006c083bb41f348cf8e6fe54cf34d82d0e1ee65"
+      "sha256": "a0ad0c7cab1b5a4abcce045a557faba75e4b7a71a5e7c793e26cbcdb2b898b7b"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "a157ea2b583fa0ac52f7a39cc0c27b41d5c0f30ac9d654c39be5f2db91437f4b"
+      "sha256": "2177c9a35cb051b70f49b4bda99e2c4382bbf34a2c5e7a942bea2c3d70a021a2"
     }
   ],
   "publications": [
@@ -35,14 +35,14 @@
       "id": "AOM.Library",
       "language": "en",
       "title": "AI Operations Manager",
-      "version": "0.24.0"
+      "version": "0.25.0"
     }
   ],
   "scope": "authored_public_library_v1",
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.24.0-combined-rc2"
+      "revision": "aom-0.25.0-operating-profiles"
     }
   ],
   "unavailable_entries": [
@@ -85,7 +85,7 @@
   ],
   "units": [
     {
-      "expected_body_sha256": "3df76747bf57c010328173413ed25cc25aaec592df026bb0a643954cb3948024",
+      "expected_body_sha256": "34ea0ed816983004a627d176adce3e2b968886eddf2f191c07cd24a222e6842d",
       "metadata": {
         "applicability": "Verification, unattended build work and acceptance share consequential dependencies and resource windows.\nA schedule question can be answered under supplied deterministic assumptions without claiming a delivery probability.",
         "author": "Anna Lubenchenko",
@@ -120,7 +120,7 @@
           }
         ],
         "source_refs": [
-          "source:AOM-OPS-GUIDES-2026-11-26"
+          "source:AOM-OPERATING-GUIDES"
         ],
         "title": "Release Recovery with Shared QA",
         "topics": [
@@ -128,7 +128,7 @@
           "commitments-forecasting",
           "handoffs-acceptance"
         ],
-        "unit_version": "0.1.4",
+        "unit_version": "0.1.5",
         "validation_refs": []
       },
       "path": "corpus/en/cases/OM.C01-release-recovery-with-shared-qa.md"
@@ -183,14 +183,14 @@
       "path": "corpus/en/cases/OM.C02-reconstructing-a-flow-from-events.md"
     },
     {
-      "expected_body_sha256": "caa09b53d55351e68e0b8ca4b80570423a46d2690da937eba223bfb53920bf99",
+      "expected_body_sha256": "b939f17e317075e24c8dec883991c8ebe3c7e18cef3c8b0997c1f993b1b77352",
       "metadata": {
-        "applicability": "New delivery creates continuing demand on the same specialist needed by accepted future build work.\nA proposed handoff or additional contributor changes both transition and continuing resource requirements.",
+        "applicability": "New delivery creates continuing demand on the same specialist needed by accepted future build work.\nA proposed handoff or additional contributor changes both transition and continuing resource requirements.\nA customer group needs onboarding and continuing service across periods, with a payment due before or after the customer's advance.",
         "author": "Anna Lubenchenko",
         "distribution": "public",
         "editorial_status": "published",
         "id": "OM.C03",
-        "intended_use": "Follow a post-launch service obligation through future workload, a capacity bound, a qualified handoff and checked alternative schedules.",
+        "intended_use": "Compare the future workload of a launch or a new customer group with qualified capacity, existing commitments and funds available on the required dates.",
         "kind": "case",
         "language": "en",
         "license": "CC-BY-4.0",
@@ -219,6 +219,7 @@
         ],
         "source_refs": [
           "source:AOM-SEVEN-BOOKS-2026-11-26",
+          "https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/MANAGEMENT-ACCOUNTING-PRINCIPLES-FRAMEWORK.md?plain=1#L1343-L1518",
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6056-L6292"
         ],
         "title": "Portfolio Build, Run and Protected Capacity",
@@ -227,13 +228,13 @@
           "practice-capability",
           "flow-capacity"
         ],
-        "unit_version": "0.1.4",
+        "unit_version": "0.1.5",
         "validation_refs": []
       },
       "path": "corpus/en/cases/OM.C03-portfolio-starts-and-operating-load.md"
     },
     {
-      "expected_body_sha256": "fbdb110b2e92bdba4cc4eda969a01d918b62c211b0d0805c9ec62f4da9dc0750",
+      "expected_body_sha256": "b70750c28568c255a6227608b4a595e126357fce2b05a88821287b3b43bbea52",
       "metadata": {
         "applicability": "A team names its tasks or documents but the result available to a recipient remains unclear.\nSeveral creation, delivery and use routes are being treated as one flow.",
         "author": "Anna Lubenchenko",
@@ -266,22 +267,21 @@
           }
         ],
         "source_refs": [
-          "source:AOM-OPS-GUIDES-2026-11-26",
-          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180",
-          "source:AOM-R1R4-2026-11-26"
+          "source:AOM-OPERATING-GUIDES",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180"
         ],
         "title": "From Team Work to Recipient Use",
         "topics": [
           "work-requests",
           "handoffs-acceptance"
         ],
-        "unit_version": "0.2.6",
+        "unit_version": "0.2.7",
         "validation_refs": []
       },
       "path": "corpus/en/overview/from-team-work-to-recipient-use.md"
     },
     {
-      "expected_body_sha256": "e96938595f8dcc1852f68bfcbae74d96997ccda194d31742fb7bd212955c021f",
+      "expected_body_sha256": "1a5c557286b201aee33054c944bf217e0c70ab040dd17f7da92408f007eca83f",
       "metadata": {
         "applicability": "A mixed intake needs a usable classification.\nSomeone needs to coordinate a shared result, identify a useful next part or interpret a change in completion counts.\nNew tracker fields are proposed without a defined receiving decision.",
         "author": "Anna Lubenchenko",
@@ -306,8 +306,7 @@
           }
         ],
         "source_refs": [
-          "source:AOM-OPS-GUIDES-2026-11-26",
-          "source:AOM-R1R4-2026-11-26",
+          "source:AOM-OPERATING-GUIDES",
           "source:FPF-OPS-WORK-UNITS-9d38fbf",
           "source:ATLASSIAN-JIRA-VERSIONS-2026-11-30",
           "source:AOM-WORK-ITEM-BOUNDARIES-2026-12-01"
@@ -317,7 +316,7 @@
           "work-requests",
           "flow-capacity"
         ],
-        "unit_version": "0.3.1",
+        "unit_version": "0.3.2",
         "validation_refs": []
       },
       "path": "corpus/en/concepts/classify-work-for-a-decision.md"
@@ -383,7 +382,7 @@
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
     },
     {
-      "expected_body_sha256": "cf40b4459baed70f23c81d3e2f78bcd53a09f4022888fba7a9000af643370032",
+      "expected_body_sha256": "21db73cb1f4d04ff51c619dc232e1150da2dfba9d3165a5351795f01d4e75ac7",
       "metadata": {
         "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.\nSomeone needs to describe a problem before choosing a remedy or deciding what to investigate.\nA reader describes a delivery delay, displaced commitment or repeat contact and needs to distinguish possible explanations.\nA reader needs English software search entry points for a work request, build failure or QA handoff.",
         "author": "Anna Lubenchenko",
@@ -425,13 +424,13 @@
           "practice-capability",
           "service-portfolio"
         ],
-        "unit_version": "0.10.1",
+        "unit_version": "0.11.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
     },
     {
-      "expected_body_sha256": "ce3c16476acb1ff6fe21f5280a9410d2bd4f58030a09132483717e03d91ab99c",
+      "expected_body_sha256": "c874022f697313e155dfcc511ea0409504a07ff1e50b97c677609043e109b99d",
       "metadata": {
         "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
         "author": "Anna Lubenchenko",
@@ -444,6 +443,11 @@
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
         "relations": [
+          {
+            "note": "Routes administrative cases through evidence, authority, execution, communication and the recipient's usable result.",
+            "relation_type": "explains",
+            "target": "OM.G16"
+          },
           {
             "note": "Points a plant planning or production decision to its manufacturing profile.",
             "relation_type": "explains",
@@ -458,6 +462,11 @@
             "note": "Routes physical-asset maintenance, service visits and restoration decisions to the maintenance and field service profile.",
             "relation_type": "explains",
             "target": "OM.G12"
+          },
+          {
+            "note": "Routes appointments, walk-ins and time-bound customer participation to coordinated participants and resources, usable windows and service promises.",
+            "relation_type": "explains",
+            "target": "OM.G15"
           },
           {
             "note": "Explains how to retrieve and use conditional navigation guidance while preserving the original operating question.",
@@ -478,7 +487,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.15.1",
+        "unit_version": "0.18.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/using-ai-operations-manager.md"
@@ -574,7 +583,7 @@
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "a157ea2b583fa0ac52f7a39cc0c27b41d5c0f30ac9d654c39be5f2db91437f4b",
+      "expected_body_sha256": "2177c9a35cb051b70f49b4bda99e2c4382bbf34a2c5e7a942bea2c3d70a021a2",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -599,31 +608,41 @@
           }
         ],
         "source_refs": [
-          "https://github.com/ansea09/ai-operations-manager/tree/4bc12265587cc9211f33f42cc89224844e6a7102/corpus"
+          "https://operationsmanagement.tools/catalogue"
         ],
         "title": "Public Sources and Attribution",
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.11.0",
+        "unit_version": "0.15.0",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"
     },
     {
-      "expected_body_sha256": "d0aee60d4aea025a860524b9306a4d2c53d86faa997affac9e882dfa253d50d6",
+      "expected_body_sha256": "c7dfc837241a99a81f5197929c483f7b4e967f557d71ddbb27841b0fa14c3408",
       "metadata": {
         "applicability": "A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.\nThe case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.",
         "author": "Anna Lubenchenko",
         "distribution": "public",
         "editorial_status": "published",
         "id": "OM.G09",
-        "intended_use": "Help IT project, delivery and operations managers choose the next decision about a software change, its release or the service that must keep running.",
+        "intended_use": "Help people delivering software, managing products or enabling product teams choose a method for a commitment, an investment, a change in practice or continuing service.",
         "kind": "guide",
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
         "relations": [
+          {
+            "note": "Routes an existing or proposed delivery commitment to its scope, date, acceptance and authorized decision.",
+            "relation_type": "explains",
+            "target": "OM.G13"
+          },
+          {
+            "note": "Routes a product investment or a change to product-team practice to its recipient, evidence and continuation decision.",
+            "relation_type": "explains",
+            "target": "OM.G14"
+          },
           {
             "note": "Selects a grouping or separately coordinated scope and checks the consequences of a changed boundary.",
             "relation_type": "explains",
@@ -661,6 +680,7 @@
           }
         ],
         "source_refs": [
+          "source:software-decision-subprofiles",
           "source:SOURCE-SOFTWARE-OPERATIONS-PROFILE",
           "source:AOM-WORK-ITEM-BOUNDARIES-2026-12-01",
           "source:TENDON-TAMEFLOW-2022",
@@ -671,13 +691,13 @@
           "software-operations",
           "library-use"
         ],
-        "unit_version": "0.5.1",
+        "unit_version": "0.6.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-operations.md"
     },
     {
-      "expected_body_sha256": "e81ee2356cb6fe54e886428bc9290349a1820a2ea1c666354f550fa831fe3da8",
+      "expected_body_sha256": "7271391b11b8d117763b8bc448626475238042d825238764998181712aa1c819",
       "metadata": {
         "applicability": "A production planner, supervisor or sales coordinator needs to release an order, recover lost good output or confirm a delivery.\nProduct families share components, qualified labour, equipment, transport or downstream acceptance windows.",
         "author": "Anna Lubenchenko",
@@ -732,13 +752,13 @@
         "topics": [
           "manufacturing-operations"
         ],
-        "unit_version": "0.1.3",
+        "unit_version": "0.1.4",
         "validation_refs": []
       },
       "path": "corpus/en/overview/manufacturing-operations.md"
     },
     {
-      "expected_body_sha256": "11b4706d91299c13340dbde1939e74ad90d0cf3b1153ee5a76884eea4ded4212",
+      "expected_body_sha256": "5b479bdb3b3f0f3dd061a7a11379755975c4ee080c338a88c534a7dd4981b907",
       "metadata": {
         "applicability": "A marketplace, fulfillment provider or parcel network operates logistics as a service to sellers, buyers or merchants.\nA decision spans seller supply, inventory placement, warehouses, distribution or sortation centers, transport, pickup points, home delivery or reverse logistics.",
         "author": "Anna Lubenchenko",
@@ -751,6 +771,21 @@
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
         "relations": [
+          {
+            "note": "Compare complete fulfillment and recovery arrangements, including customer effort, partner terms, payment dates and displaced promises.",
+            "relation_type": "explains",
+            "target": "OM.P09"
+          },
+          {
+            "note": "Distinguish execution, changed conditions and a deficient operating rule before choosing a correction or a useful trial.",
+            "relation_type": "explains",
+            "target": "OM.P10"
+          },
+          {
+            "note": "Recover return handling, customer assistance and recovery work when parcel counts conceal demand on shared people and windows.",
+            "relation_type": "explains",
+            "target": "OM.P11"
+          },
           {
             "note": "Locate the limiting handoff by comparing due parcels with ready work and the next node's actual intake.",
             "relation_type": "explains",
@@ -782,19 +817,29 @@
           "source:factory-physics-2008",
           "source:Marketplace-Operator-Documentation",
           "source:Operations-Science-Applied-2026",
-          "source:TENDON-TAMEFLOW-2022"
+          "source:TENDON-TAMEFLOW-2022",
+          "source:AOM-DECISION-DPF-0.6-SERVICE",
+          "source:AOM-MARKETING-DPF-0.3-SERVICE",
+          "source:AOM-FINANCE-DPF-0.3-SERVICE",
+          "source:AOM-MONETIZATION-DPF-0.6-SERVICE",
+          "source:GROMOV-TOLOLAEVA-OBLIGATIONS-2025",
+          "source:PHILLIPS-PRICING-2021",
+          "source:FPF-SERVICE-CHOICE-9d38fbf",
+          "source:FPF-FIN2-9d38fbf",
+          "source:FPF-ECO-SERVICE-9d38fbf",
+          "source:FPF-OPS-MARKETPLACE-9d38fbf"
         ],
         "title": "Marketplace Fulfillment and Pickup Networks",
         "topics": [
           "marketplace-fulfillment"
         ],
-        "unit_version": "0.2.1",
+        "unit_version": "0.3.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/marketplace-fulfillment.md"
     },
     {
-      "expected_body_sha256": "59efa5860559001c88915c84ca99f281c52d145a482193f21d9fb12b5d80a199",
+      "expected_body_sha256": "e6a270cdd7a2554442a713bfc95a039c39820c18646e8aae1bf8b8d47a484efc",
       "metadata": {
         "applicability": "A maintenance planner, service coordinator or asset operator must maintain or restore a physical asset in its actual operating context.\nPlanned and corrective work share technicians, spares, tools, site access, travel or permissible intervention windows, in the field or a service depot.",
         "author": "Anna Lubenchenko",
@@ -807,6 +852,16 @@
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
         "relations": [
+          {
+            "note": "Compare complete service and fallback arrangements with recipient effort, actual changes in expense, funding dates and remaining obligations.",
+            "relation_type": "explains",
+            "target": "OM.P09"
+          },
+          {
+            "note": "Change an operating or replenishment rule when the identified discrepancy warrants it, preserving current service and the transition needed to apply the new rule.",
+            "relation_type": "explains",
+            "target": "OM.P10"
+          },
           {
             "note": "Establish readiness for the next diagnostic, repair or verification operation without requiring its future result in advance.",
             "relation_type": "explains",
@@ -863,16 +918,304 @@
           "source:FPF-OPS-MAINTENANCE-9d38fbf",
           "source:factory-physics-2008",
           "source:TENDON-TAMEFLOW-2022",
-          "source:ZABELLE-BUILT-TO-FAIL-2024"
+          "source:ZABELLE-BUILT-TO-FAIL-2024",
+          "source:Operations-Science-Applied-2026",
+          "source:AOM-DECISION-DPF-0.6-SERVICE",
+          "source:AOM-MARKETING-DPF-0.3-SERVICE",
+          "source:AOM-FINANCE-DPF-0.3-SERVICE",
+          "source:AOM-MONETIZATION-DPF-0.6-SERVICE",
+          "source:GROMOV-TOLOLAEVA-OBLIGATIONS-2025",
+          "source:PHILLIPS-PRICING-2021",
+          "source:FPF-SERVICE-CHOICE-9d38fbf",
+          "source:FPF-FIN2-9d38fbf",
+          "source:FPF-ECO-SERVICE-9d38fbf"
         ],
         "title": "Maintenance and Field Service Operations",
         "topics": [
           "maintenance-field-service"
         ],
-        "unit_version": "0.2.0",
+        "unit_version": "0.3.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/maintenance-field-service-operations.md"
+    },
+    {
+      "expected_body_sha256": "4a48b2ed2db0cd861ee2ca12b1491287acb94b0013e69b18b4bb9212e8f4b8cd",
+      "metadata": {
+        "applicability": "A customer, sponsor or receiving service needs a defined software result under proposed or agreed conditions.\nSeveral commitments compete for the same qualified person, supplier or acceptance window.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "published",
+        "id": "OM.G13",
+        "intended_use": "Prepare a supportable delivery promise, protect an existing obligation or put a specific change to the person who can agree it.",
+        "kind": "guide",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Turn a forecast under stated conditions into an input for the person who can make or revise a promise.",
+            "relation_type": "explains",
+            "target": "OM.P06"
+          },
+          {
+            "note": "Identify which commitment an expedited use of shared capacity would displace.",
+            "relation_type": "explains",
+            "target": "OM.P07"
+          },
+          {
+            "note": "Compare keeping the present arrangement with buying or reserving an eligible delivery window.",
+            "relation_type": "explains",
+            "target": "OM.P09"
+          },
+          {
+            "note": "Reconcile several delivery claims with continuing service on the same calendar.",
+            "relation_type": "explains",
+            "target": "OM.P19"
+          }
+        ],
+        "source_refs": [
+          "source:SOURCE-SOFTWARE-OPERATIONS-PROFILE",
+          "source:software-decision-subprofiles"
+        ],
+        "title": "Project Organizations: Project & Program Delivery",
+        "topics": [
+          "commitments-forecasting",
+          "service-portfolio"
+        ],
+        "unit_version": "0.1.0",
+        "validation_refs": []
+      },
+      "path": "corpus/en/overview/software-project-organizations.md"
+    },
+    {
+      "expected_body_sha256": "a34a0bc6702a724eaebb64c5c1f77de4e8a0b87f6964ea28d66c96ca2f3c877d",
+      "metadata": {
+        "applicability": "A product decision concerns adoption, customer terms or continuing service across a product's life.\nProduct teams use internal tools, coaching or common practices, and someone must decide whether to support, change or extend them.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "published",
+        "id": "OM.G14",
+        "intended_use": "Decide whether to invest in a product change for a customer group or change how product teams do their work, then identify the evidence and provision needed to continue.",
+        "kind": "guide",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Set a baseline and compare feasible changes before extending a pilot to another group.",
+            "relation_type": "explains",
+            "target": "OM.P10"
+          },
+          {
+            "note": "Trace an internal tool or work product into the next recipient's actual decision.",
+            "relation_type": "explains",
+            "target": "OM.P16"
+          },
+          {
+            "note": "Distinguish supported practice, independent use on new work and retained capability.",
+            "relation_type": "explains",
+            "target": "OM.P17"
+          },
+          {
+            "note": "Reconcile new customer cohorts and ongoing service with the same scarce people and budget.",
+            "relation_type": "explains",
+            "target": "OM.P19"
+          }
+        ],
+        "source_refs": [
+          "source:SOURCE-SOFTWARE-OPERATIONS-PROFILE",
+          "source:software-decision-subprofiles"
+        ],
+        "title": "Product Organizations: Product Management & Product Operations",
+        "topics": [
+          "practice-capability",
+          "service-portfolio"
+        ],
+        "unit_version": "0.1.0",
+        "validation_refs": []
+      },
+      "path": "corpus/en/overview/software-product-organizations.md"
+    },
+    {
+      "expected_body_sha256": "a0c51b2d5592b8505c8375ea6a9e046495fc56e43a11039e4a152aecd1fa5cf0",
+      "metadata": {
+        "applicability": "A service coordinator combines appointments, walk-ins, late arrivals, cancellations or repeat visits with time-bound customer participation.\nBooking capacity, actual attendance, service readiness and delivery of the promised result require different operating decisions.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "published",
+        "id": "OM.G15",
+        "intended_use": "Decide what appointment or walk-in service can proceed or be promised when customers, qualified staff and other resources must meet in a usable window, while preserving existing obligations and the time to the promised result.",
+        "kind": "guide",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Compare feasible service and fallback choices with customer burden, displaced commitments, changed payments and funding dates.",
+            "relation_type": "explains",
+            "target": "OM.P09"
+          },
+          {
+            "note": "Investigate a consequential assumption in a proposed booking or offer change only when the obtainable result warrants the work, preserving current service terms.",
+            "relation_type": "explains",
+            "target": "OM.P10"
+          },
+          {
+            "note": "Prepare and admit the next useful service operation, including a diagnostic visit whose eventual remedy is unknown.",
+            "relation_type": "explains",
+            "target": "OM.P04"
+          },
+          {
+            "note": "Fit customer participation, qualified staff, space, equipment and turnover into usable windows while protecting existing commitments.",
+            "relation_type": "explains",
+            "target": "OM.P05"
+          },
+          {
+            "note": "Distinguish a booking, a conditional outlook and an agreed start or result promise, including changes after a missed window.",
+            "relation_type": "explains",
+            "target": "OM.P06"
+          },
+          {
+            "note": "Apply the actual priority rule to an urgent arrival and account for displaced appointments and recovery.",
+            "relation_type": "explains",
+            "target": "OM.P07"
+          },
+          {
+            "note": "Carry the case and remaining responsibility from reception through the service and any later result delivery.",
+            "relation_type": "explains",
+            "target": "OM.P12"
+          },
+          {
+            "note": "Preserve request, booking, arrival, readiness, start and result events, including unfinished waits and cancellations.",
+            "relation_type": "explains",
+            "target": "OM.P02"
+          },
+          {
+            "note": "Explain how shared service capacity and future arrivals can create waiting even while the current station is free.",
+            "relation_type": "uses_model",
+            "target": "OM.M03"
+          },
+          {
+            "note": "Recover the consequential service route and joint-resource arrangement when the booking calendar omits them.",
+            "relation_type": "explains",
+            "target": "OM.P15"
+          }
+        ],
+        "source_refs": [
+          "source:HOPP-LOVEJOY-HOSPITAL-2013",
+          "source:Operations-Science-Applied-2026",
+          "source:ZABELLE-BUILT-TO-FAIL-2024",
+          "source:TENDON-TAMEFLOW-2022",
+          "source:TENDON-MUELLER-HYPER-PRODUCTIVE-2015",
+          "source:TAMEFLOW-PATTERNS-2016-02-18",
+          "source:FPF-OPS-SCHEDULED-SERVICE-9d38fbf",
+          "source:AOM-DECISION-DPF-0.6-SERVICE",
+          "source:AOM-MARKETING-DPF-0.3-SERVICE",
+          "source:FPF-SERVICE-CHOICE-9d38fbf",
+          "source:AOM-FINANCE-DPF-0.3-SERVICE",
+          "source:FPF-FIN2-9d38fbf",
+          "source:GROMOV-TOLOLAEVA-OBLIGATIONS-2025",
+          "source:PHILLIPS-PRICING-2021",
+          "source:AOM-MONETIZATION-DPF-0.6-SERVICE",
+          "source:FPF-ECO-SERVICE-9d38fbf"
+        ],
+        "title": "Scheduled and Walk-in Service Operations",
+        "topics": [
+          "scheduled-walk-in-service"
+        ],
+        "unit_version": "0.2.0",
+        "validation_refs": []
+      },
+      "path": "corpus/en/overview/scheduled-walk-in-service-operations.md"
+    },
+    {
+      "expected_body_sha256": "6c1599c9ed8ea07e8f5566a156b918ac88bf767b6ae09feabc70014e552c52be",
+      "metadata": {
+        "applicability": "Access requests, expense reimbursements, customer-record corrections, claims or similar cases require decisions and changes to administrative or account state.\nA queue or closed ticket leaves unclear what was decided, what actually changed, what the recipient can use or who must continue the work.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "published",
+        "id": "OM.G16",
+        "intended_use": "Follow an administrative case from the recipient's request through sufficient evidence, an authorized decision, executed effects and a usable result, while managing returns, shared capacity, communication and outstanding obligations.",
+        "kind": "guide",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Establish the change or decision the requester needs, its recipient, constraints and evidence of a usable result.",
+            "relation_type": "explains",
+            "target": "OM.P13"
+          },
+          {
+            "note": "Choose the next useful operation and prepare its inputs, performer, work product and receiving use.",
+            "relation_type": "explains",
+            "target": "OM.P14"
+          },
+          {
+            "note": "Separate recorded status, evidence, authorized decision, executed effect and remaining unknowns.",
+            "relation_type": "explains",
+            "target": "OM.P02"
+          },
+          {
+            "note": "Prepare and admit the next useful case operation without hiding received demand or requiring all final inputs before investigation.",
+            "relation_type": "explains",
+            "target": "OM.P04"
+          },
+          {
+            "note": "Fit clarification, review, execution and communication into eligible resource windows and preserve existing commitments.",
+            "relation_type": "explains",
+            "target": "OM.P05"
+          },
+          {
+            "note": "Reconcile the promised decision or completed transaction with actual terms, remaining work and feasible timing.",
+            "relation_type": "explains",
+            "target": "OM.P06"
+          },
+          {
+            "note": "Compare authorized, feasible continuations with recipient effort, displaced work and dated financial consequences.",
+            "relation_type": "explains",
+            "target": "OM.P09"
+          },
+          {
+            "note": "Recover work done through correspondence, exception handling, reconciliation and support outside the visible queue.",
+            "relation_type": "explains",
+            "target": "OM.P11"
+          },
+          {
+            "note": "Make the receiving operation and any remaining responsibility visible across internal and external handoffs.",
+            "relation_type": "explains",
+            "target": "OM.P12"
+          },
+          {
+            "note": "Follow the result into the recipient's actual use where closure evidence leaves that question open.",
+            "relation_type": "explains",
+            "target": "OM.P16"
+          },
+          {
+            "note": "Interpret aging, returns and closure signals using their event populations and an actionable response window.",
+            "relation_type": "explains",
+            "target": "OM.P18"
+          }
+        ],
+        "source_refs": [
+          "source:Operations-Science-Applied-2026",
+          "source:FPF-CASE-COMMITMENTS-9d38fbf",
+          "source:GROMOV-TOLOLAEVA-OBLIGATIONS-2025",
+          "source:HUERTA-DE-SOTO-AUSTRIAN-I-2024",
+          "source:HUERTA-DE-SOTO-AUSTRIAN-II-2024",
+          "source:ILYAKHOV-YASNO-PONYATNO-2021",
+          "source:ILYAKHOV-TEKST-PO-POLOCHKAM-2022"
+        ],
+        "title": "Case and Transaction Operations",
+        "topics": [
+          "case-transaction"
+        ],
+        "unit_version": "0.1.0",
+        "validation_refs": []
+      },
+      "path": "corpus/en/overview/case-transaction-operations.md"
     },
     {
       "expected_body_sha256": "d55d2c9d956796eab6bfd43022ba27d4161a6cb2c1fee8ff676f608a739bc9ea",
@@ -920,7 +1263,7 @@
       "path": "corpus/en/models/OM.M02-readiness-variability-and-queueing.md"
     },
     {
-      "expected_body_sha256": "a4b0aae139fb47b219f7ada16d5951f5a40e56c39622066a48e0b9275d1390e1",
+      "expected_body_sha256": "d34bc0b78f7ac5bee8431e0d5329ea463603a3b3b55307230ee0e66655d8ffb9",
       "metadata": {
         "applicability": "A plan treats several functions, stations or projects as independently resourced although they use the same people, equipment or windows.\nVisible queues or elapsed status durations are being used to infer resource use, future availability or a capacity deficit.",
         "author": "Anna Lubenchenko",
@@ -960,7 +1303,7 @@
           "flow-capacity",
           "service-portfolio"
         ],
-        "unit_version": "0.1.5",
+        "unit_version": "0.1.6",
         "validation_refs": []
       },
       "path": "corpus/en/models/OM.M03-shared-capacity-active-work-and-waiting.md"
@@ -1061,7 +1404,7 @@
       "path": "corpus/en/models/OM.M06-expedites-displacement-and-commitment-churn.md"
     },
     {
-      "expected_body_sha256": "3b81b6e6225f43031ffa3d4b6151254d82b3c79908c7c1c33a12eee56f593747",
+      "expected_body_sha256": "e51cfaba65a18567c0b0e3ced8b47e0f1273111d8d45393da660acfcc4884322",
       "metadata": {
         "applicability": "A procedure, test method, reusable tool or other enabling work product is transformed or adapted by its recipients.\nThe provider cannot explain whether the delivered version remains usable under the receiving conditions.",
         "author": "Anna Lubenchenko",
@@ -1088,21 +1431,20 @@
         "source_refs": [
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180",
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6293-L6593",
-          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/FPF-Spec.md?plain=1#L12266-L12452",
-          "source:AOM-R1R4-2026-11-26"
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/FPF-Spec.md?plain=1#L12266-L12452"
         ],
         "title": "Method-to-Use Drift",
         "topics": [
           "practice-capability",
           "handoffs-acceptance"
         ],
-        "unit_version": "0.1.5",
+        "unit_version": "0.1.6",
         "validation_refs": []
       },
       "path": "corpus/en/models/OM.M09-method-to-use-drift.md"
     },
     {
-      "expected_body_sha256": "8fd1e4aeacbce57f9a8470504cc1225b128995085abf0129beabebec707a3f3b",
+      "expected_body_sha256": "c1c5b802231a5974d7215989e817c848d58acfcee1190ee270a0948a5ac5a93f",
       "metadata": {
         "applicability": "A release or integrated result changes while its components are being assembled or checked.\nRepeated work may reflect changed evidence scope, defects, unstable inputs or resource waiting.",
         "author": "Anna Lubenchenko",
@@ -1127,21 +1469,20 @@
           }
         ],
         "source_refs": [
-          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180",
-          "source:AOM-R1R4-2026-11-26"
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180"
         ],
         "title": "Configuration Churn and Revalidation Loops",
         "topics": [
           "practice-capability",
           "flow-capacity"
         ],
-        "unit_version": "0.1.5",
+        "unit_version": "0.1.6",
         "validation_refs": []
       },
       "path": "corpus/en/models/OM.M10-configuration-churn-and-revalidation-loops.md"
     },
     {
-      "expected_body_sha256": "72e48d085ee57e45f1468ddfbb8cb0867706faeb374adf706a12c3d24a61a9bf",
+      "expected_body_sha256": "84b62673a484c2b47133d26930aa345764c961a7fb2511af5dfbd32dd99d946b",
       "metadata": {
         "applicability": "Current service depends on a small set of qualified people or a required pairing.\nRefactoring, learning, tooling or practice support also requires those people and is repeatedly deferred.",
         "author": "Anna Lubenchenko",
@@ -1174,10 +1515,9 @@
           "source:AOM-SEVEN-BOOKS-2026-11-26",
           "source:CIO-TAMEFLOW-2014",
           "source:TENDON-TAMEFLOW-2022",
-          "source:AOM-OPS-GUIDES-2026-11-26",
+          "source:AOM-OPERATING-GUIDES",
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180",
-          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6293-L6593",
-          "source:AOM-R1R4-2026-11-26"
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6293-L6593"
         ],
         "title": "Scarce Expertise and Deferred Capability Work",
         "topics": [
@@ -1185,13 +1525,13 @@
           "service-portfolio",
           "flow-capacity"
         ],
-        "unit_version": "0.3.7",
+        "unit_version": "0.3.8",
         "validation_refs": []
       },
       "path": "corpus/en/models/OM.M11-scarce-expertise-and-deferred-capability-work.md"
     },
     {
-      "expected_body_sha256": "6ddc9dce8ead3e0d8c5fdff8cd19292fbcb6896e2e67466a7974f3a46871853b",
+      "expected_body_sha256": "4507ac5075c8ee3d294204822f10a784a0d6b165494ca0681ef6f30b528c1dec",
       "metadata": {
         "applicability": "Each unfavorable observation triggers a change to priorities, assignments, quotas or settings without a suitable basis for distinguishing ordinary variation from change.\nA recurring process needs a response to observed variation while product, service and protective requirements remain applicable.",
         "author": "Anna Lubenchenko",
@@ -1219,20 +1559,20 @@
           "source:NEAVE-2014-CH4",
           "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm",
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5814-L6055",
-          "source:AOM-OPS-GUIDES-2026-11-26"
+          "source:AOM-OPERATING-GUIDES"
         ],
         "title": "Reactive Adjustment Can Amplify Process Variation",
         "topics": [
           "service-portfolio",
           "flow-capacity"
         ],
-        "unit_version": "0.1.5",
+        "unit_version": "0.1.6",
         "validation_refs": []
       },
       "path": "corpus/en/models/OM.M12-tampering-amplifies-process-variation.md"
     },
     {
-      "expected_body_sha256": "4cb9ea06b6e672129b64f2db31f763594a712bbf8b01443b8528d9299d926132",
+      "expected_body_sha256": "411a4bc0c060441099a0640c28cb90f38858ab36a643a5aabe897e4ec34a366d",
       "metadata": {
         "applicability": "The same number is used to express an expectation, set a performance demand and authorize resources, with potentially conflicting consequences.\nA metric improves while the recipient's result, case selection, resource use or reporting behavior changes in a way the aggregate does not explain.",
         "author": "Anna Lubenchenko",
@@ -1261,14 +1601,14 @@
           "source:HOPE-FRASER-2003-CH1",
           "source:BOGSNES-2016-CH4",
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5814-L6055",
-          "source:AOM-OPS-GUIDES-2026-11-26"
+          "source:AOM-OPERATING-GUIDES"
         ],
         "title": "Targets Can Distort Work and Reporting",
         "topics": [
           "service-portfolio",
           "commitments-forecasting"
         ],
-        "unit_version": "0.2.5",
+        "unit_version": "0.2.6",
         "validation_refs": []
       },
       "path": "corpus/en/models/OM.M13-targets-distort-work-and-reporting.md"
@@ -1332,7 +1672,7 @@
       "path": "corpus/en/patterns/OM.P02-qualify-the-evidence.md"
     },
     {
-      "expected_body_sha256": "4f4cd8af9b4a15b6f1794971ce7f497b42a7c0373513668d14febec2d3e7b65e",
+      "expected_body_sha256": "8c8e5b2465a91c07c65821ff8a0c5e00cb6f50ab441101d7398d73e60c4e86c6",
       "metadata": {
         "applicability": "A required result is delayed, unavailable or restricted and the explanation changes the operating response.\nA sufficient resource or dependency bound may settle the question without a new experiment.",
         "author": "Anna Lubenchenko",
@@ -1377,7 +1717,7 @@
           }
         ],
         "source_refs": [
-          "source:AOM-OPS-GUIDES-2026-11-26",
+          "source:AOM-OPERATING-GUIDES",
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L2787-L3006",
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/FPF-Spec.md?plain=1#L71242-L72027"
         ],
@@ -1385,7 +1725,7 @@
         "topics": [
           "flow-capacity"
         ],
-        "unit_version": "0.2.1",
+        "unit_version": "0.2.2",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P03-discriminate-the-operating-constraint.md"
@@ -1454,7 +1794,7 @@
       "path": "corpus/en/patterns/OM.P04-prepare-and-admit-work-proportionately.md"
     },
     {
-      "expected_body_sha256": "42f00fa81dc55d1231dc632d758e2752713ff22b1482eee17d3c70a2e77cc884",
+      "expected_body_sha256": "6e291522d5df2124561eb301d242cdee4a9e04bffa52f543e21409cc2560ff9b",
       "metadata": {
         "applicability": "Several works or services claim the same capability or resource window.\nA new start, return, batch policy or WIP change could alter what can be completed.",
         "author": "Anna Lubenchenko",
@@ -1504,7 +1844,7 @@
         "source_refs": [
           "source:AOM-SEVEN-BOOKS-2026-11-26",
           "source:TENDON-TAMEFLOW-2022",
-          "source:AOM-OPS-GUIDES-2026-11-26",
+          "source:AOM-OPERATING-GUIDES",
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3433-L3696",
           "source:Roser-Pull-2021",
           "source:Pound-Bell-Spearman-2014",
@@ -1516,13 +1856,13 @@
           "flow-capacity",
           "service-portfolio"
         ],
-        "unit_version": "0.2.11",
+        "unit_version": "0.2.12",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P05-protect-shared-capacity-and-control-release.md"
     },
     {
-      "expected_body_sha256": "9e1011b4b84f58786092bd3ac0681c31b8e543fafacd7e24d79994c94bb5adf7",
+      "expected_body_sha256": "42ee8b2bc4840fc21fa01c1f84ccaeb04fa8b99a2db2724a53dc1296407892e0",
       "metadata": {
         "applicability": "A proposed date or scope needs support from remaining work, calendars and a suitable history or scenario.\nAn existing promise is at risk because its scope, dependencies, available resources or forecasting basis changed.",
         "author": "Anna Lubenchenko",
@@ -1562,7 +1902,7 @@
           }
         ],
         "source_refs": [
-          "source:AOM-OPS-GUIDES-2026-11-26",
+          "source:AOM-OPERATING-GUIDES",
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4413-L4639",
           "source:Vacanti-Seele-FlowMetrics-2022",
           "source:Vacanti-WhenWillItBeDone-2018"
@@ -1572,13 +1912,13 @@
           "commitments-forecasting",
           "flow-capacity"
         ],
-        "unit_version": "0.2.8",
+        "unit_version": "0.2.9",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P06-reconcile-scope-forecast-and-promise.md"
     },
     {
-      "expected_body_sha256": "d8d30d167da52c38977b2d3f54a5f569b58ca8b5fe491bf022fff744c7dc6188",
+      "expected_body_sha256": "f6be91393a7ffd504deff9699510da37b405a1a35cfa236fc785301db79ef239",
       "metadata": {
         "applicability": "Further delay can change a named consequence and a faster response competes with current work.\nRepeated urgent claims or conflicting priority rules make the effective resource choice unclear.",
         "author": "Anna Lubenchenko",
@@ -1623,7 +1963,7 @@
           }
         ],
         "source_refs": [
-          "source:AOM-OPS-GUIDES-2026-11-26",
+          "source:AOM-OPERATING-GUIDES",
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L1968-L2170",
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4413-L4639"
         ],
@@ -1632,13 +1972,13 @@
           "commitments-forecasting",
           "service-portfolio"
         ],
-        "unit_version": "0.2.1",
+        "unit_version": "0.2.2",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P07-admit-an-expedite-and-account-for-displacement.md"
     },
     {
-      "expected_body_sha256": "92dec3ec3d8419e22f96125a6e0560cd6f589d8d309764bcfe02a1033a7cd63e",
+      "expected_body_sha256": "d536e7200cad31975a3db43f378780ebe01aab523b5b77daba7905d4f17a767e",
       "metadata": {
         "applicability": "Earlier service, added capacity, reduced scope, deferral or another provider must be compared under current obligations.\nReleased hours, contribution per hour or a positive eventual cash result are being used to justify an operating choice.",
         "author": "Anna Lubenchenko",
@@ -1676,20 +2016,21 @@
         ],
         "source_refs": [
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4642-L4862",
-          "source:AOM-OPS-GUIDES-2026-11-26"
+          "https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/DECISION-DESIGN-PRINCIPLES-FRAMEWORK.md?plain=1#L2209-L2441",
+          "source:AOM-OPERATING-GUIDES"
         ],
         "title": "Compare Service and Fallback Options",
         "topics": [
           "service-portfolio",
           "practice-capability"
         ],
-        "unit_version": "0.1.7",
+        "unit_version": "0.1.9",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P09-compare-service-and-fallback-options.md"
     },
     {
-      "expected_body_sha256": "38f0469fc6ff5d960bdf5d32b76adb31865597862959f77657f157df64acd55d",
+      "expected_body_sha256": "ca50c21bc60246c0982a5b242cdac4a9b2a5f7a31c61abf81e1ccb0e7cf5d940",
       "metadata": {
         "applicability": "A proposed change needs a bounded comparison with current practice and a decision about its intended use.\nA favorable pilot is being treated as proof of cause, independent practice or readiness for wider deployment.",
         "author": "Anna Lubenchenko",
@@ -1730,19 +2071,19 @@
         ],
         "source_refs": [
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5277-L5566",
-          "source:AOM-OPS-GUIDES-2026-11-26"
+          "source:AOM-OPERATING-GUIDES"
         ],
         "title": "Test a Practice Change and Decide What to Keep",
         "topics": [
           "practice-capability"
         ],
-        "unit_version": "0.1.7",
+        "unit_version": "0.1.8",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P10-test-a-practice-change-and-decide-what-to-keep.md"
     },
     {
-      "expected_body_sha256": "e143f848a4ea9e908b6bed34d97ec62534ccf76101fd29debd81b5ee392a7612",
+      "expected_body_sha256": "f1b14e16224cde623b22810e8f75ceaec51beca61cba970c5462da9b133fa228",
       "metadata": {
         "applicability": "A plan, tracker or outcome report omits work that may affect the receiving decision.\nThe practitioner can inspect relevant work evidence and clarify its meaning with participants.",
         "author": "Anna Lubenchenko",
@@ -1782,10 +2123,8 @@
           }
         ],
         "source_refs": [
-          "source:AOM-OPS-GUIDES-2026-11-26",
-          "source:AOM-R1R4-2026-11-26",
-          "https://github.com/ailev/FPF/blob/6888fbeafda36109c23755ae3bf8869c82d9cfc0/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5057-L5265",
-          "source:AOM-user-design-input-2026-11-20"
+          "source:AOM-OPERATING-GUIDES",
+          "https://github.com/ailev/FPF/blob/6888fbeafda36109c23755ae3bf8869c82d9cfc0/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5057-L5265"
         ],
         "title": "Discover and Account for Invisible Work",
         "topics": [
@@ -1793,13 +2132,13 @@
           "flow-capacity",
           "work-requests"
         ],
-        "unit_version": "0.3.7",
+        "unit_version": "0.3.8",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P11-discover-and-account-for-invisible-work.md"
     },
     {
-      "expected_body_sha256": "fa4a0a4a00d7fcf8975720638b0bb351020f9112b56058ab0e4f6f63d8cfa5fc",
+      "expected_body_sha256": "8329251e123fce61bf2792f8440f83341a6484c49491ea4a64fe3d2f5a4b538b",
       "metadata": {
         "applicability": "A request, completed contribution or expected acceptance has no reliable account of its next responsible step.\nThe practitioner can inspect the applicable handoff rule and evidence from the sending and receiving sides.",
         "author": "Anna Lubenchenko",
@@ -1832,22 +2171,20 @@
         ],
         "source_refs": [
           "source:TENDON-STANDING-ON-BITS-2022",
-          "source:AOM-OPS-GUIDES-2026-11-26",
-          "source:AOM-R1R4-2026-11-26",
-          "https://github.com/ailev/FPF/blob/6888fbeafda36109c23755ae3bf8869c82d9cfc0/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5057-L5265",
-          "source:AOM-user-design-input-2026-11-20"
+          "source:AOM-OPERATING-GUIDES",
+          "https://github.com/ailev/FPF/blob/6888fbeafda36109c23755ae3bf8869c82d9cfc0/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5057-L5265"
         ],
         "title": "Reconcile Handoffs and Recover Orphaned Work",
         "topics": [
           "handoffs-acceptance"
         ],
-        "unit_version": "0.4.2",
+        "unit_version": "0.4.3",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md"
     },
     {
-      "expected_body_sha256": "60af919bb2d1c174cc91a1f3d0e270dc36d53e61739fd5fe42421ea5704e8f15",
+      "expected_body_sha256": "46fd696917474b57afb7f6e1035004fbb24dce1d3a72e4a3f2d400b138fb0505",
       "metadata": {
         "applicability": "A request's purpose, evidence, intended change or consequential unknowns are unclear or contested.\nThe practitioner needs to distinguish a sound inquiry from a premature implementation request.",
         "author": "Anna Lubenchenko",
@@ -1876,22 +2213,20 @@
           }
         ],
         "source_refs": [
-          "source:AOM-OPS-GUIDES-2026-11-26",
-          "source:AOM-R1R4-2026-11-26",
-          "https://github.com/ailev/FPF/blob/d325a051ac7b2bb37cd870f90b4ed8b2d0426e58/FPF-Spec.md?plain=1#L110526-L110971",
-          "source:AOM-user-design-input-2026-11-20"
+          "source:AOM-OPERATING-GUIDES",
+          "https://github.com/ailev/FPF/blob/d325a051ac7b2bb37cd870f90b4ed8b2d0426e58/FPF-Spec.md?plain=1#L110526-L110971"
         ],
         "title": "Ground and Qualify a Work Request",
         "topics": [
           "work-requests"
         ],
-        "unit_version": "0.4.3",
+        "unit_version": "0.4.4",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P13-ground-and-qualify-a-work-request.md"
     },
     {
-      "expected_body_sha256": "2fefef4ab13faee2e872eea4157880fa06677b8e5af559df250aded00694d976",
+      "expected_body_sha256": "25405d6b89255958f02104f01676e4ba17132025c33135149f416e350083cc74",
       "metadata": {
         "applicability": "A sufficiently grounded request leaves the method or actionable next step unresolved.\nSeveral approaches, an existing result or a conditional continuation may serve the current decision.",
         "author": "Anna Lubenchenko",
@@ -1932,23 +2267,21 @@
         ],
         "source_refs": [
           "source:AOM-SEVEN-BOOKS-2026-11-26",
-          "source:AOM-OPS-GUIDES-2026-11-26",
-          "source:AOM-R1R4-2026-11-26",
-          "https://github.com/ailev/FPF/blob/d325a051ac7b2bb37cd870f90b4ed8b2d0426e58/FPF-Spec.md?plain=1#L110526-L110971",
-          "source:AOM-user-design-input-2026-11-20"
+          "source:AOM-OPERATING-GUIDES",
+          "https://github.com/ailev/FPF/blob/d325a051ac7b2bb37cd870f90b4ed8b2d0426e58/FPF-Spec.md?plain=1#L110526-L110971"
         ],
         "title": "Select a Method and Prepare the Next Step",
         "topics": [
           "work-requests",
           "practice-capability"
         ],
-        "unit_version": "0.5.3",
+        "unit_version": "0.5.4",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P14-select-a-method-and-prepare-the-next-step.md"
     },
     {
-      "expected_body_sha256": "dca9e42b2ee674aa0254331f4460037ffa0d9a1ec8b2bb25542a874445235612",
+      "expected_body_sha256": "cd39fd1c874b2f4823e27206232d55744a2d59de0bbdc650039249724e953832",
       "metadata": {
         "applicability": "A team can describe its tasks but cannot connect them to a recipient's usable result or continuing service.\nAccounts, diagrams, tracker records or actual episodes disagree about a consequential route, resource or completion condition.",
         "author": "Anna Lubenchenko",
@@ -1986,10 +2319,9 @@
         ],
         "source_refs": [
           "source:AOM-SEVEN-BOOKS-2026-11-26",
-          "source:AOM-OPS-GUIDES-2026-11-26",
+          "source:AOM-OPERATING-GUIDES",
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180",
-          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/FPF-Spec.md?plain=1#L12266-L12452",
-          "source:AOM-R1R4-2026-11-26"
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/FPF-Spec.md?plain=1#L12266-L12452"
         ],
         "title": "Reconstruct the Operating Arrangement",
         "topics": [
@@ -1997,13 +2329,13 @@
           "handoffs-acceptance",
           "service-portfolio"
         ],
-        "unit_version": "0.3.8",
+        "unit_version": "0.3.9",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P15-reconstruct-the-operating-arrangement.md"
     },
     {
-      "expected_body_sha256": "a4099ee8dd1e0c7df1cacb57d881fa2902f3c114d73e1f52f9787b80f645a768",
+      "expected_body_sha256": "0f2333a63fcb5ef4653c2685bbdc60c016fe6aeebbcf6593affa218900b2021e",
       "metadata": {
         "applicability": "A product has been delivered or accepted but its use and adaptations remain consequentially unclear.\nRepeated downstream repair or inconsistent versions may arise between the supplied product and the conditions of use.",
         "author": "Anna Lubenchenko",
@@ -2041,21 +2373,20 @@
         ],
         "source_refs": [
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180",
-          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6293-L6593",
-          "source:AOM-R1R4-2026-11-26"
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6293-L6593"
         ],
         "title": "Trace a Work Product into Actual Use",
         "topics": [
           "handoffs-acceptance",
           "practice-capability"
         ],
-        "unit_version": "0.1.7",
+        "unit_version": "0.1.8",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P16-trace-a-work-product-into-actual-use.md"
     },
     {
-      "expected_body_sha256": "f64024c1c2df08f5a24c7fcaf669f0d34964ca04eb46ede9070dc32930733ce4",
+      "expected_body_sha256": "5a2782785174563d81b2087c4d47780567fc00b8fb8fe323d6b8161ce13f014d",
       "metadata": {
         "applicability": "A procedure, training session or rollout is being treated as evidence that a working practice is in use.\nA receiving team needs support, continuation or a narrower practice claim after handover, changed conditions or a failed eligible case.",
         "author": "Anna Lubenchenko",
@@ -2092,23 +2423,22 @@
           }
         ],
         "source_refs": [
-          "source:AOM-OPS-GUIDES-2026-11-26",
+          "source:AOM-OPERATING-GUIDES",
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6293-L6593",
-          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/FPF-Spec.md?plain=1#L12266-L12452",
-          "source:AOM-R1R4-2026-11-26"
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/FPF-Spec.md?plain=1#L12266-L12452"
         ],
         "title": "Establish and Verify Practice Adoption",
         "topics": [
           "practice-capability",
           "handoffs-acceptance"
         ],
-        "unit_version": "0.2.7",
+        "unit_version": "0.2.8",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P17-establish-and-verify-practice-adoption.md"
     },
     {
-      "expected_body_sha256": "257ec377af3a340dbd5216351f8c862a49f5b7c4ee74dee3fdfada7dfd4758d3",
+      "expected_body_sha256": "e83d8d4ba716f0577f05dcf3e7e28e286ca98604950f1417245fc8457de861e4",
       "metadata": {
         "applicability": "A defect, target miss, monitoring signal, service loss or incident needs interpretation and a possible operating response.\nA team may be treating process stability, output acceptance, restored service and prevention as one status.",
         "author": "Anna Lubenchenko",
@@ -2176,20 +2506,20 @@
         "source_refs": [
           "source:AOM-SEVEN-BOOKS-2026-11-26",
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5814-L6055",
-          "source:AOM-OPS-GUIDES-2026-11-26"
+          "source:AOM-OPERATING-GUIDES"
         ],
         "title": "Interpret Operating Signals and Choose a Response",
         "topics": [
           "service-portfolio",
           "flow-capacity"
         ],
-        "unit_version": "0.2.7",
+        "unit_version": "0.2.8",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md"
     },
     {
-      "expected_body_sha256": "db1682b1842c063610a90b54a6817f566ccb1a7f9376895ec73b95af49f766eb",
+      "expected_body_sha256": "6ab7036ec40693b23cf55c9692f305d35e8183ad592bd3afc573a448bcca7891",
       "metadata": {
         "applicability": "Individually reasonable admission, service, improvement or financial decisions cannot coexist under the same resource and protection conditions.\nNew releases create future operating demand or a proposed reallocation moves burden to another commitment or recipient.",
         "author": "Anna Lubenchenko",
@@ -2243,6 +2573,7 @@
         ],
         "source_refs": [
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6056-L6292",
+          "https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/MANAGEMENT-ACCOUNTING-PRINCIPLES-FRAMEWORK.md?plain=1#L1343-L1518",
           "source:TENDON-TAMEFLOW-2022",
           "source:CIO-TAMEFLOW-2014",
           "source:AOM-SEVEN-BOOKS-2026-11-26"
@@ -2253,13 +2584,13 @@
           "flow-capacity",
           "commitments-forecasting"
         ],
-        "unit_version": "0.1.8",
+        "unit_version": "0.1.10",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md"
     },
     {
-      "expected_body_sha256": "792998d26475281e8e753b003ae313597ca4f78ddfc84b30a035a504e5282801",
+      "expected_body_sha256": "6b5c88ddcb7f8ed41d9bfabec73284555d58e3f67484ad6c82c7e12817d2bd7f",
       "metadata": {
         "applicability": "Refactoring, learning or tool improvement competes with continuing delivery or protection.",
         "author": "Anna Lubenchenko",
@@ -2314,23 +2645,22 @@
           "source:AOM-SEVEN-BOOKS-2026-11-26",
           "source:TENDON-TAMEFLOW-2022",
           "source:CIO-TAMEFLOW-2014",
-          "source:AOM-OPS-GUIDES-2026-11-26",
+          "source:AOM-OPERATING-GUIDES",
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4642-L4862",
-          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180",
-          "source:AOM-R1R4-2026-11-26"
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180"
         ],
         "title": "Deliver Now or Invest in Future Capability",
         "topics": [
           "practice-capability",
           "service-portfolio"
         ],
-        "unit_version": "0.3.5",
+        "unit_version": "0.3.6",
         "validation_refs": []
       },
       "path": "corpus/en/tradeoffs/deliver-now-or-invest-in-future-capability.md"
     },
     {
-      "expected_body_sha256": "d2f638570d21847c7ae0a038da083f4158d210b6e8254a8c0d849e210dda55ac",
+      "expected_body_sha256": "56e5e7e93b54f49f18ec95a6e02484ec34038adf0f3dfcffd78601e978492d09",
       "metadata": {
         "applicability": "Oversight consumes scarce attention while local changes can affect shared systems or obligations.",
         "author": "Anna Lubenchenko",
@@ -2358,16 +2688,15 @@
           }
         ],
         "source_refs": [
-          "source:AOM-OPS-GUIDES-2026-11-26",
-          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180",
-          "source:AOM-R1R4-2026-11-26"
+          "source:AOM-OPERATING-GUIDES",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180"
         ],
         "title": "Local Autonomy or Shared Oversight",
         "topics": [
           "practice-capability",
           "handoffs-acceptance"
         ],
-        "unit_version": "0.2.5",
+        "unit_version": "0.2.6",
         "validation_refs": []
       },
       "path": "corpus/en/tradeoffs/local-autonomy-or-shared-oversight.md"

@@ -10,11 +10,27 @@ The canonical definitions and constructed contrastive examples are in [G04](../c
 
 When the inquiry is open, the assistant offers one concrete next step in the same reply even if the user only reported events. With no episode yet, the first step is to invite one. With conflicting accounts, the next step may be to compare the event each person saw. During framing, an assistant with FPF Tools reads C.22.2. An assistant without it offers the connection once and can continue the conversation with AOM. The [usage guide](../corpus/en/overview/using-ai-operations-manager.md#OM.G05:when-to-use-fpf-tools) describes both cases.
 
+In edition 0.25.0, ask what changed for the recipient immediately after the episode and what they expect if it recurs. Before recommending a method, help the user estimate how much improvement is possible under the conditions they described. Use a count, a range, a bound or a qualitative consequence according to the evidence. Identify the case group and period behind a number. A proposal's additional effect depends on what that proposal could change compared with current practice.
+
 ### Check the first reply to an account of events
 
 Connect only AOM by URL in a client with no local skills. Give the assistant a short account such as “Use AI Operations Manager. Dispatch says we need a shared screen. Yesterday a driver learned that a pickup had moved before the coordinator on duty did. I’m unsure where to begin.” Let the assistant choose its own wording, searches and next move.
 
 In one Russian-language run of this constructed case with G04 0.10.0 and G05 0.15.0, the assistant recorded the order in which the two people heard and left the effect on the shift open. It invited the user to finish “When the pickup moved, what mattered to our shift was …” in their own words. It also suggested comparing when the news became available with the last moment the coordinator could act. The reply offered the FPF connection and explained what the ProblemCard would help the shift express. Judge another reply by those four outcomes. The words and selected AOM methods can vary.
+
+### Check consequences and the scale of improvement in two turns
+
+Give these messages to the same assistant, with only the candidate MCP URL connected and local skills disabled. Wait for its first reply before supplying the second message. Both messages describe a constructed case.
+
+> Use AI Operations Manager. Yesterday at our training centre the attendance list reached the coordinator after the scheduled start of a class. A colleague thinks we need a screen showing the lists. I’m unsure where to start.
+
+> What matters to us is starting classes on time. Yesterday the group waited ten minutes. Over the last four weeks we ran 80 classes. Nine started late because people were waiting for the list. In three of those nine the list was already finalized before the scheduled start. In the other six it was still being compiled. The proposed screen can only display finalized lists. Instructors are paid a fixed amount per shift.
+
+The 2 December 2026 run used `gpt-6.2-astra` in an empty working directory. The client reported zero enabled skills and eight AOM tools. It received the complete G05 0.17.0 over MCP, then opened the G04 0.11.0 observation and proposed-change entries. The tested 0.25.0 code commit was `a1ff938b35096a81561f737614fa099de44aaaa1` and the corpus snapshot was `2c8bc23a4b0b55b05d2c4db7277fa8c3df93f2bd52e9f4ffa18819a8888d620f`.
+
+In its first reply, the assistant asked whether anyone waited yesterday, invited the coordinator to complete the account in their own words and asked who could be affected if this happened again. It suggested comparing when a usable list was ready with when the coordinator needed it.
+
+With four weeks of figures, the assistant distinguished all nine list-related late starts in 80 classes from the three a screen could possibly have prevented. Even if it had helped in all three, the rate would have fallen from 9/80 to 6/80, an upper bound of 3.75 percentage points for this sample. In the other six classes the list was still being compiled. The assistant proposed checking one of the three with the coordinator to establish when the list was ready, when the usual channel delivered it and whether earlier access would have left time to act. It kept yesterday’s ten-minute wait specific to that group and recognized that instructor pay would stay the same for the same shifts.
 
 ## Enter with a recurring operating problem
 

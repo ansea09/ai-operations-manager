@@ -2,7 +2,7 @@
 id: OM.M11
 kind: model
 title: Scarce Expertise and Deferred Capability Work
-version: 0.3.7
+version: 0.3.8
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -25,14 +25,12 @@ source_refs:
     description: The CIO's Guide to Breakthrough Project Portfolio Performance, supplied 2014 edition; chapter 2, When IT Is the System Constraint, on development and subsequent operation drawing on the same scarce provision.
   - id: TENDON-TAMEFLOW-2022
     description: Steve Tendon, The Book of TameFlow, edition 17 January 2022; chapters 8 and 14, future workload and productive/protective/excess capacity. No fixed reserve or universal gain is adopted.
-  - id: AOM-OPS-GUIDES-2026-11-26
+  - id: AOM-OPERATING-GUIDES
     description: The bibliography identifies the guide sections and other sources used in this AOM extension.
   - id: FPF-OPS11.1-423f9d3
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180
   - id: FPF-OPS20-423f9d3
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6293-L6593
-  - id: AOM-R1R4-2026-11-26
-    description: Internal design input from the R1–R4 review series; public methodological sources are identified separately in the bibliography. The examples below are constructed.
 relations:
   - type: explains
     target: OM.P19

@@ -2,7 +2,7 @@
 id: OM.P16
 kind: pattern
 title: Trace a Work Product into Actual Use
-version: 0.1.7
+version: 0.1.8
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -23,8 +23,6 @@ source_refs:
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180
   - id: FPF-OPS20-423f9d3
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6293-L6593
-  - id: AOM-R1R4-2026-11-26
-    description: Authoring input from a private review of workshop transcripts; public methodological sources are identified separately in the bibliography. Examples below are constructed.
 relations:
   - type: tests_hypothesis
     target: OM.M09
@@ -112,7 +110,7 @@ Reopen the affected finding after a new product edition, receiving configuration
 
 OPS.11.1 by Anatoly Levenchuk, FPF Library, supplies the receiving-result and consequential-connection basis. OPS.20 supplies distinctions between a carrier, receiving work, support conditions and stronger population or retention claims. Both were read in full through MCP FPF Tools in snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`; see pinned sources above and the [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
 
-The inquiry and feedback procedure is an authored domain application. The private design input is not permission to distribute transcripts. Evaluation should distinguish receiving use from delivery, defective drift from controlled adaptation, worthwhile field inquiry from unnecessary repetition, and collection volume from available feedback-processing capacity.
+The inquiry and feedback procedure is an authored domain application. Evaluation should distinguish receiving use from delivery, defective drift from controlled adaptation, worthwhile field inquiry from unnecessary repetition, and collection volume from available feedback-processing capacity.
 
 <a id="OM.P16:attribution"></a>
 ## Attribution and source scope
