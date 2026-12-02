@@ -1391,6 +1391,57 @@
             "error"
           ],
           "additionalProperties": false
+        },
+        {
+          "description": "A readable unit was found by ID. Its kind requires read_section. The suggested call uses the same edition and any explicitly requested reading options.",
+          "type": "object",
+          "required": ["tool", "status", "snapshot", "error"],
+          "properties": {
+            "tool": { "const": "read_pattern" },
+            "status": { "const": "error" },
+            "snapshot": { "type": "string", "minLength": 1 },
+            "error": {
+              "type": "object",
+              "required": ["code", "message", "details", "next_request"],
+              "properties": {
+                "code": { "const": "invalid_argument" },
+                "message": { "type": "string", "minLength": 1 },
+                "details": {
+                  "type": "object",
+                  "required": ["reason", "expected_kind", "actual_kind"],
+                  "properties": {
+                    "reason": { "const": "wrong_material_kind" },
+                    "expected_kind": { "const": "pattern" },
+                    "actual_kind": { "enum": ["case", "guide", "model", "tradeoff"] }
+                  },
+                  "additionalProperties": false
+                },
+                "next_request": {
+                  "type": "object",
+                  "required": ["tool", "arguments"],
+                  "properties": {
+                    "tool": { "const": "read_section" },
+                    "arguments": {
+                      "type": "object",
+                      "required": ["publication", "section", "expected_snapshot"],
+                      "properties": {
+                        "publication": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])" },
+                        "section": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])" },
+                        "expected_snapshot": { "type": "string", "minLength": 1 },
+                        "detail_level": { "enum": ["compact", "full"] },
+                        "offset": { "type": "integer", "minimum": 0 },
+                        "limit": { "type": "integer", "minimum": 1 }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
         }
       ]
     },

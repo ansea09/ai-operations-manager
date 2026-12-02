@@ -350,6 +350,60 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertFalse(first['complete'])
             last = self.data(await client.call_tool('read_section',{**self.args(),'offset':first['next_offset']}))['data']
             self.assertTrue(last['complete']); self.assertEqual(complete['text'],first['text']+last['text'])
+
+    async def test_read_pattern_returns_a_replayable_read_for_each_other_kind(self):
+        selection = json.loads((self.source / 'selections/public.json').read_text())
+        paths = {u['metadata']['id']: self.source / u['path'] for u in selection['units']}
+        async with self.session() as (client, _):
+            for uid, kind, options in (
+                    ('OM.C02', 'case', {}), ('OM.M05', 'model', {}),
+                    ('OM.G09', 'guide', {'detail_level': 'compact', 'offset': 17, 'limit': 40}),
+                    ('OM.T01', 'tradeoff', {'detail_level': 'full'})):
+                with self.subTest(uid=uid):
+                    reply = await client.call_tool('read_pattern', {
+                        'pattern_id': uid, 'expected_snapshot': self.snapshot, **options})
+                    self.assertTrue(reply.isError)
+                    result = self.data(reply)
+                    self.assertEqual('error', result['status'])
+                    self.assertEqual(self.snapshot, result['snapshot'])
+                    error = result['error']
+                    self.assertEqual('invalid_argument', error['code'])
+                    self.assertEqual({'reason': 'wrong_material_kind', 'expected_kind': 'pattern',
+                                      'actual_kind': kind}, error['details'])
+                    for word in (uid, kind, 'read_section'):
+                        self.assertIn(word, error['message'])
+                    request = error['next_request']
+                    self.assertEqual({'tool': 'read_section', 'arguments': {
+                        'publication': 'AOM.Library', 'section': uid, 'expected_snapshot': self.snapshot,
+                        **options}}, request)
+                    read = await client.call_tool(request['tool'], request['arguments'])
+                    self.assertFalse(read.isError)
+                    result = self.data(read)
+                    self.assertEqual(self.snapshot, result['snapshot'])
+                    data = result['data']
+                    self.assertEqual((uid, kind), (data['id'], data['kind']))
+                    body = paths[uid].read_bytes().decode('utf-8')
+                    start = options.get('offset', 0)
+                    self.assertEqual(body[start:start + options.get('limit', len(body))], data['text'])
+                    self.assertEqual('limit' not in options, data['complete'])
+
+    async def test_read_pattern_only_offers_recovery_for_an_available_unit_at_this_snapshot(self):
+        async with self.session() as (client, _):
+            for uid, snapshot, code in (('OM.UNKNOWN', self.snapshot, 'not_found'),
+                                        ('OM.M01', self.snapshot, 'unavailable'),
+                                        ('OM.C02', '0' * 64, 'snapshot_mismatch'),
+                                        ('OM.P12', self.snapshot, None)):
+                with self.subTest(uid=uid):
+                    reply = await client.call_tool('read_pattern', {'pattern_id': uid, 'expected_snapshot': snapshot})
+                    self.assertEqual(code is not None, reply.isError)
+                    result = self.data(reply)
+                    if code is None:
+                        self.assertEqual('pattern', result['data']['kind'])
+                    else:
+                        self.assertEqual(code, result['error']['code'])
+                        self.assertNotIn('next_request', result['error'])
+                        self.assertNotIn('details', result['error'])
+
     async def test_changed_guide_and_rollback(self):
         from aom.common import sha256_bytes
         guide = self.source/'corpus/en/overview/using-ai-operations-manager.md'; old = guide.read_bytes()
@@ -382,6 +436,12 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             response = await client.call_tool('read_section',{**self.args(),'expected_snapshot':snapshot})
             self.assertEqual('not_found',self.data(response)['error']['code'])
             self.assertEqual('ok',self.data(await client.call_tool('read_pattern',dict(pattern_id='FIX.P01',expected_snapshot=snapshot)))['status'])
+            mismatch = self.data(await client.call_tool('read_pattern', {
+                'pattern_id': 'FIX.M01', 'expected_snapshot': snapshot}))
+            request = mismatch['error']['next_request']
+            self.assertEqual('FIX.LIBRARY', request['arguments']['publication'])
+            model = self.data(await client.call_tool(request['tool'], request['arguments']))['data']
+            self.assertEqual(('FIX.M01', 'model'), (model['id'], model['kind']))
     async def test_stdio_without_skill_directory(self):
         params = StdioServerParameters(command=sys.executable,args=['-B','-m','aom','stdio','--store',str(self.store)],cwd=str(self.source))
         async with stdio_client(params) as (read,write):
