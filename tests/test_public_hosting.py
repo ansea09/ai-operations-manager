@@ -369,6 +369,16 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(200, pinned.status_code)
             self.assertIn('Cite this edition', pinned.text)
             self.assertNotIn('Share current material', pinned.text)
+            wrong_kind = release.state.library.call({'tool': 'read_pattern', 'arguments': {
+                'pattern_id': 'OM.C02', 'expected_snapshot': self.public}})
+            self.assertEqual('not_found', wrong_kind['error']['code'])
+            self.assertNotIn('recovery', wrong_kind['error'])
+            self.assertNotIn('next_request', wrong_kind['error'])
+            for partial in ({'publication': args['publication']}, {'snapshot': self.public}, {'snapshot': 'stale'}):
+                with self.subTest(partial=partial):
+                    hidden = await web.get('/unit/OM.G05', params=partial)
+                    self.assertEqual(503, hidden.status_code)
+                    self.assertNotIn('id="canonical-text"', hidden.text)
             self.assertEqual(200, (await web.get('/healthz')).status_code)
             record_disposition(self.store, self.public, 'unavailable',
                                reason='Withdraw all reads', decision_ref='test', expected_revision=1)

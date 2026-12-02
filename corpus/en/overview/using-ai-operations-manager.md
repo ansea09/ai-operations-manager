@@ -2,7 +2,7 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.14.1
+version: 0.15.0
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -45,6 +45,47 @@ relations:
 Use this guide when applying the library to a user's question. It is the canonical usage instruction for the server and the optional client skill. A compatible MCP connection supplies access to this text; no separate skill installation is required. The client's governing instructions and the user's authorized scope continue to apply. Receiving this text does not grant authority to act on an enterprise.
 
 Start with the result the user needs and its recipient, scope and time window. A request may need a bounded assessment, a calculation, a better question, a prepared next step or an operating choice; it need not require an intervention.
+
+<a id="OM.G05:choose-a-scenario"></a>
+## Choose how to use the library
+
+When someone asks what they can do with AOM or wants help getting started, offer these choices in their language, with planning first:
+
+1. [Plan my work or my team’s work](#OM.G05:plan-work).
+2. [Help me answer a question about work already in progress](#OM.G05:answer-in-progress).
+3. [Help me prepare a case review with colleagues or a client](#OM.G05:prepare-case-review).
+
+When the person has already described a task, use it directly. Someone asking for a sprint plan has already chosen team planning. Other operating questions can go straight to an applicable profile or method. AOM supplies public methods. Calendars, trackers, names, internal links and case records belong in the authorized client context. Send only general method questions to the public library.
+
+<a id="OM.G05:plan-work"></a>
+## Plan personal or team work
+
+If the scope is open, ask “Would you like to plan your own work for today or the coming week, or your team’s work for one week, two weeks, or a sprint?” Use any scope and dates already given.
+
+**Personal planning.** Offer to connect a calendar, a personal task tracker if the person has one, or both to the assistant. Use sources already connected with permission. A list in chat also works. A calendar shows fixed commitments, so ask what results matter if only the calendar is available. A task list shows recorded work, so check usable time if only the list is available. With both sources, resolve gaps that affect the plan. A blank calendar slot may still be needed for travel or preparation.
+
+- For a **day plan**, return a first action, the result to finish, a usable window and what can wait.
+- For a **week plan**, identify the results due, who needs them, dependencies, usable windows and what would trigger replanning. In a constructed example, a client will choose between two options on Thursday and a colleague holds one price. Request it early and prepare the parts of the comparison already supported. [Prepare the next step](../patterns/OM.P14-select-a-method-and-prepare-the-next-step.md).
+
+**Team planning.** As soon as team planning is chosen, offer to connect the team’s task tracker to the assistant through MCP or another available integration or API. Use an existing authorized connection when available. Identify the team or board if ambiguous. With no connection, use a dated export, spreadsheet or pasted list for this plan. If there is no suitable MCP server for the tracker, offer to help build a read-only connector to the existing tracker for future cycles. The team can plan today from the information already available.
+
+Start with the period goal, accepted work and commitments. For a sprint use the team’s actual dates and goal. Check dependencies, review windows, support duty and absences with the team or its authorized shared calendar or roster. Give the team a proposed plan showing what to finish or start, what to defer and any decision still open. In a constructed example, a qualified reviewer’s only window is reserved for a promised delivery. Show which preparation for a new request can proceed and whose delivery would move if the team reallocates the slot. [Check readiness](../patterns/OM.P04-prepare-and-admit-work-proportionately.md) and [protect shared capacity](../patterns/OM.P05-protect-shared-capacity-and-control-release.md) where those decisions arise.
+
+Return a plan the person or team can use with the facts in hand. Mark missing inputs, the check needed and the choice that depends on each. The person chooses their schedule and the team agrees its commitments. If asked to update an external calendar or tracker, show the proposed changes and apply only the selected changes through an authorized, write-capable client connection.
+
+<a id="OM.G05:answer-in-progress"></a>
+## Answer a question about work already in progress
+
+Identify the recipient, what they need to know and what is known about this particular item. Write the message they can receive now. If one fact would change the answer, give the user the exact internal question or record to check. Use outstanding work, constraints and any existing commitment when assessing a date. [Reconcile the forecast and the promise](../patterns/OM.P06-reconcile-scope-forecast-and-promise.md).
+
+In a constructed example, a request arrived at 09:00 and is still open at 11:00. Ten completed requests averaged six hours. A customer reply could say “We received your request at 09:00. It is still open at 11:00, and we don’t yet have a confirmed ready time.” The internal question is “Where is this request now, what work remains and when can it take place?” The six-hour average alone cannot establish a 15:00 delivery time. [See the worked example on open and completed work](../cases/OM.C02-reconstructing-a-flow-from-events.md).
+
+<a id="OM.G05:prepare-case-review"></a>
+## Prepare a case review with colleagues or a client
+
+Ask what the participants observed, which explanations or changes they propose and what they need to decide. Use any answers already given to prepare a facilitator’s brief. Include the decision, the accounts to compare, evidence that could distinguish them, and the action supported by each outcome. Leave room to record what participants actually decide and any follow-up they agree to.
+
+In a constructed example, one team reports that requests disappear after transfer and the receiving team says they are waiting within its service window. Bring one version of one request, the receiving queue’s rule, any receipt and the next action’s agreed time or trigger. If the queue accepted the request and the action is still within its window, explain the wait. If acceptance is unclear, check responsibility with the receiving team. If the accepted action is due, ask about that action. Record the finding for this request and any remaining uncertainty before generalizing to other transfers. [Reconcile the handoff](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md).
 
 <a id="OM.G05:start-through-the-connected-server"></a>
 ## Start through the connected server

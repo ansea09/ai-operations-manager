@@ -20,7 +20,7 @@ from scripts.check_engineering_contracts import validate, schema_support
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTION = ROOT / "selections/public.json"
-REVISION = "aom-0.23.0-search-method-fit"
+REVISION = "aom-0.23.0-combined-experience"
 SPEC = importlib.util.spec_from_file_location("prepare_public_selection_for_tests", ROOT / "scripts/prepare_public_selection.py")
 PREPARE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PREPARE)
@@ -88,6 +88,25 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                     self.assertEqual(self.snapshot, response["snapshot"])
                     self.assertEqual(entry.get("section", entry.get("unit")), response["data"]["section"])
 
+    def test_startup_scenario_links_open_their_own_sections_in_order(self):
+        guide = "OM.G05"
+        chooser = guide + ":choose-a-scenario"
+        sections = [guide + ":" + slug for slug in ("plan-work", "answer-in-progress", "prepare-case-review")]
+        startup = self.call("get_corpus_status", include_guide=True)["data"]["startup"]
+        first_text = startup["items"][0]["data"]["text"]
+        menu = self.read(chooser)["data"]["text"]
+        self.assertIn(menu, first_text)
+        self.assertEqual(sections, re.findall(r"\]\(#(OM\.G05:[^)]+)\)", menu))
+        for section in sections:
+            with self.subTest(section=section):
+                response = self.read(section)
+                self.assertEqual("ok", response["status"])
+                self.assertEqual(self.snapshot, response["snapshot"])
+                result = response["data"]
+                self.assertTrue(result["complete"])
+                self.assertEqual(section, result["section"])
+                self.assertEqual(guide, result["parent_unit"])
+
     def test_every_authored_subsection_resolves_to_exact_canonical_positions(self):
         count = 0
         for uid, raw in self.original.items():
@@ -104,7 +123,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                 self.assertEqual(uid, data['reading_context']['full_unit']['section'])
                 self.assertEqual(text.count('\n', 0, span['start_character']) + 1, span['line_start'])
                 count += 1
-        self.assertEqual(475, count)
+        self.assertEqual(479, count)
 
     def test_every_source_identifier_resolves_to_the_single_bibliography(self):
         cards = self.call('get_table_of_contents', publication='AOM.Library', expected_snapshot=self.snapshot)['data']['sections']

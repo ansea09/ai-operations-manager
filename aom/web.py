@@ -33,6 +33,26 @@ def home_introduction(catalogue_url, reading_urls, *, show_book):
         'and judge which trade-offs make sense in your situation.</p></div>'
         + (BOOK if show_book else '') + '</div>'
     )
+    scenarios = (
+        ('OM.G05:plan-work', 'Plan your work or your team’s work',
+         'Plan your day or week around your commitments. Your assistant can use a calendar, a personal task '
+         'tracker, or both. Use a connected team tracker or an export to decide what fits into the next week, '
+         'the next two weeks or the upcoming sprint, and what the team can defer.'),
+        ('OM.G05:answer-in-progress', 'Answer a question about work in progress',
+         'When a customer asks when an open request will be ready, prepare a reply from what you know '
+         'and identify what to check before promising a date.'),
+        ('OM.G05:prepare-case-review', 'Prepare a case review with colleagues or a client',
+         'Bring a brief to the meeting that sets out the decision, the explanations people have offered '
+         'and the evidence that could help them choose the next step.'),
+    )
+    scenario_items = ''.join(
+        f'<li><strong><a href="{escape(reading_urls[sid], quote=True)}">{label}</a></strong> {description}</li>'
+        for sid, label, description in scenarios if sid in reading_urls
+    )
+    assistant_uses = (
+        '<section class="home-section" id="assistant-scenarios"><h2>What can you do with your AI assistant?</h2>'
+        '<ul class="home-uses">' + scenario_items + '</ul></section>'
+    ) if scenario_items else ''
     uses = (
         '<section class="home-section"><h2>What can you use the library for?</h2><ul class="home-uses">'
         '<li><strong>Learn how operations work.</strong> Explore how demand, capacity, queues, and handoffs '
@@ -70,7 +90,7 @@ def home_introduction(catalogue_url, reading_urls, *, show_book):
     )
     situation = ('<section class="home-section home-situation"><h2>Start with your situation</h2>' +
                  choices + '</section>') if choices else ''
-    return introduction + uses + access + situation
+    return introduction + assistant_uses + uses + access + situation
 
 
 def icon(origin=None):

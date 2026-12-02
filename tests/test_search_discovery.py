@@ -244,7 +244,7 @@ class SearchDiscoveryTests(unittest.TestCase):
 
     def test_manual_directory_is_unranked_and_opens_current_sections(self):
         expected = {"delivery-promise", "unaccounted-work", "request-purpose", "approval-wait",
-                    "problem-late-orders", "problem-expedite-displacement", "problem-repeat-contact"}
+                    "diagnostic-assess-waiting", "problem-late-orders", "problem-expedite-displacement", "problem-repeat-contact"}
         for query in ("glacier-marker", "What does the library contain?", "context " * 35):
             with self.subTest(query=query):
                 response = self.library.call({"tool": "search", "arguments": {"query": query}})

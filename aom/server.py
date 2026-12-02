@@ -18,11 +18,12 @@ from .constraints import valid_identifier
 from .discovery import profile_route, question_routes
 from .editorial import EDITORIAL_GUIDANCE
 from .library import Library
-from .guidance import BOOTSTRAP, ENTRY_FALLBACK, response_guidance
+from .guidance import BOOTSTRAP, ENTRY_FALLBACK, SCENARIO_ENTRY, response_guidance
 from .reading import ReadingView, external_url, material_label, unit_url
 
 DESCRIPTIONS = {
-    'get_corpus_status': 'Start here for a concrete operations question: what can a team say or do now, what evidence is missing, and who can use the result? Identify the edition, source revisions and coverage. For first use set include_guide=true to receive OM.G05 at that same snapshot; finish any startup.next_request. With no arguments the status payload is unchanged.',
+    'get_corpus_status': (SCENARIO_ENTRY + ' Identify the edition, source revisions and coverage. Set include_guide=true '
+                          'to receive OM.G05 at that snapshot; finish any startup.next_request. Omit the argument for status only.'),
     'list_publications': 'List publications available for discovery in this edition.',
     'get_table_of_contents': 'Discover compact cards, publication-wide subject and type counts and separate domain profiles. Publication contents may offer data.situation_entries for a reader to choose an observation or proposed change and open its pinned section. Supply unit for full metadata. route="OM.G04" returns diagnostic questions; a returned route ID gives conditions and optional reading requests. routes batches 1–8 unique anchored route IDs with individual outcomes, bounded to 128 KiB; split an oversized request. unit, route and routes are mutually exclusive. Keep expected_snapshot. Omitted details are not absent sources or relations; route conditions are not case findings.',
     'search': 'Use query (not q) for English literal AND search. data.total_matches counts hits for these words and filters. Use method_fit.when and method_fit.work_product to check the case and recipient’s need. Follow a continuation only if its condition holds. Inspect first-page data.question_routes for distinguishing checks, conditional methods and work products, even beside literal hits. When offered, data.situation_entries or error.situation_entries lets the reader choose how to start from their situation. Follow the chosen read_section request. data.browse_questions or error.browse_questions offers a manual directory when available. Limits are 512 characters and 32 terms for execution, 4096 for intake. Execution-limit errors include error.details and error.recovery. Inspect data.filter_context for a legacy domain profile filter and recovery after no matches. Suggestions never rewrite or run the query. Compact is the default; use detail_level="full" for metadata. Read selected complete methods before use.',
@@ -104,7 +105,7 @@ def make_mcp(library, *, public=False, contact_guidance=''):
     mode = 'Public methods library.' if public else 'Local methods library.'
     server = Server('AI Operations Manager', version=__version__, website_url=library.public_origin,
                     icons=[types.Icon(**icon(library.public_origin))],
-                    instructions='Use for operational decisions, including what to tell a recipient, whether work is complete, and what to verify before acting. ' + mode + ' ' + BOOTSTRAP
+                    instructions='Use for operational decisions, including what to tell a recipient, whether work is complete, and what to verify before acting. ' + mode + ' No installed skill is required. ' + BOOTSTRAP
                     + (' ' + contact_guidance if contact_guidance else '')
                     + '\n\n' + EDITORIAL_GUIDANCE)
     schema = json.loads((Path(__file__).resolve().parents[1] / 'schemas/application-contract.schema.json').read_text())
@@ -460,7 +461,10 @@ def create_app(store, *, public=None, ready_snapshot=None):
             methods = '<ul>' + ''.join(choices) + '</ul>' if choices else ''
             cards.append('<article><h3>' + question + '</h3><p>' + escape(route['check']) +
                          '</p>' + decision_link + methods + '</article>')
-        return '<section aria-label="Working questions"><h2>Working questions</h2>' + ''.join(cards) + '</section>'
+        heading = 'Working questions'
+        if data['total_matches'] == 0:
+            heading = 'A working question to consider' if len(cards) == 1 else 'Working questions to consider'
+        return '<section aria-label="Working questions"><h2>' + heading + '</h2>' + ''.join(cards) + '</section>'
 
     def situation_navigation(data, snapshot):
         entries = data.get('situation_entries')
@@ -563,8 +567,9 @@ def create_app(store, *, public=None, ready_snapshot=None):
         cards = {row['id']: row for row in catalogue['data']['sections']}
         url = contents_url(publication, snapshot)
         if request.url.path == '/introduction':
-            sections = await section_index(set(cards) & {'OM.G04'}, publication, snapshot)
-            reading_urls = {sid: unit_url(sid, publication, snapshot) for sid in sections.get('OM.G04', {})}
+            sections = await section_index(set(cards) & {'OM.G04', 'OM.G05'}, publication, snapshot)
+            reading_urls = {sid: unit_url(sid, publication, snapshot)
+                            for guide_sections in sections.values() for sid in guide_sections}
             if 'OM.C02' in cards:
                 reading_urls['OM.C02'] = unit_url('OM.C02', publication, snapshot)
             content = home_introduction(url, reading_urls, show_book='OM.G04' in cards)
@@ -719,43 +724,66 @@ def create_app(store, *, public=None, ready_snapshot=None):
         return (content + '<details id="cite-edition"><summary>Cite this edition</summary><p>' +
                 escape(citation) + ' ' + anchor(pinned, pinned) + '</p></details></div>')
 
+    async def resolve_unit_read(args):
+        # A current link is discovery. Only its explicit, pinned counterpart
+        # may still be readable after an edition is withdrawn from discovery.
+        listing = {'limit': 100}
+        if 'expected_snapshot' in args:
+            listing['expected_snapshot'] = args['expected_snapshot']
+        while True:
+            result = await invoke('list_publications', listing)
+            if result['status'] != 'ok':
+                return result
+            snapshot = result['snapshot']
+            if 'publication' in args:
+                return await invoke('read_section', {**args, 'expected_snapshot': snapshot})
+            for publication in result['data']['publications']:
+                read = await invoke('read_section', {**args, 'publication': publication['id'],
+                                                     'expected_snapshot': snapshot})
+                if read['status'] == 'ok' or read['error']['code'] != 'not_found':
+                    return read
+            cursor = result['data']['next_cursor']
+            if cursor is None:
+                return {'tool': 'read_section', 'snapshot': snapshot, 'status': 'error',
+                        'error': {'code': 'not_found', 'message': 'Material or section not found in this edition.'}}
+            listing.update(expected_snapshot=snapshot, cursor=cursor)
+
     async def unit(request: Request):
         query = request.query_params
-        if any(len(query.getlist(key)) > 1 for key in ('snapshot', 'publication', 'through')):
-            return await page('Invalid material link', '<p>Use each address parameter only once.</p>', status=400)
-        current = 'snapshot' not in query
-        args = {'publication': query.get('publication', 'AOM.Library' if current else ''),
-                'section': request.path_params['unit']}
-        if 'through' in query:
-            args['through'] = query['through']
-        if not current:
-            return await unit_at(request, dict(args, expected_snapshot=query['snapshot']), current=False)
+        args = {'section': request.path_params['unit']}
+        for key, name in [('publication', 'publication'), ('snapshot', 'expected_snapshot'), ('through', 'through')]:
+            values = query.getlist(key)
+            if values:
+                if len(values) != 1 or not values[0]:
+                    return await page('Invalid material link', '<p>Supply a single nonempty value for each address parameter.</p>',
+                                      status=400)
+                args[name] = values[0]
+        if 'snapshot' in query and 'publication' in query:
+            result = await invoke('read_section', args)
+            if result['status'] == 'error' and result['error']['code'] == 'snapshot_mismatch':
+                return await stale_unit(args, result)
+            return await render_unit(request, args, result, discovery=False)
 
-        # Resolving a floating address is discovery. Pin the whole page to the
-        # edition found here and retry once if it changes during rendering.
+        # Retry a floating link if its edition changes between lookup and rendering.
         for _ in range(2):
-            editions = await invoke('list_publications', {'limit': 1})
-            if editions['status'] != 'ok':
-                return await error(editions)
-            response = await unit_at(request, dict(args, expected_snapshot=editions['snapshot']), current=True)
-            if response.status_code != 409:
+            result = await resolve_unit_read(args)
+            response = await render_unit(request, args, result, discovery=True)
+            if response.status_code != 409 or 'snapshot' in query:
                 return response
         return await page('Edition changed', '<p>The edition changed during this request. Reopen the current material link.</p>',
                           status=503)
 
-    async def unit_at(request, args, *, current):
-        result = await invoke('read_section', args)
-        if not current and result['status'] == 'error' and result['error']['code'] == 'snapshot_mismatch':
-            return await stale_unit(args, result)
+    async def render_unit(request, args, result, *, discovery):
         if result['status'] != 'ok': return await error(result)
         data, snapshot = result['data'], result['snapshot']
         card = data['unit']
+        args = dict(args, publication=card['publication'], expected_snapshot=snapshot)
         toc = await invoke('get_table_of_contents', {'publication': args['publication'], 'unit': card['id'], 'expected_snapshot': snapshot})
         catalogue = (await invoke('get_table_of_contents', {'publication': args['publication'], 'expected_snapshot': snapshot})
                      if toc['status'] == 'ok' else toc)
         navigation_available = catalogue['status'] == 'ok'
         if not navigation_available:
-            if current or catalogue['error']['code'] != 'unavailable': return await error(catalogue)
+            if discovery or catalogue['error']['code'] != 'unavailable': return await error(catalogue)
             # Discovery may be withdrawn while known material remains readable.
             # Recheck the read so full withdrawal or an edition change cannot be
             # hidden by treating an unavailable catalogue as optional navigation.
@@ -860,14 +888,22 @@ def create_app(store, *, public=None, ready_snapshot=None):
                        ' terms. Choose a shorter query or one of the available routes below.</p>')
         else:
             count = data['total_matches']
-            content = ('<h1>Search results</h1><p>' + str(count) +
-                       (' matching material' if count == 1 else ' matching materials') +
-                       ' for these words and filters.</p>')
+            if count:
+                noun = 'material' if count == 1 else 'materials'
+                summary = f'{count} matching {noun} for these words and filters.'
+            else:
+                summary = 'No material matched all the search words and filters.'
+            content = '<h1>Search results</h1><p>' + summary + '</p>'
+        questions = search_work_questions(data, snapshot)
+        empty = not rejected and data['total_matches'] == 0
+        if empty:
+            content += questions
         content += filter_form(catalogue['data'].get('facets', {}), snapshot, query=args['query'],
                                kind=args.get('kind', ''), topic=args.get('topic', ''),
                                detail_level=args['detail_level'], limit=args['limit'])
         content += search_filter_context(data, snapshot)
-        content += search_work_questions(data, snapshot)
+        if not empty:
+            content += questions
         content += situation_navigation(data, snapshot)
         content += search_question_directory(data, snapshot)
         content += search_recovery(data, snapshot)
@@ -952,10 +988,12 @@ def create_app(store, *, public=None, ready_snapshot=None):
             <p><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Claude’s guide to custom connectors</a></p>
         """ if public else ''
         snapshot = result['snapshot']
-        guide = await invoke('get_table_of_contents', {'publication': 'AOM.Library', 'unit': 'OM.G05',
-                                                       'expected_snapshot': snapshot})
+        catalogue = await invoke('get_table_of_contents', {'publication': 'AOM.Library', 'expected_snapshot': snapshot})
+        available = {card['id'] for card in catalogue['data']['sections']} if catalogue['status'] == 'ok' else set()
         guide_link = (anchor(unit_url('OM.G05', 'AOM.Library', snapshot), 'Read the usage guide')
-                      if guide['status'] == 'ok' else '')
+                      if 'OM.G05' in available else '')
+        example_link = (anchor(unit_url('OM.C02', 'AOM.Library', snapshot), 'See the worked example')
+                        if 'OM.C02' in available else '')
         return await page('Connect to AI Operations Manager',
             '<section class="connect"><nav class="breadcrumb" aria-label="Connection location"><a href="/">Library</a> / Connect MCP</nav>'
             '<div class="kicker">Model Context Protocol</div><h1>Connect your MCP client</h1>'
@@ -969,15 +1007,21 @@ def create_app(store, *, public=None, ready_snapshot=None):
             'Do not send client records, personal data or secrets.</p>'
             '<details><summary>Explicit MCP endpoint</summary><pre>' + escape(origin) + '/mcp</pre></details>'
             '<nav class="aux-links" aria-label="Client instructions">' + guide_link +
-            '<a href="#codex">Connect from Codex</a>' + ('<a href="#claude">Connect from claude.ai</a>' if public else '') + '</nav>'
+            '<a href="#codex">Connect from Codex</a>' + ('<a href="#claude">Connect from claude.ai</a>' if public else '') +
+            '<a href="#first-question">Try a working question</a></nav>'
             '<h2 id="codex">Connect from Codex</h2>'
             '<p>Paste this prompt into the Codex chat where you want to use the library.</p>'
             '<pre>' + escape(codex_prompt) + '</pre>' + claude_guide +
-            '<h2>Use the library</h2>'
+            '<h2 id="first-question">Try a working question</h2>'
+            '<p>Once connected, paste this question into your assistant. No skill installation is required.</p>'
+            '<pre id="question-text" tabindex="-1">Use AI Operations Manager. Our report shows the average completion time '
+            'for closed requests. A customer wants to know when their open request will be ready. '
+            'What can I tell them now, and what should I check first?</pre>'
+            '<div class="actions"><button class="button secondary" id="copy-question" type="button" hidden>Copy question</button>' +
+            example_link + '</div><div id="question-copy-status" class="copy-status" role="status"></div>'
             '<p>Test the connection by asking your client to call <code>get_corpus_status</code> '
             'and <code>list_publications</code>, then read a complete method. '
             'Use each method with the evidence and applicability conditions stated in its text.</p>'
-            '<p>No skill installation is required. Ask your assistant: Use AI Operations Manager, read its usage guide, then help with my task.</p>'
             '<p>For first use call <code>get_corpus_status</code> with <code>include_guide: true</code>. '
             'Read <code>OM.G05</code> in <code>data.startup</code> and follow any <code>next_request</code> '
             'until the guide is complete. It uses the same snapshot as status. If a local subset lacks it, report that limit. '
