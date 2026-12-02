@@ -2,9 +2,9 @@
 id: OM.P10
 kind: pattern
 title: Test a Practice Change and Decide What to Keep
-version: 0.1.5
+version: 0.1.6
 language: en
-updated: 2026-11-30
+updated: 2026-12-02
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -43,8 +43,6 @@ relations:
 ---
 
 # OM.P10 — Test a Practice Change and Decide What to Keep
-
-This authored method supports a local operating decision. It is available as a public source text.
 
 <a id="OM.P10:use"></a>
 ## Use this when

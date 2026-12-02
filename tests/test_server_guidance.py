@@ -64,14 +64,14 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_publication_labels_and_application_status(self):
         async with self.session() as (client, init):
             self.assertNotRegex(init.instructions.lower(), r"\b(?:draft|preview)\b")
-            self.assertEqual('0.21.0', init.serverInfo.version)
+            self.assertEqual('0.21.1', init.serverInfo.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
             self.assertEqual({'available_units': 40, 'required_units': 48}, status['completeness'])
             self.assertNotIn('validation', status)
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
             self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
-                              'version': '0.21.0', 'language': 'en'}], pubs)
+                              'version': '0.21.1', 'language': 'en'}], pubs)
             tools = await client.list_tools()
             for tool in tools.tools:
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
@@ -270,9 +270,13 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                                 'expected and observed values at each step',
                                 'comparable evidence from the original affected batch',
                                 'request its identifier', 'source events and counter readings',
-                                'Keep the defect open'):
+                                'original discrepancy remains unexplained',
+                                'person authorised under the team’s policy decides the issue status'):
                 with self.subTest(instruction=instruction):
                     self.assertIn(instruction, branch)
+
+            self.assertNotIn('Keep the defect open', branch)
+            self.assertIn('agreed definition or acceptance example', text)
 
     async def test_general_route_survives_an_unavailable_software_profile(self):
         selection = json.loads((self.source / 'selections/public.json').read_text())

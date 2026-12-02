@@ -2,9 +2,9 @@
 id: OM.P15
 kind: pattern
 title: Reconstruct the Operating Arrangement
-version: 0.3.6
+version: 0.3.7
 language: en
-updated: 2026-12-01
+updated: 2026-12-02
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -48,8 +48,6 @@ relations:
 ---
 
 # OM.P15 — Reconstruct the Operating Arrangement
-
-This authored method supplies a way to build a bounded account of work. It is available as a public source text.
 
 <a id="OM.P15:use"></a>
 ## Use this when
@@ -126,7 +124,7 @@ Use the few boundaries that change this decision. A board is a representation of
 
 For shared provision, include prospective visits already implied by admitted or committed work, even if they have not reached the local queue. Keep optional demand separate from admitted work and remaining resource load separate from case residence time. [OM.M03](../models/OM.M03-shared-capacity-active-work-and-waiting.md) tests the explanation; [OM.P19](OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md) is appropriate only when the account reveals a consequential cross-case conflict.
 
-Kanban Pocket Guide chapters 4/6/8 and TameFlow chapter 8 supply the authoring input; see the [public bibliography](../../bibliography.md#seven-book-sources). No universal state count, cadence, SLE or WIP limit follows from these books.
+Kanban Pocket Guide chapters 4/6/8 and TameFlow chapter 8 supply the authoring input; see the [public bibliography](../../bibliography.md#OM.G08:seven-book-sources). No universal state count, cadence, SLE or WIP limit follows from these books.
 
 <a id="OM.P15:trade-offs-and-recheck"></a>
 ## Trade-offs and recheck

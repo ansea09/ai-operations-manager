@@ -20,7 +20,7 @@ from scripts.check_engineering_contracts import validate, schema_support
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTION = ROOT / "selections/public.json"
-REVISION = "aom-0.20.0-standing-on-bits"
+REVISION = "aom-0.21.1-editorial-use-and-transfer"
 SPEC = importlib.util.spec_from_file_location("prepare_public_selection_for_tests", ROOT / "scripts/prepare_public_selection.py")
 PREPARE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PREPARE)
@@ -104,7 +104,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                 self.assertEqual(uid, data['reading_context']['full_unit']['section'])
                 self.assertEqual(text.count('\n', 0, span['start_character']) + 1, span['line_start'])
                 count += 1
-        self.assertEqual(446, count)
+        self.assertEqual(447, count)
 
     def test_every_source_identifier_resolves_to_the_single_bibliography(self):
         cards = self.call('get_table_of_contents', publication='AOM.Library', expected_snapshot=self.snapshot)['data']['sections']
@@ -158,6 +158,16 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                 links = re.findall(r'<a href="standingonbits\.pdf#page=(\d+)">(\d+)</a>', groups[source])
                 self.assertEqual([(printed + 1, printed) for printed in printed_pages],
                                  [(int(sheet), int(label)) for sheet, label in links])
+
+    def test_software_dependency_and_portfolio_questions_have_separate_readings(self):
+        dependency = self.read("OM.G09:portfolio-dependencies")["data"]["text"]
+        comparison = self.read("OM.G09:portfolio-capacity-and-value")["data"]["text"]
+        self.assertIn("compatible test double", dependency)
+        self.assertIn("verify the real service", dependency)
+        self.assertNotIn("specialist-hours", dependency)
+        self.assertIn("11 specialist-hours", comparison)
+        self.assertIn("Count a shared sale once", comparison)
+        self.assertIn("bibliography.md#OM.G08:bits-dependencies", comparison)
 
     def test_checkpoint_example_uses_the_empirical_percentile_of_each_elapsed_time(self):
         text = self.read("OM.G03:age-at-checkpoints")["data"]["text"]
@@ -265,7 +275,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
     def test_current_source_revision_and_metadata_mapping_are_explicit(self):
         self.assertEqual([{"id": "AOM.Library", "revision": REVISION}], self.selection["source_revisions"])
         self.assertEqual([{"id": "AOM.Library", "title": "AI Operations Manager",
-                           "version": "0.21.0", "language": "en"}], self.selection["publications"])
+                           "version": "0.21.1", "language": "en"}], self.selection["publications"])
         for unit in self.selection["units"]:
             with self.subTest(id=unit["metadata"]["id"]):
                 self.assertTrue(unit["path"].startswith("corpus/en/") or (unit["metadata"]["id"] == "OM.G08" and unit["path"] == "corpus/bibliography.md"))

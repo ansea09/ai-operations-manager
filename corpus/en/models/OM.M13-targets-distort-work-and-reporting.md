@@ -2,9 +2,9 @@
 id: OM.M13
 kind: model
 title: Targets Can Distort Work and Reporting
-version: 0.2.4
+version: 0.2.5
 language: en
-updated: 2026-11-30
+updated: 2026-12-02
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -112,7 +112,7 @@ Recover when the version became usable, when it was offered and accepted, the su
 
 For completion targets, inspect original open cases as well as completed cases. [OM.M05](OM.M05-records-acceptance-and-metric-distortion.md) explains why clearing a long-waiting case can increase completed mean duration. Repeated expedites can keep displacing ordinary work despite an expedite WIP cap of one; account for actual occupied time and the deferred obligations. Independent qualified capacity can remove that displacement, so do not infer it from the label alone.
 
-If bad-news reports become earlier after a governance change, qualify what changed, the affected population and concurrent changes. Do not claim that publishing a dashboard created trust or that earlier reports prove improved delivery. Return a trace of the observed response and a supported proposal, including management attention and transition cost. CIO Guide chapters 3/4/8 and TameFlow's trust and signal discussions motivate these authored variants; the [public bibliography](../../bibliography.md#seven-book-sources) identifies these contributions and their limits.
+If bad-news reports become earlier after a governance change, qualify what changed, the affected population and concurrent changes. Do not claim that publishing a dashboard created trust or that earlier reports prove improved delivery. Return a trace of the observed response and a supported proposal, including management attention and transition cost. CIO Guide chapters 3/4/8 and TameFlow's trust and signal discussions motivate these authored variants; the [public bibliography](../../bibliography.md#OM.G08:seven-book-sources) identifies these contributions and their limits.
 
 <a id="OM.M13:usable-return-burden-and-short-path"></a>
 ## Usable return, burden and short path
@@ -124,13 +124,11 @@ Compare the full burden of changing governance: preparing forecasts, reviewing p
 The ordinary short path is to reuse a current purpose-and-consequence map and an adequate event reconciliation. If they establish an ordinary error, correct that error without redesigning incentives. Stop when the current decision has a supported account and action or a precise missing input. Reopen affected claims after a changed decision holder, reward or allocation rule, metric definition, population, recording system or accepted commitment.
 
 <a id="OM.M13:grounds"></a>
-## Grounds and checks
+## Sources and scope of the explanation
 
 Hope and Fraser's 2003 book, chapter 1, supplies the link between performance contracts, targets, rewards, resources and reporting, and acknowledges that such arrangements can be used responsibly. Bogsnes's second edition (2016), chapter 4, separates the purposes of target setting, forecasting and allocation. Their discussion informs the comparison between a combined and a separate forecast and resource decision. Allow for ordinary forecast error in either arrangement. This model does not prescribe replacing an organization's entire budgeting system.
 
 OPS.18 supplies the narrower requirement to recover observation coverage and affected populations before interpreting an apparent service improvement, and to retain protected conditions in the response. Its complete body was read through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. Attribution: Anatoly Levenchuk, FPF Library; see the [source licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The combined causal model and constructed cases are authored applications; OPS.18 is not presented as a general theory of incentives.
-
-Evaluation cases M13-A/B/C distinguish a supported allocation consequence and changed case selection, an indistinguishable aggregate caused by data migration, and a changed resource authority despite an unchanged written policy. They must preserve separate forecast, target, commitment and resource meanings, and must not infer misconduct or extra capacity.
 
 <a id="OM.M13:attribution"></a>
 ## Attribution and source scope

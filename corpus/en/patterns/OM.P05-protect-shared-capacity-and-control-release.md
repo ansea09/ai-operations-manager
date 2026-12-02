@@ -2,7 +2,7 @@
 id: OM.P05
 kind: pattern
 title: Protect Shared Capacity and Control Release
-version: 0.2.9
+version: 0.2.10
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -63,8 +63,6 @@ relations:
 ---
 
 # OM.P05 — Protect Shared Capacity and Control Release
-
-This is an authored method for AI Operations Manager. Examples are constructed. It is available as a public source text.
 
 <a id="OM.P05:use"></a>
 ## Use this when

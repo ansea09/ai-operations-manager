@@ -2,9 +2,9 @@
 id: OM.P03
 kind: pattern
 title: Discriminate the Operating Constraint
-version: 0.1.6
+version: 0.1.7
 language: en
-updated: 2026-12-01
+updated: 2026-12-02
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -47,8 +47,6 @@ relations:
 ---
 
 # OM.P03 — Discriminate the Operating Constraint
-
-This is an authored method for AI Operations Manager. The worked cases are constructed. It is available as a public source text.
 
 <a id="OM.P03:use"></a>
 ## Use this when

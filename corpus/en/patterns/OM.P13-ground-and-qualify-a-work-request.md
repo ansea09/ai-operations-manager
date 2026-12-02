@@ -2,9 +2,9 @@
 id: OM.P13
 kind: pattern
 title: Ground and Qualify a Work Request
-version: 0.4.1
+version: 0.4.2
 language: en
-updated: 2026-12-01
+updated: 2026-12-02
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -39,25 +39,12 @@ relations:
 
 # OM.P13 — Ground and Qualify a Work Request
 
-This is an authored method for AI Operations Manager. It is available as a public source text.
-
 <a id="OM.P13:use"></a>
 ## Use this when
 
-A ticket says what to build but not why; participants name different problems; an investigation is rejected because its answer is unknown; or a polished brief has no identifiable receiving use. The question is whether the request supplies enough grounds for a particular next step, and which part needs repair if it does not.
+Someone has asked for a change. Can the people who will do the work tell what problem it should solve, what obligation it meets or what opportunity it opens? If accounts differ, use one episode or the applicable requirement to establish what matters to the recipient. Give the recipient a short account of what happened, why it matters, what result they need and which question remains open. That may give the team enough to investigate while the cause and solution are still open.
 
-The first useful result is a qualified request: a bounded situation, its supported significance, the result being sought, the recipient or receiving decision, and the uncertainty that matters next. This is not a complete solution design, a method selection or permission to start work. Use [OM.P14](OM.P14-select-a-method-and-prepare-the-next-step.md) directly if a current adequate formulation already exists.
-
-<a id="OM.P13:software-search-entry-points"></a>
-## Software search entry points
-
-A **CI build failure** or broken developer tool can raise a work-request question: which operation failed, what evidence supports the repair, and what required behavior must remain? A concrete symptom and acceptance condition can suffice for a bounded repair. This pattern does not diagnose the build failure or supply tool-specific commands.
-
-A **UI label change** can be a sufficient small request when the location, intended wording and meaning of the displayed value are clear. Check the consequential ambiguity; do not require a new business case for every copy edit. If the request is already adequate, use the known procedure or P14 for the unresolved method question.
-
-An **integration contract** or **contract acceptance** disagreement calls for P13 when the expected behavior, governing version or receiving criterion is missing or contested. Recover the current contract and existing decisions before demanding a new specification. This route does not choose an API endpoint, retry policy or technical implementation from a search match.
-
-These are conditional entry points. The [software search guide in G04](../overview/compose-patterns-through-receiving-results.md#software-search-entry-points) separates the observed situation from the operating question and the technical work that may still be needed.
+A small repair can already be well grounded. If the team knows which operation failed, what should happen and how the recipient will check it, carry that information into the repair. Use the existing procedure, or [P14](OM.P14-select-a-method-and-prepare-the-next-step.md) if the team still needs to choose a method. A grounded request by itself establishes neither authorization nor readiness to start.
 
 <a id="OM.P13:mechanism"></a>
 ## Mechanism and alternatives
@@ -106,6 +93,17 @@ Use a compact note, not a mandatory new form: **situation and basis → reason t
 | Reframe or reconsider | A consequential premise is contradicted, the proposed means has no established purpose, or no worthwhile continuation is supported; route any change to an existing obligation to its responsible decision holder |
 
 These findings do not admit work, allocate resources, cancel a commitment or claim the intended result has been obtained. When result or acceptance framing remains open, use the receiving-use account in [OM.G01](../overview/from-team-work-to-recipient-use.md) and the work-product distinctions in [OM.G07](../concepts/operations-concepts-and-distinctions.md); OM.P02 qualifies evidence; OM.P04 handles operational readiness and admission. Use [OM.P12](OM.P12-reconcile-handoffs-and-recover-orphaned-work.md) when an existing necessary continuation may already be unclaimed, rather than assuming that naming a future recipient repairs it.
+
+<a id="OM.P13:software-search-entry-points"></a>
+## Software search entry points
+
+A **CI build failure** or broken developer tool can raise a work-request question: which operation failed, what evidence supports the repair, and what required behavior must remain? A concrete symptom and acceptance condition can suffice for a bounded repair. This pattern does not diagnose the build failure or supply tool-specific commands.
+
+A **UI label change** can be a sufficient small request when the location, intended wording and meaning of the displayed value are clear. Check the consequential ambiguity; do not require a new business case for every copy edit. If the request is already adequate, use the known procedure or P14 for the unresolved method question.
+
+An **integration contract** or **contract acceptance** disagreement calls for P13 when the expected behavior, governing version or receiving criterion is missing or contested. Recover the current contract and existing decisions before demanding a new specification. This route does not choose an API endpoint, retry policy or technical implementation from a search match.
+
+These are conditional entry points. The [software search guide in G04](../overview/compose-patterns-through-receiving-results.md#OM.G04:software-search-entry-points) separates the observed situation from the operating question and the technical work that may still be needed.
 
 <a id="OM.P13:constructed-example-introduce-automated-tests"></a>
 ## Constructed example: “introduce automated tests”

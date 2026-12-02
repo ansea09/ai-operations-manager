@@ -2,12 +2,12 @@
 id: OM.M11
 kind: model
 title: Scarce Expertise and Deferred Capability Work
-version: 0.3.6
+version: 0.3.7
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-01
+updated: 2026-12-02
 editorial_status: published
 distribution: public
 topics:
@@ -47,12 +47,12 @@ relations:
 
 # OM.M11 — Scarce Expertise and Deferred Capability Work
 
-This is an authored causal model. Its feedback mechanism is a candidate explanation for a specified operation and horizon. A plausible capability improvement is not established future capacity.
+The people you need for today's delivery may also be the people who can make tomorrow's work less dependent on them. Before deciding which work can wait, check whether it needs the same specialists at the same time and whether someone else is already qualified and available.
 
 <a id="OM.M11:question"></a>
 ## Question and boundary
 
-Use this model when the same specialists must deliver today's result and perform work intended to reduce tomorrow's dependence on them. The latter may include simplifying a tool, making a method usable by another qualified practitioner, coaching a colleague or maintaining a newly introduced practice.
+The proposed improvement might simplify a tool, prepare another practitioner to use a method, or provide the coaching and support a new practice requires. Estimate its demand on today's specialists. Count future capacity only when the new arrangement can supply it under the conditions in which it will be used.
 
 The question is whether shared qualified provision explains the deferral and whether a feasible change can improve the future position while preserving required service. Name the receiving result, relevant work family, present resource windows and horizon of the proposed benefit. Keep a local expertise concentration distinct from an enterprise-wide constraint: reducing it may not increase the result governed by another limiting condition.
 
@@ -84,9 +84,7 @@ The original dependence loop can be reinforced by successful delivery. A new rel
 
 This is a conditional mechanism. A release may retire old support, require no material additional attention or be operated by independent qualified provision. Its support can also vary with uptake and incidents. Recover the actual duty, whether it is new or already included, its start/end or review condition, period and demand basis, responsible provision and receiving service. Keep observed load separate from a prospective scenario, and avoid adding both a parent support allowance and its included episodes.
 
-For each consequential period compare continuing run work, accepted build work, protected availability and capability/transition work against the same usable calendars. The account must distinguish initial training and handover from later supervision, review and maintenance. A transfer that frees six hours after qualification may initially consume four more specialist-hours and may retain two hours of weekly review. It does not retroactively release the earlier window.
-
-The [constructed portfolio case](../cases/OM.C03-portfolio-starts-and-operating-load.md) starts with forty usable specialist-hours: sixteen run, four protected and twenty available for build. A new six-hour recurring duty leaves fourteen for an eighteen-hour accepted package. That four-hour deficit holds under the stated period and obligations. A qualified handoff retaining two review hours can restore eighteen build hours later; its transition and acceptance still need separate support. Independent provision already capable of the new duty can preserve the original twenty immediately under the case's conditions. None of these quantities is a staffing or reserve norm.
+Compare support, delivery, protected availability and handover against the same specialists’ calendars in each affected period. In the [constructed portfolio case](../cases/OM.C03-portfolio-starts-and-operating-load.md), the specialist spends four hours training and assessing the proposed successor in the first week and still covers the six-hour weekly duty. If the successor qualifies, has access and takes responsibility, the specialist retains two hours of weekly review. Only then does the handover free four specialist-hours a week. Someone already qualified and available could take the duty earlier. The case gives the calendars and shows how each alternative affects delivery.
 
 <a id="OM.M11:competing-explanations-and-a-discriminating-check"></a>
 ## Competing explanations and a discriminating check
@@ -139,13 +137,11 @@ Stop at a supported choice or a precise missing contribution. Do not require an 
 A different contributor can change the shared-demand account only for the work and decisions they can actually perform under the receiving conditions. Executing an established procedure and choosing a suitable method are different assignments. Include any required coaching, review, access and retained specialist judgment in the same calendar. A succession plan or a name in a tool supplies none of those contributions by itself. A qualified contributor with adequate current evidence can be used without repeating a training programme.
 
 <a id="OM.M11:grounds"></a>
-## Grounds and checks
+## Sources and scope of the explanation
 
 OPS.11.1 supplies shared-resource reconciliation, qualified alternatives, transition work and construction of feasible arrangements. OPS.20 supplies the separation of publication, training, receiving performance and retention under stated support. These methods were read through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, source commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. The feedback hypothesis and numerical example here are authored applications, not a full implementation of those methods. Attribution: Anatoly Levenchuk, FPF Library; see the [source licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
 
-Evaluation cases M11-A/B/C distinguish conflict on required joint provision, warranted deferral for protected work and changed independent provision. They must preserve the difference between promised and demonstrated future capability.
-
-Version 0.3.0 (26 November 2026) adds the conditional accumulation of post-launch run work and the distinction between transition and continuing handoff costs. The [public bibliography](../../bibliography.md#seven-book-sources) identifies the CIO and TameFlow editions, contributions and limits. Additional development branches must test a net-zero replacement duty, missing handoff qualification and an already qualified independent alternative.
+Version 0.3.0 (26 November 2026) adds the conditional accumulation of post-launch run work and the distinction between transition and continuing handoff costs. The [public bibliography](../../bibliography.md#OM.G08:seven-book-sources) identifies the CIO and TameFlow editions, contributions and limits.
 
 <a id="OM.M11:attribution"></a>
 ## Attribution and source scope

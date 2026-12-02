@@ -2,7 +2,7 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.5.0
+version: 0.5.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -52,7 +52,7 @@ relations:
 
 # Software Operations
 
-Use this profile first for operating decisions faced by Project Managers, Delivery Managers and Operations Managers in IT. Use it also when the work itself establishes the context, for example when a team asks whether it can ship a change while protecting on-call coverage. Start with the decision due now, the person who will use it and the software or service result that person needs. A job title alone may leave the domain unclear. If the actual case concerns another domain, use the [general operating questions in G04](compose-patterns-through-receiving-results.md).
+Use this profile first for operating decisions faced by Project Managers, Delivery Managers and Operations Managers in IT. Use it also when the work itself establishes the context, for example when a team asks whether it can ship a change while protecting on-call coverage. Start with the decision due now, the person who will use it and the software or service result that person needs. If you already know the question, [choose a method for the decision due now](#OM.G09:choose-the-method). A job title alone may leave the domain unclear. If the actual case concerns another domain, use the [general operating questions in G04](compose-patterns-through-receiving-results.md).
 
 <a id="OM.G09:identify-the-result"></a>
 ## Identify the software result and who can accept it
@@ -88,9 +88,12 @@ Carry the open decision into the work product and its completion criteria. If tw
 <a id="OM.G09:portfolio-dependencies"></a>
 ### Which dependency gates development, and which gates delivery?
 
-Two proposed features use the same partner API. If its contract is still undecided, hold the implementation that depends on it. Once the contract is agreed and a compatible test double is available, the teams can build and test their integrations in parallel with partner activation, subject to capacity. Before accepting either feature for customers, verify the real service, access for the intended audience and the agreed behaviour. Put each dependency against the action it actually gates.
+**Constructed example.** Two proposed features use the same partner API. If its contract is still undecided, hold the implementation that depends on it. Once the contract is agreed and a compatible test double is available, the teams can build and test their integrations in parallel with partner activation, subject to capacity. Before accepting either feature for customers, verify the real service, access for the intended audience and the agreed behaviour. Put each dependency against the action it actually gates. [Standing on Bits, pp. 54–56](../../bibliography.md#OM.G08:bits-dependencies)
 
-For a portfolio comparison over the same period, count six specialist-hours to build the shared component once, then two and three hours for the respective integrations. Both features together need **11 specialist-hours**. For the paid feature, identify the sale it enables, its contribution after truly variable costs and when cash is due. Count a shared sale once. If the other feature aims to reduce failed sign-ups, name who will observe that change and over what period. An exploration can buy a go/no-go decision within a spending limit. An incident fix can avoid an estimated loss under a stated scenario. Keep each of those results visible in the comparison. [Standing on Bits, pp. 54–56](../../bibliography.md#OM.G08:bits-dependencies)
+<a id="OM.G09:portfolio-capacity-and-value"></a>
+## How much specialist time do these features need, and what would each deliver?
+
+**Constructed example.** Two proposed features share a partner API. Over the period under review, the shared component takes six specialist-hours. The integrations take another two and three hours respectively. Both features together need **11 specialist-hours**. Count the shared build once when comparing the pair with other uses of the specialist’s time. For the paid feature, identify the sale it enables, its contribution after truly variable costs and when cash is due. Count a shared sale once. If the other feature aims to reduce failed sign-ups, name who will observe that change and over what period. An exploration can buy a go/no-go decision within a spending limit. An incident fix can avoid an estimated loss under a stated scenario. Keep each of those results visible in the comparison. [Standing on Bits, pp. 54–56](../../bibliography.md#OM.G08:bits-dependencies)
 
 <a id="OM.G09:handoff-within-scope"></a>
 ## When can this request go to the team?
@@ -171,7 +174,7 @@ If the unresolved choice concerns the request's grounds, next action, receiving 
 <a id="OM.G09:check-counter-meaning"></a>
 ## Which quantity is the counter showing?
 
-When a counter labelled “Accepted” starts at the plan and falls as work is processed, test whether it shows the number of items remaining. The label states the intended meaning. Direction alone cannot establish what the software counted. Give QA two predictions to compare with the actual display, alongside the source events for one identified batch on one build. Take the first reading before any event, then record each known outcome, including a rejection. If the report involves two displayed counts, such as “Accepted” and “Rejected”, ask QA to record both actual readings before the first event and after every event, even when one count stays unchanged. Put these two observed columns next to the predictions and source event IDs in the engineer's copy. The previous row supplies the before reading for the next event.
+When a counter labelled “Accepted” starts at the plan and falls as work is processed, test whether it shows the number of items remaining. The label tells the user what the screen claims to show. Check the agreed definition or acceptance example to establish what the counter should count. If that definition is missing, keep both meanings open. The direction of the counter alone cannot establish which events it counted. Give QA two predictions to compare with the actual display, alongside the source events for one identified batch on one build. Take the first reading before any event, then record each known outcome, including a rejection. If the report involves two displayed counts, such as “Accepted” and “Rejected”, ask QA to record both actual readings before the first event and after every event, even when one count stays unchanged. Put these two observed columns next to the predictions and source event IDs in the engineer's copy. The previous row supplies the before reading for the next event.
 
 **Constructed example.** An import has four files. Each file gets one final outcome; a rejected file finishes processing. These are expected values for the same events. QA fills in the actual display readings during the run.
 
@@ -186,7 +189,7 @@ Write down which meaning of “remaining” the process uses. A rejection that c
 
 At the first discrepancy, follow that item from the known action to the recorded event, the stored aggregate, the named field in the service response and the displayed value. Do this even when the screen exactly matches the remaining count: an incorrect aggregate can produce the same number. If the event is missing, duplicated or misclassified, give the event owner that first incorrect transition. If the events are right but the aggregate or service field is already wrong, give the owner of the summary the last correct and first incorrect values. If the service sends the correct counts but the screen displays the remaining field as accepted, give the interface owner the field names, values and labels for that step.
 
-**If the defect does not reproduce**, give QA two actions in the handoff. First, keep the conditions and results of the control run: build, environment, test batch, sequence of events, and expected and observed values at each step. Second, ask the person who reported the defect for comparable evidence from the original affected batch. For a shipment, request its identifier, the terminal build or time of receipt, and the source events and counter readings around the reported discrepancy. If the reporter has only a shipment ID and a time, the engineer can use them to locate the relevant records. Give the engineer the control trace and the request for the original evidence together. Keep the defect open while the two runs are compared.
+**If the defect does not reproduce**, give QA two actions in the handoff. First, keep the conditions and results of the control run: build, environment, test batch, sequence of events, and expected and observed values at each step. Second, ask the person who reported the defect for comparable evidence from the original affected batch. For a shipment, request its identifier, the terminal build or time of receipt, and the source events and counter readings around the reported discrepancy. If the reporter has only a shipment ID and a time, the engineer can use them to locate the relevant records. Give the engineer the control trace and the request for the original evidence together. Record that the original discrepancy remains unexplained. The person authorised under the team’s policy decides the issue status.
 
 Once a discrepancy has been located and corrected, verify the intended quantity before, during and after processing on the candidate build.
 

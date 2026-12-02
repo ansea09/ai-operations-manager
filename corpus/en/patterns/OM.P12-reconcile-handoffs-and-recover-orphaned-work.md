@@ -2,7 +2,7 @@
 id: OM.P12
 kind: pattern
 title: Reconcile Handoffs and Recover Orphaned Work
-version: 0.4.0
+version: 0.4.1
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -44,8 +44,6 @@ relations:
 
 # OM.P12 — Reconcile Handoffs and Recover Orphaned Work
 
-This is an authored method for AI Operations Manager. It specifies a diagnostic and recovery procedure. It is available as a public source text.
-
 <a id="OM.P12:use"></a>
 ## Use this when
 
@@ -54,13 +52,6 @@ A sender believes the next team has the work, but no responsible continuation ca
 The receiving question is which necessary continuation is unclaimed, merely unrecorded, explicitly queued, rejected, cancelled or already under way. A blank assignee or missing acceptance event is a signal to investigate, not a finding of lost work.
 
 The first useful result is a reconciled handoff account and an authorized recovery proposal, or a bounded conclusion that the work was not orphaned. The method can finish by correcting the representation; it need not create a new workflow or move every card.
-
-<a id="OM.P12:software-search-entry-points"></a>
-## Software search entry points
-
-A **QA result handoff**, a review awaiting a receiver, or a task returned after testing can raise the question of who owns the required continuation. For a **QA handoff**, compare the tested version, result, receiving rule and any later return before classifying the gap. A closed test record does not by itself accept a release; a later return does not by itself invalidate the earlier check. Use P14 when the open question is which result can be reused or what additional check is warranted, and P12 when responsibility for that continuation needs reconciliation.
-
-An owned service queue can establish responsibility without a personal acknowledgement. Missing comments or an empty assignee leave evidence unresolved; they do not prove orphaned work. Read the procedure below before applying this entry point. The [software search guide in G04](../overview/compose-patterns-through-receiving-results.md#software-search-entry-points) also provides alternative queries and scope limits.
 
 <a id="OM.P12:mechanism"></a>
 ## Mechanism and live alternatives
@@ -125,6 +116,13 @@ Return the affected case and version, expected continuation, transfer rule, evid
 For a confirmed unclaimed continuation, name the evidence and scope that establish the gap. If authority or the receiving arrangement is disputed, retain that dispute. An explicit decline is a useful event but does not by itself settle who must now discharge an outstanding obligation.
 
 Use [OM.P11](OM.P11-discover-and-account-for-invisible-work.md) when recovery reveals missing coordination or enabling work. Use [OM.P05](OM.P05-protect-shared-capacity-and-control-release.md) for capacity and [OM.P06](OM.P06-reconcile-scope-forecast-and-promise.md) for a changed promise. Use [OM.P04](OM.P04-prepare-and-admit-work-proportionately.md) for proportionate preparation and admission when that question remains open. OM.P08 (final acceptance) remains planned. A consumer description or a link does not establish that its check was completed.
+
+<a id="OM.P12:software-search-entry-points"></a>
+## Software search entry points
+
+A **QA result handoff**, a review awaiting a receiver, or a task returned after testing can raise the question of who owns the required continuation. For a **QA handoff**, compare the tested version, result, receiving rule and any later return before classifying the gap. A closed test record does not by itself accept a release; a later return does not by itself invalidate the earlier check. Use P14 when the open question is which result can be reused or what additional check is warranted, and P12 when responsibility for that continuation needs reconciliation.
+
+An owned service queue can establish responsibility without a personal acknowledgement. Missing comments or an empty assignee leave evidence unresolved; they do not prove orphaned work. Use the [handoff procedure](#OM.P12:procedure) to check which situation applies. The [software search guide in G04](../overview/compose-patterns-through-receiving-results.md#OM.G04:software-search-entry-points) also provides alternative queries and scope limits.
 
 <a id="OM.P12:constructed-example-a-review-request-with-no-accepted-owner"></a>
 ## Constructed example: a review request with no accepted owner
