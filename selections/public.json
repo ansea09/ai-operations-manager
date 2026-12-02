@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "ed9fe266ca70a90ccba7f1051b421722aa3417a3b146d82523ee62d7223756db"
+      "sha256": "d74e54c5cccec2fb402f2ca61192122e58b72c1fbb4ceaaa79f5180a8d0cf9a0"
     }
   ],
   "publications": [
@@ -35,14 +35,14 @@
       "id": "AOM.Library",
       "language": "en",
       "title": "AI Operations Manager",
-      "version": "0.19.2"
+      "version": "0.20.0"
     }
   ],
   "scope": "authored_public_library_v1",
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.19.2-dbr-replenishment"
+      "revision": "aom-0.20.0-standing-on-bits"
     }
   ],
   "unavailable_entries": [
@@ -335,7 +335,7 @@
       "path": "corpus/en/concepts/classify-work-for-a-decision.md"
     },
     {
-      "expected_body_sha256": "c4ef4f2433e663bdced6379d1df0471a5ff071106ed9fde2872015545bc3dcfb",
+      "expected_body_sha256": "f4277c2c642be8e70ee0bb1081ddcf2152d990085d2e227c3ca3a50eb1a991c7",
       "metadata": {
         "applicability": "A cumulative flow, cycle-time, aging or throughput chart is being used to explain delay or justify a change.\nA visible pattern may arise from operating behavior, population selection or the observation procedure.",
         "author": "Anna Lubenchenko",
@@ -378,6 +378,7 @@
           }
         ],
         "source_refs": [
+          "source:TENDON-STANDING-ON-BITS-2022",
           "source:AOM-SEVEN-BOOKS-2026-11-26",
           "source:Vacanti-ActionableAgile-2015",
           "source:Vacanti-Seele-FlowMetrics-2022",
@@ -388,7 +389,7 @@
           "flow-capacity",
           "service-portfolio"
         ],
-        "unit_version": "0.1.5",
+        "unit_version": "0.2.0",
         "validation_refs": []
       },
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
@@ -576,7 +577,7 @@
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "ed9fe266ca70a90ccba7f1051b421722aa3417a3b146d82523ee62d7223756db",
+      "expected_body_sha256": "d74e54c5cccec2fb402f2ca61192122e58b72c1fbb4ceaaa79f5180a8d0cf9a0",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -607,13 +608,13 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.6.3",
+        "unit_version": "0.7.0",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"
     },
     {
-      "expected_body_sha256": "a890f8d724b196b2ba18593155e007fe23397f4c3704a3136bc7f071d7b6a0ba",
+      "expected_body_sha256": "64a675b1f815bc7c5abccd7b3eb6a60121b32741325280597b4e604b062d6c58",
       "metadata": {
         "applicability": "A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.\nThe case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.",
         "author": "Anna Lubenchenko",
@@ -665,14 +666,15 @@
         "source_refs": [
           "source:SOURCE-SOFTWARE-OPERATIONS-PROFILE",
           "source:AOM-WORK-ITEM-BOUNDARIES-2026-12-01",
-          "source:TENDON-TAMEFLOW-2022"
+          "source:TENDON-TAMEFLOW-2022",
+          "source:TENDON-STANDING-ON-BITS-2022"
         ],
         "title": "Software Operations",
         "topics": [
           "software-operations",
           "library-use"
         ],
-        "unit_version": "0.4.2",
+        "unit_version": "0.5.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-operations.md"
@@ -1277,7 +1279,7 @@
       "path": "corpus/en/patterns/OM.P04-prepare-and-admit-work-proportionately.md"
     },
     {
-      "expected_body_sha256": "f072340ea0244055cb8076fa115b8028bdadb2b2e667632c98ae1c187331d2c7",
+      "expected_body_sha256": "7372992915f0364643c059b30384575af5146717a53f75669d40bc06528f74e5",
       "metadata": {
         "applicability": "Several works or services claim the same capability or resource window.\nA new start, return, batch policy or WIP change could alter what can be completed.",
         "author": "Anna Lubenchenko",
@@ -1338,7 +1340,7 @@
           "flow-capacity",
           "service-portfolio"
         ],
-        "unit_version": "0.2.8",
+        "unit_version": "0.2.9",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P05-protect-shared-capacity-and-control-release.md"
@@ -1611,7 +1613,7 @@
       "path": "corpus/en/patterns/OM.P11-discover-and-account-for-invisible-work.md"
     },
     {
-      "expected_body_sha256": "af8d71ab0e50ab3c080050a5b3d02e16cc7ea1399eda5970a148d549a16e7b9d",
+      "expected_body_sha256": "234b0c5d93ae22547fe7386773ff3130f6b1e90ea96f236c92444ea0dc7ef077",
       "metadata": {
         "applicability": "A request, completed contribution or expected acceptance has no reliable account of its next responsible step.\nThe practitioner can inspect the applicable handoff rule and evidence from the sending and receiving sides.",
         "author": "Anna Lubenchenko",
@@ -1642,6 +1644,7 @@
           }
         ],
         "source_refs": [
+          "source:TENDON-STANDING-ON-BITS-2022",
           "source:AOM-OPS-GUIDES-2026-11-26",
           "source:AOM-R1R4-2026-11-26",
           "https://github.com/ailev/FPF/blob/6888fbeafda36109c23755ae3bf8869c82d9cfc0/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5057-L5265",
@@ -1651,7 +1654,7 @@
         "topics": [
           "handoffs-acceptance"
         ],
-        "unit_version": "0.3.7",
+        "unit_version": "0.4.0",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md"
@@ -1993,7 +1996,7 @@
       "path": "corpus/en/patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md"
     },
     {
-      "expected_body_sha256": "5a5e17d9553c650136316d60b0dc794fd797288e9fb8b2e6a78df893f64aa234",
+      "expected_body_sha256": "6d9b110ab4129939a983ce1183ed62347f8d73fea6284e76dda0c1312d46a780",
       "metadata": {
         "applicability": "Individually reasonable admission, service, improvement or financial decisions cannot coexist under the same resource and protection conditions.\nNew releases create future operating demand or a proposed reallocation moves burden to another commitment or recipient.",
         "author": "Anna Lubenchenko",
@@ -2056,7 +2059,7 @@
           "flow-capacity",
           "commitments-forecasting"
         ],
-        "unit_version": "0.1.5",
+        "unit_version": "0.1.6",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md"

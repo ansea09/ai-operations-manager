@@ -2,12 +2,12 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.4.2
+version: 0.5.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-01
+updated: 2026-12-02
 editorial_status: published
 distribution: public
 topics:
@@ -24,6 +24,8 @@ source_refs:
     description: Authored decision rules for grouping, splitting and counting software work and its products.
   - id: TENDON-TAMEFLOW-2022
     description: Chapters 11 and 13–14 distinguish DBR input protection, CCPM/MOVE deadline protection and productive, protective and excess capacity; the software examples are authored applications.
+  - id: TENDON-STANDING-ON-BITS-2022
+    description: Steve Tendon, Standing on Bits, first edition. Pages 17 and 34–38 describe the two release signals, pp. 25–31 and 44–48 distinguish three views of the constraint, and pp. 49–50 and 54–56 connect project and portfolio decisions to software work.
 relations:
   - type: explains
     target: OM.G02
@@ -83,6 +85,13 @@ In team decisions and customer updates, keep a proposed relationship conditional
 
 Carry the open decision into the work product and its completion criteria. If two rules can apply in the same situation, a separate example for each rule leaves the overlap unresolved. Ask the authorised person what happens to the existing behaviour when the proposed rule applies: is it kept as well, replaced, or governed by a different condition? Record the answer and its source against that shared situation. Until settled, mark that row open in both the acceptance record and the message to the recipient. Ask only about relationships that could change this decision.
 
+<a id="OM.G09:portfolio-dependencies"></a>
+### Which dependency gates development, and which gates delivery?
+
+Two proposed features use the same partner API. If its contract is still undecided, hold the implementation that depends on it. Once the contract is agreed and a compatible test double is available, the teams can build and test their integrations in parallel with partner activation, subject to capacity. Before accepting either feature for customers, verify the real service, access for the intended audience and the agreed behaviour. Put each dependency against the action it actually gates.
+
+For a portfolio comparison over the same period, count six specialist-hours to build the shared component once, then two and three hours for the respective integrations. Both features together need **11 specialist-hours**. For the paid feature, identify the sale it enables, its contribution after truly variable costs and when cash is due. Count a shared sale once. If the other feature aims to reduce failed sign-ups, name who will observe that change and over what period. An exploration can buy a go/no-go decision within a spending limit. An incident fix can avoid an estimated loss under a stated scenario. Keep each of those results visible in the comparison. [Standing on Bits, pp. 54–56](../../bibliography.md#OM.G08:bits-dependencies)
+
 <a id="OM.G09:handoff-within-scope"></a>
 ## When can this request go to the team?
 
@@ -113,6 +122,34 @@ For an infrastructure incident, distinguish the time allowed by the service agre
 
 If protection regularly runs out, inspect the delayed operations: missing input, approval or access; correction and retesting; unavailable shared specialists; failed mobilisation; or changed demand. More ready tickets may increase waiting without helping the release. A longer date may leave the same unavailable specialist. Compare preparation, reduced rework, a qualified reserve, a different sequence and an agreed service change by their effect on accepted releases and continuing service, retaining original promises in the evidence.
 
+<a id="OM.G09:two-level-release"></a>
+### When can the next item or the next package enter?
+
+In a two-level Drum–Buffer–Rope (DBR) arrangement, specify the smallest package that will deliver a named outcome to its recipient. Tendon calls this a *Minimal Outcome-Value Effort* (MOVE). Identify the front package in the queue before the constrained team and the items from that package the team still has to take. Two events can occur at different places and times.
+
+| Observed event | Release decision |
+| --- | --- |
+| The constrained operation takes an eligible item from waiting into processing. | Apply the [item replenishment rule in P05](../patterns/OM.P05-protect-shared-capacity-and-control-release.md#OM.P05:choose-buffer-protection). Check the eligible supply left against its target. If it falls below target and the start conditions hold, release the next prepared item from the front package into the team's process. Record its later arrival at the constrained operation separately. |
+| The constrained team takes **its last outstanding item from the front package into the team's process**. | The front package leaves the queue before that team. Move the queued packages forward. The vacant slot at the back signals that the portfolio may admit the next prepared package into the overall flow. Check its inputs, system work-in-process limit and available capacity before recording an actual admission. |
+
+Suppose team B has four items in the front package and another team still owes a deployment. A pull at B's constrained verification step leaves the supply below target. B admits its third item at the team entrance. The package stays at the front. When B admits its fourth item after a later pull, one package slot opens even though B still has work in process and deployment is outstanding. If the next package lacks access, hold it at the entrance. A repeated notification or the later completion of B's fourth item frees no second slot. The recipient's acceptance and the remaining time margin belong to the delivery promise. [Standing on Bits, pp. 17, 34–36, 38](../../bibliography.md#OM.G08:bits-release)
+
+<a id="OM.G09:help-or-replan"></a>
+### Who needs help today, and when should the portfolio change pace?
+
+Name the recipient's result and due date. Look back at comparable completed passages to find where items spent time, including waiting. Look ahead at each team's share of the selected packages. Some of those items may still be upstream. Estimate clearance as **assigned volume / observed throughput** in consistent units. For example, B has 12 comparable items at 3 per week (4 weeks), and C has 10 at 5 per week (2 weeks). The counts include any work already ahead, the stated capacity remains available, and no extra work arrives or competes for it. At zero throughput the ratio gives no finite clearance time. For a delivery promise, also check readiness, dependencies, variability and acceptance. [Standing on Bits, pp. 25, 27, 29–31, including the correction on p. 30](../../bibliography.md#OM.G08:bits-constraint)
+
+For work in progress, follow **the same package and team** across successive readings. Suppose B advances from 40% to 70% of its package scope while its share of delivery margin consumed rises from 65% to 68%. C advances from 40% to 45% while its margin use rises from 50% to 80%. Investigate C first. If C is waiting for one customer's test data, help obtain them and check whether C resumes.
+
+If C can now sustain only 2 items per week, its ten items would take 5 weeks, longer than B's four. Before moving the pacing point, trace late handoffs to the recipient, check whether the change persists and whether relieving C would improve the result. If those checks support C as the new constraint, reconsider where to replenish eligible work and sequence the remaining packages against C's capacity and existing commitments. [Constraint diagnosis in P03](../patterns/OM.P03-discriminate-the-operating-constraint.md#OM.P03:procedure) · [Standing on Bits, pp. 44–46, 48](../../bibliography.md#OM.G08:bits-constraint)
+
+<a id="OM.G09:critical-chain-software"></a>
+### Which package comes first when software feeds a critical-chain project?
+
+When software feeds a shared project milestone, use the agreed Critical Chain Project Management (CCPM) plan to order the software packages. The team releases individual items when their inputs, capacity and pull conditions permit. For a Friday test on a physical stand, identify the compatible build, the person who can verify it, and the latest handover the test team can use. A higher-margin feature later in the queue may use a genuinely spare slot. Moving it ahead on the same reviewer requires checking what happens to the test.
+
+If the reviewer can deliver the build only after the stand window, take the feasible handover time to the project owner. Compare securing review capacity, agreeing a smaller testable scope and booking another stand window. The person authorised to change the joint commitment confirms any change with the affected teams. Once the window or scope changes, update the package order and test the individual starts again. [Portfolio commitments in P19](../patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md) · [Standing on Bits, pp. 49–50](../../bibliography.md#OM.G08:bits-critical-chain)
+
 <a id="OM.G09:choose-the-method"></a>
 ## Choose the method by the decision due now
 
@@ -124,7 +161,7 @@ If the unresolved choice concerns the request's grounds, next action, receiving 
 | --- | --- |
 | **[What problem are we solving, and what can start?](compose-patterns-through-receiving-results.md#OM.G04:request-purpose)** | When the receiving decision or intended behaviour is unclear, use [P13](../patterns/OM.P13-ground-and-qualify-a-work-request.md) to obtain the clarification that changes the work. With the purpose established, [P14](../patterns/OM.P14-select-a-method-and-prepare-the-next-step.md) prepares a method, inputs, next action, work product and recipient. Use [P04](../patterns/OM.P04-prepare-and-admit-work-proportionately.md) if permission and readiness to start remain open. |
 | **[Can we promise this release or admit another project?](compose-patterns-through-receiving-results.md#OM.G04:delivery-promise)** | Identify remaining work, the shared reviewer or environment, protected support time and the actual calendar. Distinguish selection for the plan, admission to a staffed slot and observed start. [P05](../patterns/OM.P05-protect-shared-capacity-and-control-release.md) compares feasible sequences and identifies what a new start would displace. [P06](../patterns/OM.P06-reconcile-scope-forecast-and-promise.md) returns a forecast with its scope and assumptions to the person who can make or revise the promise. Use [P19](../patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md) when several initiatives draw on the same service or recovery provision. |
-| **What is delaying delivery?** | Reconstruct one request through its actual operations and waiting periods. [P03](../patterns/OM.P03-discriminate-the-operating-constraint.md) tests competing explanations. If the clue is a chart or status count, use [P02](../patterns/OM.P02-qualify-the-evidence.md) to check the unit, entry and exit events, and clock before using it to change staffing or admission. |
+| **What is delaying delivery?** | Reconstruct one request through its actual operations and waiting periods. [P03](../patterns/OM.P03-discriminate-the-operating-constraint.md) tests competing explanations. If the clue is a chart or status count, use [P02](../patterns/OM.P02-qualify-the-evidence.md) to check the unit, entry and exit events, and clock before using it to change staffing or admission. Compare an open item's age with [time from the same start to the current checkpoint](../concepts/read-flow-charts-and-test-the-explanation.md#OM.G03:age-at-checkpoints). If a blocker went beyond the team, [trace the decision back to resumed work](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md#OM.P12:escalation-return). |
 | **Why does a displayed count move in the wrong direction?** | Use the [counter check](#OM.G09:check-counter-meaning) to compare the named quantity and the work remaining against the same events. Include the distinguishing step in the investigation prepared with [P14](../patterns/OM.P14-select-a-method-and-prepare-the-next-step.md). |
 | **[Did the work reach its next owner?](compose-patterns-through-receiving-results.md#OM.G04:approval-wait)** | With [P12](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md), trace sending, receipt, the rule assigning responsibility and the next required operation. A staffed queue may already own the continuation. If it is unclaimed, identify the actual receiving route and retain the original waiting time. |
 | **[Where did engineering time go?](compose-patterns-through-receiving-results.md#OM.G04:unaccounted-work)** | With [P11](../patterns/OM.P11-discover-and-account-for-invisible-work.md), trace tooling, environment repair, support or review to the work it enabled. Reconcile time already charged elsewhere. If an investment competes with today's service, [T01](../tradeoffs/deliver-now-or-invest-in-future-capability.md) compares present protection, transition cost and the conditions under which the capability can free usable time. |
@@ -164,3 +201,5 @@ For a report of a failed export, the next useful product may be smaller still. U
 ## Attribution and source scope
 
 Anna Lubenchenko authored this English application guide. Its treatment of scope, cross-tool evidence and acceptance draws on her Software Operations profile. The buffer section applies the shared AOM method and Steve Tendon's *The Book of TameFlow* (17 January 2022), chs. 11 and 13–14, preserving the distinctions between prepared input, deadline margin and qualified capacity. The source entries are `source:SOURCE-SOFTWARE-OPERATIONS-PROFILE` and `source:TENDON-TAMEFLOW-2022` in [OM.G08](../../bibliography.md). Each linked AOM material identifies its own methodological sources. The timetable, release, import and export examples are constructed. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+The two release decisions, the three views of a constraint, software package dependencies and critical-chain coordination draw on Steve Tendon's [Standing on Bits, first edition](../../bibliography.md#OM.G08:TENDON-STANDING-ON-BITS-2022). The package, team, API and test-stand examples use constructed inputs.

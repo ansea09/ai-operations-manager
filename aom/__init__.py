@@ -1,3 +1,3 @@
 """Local AI Operations Manager library core; no MCP transport or model runtime."""
 
-__version__ = "0.19.2"
+__version__ = "0.20.0"

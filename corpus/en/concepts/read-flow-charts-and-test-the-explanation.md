@@ -2,9 +2,9 @@
 id: OM.G03
 kind: guide
 title: Read Flow Charts and Test the Explanation
-version: 0.1.5
+version: 0.2.0
 language: en
-updated: 2026-11-30
+updated: 2026-12-02
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -18,6 +18,8 @@ applicability:
   - A cumulative flow, cycle-time, aging or throughput chart is being used to explain delay or justify a change.
   - A visible pattern may arise from operating behavior, population selection or the observation procedure.
 source_refs:
+  - id: TENDON-STANDING-ON-BITS-2022
+    description: Pages 63–65 compare age at successive workflow checkpoints. AOM calculates empirical percentiles from observations and distinguishes the mean from the median when using pp. 39 and 62.
   - id: AOM-SEVEN-BOOKS-2026-11-26
     description: Authored application informed by the cited seven-book sources; public editions, bounded contributions and transfer limits are identified in the bibliography.
   - id: Vacanti-ActionableAgile-2015
@@ -137,6 +139,23 @@ A historical percentile line describes the selected sample under a stated quanti
 In an aging view, a historical completed-duration line is a reference for review, not remaining time or an automatic priority instruction. A case's current blocker, acceptance window and useful available response can make a younger case more urgent. A local service target can be useful even without historical data, but it has no empirical probability merely because a chart labels it “85%.”
 
 A service requirement and a process-monitoring limit also have different meanings. Do not draw ordinary mean-plus-sigma lines on an unqualified series and call them assurance. Do not conclude that all control charts are invalid because durations are skewed. Use an applicable monitoring design and response rule through [OM.P18](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md); [OM.M12](../models/OM.M12-tampering-amplifies-process-variation.md) addresses disturbance from unsupported repeated adjustment.
+
+<a id="OM.G03:age-at-checkpoints"></a>
+## Compare age from one start to the exit of each stage
+
+Choose a comparable work class, route and calendar. For each item, measure from the same start to the exit of analysis, development and testing. Each checkpoint has its own distribution. Include waiting and processing. If items can skip a stage or return to it, specify which passages and which exit qualify. For an open item, keep the original start when it changes columns and record where it is waiting or being worked on now.
+
+Five items on the same route reached these exits after the stated number of calendar days. For the empirical 80th percentile (P80), sort the five values within each row and take rank `ceil(0.80 × 5) = 4`.
+
+| Days from the same start | A | B | C | D | E | P80 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| To exit from analysis | 0.5 | 1 | 2 | 1 | 4 | 2 |
+| To exit from development | 1 | 2 | 3 | 7 | 6 | 6 |
+| To exit from testing | 2 | 3 | 4 | 8 | 18 | 8 |
+
+The testing row has mean 7 days, median 4 and P80 of 8. Multiplying the mean by a fixed factor cannot establish the percentile. Taking P80 separately for time spent *within* each stage and adding those values would give 2 + 2 + 1 = 5 days for these same items. Measure the elapsed time to the checkpoint directly.
+
+A sixth item enters testing on day 9 after waiting for data. Its age already exceeds the 8-day reference. Check whether the tester received usable data and can still use the acceptance window. If the data are missing, ask their owner to supply them. Keep this open item's age alongside the five observed exits. At the cutoff its time to exit testing is right-censored. For a remaining-time forecast, account for the age already reached and for open items that could change the comparison. [Standing on Bits, pp. 39, 62–65](../../bibliography.md#OM.G08:bits-age)
 
 <a id="OM.G03:return-stop-and-reopen"></a>
 ## Return, stop and reopen

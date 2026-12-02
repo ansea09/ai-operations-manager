@@ -2,12 +2,12 @@
 id: OM.P05
 kind: pattern
 title: Protect Shared Capacity and Control Release
-version: 0.2.8
+version: 0.2.9
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-01
+updated: 2026-12-02
 editorial_status: published
 distribution: public
 topics:
@@ -157,6 +157,8 @@ Start with the result or operating window at risk. A time margin, prepared stock
 5. **Choose the signal and consequential action.** In CCPM project-buffer or TameFlow MOVE-buffer control, interpret consumption together with progress toward the protected result; a red signal is not itself proof that the date has already been missed. In DBR, distinguish the routine pull that triggers replenishment from a warning that the next eligible input may arrive too late. For capacity, act before the last usable qualified window disappears. Carry the chosen quantity, action, owner and response window into the operating rule below.
 
 **What starts DBR replenishment?** On Tendon's team board, the constraint takes an eligible item from *Waiting for* into *In process*. That pull sends the signal upstream. If the remaining ready supply is below target and the release conditions hold, the entrance can release the next fully prepared item. If the pull leaves supply at or above target, hold the additional release. Record the pull, any actual release, and the later arrival of eligible work at the constraint as distinct events. A portfolio commitment, completion of the item and customer acceptance each record something else.
+
+If the portfolio also limits whole software packages ahead of the team, use the [two-level release example](../overview/software-operations.md#OM.G09:two-level-release) to determine which pull frees a package slot.
 
 When someone reports “two hours of buffer,” establish which clock they mean. For DBR, compare the usable processing time covered by eligible input with the time needed for replenishment to reach the constraint. For MOVE, check progress, the agreed delivery date and feasible recovery. A red MOVE signal calls for a delivery review. The upstream DBR release still depends on the constraint's pull and the applicable release rule.
 

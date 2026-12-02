@@ -2,12 +2,12 @@
 id: OM.P19
 kind: pattern
 title: Reconcile Portfolio Starts, Buffers and Operating Commitments
-version: 0.1.5
+version: 0.1.6
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-11-30
+updated: 2026-12-02
 editorial_status: published
 distribution: public
 topics:
@@ -107,6 +107,8 @@ A compact account can use these positions:
 Only maintain detail that can affect the decision. Normalize within each resource and calendar before comparing demands. A count of projects or the longest average elapsed column does not establish how much qualified provision is required. Conditional future scenarios should remain distinct; do not silently sum mutually exclusive options as though all are committed, or ignore simultaneous obligations because they have different sponsors.
 
 An analytical comparison horizon need not be a common deadline. Use a real integration point when multiple contributions are jointly required. Do not invent a shared commitment for independent recipients to make timelines line up. Conversely, if one mandatory contribution is late, a healthy aggregate or high count of completed children does not satisfy that joint result.
+
+For software packages, use the [team workload and progress example](../overview/software-operations.md#OM.G09:help-or-replan) to decide whether to help now or revise the portfolio. If a shared component or test window determines the sequence, check [what gates development and delivery](../overview/software-operations.md#OM.G09:portfolio-dependencies) and [when the agreed project plan sets package order](../overview/software-operations.md#OM.G09:critical-chain-software).
 
 <a id="OM.P19:reallocate-only-the-provision-the-receiver-can-use"></a>
 ## Reallocate only the provision the receiver can use
