@@ -297,7 +297,7 @@ class Library:
             if self.required_scope is not None and not admitted:
                 snapshot = "unavailable"
             return {"tool": tool, "status": "error", "snapshot": snapshot,
-                    "error": {"code": exc.code, "message": exc.message}}
+                    "error": exc.as_dict()}
         except (OSError, ValueError, KeyError, TypeError, sqlite3.Error, UnicodeError):
             if self.required_scope is not None and not admitted:
                 snapshot = "unavailable"
@@ -412,6 +412,21 @@ class Library:
             'source_path': entry['path'],
             'relation_count': len(unit['relations']),
             'source_count': len(metadata['source_refs'])}
+
+    @staticmethod
+    def _method_fit(unit, handle):
+        metadata = handle.entries[unit['id']]['metadata']
+        if unit['kind'] != 'pattern' or 'receiving_result' not in metadata:
+            return None
+        fit = {'when': metadata['applicability'], 'work_product': metadata['receiving_result']}
+        onward = [r for r in metadata['relations'] if r['relation_type'] == 'continues_with']
+        if len(onward) == 1:
+            relation = onward[0]
+            target = handle.units.get(relation['target'])
+            if target and target['publication'] == unit['publication']:
+                fit['continuation'] = {key: relation[key] for key in
+                                       ('target', 'condition', 'result', 'reuse_or_stop')}
+        return fit
 
     def _section_entry(self, section, text, unit, handle, snapshot):
         return {key: section[key] for key in ('id', 'key', 'title', 'level', 'parent_unit')} | {
@@ -556,10 +571,23 @@ class Library:
         uid = selected.split(':', 1)[0]
         unit = handle.units.get(uid)
         if unit is None:
-            code = 'unavailable' if uid in handle.unavailable else 'not_found'
-            raise AOMError(code, 'Unit is not available in this edition.')
-        if (tool == 'read_pattern' and unit['kind'] != 'pattern'
-                or tool == 'read_section' and unit['publication'] != args['publication']):
+            if uid in handle.unavailable:
+                raise AOMError('unavailable', 'Unit is not available in this edition.')
+            raise AOMError('not_found', 'Unit not found in this edition.')
+        if tool == 'read_pattern' and unit['kind'] != 'pattern':
+            kind = unit['kind']
+            publication = unit['publication']
+            read_args = {'publication': publication, 'section': uid, 'expected_snapshot': snapshot}
+            for option in ('detail_level', 'offset', 'limit'):
+                if option in args:
+                    read_args[option] = args[option]
+            raise AOMError(
+                'invalid_argument',
+                f'{uid} is a {kind} in {publication}. read_pattern accepts patterns only. '
+                'Use the read_section call in error.next_request.',
+                details={'reason': 'wrong_material_kind', 'expected_kind': 'pattern', 'actual_kind': kind},
+                next_request={'tool': 'read_section', 'arguments': read_args})
+        if tool == 'read_section' and unit['publication'] != args['publication']:
             raise AOMError('not_found', 'Unit not found in this publication.')
         compact = args.get('detail_level', 'full') == 'compact'
         catalogue = None if compact else self._catalogue(directory, handle, snapshot)
@@ -609,7 +637,7 @@ class Library:
             return self._read_data(tool, args, snapshot, directory, handle)
         if tool == "list_publications":
             return self._page(handle.ordered_publications, "publications", tool, args, snapshot, position)
-        if tool in {"get_table_of_contents", "read_section"} and args["publication"] not in publications:
+        if tool == "get_table_of_contents" and args["publication"] not in publications:
             raise AOMError("not_found", "Publication not found.")
         catalogue = self._catalogue(directory, handle, snapshot)
         if tool == "get_table_of_contents":
@@ -684,13 +712,11 @@ class Library:
         if tool == "search":
             self._checked_index(directory, handle)
             return self._search(directory, units, args, snapshot, position, handle, catalogue)
-        selected = args.get("pattern_id", args.get("section", args.get("id")))
-        uid = selected.split(':', 1)[0] if tool == 'read_section' else selected
+        # All reading operations have returned above. Backlinks also accept a
+        # declared unavailable target so readers can find its incoming links.
+        uid = args["id"]
         unit = units.get(uid)
-        if unit is None and uid in handle.unavailable and tool in {"read_pattern", "read_section"}:
-            raise AOMError("unavailable", "The known unit is planned or currently unavailable.")
-        if (unit is None and uid not in handle.unavailable) or (tool == "read_pattern" and unit["kind"] != "pattern") or (
-                tool == "read_section" and unit["publication"] != args["publication"]):
+        if unit is None and uid not in handle.unavailable:
             raise AOMError("not_found", "Unit not found.")
         # Literal mentions exclude YAML metadata; authored relations have their
         # own kind and must not be duplicated solely by frontmatter targets.
@@ -773,13 +799,17 @@ class Library:
         for uid in ids[:limit]:
             unit = units[uid]
             text = self._text(directory, unit)
-            indexed = search_text(text, uid, handle.manifest['content_identity']['index_rules_version'])
+            indexed = search_text(text, uid, handle.manifest['content_identity']['index_rules_version'],
+                                  handle.entries[uid]['metadata'])
             snippet = make_snippet(indexed, [] if query in units else terms)
             result = {"id": uid, "kind": unit["kind"], "title": unit["title"],
                       "snippet": snippet, "citation": self._citation(unit, handle, snapshot),
                       'unit': (self._card(unit, handle, snapshot, catalogue)
                                if args.get('detail_level', 'compact') == 'full'
                                else self._summary_card(unit, handle))}
+            fit = self._method_fit(unit, handle)
+            if fit:
+                result['method_fit'] = fit
             section = matching_section(text, snippet, parse_sections(text, uid))
             if section:
                 result['matching_section'] = self._section_entry(section, text, unit, handle, snapshot)

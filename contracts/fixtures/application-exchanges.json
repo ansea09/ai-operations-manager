@@ -1493,6 +1493,52 @@
         },
         "text_response": "{\n  \"tool\": \"read_materials\",\n  \"status\": \"ok\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"data\": {\n    \"publication\": \"FIX.PUBLICATION\",\n    \"detail_level\": \"compact\",\n    \"max_bytes\": 32768,\n    \"items\": [\n      {\n        \"id\": \"FIX.P01\",\n        \"status\": \"ok\",\n        \"data\": {\n          \"id\": \"FIX.P01\",\n          \"kind\": \"pattern\",\n          \"language\": \"en\",\n          \"text\": \" unchanged.\\n\",\n          \"citation\": {\n            \"publication\": \"FIX.PUBLICATION\",\n            \"section\": \"FIX.P01\",\n            \"unit_version\": \"0.0.0-fixture\",\n            \"source_refs\": [\n              \"fixture:original-synthetic-text\"\n            ],\n            \"uri\": \"https://example.invalid/aom/FIX.P01\"\n          },\n          \"content_sha256\": \"5a7acc785ee1dd75b4531ef1cdf7aeeae2a1362adc0e5e9c01ffd7a0363d7773\",\n          \"offset\": 116,\n          \"total_characters\": 128,\n          \"complete\": true,\n          \"next_offset\": null,\n          \"unit\": {\n            \"id\": \"FIX.P01\",\n            \"title\": \"A synthetic receiving check\",\n            \"kind\": \"pattern\"\n          },\n          \"metadata_request\": {\n            \"tool\": \"get_table_of_contents\",\n            \"arguments\": {\n              \"publication\": \"FIX.PUBLICATION\",\n              \"unit\": \"FIX.P01\",\n              \"expected_snapshot\": \"fixture-snapshot-1\"\n            }\n          }\n        }\n      },\n      {\n        \"id\": \"FIX.M01\",\n        \"status\": \"ok\",\n        \"data\": {\n          \"id\": \"FIX.M01\",\n          \"kind\": \"model\",\n          \"language\": \"en\",\n          \"text\": \"# A synthetic waiting mechanism\\n\\nThis is a constructed mechanism, not an observed diagnosis.\\n\",\n          \"citation\": {\n            \"publication\": \"FIX.PUBLICATION\",\n            \"section\": \"FIX.M01\",\n            \"unit_version\": \"0.0.0-fixture\",\n            \"source_refs\": [\n              \"fixture:original-synthetic-text\"\n            ],\n            \"uri\": \"https://example.invalid/aom/FIX.M01\"\n          },\n          \"content_sha256\": \"906cd8717a622e2d1a6f9814adea9efd03d651b9cb75af1e97f297eb22c73db6\",\n          \"offset\": 0,\n          \"total_characters\": 93,\n          \"complete\": true,\n          \"next_offset\": null,\n          \"unit\": {\n            \"id\": \"FIX.M01\",\n            \"title\": \"A synthetic waiting mechanism\",\n            \"kind\": \"model\"\n          },\n          \"metadata_request\": {\n            \"tool\": \"get_table_of_contents\",\n            \"arguments\": {\n              \"publication\": \"FIX.PUBLICATION\",\n              \"unit\": \"FIX.M01\",\n              \"expected_snapshot\": \"fixture-snapshot-1\"\n            }\n          }\n        }\n      },\n      {\n        \"id\": \"FIX.PRIVATE\",\n        \"status\": \"error\",\n        \"error\": {\n          \"code\": \"not_found\",\n          \"message\": \"The requested material is not available in this snapshot.\"\n        }\n      }\n    ],\n    \"complete\": true,\n    \"next_request\": null\n  }\n}"
       }
+    },
+    {
+      "id": "CT32-read-pattern-with-model-id",
+      "request_schema_valid": true,
+      "context": {
+        "snapshot": "fixture-snapshot-1",
+        "index_state": "healthy"
+      },
+      "exchange": {
+        "request": {
+          "tool": "read_pattern",
+          "arguments": {
+            "pattern_id": "FIX.M01",
+            "expected_snapshot": "fixture-snapshot-1",
+            "detail_level": "compact",
+            "offset": 3,
+            "limit": 12
+          }
+        },
+        "response": {
+          "tool": "read_pattern",
+          "status": "error",
+          "snapshot": "fixture-snapshot-1",
+          "error": {
+            "code": "invalid_argument",
+            "message": "FIX.M01 is a model in FIX.PUBLICATION. Use read_section to read it.",
+            "details": {
+              "reason": "wrong_material_kind",
+              "expected_kind": "pattern",
+              "actual_kind": "model"
+            },
+            "next_request": {
+              "tool": "read_section",
+              "arguments": {
+                "publication": "FIX.PUBLICATION",
+                "section": "FIX.M01",
+                "expected_snapshot": "fixture-snapshot-1",
+                "detail_level": "compact",
+                "offset": 3,
+                "limit": 12
+              }
+            }
+          }
+        },
+        "text_response": "{\n  \"tool\": \"read_pattern\",\n  \"status\": \"error\",\n  \"snapshot\": \"fixture-snapshot-1\",\n  \"error\": {\n    \"code\": \"invalid_argument\",\n    \"message\": \"FIX.M01 is a model in FIX.PUBLICATION. Use read_section to read it.\",\n    \"details\": {\n      \"reason\": \"wrong_material_kind\",\n      \"expected_kind\": \"pattern\",\n      \"actual_kind\": \"model\"\n    },\n    \"next_request\": {\n      \"tool\": \"read_section\",\n      \"arguments\": {\n        \"publication\": \"FIX.PUBLICATION\",\n        \"section\": \"FIX.M01\",\n        \"expected_snapshot\": \"fixture-snapshot-1\",\n        \"detail_level\": \"compact\",\n        \"offset\": 3,\n        \"limit\": 12\n      }\n    }\n  }\n}"
+      }
     }
   ],
   "publications": [

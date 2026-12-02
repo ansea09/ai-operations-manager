@@ -256,6 +256,45 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(self.snapshot, read.structuredContent['snapshot'])
                 self.assertTrue(read.structuredContent['data']['complete'])
 
+    async def test_mcp_search_shows_pattern_fit_and_conditional_continuations(self):
+        schema = json.loads((ROOT / 'schemas/application-contract.schema.json').read_text())
+        selection = json.loads((ROOT / 'selections/public.json').read_text())
+        materials = {u['metadata']['id']: u['metadata'] for u in selection['units']}
+        async with self.session() as client:
+            async def search(query, **arguments):
+                response = await client.call_tool('search', {
+                    'query': query, 'expected_snapshot': self.snapshot, **arguments})
+                self.assertFalse(response.isError)
+                value = response.structuredContent
+                self.assertEqual(value, json.loads(response.content[0].text))
+                self.assertEqual([], validate(value, schema['$defs']['response'], schema))
+                return value['data']
+
+            for source in (m for m in materials.values() if m['kind'] == 'pattern'):
+                uid = source['id']
+                with self.subTest(unit=uid):
+                    row, = (await search(uid))['results']
+                    expected = {'when': source['applicability'], 'work_product': source['receiving_result']}
+                    onward = [r for r in source['relations'] if r['relation_type'] == 'continues_with']
+                    if (len(onward) == 1 and onward[0]['target'] in materials and
+                            materials[onward[0]['target']]['publication'] == source['publication']):
+                        expected['continuation'] = {key: onward[0][key] for key in
+                                                    ('target', 'condition', 'result', 'reuse_or_stop')}
+                    self.assertEqual(expected, row['method_fit'])
+
+            handoffs = (await search('QA result handoff', limit=3))['results']
+            compact = next(row for row in handoffs if row['id'] == 'OM.P12')
+            self.assertEqual('OM.P11', compact['method_fit']['continuation']['target'])
+            full, = (await search('OM.P12', detail_level='full'))['results']
+            self.assertEqual(compact['method_fit'], full['method_fit'])
+            guide, = (await search('OM.G04'))['results']
+            self.assertNotIn('method_fit', guide)
+
+            first_two = (await search('work', kind='pattern', limit=2))['results']
+            first = await search('work', kind='pattern', limit=1)
+            second = await search('work', kind='pattern', limit=1, cursor=first['next_cursor'])
+            self.assertEqual(first_two, first['results'] + second['results'])
+
     async def test_mcp_exposes_bounds_and_typed_recovery_guidance(self):
         async with self.session() as client:
             tools = await client.list_tools()

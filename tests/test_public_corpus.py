@@ -20,7 +20,7 @@ from scripts.check_engineering_contracts import validate, schema_support
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTION = ROOT / "selections/public.json"
-REVISION = "aom-0.23.0-operating-problem-diagnosis"
+REVISION = "aom-0.23.0-search-method-fit"
 SPEC = importlib.util.spec_from_file_location("prepare_public_selection_for_tests", ROOT / "scripts/prepare_public_selection.py")
 PREPARE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PREPARE)
@@ -282,7 +282,9 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                 self.assertTrue(unit["metadata"]["topics"])
                 self.assertTrue(set(unit["metadata"]["topics"]) <= {"work-requests", "flow-capacity", "commitments-forecasting", "handoffs-acceptance", "practice-capability", "service-portfolio", "library-use", "software-operations", "manufacturing-operations", "marketplace-fulfillment", "maintenance-field-service"})
                 self.assertTrue(all(s.startswith(("source:", "https://")) for s in unit["metadata"]["source_refs"]))
-                self.assertEqual(16, len(unit["metadata"]))
+                metadata = unit["metadata"]
+                self.assertEqual(metadata["kind"] == "pattern", "receiving_result" in metadata)
+                self.assertEqual(17 if metadata["kind"] == "pattern" else 16, len(metadata))
 
 
 @unittest.skipUnless(HAS_YAML, "Optional PyYAML authoring dependency is not installed")
@@ -320,6 +322,16 @@ class PublicSelectionPreparationTests(unittest.TestCase):
     def test_legacy_public_frontmatter_normalizes_to_the_current_metadata(self):
         legacy = self.raw.replace(b"kind: pattern", b"kind: pattern\nvalidation_refs: []", 1)
         self.assertEqual(PREPARE.parse_metadata(self.raw), PREPARE.parse_metadata(legacy))
+
+    def test_receiving_result_is_optional_but_only_patterns_can_supply_prose(self):
+        old = b"".join(line for line in self.raw.splitlines(keepends=True)
+                       if not line.startswith(b"receiving_result:"))
+        self.assertNotIn("receiving_result", PREPARE.parse_metadata(old))
+        for row in (b"receiving_result: ''", b"receiving_result: [a, b]"):
+            with self.subTest(row=row), self.assertRaisesRegex(ValueError, "receiving result"):
+                PREPARE.parse_metadata(old.replace(b"kind: pattern", b"kind: pattern\n" + row, 1))
+        with self.assertRaisesRegex(ValueError, "receiving result"):
+            PREPARE.parse_metadata(self.raw.replace(b"kind: pattern", b"kind: guide", 1))
 
     def test_unsupported_fields_and_status_claims_are_rejected(self):
         mutations = [self.raw.replace(b"kind: pattern", b"kind: pattern\nunknown: discarded", 1),

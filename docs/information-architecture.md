@@ -46,6 +46,20 @@ The two situation entries address what a reader knows on arrival. One begins wit
 
 The site offers the entries beside discovery and after a zero-hit search. The MCP catalogue and empty-search result supply equivalent, snapshot-pinned reading requests under `situation_entries` when the selected edition contains the sections. These publication-wide choices are independent of the query and active filters. Literal hit counts, working-question suggestions and direct material retrieval retain their separate meanings. The opening guide tells a URL-only assistant how to use the entries in conversation.
 
+## Deciding whether an approval needs a reminder
+
+The approval question in search has a direct link to the waiting decision before its method choices. MCP clients can follow the optional `data.question_routes[].decision_guide.request` at the returned snapshot. The short approval page also explains the three possible actions. Confirm responsibility if receipt is unclear, keep the agreement while its conditions hold and the next action is still ahead, or check whether a due action has already happened and follow up if it remains outstanding. P12 helps reconcile an unresolved handoff. P03 applies when the team also needs to explain a delay.
+
+### Choosing a method in search
+
+Each pattern hit in the current edition shows when to consider the method and what its recipient can do with the resulting work product. For example, P12 fits a handoff whose next responsible step cannot be established. Its handoff account tells the teams who has the next action for that version, or records what they still need to find out. They can stop once the handoff is accounted for and there is no gap in the work account. If the reconciliation uncovers consequential work missing from that account, P11 helps the planner account for it.
+
+In compact and full MCP search results, `method_fit.when` carries the pattern's authored applicability and `method_fit.work_product` carries its authored `receiving_result`. Compare the conditions with the facts of the case, then open the method that supplies the needed result. The citation identifies the method and edition. A search match alone supplies no case evidence.
+
+When a pattern has exactly one authored `continues_with` relation and the target is available in the same publication, `method_fit.continuation` supplies the target, condition, result passed on, and reuse or stopping rule. The site places that branch in an expandable detail below the work product. If the pattern offers several onward choices, open the method to compare all the relations. Guides, other material kinds and older patterns without an authored receiving result retain their ordinary search cards.
+
+The choice of what to show draws on two FPF methods. E.11.PUR asks whether the candidate fits the decision and whether an existing result already suffices. OPS.17 asks what a team actually receives when it adopts a method under its local conditions. The applicability and handoff wording shown in search comes from the AOM pattern in the selected edition. [FPF E.11.PUR](https://fpf.tools/E.11.PUR) · [FPF OPS.17](https://fpf.tools/OPS.17)
+
 ## Problem descriptions and causal explanations in 0.23.0
 
 A reader can enter G04 through an observed problem. The busy-team, urgent-work and repeat-contact questions each identify the receiving result, competing mechanisms, a distinguishing observation and a conditional next use. M02 explains readiness, variation and waiting. M06 explains displacement and the recovery of commitments. Repeat contact draws on M05, P02 and P16. Each explanation can serve more than one problem or profile. A known fact can settle a local decision while the cause of a recurring loss remains open.
@@ -73,6 +87,8 @@ Source references with public URLs retain those destinations. A `source:ID` can 
 ## Addresses and reading boundaries
 
 Unit IDs retain their existing meaning. Authored anchors immediately before Markdown headings give important sections stable addresses of the form `OM.P13:section-name`. The address is written in the source; moving a section or changing its heading does not require renaming it. Contributors preserve existing anchors or provide a deliberate alias when an address still refers to the same contribution.
+
+`read_pattern` accepts pattern IDs. If a client supplies the ID of an available case such as `OM.C02` or a model such as `OM.M05`, the error names the material's kind and publication. Execute `error.next_request` by calling its `tool` (`read_section`) with its `arguments`. The call selects the same unit and snapshot and carries over any explicit offset, limit or detail level. This recovery also works for guides and tradeoffs. An unknown ID returns `not_found`. A declared but unavailable unit returns `unavailable`. If the edition has changed, `snapshot_mismatch` takes precedence.
 
 `get_table_of_contents` without a unit returns compact catalogue cards and topic/kind facets (`detail_level: compact`). Each card retains its canonical `source_path`; its `relation_count` and `source_count` describe omitted records, not missing evidence. Supplying `unit` returns the full card and addressable sections of that material (`detail_level: full`). This avoids expanding all relationships and bibliography entries before a reader chooses a candidate. `read_section` accepts the full unit ID or a discovered section ID. Its optional `through` endpoint includes the ending section and its children and must belong to the same unit. A reversed or cross-unit range is rejected. A missing address is not silently redirected to a similarly named heading.
 

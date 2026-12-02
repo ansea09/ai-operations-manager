@@ -2,7 +2,7 @@
 id: OM.P03
 kind: pattern
 title: Discriminate the Operating Constraint
-version: 0.2.0
+version: 0.2.1
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -13,6 +13,7 @@ distribution: public
 topics:
   - flow-capacity
 intended_use: Establish what limits a specified operating result and prepare a justified response or the smallest decision-changing check.
+receiving_result: "A diagnosis gives the decision maker a supported explanation or capacity bound, the response it warrants, or the observation still needed to distinguish competing causes."
 applicability:
   - A required result is delayed, unavailable or restricted and the explanation changes the operating response.
   - A sufficient resource or dependency bound may settle the question without a new experiment.

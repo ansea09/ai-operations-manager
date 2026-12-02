@@ -2,7 +2,7 @@
 id: OM.P16
 kind: pattern
 title: Trace a Work Product into Actual Use
-version: 0.1.6
+version: 0.1.7
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -14,6 +14,7 @@ topics:
   - handoffs-acceptance
   - practice-capability
 intended_use: Establish how a recipient uses or adapts a supplied work product and what that implies for its fitness, hidden work and feedback arrangement.
+receiving_result: "An account of one receiving episode shows how the recipient used or adapted the product, so those reviewing it can judge whether it fits that use and what needs follow-up."
 applicability:
   - A product has been delivered or accepted but its use and adaptations remain consequentially unclear.
   - Repeated downstream repair or inconsistent versions may arise between the supplied product and the conditions of use.

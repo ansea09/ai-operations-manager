@@ -2,9 +2,9 @@
 id: OM.P11
 kind: pattern
 title: Discover and Account for Invisible Work
-version: 0.3.6
+version: 0.3.7
 language: en
-updated: 2026-12-01
+updated: 2026-12-02
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -15,6 +15,7 @@ topics:
   - flow-capacity
   - work-requests
 intended_use: Recover consequential work missing from an operating account before interpreting capacity, progress or improvement.
+receiving_result: "A reconciled work account shows the planner what was omitted, what was already counted, and what is still needed or unverified, so the plan can be updated without double counting."
 applicability:
   - A plan, tracker or outcome report omits work that may affect the receiving decision.
   - The practitioner can inspect relevant work evidence and clarify its meaning with participants.

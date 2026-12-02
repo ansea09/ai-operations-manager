@@ -2,7 +2,7 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.14.0
+version: 0.14.1
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -102,6 +102,8 @@ Call `get_table_of_contents(publication="AOM.Library", expected_snapshot=<curren
 For the subject overview, read [G06: Operations Management — Purpose and Architecture](operations-management-purpose-and-architecture.md). For a term whose meaning affects the decision, use [G07: Operations Concepts and Distinctions](../concepts/operations-concepts-and-distinctions.md). [G04](compose-patterns-through-receiving-results.md) routes operating situations to conditional candidate methods. [G08: Public Sources and Attribution](../../bibliography.md) identifies source editions, contributions and exact source identifiers.
 
 Search also defaults to `detail_level: "compact"`. Its cards preserve purpose, applicability, source path, relation/source counts, the source excerpt and any matching-section locator. Request `detail_level: "full"` only when the detailed records for those results are needed, or request one selected unit through the catalogue. The query, literal matching and ranking are the same in both modes; changing the detail level requires restarting pagination.
+
+When a search hit includes `method_fit`, compare `when` with the facts you have and `work_product` with what the next person needs. If a continuation is shown, check its condition before following it. For example, after a handoff has been accounted for, use P11 only if the reconciliation uncovered work missing from the operating account. If the handoff question is settled and the relevant work is accounted for, stop there.
 
 The catalogue lists subject topics separately from operating profiles. Choose a profile in `data.profiles` when the industry or type of work is known. A profile is a starting point for choosing methods across topics. Counts in `data.facets` refer to the whole publication. On a search response, `data.total_matches` is the number of literal matches for the submitted query and active filters, across all pages.
 

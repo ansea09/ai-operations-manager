@@ -24,8 +24,8 @@ DESCRIPTIONS = {
     'get_corpus_status': 'Start here for a concrete operations question: what can a team say or do now, what evidence is missing, and who can use the result? Identify the edition, source revisions and coverage. For first use set include_guide=true to receive OM.G05 at that same snapshot; finish any startup.next_request. With no arguments the status payload is unchanged.',
     'list_publications': 'List publications available for discovery in this edition.',
     'get_table_of_contents': 'Discover compact cards, publication-wide subject and type counts and separate domain profiles. Publication contents may offer data.situation_entries for a reader to choose an observation or proposed change and open its pinned section. Supply unit for full metadata. route="OM.G04" returns diagnostic questions; a returned route ID gives conditions and optional reading requests. routes batches 1–8 unique anchored route IDs with individual outcomes, bounded to 128 KiB; split an oversized request. unit, route and routes are mutually exclusive. Keep expected_snapshot. Omitted details are not absent sources or relations; route conditions are not case findings.',
-    'search': 'Use query (not q) for English literal AND search. data.total_matches counts hits for these words and filters. Inspect first-page data.question_routes for distinguishing checks, conditional methods and work products, even beside literal hits. When offered, data.situation_entries or error.situation_entries lets the reader choose how to start from their situation. Follow the chosen read_section request. data.browse_questions or error.browse_questions offers a manual directory when available. Limits are 512 characters and 32 terms for execution, 4096 for intake. Execution-limit errors include error.details and error.recovery. Inspect data.filter_context for a legacy domain profile filter and recovery after no matches. Suggestions never rewrite or run the query. Compact is the default; use detail_level="full" for metadata. Read selected complete methods before use.',
-    'read_pattern': 'Read pattern_id at expected_snapshot. Use detail_level="compact" for canonical text with compact metadata and a metadata_request; default full preserves detailed metadata. Omit limit and offset for the full body; otherwise assemble portions using next_offset. Use read_materials for several selected complete units.',
+    'search': 'Use query (not q) for English literal AND search. data.total_matches counts hits for these words and filters. Use method_fit.when and method_fit.work_product to check the case and recipient’s need. Follow a continuation only if its condition holds. Inspect first-page data.question_routes for distinguishing checks, conditional methods and work products, even beside literal hits. When offered, data.situation_entries or error.situation_entries lets the reader choose how to start from their situation. Follow the chosen read_section request. data.browse_questions or error.browse_questions offers a manual directory when available. Limits are 512 characters and 32 terms for execution, 4096 for intake. Execution-limit errors include error.details and error.recovery. Inspect data.filter_context for a legacy domain profile filter and recovery after no matches. Suggestions never rewrite or run the query. Compact is the default; use detail_level="full" for metadata. Read selected complete methods before use.',
+    'read_pattern': 'Read a pattern by pattern_id at expected_snapshot. For a known case, model, guide or tradeoff, follow the read_section call in error.next_request. Use detail_level="compact" for canonical text with compact metadata and a metadata_request; default full preserves detailed metadata. Omit limit and offset for the full body; otherwise assemble portions using next_offset. Use read_materials for several selected complete units.',
     'read_section': 'Read publication and section at expected_snapshot; optional through selects an inclusive range within one unit. Use detail_level="compact" for canonical text with compact metadata; default full preserves detailed metadata. Omit limit and offset for all selected text; otherwise assemble portions using next_offset. A complete section is not a complete unit. Use read_materials for selected complete units.',
     'read_materials': 'Read 1–16 unique full unit IDs in one publication at expected_snapshot. detail_level defaults to compact; full adds detailed metadata without changing canonical text. max_bytes bounds application JSON (4096–131072; default 32768). Inspect each item status, assemble text portions, and follow the exact next_request until complete. Keep snapshot, units, level and budget unchanged with cursor. Read only needed units; complete delivery is not proof of reading or application.',
     'backlinks': 'Find incoming mentions and authored relations, plus outgoing authored connections. Retain their condition, receiving result and reuse or stop boundary.',
@@ -333,17 +333,33 @@ def create_app(store, *, public=None, ready_snapshot=None):
                           for topic in card.get('topics', [])
                           if card['publication'] != 'AOM.Library' or not profile_route(topic))
 
-    def card_html(card, snapshot, *, level=2, snippet=None):
+    def method_fit_html(fit, publication, snapshot):
+        content = ('<dl class="method-fit"><dt>Use this when</dt><dd>' +
+                   escape(fit['when']).replace('\n', '<br>') + '</dd>'
+                   '<dt>What you can hand over</dt><dd>' + escape(fit['work_product']) + '</dd></dl>')
+        continuation = fit.get('continuation')
+        if continuation:
+            target = continuation['target']
+            content += ('<details><summary>When to continue to ' + escape(target) + '</summary>'
+                        '<dl class="method-fit"><dt>Continue when</dt><dd>' + escape(continuation['condition']) +
+                        '</dd><dt>What to pass to the next method</dt><dd>' + escape(continuation['result']) +
+                        '</dd><dt>When to reuse the result or stop</dt><dd>' + escape(continuation['reuse_or_stop']) +
+                        '</dd></dl>' + anchor(unit_url(target, publication, snapshot), 'Read ' + target) + '</details>')
+        return content
+
+    def card_html(card, snapshot, *, level=2, snippet=None, method_fit=None):
         uid = card['id']
         heading = anchor(unit_url(uid, card['publication'], snapshot), card['title'])
         content = ('<article class="material-card" data-unit="' + escape(uid, quote=True) +
                    '"><div class="id">' + escape(uid) + ' · ' + escape(topic_name(card['kind'])) +
                    '</div><h' + str(level) + '>' + heading + '</h' + str(level) + '>')
+        if method_fit:
+            content += method_fit_html(method_fit, card['publication'], snapshot)
         description = snippet if snippet is not None else card.get('intended_use')
         if description:
             content += '<p>' + escape(description) + '</p>'
         topics = topic_links(card, snapshot)
-        if card.get('applicability'):
+        if not method_fit and card.get('applicability'):
             content += ('<details><summary>When this material is useful</summary><p>' +
                         escape(card['applicability']).replace('\n', '<br>') + '</p>' +
                         ('<p class="meta">' + topics + '</p>' if topics else '') + '</details>')
@@ -428,6 +444,11 @@ def create_app(store, *, public=None, ready_snapshot=None):
         for route in routes:
             args = route['request']['arguments']
             question = anchor(unit_url(args['section'], args['publication'], snapshot), route['question'])
+            decision_link = ''
+            if guide := route.get('decision_guide'):
+                target = guide['request']['arguments']
+                decision_link = '<p>' + anchor(unit_url(target['section'], target['publication'], snapshot),
+                                              guide['label']) + '</p>'
             choices = []
             for choice in route['choices']:
                 target = choice['request']['arguments']
@@ -435,8 +456,9 @@ def create_app(store, *, public=None, ready_snapshot=None):
                                 choice['title'] + ' (' + choice['unit'] + ')')
                 choices.append('<li>' + escape(choice['when']) + ' ' + method + ' — ' +
                                escape(choice['work_product']) + '</li>')
+            methods = '<ul>' + ''.join(choices) + '</ul>' if choices else ''
             cards.append('<article><h3>' + question + '</h3><p>' + escape(route['check']) +
-                         '</p><ul>' + ''.join(choices) + '</ul></article>')
+                         '</p>' + decision_link + methods + '</article>')
         return '<section aria-label="Working questions"><h2>Working questions</h2>' + ''.join(cards) + '</section>'
 
     def situation_navigation(data, snapshot):
@@ -809,7 +831,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
         content += search_question_directory(data, snapshot)
         content += search_recovery(data, snapshot)
         for row in data.get('results', []):
-            content += card_html(row['unit'], snapshot, snippet=row['snippet'])
+            content += card_html(row['unit'], snapshot, snippet=row['snippet'], method_fit=row.get('method_fit'))
             matching = row.get('matching_section')
             if matching:
                 content += '<p>' + anchor(unit_url(matching.get('section', matching.get('id', '')), row['citation']['publication'], snapshot), 'Read the matching section') + '</p>'

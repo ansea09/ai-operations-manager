@@ -207,6 +207,37 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                             self.assertTrue(any(urlsplit(link).path == '/unit/OM.G04:' + next_section
                                                 for link in read.links))
 
+    async def test_approval_search_and_short_page_open_the_same_waiting_decision(self):
+        short = 'OM.G04:approval-wait'
+        decision = 'OM.G04:diagnostic-assess-waiting'
+        label = 'Decide whether to follow up now'
+        async with self.web() as web:
+            response = await web.get('/search', params={'q': 'waiting for approval', 'snapshot': self.snapshot})
+            search = self.html(response)
+            decision_url = search.href_for(label)
+            self.assertEqual('/unit/' + decision, urlsplit(decision_url).path)
+            self.assertEqual({'publication': ['AOM.Library'], 'snapshot': [self.snapshot]},
+                             parse_qs(urlsplit(decision_url).query))
+            for uid in ('OM.P12', 'OM.P03'):
+                method_label = self.units[uid]['metadata']['title'] + ' (' + uid + ')'
+                self.assertLess(search.labels.index(label), search.labels.index(method_label))
+
+            short_urls = {url for url in search.links if urlsplit(url).path == '/unit/' + short}
+            self.assertEqual(1, len(short_urls))
+            short_page = await web.get(short_urls.pop())
+            self.html(short_page)
+            body = ReaderHTML()
+            body.feed(short_page.text.split('<div class="reading-body">', 1)[1].split('</div>', 1)[0])
+            self.assertIn(decision_url, body.links)
+            selected = self.html(await web.get(decision_url))
+            expected, _ = select_text(self.source('OM.G04'), 'OM.G04', decision)
+            self.assertEqual(expected, ''.join(selected.canonical))
+
+            filtered = await web.get('/search', params={'q': 'waiting for approval', 'kind': 'guide',
+                                                        'snapshot': self.snapshot})
+            self.assertEqual(decision_url, self.html(filtered).href_for(label))
+            self.assertNotIn('<ul></ul>', filtered.text)
+
     async def test_library_chrome_and_filter_only_search_use_the_active_edition(self):
         async with self.web() as web:
             home = await web.get('/')
@@ -363,6 +394,35 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                 self.assertTrue(any(urlsplit(url).path == '/unit/' + sid for url in page.links))
             self.assertIn('Try English entry terms without filters:', response.text)
             self.assertIn('Boundary:', response.text)
+
+    async def test_search_shows_method_fit_by_the_title_and_keeps_continuation_conditional(self):
+        async with self.web() as web:
+            response = await web.get('/search', params={'q': 'OM.P12', 'snapshot': self.snapshot})
+            reader = self.html(response)
+            self.assertEqual('OM.P12', reader.card_ids[0])
+            card = response.text.split('data-unit="OM.P12">', 1)[1].split('</article>', 1)[0]
+            metadata = self.units['OM.P12']['metadata']
+            heading, body = card.split('</h2>', 1)
+            self.assertIn(metadata['title'], heading)
+            visible, disclosure = body.split('<details>', 1)
+            self.assertIn('<dt>Use this when</dt>', visible)
+            for condition in metadata['applicability'].splitlines():
+                self.assertIn(escape(condition), visible)
+            self.assertRegex(visible, r'<dt>What you can hand over</dt><dd>[^<]+</dd>')
+            self.assertIn('<summary>When to continue to OM.P11</summary>', disclosure)
+            relation, = [row for row in metadata['relations'] if row['relation_type'] == 'continues_with']
+            for key in ('condition', 'result', 'reuse_or_stop'):
+                self.assertIn(escape(relation[key]), disclosure)
+            self.assertNotIn('OM.P15', disclosure.split('</details>', 1)[0])
+            following = self.html(await web.get(reader.href_for('Read OM.P11')))
+            self.assertEqual(self.source('OM.P11'), ''.join(following.canonical))
+
+            model = await web.get('/search', params={'q': 'OM.M02', 'snapshot': self.snapshot})
+            self.assertIn('OM.M02', self.html(model).card_ids)
+            self.assertNotIn('<dl class="method-fit">', model.text.split('data-unit="OM.M02">', 1)[1].split('</article>', 1)[0])
+            catalogue = await web.get('/publication/AOM.Library', params={'snapshot': self.snapshot})
+            self.assertIn('OM.P12', self.html(catalogue).card_ids)
+            self.assertNotIn('<dl class="method-fit">', catalogue.text)
 
     async def test_filtered_search_and_continuation_keep_the_query_and_snapshot(self):
         async with self.web() as web:

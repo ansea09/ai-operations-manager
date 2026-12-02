@@ -2,7 +2,7 @@
 id: OM.P15
 kind: pattern
 title: Reconstruct the Operating Arrangement
-version: 0.3.7
+version: 0.3.8
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -15,6 +15,7 @@ topics:
   - handoffs-acceptance
   - service-portfolio
 intended_use: Recover the transformations, receiving conditions and shared provision needed to explain a bounded operating result or compare a change.
+receiving_result: "An account of how the work reaches its recipient shows the decision maker which handoffs, resources and acceptance conditions support the result and which connections remain uncertain."
 applicability:
   - A team can describe its tasks but cannot connect them to a recipient's usable result or continuing service.
   - Accounts, diagrams, tracker records or actual episodes disagree about a consequential route, resource or completion condition.

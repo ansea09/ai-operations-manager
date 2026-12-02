@@ -98,6 +98,28 @@ class WorkingQuestionTests(unittest.TestCase):
         self.assertEqual([], self.routes(query, topic="software-operations", kind="pattern"))
         self.assertLessEqual(len(self.routes("untracked work, waiting for approval and a promised date")), 2)
 
+    def test_approval_reminder_opens_the_available_decision_before_optional_methods(self):
+        short = "OM.G04:approval-wait"
+        detail = "OM.G04:diagnostic-assess-waiting"
+        query = "Should I send a reminder for the approval?"
+        sections = {short, detail}
+        card, = work_question_routes(query, sections, SNAPSHOT, units=self.units)
+        self.assertEqual(short, card["request"]["arguments"]["section"])
+        expected_request = {"tool": "read_section", "arguments": {
+            "publication": "AOM.Library", "section": detail, "expected_snapshot": SNAPSHOT}}
+        self.assertEqual({"label": "Decide whether to follow up now", "request": expected_request},
+                         card["decision_guide"])
+        self.assertEqual(["OM.P12", "OM.P03"], [choice["unit"] for choice in card["choices"]])
+        self.assertIn("keep the existing arrangement", card["check"])
+        guide_only = {"OM.G04": self.units["OM.G04"]}
+        guide_card, = work_question_routes(query, sections, SNAPSHOT, units=guide_only, kind="guide")
+        self.assertEqual([], guide_card["choices"])
+        self.assertEqual(card["decision_guide"], guide_card["decision_guide"])
+        self.assertEqual([], work_question_routes(query, sections, SNAPSHOT, units=guide_only, kind="pattern"))
+        self.assertNotIn("decision_guide", work_question_routes(query, {short}, SNAPSHOT, units=self.units)[0])
+        for unrelated in ("Set a reminder for lunch", "How do I turn off reminder notifications?"):
+            self.assertFalse(work_question_match(unrelated))
+
     def test_every_compact_route_agrees_with_its_canonical_readable_section(self):
         guide = (ROOT / "corpus/en/overview/compose-patterns-through-receiving-results.md").read_text()
         sections = parse_sections(guide, "OM.G04")

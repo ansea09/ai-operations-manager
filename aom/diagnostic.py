@@ -115,12 +115,38 @@ def summary(route, publication, snapshot):
         'detail_request': route_request(publication, route['id'], snapshot)}
 
 
-def search_text(text, unit_id, rules):
-    """Keep diagnostic selection tables/examples out of method-search ranking.
+def without_receiving_result(text):
+    """Drop one top-level scalar from the opening YAML block, retaining all prose."""
+    lines = text.splitlines(keepends=True)
+    if not lines or lines[0].strip() != '---':
+        return text
+    end = next((i for i in range(1, len(lines)) if lines[i].strip() == '---'), None)
+    if end is None:
+        return text
+    # Compare the mapping's indentation, so nested fields and scalar examples survive.
+    root = next((line for line in lines[1:end] if line.strip() and not line.lstrip().startswith('#')), '')
+    indent = len(root) - len(root.lstrip(' '))
+    for start in range(1, end):
+        line = lines[start]
+        if line.startswith(' ' * indent) and re.match(
+                r'''(?:receiving_result|'receiving_result'|"receiving_result")[ \t]*:''', line[indent:]):
+            stop = start + 1
+            while stop < end and (not lines[stop].strip() or lines[stop].startswith(' ' * (indent + 1))):
+                stop += 1
+            while stop > start + 1 and not lines[stop - 1].strip():
+                stop -= 1
+            return ''.join(lines[:start] + lines[stop:])
+    return text
 
-    Exact bodies stay in the snapshot and full-text unit table. V1 snapshots
-    retain their original FTS projection when verified or restored.
+
+def search_text(text, unit_id, rules, metadata=None):
+    """Keep discovery-only content out of method-search ranking.
+
+    Canonical bodies remain exact. Historical editions without admitted
+    receiving-result metadata retain their original projection under either rule.
     """
+    if metadata and 'receiving_result' in metadata:
+        text = without_receiving_result(text)
     if rules == LEGACY_INDEX_RULES:
         return text
     if rules != INDEX_RULES:

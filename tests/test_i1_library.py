@@ -106,7 +106,10 @@ class LibraryRuntimeTests(unittest.TestCase):
                 self.assertEqual(unit["kind"], response["data"]["kind"])
                 search = self.call("search", query=unit["id"], kind=unit["kind"])
                 self.assertEqual([unit["id"]], [row["id"] for row in search["data"]["results"]])
-        self.assert_error(self.call("read_pattern", pattern_id=next(u["id"] for u in self.manifest["units"] if u["kind"] == "model"), expected_snapshot=self.snapshot), "not_found")
+        model = next(u for u in self.manifest["units"] if u["kind"] == "model")
+        result = self.call("read_pattern", pattern_id=model["id"], expected_snapshot=self.snapshot)
+        self.assert_error(result, "invalid_argument")
+        self.assertEqual("model", result["error"]["details"]["actual_kind"])
 
     def test_real_fts_search_is_not_the_synthetic_contract_oracle(self):
         result = self.call("search", query="queue")

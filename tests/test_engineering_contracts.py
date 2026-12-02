@@ -69,6 +69,16 @@ class ContractMutationTests(unittest.TestCase):
         self.case('CT22-non-admitted-id')['exchange']['response']['error']['path'] = '/private/source'
         self.assert_rejected('oneOf matched 0 branches')
 
+    def test_wrong_kind_recovery_preserves_the_selected_read(self):
+        error = self.case('CT32-read-pattern-with-model-id')['exchange']['response']['error']
+        error['next_request']['arguments']['section'] = 'FIX.P01'
+        self.assert_rejected('wrong-kind recovery changes the material')
+
+    def test_wrong_kind_error_must_report_the_actual_kind(self):
+        error = self.case('CT32-read-pattern-with-model-id')['exchange']['response']['error']
+        error['details']['actual_kind'] = 'guide'
+        self.assert_rejected('wrong-kind error must identify the admitted material kind')
+
     def test_relation_cannot_be_silently_reversed(self):
         link = self.case('CT15-backlinks')['exchange']['response']['data']['links'][0]
         link['source'], link['target'] = link['target'], link['source']

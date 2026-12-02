@@ -106,6 +106,9 @@ def _read_section(section, snapshot):
 
 def work_question_routes(query, available_sections, snapshot, *, units, kind=None, topic=None):
     """Offer grounded routes separately from literal retrieval, respecting active filters."""
+    def matches_filters(unit):
+        return (not kind or unit["kind"] == kind) and (not topic or topic in unit["topics"])
+
     routes = []
     for card in _matching_questions(query):
         section = card["section"]
@@ -117,12 +120,19 @@ def work_question_routes(query, available_sections, snapshot, *, units, kind=Non
             unit = units.get(uid)
             if unit is None or unit["publication"] != "AOM.Library":
                 continue
-            if (kind and unit["kind"] != kind) or (topic and topic not in unit["topics"]):
+            if not matches_filters(unit):
                 continue
             choices.append({**choice, "title": unit["title"], "request": _read_section(uid, snapshot)})
-        if choices:
-            routes.append({"section": section, "question": card["question"], "check": card["check"],
-                           "request": _read_section(section, snapshot), "choices": choices})
+        route = {"section": section, "question": card["question"], "check": card["check"],
+                 "request": _read_section(section, snapshot), "choices": choices}
+        guide = card.get("decision_guide")
+        if guide and guide["section"] in available_sections:
+            unit = units.get(guide["section"].partition(":")[0])
+            if unit and unit["publication"] == "AOM.Library" and (choices or matches_filters(unit)):
+                route["decision_guide"] = {"label": guide["label"],
+                                           "request": _read_section(guide["section"], snapshot)}
+        if choices or "decision_guide" in route:
+            routes.append(route)
             if len(routes) >= _MAX_ENTRY_GROUPS:
                 break
     return routes

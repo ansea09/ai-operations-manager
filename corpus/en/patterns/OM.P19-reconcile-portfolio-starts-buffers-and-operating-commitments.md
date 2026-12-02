@@ -2,7 +2,7 @@
 id: OM.P19
 kind: pattern
 title: Reconcile Portfolio Starts, Buffers and Operating Commitments
-version: 0.1.7
+version: 0.1.8
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -15,6 +15,7 @@ topics:
   - flow-capacity
   - commitments-forecasting
 intended_use: Resolve a bounded conflict among starts, continuing service, shared provision, reserves and accepted results across cases or horizons.
+receiving_result: "A comparison of feasible plans and their effects on existing commitments lets the decision holder choose what to start, hold or decline, or identify what still prevents a choice."
 applicability:
   - Individually reasonable admission, service, improvement or financial decisions cannot coexist under the same resource and protection conditions.
   - New releases create future operating demand or a proposed reallocation moves burden to another commitment or recipient.
