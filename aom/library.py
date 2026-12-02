@@ -150,6 +150,7 @@ class _SnapshotHandle:
         self.index_signature = index_signature
         self.invalid_index_signature = invalid_index_signature
         self.index_lock = threading.Lock()
+        self.ready_body_signatures = {}
         self.units = {u["id"]: u for u in manifest["units"]}
         self.entries = {entry["id"]: entry for entry in manifest["content_identity"]["admitted_entries"]}
         self.unavailable = {u["id"]: u for u in manifest["content_identity"].get("unavailable_entries", [])}
@@ -180,6 +181,7 @@ class Library:
         if worker_limit is not None and (type(worker_limit) is not int or not 1 <= worker_limit <= 128):
             raise AOMError('invalid_argument', 'Invalid library worker limit.')
         self._worker_slots = threading.BoundedSemaphore(worker_limit) if worker_limit is not None else None
+        self._readiness_slot = threading.Lock() if worker_limit is not None else None
         self._handles = OrderedDict()
         self._handles_lock = threading.Lock()
 
@@ -247,6 +249,74 @@ class Library:
             return self._call(request)
         finally:
             self._worker_slots.release()
+
+    def ready(self, expected_snapshot):
+        """Run the fixed reading check in its own worker slot, including after client cancellation."""
+        if self._readiness_slot is None:
+            return self._check_ready(expected_snapshot)
+        if not self._readiness_slot.acquire(blocking=False):
+            return False
+        try:
+            return self._check_ready(expected_snapshot)
+        finally:
+            self._readiness_slot.release()
+
+    def _check_ready(self, expected_snapshot):
+        # Use the same operations as readers. The whole check already holds its worker slot.
+        status = self._call({'tool': 'get_corpus_status', 'arguments': {}})
+        if status['status'] != 'ok':
+            return False
+        if expected_snapshot is None:
+            return True  # Local subsets and the managed-disk profile may have other units.
+        if status['snapshot'] != expected_snapshot:
+            return False
+
+        guide = 'OM.G05'
+        read = self._call({'tool': 'read_section', 'arguments': {
+            'publication': 'AOM.Library', 'section': guide, 'expected_snapshot': expected_snapshot}})
+        if read['status'] != 'ok' or read['snapshot'] != expected_snapshot:
+            return False
+        body = read['data']
+        text = body['text']
+        if (body['id'] != guide or not text or body['complete'] is not True
+                or body['next_offset'] is not None or body['offset'] != 0
+                or len(text) != body['total_characters']
+                or sha256_bytes(text.encode('utf-8')) != body['content_sha256']):
+            return False
+
+        search = self._call({'tool': 'search', 'arguments': {
+            'query': 'Using AI Operations Manager', 'limit': 1, 'expected_snapshot': expected_snapshot}})
+        if search['snapshot'] != expected_snapshot:
+            return False
+        try:
+            snapshot, directory = active_snapshot(self.store)
+            if snapshot != expected_snapshot:
+                return False
+            handle = self._handle(snapshot, directory)
+            self._checked_index(directory, handle)
+            self._check_ready_bodies(directory, handle)
+            policy = serving_policy(self.store, expected_snapshot)
+        except (AOMError, OSError):
+            return False
+        if not policy['serve']:
+            return False
+        if not policy['discover']:
+            # Keep known reads routed to the edition that enforces withdrawal.
+            return search['status'] == 'error' and search['error']['code'] == 'unavailable'
+        return search['status'] == 'ok' and any(row['id'] == guide for row in search['data']['results'])
+
+    @staticmethod
+    def _check_ready_bodies(directory, handle):
+        # A warm read of the guide alone cannot detect damage to another admitted material.
+        for unit in handle.units.values():
+            name = unit['content_path']
+            path = directory / name
+            signature = _file_signature(path)
+            if handle.ready_body_signatures.get(name) != signature:
+                read_unit(directory, unit)
+                if _file_signature(path) != signature:
+                    raise AOMError('unavailable', 'Canonical text changed during readiness verification.')
+                handle.ready_body_signatures[name] = signature
 
     def _call(self, request: dict) -> dict:
         # Unknown operations remain outside the known-operation response union.

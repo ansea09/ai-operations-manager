@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "package_version": "0.25.0",
+  "package_version": "0.25.1-rc.1",
   "files": [
     {
       "path": ".github/ISSUE_TEMPLATE/config.yml",
@@ -45,10 +45,10 @@
       "sha256": "a8b895ce8753944e994e953ef5f37409fb89aaaf22cf61530f80d974e425275a"
     },
     {
-      "bytes": 18277,
+      "bytes": 18282,
       "license": "MIT",
       "path": "DEPENDENCIES.json",
-      "sha256": "e4942f2f22ff5310a88b3ef435f9616c9c5076d898c42ebc18da3c295280156c"
+      "sha256": "c2990b4566d79782bb2dc2b3ef049c6f9fe5124c740bbb188ecf1966777833a7"
     },
     {
       "bytes": 838,
@@ -81,10 +81,10 @@
       "sha256": "a0ad0c7cab1b5a4abcce045a557faba75e4b7a71a5e7c793e26cbcdb2b898b7b"
     },
     {
-      "bytes": 26472,
+      "bytes": 26477,
       "license": "CC-BY-4.0",
       "path": "README.md",
-      "sha256": "7407693c5553d34500826b0d198cc4d2258881ff0cfd04a9668cf0015d836521"
+      "sha256": "f48795ea373a0ebf6a3461802de15bc4ba7e05a27b0ca9ec718a3d16b219e431"
     },
     {
       "bytes": 5365,
@@ -93,10 +93,10 @@
       "sha256": "bd090fa81214d4bbf48c20da1a14d01341f5d24730300e7950553f87c000d7f2"
     },
     {
-      "bytes": 107,
+      "bytes": 112,
       "license": "MIT",
       "path": "aom/__init__.py",
-      "sha256": "ca22ff4801902f4a448cf98f747fba4757ce3574a9cb0770de0b98911306d938"
+      "sha256": "a74e4207836a9d61bdb9f4cdd2dcf0aa5f215236a50a7f4409c025af81808b65"
     },
     {
       "bytes": 6568,
@@ -183,16 +183,16 @@
       "sha256": "1cdfbab174d936ce88f5f78b9bcc8c198aba47453a3e5ed29e625bf0acd6dad5"
     },
     {
-      "bytes": 8499,
+      "bytes": 9121,
       "license": "MIT",
       "path": "aom/hosting.py",
-      "sha256": "d58856ae84e25cf65ca2a12d70d2560231eb663d353ddc804f7bf4d7c4be428e"
+      "sha256": "ef19b312942ad7be79ca366f130e0b31fdd05192e43a8bfb6ff6a230483dcea8"
     },
     {
-      "bytes": 50789,
+      "bytes": 54236,
       "license": "MIT",
       "path": "aom/library.py",
-      "sha256": "ee973994ac232c6b451ad313088b470ee46c27b66df12a68622c497f8d9c524c"
+      "sha256": "a6015b5be880f021a992041a3603fb0590457058644e50557c681f24c1e2a654"
     },
     {
       "bytes": 7612,
@@ -237,10 +237,10 @@
       "sha256": "5e0fc146f50cd0bc5c9e856a69aa3b18411cb4ce6746810e1563432a40e17c4c"
     },
     {
-      "bytes": 84531,
+      "bytes": 82737,
       "license": "MIT",
       "path": "aom/server.py",
-      "sha256": "8b17c5622a46b90880983a8a8ec404420a9563bc6c5ea399e91b275197e304ff"
+      "sha256": "325219c1c76754f13e14d4ac8cf610a59df84ab48c5bdf2f251f6ecb0523bc30"
     },
     {
       "bytes": 22064,
@@ -609,10 +609,10 @@
       "sha256": "4c5b25e2afcf941f8347d12cf199ab5678581c683b49b1a5cc199d0d61bacdc3"
     },
     {
-      "bytes": 23492,
+      "bytes": 23957,
       "license": "CC-BY-4.0",
       "path": "docs/deployment.md",
-      "sha256": "89f897b56e5c208e205a19dbeed82923327c22ee636e3024cdc33c50fbb05c6f"
+      "sha256": "5fd961cb143450e73c828e3bca55db6b1b7830710d91e84f059bc9a02c2666c6"
     },
     {
       "path": "docs/diagnostic-support.md",
@@ -1035,10 +1035,10 @@
       "sha256": "0ec692d75cb3b1b57ba8197b81120e6d102aa17c7c8719d009639ff922e2ff83"
     },
     {
-      "bytes": 49970,
+      "bytes": 54837,
       "license": "MIT",
       "path": "tests/test_public_hosting.py",
-      "sha256": "fb0f15692e55c7428c0cc4c2087e7f6923601c3fdd17545ee64cf5add9f525ec"
+      "sha256": "0dd363f72fc0a3c81cd11be4655f06dbf8f1b049722372415c646046e11e6b2d"
     },
     {
       "bytes": 8765,
@@ -1113,10 +1113,10 @@
       "sha256": "8d8fdf2d835d8b6f811654a95c1ea9f2a1339f206c1cd696e5d0813011d8d7f8"
     },
     {
-      "bytes": 36583,
+      "bytes": 36588,
       "license": "MIT",
       "path": "tests/test_server_guidance.py",
-      "sha256": "debf493bc5516321b4e989af0abbe37ac2ec1a69495223e541a42f6c2eb47dfc"
+      "sha256": "ff318661bd155782e0f5e9353243d682fcb22e95ff5731c6c24fda895981c064"
     },
     {
       "bytes": 10303,
@@ -1125,5 +1125,5 @@
       "sha256": "033a3b38d9f42f8e2f978bf0d836f03539f4b34dd119841dd1d0726ed5bf1696"
     }
   ],
-  "content_id": "6e07819e2c5c9720d5902fc7aca5953b2cb354d99f0684760d5264108a2e26db"
+  "content_id": "61c2114a59e7ed8da197c393b8f09913af5bce314a37851c8ac1a78abfd60080"
 }

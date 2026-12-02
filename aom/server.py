@@ -11,9 +11,8 @@ from urllib.parse import quote, urlencode
 
 from . import __version__, release_policy
 from .web import ASSETS, BOOK, CATALOG, MARK_IMAGE, about_library, edition_page, home_introduction, icon, layout, search_box
-from .admission import serving_policy
 from .archives import archived_source
-from .common import AOMError, sha256_bytes
+from .common import AOMError
 from .constraints import valid_identifier
 from .discovery import profile_route, question_routes
 from .editorial import EDITORIAL_GUIDANCE
@@ -149,46 +148,6 @@ def make_mcp(library, *, public=False, contact_guidance=''):
     return server
 
 
-def _ready(library, expected_snapshot):
-    status = library.call({'tool': 'get_corpus_status', 'arguments': {}})
-    if status['status'] != 'ok':
-        return False
-    if expected_snapshot is None:
-        return True  # Local subsets and the managed-disk profile may have other units.
-    if status['snapshot'] != expected_snapshot:
-        return False
-
-    # Probe the same operations as MCP on the admitted edition. Limit FTS to
-    # one title match, and verify one complete canonical unit, only on /healthz.
-    guide = 'OM.G05'
-    read = library.call({'tool': 'read_section', 'arguments': {
-        'publication': 'AOM.Library', 'section': guide, 'expected_snapshot': expected_snapshot}})
-    if read['status'] != 'ok' or read['snapshot'] != expected_snapshot:
-        return False
-    body = read['data']
-    text = body['text']
-    if (body['id'] != guide or not text or body['complete'] is not True
-            or body['next_offset'] is not None or body['offset'] != 0
-            or len(text) != body['total_characters']
-            or sha256_bytes(text.encode('utf-8')) != body['content_sha256']):
-        return False
-
-    search = library.call({'tool': 'search', 'arguments': {
-        'query': 'Using AI Operations Manager', 'limit': 1, 'expected_snapshot': expected_snapshot}})
-    if search['snapshot'] != expected_snapshot:
-        return False
-    try:
-        policy = serving_policy(library.store, expected_snapshot)
-    except (AOMError, OSError):
-        return False
-    if not policy['serve']:
-        return False
-    if not policy['discover']:
-        # Keep known reads routed to the edition that enforces withdrawal.
-        return search['status'] == 'error' and search['error']['code'] == 'unavailable'
-    return search['status'] == 'ok' and any(row['id'] == guide for row in search['data']['results'])
-
-
 def create_app(store, *, public=None, ready_snapshot=None):
     from mcp.server.streamable_http_manager import StreamableHTTPSessionManager
     from mcp.server.transport_security import TransportSecuritySettings
@@ -208,6 +167,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
     library = Library(Path(store), required_scope=PUBLIC_SCOPE if public is not None else None,
                       worker_limit=public.max_concurrent if public is not None else None,
                       public_origin=public.origin if public is not None else None)
+    health_threads = anyio.CapacityLimiter(1) if public is not None else None
     managed_origins = ('https://operationsmanagement.tools', 'https://ai-operations-manager-e6nn.onrender.com')
     official = public is not None and public.origin in managed_origins
     feedback = FeedbackRoutes.from_environment(official=official)
@@ -1100,7 +1060,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
                     corpus_status=result, search_form='')
 
     async def health(request):
-        ready = await anyio.to_thread.run_sync(_ready, library, ready_snapshot)
+        ready = await anyio.to_thread.run_sync(library.ready, ready_snapshot, limiter=health_threads)
         return JSONResponse({'ready': ready}, status_code=200 if ready else 503,
                             headers={'Cache-Control': 'no-store'})
 

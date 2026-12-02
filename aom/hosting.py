@@ -48,6 +48,8 @@ class PublicHosting:
     max_concurrent: int = 8
     receive_timeout: float = 10.0
     additional_origins: tuple[str, ...] = ()
+    health_rate_per_second: float = 1.0
+    health_burst: int = 2
 
     def __post_init__(self):
         try:
@@ -60,11 +62,12 @@ class PublicHosting:
             if len(origins) > MAX_PUBLIC_ORIGINS:
                 raise ValueError()
             object.__setattr__(self, 'additional_origins', origins[1:])
-            for value in (self.rate_per_second, self.receive_timeout):
+            for value in (self.rate_per_second, self.health_rate_per_second, self.receive_timeout):
                 if type(value) not in {int, float} or not math.isfinite(value) or value <= 0:
                     raise ValueError()
-            if type(self.burst) is not int or not 1 <= self.burst <= 10000:
-                raise ValueError()
+            for value in (self.burst, self.health_burst):
+                if type(value) is not int or not 1 <= value <= 10000:
+                    raise ValueError()
             if type(self.max_concurrent) is not int or not 1 <= self.max_concurrent <= 128:
                 raise ValueError()
         except (ValueError, TypeError, AttributeError):
@@ -113,12 +116,23 @@ class TokenBucket:
         return True
 
 
+@dataclass
+class _RequestQuota:
+    bucket: TokenBucket
+    max_concurrent: int
+    active: int = 0
+
+
 class PublicBoundary:
     def __init__(self, inner, settings):
         self.inner = inner
         self.settings = settings
-        self.bucket = TokenBucket(settings.rate_per_second, settings.burst)
-        self.active = 0
+        self.readers = _RequestQuota(TokenBucket(settings.rate_per_second, settings.burst), settings.max_concurrent)
+        self.readiness = _RequestQuota(TokenBucket(settings.health_rate_per_second, settings.health_burst), 1)
+
+    @property
+    def active(self):
+        return self.readers.active + self.readiness.active
 
     async def __call__(self, scope, receive, send):
         if scope['type'] != 'http':
@@ -159,13 +173,15 @@ class PublicBoundary:
         if lengths and int(lengths[0]) > BODY_LIMIT:
             await reject('Request exceeds the public limit.', 413)
             return
-        if self.active >= self.settings.max_concurrent:
+        is_health = scope['path'] == '/healthz' and scope['method'] in ('GET', 'HEAD')
+        quota = self.readiness if is_health else self.readers
+        if quota.active >= quota.max_concurrent:
             await reject('The public service is busy. Retry later.', 503, True)
             return
-        if not self.bucket.take():
+        if not quota.bucket.take():
             await reject('The public request rate is exceeded. Retry later.', 429, True)
             return
-        self.active += 1
+        quota.active += 1
         started = False
         async def bounded_send(message):
             nonlocal started
@@ -207,4 +223,4 @@ class PublicBoundary:
             if not started:
                 await reject('The public service could not complete the request.', 503)
         finally:
-            self.active -= 1
+            quota.active -= 1

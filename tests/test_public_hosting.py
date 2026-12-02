@@ -78,6 +78,7 @@ class HostingSettingsTests(unittest.TestCase):
 
     def test_limits_cannot_be_nonfinite_unbounded_or_boolean(self):
         for kwargs in ({'rate_per_second': float('inf')}, {'rate_per_second': True},
+                       {'health_rate_per_second': 0}, {'health_burst': True},
                        {'receive_timeout': 0}, {'burst': 0}, {'max_concurrent': 129}):
             with self.subTest(kwargs=kwargs), self.assertRaises(AOMError):
                 PublicHosting('https://library.example', **kwargs)
@@ -100,7 +101,8 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
         self.public = build(ROOT, ROOT/'selections/public.json', self.store)['snapshot']
         self.internal = build(ROOT/'examples/i1/s1', Path('selection.json'), self.store)['snapshot']
         activate(self.store, self.public, None)
-        self.settings = PublicHosting('https://library.example', burst=1000, rate_per_second=1000)
+        self.settings = PublicHosting('https://library.example', burst=1000, rate_per_second=1000,
+                                      health_rate_per_second=1000, health_burst=1000)
         self.app = create_app(self.store, public=self.settings)
 
     def web(self, app=None, origin=None, headers=None):
@@ -182,7 +184,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                         async with streamable_http_client(origin+'/mcp', http_client=http) as (read, write, _):
                             async with ClientSession(read, write) as client:
                                 initialized = await client.initialize()
-                                self.assertEqual('0.25.0', initialized.serverInfo.version)
+                                self.assertEqual('0.25.1-rc.1', initialized.serverInfo.version)
                                 status = (await client.call_tool('get_corpus_status', {})).structuredContent
                                 self.assertEqual('ok', status['status']); self.assertEqual(self.public, status['snapshot'])
                                 result = (await client.call_tool('read_pattern', {'pattern_id': 'OM.P12', 'expected_snapshot': self.public})).structuredContent
@@ -333,7 +335,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
     async def test_release_health_rejects_wrong_search_hits_and_partial_or_altered_text(self):
         release = create_app(self.store, public=self.settings, ready_snapshot=self.public)
         library = release.state.library
-        original = library.call
+        original = library._call
 
         def changed(request):
             result = original(request)
@@ -346,9 +348,9 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                  ('read_section', {'text': 'wrong', 'total_characters': 5})]
         async with self.web(release) as web:
             for tool, overrides in cases:
-                with self.subTest(tool=tool, overrides=overrides), patch.object(library, 'call', side_effect=changed):
+                with self.subTest(tool=tool, overrides=overrides), patch.object(library, '_call', side_effect=changed):
                     self.assertEqual(503, (await web.get('/healthz')).status_code)
-            with patch.object(library, 'call', wraps=original) as calls:
+            with patch.object(library, '_call', wraps=original) as calls:
                 self.assertEqual(200, (await web.get('/healthz')).status_code)
             by_tool = {item.args[0]['tool']: item.args[0]['arguments'] for item in calls.call_args_list}
             self.assertEqual({'query': 'Using AI Operations Manager', 'limit': 1,
@@ -544,7 +546,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn('rel="author"', response.text)
 
     async def test_dual_origins_reject_spoofed_hosts_and_origins_for_health_and_mcp(self):
-        settings = PublicHosting(self.settings.origin, additional_origins=('https://alias.example',))
+        settings = PublicHosting(self.settings.origin, additional_origins=('https://alias.example',), health_burst=4)
         app = create_app(self.store, public=settings)
         cases = [([('Host', 'evil.example'), ('X-Forwarded-Host', 'alias.example')], 400),
                  ([('Host', 'evil.example'), ('Forwarded', 'host=alias.example;proto=https')], 400),
@@ -641,12 +643,100 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             for path in ('/activate','/rollback','/disposition','/admin'):
                 with self.subTest(path=path):self.assertEqual(404,(await web.post(path,json={})).status_code)
 
-    async def test_global_rate_limit_returns_bounded_retry(self):
-        app = create_app(self.store, public=PublicHosting(self.settings.origin, burst=1, rate_per_second=.001))
+    async def test_reader_and_health_rate_limits_are_independent_across_public_hosts(self):
+        alias = 'https://alias.example'
+        settings = PublicHosting(self.settings.origin, additional_origins=(alias,),
+                                 burst=1, rate_per_second=.001, health_burst=1, health_rate_per_second=.001)
+        app = create_app(self.store, public=settings, ready_snapshot=self.public)
         async with self.web(app) as web:
-            self.assertEqual(200,(await web.get('/healthz')).status_code)
-            response = await web.get('/healthz'); self.assertEqual(429,response.status_code)
-            self.assertEqual('1',response.headers['Retry-After'])
+            self.assertEqual(200, (await web.get('/status')).status_code)
+            self.assertEqual(429, (await web.get(alias + '/status')).status_code)
+            self.assertEqual(429, (await web.post('/healthz')).status_code)
+            self.assertEqual({'ready': True}, (await web.get('/healthz')).json())
+            response = await web.head(alias + '/healthz')
+            self.assertEqual(429, response.status_code)
+            self.assertEqual('1', response.headers['Retry-After'])
+
+    async def test_health_checks_edition_with_reader_and_thread_capacity_occupied(self):
+        import anyio
+
+        settings = PublicHosting(self.settings.origin, max_concurrent=1, health_burst=20)
+        app = create_app(self.store, public=settings, ready_snapshot=self.public)
+        library = app.state.library
+        original = library._call
+        entered, release = threading.Event(), threading.Event()
+
+        def hold_first_reader(request):
+            if not entered.is_set():
+                entered.set()
+                if not release.wait(10):
+                    raise TimeoutError('Reader was not released.')
+            return original(request)
+
+        threads = anyio.to_thread.current_default_thread_limiter()
+        previous_limit = threads.total_tokens
+        threads.total_tokens = 1
+        self.addCleanup(setattr, threads, 'total_tokens', previous_limit)
+        async with self.web(app) as web:
+            async def check(ready):
+                response = await asyncio.wait_for(web.get('/healthz'), 3)
+                self.assertEqual(200 if ready else 503, response.status_code)
+                self.assertEqual({'ready': ready}, response.json())
+
+            with patch.object(library, '_call', side_effect=hold_first_reader):
+                reader = asyncio.create_task(web.get('/status'))
+                try:
+                    self.assertTrue(await asyncio.to_thread(entered.wait, 3))
+                    self.assertEqual(503, (await web.get('/status')).status_code)
+                    await check(True)
+                    _, directory = active_snapshot(self.store)
+                    for path in (directory / 'index.sqlite', directory / 'content' / 'OM.G05.md',
+                                 directory / 'content' / 'OM.G14.md'):
+                        with self.subTest(path=path.name):
+                            data = path.read_bytes()
+                            try:
+                                path.write_bytes(b'corrupt')
+                                await check(False)
+                            finally:
+                                path.write_bytes(data)
+                            await check(True)
+                    record_disposition(self.store, self.public, 'unavailable', reason='Withdraw reading',
+                                       decision_ref='test', expected_revision=0)
+                    await check(False)
+                    record_disposition(self.store, self.public, 'available', reason='Restore reading',
+                                       decision_ref='test', expected_revision=1)
+                    await check(True)
+                finally:
+                    release.set()
+                    self.assertEqual(200, (await reader).status_code)
+
+    async def test_only_one_health_check_runs_while_readers_keep_their_slots(self):
+        app = create_app(self.store, public=PublicHosting(self.settings.origin, max_concurrent=1, health_burst=5),
+                         ready_snapshot=self.public)
+        library = app.state.library
+        original = library._check_ready
+        entered, release = threading.Event(), threading.Event()
+
+        def hold_check(snapshot):
+            entered.set()
+            if not release.wait(10):
+                raise TimeoutError('Health check was not released.')
+            return original(snapshot)
+
+        async with self.web(app) as web:
+            with patch.object(library, '_check_ready', side_effect=hold_check):
+                first = asyncio.create_task(web.get('/healthz'))
+                try:
+                    self.assertTrue(await asyncio.to_thread(entered.wait, 3))
+                    response = await web.head('/healthz')
+                    self.assertEqual(503, response.status_code)
+                    self.assertEqual('1', response.headers['Retry-After'])
+                    self.assertEqual(200, (await web.get('/status')).status_code)
+                    self.assertFalse(library.ready(self.public))
+                finally:
+                    release.set()
+                    self.assertEqual(200, (await first).status_code)
+            self.assertEqual(200, (await web.get('/healthz')).status_code)
 
     async def test_slow_body_times_out_and_releases_slot(self):
         app = create_app(self.store, public=PublicHosting(self.settings.origin, receive_timeout=.01))
