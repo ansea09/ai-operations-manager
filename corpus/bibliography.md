@@ -2,7 +2,7 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.8.0
+version: 0.9.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -181,6 +181,17 @@ For production and warehouse decisions, G10 and G11 also draw on *Factory Physic
 
 G12 uses the selected maintenance comparison in *Factory Physics*, third edition, §8.4.2, printed pp. 272–275. Planned and unplanned outages can affect effective processing-time variation differently even with the same mean availability. The comparison depends on the supplied interruption assumptions; it does not establish a universal preventive-maintenance interval or an effect size for another installation. G12's schedules and asset examples are independently constructed.
 
+<a id="OM.G08:ZABELLE-BUILT-TO-FAIL-2024"></a>
+### Built to Fail
+
+Todd R. Zabelle, *Built to Fail: Why Construction Projects Take So Long, Cost Too Much, and How to Fix It*. Forbes Books, 2024. Print ISBN 979-8-88750-158-1; electronic ISBN 979-8-88750-159-8.
+
+**Edition and sections:** Selected original passages from the supplied PDF: chapter 3, physical PDF pp. 89–94; chapter 4, pp. 111–115, 141–145 and 154–159; chapter 5, pp. 165–176; chapter 6, pp. 206–210; chapter 7, pp. 224–231; chapter 9, pp. 264–276; chapter 10, pp. 291–295. Physical PDF positions are used here rather than invented printed-page equivalents. The local Operations DPF dossier supplied the reading map; it and the book are not distributed in this package.
+
+**Contribution used in AOM:** G12 adapts the distinction between local work progress and a usable functional system, production release through shared downstream operations, preparation of constrained execution windows, staged supply and kitting, and comparison of product/process arrangements. Commercial and reporting consequences are treated as hypotheses to examine using the actual service terms and evidence. P15, P05, M03 and M13 provide the existing AOM methods used by these routes; this citation does not create a separate universal construction method.
+
+The maintenance and depot examples are AOM constructions. The complete outage conditions also use MNT.7; the connected operating account uses OPS.11.1. The book's reported project gains, stock horizons, WIP limits and standardization proportions do not supply service promises or operating limits for another asset. Shorter work at one location can create demand elsewhere. A modular exchange needs a qualified technical basis; a program relying on a repairable pool also needs replenishment that supports its continuing promises. Other arrangements retain their actual supply and disposition routes. Construction completion does not by itself establish readiness of the service that will use the facility. No reported project comparison is presented as an isolated causal estimate for one control change.
+
 <a id="OM.G08:Operations-Science-Applied-2026"></a>
 ### Operations Science Applied
 
@@ -298,7 +309,7 @@ G12 adapts MNT.2 (maintenance-policy choice), MNT.4 (condition interpretation), 
 <a id="OM.G08:FPF-OPS-MAINTENANCE-9d38fbf"></a>
 ### Operating support for maintenance and field service
 
-Anatoly Levenchuk, *Operations Management Principles Framework*, source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`, read through MCP FPF Tools at snapshot `20261126T210836Z-2911a9cddef818df`. G12 uses OPS.6, OPS.8, OPS.10.2, OPS.13, OPS.15.1 and OPS.18 for the next permissible action, readiness and buffers, joint resource windows, service commitments, event-derived quantities and the response to quality or reliability evidence. All six complete methods were read for this addition. The field-service applications are AOM adaptations; existing AOM methods retain their own cited editions.
+Anatoly Levenchuk, *Operations Management Principles Framework*, source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`, read through MCP FPF Tools at snapshot `20261126T210836Z-2911a9cddef818df`. G12 uses OPS.6, OPS.8, OPS.10.2, OPS.11.1, OPS.13, OPS.15.1 and OPS.18 for the next permissible action, readiness and buffers, joint resource windows, connected operating accounts, service commitments, event-derived quantities and the response to quality or reliability evidence. The seven selected methods were read in full for the original profile and this revision. The field-service applications are AOM adaptations; existing AOM methods retain their own cited editions.
 
 The scope of a promise remains distinct from a forecast. Hours available do not establish a feasible sequence, and an internal replan does not release an existing service obligation. Measurement retains the asset, episode, visit, event boundaries and unfinished work relevant to the decision. [Pinned OPS edition](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md) · [Current OPS in FPF Tools](https://fpf.tools/OPS) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 

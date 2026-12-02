@@ -75,10 +75,10 @@
       "sha256": "62dc64cfda265b11480f15c81006c083bb41f348cf8e6fe54cf34d82d0e1ee65"
     },
     {
-      "bytes": 23026,
+      "bytes": 23214,
       "license": "CC-BY-4.0",
       "path": "README.md",
-      "sha256": "7e412535e7ba38601fb4d63d5a75fd26a3cb2b434350ddc096dc1ad3314e59a4"
+      "sha256": "6dd529388874bdf46fcd5c148de9789a639ebdd1d16b16915c32e4c3a5d91486"
     },
     {
       "bytes": 5365,
@@ -249,10 +249,10 @@
       "sha256": "81ab423b210c1a331cf7e84d76e8ecf82b86906e473445810d77b4a05036dfd2"
     },
     {
-      "bytes": 50161,
+      "bytes": 52360,
       "license": "CC-BY-4.0",
       "path": "corpus/bibliography.md",
-      "sha256": "89567eae2a36b0f8a048d1da6a1ad16013cb4658f7f6d3188673308fe78f9370"
+      "sha256": "3e80638b36c8f6867f5a3a855a6bfb73c73d4317a87599159303254959a1c890"
     },
     {
       "bytes": 7045,
@@ -370,8 +370,8 @@
     },
     {
       "path": "corpus/en/overview/maintenance-field-service-operations.md",
-      "sha256": "bc83aaf800de325850dfac5619af900a80933cc4a87daa199699650c300228f0",
-      "bytes": 29319,
+      "sha256": "59efa5860559001c88915c84ca99f281c52d145a482193f21d9fb12b5d80a199",
+      "bytes": 42248,
       "license": "CC-BY-4.0"
     },
     {
@@ -573,10 +573,10 @@
       "sha256": "932da3045477e341e398d2206adecc756044de677bf6e99ccf9846552cbbba85"
     },
     {
-      "bytes": 29572,
+      "bytes": 30116,
       "license": "CC-BY-4.0",
       "path": "docs/information-architecture.md",
-      "sha256": "d4b83003e6e2e652ffa1069ee4fa0891051cd8d4bb14d5bdff9b57603eeeacd8"
+      "sha256": "bd66c261afeb4fbff9d88eba62e1427a779629a47b7d4994371b903c6156b550"
     },
     {
       "bytes": 22370,
@@ -777,10 +777,10 @@
       "sha256": "cc2d741512266b8f003d4e9c8ad30dc07c64a6d9ac08bcbb0b6b63578311cfba"
     },
     {
-      "bytes": 118792,
+      "bytes": 119563,
       "license": "MIT",
       "path": "selections/public.json",
-      "sha256": "f13dfb465d7b7a0d8a4f783886f2afbe06ef7c28c747ac7c24642a366962f55f"
+      "sha256": "a30f4d2cc62b6e74ba47d5bbbbbad2f39838b0f51d731cd245efe8b86afd1beb"
     },
     {
       "bytes": 1719,
@@ -900,7 +900,7 @@
       "bytes": 21136,
       "license": "MIT",
       "path": "tests/test_public_corpus.py",
-      "sha256": "2cc0ea36119985ea7b7949025f21280e966d3b7f1eda745237b4a56b21d413df"
+      "sha256": "22cb249faf1989e6745f6fb97fea8dca136915303e990d04cb00500a19e329d9"
     },
     {
       "bytes": 42987,
@@ -993,5 +993,5 @@
       "sha256": "dda9f46c1f9130c5e8bfdcddedb0779f8ba3e743cb999f5a67a2d3692fe7fed8"
     }
   ],
-  "content_id": "009648b15cb386a12d4c51638ac1f012f5b30f42cf753a199bf0a5415fc909d3"
+  "content_id": "4a2ede886755b290e72d1e0c596e3b50c2dd069cebdb1ef4327ca52bf35d5aa6"
 }

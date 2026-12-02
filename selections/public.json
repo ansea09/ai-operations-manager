@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "89567eae2a36b0f8a048d1da6a1ad16013cb4658f7f6d3188673308fe78f9370"
+      "sha256": "3e80638b36c8f6867f5a3a855a6bfb73c73d4317a87599159303254959a1c890"
     }
   ],
   "publications": [
@@ -582,7 +582,7 @@
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "89567eae2a36b0f8a048d1da6a1ad16013cb4658f7f6d3188673308fe78f9370",
+      "expected_body_sha256": "3e80638b36c8f6867f5a3a855a6bfb73c73d4317a87599159303254959a1c890",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -613,7 +613,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.8.0",
+        "unit_version": "0.9.0",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"
@@ -802,7 +802,7 @@
       "path": "corpus/en/overview/marketplace-fulfillment.md"
     },
     {
-      "expected_body_sha256": "bc83aaf800de325850dfac5619af900a80933cc4a87daa199699650c300228f0",
+      "expected_body_sha256": "59efa5860559001c88915c84ca99f281c52d145a482193f21d9fb12b5d80a199",
       "metadata": {
         "applicability": "A maintenance planner, service coordinator or asset operator must maintain or restore a physical asset in its actual operating context.\nPlanned and corrective work share technicians, spares, tools, site access, travel or permissible intervention windows, in the field or a service depot.",
         "author": "Anna Lubenchenko",
@@ -846,6 +846,21 @@
             "target": "OM.P18"
           },
           {
+            "note": "Connect work orders, shared resources, returned modules and qualification to the receiving restoration result.",
+            "relation_type": "explains",
+            "target": "OM.P15"
+          },
+          {
+            "note": "Test whether work released upstream creates future demand or waiting at a shared maintenance or qualification resource.",
+            "relation_type": "uses_model",
+            "target": "OM.M03"
+          },
+          {
+            "note": "Investigate whether reporting or commercial consequences change work selection or recording, while retaining rival explanations.",
+            "relation_type": "uses_model",
+            "target": "OM.M13"
+          },
+          {
             "note": "Keep requests, visits, asset downtime, restored functions and repeat work distinct in service measures.",
             "relation_type": "explains",
             "target": "OM.P02"
@@ -855,13 +870,14 @@
           "source:FPF-MNT-9d38fbf",
           "source:FPF-OPS-MAINTENANCE-9d38fbf",
           "source:factory-physics-2008",
-          "source:TENDON-TAMEFLOW-2022"
+          "source:TENDON-TAMEFLOW-2022",
+          "source:ZABELLE-BUILT-TO-FAIL-2024"
         ],
         "title": "Maintenance and Field Service Operations",
         "topics": [
           "maintenance-field-service"
         ],
-        "unit_version": "0.1.1",
+        "unit_version": "0.2.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/maintenance-field-service-operations.md"

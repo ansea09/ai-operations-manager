@@ -2,7 +2,7 @@
 id: OM.G12
 kind: guide
 title: Maintenance and Field Service Operations
-version: 0.1.1
+version: 0.2.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -20,11 +20,13 @@ source_refs:
   - id: FPF-MNT-9d38fbf
     description: Maintenance Engineering and Management, MNT.2, MNT.4, MNT.5, MNT.6, MNT.7, MNT.10 and MNT.11, supplies policy selection, condition interpretation, intervention readiness, bounded recommendations, complete intervention windows, qualification and return to use. The profile adapts these distinctions to service coordination.
   - id: FPF-OPS-MAINTENANCE-9d38fbf
-    description: Operations Management Principles Framework, OPS.6, OPS.8, OPS.10.2, OPS.13, OPS.15.1 and OPS.18, supplies case continuation, next-operation readiness, feasible resource windows, commitments, event-defined measures and recovery evidence.
+    description: Operations Management Principles Framework, OPS.6, OPS.8, OPS.10.2, OPS.11.1, OPS.13, OPS.15.1 and OPS.18, supplies case continuation, next-operation readiness, feasible resource windows, connected operating models, commitments, event-defined measures and recovery evidence.
   - id: factory-physics-2008
     description: Chapter 8, section 8.4.2, printed pages 272–275, explains why equal long-run availability can conceal different disruption and protection needs under the stated outage model.
   - id: TENDON-TAMEFLOW-2022
     description: Chapters 9 and 14, printed pages 134–136 and 225–228, supply incomplete-join and preparation mechanisms and distinguish protective from excess capacity. This guide uses next-operation readiness and actual service-response conditions, not a universal full-case kit or utilization rule.
+  - id: ZABELLE-BUILT-TO-FAIL-2024
+    description: Selected passages on functional-system completion, production release, preparation and rehearsal, supply horizons, modular provision and commercial consequences support the field-service adaptations and constructed examples. Project-reported outcomes do not supply maintenance effect estimates.
 relations:
   - type: explains
     target: OM.P04
@@ -45,6 +47,15 @@ relations:
     target: OM.P18
     note: Interpret a maintenance signal and distinguish performed work, qualified function and the conditions for resuming use.
   - type: explains
+    target: OM.P15
+    note: Connect work orders, shared resources, returned modules and qualification to the receiving restoration result.
+  - type: uses_model
+    target: OM.M03
+    note: Test whether work released upstream creates future demand or waiting at a shared maintenance or qualification resource.
+  - type: uses_model
+    target: OM.M13
+    note: Investigate whether reporting or commercial consequences change work selection or recording, while retaining rival explanations.
+  - type: explains
     target: OM.P02
     note: Keep requests, visits, asset downtime, restored functions and repeat work distinct in service measures.
 ---
@@ -62,7 +73,20 @@ Identify the asset, its location, configuration and relevant duty. A pump may ru
 
 Recover the agreement's actual result and clock. A response within four hours, arrival within four hours and restored function within four hours are different promises. The recipient may also need a diagnostic report, an inspection result or a replacement unit by a specific time. Use those results when they are what was requested; do not turn every inspection into a restoration obligation. A narrower next-step commitment leaves any existing restoration obligation visible until the authorized parties revise it.
 
+The required function can belong to a connected system spanning several assets, sites or work orders. **Constructed system-restoration case:** a pump repair, drive check and valve task are each complete, but the recipient needs delivery through the connected circuit at its stated duty. Link those results to the evidence needed for that joint function. Their separate completion does not establish it. An applicable engineering basis may already relate the component evidence to the system claim; use it where sufficient and preserve any separately required test. A contract for one component remains that narrower obligation. Accept a separately usable part when its actual technical and agreement conditions allow it. This adapts the construction distinction between progress by area and commissioning by functional system. [Built to Fail, PDF pp. 175–176](../../bibliography.md#OM.G08:ZABELLE-BUILT-TO-FAIL-2024)
+
 Choose the profile by the operating decision. For producing and delivering quantities of conforming goods, use [Manufacturing Operations](manufacturing-operations.md). For an installed machine's maintenance policy, intervention or return to use, remain here even when that machine is inside a factory. Its outage can feed the production plan without replacing that plan. For software changes and restoration of an IT service, use [Software Operations](software-operations.md). For goods moving through a seller, warehouse, carrier and pickup network, use [Marketplace Fulfillment and Pickup Networks](marketplace-fulfillment.md). A mixed case can need more than one guide for its different receiving results.
+
+<a id="OM.G12:restoration-flow"></a>
+## What must the whole route deliver before more work starts?
+
+When visits or repairs increase without a corresponding receiving result, trace one consequential service case through diagnosis, provision, intervention, qualification and hand-back. Include external work, joins and returns that affect that result. A case may branch or reuse sufficient evidence rather than perform every named operation. Identify what each transition needs, what it produces, its resources and the event that makes the result usable. Use [P15, Reconstruct the Operating Arrangement](../patterns/OM.P15-reconstruct-the-operating-arrangement.md) when the existing account cannot answer this question; a current adequate account needs only the affected check.
+
+One candidate explanation is that additional repair crews finish more mechanical work while the same qualified testers must receive every repair. If ready testing demand exceeds their usable windows, work accumulates before restoration. More dispatches need not change the receiving output. But if those tests await configuration records, an eligible load or operator access, an extra tester may leave the delay unchanged. Recover readiness and resource occupation before selecting the intervention. [M03, Shared Capacity, Active Work and Waiting](../models/OM.M03-shared-capacity-active-work-and-waiting.md)
+
+Before admitting discretionary starts, include later resource visits already implied by accepted work, corrections and current commitments. Compare a changed release rule with qualified additional provision, better preparation or a different feasible route. Retain blocked cases and their original waiting boundary; moving them off a board does not remove unfinished obligations. Check whether less released work would leave the limiting operation without ready inputs. No fixed work-in-progress limit follows from the book, and an authorized urgent protective response must retain its required timing. [P05, Protect Shared Capacity and Control Release](../patterns/OM.P05-protect-shared-capacity-and-control-release.md)
+
+Return the affected case route, next operation, needed provision and receiving implication. Record the evidence that would reopen the explanation. This extends *Built to Fail*'s reported fabrication/installation and drilling/completion cases to maintenance; their project outcomes do not prove this service team's bottleneck or the effect of its proposed release rule. [PDF pp. 208–210 and 294](../../bibliography.md#OM.G08:ZABELLE-BUILT-TO-FAIL-2024)
 
 <a id="OM.G12:policy"></a>
 ## Should we intervene now, plan maintenance or continue observing?
@@ -104,6 +128,10 @@ Define readiness for the particular operation. Diagnosis, dismantling, repair an
 
 For repairable spares, distinguish the serviceable pool, an installed module, an item returning to the depot, inspection, repair and release back to the pool. A returned core is not another usable spare until its required disposition is established. Retain the return and replacement links so one transfer is not counted twice. A reservation can protect a part but cannot create the technician's access window. Continue independent, useful preparation when its own conditions hold. [P04, Prepare and Admit Work Proportionately](../patterns/OM.P04-prepare-and-admit-work-proportionately.md)
 
+Separate three supply decisions: securing future availability, reserving eligible provision and assembling the kit for a confirmed next operation. An order for a long-lead component can be necessary before the repair scope is fully settled; retain the assumptions, commitment and change conditions that make that order useful. A reservation identifies which suitable item is claimed. Kitting brings the required items together at the place and time where the particular operation can use them.
+
+Choose what to hold with a technician, at a depot or with a supplier from response requirements, replenishment time and reliability, configuration variety and handling burden. A remote stock balance cannot protect a visit that needs the part before it can arrive. Conversely, assembling every possible repair kit early can tie up scarce parts and create obsolete kits as findings change. When diagnosis, revision or access changes, inspect the affected kit and reservation; preserve still-valid provision and useful independent work. A ready diagnostic operation need not wait for its eventual repair kit. The Heathrow supply example motivates this separation, but its daily horizons, consolidation centers and reported performance are not universal service-network rules. [Built to Fail, PDF pp. 224–231](../../bibliography.md#OM.G08:ZABELLE-BUILT-TO-FAIL-2024)
+
 <a id="OM.G12:schedule"></a>
 ## Can the visits fit their access windows and existing promises?
 
@@ -120,6 +148,12 @@ Both sequences contain four hours of technician occupation. Only the second fits
 
 When diagnosis, a late part or site access changes the plan, refit the affected remainder. Follow both successor work and other jobs sharing its resources. Retain unaffected completed facts. Give the promise owner the new feasible result, remaining gap and last useful decision time. A review scheduled after mobilization must begin cannot protect that visit.
 
+For an intervention that interrupts service, calculate the complete elapsed outage. Distinguish preparation that can genuinely occur during operation from shutdown and protected access, intervention, controlled testing, restoration of the working configuration and return of control. Include each necessary person's or facility's window. Establish that proposed overlap is technically permitted and resource-feasible; preparation requiring the same isolated machine cannot simply move outside the outage.
+
+**Constructed outage comparison.** A permitted outage is four hours. The stipulated sequential plan requires 30 minutes for shutdown and protected access, 180 for repair, 45 for the prescribed test and its state transitions, and 15 for final restoration and hand-back. These are separate durations without overlap or hidden contingency: **30 + 180 + 45 + 15 = 270 minutes**, exceeding the 240-minute window by 30. The repair alone fits; this plan does not. Obtain a different permitted window, supported fallback or qualified change in the work. Do not shorten the recorded test or omit hand-back to make the total fit. Where contingency is needed, identify what existing estimates already include before adding it. [Whole-intervention basis, MNT.7](../../bibliography.md#OM.G08:FPF-MNT-9d38fbf)
+
+For a rare, consequential or unfamiliar intervention, a proportionate rehearsal or first-run study can resolve uncertain access, sequence, preparation or duration before the outage. Use a model, walkthrough or trial that answers the open question; a 3D model is not mandatory. Record what was learned and which conditions the real job must preserve. The CAPE cases in *Built to Fail* motivate this preparation but do not establish a maintenance time saving. In the actual plan, identify the latest decision point at which a qualified return, safe hold or permitted extension remains attainable, who holds that decision and the signal that prompts it. [PDF pp. 141–145](../../bibliography.md#OM.G08:ZABELLE-BUILT-TO-FAIL-2024)
+
 <a id="OM.G12:protection"></a>
 ## Which provision protects planned work and urgent response?
 
@@ -135,6 +169,10 @@ Maintain the required response capability alongside planned interventions. A ros
 Name the disturbance, what consumes the provision, who restores it and which signal leaves enough time to respond. If a standby technician performs auxiliary work, establish when that work can stop and how long the technician needs to return. Preserve necessary breaks and other governing human conditions in the actual calendar. The same reserve cannot independently cover several simultaneous calls unless the joint demand fits.
 
 The Operations DPF library's *Factory Physics* treatment shows why equal long-run availability need not imply equal disruption to the receiving operation: outage duration and its variability matter under the model's conditions. Inspect the downtime episodes and their effects on service before treating two maintenance policies as equivalent. The book does not provide this asset's failure distribution or a universal maintenance interval. TameFlow distinguishes capacity protecting the flow from capacity available for other work; applying that distinction here requires actual response windows and capability. It does not prescribe one reserve percentage for every field team. [Factory Physics](../../bibliography.md#OM.G08:factory-physics-2008) · [The Book of TameFlow](../../bibliography.md#OM.G08:TENDON-TAMEFLOW-2022)
+
+When choosing onsite repair or modular exchange, compare both the customer's restoration and any continuing provision the arrangement requires. Exchange needs an eligible interchangeable module, installation and qualification under the actual technical basis. Follow removal, disposition and replenishment through their actual routes. A program relying on a repairable pool must include return transport, depot diagnosis, repair, testing and release back into that pool, with their shared resources and already promised withdrawals. A one-time replacement or a program using new modules can instead have a different supply and disposal route. A faster visit can remain a good immediate result while the provision for later promises becomes unsustainable.
+
+**Constructed exchange case.** Technicians restore the first customers by exchanging qualified modules. Removed modules reach the depot. In this stipulated continuing flow, returns arrive faster than mandatory qualification can release repaired modules, while exchanges withdraw eligible modules faster than the pool is replenished. Returned cores therefore accumulate while the eligible pool declines. Counting those cores as available stock would support promises the arrangement cannot meet. Check actual receipt and release events, pool eligibility, commitments and qualification windows. Compare qualified additional depot capacity, another supported source, a different permitted repair route or revised future promises; retain existing obligations and the value of completed restorations. This repair-pool loop is an AOM adaptation of the book's modular provision and whole-route comparison, not a result measured in its Better Place case. [Built to Fail, PDF pp. 206 and 272–274](../../bibliography.md#OM.G08:ZABELLE-BUILT-TO-FAIL-2024)
 
 <a id="OM.G12:return-to-service"></a>
 ## What establishes that the asset can return to use?
@@ -165,6 +203,10 @@ Define the measured subject and events before using a dashboard. Keep response t
 
 For first-time restoration, state the eligible case population, the required result, what constitutes a return and the observation interval. Report planned multi-visit jobs separately when the question concerns avoidable rework. Compare like asset configurations and duty where those differences affect interpretation. Visit productivity, mean repair time, uptime and service fulfillment answer different questions. Show the long interruptions or repeatedly affected class when an average hides the actionable problem. For technician occupation, merge overlapping records for the same person and interval rather than charging travel or diagnosis twice. [P02, Qualify the Evidence](../patterns/OM.P02-qualify-the-evidence.md)
 
+If a reported improvement conflicts with the receiving result, recover how the number affects payment, evaluation, allocation or work selection. A closed-order target could favor easy tasks while cases needing final qualification remain open; a visit payment could make another visit count as commercial output without establishing restoration. These are candidate mechanisms, not accusations or inevitable properties of those arrangements. Compare actual selection and recording with the original cases and required function. A changed case mix, recording migration or genuine capacity improvement can explain the same aggregate change. Preserve legitimate narrower services such as paid inspections. [M13, Targets Can Distort Work and Reporting](../models/OM.M13-targets-distort-work-and-reporting.md)
+
+Return the discrepancy, actual rule and authority, supporting observations and the check that distinguishes a consequential rival. Change an incentive or contract only through its applicable decision process. More telemetry does not settle an ambiguous event: technician arrival, part receipt and qualified restoration concern different subjects and conditions. Select a signal for the decision it can change. The book's commercial and digital examples supply questions for this inquiry; neither establishes misconduct or the effectiveness of a new rule in this service. [Built to Fail, PDF pp. 89–93 and 291–294](../../bibliography.md#OM.G08:ZABELLE-BUILT-TO-FAIL-2024)
+
 <a id="OM.G12:working-result"></a>
 ## What should the next participant receive?
 
@@ -175,14 +217,20 @@ Use the existing service record when it can carry a result the recipient can act
 | What can we promise now? | The promised event, asset and scope; supported timing and unresolved conditions; authority for the commitment; and the next update that can still affect delivery. |
 | Can the technician go? | A plan for the named operation with confirmed provision and access, the feasible travel and work window, the result expected and any still-unmet condition. |
 | What changed after diagnosis? | The qualified finding and its scope, the affected repair and promise assumptions, the next permissible operation and the result its recipient needs. |
-| Can the asset be used? | The resulting configuration, evidence for the required function, effective return conditions, permitted restrictions and necessary continuing responsibilities. |
+| Can the asset or connected system be used? | The resulting configuration, links between contributing work and the required function, applicable evidence, effective return conditions, restrictions and continuing responsibilities. |
+| Can this outage or campaign be promised? | The complete time and resource arrangement, preparation outside the outage, retained service conditions and the latest useful decision for an attainable return. |
+| Can we sustain more starts or module exchanges? | The affected restoration route, future shared demands, eligible pool and replenishment conditions, remaining commitments and a supported operating choice. |
 | Should we change the maintenance policy? | Comparable feasible alternatives for the stated function and consequences, the supporting mechanism and time conditions, and the observation or decision that can settle the remaining difference. |
 
 A useful next step identifies the work and the result that enables the next decision. For example: confirm the installed revision and its compatible replacement through the qualified source, then give scheduling an eligible part and a supported repair scope. When the evidence does not identify the assigned party, retain that as a specific unresolved responsibility and seek the actual assignment. Do not invent a technician, approver or deadline to make the record look complete.
 
+For a repeated campaign across an installed fleet, reuse a qualified work package within its declared asset configurations and operating conditions. Retain the method, provision and evidence it supplies; check each site's actual access, interfaces, environment and window. An allowed adjustment can use the package's existing rule. A deviation outside that basis returns the affected question to engineering or the responsible provider. Standardization does not make all sites identical or require reopening unchanged results.
+
 <a id="OM.G12:attribution"></a>
 ## Attribution and source scope
 
-This is an authored AOM application profile. Its numeric cases are constructed; they demonstrate decisions under stated premises rather than observed field outcomes. [Maintenance Engineering and Management](../../bibliography.md#OM.G08:FPF-MNT-9d38fbf), MNT.2, MNT.4, MNT.5, MNT.6, MNT.7, MNT.10 and MNT.11, and the [Operations Management Principles Framework](../../bibliography.md#OM.G08:FPF-OPS-MAINTENANCE-9d38fbf), OPS.6, OPS.8, OPS.10.2, OPS.13, OPS.15.1 and OPS.18, were read through MCP FPF Tools at source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`. Their contribution is adapted to the service decisions described here; the adaptation is not source-author endorsement.
+This is an authored AOM application profile. Its numeric cases are constructed; they demonstrate decisions under stated premises rather than observed field outcomes. [Maintenance Engineering and Management](../../bibliography.md#OM.G08:FPF-MNT-9d38fbf), MNT.2, MNT.4, MNT.5, MNT.6, MNT.7, MNT.10 and MNT.11, and the [Operations Management Principles Framework](../../bibliography.md#OM.G08:FPF-OPS-MAINTENANCE-9d38fbf), OPS.6, OPS.8, OPS.10.2, OPS.11.1, OPS.13, OPS.15.1 and OPS.18, were read through MCP FPF Tools at source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`. Their contribution is adapted to the service decisions described here; the adaptation is not source-author endorsement.
 
 The local Operations DPF library supplies selected original passages from Hopp and Spearman, *Factory Physics*, third edition (2008), §8.4.2, printed pp. 272–275, and Tendon, *The Book of TameFlow* (17 January 2022), ch. 9, printed pp. 134–136, and ch. 14, printed pp. 225–228. The first supports the conditional distinction between average availability and disruption; the second supports preparation at joins and the distinction between protective and excess capacity. The field examples, artifacts and profile boundaries are AOM adaptations. Neither book supplies the live asset's engineering limits, service terms or failure probabilities. [Source details](../../bibliography.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Todd R. Zabelle's [*Built to Fail*](../../bibliography.md#OM.G08:ZABELLE-BUILT-TO-FAIL-2024) (Forbes Books, 2024), selected passages in chapters 3–7, 9 and 10, supplies the additional functional-system, release, preparation, supply and modular-provision examples. Page references above are physical PDF pages in the supplied edition. The fleet-package application also draws on PDF pp. 265–270. This contribution uses the source dossier and selected original passages; the page ranges identify the material used. The maintenance examples and diagnostic questions are authored adaptations. Reported project results, joint interventions and forecasts do not establish isolated causal effects, universal stock or WIP limits, mandatory digital tools, or predicted maintenance gains. Source book text and illustrations are not reproduced or licensed by the AOM text license.

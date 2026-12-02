@@ -34,6 +34,8 @@ G12 serves decisions about maintaining or restoring the required function of a p
 
 Authored entry phrases such as “field service”, “technician visit” and “preventive maintenance” offer optional short English searches. The original query and literal hits remain unchanged. The entry's boundary warns that a free technician, a completed visit or a closed work order does not establish restoration. Regression checks cover profile discovery and full reading, missing-profile behavior, conditional recovery, and retention of the software and production boundaries.
 
+G12 v0.2.0 adds a restoration-flow route through P15 and P05, with M03 for shared downstream demand and M13 for reporting or incentive hypotheses. Its examples retain the distinction between an independently accepted component and a required system function, a repair estimate and a whole outage, future supply and an operation-ready kit, and a fast exchange and replenishment of the serviceable pool. Selected *Built to Fail* passages supply the source contribution recorded in G08. The same profile ID, topic and server entry remain usable.
+
 ## Marketplace fulfillment in 0.18.0
 
 G11 serves operators of a logistics network. A reader deciding whether a pickup promise can be kept can trace the parcel beyond the warehouse to its receiving point. A reader serving a production line starts with G10. The retired `plant-warehouse-operations` catalogue filter points to manufacturing. Search preserves the submitted filter and offers the G10 guide and an explicit retry without the filter. The current catalogue lists four active profiles.
