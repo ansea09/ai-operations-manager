@@ -2,9 +2,9 @@
 id: OM.M09
 kind: model
 title: Method-to-Use Drift
-version: 0.1.4
+version: 0.1.5
 language: en
-updated: 2026-11-30
+updated: 2026-12-02
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -37,12 +37,12 @@ relations:
 
 # OM.M09 — Method-to-Use Drift
 
-This is an authored causal model. Use the constructed examples to identify the receiving operation and the observation that would distinguish a mismatch from a workable local adaptation.
+A team delivers a procedure, a tool or a method. What does the recipient have to do to make it work? Trace one use of the delivered version before deciding whether to repair it, support a local adaptation or leave a working arrangement in place.
 
 <a id="OM.M09:question"></a>
 ## Question and boundary
 
-Use this model when a team delivers an enabling product but cannot explain what happens when its recipient uses it. A test procedure can be accepted as a document and then changed during conversion into executable tests. A reusable tool can be released while its installed instances retain older behavior. A method can be described correctly for one setting and fail to supply an operation required in another.
+For a test procedure, compare what the provider delivered with what the receiving team converted into executable tests. For a reusable tool, check which behavior is actually installed. Either example can reveal a missing operation or a local variant that already works.
 
 The question is whether a consequential mismatch creates additional work or an unusable result, and where a repair would help. Select a product/version, a receiving use, a relevant population and an observation interval. Trace the nearest consequential use before extending the account to an enterprise-wide benefit. Delivery, responsibility acceptance, local completion, usable operation and wider effect remain separate claims.
 
@@ -101,11 +101,9 @@ Return **product/version and receiving use → supported discrepancy or supporte
 Stop when the supported account answers the receiving decision. Do not require observation of every user before making a bounded repair. Reopen affected claims after a changed product, receiving configuration, allowed variant, support arrangement or material new failure.
 
 <a id="OM.M09:grounds"></a>
-## Grounds and checks
+## Sources and scope of the explanation
 
 OPS.11.1 supplies the connection from receiving result to required work, inputs, shared resources and model boundaries. OPS.20 separates access, receiving enactment and retained practice; A.3.2.DE explains how descriptions must expose the operations needed for a named use. These contributions were read through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, source commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. The causal chain and constructed case here are an authored application, not a claim to reproduce those methods in full. Attribution: Anatoly Levenchuk, FPF Library; see the [source licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
-
-Evaluation cases M09-A/B/C distinguish unreturned consequential adaptation, supported local variation and changed receiving conditions. They must also preserve unknown effort and the difference between delivery and use.
 
 <a id="OM.M09:attribution"></a>
 ## Attribution and source scope

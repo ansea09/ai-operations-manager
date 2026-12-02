@@ -2,9 +2,9 @@
 id: OM.P14
 kind: pattern
 title: Select a Method and Prepare the Next Step
-version: 0.5.1
+version: 0.5.2
 language: en
-updated: 2026-12-01
+updated: 2026-12-02
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -51,8 +51,6 @@ relations:
 
 # OM.P14 — Select a Method and Prepare the Next Step
 
-This is an authored method for AI Operations Manager. It is available as a public source text.
-
 <a id="OM.P14:use"></a>
 ## Use this when
 
@@ -87,7 +85,7 @@ Unknown availability does not necessarily invalidate an approach, but it prevent
 2. **Inspect a small set of serious approaches.** Read enough of each actual procedure to know its solution conditions, inputs, result and ordinary limits. Include the current approach or direct continuation when it is viable. If a reusable result exists, inspect its subject/version, question/use, source assumptions and currentness before proposing new work. Do not substitute a same-titled artifact for the needed content.
 3. **Check fit before recommending.** For each serious candidate consider the problem frame, relevant pressures/trade-offs, solution conditions, ordinary boundary and result/receiving use. Keep these in one compact rationale. A known failure of a required condition makes that candidate inapplicable under those conditions; unresolved information leaves fit unresolved if no condition is known to fail. If changing a failed condition is worthwhile, describe that separate continuation and its cost.
 4. **Compare value and burden.** Among applicable candidates compare the result the recipient can use, delay, preparation, execution, review, access and maintenance burden, risk and protected work. Do not force unlike results into one score or choose a method because it is available in the library. Recommend no new method use when an adequate current result or direct continuation is better. Preserve required verification and other obligations.
-5. **Prepare the smallest meaningful work step.** Name its input and how to obtain it, performer or required capability, concrete operation, bounded work product and scope/version, completion evidence, receiver, next use and acceptance condition. Identify the intended transfer route and who can resolve acceptance. Label unconfirmed arrangements as proposed. When making an actual plan, also resolve applicable effort, resource window, dependencies and authority; otherwise return a conditional preparation note, not a scheduled promise.
+5. **Prepare the result the recipient needs next.** What could you give the recipient that would let them make their next decision? Identify the input, where to get it, and the work that will turn it into that result. Say who can do the work or what capability is needed. For a handoff, identify the product and version, how the performer will check completion, how it will reach the recipient, what the recipient will use it for, and who can confirm that it meets the acceptance condition. Mark unconfirmed arrangements as proposed. To put the step on a schedule, also establish the effort, resource window, dependencies and authority it needs. If any of these remains open, give the recipient a conditional preparation note.
 6. **Order only real dependencies.** Name the exact required output/input, method condition or applicable scheduling rule that justifies an order. Display order and shared-resource competition alone do not establish precedence. A known needed input can establish a dependency while its absence makes the next operation not ready. Keep unrelated steps unordered; plan only far enough to reach the next useful decision.
 7. **Set the stop and review boundary.** State when the product is sufficient, when to stop or change approach, and what evidence could change the next decision. A bounded inquiry may end with a supported unresolved answer; it must still show what was checked and why the answer has that limit. If budget or a protected condition is reached first, return the limitation rather than fabricate completion.
 8. **Return and route.** Provide the recommendation and preparation note with the evidence for each readiness claim. OM.P04 checks operational readiness/admission; OM.P05 checks shared capacity. This library use changes no assignments or corporate records. If actual necessary continuation is unclaimed, use [OM.P12](OM.P12-reconcile-handoffs-and-recover-orphaned-work.md) to reconcile the handoff; planning it does not establish accepted responsibility or accepted results.
@@ -184,7 +182,7 @@ For a Scrum-oriented use, preserve the stated Sprint Goal and its indispensable 
 
 Pass the selected slice to [OM.P04](OM.P04-prepare-and-admit-work-proportionately.md) for proportionate preparation and admission; method fit does not allocate resources. The receiving transition must preserve the product/version, actual input condition and unresolved remainder. [OM.G04](../overview/compose-patterns-through-receiving-results.md) explains these conditional continuations, including stopping and reuse.
 
-This authored variant draws on Flow Metrics for Scrum Teams chapters 5–8, Kanban Pocket Guide chapter 3 and TameFlow chapter 12; the [public bibliography](../../bibliography.md#seven-book-sources) records the editions and qualifications that preserve the distinction between an outcome bundle and a fixed immutable scope.
+This authored variant draws on Flow Metrics for Scrum Teams chapters 5–8, Kanban Pocket Guide chapter 3 and TameFlow chapter 12; the [public bibliography](../../bibliography.md#OM.G08:seven-book-sources) records the editions and qualifications that preserve the distinction between an outcome bundle and a fixed immutable scope.
 
 <a id="OM.P14:trade-offs-stopping-and-recheck"></a>
 ## Trade-offs, stopping and recheck

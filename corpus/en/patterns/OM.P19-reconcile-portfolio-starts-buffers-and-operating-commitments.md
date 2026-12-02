@@ -2,7 +2,7 @@
 id: OM.P19
 kind: pattern
 title: Reconcile Portfolio Starts, Buffers and Operating Commitments
-version: 0.1.6
+version: 0.1.7
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -74,7 +74,9 @@ Open this method when a proposed local choice exports delay, burden, cost or ris
 <a id="OM.P19:minimum-account"></a>
 ## Minimum account
 
-Recover the required results and actual commitments, decision horizon, current arrangement, relevant work identities and remaining demand, common qualified resources and windows, material readiness and acceptance joins, protected conditions and holders of the decisions that may change. Keep absent facts as exact gaps.
+If you lend a specialist to another team this week, which existing job loses that time? Who relies on its result, and who can agree to move it? If both jobs can fit, show the windows in which the specialist can do each one.
+
+For the decision period, identify the results already promised, the work each still needs, and which qualified people, equipment or funds the options draw on. Check when each input will be ready and which contributions must come together before the recipient can accept the result. Record the commitments and protections each option would affect, who can change them, and any missing fact that could change the choice.
 
 Build work, run/service work and capability work can overlap in time while remaining distinct work. A shared person or common goal does not make them successive phases of one process. For intended work, retain the planned conditions; for actual work, retain occurrence evidence. The board, schedule and financial account describe these subjects and can omit a material relation.
 
@@ -144,7 +146,7 @@ A support handoff eventually leaves only two expert-hours of continuing review, 
 
 OPS.19 by Anatoly Levenchuk supplies the cross-case operating decision, preservation of distinct work and measures, materially different arrangements, protection, authority and truthful unresolved outcomes. Its complete body was read through MCP in the pinned snapshot above; see the [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The named portfolio procedure and case are authored applications rather than a claim to implement every OPS dependency.
 
-The books contribute future workload, build/run coupling, separate buffer purposes and timely executive decisions. Their numerical promises, universal constraint rules, forced common deadlines and blanket bans on changing commitments are not adopted. The [public bibliography](../../bibliography.md#seven-book-sources) identifies the editions, contributions and transfer limits. A dashboard alone does not create trust; actual responses, authority and conditions for reporting concerns matter independently.
+The books contribute future workload, build/run coupling, separate buffer purposes and timely executive decisions. Their numerical promises, universal constraint rules, forced common deadlines and blanket bans on changing commitments are not adopted. The [public bibliography](../../bibliography.md#OM.G08:seven-book-sources) identifies the editions, contributions and transfer limits. A dashboard alone does not create trust; actual responses, authority and conditions for reporting concerns matter independently.
 
 Development cases must vary future load at identical current queues, donor loss, protected versus excess availability, transition versus steady-state capacity, real versus artificial joins, and qualified independent provision. Include sufficient positive continuations, supported refusals and exact unresolved returns.
 

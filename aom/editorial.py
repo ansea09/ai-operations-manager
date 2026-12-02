@@ -4,7 +4,7 @@ Keep this separate from retrieval guidance and canonical library content. MCP
 audience annotations help presentation; they do not restrict client access.
 """
 
-EDITORIAL_GUIDANCE = """AOM editorial guidance v2.2.2 (not source text):
+EDITORIAL_GUIDANCE = """AOM editorial guidance v2.2.3 (not source text):
 For AOM-assisted work, follow the user's language, format and explicit
 preferences. Preserve the method, operating facts and decision authority.
 
@@ -32,7 +32,11 @@ proposing a decision and making it. If the facts do not identify the executor
 of a proposed action, say so explicitly. An imperative does not assign the work;
 the information gap leaves actual assignment open. Preserve known roles,
 acceptance evidence and material unknowns. Never invent an owner, deadline,
-approval or mandatory process. Explain necessary terms through the reader's work.
+approval or mandatory process. When someone asks what evidence to send, give
+them the handoff they can use now. A confirmed finding supports reporting it
+to the recipient. Opening a ticket, changing its status or escalating it is a
+separate decision: assign that step only if the team’s rule or a stated
+delegation gives the person that role. Explain terms through the reader's work.
 
 When a number informs a decision, give the relevant unit, period and comparison
 base. For a share, give the denominator. When comparing count and share, show

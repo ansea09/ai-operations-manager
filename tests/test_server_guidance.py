@@ -270,9 +270,13 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                                 'expected and observed values at each step',
                                 'comparable evidence from the original affected batch',
                                 'request its identifier', 'source events and counter readings',
-                                'Keep the defect open'):
+                                'original discrepancy remains unexplained',
+                                'person authorised under the team’s policy decides the issue status'):
                 with self.subTest(instruction=instruction):
                     self.assertIn(instruction, branch)
+
+            self.assertNotIn('Keep the defect open', branch)
+            self.assertIn('agreed definition or acceptance example', text)
 
     async def test_general_route_survives_an_unavailable_software_profile(self):
         selection = json.loads((self.source / 'selections/public.json').read_text())

@@ -139,8 +139,8 @@ Through MCP, request the compact directory with `get_table_of_contents(publicati
 | result_and_use | A bounded request or precise clarification that lets the recipient choose a justified continuation. |
 | fit_conditions | The purpose, intended result or consequential premise is unclear or contested after inspecting available agreements. |
 | exclusion_conditions | Current grounds already suffice; the open question concerns execution, transfer or completion. A missing description alone does not establish a grounding gap. |
-| discriminating_question | Does an available current agreement establish the needed result and how its recipient will use it? |
-| branch_consequences | If yes, reuse it and address only the remaining question. If no, identify the smallest missing basis; a worthwhile inquiry can proceed with its answer unknown. |
+| discriminating_question | Has someone already agreed what result the recipient needs and how they will use it? |
+| branch_consequences | If a current agreement answers those questions, use it and prepare the next step it supports. Otherwise identify the missing fact that would change what happens next. An investigation can start while its answer is still open. |
 | reuse_or_stop | Stop when the request supports the named next step. Preserve adequate existing wording and reopen only a changed premise. |
 | method_refs | OM.P13 |
 | example_section | OM.G04:contrast-ground-request |
@@ -154,8 +154,8 @@ Through MCP, request the compact directory with `get_table_of_contents(publicati
 | result_and_use | A justified recommendation or preparation note with the action, inputs, product, receiving use and unresolved execution conditions. |
 | fit_conditions | The request is sufficiently grounded, but the approach or actionable continuation remains open. |
 | exclusion_conditions | A current result already answers the question, or a known adequate procedure settles the continuation. A solely technical question needs the relevant technical source. |
-| discriminating_question | Does the current need call for a technical explanation, a prepared inquiry or a decision about operating commitments? |
-| branch_consequences | Use technical evidence for the explanation; prepare a bounded inquiry for an open fact; compare consequential alternatives for the operating decision. Retain any independent useful work. |
+| discriminating_question | What will help the recipient act next: a technical explanation, an answer to an open question, or a choice between commitments? |
+| branch_consequences | For a technical explanation, check the relevant technical evidence. For an open fact, prepare the smallest investigation that could settle it. For a choice between commitments, compare what each option would deliver or displace. Continue any work that can proceed independently. |
 | reuse_or_stop | Reuse an adequate result or continue directly when sufficient. Stop at the requested recommendation or prepared product; readiness, allocation and permission require their own grounds. |
 | method_refs | OM.P14 |
 | example_section | OM.G04:contrast-prepare-next-step |
@@ -169,8 +169,8 @@ Through MCP, request the compact directory with `get_table_of_contents(publicati
 | result_and_use | A reconciled transfer account or bounded unresolved finding, with the specific repair the responsible service can consider. |
 | fit_conditions | A required next action lacks a reliable account of receiving responsibility, and the transfer rule and available evidence can be inspected. |
 | exclusion_conditions | Responsibility is already established and only timing, capacity or result acceptance remains open. Sending and receipt alone need not establish responsibility. |
-| discriminating_question | What evidence establishes acceptance by the person or owned queue for this action and version? |
-| branch_consequences | Supported acceptance settles the transfer; inspect another question only if needed. Insufficient evidence leaves responsibility unresolved. A checked unclaimed continuation supports a bounded recovery proposal. |
+| discriminating_question | Who took responsibility for this action and version, and what record shows it? |
+| branch_consequences | If the receiving person or queue accepted the next action under the agreed rule, the transfer is settled. If you only know it was sent, check with the recipient. If that check confirms nobody has taken responsibility, propose how to restore the handoff and keep the original waiting time. |
 | reuse_or_stop | Reuse the actual queue rule and existing acceptance evidence. Stop at a supported disposition; preserve original waiting time and distinguish recovery from performed work. |
 | method_refs | OM.P12 |
 | example_section | OM.G04:contrast-reconcile-handoff |
@@ -184,8 +184,8 @@ Through MCP, request the compact directory with `get_table_of_contents(publicati
 | result_and_use | A comparison of the agreed scope and criteria with matching evidence, so the recipient can use the supported conclusion or resolve the uncovered part. |
 | fit_conditions | The decision depends on what a status, check or acceptance record establishes for the current scope, version and receiving rule. |
 | exclusion_conditions | This route cannot supply an absent professional judgment or grant acceptance authority. A local completion need not establish deployment, availability or business effect. |
-| discriminating_question | Does the evidence cover the claimed result under its current criteria and still-valid conditions? |
-| branch_consequences | Matching sufficient evidence supports the bounded claim. A missing or conflicting basis leaves that part open. A changed dependency reopens only the affected conclusion. |
+| discriminating_question | Does the evidence show that this version meets the agreed criteria for the result being claimed? |
+| branch_consequences | Confirm the part covered by matching evidence. Where evidence is missing or conflicting, tell the recipient what remains open and how to check it. If a dependency has changed, reopen the affected conclusion and keep the independent results. |
 | reuse_or_stop | Use sufficient current evidence and stop. Preserve independent completed results; a status alone neither proves acceptance nor proves that the work failed. |
 | method_refs | OM.P02 |
 | example_section | OM.G04:contrast-check-completion |
@@ -199,8 +199,8 @@ Through MCP, request the compact directory with `get_table_of_contents(publicati
 | result_and_use | A supported waiting disposition with the responsible queue or role, continuation condition and any decision that must now be prepared. |
 | fit_conditions | The user needs to judge a wait against the actual receiving rule, readiness condition, service obligation or review trigger. |
 | exclusion_conditions | Age or status alone cannot establish lost work, a capacity shortage or a valid wait. A request for technical cause requires the relevant technical evidence. |
-| discriminating_question | Is responsibility established, and is the agreed continuation or review condition still being met? |
-| branch_consequences | Established responsibility and a continuation condition that still holds can justify waiting. Unclear responsibility calls for transfer reconciliation. An unmet trigger calls for its due action; it does not erase established ownership. |
+| discriminating_question | Who has taken responsibility for the next action, and is it due yet? |
+| branch_consequences | If the receiving person or queue is responsible under the agreement and the next action is not due, keep the existing arrangement while its service conditions hold. If responsibility is unclear, check receipt and ownership with the receiving team. If the agreed time has passed or the triggering event has occurred, ask the responsible person or queue for the action now due. A missed review alone does not undo acceptance. |
 | reuse_or_stop | Keep a functioning queue and its current evidence. Stop when the waiting disposition answers the question; use P14 only if preparing the due action remains unresolved. |
 | method_refs | OM.P12, OM.P14 |
 | example_section | OM.G04:contrast-assess-waiting |
@@ -316,7 +316,7 @@ When assessing how a pattern works in practice, identify who used it, in which c
 <a id="OM.G04:grounds"></a>
 ## Grounds and scope
 
-TameFlow Patterns supplies the emphasis on context, forces, resulting context and typed relationships. The available 2016-02-18 text ends its substantive chapter with “more to come”; it is not a complete later catalogue. The input/result contracts, branching example and checks here are authored applications. See the [public bibliography](../../bibliography.md#seven-book-sources) for the author, edition and contribution.
+TameFlow Patterns supplies the emphasis on context, forces, resulting context and typed relationships. The available 2016-02-18 text ends its substantive chapter with “more to come”; it is not a complete later catalogue. The input/result contracts, branching example and checks here are authored applications. See the [public bibliography](../../bibliography.md#OM.G08:seven-book-sources) for the author, edition and contribution.
 
 <a id="OM.G04:attribution"></a>
 ## Attribution and source scope

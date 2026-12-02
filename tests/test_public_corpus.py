@@ -104,7 +104,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                 self.assertEqual(uid, data['reading_context']['full_unit']['section'])
                 self.assertEqual(text.count('\n', 0, span['start_character']) + 1, span['line_start'])
                 count += 1
-        self.assertEqual(461, count)
+        self.assertEqual(462, count)
 
     def test_every_source_identifier_resolves_to_the_single_bibliography(self):
         cards = self.call('get_table_of_contents', publication='AOM.Library', expected_snapshot=self.snapshot)['data']['sections']
@@ -158,6 +158,16 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                 links = re.findall(r'<a href="standingonbits\.pdf#page=(\d+)">(\d+)</a>', groups[source])
                 self.assertEqual([(printed + 1, printed) for printed in printed_pages],
                                  [(int(sheet), int(label)) for sheet, label in links])
+
+    def test_software_dependency_and_portfolio_questions_have_separate_readings(self):
+        dependency = self.read("OM.G09:portfolio-dependencies")["data"]["text"]
+        comparison = self.read("OM.G09:portfolio-capacity-and-value")["data"]["text"]
+        self.assertIn("compatible test double", dependency)
+        self.assertIn("verify the real service", dependency)
+        self.assertNotIn("specialist-hours", dependency)
+        self.assertIn("11 specialist-hours", comparison)
+        self.assertIn("Count a shared sale once", comparison)
+        self.assertIn("bibliography.md#OM.G08:bits-dependencies", comparison)
 
     def test_checkpoint_example_uses_the_empirical_percentile_of_each_elapsed_time(self):
         text = self.read("OM.G03:age-at-checkpoints")["data"]["text"]

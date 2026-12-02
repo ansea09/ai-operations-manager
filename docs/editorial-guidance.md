@@ -48,6 +48,12 @@ approval authority. Keep the proposed or agreed status in the fragment. The
 reader must be able to tell whether the condition triggers the work, permits it
 or is necessary before it can occur. A short reply can go straight to the decision.
 
+For example, a tester who reproduces a problem can send the engineer the trace
+and the conditions for a repeat test. Opening a ticket in the team’s tracker is
+a separate decision. Attribute that step to the tester only if a stated team rule
+or delegation assigns it to them. The same distinction applies when a control
+run leaves the original report unexplained.
+
 Describe the actor, object, action, conditions, recipient and observable result
 where they matter. If a term has two plausible meanings that change the work,
 compare the results in the answer before asking for clarification. Say what
@@ -203,3 +209,24 @@ separately from fresh candidate runs. Do not present a difference between these
 bounded runs as causal improvement due to the guidance, or generalize it across
 other clients. Output evidence supports only the criteria and conditions that
 were actually checked.
+
+### Check the material with a first-time reader
+
+Show a manager the candidate homepage without an introduction. Ask what the library could help them do and how they would start with a question from their own work. Let them choose a page. On that page, ask which decision it helps them make, what change in the facts would change their action, and what they could hand to a colleague now. Record the page they used and their first explanation before giving a hint. If they need help, record the point at which they needed it. An independent model can flag passages for this test. A finding about a manager’s understanding requires an actual manager’s reading.
+
+For a client comparison, prepare two inputs that differ in one observation. Give each to a fresh client with the candidate URL. For the software counter, keep the build, known parcel outcomes and service response constant and vary only the displayed readings. When the control agrees with the service, QA preserves the run and requests the original shipment evidence. When the display diverges from a correct response, QA can already give the engineer a reproducible discrepancy. In both cases, check that the client respects the team’s authority to decide the issue status.
+
+### Review changes to causal models
+
+When editing one of the following models, give the changed material to a reader
+with two situations that look alike but call for different actions. Check the
+reader's choice and the evidence they use to make it. The case IDs below belong
+to the maintainer's regression suite.
+
+| Model and cases | Distinction the edited model must preserve |
+| --- | --- |
+| M09-A/B/C | A recipient adds a missing operation. Determine whether later recipients repeat that work, a supported local variant already works, or the receiving conditions have changed. Delivery alone leaves actual use and any unobserved effort open. |
+| M10-A/B/C | A component change affects an earlier integration check. Compare a failure on an unchanged candidate and a change that leaves the checked behavior intact. Recheck what the change affects and retain evidence that still applies. |
+| M11-A/B/C | Today's delivery and a capability trial need the same specialists together. Compare a justified deferral to protect current service with a qualified alternative that can actually take the work. For post-launch work, include a new duty that replaces an old duty of equal load, a handoff awaiting qualification and an already qualified, available and authorized alternative. Count training and continuing review when they consume specialist time. |
+| M12-A/B/C | Repeated adjustments respond to ordinary variation. Compare a known failure that requires immediate protection and a change of grouping or case mix that makes the old baseline unsuitable. A changed target alone does not change the baseline. A stable process can still miss the customer's requirement. |
+| M13-A/B/C | An allocation rule changes which cases people take. A data migration can produce the same aggregate without changing those choices. Check the actual decision holder when authority changes under an unchanged written policy. Preserve the distinct meanings of forecast, target, resource allocation and commitment. Leave misconduct and any increase in capacity open unless there is evidence for them. |
