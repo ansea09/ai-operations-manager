@@ -2,9 +2,9 @@
 id: OM.P06
 kind: pattern
 title: Reconcile Scope, Forecast and Promise
-version: 0.2.6
+version: 0.2.7
 language: en
-updated: 2026-12-01
+updated: 2026-12-02
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -49,8 +49,6 @@ relations:
 ---
 
 # OM.P06 — Reconcile Scope, Forecast and Promise
-
-This is an authored method for AI Operations Manager. The synthetic example shows how to check the calculation. It is available as a public source text.
 
 <a id="OM.P06:use"></a>
 ## Use this when

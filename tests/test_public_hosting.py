@@ -176,7 +176,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                         async with streamable_http_client(origin+'/mcp', http_client=http) as (read, write, _):
                             async with ClientSession(read, write) as client:
                                 initialized = await client.initialize()
-                                self.assertEqual('0.21.0', initialized.serverInfo.version)
+                                self.assertEqual('0.21.1', initialized.serverInfo.version)
                                 status = (await client.call_tool('get_corpus_status', {})).structuredContent
                                 self.assertEqual('ok', status['status']); self.assertEqual(self.public, status['snapshot'])
                                 result = (await client.call_tool('read_pattern', {'pattern_id': 'OM.P12', 'expected_snapshot': self.public})).structuredContent
@@ -213,7 +213,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             for origin in settings.origins:
                 async with self.web(app, origin, {'X-Forwarded-Host': 'untrusted.example'}) as http:
                     home = await http.get('/')
-                    self.assertIn('<h1>AI Operations Manager</h1>', home.text)
+                    self.assertIn('<h1>Operations methods <em>library</em></h1>', home.text)
                     self.assertIn('Accept', home.headers['vary'])
                     catalog_path = re.fullmatch(r'<([^>]+)>; rel="ai-catalog"', home.headers['link'])[1]
                     self.assertIn(f'rel="ai-catalog" href="{catalog_path}"', home.text)
@@ -390,7 +390,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             data = status['data']
             built = datetime.fromisoformat(data['built_at']).astimezone(timezone.utc)
             params = {'snapshot': self.public, 'publication': 'AOM.Library'}
-            for path in ('/', '/publication/AOM.Library', '/unit/OM.G04', '/search?q=handoff',
+            for path in ('/', '/introduction', '/publication/AOM.Library', '/unit/OM.G04', '/search?q=handoff',
                          '/about', '/editions', '/connect', '/privacy'):
                 with self.subTest(path=path):
                     response = await web.get(path, params=params if path.startswith(('/unit/', '/publication/')) else None)
@@ -503,7 +503,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('unavailable', result['error']['code']); self.assertEqual('unavailable', result['snapshot'])
             self.assertNotIn('FIX.', json.dumps(result))
             async with self.web() as web:
-                for path in ('/', '/search?q=queue', '/status', '/healthz', '/connect'):
+                for path in ('/', '/introduction', '/search?q=queue', '/status', '/healthz', '/connect'):
                     with self.subTest(path=path):
                         response = await web.get(path); self.assertEqual(503, response.status_code)
                         self.assertNotIn(self.internal, response.text)

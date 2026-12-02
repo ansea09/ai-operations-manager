@@ -2,9 +2,9 @@
 id: OM.P09
 kind: pattern
 title: Compare Service and Fallback Options
-version: 0.1.5
+version: 0.1.6
 language: en
-updated: 2026-11-30
+updated: 2026-12-02
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -41,8 +41,6 @@ relations:
 ---
 
 # OM.P09 — Compare Service and Fallback Options
-
-This authored method supports a bounded operating choice. It is available as a public source text.
 
 <a id="OM.P09:use"></a>
 ## Use this when

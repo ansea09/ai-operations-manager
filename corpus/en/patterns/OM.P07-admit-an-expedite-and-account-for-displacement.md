@@ -2,9 +2,9 @@
 id: OM.P07
 kind: pattern
 title: Admit an Expedite and Account for Displacement
-version: 0.1.6
+version: 0.1.7
 language: en
-updated: 2026-12-01
+updated: 2026-12-02
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -48,8 +48,6 @@ relations:
 ---
 
 # OM.P07 — Admit an Expedite and Account for Displacement
-
-This is an authored method for AI Operations Manager. Examples are constructed. It is available as a public source text.
 
 <a id="OM.P07:use"></a>
 ## Use this when

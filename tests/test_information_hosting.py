@@ -1,5 +1,6 @@
 """Reader routes expose one canonical corpus through useful, safe navigation."""
 from copy import deepcopy
+from html import escape
 from html.parser import HTMLParser
 import hashlib
 import importlib.util
@@ -12,6 +13,7 @@ from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
 from aom.build import build
+from aom.diagnostic import parse_routes
 from aom.hosting import PublicHosting
 from aom.navigation import select_text
 from aom.store import activate
@@ -119,40 +121,69 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             route = next(url for url in page.links if urlsplit(url).path == '/unit/' + sid)
             self.assertEqual([self.snapshot], parse_qs(urlsplit(route).query)['snapshot'])
 
-    async def test_home_links_open_the_catalogue_connection_instructions_and_worked_case(self):
+    async def test_home_card_opens_the_introduction_and_its_reading_and_connection_links(self):
         async with self.web() as web:
-            home = self.html(await web.get('/'))
-            catalogue = await web.get(home.href_for('Browse the methods'), follow_redirects=True)
+            response = await web.get('/')
+            home = self.html(response)
+            (label, link), = [(label, url) for label, url in zip(home.labels, home.links, strict=True)
+                              if urlsplit(url).path == '/introduction']
+            title = 'What is AI Operations Manager?'
+            self.assertIn(title, label)
+            self.assertTrue(label.split(title, 1)[1].strip(), 'Include the summary in the clickable card.')
+            landmarks = ('Operations methods <em>library</em>', 'Describe what is happening',
+                         'class="method-search"', title, '<h2>Start with your work</h2>')
+            positions = [response.text.index(landmark) for landmark in landmarks]
+            self.assertEqual(sorted(positions), positions)
+
+            guide = await web.get(link)
+            introduction = self.html(guide)
+            for text in ('Taking an urgent order', 'What can you use the library for?',
+                         'Two ways to use the library', 'Read the worked example'):
+                self.assertNotIn(text, response.text)
+                self.assertIn(text, guide.text)
+            catalogue = await web.get(introduction.href_for('Browse the methods'), follow_redirects=True)
             self.assertEqual('/publication/AOM.Library', catalogue.url.path)
+            self.assertEqual(self.snapshot, catalogue.url.params['snapshot'])
             self.assertEqual(set(self.units), set(self.html(catalogue).card_ids))
 
-            connect = await web.get(home.href_for('Connect your AI assistant'))
+            connect = await web.get(introduction.href_for('Connect your AI assistant'))
             self.assertEqual('/connect', connect.url.path)
             self.assertEqual(200, connect.status_code)
             self.assertIn('Connect your MCP client', connect.text)
             self.assertIn(self.settings.origin + '/mcp', connect.text)
 
-            case = await web.get(home.href_for('Read the worked example'))
+            case = await web.get(introduction.href_for('Read the worked example'))
             self.assertEqual('/unit/OM.C02', case.url.path)
             self.assertEqual(self.snapshot, case.url.params['snapshot'])
             self.assertEqual(self.source('OM.C02'), ''.join(self.html(case).canonical))
 
-    async def test_home_omits_situation_and_case_links_for_a_subset_without_them(self):
+    async def test_home_card_and_introduction_work_for_an_edition_without_situations_or_case(self):
         subset = build(ROOT / 'examples/i1/s1', Path('selection.json'), self.store)['snapshot']
         activate(self.store, subset, self.snapshot)
         app = create_app(self.store)
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://localhost') as web:
             response = await web.get('/')
-        self.assertEqual(200, response.status_code)
-        page = ReaderHTML()
-        page.feed(response.text)
+            self.assertEqual(200, response.status_code)
+            home = ReaderHTML()
+            home.feed(response.text)
+            card, = [url for url in home.links if urlsplit(url).path == '/introduction']
+            response = await web.get(card)
+            self.assertEqual(200, response.status_code)
+            self.assertEqual(subset, response.headers['X-AOM-Snapshot'])
+            introduction = ReaderHTML()
+            introduction.feed(response.text)
+            catalogue = await web.get(introduction.href_for('Browse the methods'), follow_redirects=True)
+            self.assertEqual(200, catalogue.status_code)
+            self.assertEqual(subset, catalogue.headers['X-AOM-Snapshot'])
+            self.assertEqual('/connect', introduction.href_for('Connect your AI assistant'))
+        for page in (home, introduction):
+            self.assertFalse(any(urlsplit(url).path.startswith('/unit/OM.') for url in page.links))
         for label in ('Investigate an observed problem', 'Assess a proposed change', 'Read the worked example'):
-            self.assertNotIn(label, page.labels)
-        self.assertFalse(any(urlsplit(url).path.startswith('/unit/OM.') for url in page.links))
+            self.assertNotIn(label, introduction.labels)
 
-    async def test_situation_starts_on_home_catalogue_and_empty_search_open_the_exact_sections(self):
+    async def test_situation_starts_open_the_exact_sections_from_each_entry_point(self):
         async with self.web() as web:
-            for path, args in [('/', {}), ('/publication/AOM.Library', self.params()),
+            for path, args in [('/', {}), ('/introduction', {}), ('/publication/AOM.Library', self.params()),
                                ('/search', {'q': 'glacier-marker', 'kind': 'pattern'})]:
                 with self.subTest(path=path):
                     response = await web.get(path, params=args)
@@ -160,9 +191,9 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                     self.assertIn('<h2>Start with your situation</h2>', response.text)
                     starts = [
                         ('OM.G04:start-observation',
-                         'Investigate an observed problem' if path == '/' else 'Describe what is happening'),
+                         'Investigate an observed problem' if path == '/introduction' else 'Describe what is happening'),
                         ('OM.G04:start-proposed-change',
-                         'Assess a proposed change' if path == '/' else 'Check a proposed change'),
+                         'Assess a proposed change' if path == '/introduction' else 'Check a proposed change'),
                     ]
                     for sid, label in starts:
                         url = page.href_for(label)
@@ -287,6 +318,27 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn('table', page.tags)
                 self.assertIn('Selected section:', response.text)
                 self.assertTrue(any(urlsplit(url).path == '/unit/' + sid.split(':')[0] for url in page.links))
+
+    async def test_diagnostic_reader_leads_with_the_authored_choice_on_each_reading_surface(self):
+        routes = parse_routes(self.source('OM.G04'), 'OM.G04')
+        self.assertEqual(len(routes), 5)
+        async with self.web() as web:
+            complete = await web.get('/unit/OM.G04', params=self.params())
+            self.assertEqual(''.join(self.html(complete).canonical), self.source('OM.G04'))
+            for route in routes:
+                section = await web.get('/unit/' + route['id'], params=self.params())
+                canonical = ''.join(self.html(section).canonical)
+                self.assertIn('| discriminating_question |', canonical)
+                self.assertIn(canonical, self.source('OM.G04'))
+                question = escape(route['discriminating_question'])
+                choices = escape(route['branch_consequences'])
+                for page in (section, complete):
+                    start = page.text.index('<p><strong>' + question + '</strong></p>')
+                    end = page.text.index('</details>', start)
+                    visible, disclosure = page.text[start:end].split('<details>', 1)
+                    self.assertIn(choices, visible)
+                    self.assertNotIn('exclusion_conditions', visible)
+                    self.assertIn('<td>exclusion_conditions</td>', disclosure)
 
     async def test_empty_filtered_search_offers_query_preserving_clear_and_question_routes(self):
         async with self.web() as web:

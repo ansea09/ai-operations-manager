@@ -2,9 +2,9 @@
 id: OM.P16
 kind: pattern
 title: Trace a Work Product into Actual Use
-version: 0.1.5
+version: 0.1.6
 language: en
-updated: 2026-11-30
+updated: 2026-12-02
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -43,8 +43,6 @@ relations:
 ---
 
 # OM.P16 — Trace a Work Product into Actual Use
-
-This authored method describes a bounded inquiry into receiving use. Its examples are constructed. It is available as a public source text.
 
 <a id="OM.P16:use"></a>
 ## Use this when

@@ -2,9 +2,9 @@
 id: OM.M10
 kind: model
 title: Configuration Churn and Revalidation Loops
-version: 0.1.4
+version: 0.1.5
 language: en
-updated: 2026-11-30
+updated: 2026-12-02
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -33,12 +33,12 @@ relations:
 
 # OM.M10 — Configuration Churn and Revalidation Loops
 
-This is an authored causal model. It proposes an explanation to discriminate in a specified release or integration operation. The constructed example follows a changed component through the checks that depend on it.
+A release has gone back through integration several times. Before scheduling another round, identify which version passed the earlier check and what changed before the next attempt. That comparison helps the people preparing the release decide what evidence they can reuse and what needs checking again.
 
 <a id="OM.M10:question"></a>
 ## Question and boundary
 
-Use this model when a release repeatedly returns to assembly, integration or checking while other development continues. The question is whether consequential changes to the candidate invalidate part of the evidence, causing repeated work, and which arrangement can retain usable evidence while meeting the required result.
+Repeated checks can follow a change in the candidate, a defect that persists on the same candidate or a change in the test environment. Follow one return to assembly, integration or checking. Look for a change that affects the behavior the previous check established.
 
 Name the receiving result, release family, candidate identity, applicable acceptance rule and interval. Keep three subjects distinct: the stream of ongoing component development, the selected integrated candidate, and the checks performed on identified configurations. A candidate may legitimately incorporate a necessary fix; stability is a means to usable evidence, not a permission to ship a known unacceptable defect.
 
@@ -100,11 +100,9 @@ Return **receiving result → candidate/attempt correspondence → supported ret
 Stop when the selected return or decision is adequately explained and its next action is justified. Reopen the affected conclusion when a component, configuration, required behavior, evidence rule, environment or receiving obligation changes. An unchanged adjacent component need not be investigated again without a consequential dependency.
 
 <a id="OM.M10:grounds"></a>
-## Grounds and checks
+## Sources and scope of the explanation
 
 OPS.11.1 supplies the representation of branches, joins and returns; reconciliation of shared resources; and revision of affected conclusions when premises change. It was read through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, source commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. Candidate identity, affected verification and the release-loop explanation here are authored applications, not a claim that OPS.11.1 alone supplies a software assurance method. Attribution: Anatoly Levenchuk, FPF Library; see the [source licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
-
-Evaluation cases M10-A/B/C distinguish consequential candidate churn, stable-candidate failure and a change that preserves the substantive evidence. Checks must reject both acceptance of an unverified changed candidate and unnecessary universal retesting.
 
 <a id="OM.M10:attribution"></a>
 ## Attribution and source scope
