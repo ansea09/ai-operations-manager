@@ -395,6 +395,35 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('Try English entry terms without filters:', response.text)
             self.assertIn('Boundary:', response.text)
 
+    async def test_search_shows_method_fit_by_the_title_and_keeps_continuation_conditional(self):
+        async with self.web() as web:
+            response = await web.get('/search', params={'q': 'OM.P12', 'snapshot': self.snapshot})
+            reader = self.html(response)
+            self.assertEqual('OM.P12', reader.card_ids[0])
+            card = response.text.split('data-unit="OM.P12">', 1)[1].split('</article>', 1)[0]
+            metadata = self.units['OM.P12']['metadata']
+            heading, body = card.split('</h2>', 1)
+            self.assertIn(metadata['title'], heading)
+            visible, disclosure = body.split('<details>', 1)
+            self.assertIn('<dt>Use this when</dt>', visible)
+            for condition in metadata['applicability'].splitlines():
+                self.assertIn(escape(condition), visible)
+            self.assertRegex(visible, r'<dt>What you can hand over</dt><dd>[^<]+</dd>')
+            self.assertIn('<summary>When to continue to OM.P11</summary>', disclosure)
+            relation, = [row for row in metadata['relations'] if row['relation_type'] == 'continues_with']
+            for key in ('condition', 'result', 'reuse_or_stop'):
+                self.assertIn(escape(relation[key]), disclosure)
+            self.assertNotIn('OM.P15', disclosure.split('</details>', 1)[0])
+            following = self.html(await web.get(reader.href_for('Read OM.P11')))
+            self.assertEqual(self.source('OM.P11'), ''.join(following.canonical))
+
+            model = await web.get('/search', params={'q': 'OM.M02', 'snapshot': self.snapshot})
+            self.assertIn('OM.M02', self.html(model).card_ids)
+            self.assertNotIn('<dl class="method-fit">', model.text.split('data-unit="OM.M02">', 1)[1].split('</article>', 1)[0])
+            catalogue = await web.get('/publication/AOM.Library', params={'snapshot': self.snapshot})
+            self.assertIn('OM.P12', self.html(catalogue).card_ids)
+            self.assertNotIn('<dl class="method-fit">', catalogue.text)
+
     async def test_filtered_search_and_continuation_keep_the_query_and_snapshot(self):
         async with self.web() as web:
             filtered = await web.get('/search', params={'q': 'work request', 'kind': 'pattern',

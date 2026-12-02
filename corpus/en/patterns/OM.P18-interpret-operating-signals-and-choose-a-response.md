@@ -2,9 +2,9 @@
 id: OM.P18
 kind: pattern
 title: Interpret Operating Signals and Choose a Response
-version: 0.2.6
+version: 0.2.7
 language: en
-updated: 2026-12-01
+updated: 2026-12-02
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -14,6 +14,7 @@ topics:
   - service-portfolio
   - flow-capacity
 intended_use: Turn an interpretable observation into a supported operating conclusion and, when needed, a permitted action with explicit restart and follow-up conditions.
+receiving_result: "An assessment tells the decision maker what the signal establishes, which response the applicable rule permits, and what to check before restarting or reviewing the work."
 applicability:
   - A defect, target miss, monitoring signal, service loss or incident needs interpretation and a possible operating response.
   - A team may be treating process stability, output acceptance, restored service and prevention as one status.

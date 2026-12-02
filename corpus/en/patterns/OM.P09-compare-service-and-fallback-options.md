@@ -2,7 +2,7 @@
 id: OM.P09
 kind: pattern
 title: Compare Service and Fallback Options
-version: 0.1.6
+version: 0.1.7
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -14,6 +14,7 @@ topics:
   - service-portfolio
   - practice-capability
 intended_use: Compare feasible service alternatives over one relevant period, including shared resources, commitments, changed payments and fallback conditions.
+receiving_result: "A comparison of feasible service options, costs, commitments and fallback conditions lets the service owner choose an option or identify the trade-off still open."
 applicability:
   - Earlier service, added capacity, reduced scope, deferral or another provider must be compared under current obligations.
   - Released hours, contribution per hour or a positive eventual cash result are being used to justify an operating choice.

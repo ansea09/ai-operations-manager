@@ -2,7 +2,7 @@
 id: OM.P13
 kind: pattern
 title: Ground and Qualify a Work Request
-version: 0.4.2
+version: 0.4.3
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -13,6 +13,7 @@ distribution: public
 topics:
   - work-requests
 intended_use: Establish what warrants a work request and whether its formulation supports a justified next step.
+receiving_result: "A qualified request tells the team which next step the evidence supports, whether it can only investigate for now, and what clarification would change that decision."
 applicability:
   - A request's purpose, evidence, intended change or consequential unknowns are unclear or contested.
   - The practitioner needs to distinguish a sound inquiry from a premature implementation request.

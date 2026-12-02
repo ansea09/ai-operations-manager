@@ -19,7 +19,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from aom.common import AOMError
-from aom.constraints import valid_topic
+from aom.constraints import valid_receiving_result, valid_topic
+from aom.diagnostic import without_receiving_result
 from aom.profiles import selection_identity
 from aom.snapshot import KINDS
 
@@ -76,6 +77,11 @@ def parse_metadata(raw, *, public=False):
     yaml, loader = _loader()
     try:
         meta = yaml.load("".join(lines[1:end]), Loader=loader)
+        if isinstance(meta, dict) and "receiving_result" in meta:
+            projected = without_receiving_result("".join(lines[:end + 1]))
+            remaining = yaml.load("".join(projected.splitlines(keepends=True)[1:-1]), Loader=loader)
+            if remaining != {k: v for k, v in meta.items() if k != "receiving_result"}:
+                fail("Write receiving_result as a separate top-level YAML scalar.")
     except yaml.YAMLError as exc:
         raise ValueError("Unsupported or malformed YAML frontmatter.") from exc
     if public and isinstance(meta, dict):
@@ -83,8 +89,11 @@ def parse_metadata(raw, *, public=False):
         # Normalize both representations to the same admission metadata.
         meta.setdefault("validation_refs", [])
     required = REQUIRED_FIELDS | ({"author", "license", "license_url"} if public else set())
-    if not isinstance(meta, dict) or not required <= set(meta) or set(meta) - required - {"updated", "topics"}:
+    optional = {"updated", "topics", "receiving_result"}
+    if not isinstance(meta, dict) or not required <= set(meta) or set(meta) - required - optional:
         fail("Unsupported or missing authored metadata field.")
+    if "receiving_result" in meta and not valid_receiving_result(meta["kind"], meta["receiving_result"]):
+        fail("A receiving result must be a non-empty paragraph on a pattern.")
     for key in required - {"applicability", "source_refs", "validation_refs", "relations"}:
         if not text(meta[key]):
             fail(f"Authored metadata requires a non-empty string: {key}")
@@ -124,7 +133,7 @@ def parse_metadata(raw, *, public=False):
 
 
 def mapped_metadata(meta):
-    return {"id": meta["id"], "kind": meta["kind"], "title": meta["title"],
+    mapped = {"id": meta["id"], "kind": meta["kind"], "title": meta["title"],
             "publication": PUBLICATION["id"], "unit_version": meta["version"],
             "language": meta["language"], "editorial_status": meta["editorial_status"],
             "distribution": meta["distribution"], "intended_use": meta["intended_use"],
@@ -133,6 +142,9 @@ def mapped_metadata(meta):
             "validation_refs": list(meta["validation_refs"]),
             "relations": [{("relation_type" if k == "type" else k): v for k, v in r.items()}
                           for r in meta["relations"]]}
+    if "receiving_result" in meta:
+        mapped["receiving_result"] = meta["receiving_result"]
+    return mapped
 
 
 def _safe_file(source_root, relative):

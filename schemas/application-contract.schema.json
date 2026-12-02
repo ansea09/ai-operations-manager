@@ -106,6 +106,9 @@
         "snippet": {
           "type": "string"
         },
+        "method_fit": {
+          "$ref": "#/$defs/method_fit"
+        },
         "citation": {
           "$ref": "#/$defs/citation"
         },
@@ -123,6 +126,45 @@
         "snippet",
         "citation"
       ],
+      "additionalProperties": false
+    },
+    "method_fit": {
+      "description": "The pattern's authored applicability and the work product its recipient can use. When the pattern has one authored onward branch and its target is available in this publication, continuation describes when to follow it and when to stop.",
+      "type": "object",
+      "required": ["when", "work_product"],
+      "properties": {
+        "when": {
+          "type": "string",
+          "minLength": 1
+        },
+        "work_product": {
+          "type": "string",
+          "minLength": 1
+        },
+        "continuation": {
+          "type": "object",
+          "required": ["target", "condition", "result", "reuse_or_stop"],
+          "properties": {
+            "target": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+            },
+            "condition": {
+              "type": "string",
+              "minLength": 1
+            },
+            "result": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reuse_or_stop": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      },
       "additionalProperties": false
     },
     "publication": {

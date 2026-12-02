@@ -2,7 +2,7 @@
 id: OM.P06
 kind: pattern
 title: Reconcile Scope, Forecast and Promise
-version: 0.2.7
+version: 0.2.8
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -14,6 +14,7 @@ topics:
   - commitments-forecasting
   - flow-capacity
 intended_use: Produce a reproducible forecast or bounded scenario for the required result and connect it to an authorized service decision.
+receiving_result: "A scoped forecast, bounded scenario or specific evidence gap helps the person responsible for the promise decide what can be offered under the current terms."
 applicability:
   - A proposed date or scope needs support from remaining work, calendars and a suitable history or scenario.
   - An existing promise is at risk because its scope, dependencies, available resources or forecasting basis changed.

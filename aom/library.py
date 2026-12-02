@@ -413,6 +413,21 @@ class Library:
             'relation_count': len(unit['relations']),
             'source_count': len(metadata['source_refs'])}
 
+    @staticmethod
+    def _method_fit(unit, handle):
+        metadata = handle.entries[unit['id']]['metadata']
+        if unit['kind'] != 'pattern' or 'receiving_result' not in metadata:
+            return None
+        fit = {'when': metadata['applicability'], 'work_product': metadata['receiving_result']}
+        onward = [r for r in metadata['relations'] if r['relation_type'] == 'continues_with']
+        if len(onward) == 1:
+            relation = onward[0]
+            target = handle.units.get(relation['target'])
+            if target and target['publication'] == unit['publication']:
+                fit['continuation'] = {key: relation[key] for key in
+                                       ('target', 'condition', 'result', 'reuse_or_stop')}
+        return fit
+
     def _section_entry(self, section, text, unit, handle, snapshot):
         return {key: section[key] for key in ('id', 'key', 'title', 'level', 'parent_unit')} | {
             'citation': self._citation(unit, handle, snapshot, section=section['id'],
@@ -773,13 +788,17 @@ class Library:
         for uid in ids[:limit]:
             unit = units[uid]
             text = self._text(directory, unit)
-            indexed = search_text(text, uid, handle.manifest['content_identity']['index_rules_version'])
+            indexed = search_text(text, uid, handle.manifest['content_identity']['index_rules_version'],
+                                  handle.entries[uid]['metadata'])
             snippet = make_snippet(indexed, [] if query in units else terms)
             result = {"id": uid, "kind": unit["kind"], "title": unit["title"],
                       "snippet": snippet, "citation": self._citation(unit, handle, snapshot),
                       'unit': (self._card(unit, handle, snapshot, catalogue)
                                if args.get('detail_level', 'compact') == 'full'
                                else self._summary_card(unit, handle))}
+            fit = self._method_fit(unit, handle)
+            if fit:
+                result['method_fit'] = fit
             section = matching_section(text, snippet, parse_sections(text, uid))
             if section:
                 result['matching_section'] = self._section_entry(section, text, unit, handle, snapshot)

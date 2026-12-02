@@ -2,7 +2,7 @@
 id: OM.P10
 kind: pattern
 title: Test a Practice Change and Decide What to Keep
-version: 0.1.6
+version: 0.1.7
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -13,6 +13,7 @@ distribution: public
 topics:
   - practice-capability
 intended_use: Use sufficient current evidence or a justified distinguishing check to decide whether to retain, revise, narrow or stop a practice change under protected operating conditions.
+receiving_result: "A decision note shows the person reviewing the change what evidence supports keeping, revising or stopping it, how far that conclusion applies and what remains unresolved."
 applicability:
   - A proposed change needs a bounded comparison with current practice and a decision about its intended use.
   - A favorable pilot is being treated as proof of cause, independent practice or readiness for wider deployment.
