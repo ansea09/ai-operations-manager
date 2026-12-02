@@ -97,13 +97,17 @@ Follow the [deployment guide](docs/deployment.md) for the selected managed Rende
 
 The explicit public profile admits only licensed public-library snapshots on every reading request. It checks the configured HTTPS authority and browser Origin, limits request size, slow body receipt, concurrent work and aggregate request rate, and exposes no administrative HTTP commands. It does not require OAuth or an API key because all served material is public. Infrastructure administration still requires the operator's normal credentials.
 
-The Render Blueprint selects Oregon, sets `AOM_PUBLIC_ORIGIN=https://operationsmanagement.tools` and derives the alias in `AOM_RENDER_ORIGIN` from the service's assigned `RENDER_EXTERNAL_URL`. It also allows the exact `www` hostname for provider health checks, keeps the Render subdomain enabled and sets the persistent store and ingress bind. For manual hosting, configure `AOM_PUBLIC_ORIGIN`, optional comma-separated exact HTTPS aliases in `AOM_ADDITIONAL_ORIGINS`, an absolute `AOM_STORE` outside the checkout, and the ingress bind described in the guide; then run `python -B scripts/start_public.py`. Startup prepares the bundled public edition. A changed active edition requires `AOM_EXPECTED_CURRENT`; restarting never erases a withdrawal or silently replaces another edition. The service uses one process and a persistent store. Do not place an existing local/internal instance behind a public proxy.
+The Render Blueprint runs one instance in Oregon. It sets `AOM_PUBLIC_ORIGIN=https://operationsmanagement.tools`, derives the Render alias from `RENDER_EXTERNAL_URL` and allows the exact `www` hostname for provider health checks. At startup the process checks the bundled release in `AOM_RELEASE_DIR`, obtains its current publication decision from the configured HTTPS source and activates the snapshot in a private directory under `/tmp/aom-instances`. The publication record survives instance replacement and application rollback. See the [Render rollout guide](docs/render-cutover.md) for the ingress settings, readiness checks and rollback procedure.
+
+For a manually managed persistent store, follow the [deployment guide](docs/deployment.md). This mode uses an absolute `AOM_STORE` outside the checkout and requires `AOM_EXPECTED_CURRENT` to replace an active edition.
 
 Read the [privacy boundary](docs/privacy.md) before sending queries. Client applications send tool arguments to the server; use public or generalized search terms. The library itself makes no model calls. Hosting, bandwidth and the client's chosen model remain separate costs. The [launch record](docs/launch-readiness.md) distinguishes completed source/implementation checks from the actual host, DNS, TLS and external-client checks still required.
 
 ## Inspect the edition and its sources
 
 [package-manifest.json](package-manifest.json) records the files, SHA-256 digests, licenses and `content_id` of the source package. A built snapshot has its own identity, which accompanies library responses. These identities serve different purposes: the package identifies the delivered sources, while the snapshot identifies the selected reading edition.
+
+When a saved reading link names an older edition, the reader offers **Open the cited edition** if the original source is recorded and its current publication decision permits the exact read. The link identifies a Git commit and, for a section or range, its original lines. The displayed SHA-256 covers the complete source file. An MCP client receives the same link in the guidance for an exact `read_section` or `read_pattern` request that returns `snapshot_mismatch`. The active edition remains available through its own reading link when the material is still listed.
 
 Read the [bibliography](corpus/bibliography.md) alongside each unit's source references. It distinguishes authored explanations from the source works on which they draw. The package contains the selected corpus and its notices, not the private library, book copies, client records or internal evaluation answers.
 
@@ -124,6 +128,8 @@ python -B -m unittest discover -s tests
 ```
 
 Run checks from the package root. GitHub Actions repeats the source, contract and runtime checks on Linux. The manifest is an explicit selection: after a reviewed change, update only the intended records and use `python -B scripts/check_public_package.py --refresh`; then verify without `--refresh`. It does not automatically add unselected files. A successful run verifies the selected package files, corpus contracts and tested server behavior. See [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes.
+
+In a Git checkout with the published history, run `python -B scripts/citation_archive.py --previous <base-commit>` to verify historical citations and the outgoing edition. When replacing an edition, first record it with `python -B scripts/citation_archive.py --add <outgoing-snapshot> <published-commit>` using full hashes. The command checks the selected source bytes against that edition and records their Git paths and section lines in [the citation archive](selections/citation-archive.json). Existing citation targets stay pinned. The public server reads this file from the release and consults the publication decision when returning a historical link.
 
 ## Reuse and dependencies
 

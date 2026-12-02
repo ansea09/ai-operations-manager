@@ -7,6 +7,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from aom.admission import record_disposition
 from aom.build import build
 from aom.store import activate
@@ -307,6 +308,28 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             home = await web.get('/')
             self.assertEqual(200, home.status_code)
             self.assertNotIn('/unit/OM.G09', home.text)
+
+    async def test_saved_citation_survives_removal_from_the_active_catalogue(self):
+        selection = json.loads((self.source / 'selections/public.json').read_bytes())
+        profile = next(item for item in selection['units'] if item['metadata']['id'] == 'OM.G09')
+        selection['units'].remove(profile)
+        selection['unavailable_entries'].append({'id': 'OM.G09', 'kind': 'guide', 'status': 'unavailable',
+                                                  'reason': 'This test edition omits the profile.'})
+        path = Path('subset-selection.json')
+        (self.source / path).write_text(json.dumps(selection))
+        subset = build(self.source, path, self.store)['snapshot']
+        activate(self.store, subset, self.snapshot)
+        old = 'e6cd3de81b68a70c8bf3881f3d2a12bef5f4fb63cef4c0b54b7c11e6ddd3c562'
+        permit = {'disposition': 'available', 'replacement': None}
+        policy = {'editions': {subset: permit, old: permit}, 'revision': 1}
+        (self.store / '.release-policy').touch()
+        with patch('aom.release_policy._current', return_value=policy):
+            async with httpx.AsyncClient(transport=httpx.ASGITransport(app=self.app), base_url=self.origin) as web:
+                result = await web.get('/unit/OM.G09', params={'publication': 'AOM.Library', 'snapshot': old})
+                self.assertEqual(409, result.status_code)
+                self.assertIn('Open the cited edition', result.text)
+                self.assertIn('/corpus/en/overview/software-operations.md', result.text)
+                self.assertNotIn('Open the current edition', result.text)
 
     async def test_empty_search_guidance_and_recovery(self):
         async with self.session() as (client,_):
