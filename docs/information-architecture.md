@@ -1,6 +1,6 @@
 # Finding and connecting operations methods
 
-Version 0.22.0 · 2 December 2026
+Version 0.23.0 · 2 December 2026
 
 ## Purpose and readers
 
@@ -10,7 +10,7 @@ Operations managers use the subject overview and question routes to select a use
 
 ## One publication, several ways to enter
 
-`AOM.Library` remains the publication. It contains 41 readable units: 17 patterns, seven causal models, twelve guides, three cases and two trade-off accounts. Eight separately declared planned units remain unavailable. Existing unit IDs continue to identify the same contributions.
+`AOM.Library` remains the publication. It contains 43 readable units: 17 patterns, nine causal models, twelve guides, three cases and two trade-off accounts. Six separately declared planned units remain unavailable. Existing unit IDs continue to identify the same contributions.
 
 | Entry | Contribution |
 | --- | --- |
@@ -45,6 +45,12 @@ G11 serves operators of a logistics network. A reader deciding whether a pickup 
 The two situation entries address what a reader knows on arrival. One begins with an observed episode. The other preserves a suggested change while checking the decision it would support. Both lead to the same canonical methods for grounding a request and preparing a next step. A mixed account can use both kinds of information. A direct lookup or an already sufficient agreement can proceed immediately.
 
 The site offers the entries beside discovery and after a zero-hit search. The MCP catalogue and empty-search result supply equivalent, snapshot-pinned reading requests under `situation_entries` when the selected edition contains the sections. These publication-wide choices are independent of the query and active filters. Literal hit counts, working-question suggestions and direct material retrieval retain their separate meanings. The opening guide tells a URL-only assistant how to use the entries in conversation.
+
+## Problem descriptions and causal explanations in 0.23.0
+
+A reader can enter G04 through an observed problem. The busy-team, urgent-work and repeat-contact questions each identify the receiving result, competing mechanisms, a distinguishing observation and a conditional next use. M02 explains readiness, variation and waiting. M06 explains displacement and the recovery of commitments. Repeat contact draws on M05, P02 and P16. Each explanation can serve more than one problem or profile. A known fact can settle a local decision while the cause of a recurring loss remains open.
+
+The existing working-question contract delivers these cards on the website and through MCP. The dictionary matches combined clues in the reader’s wording. A matched card carries a pinned section and optional full reads. A user can also browse all seven questions without a match. A literal hit count describes that search, and an offered route is a choice the reader can inspect. The compact material catalogue and the five detailed routes for related handoff and task questions retain their original purposes.
 
 ## Finding a method from a working question in 0.16.0
 

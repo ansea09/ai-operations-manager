@@ -12,6 +12,7 @@ from urllib.parse import quote, urlencode
 from . import __version__, release_policy
 from .web import ASSETS, BOOK, CATALOG, MARK_IMAGE, about_library, edition_page, home_introduction, icon, layout, search_box
 from .admission import serving_policy
+from .archives import archived_source
 from .common import AOMError, sha256_bytes
 from .discovery import profile_route, question_routes
 from .editorial import EDITORIAL_GUIDANCE
@@ -129,6 +130,12 @@ def make_mcp(library, *, public=False, contact_guidance=''):
             return types.CallToolResult(content=[types.TextContent(type='text', text='Unsupported library operation.')], isError=True)
         content = [types.TextContent(type='text', text=json.dumps(result, ensure_ascii=False))]
         hint = response_guidance(result)
+        if public and result.get('error', {}).get('code') == 'snapshot_mismatch' and name in {'read_section', 'read_pattern'}:
+            archived = await anyio.to_thread.run_sync(archived_source, library.store, name, arguments)
+            if archived:
+                source_hint = ("To verify the citation, open the original source in the cited edition.\n"
+                               f"{archived['url']}\nSHA-256 of the complete source file is {archived['content_sha256']}.")
+                hint = '\n\n'.join(filter(None, (source_hint, hint)))
         if contact_guidance and name == 'get_corpus_status' and result['status'] == 'ok':
             hint = ' '.join(filter(None, (hint, contact_guidance)))
         if hint:
@@ -634,8 +641,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
             content += '<details class="more"><summary>Show more materials</summary>' + ''.join(ordered[8:]) + '</details>'
         return await page('Catalogue', content, snapshot, section='catalogue', catalogue=contents_url(pub, snapshot), search_form='')
 
-    async def stale_unit(args, mismatch):
-        snapshot = mismatch['snapshot']
+    async def current_unit_link(args, snapshot):
         section = args['section']
         uid = section.split(':', 1)[0]
         publication = args['publication']
@@ -644,7 +650,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
         toc = await invoke('get_table_of_contents', {
             'publication': publication, 'unit': uid, 'expected_snapshot': snapshot})
         if toc['status'] != 'ok':
-            return await error(mismatch)
+            return ''
         through = args.get('through')
         note = ''
         if section != uid or through is not None:
@@ -653,13 +659,26 @@ def create_app(store, *, public=None, ready_snapshot=None):
             selected = await invoke('read_section', {**args, 'expected_snapshot': snapshot, 'limit': 1})
             if selected['status'] != 'ok':
                 if selected['error']['code'] not in ('invalid_argument', 'not_found'):
-                    return await error(mismatch)
+                    return ''
                 section, through = uid, None
                 note = '<p>The original selection has no matching view in this edition. Open the complete material below.</p>'
         label = 'Open the current edition of ' + section + (' through ' + through if through else '')
+        return note + '<p>' + anchor(unit_url(section, publication, snapshot, through=through), label) + '</p>'
+
+    async def stale_unit(args, mismatch):
+        snapshot = mismatch['snapshot']
+        historical = ''
+        if public is not None:
+            source = await anyio.to_thread.run_sync(archived_source, library.store, 'read_section', args)
+            if source:
+                historical = ('<p>' + anchor(source['url'], 'Open the cited edition') +
+                              '</p><p>SHA-256 of the complete source file: <code>' +
+                              escape(source['content_sha256']) + '</code></p>')
+        current = await current_unit_link(args, snapshot)
+        if not (historical or current):
+            return await error(mismatch)
         content = ('<h1>Edition changed</h1><p>This citation refers to snapshot <code>'
-                   + escape(args['expected_snapshot']) + '</code>.</p>' + note + '<p>'
-                   + anchor(unit_url(section, publication, snapshot, through=through), label) + '</p>')
+                   + escape(args['expected_snapshot']) + '</code>.</p>' + historical + current)
         return await page('Edition changed', content, snapshot, status=409)
 
     async def unit(request: Request):

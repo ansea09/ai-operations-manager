@@ -228,8 +228,23 @@ class SearchDiscoveryTests(unittest.TestCase):
             self.assertIn("source_path", small["unit"])
             self.assertNotIn("resolved_sources", small["unit"])
 
+    def test_problem_from_plain_language_opens_the_selected_model_and_preserves_empty_hits(self):
+        query = "Our team is fully booked but customers wait longer every week xylophonic"
+        data = self.search(query)
+        self.assertEqual(0, data["total_matches"])
+        self.assertEqual(query, data["recovery"]["effective_query"])
+        route, = data["question_routes"]
+        self.assertEqual("OM.G04:problem-late-orders", route["section"])
+        for target in [route, *route["choices"]]:
+            reply = self.library.call(target["request"])
+            self.assertEqual("ok", reply["status"])
+            self.assertEqual(self.snapshot, reply["snapshot"])
+            self.assertTrue(reply["data"]["complete"])
+            self.assertEqual(target.get("section", target.get("unit")), reply["data"]["section"])
+
     def test_manual_directory_is_unranked_and_opens_current_sections(self):
-        expected = {"delivery-promise", "unaccounted-work", "request-purpose", "approval-wait"}
+        expected = {"delivery-promise", "unaccounted-work", "request-purpose", "approval-wait",
+                    "problem-late-orders", "problem-expedite-displacement", "problem-repeat-contact"}
         for query in ("glacier-marker", "What does the library contain?", "context " * 35):
             with self.subTest(query=query):
                 response = self.library.call({"tool": "search", "arguments": {"query": query}})

@@ -1,6 +1,6 @@
 {
   "schema_version": "aom-search-entry-terms-v1",
-  "dictionary_version": "1.5.0",
+  "dictionary_version": "1.6.0",
   "definition": "An entry term is a reader's wording that can lead to an authored operating question. It is a discovery aid, not a synonym assertion, diagnosis, or instruction to apply a method.",
   "maintenance_rule": "An editor adds or changes an entry only with an observed wording problem, an available authored source section, an ordinary example, a boundary example, and a regression check. Keep the list small; review terminology with changes to its source sections. Do not add private case text.",
   "matching_rule": "Match complete case-insensitive word sequences in the original query. Show at most two matching entries and two short English queries per entry. Working questions use the listed English word forms. A question matches an explicit phrase or one clue from each group in a rule, in any order. A single ambiguous symptom is insufficient. Exclusions apply to the whole question. Never change the submitted query automatically.",
@@ -14,6 +14,16 @@
     {"section": "OM.G12", "label": "Choose a method for maintenance and field service operations", "topic": "maintenance-field-service"}
   ],
   "word_forms": {
+    "order": ["orders"],
+    "customer": ["customers"],
+    "expedite": ["expedites", "expedited", "expediting"],
+    "displace": ["displaces", "displaced", "displacing", "displacement"],
+    "bump": ["bumps", "bumped", "bumping"],
+    "close": ["closed", "closes", "closing"],
+    "resolve": ["resolves", "resolved", "resolving"],
+    "call": ["calls", "called", "calling"],
+    "job": ["jobs"],
+    "contact": ["contacts", "contacted", "contacting"],
     "ask": ["asks", "asked", "asking"],
     "block": ["blocked", "blocking"],
     "change": ["changed", "changing", "changes"],
@@ -58,6 +68,50 @@
     "wait": ["waiting", "waited", "waits"]
   },
   "working_questions": [
+    {
+      "section": "OM.G04:problem-late-orders",
+      "question": "Why are orders late when everyone is busy?",
+      "check": "Which promised result was late for the recipient? Compare the order’s ready time, the qualified work window, actual processing, receipt and posting.",
+      "phrases": ["orders are late when everyone is busy", "everyone is busy while orders are late", "all hands are busy but orders are late"],
+      "exclude": ["busy signal", "busy tone", "order by date", "order by clause"],
+      "clues": [
+        [["busy", "fully booked", "flat out", "at capacity", "working overtime", "fully occupied"], ["order", "customer", "delivery", "recipient", "queue"], ["late", "take longer", "wait", "waiting longer", "backlog", "slip", "miss", "fall behind"]]
+      ],
+      "choices": [
+        {"unit": "OM.M02", "when": "Several conditions could have produced the same wait.", "work_product": "A timeline showing readiness, usable windows and receipt, with the observation that would separate the remaining explanations."},
+        {"unit": "OM.P03", "when": "A particular result missed a window and the planner needs a supported response.", "work_product": "A bounded finding about the lost result, feasible responses or the smallest check that changes the decision."}
+      ]
+    },
+    {
+      "section": "OM.G04:problem-expedite-displacement",
+      "question": "Why does every urgent job seem to create another one?",
+      "check": "Which promised job lost a qualified slot when urgent work moved forward, and could it still recover in time under the existing agreement?",
+      "phrases": ["urgent job seem to create another", "every rush order creates another", "one expedite creates another"],
+      "exclude": ["shipping calculator", "priority queue implementation"],
+      "clues": [
+        [["expedite", "urgent", "rush", "fast track", "jump the queue", "priority override"], ["displace", "push back", "push out", "bump", "slip", "miss", "falls behind", "another rush", "another urgent", "create another"]],
+        [["urgent", "rush", "expedite"], ["other orders", "previous commitments", "promised work", "other deadlines", "promised dates"], ["late", "delay", "move", "keep", "break", "affect"]]
+      ],
+      "choices": [
+        {"unit": "OM.M06", "when": "The open question is whether a priority change caused another order to lose its place.", "work_product": "A before-and-after sequence identifying the affected order, its recovery window and the evidence for any later escalation."},
+        {"unit": "OM.P07", "when": "Someone must decide whether and how to admit this urgent work.", "work_product": "An urgency decision under the applicable rule, with qualified provision, displacement, recovery and any promise that needs attention."}
+      ]
+    },
+    {
+      "section": "OM.G04:problem-repeat-contact",
+      "question": "Why do customers call back after we close their tickets?",
+      "check": "Link the original request, agreed service, closure event and later contact. Did the recipient still need the original result, expect a planned follow-up, or raise a new issue?",
+      "phrases": ["customers still call back", "customers keep calling back", "repeat contacts after closure", "call back after we close their tickets"],
+      "exclude": ["callback function", "callback url", "callback handler", "phone number format"],
+      "clues": [
+        [["call back", "called back", "calling back", "contact again", "call again", "return visit", "repeat contact", "contact us again", "chase us again", "write again", "still calling", "get back in touch", "come back"], ["closed", "close", "resolved", "resolve", "complete", "done", "marked fixed", "closure"], ["ticket", "case", "customer", "service", "request", "user", "support"]]
+      ],
+      "choices": [
+        {"unit": "OM.M05", "when": "Closure counts and the recipient’s actual result appear to disagree.", "work_product": "A reconciliation of what closed, what the recipient received and whether the counting rule changed."},
+        {"unit": "OM.P02", "when": "The records leave the meaning or coverage of an event uncertain.", "work_product": "A qualified statement of what the records establish and a named source for the missing fact."},
+        {"unit": "OM.P16", "when": "The question is what happened when the recipient tried to use the result.", "work_product": "An account of the receiving episode showing the outcome, remaining need and a justified continuation."}
+      ]
+    },
     {
       "section": "OM.G04:delivery-promise",
       "question": "Can we still commit to the delivery date?",

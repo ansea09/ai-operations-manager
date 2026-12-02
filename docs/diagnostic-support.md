@@ -4,6 +4,12 @@ Version 0.13.0 introduced a compact view for five related questions: grounding a
 
 The canonical definitions and constructed contrastive examples are in [G04](../corpus/en/overview/compose-patterns-through-receiving-results.md#OM.G04:diagnostic-routes). [G05](../corpus/en/overview/using-ai-operations-manager.md) explains their use after the existing status and guide bootstrap. [G09](../corpus/en/overview/software-operations.md) retains the broader software routes, including work-item boundaries and release measurement. The five new routes are a selective aid, not an exhaustive diagnostic taxonomy.
 
+## Enter with a recurring operating problem
+
+Open the observation entry in G04 or search using the reader’s description. Version 0.23.0 adds three working questions to the existing directory. Late orders despite busy teams lead to M02 and P03. Urgent jobs followed by missed promises lead to M06 and P07. Repeat customer contact after ticket closure leads to M05, P02 and P16. The search response supplies the check and the receiving product beside each conditional choice. Follow the pinned request and read the applicable material in full. An available factual timeline may already settle the question.
+
+For a causal explanation, return the affected result, comparison and known events. Where relevant explanations differ, identify the observation that would change the next decision. Keep the evidence for a proposed remedy separate from the evidence for an earlier delay. A manager can protect a current commitment while a recurring cause is still open.
+
 ## Choose a route and read its conditions
 
 For first use, obtain the current snapshot and G05 from `get_corpus_status` with `include_guide: true`, completing any guide continuation. Reuse a complete G05 reading only while its edition and context remain available. Explicitly read G09 in full for software delivery or IT operations; compact detail preserves the canonical text. When choosing among the five covered questions remains useful, call the existing `get_table_of_contents` tool:

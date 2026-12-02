@@ -2,7 +2,7 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.13.0
+version: 0.14.0
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -84,7 +84,7 @@ Choose by the decision and the user's requested scope. A software release at a f
 
 Accept the user's own wording and language. For an account of events use [Describe what is happening](compose-patterns-through-receiving-results.md#OM.G04:start-observation). For a requested tool, report or process use [Check a proposed change](compose-patterns-through-receiving-results.md#OM.G04:start-proposed-change). Read the relevant entry directly at the current snapshot when it will help. A mixed account can supply both the episode and the suggested change. Use those details immediately. A known material, a settled requirement or an adequate procedure can be followed directly.
 
-Separate the observation, its consequence for a recipient, a possible explanation and the proposed action. Identify the open decision, check available evidence, and ask only for a fact that would change what happens next. Where the cause is open, give a discriminating observation and a usable first product. Where the requirement is settled, prepare the next delivery or acceptance step. Name the recipient and how they will use the product.
+Separate the observation, its consequence for a recipient, a possible explanation and the proposed action. For late orders despite busy teams, cascading urgent work, or repeat calls after closure, follow the corresponding G04 problem card from the observation entry or search. Read the applicable model or method fully and put the known case facts into its first product. State separately what produced the observed result and what would have to change for the proposed response to help. If the conditions are indistinguishable, give the decision-changing observation; if the decision is already settled, proceed under its existing conditions. Identify the open decision, check available evidence, and ask only for a fact that would change what happens next. Where the cause is open, give a discriminating observation and a usable first product. Where the requirement is settled, prepare the next delivery or acceptance step. Name the recipient and how they will use the product.
 
 Separate what the user wants you to establish or prepare from what participants have agreed to perform. Inspect available context before asking for more. A long request can contain several questions with different evidence needs; preserve those questions and continue the parts whose grounds are sufficient.
 

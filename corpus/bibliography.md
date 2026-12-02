@@ -2,7 +2,7 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.9.0
+version: 0.10.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -296,6 +296,21 @@ The [AOM usage guide](en/overview/using-ai-operations-manager.md#OM.G05:when-to-
 | What grounds a decision to retain or change a way of operating? | [Pinned OPS.16 passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5277-L5566) | [OPS.16 in FPF Tools](https://fpf.tools/OPS.16) |
 
 To audit an existing AOM claim, follow the specific unit's source reference. For example, G02/G07 identify the [edition used for work units](#OM.G08:FPF-OPS-WORK-UNITS-9d38fbf), while P10 identifies an [earlier edition for practice-change trials](#OM.G08:FPF-OPS16-423f9d3). To apply a companion method today, use the current-method link and record the edition returned for that reading. A newer edition can be compared with the earlier one when the conclusion depends on a change.
+
+<a id="OM.G08:FPF-OPERATING-DIAGNOSIS-9d38fbf"></a>
+### Operating problems, competing explanations and intervention effects
+
+Anatoly Levenchuk, *FPF Library*, edition at source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`. The problem entries in G04 and models M02 and M06 adapt the distinctions between urgency and obligation, readiness and capacity, candidate explanation and supported effect. The timelines, alternative schedules and customer-contact cases are AOM constructions. Source passages in this edition follow. [OPS.7](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L1968-L2170) · [OPS.9](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L2787-L3006) · [OPS.10](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3009-L3205) · [B.5.2](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L52018-L52332) · [C.28](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L71242-L72027)
+
+<a id="OM.G08:DECISION-QUALITY-FRAME"></a>
+### Decision Quality
+
+Carl Spetzler, Hannah Winter and Jennifer Meyer, *Decision Quality: Value Creation from Better Business Decisions*, Wiley, 2016, “The Appropriate Frame”, pp. 37–41. G04 uses purpose, perspective and scope to distinguish the immediate service decision from explaining a recurring loss. The operating questions and examples are authored for AOM.
+
+<a id="OM.G08:HERNAN-ROBINS-WHAT-IF"></a>
+### Causal Inference: What If
+
+Miguel A. Hernán and James M. Robins, *Causal Inference: What If*, §3.6, “The target trial”. The problem routes distinguish a reconstructed episode from a claim about the effect of changing the operating rule. For the latter, specify the alternatives, eligible cases, outcome, time window and conditions supporting comparison. A clinical trial design is not a requirement for recording a known service event. [Authors’ book page](https://miguelhernan.org/whatifbook)
 
 <a id="OM.G08:FPF-MNT-9d38fbf"></a>
 ### Maintenance Engineering and Management

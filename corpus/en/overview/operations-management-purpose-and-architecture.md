@@ -2,12 +2,12 @@
 id: OM.G06
 kind: guide
 title: Operations Management — Purpose and Architecture
-version: 0.1.1
+version: 0.2.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-11-30
+updated: 2026-12-02
 editorial_status: published
 distribution: public
 topics:
@@ -83,7 +83,7 @@ An operating signal creates a question. An aging item might be waiting for input
 
 Use a causal model to state a possible mechanism and the conditions under which it would matter. Compare it with serious alternatives and seek the observation or calculation that distinguishes them. [P03](../patterns/OM.P03-discriminate-the-operating-constraint.md) supports constraint inquiry; [P18](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md) connects signals to an appropriate response. A sufficient known fact can settle the bounded question without a new investigation.
 
-The models make recurring mechanisms inspectable: shared provision and waiting (M03), recording and metric distortion (M05), drift between an instruction and its use (M09), configuration changes and repeat checking (M10), scarce expertise and deferred capability work (M11), reactive adjustment and variation (M12), and targets affecting work or reporting (M13). Use the model that can change the decision. None supplies missing facts about the enterprise merely by matching a familiar symptom.
+The models make recurring mechanisms inspectable: [readiness and waiting](../models/OM.M02-readiness-variability-and-queueing.md) (M02), shared provision and waiting (M03), recording and metric distortion (M05), [priority changes and displacement](../models/OM.M06-expedites-displacement-and-commitment-churn.md) (M06), drift between an instruction and its use (M09), configuration changes and repeat checking (M10), scarce expertise and deferred capability work (M11), reactive adjustment and variation (M12), and targets affecting work or reporting (M13). Use the model that can change the decision. None supplies missing facts about the enterprise merely by matching a familiar symptom.
 
 <a id="OM.G06:return-a-product-that-supports-the-next-use"></a>
 ## Return a product that supports the next use

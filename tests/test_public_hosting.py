@@ -176,7 +176,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                         async with streamable_http_client(origin+'/mcp', http_client=http) as (read, write, _):
                             async with ClientSession(read, write) as client:
                                 initialized = await client.initialize()
-                                self.assertEqual('0.22.0', initialized.serverInfo.version)
+                                self.assertEqual('0.23.0', initialized.serverInfo.version)
                                 status = (await client.call_tool('get_corpus_status', {})).structuredContent
                                 self.assertEqual('ok', status['status']); self.assertEqual(self.public, status['snapshot'])
                                 result = (await client.call_tool('read_pattern', {'pattern_id': 'OM.P12', 'expected_snapshot': self.public})).structuredContent
@@ -381,6 +381,71 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(503, response.status_code)
             self.assertNotIn('href="/unit/', response.text)
             self.assertNotIn(self.internal, response.text)
+
+    async def test_archived_selection_resolves_the_same_original_lines_on_html_and_mcp(self):
+        old = 'e6cd3de81b68a70c8bf3881f3d2a12bef5f4fb63cef4c0b54b7c11e6ddd3c562'
+        commit = 'ae45bac3fd2238861a081f5c7c20fddfcb8bfdce'
+        digest = 'cb821dde96bbb8332fd4a79381c68c272085075282155ea941f3ebcd1c757208'
+        base = f'https://github.com/ansea09/ai-operations-manager/blob/{commit}/'
+        guide = base + 'corpus/en/overview/using-ai-operations-manager.md'
+        section, through = 'OM.G05:ask-the-author', 'OM.G05:choose-the-operating-profile'
+        target = guide + '?plain=1#L59-L76'
+        publication = 'AOM.Library'
+        args = {'section': section, 'through': through, 'publication': publication, 'expected_snapshot': old}
+        params = {'snapshot': old, 'through': through, 'publication': publication}
+        permit = {'disposition': 'available', 'replacement': None}
+        policy = {'editions': {self.public: permit, old: permit}, 'revision': 1}
+        (self.store / '.release-policy').touch()
+        with patch('aom.release_policy._current', return_value=policy):
+            async with self.web() as web, self.session() as client:
+                page = await web.get('/unit/' + section, params=params)
+                self.assertEqual(409, page.status_code)
+                self.assertIn(f'href="{target}"', page.text)
+                self.assertIn(digest, page.text)
+                self.assertIn('Open the current edition', page.text)
+                reply = await client.call_tool('read_section', args)
+                self.assertTrue(reply.isError)
+                self.assertEqual('snapshot_mismatch', reply.structuredContent['error']['code'])
+                self.assertEqual(reply.structuredContent, json.loads(reply.content[0].text))
+                self.assertIn(target, reply.content[1].text)
+                self.assertIn(digest, reply.content[1].text)
+                pattern = await client.call_tool('read_pattern', {'pattern_id': 'OM.P12', 'expected_snapshot': old})
+                self.assertIn(base + 'corpus/en/patterns/OM.P12-', pattern.content[1].text)
+                for change in ({'publication': 'Other'}, {'section': 'OM.G05:missing'},
+                               {'section': through, 'through': section}, {'section': 'OM.G05'},
+                               {'through': 'OM.P12:use'}, {'expected_snapshot': '0' * 64}):
+                    with self.subTest(change=change):
+                        mismatch = await client.call_tool('read_section', {**args, **change})
+                        self.assertNotIn('/blob/', mismatch.content[1].text)
+                wrong_kind = await client.call_tool('read_pattern', {'pattern_id': 'OM.G05', 'expected_snapshot': old})
+                self.assertNotIn('/blob/', wrong_kind.content[1].text)
+
+    async def test_historical_links_require_permission_for_that_edition(self):
+        old = 'e6cd3de81b68a70c8bf3881f3d2a12bef5f4fb63cef4c0b54b7c11e6ddd3c562'
+        params = {'snapshot': old, 'publication': 'AOM.Library'}
+        args = {'expected_snapshot': old, 'section': 'OM.G05', 'publication': 'AOM.Library'}
+        permitted = {'disposition': 'available', 'replacement': None}
+        policy = {'editions': {self.public: permitted}, 'revision': 1}
+        async with self.web() as web, self.session() as client:
+            # The permissive default for local active snapshots cannot admit an archive.
+            self.assertNotIn('Open the cited edition', (await web.get('/unit/OM.G05', params=params)).text)
+            (self.store / '.release-policy').touch()
+            with patch('aom.release_policy._current', return_value=policy):
+                for disposition, offers_link in ((None, False), ('withdrawn_from_discovery', True),
+                                                 ('unavailable', False)):
+                    with self.subTest(disposition=disposition):
+                        if disposition:
+                            policy['editions'][old] = {'disposition': disposition, 'replacement': None}
+                        response = await web.get('/unit/OM.G05', params=params)
+                        self.assertEqual(409, response.status_code)
+                        self.assertEqual(offers_link, 'Open the cited edition' in response.text)
+                        reply = await client.call_tool('read_section', args)
+                        self.assertEqual(offers_link, '/blob/' in reply.content[1].text)
+                policy['editions'][old] = permitted
+                policy['editions'][self.public] = {'disposition': 'unavailable', 'replacement': None}
+                response = await web.get('/unit/OM.G05', params=params)
+                self.assertEqual(503, response.status_code)
+                self.assertNotIn('Open the cited edition', response.text)
 
     async def test_publisher_footer_links_author_sources_and_current_edition_from_reading_pages(self):
         origin = 'https://operationsmanagement.tools'
