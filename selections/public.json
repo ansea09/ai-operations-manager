@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "c3c59aabbbc1476eef4a0978bd43920ed0788e3fa385dd50e935f3ee225b46d7"
+      "sha256": "9b51be2161b354589aecafdd4fed0dab2b37352dc694be04839affc7f94ac945"
     }
   ],
   "publications": [
@@ -42,7 +42,7 @@
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-maintenance-service-terms"
+      "revision": "aom-marketplace-service-terms"
     }
   ],
   "unavailable_entries": [
@@ -578,7 +578,7 @@
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "c3c59aabbbc1476eef4a0978bd43920ed0788e3fa385dd50e935f3ee225b46d7",
+      "expected_body_sha256": "9b51be2161b354589aecafdd4fed0dab2b37352dc694be04839affc7f94ac945",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -609,7 +609,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.13.0",
+        "unit_version": "0.14.0",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"
@@ -742,7 +742,7 @@
       "path": "corpus/en/overview/manufacturing-operations.md"
     },
     {
-      "expected_body_sha256": "11b4706d91299c13340dbde1939e74ad90d0cf3b1153ee5a76884eea4ded4212",
+      "expected_body_sha256": "95dc08419ea26471df6ecadb17e3bf4b87e278955ca3601d488ad756660323e0",
       "metadata": {
         "applicability": "A marketplace, fulfillment provider or parcel network operates logistics as a service to sellers, buyers or merchants.\nA decision spans seller supply, inventory placement, warehouses, distribution or sortation centers, transport, pickup points, home delivery or reverse logistics.",
         "author": "Anna Lubenchenko",
@@ -755,6 +755,21 @@
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
         "relations": [
+          {
+            "note": "Compare complete fulfillment and recovery arrangements, including customer effort, partner terms, payment dates and displaced promises.",
+            "relation_type": "explains",
+            "target": "OM.P09"
+          },
+          {
+            "note": "Distinguish execution, changed conditions and a deficient operating rule before choosing a correction or a useful trial.",
+            "relation_type": "explains",
+            "target": "OM.P10"
+          },
+          {
+            "note": "Recover return handling, customer assistance and recovery work when parcel counts conceal demand on shared people and windows.",
+            "relation_type": "explains",
+            "target": "OM.P11"
+          },
           {
             "note": "Locate the limiting handoff by comparing due parcels with ready work and the next node's actual intake.",
             "relation_type": "explains",
@@ -786,13 +801,24 @@
           "source:factory-physics-2008",
           "source:Marketplace-Operator-Documentation",
           "source:Operations-Science-Applied-2026",
-          "source:TENDON-TAMEFLOW-2022"
+          "source:TENDON-TAMEFLOW-2022",
+          "source:AOM-DECISION-DPF-0.6-SERVICE",
+          "source:AOM-MARKETING-DPF-0.3-SERVICE",
+          "source:AOM-FINANCE-DPF-0.3-SERVICE",
+          "source:AOM-MONETIZATION-DPF-0.6-SERVICE",
+          "source:AOM-ECONOMICS-DOSSIER-2026",
+          "source:GROMOV-TOLOLAEVA-OBLIGATIONS-2025",
+          "source:PHILLIPS-PRICING-2021",
+          "source:FPF-SERVICE-CHOICE-9d38fbf",
+          "source:FPF-FIN2-9d38fbf",
+          "source:FPF-ECO-SERVICE-9d38fbf",
+          "source:FPF-OPS-MARKETPLACE-9d38fbf"
         ],
         "title": "Marketplace Fulfillment and Pickup Networks",
         "topics": [
           "marketplace-fulfillment"
         ],
-        "unit_version": "0.2.1",
+        "unit_version": "0.3.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/marketplace-fulfillment.md"

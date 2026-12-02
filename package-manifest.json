@@ -75,10 +75,10 @@
       "sha256": "62dc64cfda265b11480f15c81006c083bb41f348cf8e6fe54cf34d82d0e1ee65"
     },
     {
-      "bytes": 25469,
+      "bytes": 25686,
       "license": "CC-BY-4.0",
       "path": "README.md",
-      "sha256": "f764d91e9a1a0cc2cb174b262ea55261fe6de7da3a5e4c6aa660ae0fefac8f4c"
+      "sha256": "cde8dbf971857a5904a5d88a54bebc1466c4cfe70d336951e44689b6899e7cb4"
     },
     {
       "bytes": 5365,
@@ -255,10 +255,10 @@
       "sha256": "81ab423b210c1a331cf7e84d76e8ecf82b86906e473445810d77b4a05036dfd2"
     },
     {
-      "bytes": 71785,
+      "bytes": 77485,
       "license": "CC-BY-4.0",
       "path": "corpus/bibliography.md",
-      "sha256": "c3c59aabbbc1476eef4a0978bd43920ed0788e3fa385dd50e935f3ee225b46d7"
+      "sha256": "9b51be2161b354589aecafdd4fed0dab2b37352dc694be04839affc7f94ac945"
     },
     {
       "bytes": 7045,
@@ -399,10 +399,10 @@
       "sha256": "e81ee2356cb6fe54e886428bc9290349a1820a2ea1c666354f550fa831fe3da8"
     },
     {
-      "bytes": 20879,
+      "bytes": 46648,
       "license": "CC-BY-4.0",
       "path": "corpus/en/overview/marketplace-fulfillment.md",
-      "sha256": "11b4706d91299c13340dbde1939e74ad90d0cf3b1153ee5a76884eea4ded4212"
+      "sha256": "95dc08419ea26471df6ecadb17e3bf4b87e278955ca3601d488ad756660323e0"
     },
     {
       "bytes": 13559,
@@ -813,10 +813,10 @@
       "license": "MIT"
     },
     {
-      "bytes": 129806,
+      "bytes": 131069,
       "license": "MIT",
       "path": "selections/public.json",
-      "sha256": "d0acbeffef1245e1ed20560de312f11a56dcf2ff04726aaeb4f5e6875964babc"
+      "sha256": "72ef28c4310c7aac9d361ef8f11936c9697253d8fb743de36586f138c6309623"
     },
     {
       "bytes": 1719,
@@ -942,7 +942,7 @@
       "bytes": 21787,
       "license": "MIT",
       "path": "tests/test_public_corpus.py",
-      "sha256": "f91c91cc3c17451f4445515f752ef5d704e058a4197999e7de8c2956d8697919"
+      "sha256": "d1c19a3ca964a18790e886bf1fe6ae83f13bb4fedd73ab97c8d35a79b254af13"
     },
     {
       "bytes": 47850,
@@ -1035,5 +1035,5 @@
       "sha256": "c62b6ecb6d658c43ca6524a502e6984e0aa809c6126e666e44c4fa30278da543"
     }
   ],
-  "content_id": "4d519177d08af974f68f09ef4ee66798fcaf10c9a171ac565bd78a72349db63d"
+  "content_id": "1452f78ea5d463e8cfe53c898f7dd95afbfd81afde278c7ea6f9fb8ec291160f"
 }
