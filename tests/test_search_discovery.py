@@ -229,7 +229,8 @@ class SearchDiscoveryTests(unittest.TestCase):
             self.assertNotIn("resolved_sources", small["unit"])
 
     def test_manual_directory_is_unranked_and_opens_current_sections(self):
-        expected = {"delivery-promise", "unaccounted-work", "request-purpose", "approval-wait"}
+        expected = {"delivery-promise", "unaccounted-work", "request-purpose", "approval-wait",
+                    "diagnostic-assess-waiting"}
         for query in ("glacier-marker", "What does the library contain?", "context " * 35):
             with self.subTest(query=query):
                 response = self.library.call({"tool": "search", "arguments": {"query": query}})

@@ -56,6 +56,14 @@ The catalogue offers operating profiles as separate starting points. Subject and
 
 An edition-pinned web citation whose snapshot is no longer active keeps its edition warning. Where the current public library permits discovery and reading, the reader offers an explicit link to the current material and preserves the selected section or range when available.
 
+## Sharing a material and following a working question
+
+A short link such as `/unit/OM.C02` opens the discoverable material in the current edition. Use **Share current material** when the recipient should see the latest text, or **Cite this edition** when their claim depends on the text you read. A citation keeps the publication, snapshot and any selected section or range. For MCP clients, `read_pattern` accepts patterns. For a known, discoverable case, model or guide, its error includes a `read_section` request for the same snapshot.
+
+An empty search can still surface a working question. When someone asks who takes over after work is sent, the receipt and the agreed review time determine the next action. The general handoff question opens that choice directly. A question explicitly about approval keeps its own entry and links to the same choice. On the website the literal result count and the suggested working question appear separately.
+
+On `/connect`, **Try a working question** gives a newly connected reader a prompt about an open request and the average time for completed requests. **See the worked example** opens the case in the active edition when it is available.
+
 ## Canonical texts and derived views
 
 Each source body is selected explicitly and bound to an immutable snapshot by its exact bytes and metadata. Compact cards use the admitted identity, `intended_use`, `applicability`, `topics` and counts of sources and authored relations. Detailed cards for a selected unit supply the source references, resolved citations and complete typed relations. They support discovery; full text supplies the method and its conditions. Search continues to use literal English AND matching and returns source excerpts rather than generated summaries. A matching-section locator is supplied only when the excerpt can be located in an explicitly addressed source section.

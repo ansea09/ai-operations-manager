@@ -24,7 +24,7 @@ DESCRIPTIONS = {
     'list_publications': 'List publications available for discovery in this edition.',
     'get_table_of_contents': 'Discover compact cards, publication-wide subject and type counts and separate domain profiles. Publication contents may offer data.situation_entries for a reader to choose an observation or proposed change and open its pinned section. Supply unit for full metadata. route="OM.G04" returns diagnostic questions; a returned route ID gives conditions and optional reading requests. routes batches 1–8 unique anchored route IDs with individual outcomes, bounded to 128 KiB; split an oversized request. unit, route and routes are mutually exclusive. Keep expected_snapshot. Omitted details are not absent sources or relations; route conditions are not case findings.',
     'search': 'Use query (not q) for English literal AND search. data.total_matches counts hits for these words and filters. Inspect first-page data.question_routes for distinguishing checks, conditional methods and work products, even beside literal hits. When offered, data.situation_entries or error.situation_entries lets the reader choose how to start from their situation. Follow the chosen read_section request. data.browse_questions or error.browse_questions offers a manual directory when available. Limits are 512 characters and 32 terms for execution, 4096 for intake. Execution-limit errors include error.details and error.recovery. Inspect data.filter_context for a legacy domain profile filter and recovery after no matches. Suggestions never rewrite or run the query. Compact is the default; use detail_level="full" for metadata. Read selected complete methods before use.',
-    'read_pattern': 'Read pattern_id at expected_snapshot. Use detail_level="compact" for canonical text with compact metadata and a metadata_request; default full preserves detailed metadata. Omit limit and offset for the full body; otherwise assemble portions using next_offset. Use read_materials for several selected complete units.',
+    'read_pattern': 'Read a pattern by ID at expected_snapshot. For another material type, follow error.recovery to read_section. Use detail_level="compact" for canonical text with compact metadata and a metadata_request; default full preserves detailed metadata. Omit limit and offset for the full body; otherwise assemble portions using next_offset. Use read_materials for several selected complete units.',
     'read_section': 'Read publication and section at expected_snapshot; optional through selects an inclusive range within one unit. Use detail_level="compact" for canonical text with compact metadata; default full preserves detailed metadata. Omit limit and offset for all selected text; otherwise assemble portions using next_offset. A complete section is not a complete unit. Use read_materials for selected complete units.',
     'read_materials': 'Read 1–16 unique full unit IDs in one publication at expected_snapshot. detail_level defaults to compact; full adds detailed metadata without changing canonical text. max_bytes bounds application JSON (4096–131072; default 32768). Inspect each item status, assemble text portions, and follow the exact next_request until complete. Keep snapshot, units, level and budget unchanged with cursor. Read only needed units; complete delivery is not proof of reading or application.',
     'backlinks': 'Find incoming mentions and authored relations, plus outgoing authored connections. Retain their condition, receiving result and reuse or stop boundary.',
@@ -430,7 +430,10 @@ def create_app(store, *, public=None, ready_snapshot=None):
                                escape(choice['work_product']) + '</li>')
             cards.append('<article><h3>' + question + '</h3><p>' + escape(route['check']) +
                          '</p><ul>' + ''.join(choices) + '</ul></article>')
-        return '<section aria-label="Working questions"><h2>Working questions</h2>' + ''.join(cards) + '</section>'
+        heading = 'Working questions'
+        if data['total_matches'] == 0:
+            heading = 'A working question to consider' if len(cards) == 1 else 'Working questions to consider'
+        return '<section aria-label="Working questions"><h2>' + heading + '</h2>' + ''.join(cards) + '</section>'
 
     def situation_navigation(data, snapshot):
         entries = data.get('situation_entries')
@@ -662,17 +665,48 @@ def create_app(store, *, public=None, ready_snapshot=None):
                    + anchor(unit_url(section, publication, snapshot, through=through), label) + '</p>')
         return await page('Edition changed', content, snapshot, status=409)
 
+    async def resolve_unit_read(args):
+        # A current link is discovery. Only its explicit, pinned counterpart
+        # may still be readable after an edition is withdrawn from discovery.
+        listing = {'limit': 100}
+        if 'expected_snapshot' in args:
+            listing['expected_snapshot'] = args['expected_snapshot']
+        while True:
+            result = await invoke('list_publications', listing)
+            if result['status'] != 'ok':
+                return result
+            snapshot = result['snapshot']
+            if 'publication' in args:
+                return await invoke('read_section', {**args, 'expected_snapshot': snapshot})
+            for publication in result['data']['publications']:
+                read = await invoke('read_section', {**args, 'publication': publication['id'],
+                                                     'expected_snapshot': snapshot})
+                if read['status'] == 'ok' or read['error']['code'] != 'not_found':
+                    return read
+            cursor = result['data']['next_cursor']
+            if cursor is None:
+                return {'tool': 'read_section', 'snapshot': snapshot, 'status': 'error',
+                        'error': {'code': 'not_found', 'message': 'Material or section not found in this edition.'}}
+            listing.update(expected_snapshot=snapshot, cursor=cursor)
+
     async def unit(request: Request):
-        args = {'publication': request.query_params.get('publication', ''),
-            'section': request.path_params['unit'], 'expected_snapshot': request.query_params.get('snapshot', '')}
+        args = {'section': request.path_params['unit']}
+        if 'publication' in request.query_params:
+            args['publication'] = request.query_params['publication']
+        if 'snapshot' in request.query_params:
+            args['expected_snapshot'] = request.query_params['snapshot']
         if 'through' in request.query_params:
             args['through'] = request.query_params['through']
-        result = await invoke('read_section', args)
-        if result['status'] == 'error' and result['error']['code'] == 'snapshot_mismatch':
-            return await stale_unit(args, result)
+        if 'publication' in args and 'expected_snapshot' in args:
+            result = await invoke('read_section', args)
+            if result['status'] == 'error' and result['error']['code'] == 'snapshot_mismatch':
+                return await stale_unit(args, result)
+        else:
+            result = await resolve_unit_read(args)
         if result['status'] != 'ok': return await error(result)
         data, snapshot = result['data'], result['snapshot']
         card = data['unit']
+        args.update(publication=card['publication'], expected_snapshot=snapshot)
         toc = await invoke('get_table_of_contents', {'publication': args['publication'], 'unit': card['id'], 'expected_snapshot': snapshot})
         catalogue = (await invoke('get_table_of_contents', {'publication': args['publication'], 'expected_snapshot': snapshot})
                      if toc['status'] == 'ok' else toc)
@@ -719,6 +753,15 @@ def create_app(store, *, public=None, ready_snapshot=None):
         if 'through' in args:
             content += ' through <code>' + escape(args['through']) + '</code>'
         content += ' · Edition <code>' + escape(snapshot[:12]) + '</code></p>'
+        cite = unit_url(args['section'], args['publication'], snapshot, through=args.get('through'))
+        if navigation_available:
+            current = '/unit/' + quote(args['section'], safe=':._-')
+            if 'through' in args:
+                current += '?' + urlencode({'through': args['through']})
+            share = anchor(current, 'Share current selection' if selected else 'Share current material')
+            content += '<p class="aux-links">' + share + ' ' + anchor(cite, 'Cite this edition') + '</p>'
+        else:
+            content += '<p>' + anchor(cite, 'Cite this edition') + '</p>'
         if selected:
             content += '<p class="hint">' + escape(data['reading_context']['notice']) + '</p>'
         rendered, links = view.render(data['text'], page_heading=title)
@@ -778,14 +821,22 @@ def create_app(store, *, public=None, ready_snapshot=None):
                        ' terms. Choose a shorter query or one of the available routes below.</p>')
         else:
             count = data['total_matches']
-            content = ('<h1>Search results</h1><p>' + str(count) +
-                       (' matching material' if count == 1 else ' matching materials') +
-                       ' for these words and filters.</p>')
+            if count:
+                noun = 'material' if count == 1 else 'materials'
+                summary = f'{count} matching {noun} for these words and filters.'
+            else:
+                summary = 'No material matched all the search words and filters.'
+            content = '<h1>Search results</h1><p>' + summary + '</p>'
+        questions = search_work_questions(data, snapshot)
+        empty = not rejected and data['total_matches'] == 0
+        if empty:
+            content += questions
         content += filter_form(catalogue['data'].get('facets', {}), snapshot, query=args['query'],
                                kind=args.get('kind', ''), topic=args.get('topic', ''),
                                detail_level=args['detail_level'], limit=args['limit'])
         content += search_filter_context(data, snapshot)
-        content += search_work_questions(data, snapshot)
+        if not empty:
+            content += questions
         content += situation_navigation(data, snapshot)
         content += search_question_directory(data, snapshot)
         content += search_recovery(data, snapshot)

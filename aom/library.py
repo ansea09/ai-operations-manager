@@ -274,6 +274,15 @@ class Library:
             args = request["arguments"]
             if args.get("expected_snapshot", snapshot) != snapshot:
                 raise AOMError("snapshot_mismatch", "The requested snapshot is not active.")
+            if tool == "read_pattern" and policy["discover"]:
+                unit = handle.units.get(args["pattern_id"])
+                if unit is not None and unit["kind"] != "pattern":
+                    read_args = {k: v for k, v in args.items() if k != "pattern_id"}
+                    read_args.update(publication=unit["publication"], section=unit["id"])
+                    return {"tool": tool, "status": "error", "snapshot": snapshot, "error": {
+                        "code": "invalid_argument",
+                        "message": f"{unit['id']} is a {unit['kind']}. Use read_section to read it.",
+                        "recovery": {"tool": "read_section", "arguments": read_args}}}
             position = self._position(tool, args, snapshot)
             if tool == "search" and (details := query_limit_details(args["query"])):
                 sections = self._discovery_sections(directory, handle)

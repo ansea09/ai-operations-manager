@@ -42,7 +42,7 @@
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.22.0-maintenance-field-service"
+      "revision": "aom-0.22.0-ia-first-step"
     }
   ],
   "unavailable_entries": [
@@ -395,7 +395,7 @@
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
     },
     {
-      "expected_body_sha256": "4c103171d8f66c339db5c32d6a1326fb5a5c335b4c205e5fce273f6ef43bbe91",
+      "expected_body_sha256": "6e4bc79639b286999bc2c61c7719561feaf74d6d968c4b876d3f71e320767437",
       "metadata": {
         "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.\nA reader needs English software search entry points for a work request, build failure or QA handoff.",
         "author": "Anna Lubenchenko",
@@ -433,7 +433,7 @@
           "practice-capability",
           "service-portfolio"
         ],
-        "unit_version": "0.8.0",
+        "unit_version": "0.8.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
