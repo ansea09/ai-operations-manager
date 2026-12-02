@@ -870,10 +870,12 @@ def create_app(store, *, public=None, ready_snapshot=None):
             <p><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Claude’s guide to custom connectors</a></p>
         """ if public else ''
         snapshot = result['snapshot']
-        guide = await invoke('get_table_of_contents', {'publication': 'AOM.Library', 'unit': 'OM.G05',
-                                                       'expected_snapshot': snapshot})
+        catalogue = await invoke('get_table_of_contents', {'publication': 'AOM.Library', 'expected_snapshot': snapshot})
+        available = {card['id'] for card in catalogue['data']['sections']} if catalogue['status'] == 'ok' else set()
         guide_link = (anchor(unit_url('OM.G05', 'AOM.Library', snapshot), 'Read the usage guide')
-                      if guide['status'] == 'ok' else '')
+                      if 'OM.G05' in available else '')
+        example_link = (anchor(unit_url('OM.C02', 'AOM.Library', snapshot), 'See the worked example')
+                        if 'OM.C02' in available else '')
         return await page('Connect to AI Operations Manager',
             '<section class="connect"><nav class="breadcrumb" aria-label="Connection location"><a href="/">Library</a> / Connect MCP</nav>'
             '<div class="kicker">Model Context Protocol</div><h1>Connect your MCP client</h1>'
@@ -887,15 +889,21 @@ def create_app(store, *, public=None, ready_snapshot=None):
             'Do not send client records, personal data or secrets.</p>'
             '<details><summary>Explicit MCP endpoint</summary><pre>' + escape(origin) + '/mcp</pre></details>'
             '<nav class="aux-links" aria-label="Client instructions">' + guide_link +
-            '<a href="#codex">Connect from Codex</a>' + ('<a href="#claude">Connect from claude.ai</a>' if public else '') + '</nav>'
+            '<a href="#codex">Connect from Codex</a>' + ('<a href="#claude">Connect from claude.ai</a>' if public else '') +
+            '<a href="#first-question">Try a working question</a></nav>'
             '<h2 id="codex">Connect from Codex</h2>'
             '<p>Paste this prompt into the Codex chat where you want to use the library.</p>'
             '<pre>' + escape(codex_prompt) + '</pre>' + claude_guide +
-            '<h2>Use the library</h2>'
+            '<h2 id="first-question">Try a working question</h2>'
+            '<p>Once connected, paste this question into your assistant. No skill installation is required.</p>'
+            '<pre id="question-text" tabindex="-1">Use AI Operations Manager. Our report shows the average completion time '
+            'for closed requests. A customer wants to know when their open request will be ready. '
+            'What can I tell them now, and what should I check first?</pre>'
+            '<div class="actions"><button class="button secondary" id="copy-question" type="button" hidden>Copy question</button>' +
+            example_link + '</div><div id="question-copy-status" class="copy-status" role="status"></div>'
             '<p>Test the connection by asking your client to call <code>get_corpus_status</code> '
             'and <code>list_publications</code>, then read a complete method. '
             'Use each method with the evidence and applicability conditions stated in its text.</p>'
-            '<p>No skill installation is required. Ask your assistant: Use AI Operations Manager, read its usage guide, then help with my task.</p>'
             '<p>For first use call <code>get_corpus_status</code> with <code>include_guide: true</code>. '
             'Read <code>OM.G05</code> in <code>data.startup</code> and follow any <code>next_request</code> '
             'until the guide is complete. It uses the same snapshot as status. If a local subset lacks it, report that limit. '

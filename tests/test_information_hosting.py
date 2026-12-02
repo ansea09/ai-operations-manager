@@ -151,6 +151,13 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(200, connect.status_code)
             self.assertIn('Connect your MCP client', connect.text)
             self.assertIn(self.settings.origin + '/mcp', connect.text)
+            self.assertIn('average completion time for closed requests', connect.text)
+            self.assertIn('when their open request will be ready', connect.text)
+            self.assertIn('what should I check first?', connect.text)
+            connection = self.html(connect)
+            self.assertEqual('#first-question', connection.href_for('Try a working question'))
+            self.assertEqual(introduction.href_for('Read the worked example'),
+                             connection.href_for('See the worked example'))
 
             case = await web.get(introduction.href_for('Read the worked example'))
             self.assertEqual('/unit/OM.C02', case.url.path)
@@ -176,6 +183,10 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(200, catalogue.status_code)
             self.assertEqual(subset, catalogue.headers['X-AOM-Snapshot'])
             self.assertEqual('/connect', introduction.href_for('Connect your AI assistant'))
+            connect = await web.get('/connect')
+            self.assertEqual(200, connect.status_code)
+            self.assertIn('what should I check first?', connect.text)
+            self.assertNotIn('See the worked example', connect.text)
         for page in (home, introduction):
             self.assertFalse(any(urlsplit(url).path.startswith('/unit/OM.') for url in page.links))
         for label in ('Investigate an observed problem', 'Assess a proposed change', 'Read the worked example'):
