@@ -2,7 +2,7 @@
 id: OM.P03
 kind: pattern
 title: Discriminate the Operating Constraint
-version: 0.1.7
+version: 0.2.0
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -26,6 +26,9 @@ source_refs:
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/FPF-Spec.md?plain=1#L71242-L72027
     description: FPF C.28, causal question and support distinctions, sections 0.3–0.4, 4.1–4.4 and 4.9; source commit 423f9d3fef92bafec7b092b910e8ce056a0f607d.
 relations:
+  - type: uses_model
+    target: OM.M02
+    note: Comparing ready work with qualified windows and receipt separates a capacity shortfall from input or posting delays.
   - type: requires_result
     target: OM.P15
     note: Recover only the missing route, readiness, resource or event basis.
@@ -50,6 +53,8 @@ relations:
 
 <a id="OM.P03:use"></a>
 ## Use this when
+
+Comparing ready work with qualified windows and receipt separates a capacity shortfall from input or posting delays. [Read the causal model](../models/OM.M02-readiness-variability-and-queueing.md).
 
 An operating result is missing, late or smaller than required, and someone must decide what to change. The recipient may be a service owner deciding which arrangement to fund, a queue owner deciding what to prepare, or a practitioner choosing the next inspection. Return an explanation whose scope matches that decision and, when requested, a supported response with its resource and authority conditions.
 

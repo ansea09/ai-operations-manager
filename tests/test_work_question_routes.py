@@ -64,6 +64,28 @@ class WorkingQuestionTests(unittest.TestCase):
                 self.assertFalse(work_question_match(query))
                 self.assertEqual([], self.routes(query))
 
+    def test_problem_routes_preserve_competing_explanations_and_the_forecast_question(self):
+        cases = [
+            ("Customers are waiting longer even though everyone is busy", "problem-late-orders", ["OM.M02", "OM.P03"]),
+            ("All our people are fully booked and customer deliveries are late", "problem-late-orders", ["OM.M02", "OM.P03"]),
+            ("Can taking an urgent order displace earlier commitments?", "problem-expedite-displacement", ["OM.M06", "OM.P07"]),
+            ("We close more tickets but customers still call back", "problem-repeat-contact", ["OM.M05", "OM.P02", "OM.P16"]),
+            ("A customer called back after support marked the case resolved", "problem-repeat-contact", ["OM.M05", "OM.P02", "OM.P16"]),
+        ]
+        for query, slug, expected in cases:
+            with self.subTest(query=query):
+                route = next(r for r in self.routes(query) if r["section"] == "OM.G04:" + slug)
+                self.assertEqual(expected, [choice["unit"] for choice in route["choices"]])
+                self.assertTrue(all(choice["when"] and choice["work_product"] for choice in route["choices"]))
+        mixed = self.routes("We keep expediting orders and the promised dates keep slipping")
+        self.assertEqual(["OM.G04:problem-expedite-displacement", "OM.G04:delivery-promise"],
+                         [route["section"] for route in mixed])
+        for query in ("busy", "ticket closed", "urgent order", "callback function for a closed ticket"):
+            with self.subTest(query=query):
+                self.assertFalse(any("problem-" in r["section"] for r in self.routes(query)))
+        filtered = self.routes("Customers still call back after we close tickets", kind="pattern")
+        self.assertEqual(["OM.P02", "OM.P16"], [c["unit"] for c in filtered[0]["choices"]])
+
     def test_missing_units_sections_and_active_filters_bound_the_options(self):
         query = "untracked work"
         self.assertEqual([], work_question_routes(query, set(), SNAPSHOT, units=self.units))

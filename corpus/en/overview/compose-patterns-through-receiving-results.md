@@ -2,7 +2,7 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.8.0
+version: 0.9.0
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -22,8 +22,12 @@ intended_use: Select a useful continuation from an obtained result and changed c
 applicability:
   - Several methods are relevant but their actual input and result dependencies are unclear.
   - A new observation or result changes the appropriate continuation.
+  - A reader describes a delivery delay, displaced commitment or repeat contact and needs to distinguish possible explanations.
   - A reader needs English software search entry points for a work request, build failure or QA handoff.
 source_refs:
+  - id: FPF-OPERATING-DIAGNOSIS-9d38fbf
+  - id: DECISION-QUALITY-FRAME
+  - id: HERNAN-ROBINS-WHAT-IF
   - id: TAMEFLOW-PATTERNS-2016-02-18
     description: Patterns and Pattern Languages, especially resulting context, related patterns and confidence assessment; the available unfinished 45-page installment was read in full.
   - id: AOM-SEVEN-BOOKS-2026-11-26
@@ -47,6 +51,12 @@ Use this guide to connect methods when their results serve one operating questio
 “We only hear about a late order when the customer calls.” Start with one episode. Who needed to act, by when, and what happened to that person or their work? Use the observations already available. A useful first product might be a timeline showing the promise, the first visible warning, who received it and the last moment a response could have helped. Put the known events directly into that timeline, including who reported them. Mark a missing event as unknown and name the record or observation that would locate it.
 
 If a warning reached the team while someone could still act, trace the decision or handoff. If the first warning came after that opportunity, check where an earlier signal could have been obtained. Keep possible explanations open until an observation can distinguish them. For a future risk, use a bounded scenario and identify what would make it observable.
+
+For a recurring operating problem, choose the question that matches the receiving decision. Each card gives competing explanations and the fact that changes the next action.
+
+- [Why are orders late when everyone is busy?](#OM.G04:problem-late-orders)
+- [Why does every urgent job seem to create another one?](#OM.G04:problem-expedite-displacement)
+- [Why do customers call back after we close their tickets?](#OM.G04:problem-repeat-contact)
 
 Open [Ground the requested work](#OM.G04:diagnostic-ground-request) when the effect, recipient or criterion still changes the decision. Open [Prepare the next useful step](#OM.G04:diagnostic-prepare-next-step) when the purpose is clear and the choice concerns how to investigate or act. An existing procedure or sufficient answer can settle the question directly.
 
@@ -88,6 +98,43 @@ Begin with the result the user needs and the consequential fact that remains ope
 For evidence, workload or result terms used in several rows, consult the corresponding G07 entry and return to the selected full method. Topics are navigation facets, so a unit can belong to more than one. They do not define a compulsory order, a diagnosis or permission to act.
 
 For one delayed handoff, follow the existing transfer and recover its next operation. If the recipient instead needs a common rule for the next hundred handoffs across independently managed queues, the work product changes. A cross-system mapping needs a permitted use and exceptions. A proposed change to the handoff procedure needs conditions under which the teams would keep it. Choose the applicable [source and method for the new decision](using-ai-operations-manager.md#OM.G05:when-to-use-fpf-tools).
+
+<a id="OM.G04:problem-late-orders"></a>
+### Why are orders late when everyone is busy?
+
+Which promised result was late for the recipient? Compare the order’s ready time, the qualified work window, actual processing, receipt and posting.
+
+If eligible work waited through occupied windows, compare release, repeat demand and actual qualified capacity. If the required input came after a free window, find what controls readiness. If receipt was timely and only posting was late, the reporting record is the immediate correction. Retain the original customer clock when comparing changes. A due order can need protection before anyone has established a recurring cause.
+
+- Several conditions could have produced the same wait. Read [OM.M02](../models/OM.M02-readiness-variability-and-queueing.md). A timeline showing readiness, usable windows and receipt, with the observation that would separate the remaining explanations.
+- A particular result missed a window and the planner needs a supported response. Read [OM.P03](../patterns/OM.P03-discriminate-the-operating-constraint.md). A bounded finding about the lost result, feasible responses or the smallest check that changes the decision.
+
+For a parcel, trace the collection promise across sites in [G11](marketplace-fulfillment.md#OM.G11:exceptions). For a restored asset, include qualification after repair in [G12](maintenance-field-service-operations.md#OM.G12:restoration-flow).
+
+<a id="OM.G04:problem-expedite-displacement"></a>
+### Why does every urgent job seem to create another one?
+
+Which promised job lost a qualified slot when urgent work moved forward, and could it still recover in time under the existing agreement?
+
+Compare the sequence before the request with the feasible sequence after it. A reserve that can actually do the job may preserve both promises. A shared breakdown may have made both orders late already. Keep separately the documented slot change, the forecast it supports and any new promise that an authorized person actually made. If a protective response is already due, use its applicable rule and record what still needs recovery.
+
+- The open question is whether a priority change caused another order to lose its place. Read [OM.M06](../models/OM.M06-expedites-displacement-and-commitment-churn.md). A before-and-after sequence identifying the affected order, its recovery window and the evidence for any later escalation.
+- Someone must decide whether and how to admit this urgent work. Read [OM.P07](../patterns/OM.P07-admit-an-expedite-and-account-for-displacement.md). An urgency decision under the applicable rule, with qualified provision, displacement, recovery and any promise that needs attention.
+
+If the remaining decision is what date to tell a recipient, continue to [the delivery promise](#OM.G04:delivery-promise).
+
+<a id="OM.G04:problem-repeat-contact"></a>
+### Why do customers call back after we close their tickets?
+
+Link the original request, agreed service, closure event and later contact. Did the recipient still need the original result, expect a planned follow-up, or raise a new issue?
+
+Keep one customer need separate from each contact or ticket. If an unresolved need triggered a new call, record the original obligation, the recovery available to that customer and where to inspect the first attempt. A scheduled follow-up can fulfil the agreed service. A genuinely different request has its own result. Compare paired events before inferring that staff closed cases prematurely or that more closures improved service. When the count alone changed, check the recording rule, eligible population and open cases.
+
+- Closure counts and the recipient’s actual result appear to disagree. Read [OM.M05](../models/OM.M05-records-acceptance-and-metric-distortion.md). A reconciliation of what closed, what the recipient received and whether the counting rule changed.
+- The records leave the meaning or coverage of an event uncertain. Read [OM.P02](../patterns/OM.P02-qualify-the-evidence.md). A qualified statement of what the records establish and a named source for the missing fact.
+- The question is what happened when the recipient tried to use the result. Read [OM.P16](../patterns/OM.P16-trace-a-work-product-into-actual-use.md). An account of the receiving episode showing the outcome, remaining need and a justified continuation.
+
+[G12’s repeat-visit example](maintenance-field-service-operations.md#OM.G12:repeat-work) makes the same distinction for field service.
 
 <a id="OM.G04:delivery-promise"></a>
 ### Can we still commit to the delivery date?

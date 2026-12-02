@@ -2,7 +2,7 @@
 id: OM.P07
 kind: pattern
 title: Admit an Expedite and Account for Displacement
-version: 0.1.7
+version: 0.2.0
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -27,6 +27,9 @@ source_refs:
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4413-L4639
     description: Same edition; OPS.13 sections 4.4–4.5, supported response and review timing.
 relations:
+  - type: uses_model
+    target: OM.M06
+    note: Tracing the prior slot and feasible recovery shows whether the urgent request displaced an existing commitment.
   - type: requires_result
     target: OM.P05
     note: Check the common resource and affected operations when expedited work changes the sequence.
@@ -51,6 +54,8 @@ relations:
 
 <a id="OM.P07:use"></a>
 ## Use this when
+
+Tracing the prior slot and feasible recovery shows whether the urgent request displaced an existing commitment. [Read the causal model](../models/OM.M06-expedites-displacement-and-commitment-churn.md).
 
 An incident lead, queue owner or service owner must decide whether an urgent request should take precedence, what can actually start and what existing work will lose its window. Return an immediate authorized response or a bounded admission recommendation, with displacement, recovery and commitment consequences.
 

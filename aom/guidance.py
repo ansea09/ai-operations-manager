@@ -6,16 +6,15 @@ ENTRY_FALLBACK = (
 )
 
 BOOTSTRAP = (
-    ENTRY_FALLBACK + ' No installed skill is required. Read the full profile: Software Operations (OM.G09) '
-    'for software delivery or IT service; Manufacturing Operations (OM.G10), production and line-side supply; '
-    'Marketplace Fulfillment and Pickup Networks (OM.G11), shipments, distribution, pickup and returns; '
-    'Maintenance & Field Service Operations (OM.G12), physical-asset maintenance and restoration. '
-    'Choose by result, not industry. For other domains, or if the profile is unavailable, use route="OM.G04". '
-    'See data.situation_entries for observations or proposed changes. If this subset lacks the guide, report it and use the catalogue. '
-    'Use read_materials for full units; finish all portions at one snapshot and check applicability. '
-    'Send only public terms; keep enterprise records in the client. For inquiry or handoff, start the case note: '
+    ENTRY_FALLBACK + ' No skill required. Read the full profile for the receiving result: '
+    'Software Operations (OM.G09) for software delivery or IT service; Manufacturing Operations (OM.G10); Marketplace Fulfillment and Pickup '
+    'Networks (OM.G11); Maintenance & Field Service Operations (OM.G12). For other domains or if the profile is unavailable, '
+    'use route="OM.G04". Its problem entries cover late orders, displaced promises and repeat contact. '
+    'See data.situation_entries for observations or proposed changes. If this subset lacks the guide, report it and '
+    'use the catalogue. Use read_materials for full units at one snapshot. Check applicability. '
+    'Use only public search terms. For an inquiry or handoff, start the case note: '
     'return it populated with known case facts, open facts and how to check them. '
-    'The library supplies methods, not case evidence or authority.'
+    'The library provides methods; authority and evidence come from the case.'
 )
 
 PARTIAL_STARTUP = (
