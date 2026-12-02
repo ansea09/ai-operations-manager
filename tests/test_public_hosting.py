@@ -171,6 +171,12 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                         self.assertIn(primary + '/healthz', claude_prompt)
                         self.assertIn(alias + '/healthz', claude_prompt)
                         self.assertNotIn('evil.example', connection.text)
+                        material = await http.get('/unit/OM.C02', headers={'X-Forwarded-Host': 'evil.example'})
+                        self.assertEqual(200, material.status_code)
+                        self.assertIn('href="' + primary + '/unit/OM.C02"', material.text)
+                        self.assertIn('href="' + primary + '/unit/OM.C02?publication=AOM.Library&amp;snapshot=' +
+                                      self.public + '"', material.text)
+                        self.assertNotIn('evil.example', material.text)
                         self.assertEqual({'ready': True}, (await http.get('/healthz')).json())
                         self.assertEqual(self.public, (await http.get('/status')).json()['snapshot'])
                         async with streamable_http_client(origin+'/mcp', http_client=http) as (read, write, _):
@@ -358,11 +364,16 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             record_disposition(self.store, self.public, 'withdrawn_from_discovery',
                                reason='Withdraw discovery', decision_ref='test', expected_revision=0)
             self.assertEqual(503, (await web.get('/search', params={'q': 'queue'})).status_code)
-            self.assertEqual(200, (await web.get('/unit/OM.G05', params=args)).status_code)
+            self.assertEqual(503, (await web.get('/unit/OM.G05')).status_code)
+            pinned = await web.get('/unit/OM.G05', params=args)
+            self.assertEqual(200, pinned.status_code)
+            self.assertIn('Cite this edition', pinned.text)
+            self.assertNotIn('Share current material', pinned.text)
             self.assertEqual(200, (await web.get('/healthz')).status_code)
             record_disposition(self.store, self.public, 'unavailable',
                                reason='Withdraw all reads', decision_ref='test', expected_revision=1)
             self.assertEqual(503, (await web.get('/unit/OM.G05', params=args)).status_code)
+            self.assertEqual(503, (await web.get('/unit/OM.G05')).status_code)
             self.assertEqual(503, (await web.get('/healthz')).status_code)
 
     async def test_stale_unit_links_respect_publication_disposition_and_scope(self):
@@ -568,7 +579,8 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('unavailable', result['error']['code']); self.assertEqual('unavailable', result['snapshot'])
             self.assertNotIn('FIX.', json.dumps(result))
             async with self.web() as web:
-                for path in ('/', '/introduction', '/search?q=queue', '/status', '/healthz', '/connect'):
+                for path in ('/', '/introduction', '/search?q=queue', '/unit/OM.C02',
+                             '/unit/FIX.P01?publication=FIX.LIBRARY', '/status', '/healthz', '/connect'):
                     with self.subTest(path=path):
                         response = await web.get(path); self.assertEqual(503, response.status_code)
                         self.assertNotIn(self.internal, response.text)

@@ -35,26 +35,44 @@ class ReaderHTML(HTMLParser):
         self.tags = []
         self.labels = []
         self.in_link = False
+        self.action = None
+        self.in_summary = False
+        self.actions = {}
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         self.tags.append(tag)
+        if tag == 'details' and attrs.get('id') in ('share-material', 'cite-edition'):
+            self.action = {'label': '', 'links': [], 'text': ''}
+            self.actions[attrs['id']] = self.action
+        if tag == 'summary':
+            self.in_summary = True
         if tag == 'a' and 'href' in attrs:
             self.links.append(attrs['href'])
             self.labels.append('')
             self.in_link = True
+            if self.action is not None:
+                self.action['links'].append(attrs['href'])
         if tag == 'article' and 'data-unit' in attrs:
             self.card_ids.append(attrs['data-unit'])
         if tag == 'pre' and attrs.get('id') == 'canonical-text':
             self.in_canonical = True
 
     def handle_endtag(self, tag):
+        if tag == 'details':
+            self.action = None
+        if tag == 'summary':
+            self.in_summary = False
         if tag == 'pre':
             self.in_canonical = False
         if tag == 'a':
             self.in_link = False
 
     def handle_data(self, data):
+        if self.action is not None:
+            self.action['text'] += data
+            if self.in_summary:
+                self.action['label'] += data
         if self.in_canonical:
             self.canonical.append(data)
         if self.in_link:
@@ -93,6 +111,18 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
 
     def source(self, uid):
         return (ROOT / self.units[uid]['path']).read_text()
+
+    def share_and_cite(self, page, origin=None):
+        links = []
+        for key, label in [('share-material', 'Share current material'), ('cite-edition', 'Cite this edition')]:
+            action = page.actions[key]
+            self.assertEqual(label, action['label'])
+            link, = action['links']
+            self.assertEqual(link, page.href_for(link))
+            address = urlsplit(link)
+            self.assertEqual(origin or self.settings.origin, f'{address.scheme}://{address.netloc}')
+            links.append(link)
+        return links
 
     async def test_home_offers_all_entry_guides_and_real_topic_facets(self):
         async with self.web() as web:
@@ -313,6 +343,70 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertNotEqual(selected_text, self.source('OM.P13'))
             self.assertTrue(any(urlsplit(url).path == '/unit/OM.P13' for url in selected.links))
 
+    async def test_short_case_address_and_citation_open_the_same_current_text(self):
+        path = '/unit/OM.C02'
+        async with self.web() as web:
+            page = self.html(await web.get(path))
+            share, cite = map(urlsplit, self.share_and_cite(page))
+            self.assertEqual((path, ''), (share.path, share.query))
+            self.assertEqual(path, cite.path)
+            self.assertEqual({'publication': ['AOM.Library'], 'snapshot': [self.snapshot]}, parse_qs(cite.query))
+            self.assertIn(self.units['OM.C02']['metadata']['unit_version'], page.actions['cite-edition']['text'])
+            self.assertEqual(self.source('OM.C02'), ''.join(page.canonical))
+            for link in (share, cite):
+                read = self.html(await web.get(link.geturl()))
+                self.assertEqual(page.canonical, read.canonical)
+            self.assertEqual(404, (await web.get('/unit/OM.UNKNOWN')).status_code)
+            self.assertEqual(400, (await web.get(path, params=self.params(snapshot=''))).status_code)
+            for key, value in self.params(through='OM.C02').items():
+                with self.subTest(duplicated=key):
+                    params = list(self.params(through='OM.C02').items()) + [(key, value)]
+                    invalid = await web.get(path, params=params)
+                    self.assertEqual(400, invalid.status_code)
+                    self.assertNotIn('canonical-text', invalid.text)
+
+    async def test_saved_share_follows_an_edition_change_while_citation_keeps_its_snapshot(self):
+        fixtures = ROOT / 'examples/i1'
+        old, new = [build(fixtures / name, Path('selection.json'), self.store)['snapshot'] for name in ('s1', 's2')]
+        activate(self.store, old, self.snapshot)
+        path = '/unit/FIX.P01'
+        app = create_app(self.store)
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://localhost') as web:
+            before = await web.get(path, params={'publication': 'FIX.LIBRARY', 'snapshot': old})
+            self.assertEqual(200, before.status_code)
+            page = ReaderHTML()
+            page.feed(before.text)
+            share, cite = self.share_and_cite(page, 'http://localhost')
+            self.assertEqual({'publication': ['FIX.LIBRARY']}, parse_qs(urlsplit(share).query))
+            self.assertEqual((fixtures / 's1/corpus/en/FIX.P01.md').read_text(), ''.join(page.canonical))
+            original = app.state.library.call
+            resolved = []
+
+            def switch_after_lookup(request):
+                result = original(request)
+                if request['tool'] == 'list_publications':
+                    resolved.append(result['snapshot'])
+                    if len(resolved) == 1:
+                        activate(self.store, new, old)
+                return result
+
+            with patch.object(app.state.library, 'call', side_effect=switch_after_lookup):
+                current = await web.get(share)
+            self.assertEqual([old, new], resolved)
+            self.assertEqual(200, current.status_code)
+            self.assertEqual(new, current.headers['X-AOM-Snapshot'])
+            updated = ReaderHTML()
+            updated.feed(current.text)
+            self.assertEqual((fixtures / 's2/corpus/en/FIX.P01.md').read_text(), ''.join(updated.canonical))
+            stale = await web.get(cite)
+            self.assertEqual(409, stale.status_code)
+            self.assertIn(old, stale.text)
+            mismatch = ReaderHTML()
+            mismatch.feed(stale.text)
+            self.assertFalse(mismatch.canonical)
+            current_link = mismatch.href_for('Open the current edition of FIX.P01')
+            self.assertEqual(new, (await web.get(current_link)).headers['X-AOM-Snapshot'])
+
     async def test_subsection_range_preserves_named_selection_and_current_edition(self):
         keys = re.findall(r'<a id="(OM.P13:[A-Za-z0-9._-]+)"></a>', self.source('OM.P13'))
         self.assertGreaterEqual(len(keys), 2)
@@ -321,7 +415,15 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             page = self.html(response)
             self.assertIn('through <code>' + keys[1], response.text)
             self.assertIn(''.join(page.canonical), self.source('OM.P13'))
-            for url in page.links:
+            share, cite = self.share_and_cite(page)
+            self.assertEqual('/unit/' + keys[0], urlsplit(share).path)
+            self.assertEqual({'through': [keys[1]]}, parse_qs(urlsplit(share).query))
+            self.assertEqual('/unit/' + keys[0], urlsplit(cite).path)
+            self.assertEqual({'through': [keys[1]], 'publication': ['AOM.Library'], 'snapshot': [self.snapshot]},
+                             parse_qs(urlsplit(cite).query))
+            for link in (share, cite):
+                self.assertEqual(page.canonical, self.html(await web.get(link)).canonical)
+            for url in (url for url in page.links if url != share):
                 if urlsplit(url).path.startswith(('/unit/', '/publication/')):
                     self.assertEqual([self.snapshot], parse_qs(urlsplit(url).query)['snapshot'])
 

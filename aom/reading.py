@@ -16,11 +16,17 @@ from .diagnostic import FIELDS as ROUTE_FIELDS
 from .navigation import parse_sections, prose_start
 
 
-def unit_url(uid, publication, snapshot, through=None):
-    args = {'publication': publication, 'snapshot': snapshot}
+def unit_url(uid, publication, snapshot=None, through=None):
+    """A pinned citation includes the publication; a current AOM link needs only the ID."""
+    args = {}
+    if snapshot is not None or publication != 'AOM.Library':
+        args['publication'] = publication
+    if snapshot is not None:
+        args['snapshot'] = snapshot
     if through is not None:
         args['through'] = through
-    return '/unit/' + quote(uid, safe=':._-') + '?' + urlencode(args)
+    path = '/unit/' + quote(uid, safe=':._-')
+    return path + '?' + urlencode(args) if args else path
 
 
 def external_url(value):
