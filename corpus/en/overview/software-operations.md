@@ -2,7 +2,7 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.5.1
+version: 0.6.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -13,11 +13,13 @@ distribution: public
 topics:
   - software-operations
   - library-use
-intended_use: Help IT project, delivery and operations managers choose the next decision about a software change, its release or the service that must keep running.
+intended_use: Help people delivering software, managing products or enabling product teams choose a method for a commitment, an investment, a change in practice or continuing service.
 applicability:
   - A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.
   - The case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.
 source_refs:
+  - id: software-decision-subprofiles
+    description: Authored commercial and decision comparisons for customer promises, product investment and enablement.
   - id: SOURCE-SOFTWARE-OPERATIONS-PROFILE
     description: Anna Lubenchenko's Software Operations profile informed the treatment of initiative scope, cross-tool evidence and acceptance of software results.
   - id: AOM-WORK-ITEM-BOUNDARIES-2026-12-01
@@ -27,6 +29,12 @@ source_refs:
   - id: TENDON-STANDING-ON-BITS-2022
     description: Steve Tendon, Standing on Bits, first edition. Pages 17 and 34–38 describe the two release signals, pp. 25–31 and 44–48 distinguish three views of the constraint, and pp. 49–50 and 54–56 connect project and portfolio decisions to software work.
 relations:
+  - type: explains
+    target: OM.G13
+    note: Routes an existing or proposed delivery commitment to its scope, date, acceptance and authorized decision.
+  - type: explains
+    target: OM.G14
+    note: Routes a product investment or a change to product-team practice to its recipient, evidence and continuation decision.
   - type: explains
     target: OM.G02
     note: Selects a grouping or separately coordinated scope and checks the consequences of a changed boundary.
@@ -53,6 +61,28 @@ relations:
 # Software Operations
 
 Use this profile first for operating decisions faced by Project Managers, Delivery Managers and Operations Managers in IT. Use it also when the work itself establishes the context, for example when a team asks whether it can ship a change while protecting on-call coverage. Start with the decision due now, the person who will use it and the software or service result that person needs. If you already know the question, [choose a method for the decision due now](#OM.G09:choose-the-method). A job title alone may leave the domain unclear. If the actual case concerns another domain, use the [general operating questions in G04](compose-patterns-through-receiving-results.md).
+
+<a id="OM.G09:software-subprofiles"></a>
+## Which decision does the recipient need?
+
+- [Project Organizations — Project & Program Delivery (G13)](software-project-organizations.md). Use this when someone needs to make, deliver or renegotiate a named commitment. Give the delivery lead the acceptance conditions, feasible plan or change that requires a decision.
+- [Product Organizations — Product Management & Product Operations (G14)](software-product-organizations.md). Use this to decide whether to invest in a product for a group of users or change how product teams work. For an academy, internal AI tool or playbook, follow the Product Operations & Enablement section to the work a PM and its recipient can actually do.
+- An incident, failed handoff or release check can go straight to the [common operating methods](#OM.G09:choose-the-method). In a portfolio decision use [P19](../patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md) to reconcile simultaneous claims on the same people and windows.
+
+Select by the facts of the work. The name of the department can change while the decision stays the same. If a customer delivery and a wider product investment are both being considered, read both subprofiles. Return the customer's delivery or change decision to its owner and the separate investment question to the product decision holder. Count shared work and receipts once.
+
+<a id="OM.G09:commercial-basis"></a>
+## What, if anything, does this integration entitle the customer or supplier to receive?
+
+**Constructed comparison.** A customer wants its payroll export integrated. The same engineering change appears in all three cases. Establish who uses it, who can accept it, which terms apply, who would pay, and what event would make a payment due.
+
+| What the available terms establish | What to do with that evidence |
+| --- | --- |
+| The current subscription already includes the integration by an agreed date. | Give delivery the scope, date, receiving test and ongoing support owed under the existing terms. Include the delivery in the operating plan. Attribute a separate fee only if an additional charge has a basis. |
+| The customer signed an add-on order with separate acceptance and payment terms. | Identify the order, the acceptance evidence and the actual invoicing and payment dates. Model the incremental receipts, changed costs and capacity over the same period. An invoice issued and cash collected are different events. |
+| The customer says the integration would influence renewal. | Give the product decision holder the renewal hypothesis, evidence from the person making that choice and a bounded way to test it. Keep the possible receipt conditional. A sales estimate alone establishes neither a delivery promise nor a renewal. |
+
+If the agreement is unavailable, preserve the reported request and ask for the clause, order or confirmation from the person authorized to bind the parties. Delivery to one customer does not settle whether to offer the integration to a segment. Compare adoption, future support and funding across cohorts before widening it. [Decision and economic sources](../../bibliography.md#OM.G08:software-decision-subprofiles)
 
 <a id="OM.G09:identify-the-result"></a>
 ## Identify the software result and who can accept it

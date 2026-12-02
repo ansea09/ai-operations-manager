@@ -25,7 +25,7 @@ DESCRIPTIONS = {
     'get_corpus_status': (SCENARIO_ENTRY + ' Identify the edition, source revisions and coverage. Set include_guide=true '
                           'to receive OM.G05 at that snapshot; finish any startup.next_request. Omit the argument for status only.'),
     'list_publications': 'List publications available for discovery in this edition.',
-    'get_table_of_contents': 'Discover compact cards, publication-wide subject and type counts and separate domain profiles. Publication contents may offer data.situation_entries for a reader to choose an observation or proposed change and open its pinned section. Supply unit for full metadata. route="OM.G04" returns diagnostic questions; a returned route ID gives conditions and optional reading requests. routes batches 1–8 unique anchored route IDs with individual outcomes, bounded to 128 KiB; split an oversized request. unit, route and routes are mutually exclusive. Keep expected_snapshot. Omitted details are not absent sources or relations; route conditions are not case findings.',
+    'get_table_of_contents': 'Discover compact cards, publication-wide subject and type counts and separate domain profiles. A profile may list subprofiles with pinned reading requests. Publication contents may offer data.situation_entries for a reader to choose an observation or proposed change and open its pinned section. Supply unit for full metadata. route="OM.G04" returns diagnostic questions; a returned route ID gives conditions and optional reading requests. routes batches 1–8 unique anchored route IDs with individual outcomes, bounded to 128 KiB; split an oversized request. unit, route and routes are mutually exclusive. Keep expected_snapshot. Omitted details are not absent sources or relations; route conditions are not case findings.',
     'search': 'Use query (not q) for English literal AND search. data.total_matches counts hits for these words and filters. Use method_fit.when and method_fit.work_product to check the case and recipient’s need. Follow a continuation only if its condition holds. Inspect first-page data.question_routes for distinguishing checks, conditional methods and work products, even beside literal hits. When offered, data.situation_entries or error.situation_entries lets the reader choose how to start from their situation. Follow the chosen read_section request. data.browse_questions or error.browse_questions offers a manual directory when available. Limits are 512 characters and 32 terms for execution, 4096 for intake. Execution-limit errors include error.details and error.recovery. Inspect data.filter_context for a legacy domain profile filter and recovery after no matches. Suggestions never rewrite or run the query. Compact is the default; use detail_level="full" for metadata. Read selected complete methods before use.',
     'read_pattern': 'Read a pattern by pattern_id at expected_snapshot. For a known case, model, guide or tradeoff, follow the read_section call in error.next_request. Use detail_level="compact" for canonical text with compact metadata and a metadata_request; default full preserves detailed metadata. Omit limit and offset for the full body; otherwise assemble portions using next_offset. Use read_materials for several selected complete units.',
     'read_section': 'Read publication and section at expected_snapshot; optional through selects an inclusive range within one unit. Use detail_level="compact" for canonical text with compact metadata; default full preserves detailed metadata. Omit limit and offset for all selected text; otherwise assemble portions using next_offset. A complete section is not a complete unit. Use read_materials for selected complete units.',
@@ -307,8 +307,9 @@ def create_app(store, *, public=None, ready_snapshot=None):
                 label = profile['title'] + ' profile'
                 if profile['id'] == 'software-operations':
                     label = 'I work in IT: ' + label
-                links.append(anchor(unit_url(args['section'], args['publication'], snapshot), label))
-        return '<nav aria-label="Operating profiles">' + ' · '.join(links) + '</nav>' if links else ''
+                entry = anchor(unit_url(args['section'], args['publication'], snapshot), label)
+                links.append('<li>' + entry + search_suggestions(profile.get('subprofiles', ()), snapshot) + '</li>')
+        return '<nav aria-label="Operating profiles"><ul>' + ''.join(links) + '</ul></nav>' if links else ''
 
     def filter_form(facets, snapshot, *, query='', kind='', topic='', detail_level='compact', limit=20):
         def options(rows, selected, label):
@@ -583,7 +584,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
         content = ('<div class="hero"><div class="hero-copy"><div class="kicker">' + escape(publication) + '</div>'
                    '<h1>Operations methods <em>library</em></h1>'
                    '<p class="lead">Unsure where to start? Describe the problem in your own words. '
-                   'Pick one occasion when work went differently than someone needed. '
+                   'Pick one occasion. What happened, and what did it change for the person who needed the result? '
                    'You can also start with a change someone has proposed.</p>'
                    + situation_navigation(catalogue['data'], snapshot) + '</div>'
                    + (BOOK if 'OM.G04' in cards else '') + '</div>' + filter_form(facets, snapshot) +
@@ -605,7 +606,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
         for profile in catalogue['data']['profiles']:
             uid = profile['request']['arguments']['section']
             heading = profile['title']
-            description = {'software-operations': 'I work in IT. For Project Managers, Delivery Managers and Operations Managers in IT.',
+            description = {'software-operations': 'I work in IT. For Project Managers, Delivery Managers, Operations Managers in IT and product operations teams.',
                            'manufacturing-operations': 'Production and line-side supply.',
                            'marketplace-fulfillment': 'Seller handover through customer collection.',
                            'maintenance-field-service': 'Physical-asset maintenance, feasible visits and verified restoration.'
@@ -613,7 +614,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
             content += ('<article id="' + escape(profile['id'], quote=True) + '"><span class="id">' + escape(uid) +
                         '</span><h3><a aria-label="' + escape(heading + ' profile', quote=True) + '" href="' +
                         escape(unit_url(uid, publication, snapshot), quote=True) + '">' + escape(heading) + '</a></h3><p>' +
-                        escape(description) + '</p></article>')
+                        escape(description) + '</p>' + search_suggestions(profile.get('subprofiles', ()), snapshot) + '</article>')
         if profile_ids:
             content += '</div></section>'
         content += ('<aside class="agent-strip"><h2>Use the library with your assistant</h2>'
@@ -1031,10 +1032,12 @@ def create_app(store, *, public=None, ready_snapshot=None):
             'until the guide is complete. It uses the same snapshot as status. If a local subset lacks it, report that limit. '
             'Reuse a complete guide reading while its edition and context remain available; a status-only call with no arguments remains supported. '
             'The server supplies instructions; whether the client loads and follows them must be checked in that client.</p>'
-            '<p>For Project, Delivery and Operations Managers in IT, ask the assistant to read the complete Software Operations '
+            '<p>For software delivery, IT service or decisions about a software product and how its teams work, ask the assistant to read the complete Software Operations '
             'profile (<code>OM.G09</code>) explicitly after the usage guide, using compact detail at the same snapshot. '
-            'Select a method for the current software change '
-            'or service decision. For production or line-side supply, read Manufacturing Operations (<code>OM.G10</code>). '
+            'For project commitments or acceptance, open the available Project Organizations subprofile. For product '
+            'investment or Product Operations, open Product Organizations. Use both when separate decisions are due; '
+            'a shared software service question can stay in the main profile. '
+            'For production or line-side supply, read Manufacturing Operations (<code>OM.G10</code>). '
             'For a marketplace or logistics provider handling seller shipments, distribution centers, pickup points '
             'and returns, read Marketplace Fulfillment and Pickup Networks (<code>OM.G11</code>). '
             'For maintaining or restoring a physical asset, read Maintenance &amp; Field Service Operations (<code>OM.G12</code>). '

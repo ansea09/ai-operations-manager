@@ -2,9 +2,9 @@
 id: OM.C01
 kind: case
 title: Release Recovery with Shared QA
-version: 0.1.4
+version: 0.1.5
 language: en
-updated: 2026-11-30
+updated: 2026-12-02
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -19,8 +19,8 @@ applicability:
   - Verification, unattended build work and acceptance share consequential dependencies and resource windows.
   - A schedule question can be answered under supplied deterministic assumptions without claiming a delivery probability.
 source_refs:
-  - id: AOM-OPS-GUIDES-2026-11-26
-    description: Authored constructed teaching case; private design provenance is maintained outside the serving corpus.
+  - id: AOM-OPERATING-GUIDES
+    description: Constructed teaching case. Its resource windows and acceptance rules are stated in the example.
 relations:
   - type: illustrates
     target: OM.P15

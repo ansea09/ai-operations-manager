@@ -104,6 +104,16 @@ def _read_section(section, snapshot):
         "publication": "AOM.Library", "section": section, "expected_snapshot": snapshot}}
 
 
+def software_subprofiles(units, snapshot):
+    """Offer only software decision guides readable in this publication and edition."""
+    choices = []
+    for uid in ('OM.G13', 'OM.G14'):
+        unit = units.get(uid)
+        if unit and unit['publication'] == 'AOM.Library' and unit['kind'] == 'guide':
+            choices.append({'label': unit['title'], 'request': _read_section(uid, snapshot)})
+    return choices
+
+
 def work_question_routes(query, available_sections, snapshot, *, units, kind=None, topic=None):
     """Offer grounded routes separately from literal retrieval, respecting active filters."""
     def matches_filters(unit):

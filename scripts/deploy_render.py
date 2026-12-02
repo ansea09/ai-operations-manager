@@ -223,7 +223,7 @@ def trusted_controller(requested):
             or command([*git, 'ls-files', '--error-unmatch', '--', 'scripts/release_client_gate.py']) != 'scripts/release_client_gate.py'
             or command([*git, 'status', '--porcelain=v1', '--untracked-files=all'])
             or command([*git, 'ls-files', '--others', '--ignored', '--exclude-standard', '--', 'scripts'])):
-        raise Refused('Restore the clean private controller checkout at the pinned revision.')
+        raise Refused('Restore the clean release controller checkout at the pinned revision.')
     return controller, pin['revision']
 
 
@@ -235,7 +235,7 @@ def trial_receipt(controller, phase, run_dir, identity, expected_plan=None, live
     # Preserve the controller's operator-facing diagnostics but keep its JSON out of provider logs.
     trial = subprocess.run(cmd, cwd=controller.parent, stdout=subprocess.PIPE, text=True)
     if trial.returncode:
-        raise Refused(f'The {phase} client gate is incomplete or failed. Inspect the private trial run.')
+        raise Refused(f'The {phase} client gate is incomplete or failed. Inspect the recorded trial run.')
     result = json.loads(trial.stdout, object_pairs_hook=_unique)
     expected = dict(identity, status={'admit': 'admitted', 'public': 'public_verified'}[phase])
     if live is not None:
@@ -281,12 +281,12 @@ def wait_live(state, wait):
 
 def release(args, snapshot, origin):
     if args.trial_run is None:
-        raise Refused('Supply --trial-run and install the trusted private controller for a release.')
+        raise Refused('Supply --trial-run and install the trusted release controller for a release.')
     run_dir = Path(args.trial_run).resolve(strict=True)
     controller, revision = trusted_controller(args.trial_controller)
     if (not run_dir.is_dir() or run_dir.is_relative_to(ROOT) or controller.is_relative_to(run_dir)
             or run_dir.is_relative_to(controller.parents[1])):
-        raise Refused('Keep the private trial directory separate from the release and controller checkouts.')
+        raise Refused('Keep the trial directory separate from the release and controller checkouts.')
     identity = {'commit': args.commit, 'snapshot': snapshot, 'service': args.service}
     state_file = run_dir / 'render-deployment.json'
     with service_lock(args.service) as pending:
@@ -377,7 +377,7 @@ def main(argv=None):
     action.add_argument('--deploy', action='store_true', help='Admit, submit once, wait for live and verify public trials')
     action.add_argument('--resume', action='store_true', help='Reconcile an existing submission and finish its public trials')
     parser.add_argument('--trial-run', type=Path, help='Private directory with the frozen plan and first answers')
-    parser.add_argument('--trial-controller', type=Path, help='Optional cross-check against the installed private trial controller')
+    parser.add_argument('--trial-controller', type=Path, help='Optional cross-check against the installed trial controller')
     parser.add_argument('--deploy-wait-seconds', type=int, default=900, help='Wait for the exact deploy to go live (1–3600)')
     try:
         print(json.dumps(run(parser.parse_args(argv))))

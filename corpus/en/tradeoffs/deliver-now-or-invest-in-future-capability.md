@@ -2,12 +2,12 @@
 id: OM.T01
 kind: tradeoff
 title: Deliver Now or Invest in Future Capability
-version: 0.3.5
+version: 0.3.6
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-11-30
+updated: 2026-12-02
 editorial_status: published
 distribution: public
 topics:
@@ -23,14 +23,12 @@ source_refs:
     description: Steve Tendon, The Book of TameFlow, edition 17 January 2022; chapter 14 pp. 226–230 and chapter 15 pp. 242–244, productive/protective/excess capacity and bounded preparation.
   - id: CIO-TAMEFLOW-2014
     description: The CIO's Guide to Breakthrough Project Portfolio Performance, supplied 2014 edition; chapter 2, new operating work consuming the same provision as future development.
-  - id: AOM-OPS-GUIDES-2026-11-26
-    description: Internal design input for whole-period economics and released-hours counterexamples.
+  - id: AOM-OPERATING-GUIDES
+    description: The examples compare whole-period economics and show when released hours can be used.
   - id: FPF-OPS14-423f9d3
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4642-L4862
   - id: FPF-OPS11.1-423f9d3
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180
-  - id: AOM-R1R4-2026-11-26
-    description: Internal design input; examples below are constructed.
 relations:
   - type: continues_with
     target: OM.P19

@@ -27,7 +27,7 @@ from .constraints import (IDENTIFIER, SECTION_IDENTIFIER, valid_topic, QUERY_LIM
 from .snapshot import PUBLIC_SCOPE, PUBLIC_SCOPES, read_unit, verify_index, verify_snapshot
 from .search import make_snippet, search_phrase_query, search_terms
 from .discovery import (browse_questions, profile_filter_context, profile_route, question_routes, recovery_needed, search_recovery,
-                        situation_entries, work_question_match, work_question_routes)
+                        situation_entries, software_subprofiles, work_question_match, work_question_routes)
 from .store import active_snapshot, cursor_secret
 from .navigation import (parse_sections, select_text, source_range, citation,
                          source_locator, matching_section, external_url, prose_start)
@@ -700,9 +700,12 @@ class Library:
                     uid = route['section'].split(':', 1)[0]
                     unit = units.get(uid)
                     if unit and unit['publication'] == publication:
-                        profiles.append({'id': topic, 'title': unit['title'],
-                                         'request': {'tool': 'read_section', 'arguments': {
-                                             'publication': publication, 'section': uid, 'expected_snapshot': snapshot}}})
+                        profile = {'id': topic, 'title': unit['title'],
+                                   'request': {'tool': 'read_section', 'arguments': {
+                                       'publication': publication, 'section': uid, 'expected_snapshot': snapshot}}}
+                        if uid == 'OM.G09' and (subprofiles := software_subprofiles(units, snapshot)):
+                            profile['subprofiles'] = subprofiles
+                        profiles.append(profile)
             result = {'publication': publication, 'detail_level': 'compact', 'sections': cards, 'profiles': profiles,
                       'facets': {'count_scope': 'publication',
                                  'topics': [{'value': value, 'count': count} for value, count in sorted(topics.items())],

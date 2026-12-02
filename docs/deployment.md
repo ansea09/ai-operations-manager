@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Deploying the public reading service
 
-The Render web service serves the English corpus from a snapshot built with each release. A new instance verifies its edition, serving decisions and reading path before receiving traffic. The service keeps its Oregon Starter plan and both existing public addresses. Operators migrating a disk-backed installation should follow the [cutover procedure](render-cutover.md) before applying the Blueprint.
+The Render web service serves the corpus and its search index from the same release. A replacement instance checks its edition, publication decision and reading path before receiving traffic. For a disk-backed installation, follow the [cutover procedure](render-cutover.md).
 
 ## Selected route and operating owner
 
@@ -10,7 +10,7 @@ The Render web service serves the English corpus from a snapshot built with each
 | Paid Render service — selected | Managed runtime without assigning a Linux administrator. Someone must still own cost, deployments, publication decisions, release backups, incidents and privacy settings. | [render.yaml](../render.yaml) |
 | Linux VPS with Caddy and systemd — fallback | A named operator will maintain the OS, Python, TLS proxy, firewall, storage, backups and updates. This gives direct control over those settings. | [Caddyfile](../deploy/Caddyfile.example), [systemd unit](../deploy/aom.service.example), [environment file](../deploy/public.env.example) |
 
-The Render configuration uses one paid instance. Each release includes its search index. The VPS files describe the persistent-store installation. The existing Render service also owns the custom domain `operationsmanagement.tools`.
+Each release includes its search index. The VPS files describe a persistent-store installation.
 
 ## Runtime contract
 
@@ -42,33 +42,25 @@ The default process-wide limits are 20 requests per second with a burst of 60, e
 
 1. Pin the full Git commit SHA intended for deployment. From a clean checkout of that commit, run `python -B scripts/check_public_package.py` and record the verified package content ID. Follow the [local setup](../README.md#install-and-run-locally) with the candidate's locked dependencies and a new, empty store outside the checkout. Build and activate the bundled public selection there. Record the snapshot returned by the build and connect the trial client only to this isolated candidate.
 2. Before running the trials, record the questions, the behavior each answer must demonstrate, the errors that would fail it and the rule for accepting the candidate. Include cases that exercise the change and cases that must keep their existing behavior. Keep the criteria with the evaluator. Give each fresh assistant session the ordinary user question and access to the candidate MCP server, with no client skills, prior answers, suggested methods or preset search terms.
-3. For each trial, retain the original question, the assistant's complete original answer and its MCP tool trace. Verify that the assistant called `get_corpus_status`, obtained the recorded snapshot, and read all of `OM.G05` with that snapshot in `expected_snapshot`. For software delivery or IT service questions, verify that it then read all of `OM.G09`. Check that it read the complete applicable method before using it. Grade the answer against the recorded criteria and cite the part of the answer that supports each judgment. Keep trial material and individual judgments in the operator's restricted release record.
+3. For each trial, retain the original question, the assistant's complete original answer and its MCP tool trace. Verify that the assistant called `get_corpus_status`, obtained the recorded snapshot, and read all of `OM.G05` with that snapshot in `expected_snapshot`. For software delivery or IT service questions, verify that it then read all of `OM.G09`. Check that it read the complete applicable method before using it. Grade the answer against the recorded criteria and cite the part of the answer that supports each judgment. Retain the evidence and judgments used for that release decision.
 4. Promote only when all required trials pass on the recorded commit, content ID and snapshot. A failed trial, missing original answer or tool evidence, or a mismatch in any identifier blocks promotion. If the candidate changes, record the new identifiers and repeat the trials in fresh sessions. Complete this decision before setting the production predecessor or requesting any Render deployment.
 
 ## Deploy on Render
 
-The [Blueprint](../render.yaml) selects `oregon`, `starter`, one instance, ephemeral local storage and manual code deployments. The official schema still accepts `starter`; the current plan table calls the small paid tier `0.5c-512mb`. Confirm the displayed plan and price before creating it. `autoDeployTrigger: 'off'` disables automatic code deployments.
+The [Blueprint](../render.yaml) uses manual code deployments. Select the plan and region for your installation in Render and check the proposed settings before applying them.
 
 `AOM_PUBLIC_ORIGIN` is the explicit custom origin. `AOM_RENDER_ORIGIN` references this same web service through `fromService`, with `envVarKey: RENDER_EXTERNAL_URL`. Render resolves the assigned `https://…onrender.com` alias during Blueprint sync, so the operator does not need to guess it. This is a Blueprint-resolved value, not URL discovery by the application. Keep the reference's service name equal to the Blueprint service name if renaming it. `AOM_ADDITIONAL_ORIGINS` also admits the exact `www` origin because Render may use any verified custom hostname for a health probe. The Blueprint declares the root domain and `renderSubdomainPolicy: enabled`. [Self-referencing variables](https://render.com/docs/blueprint-spec#self-referencing-environment-variables), [built-in environment variables](https://render.com/docs/environment-variables), [official JSON Schema](https://render.com/schema/render.yaml.json).
 
-1. Select the exact commit that passed the [candidate trials](#test-the-release-candidate-before-deployment) in the [public repository](https://github.com/ansea09/ai-operations-manager). Confirm that the creation settings use Oregon. Render cannot change an existing service's region; moving later requires a new service and data migration. [Region changes](https://render.com/docs/regions).
+1. Select the exact commit that passed the [candidate trials](#test-the-release-candidate-before-deployment). Check the proposed service, region, capacity and storage against the target installation.
 2. For the existing service, update its configuration without creating another paid service. For a new installation, review the paid compute/disk configuration and replace the project-specific root and `www` domains with domains you control. A Render-only installation can omit `domains`, `AOM_ADDITIONAL_ORIGINS` and `AOM_RENDER_ORIGIN`, deriving `AOM_PUBLIC_ORIGIN` directly from `RENDER_EXTERNAL_URL` instead.
 3. Use the build and start commands in the Blueprint. Configure the shared cursor secret and publish the edition decision before the deployment. `PYTHON_VERSION=3.13.5` selects the pinned runtime. [Python version setting](https://render.com/docs/python-version).
 4. Verify that the full SHA selected for deployment matches the passing trial record. For an existing release-mode service, record the policy revision that admits the intended snapshot. Use the [Render preflight and deploy command](render-cutover.md#check-the-publication-decision-from-render-before-deploying) to confirm that the running instance sees that decision before submitting the commit. Then run the [hosted acceptance checks](#accept-the-actual-public-instance). Keep the actual environment and Blueprint declarations aligned: a later Blueprint sync can restore declared values. `RENDER_EXTERNAL_URL` remains the Render address. Deploy support for both exact origins before verifying the custom domain, so the health check continues to accept either Host.
 
-### Connect the custom domain without replacing the Render address
+### Connect a custom domain
 
-Use the existing service's custom-domain settings to add `operationsmanagement.tools`. Render also adds `www.operationsmanagement.tools` as a redirect to the root; inspect the resulting records before adding anything twice. Keep the Render subdomain enabled. These aliases route through the existing service. [Render custom domains](https://render.com/docs/custom-domains).
+Register the domain with the existing Render service. Follow [Render’s custom domain instructions](https://render.com/docs/custom-domains) and the instructions from the DNS provider. Configure the exact public origin and permitted aliases. Keep email and unrelated DNS records intact.
 
-For GoDaddy DNS without ALIAS/ANAME, replace the parked root A records with one `A` record named `@` pointing to `216.24.57.1`. Render's documented setup points a new `www` CNAME directly to `ai-operations-manager-e6nn.onrender.com`. This instance retains its existing `www` CNAME to `operationsmanagement.tools`; Render verified that chain after the root A record changed. Remove conflicting AAAA records only for those web hosts; retain unrelated mail, TXT and nameserver records. If CAA restrictions exist, use Render's documented certificate-authority requirements. Verify the domain in Render after saving DNS. [DNS instructions](https://render.com/docs/configure-other-dns), [certificate requirements](https://render.com/docs/custom-domains).
-
-DNS verification and TLS readiness are separate checks. After verification, wait for a trusted certificate covering each hostname, then exercise HTTPS and MCP over both root-domain and Render addresses. Each `/connect` page must show its own `/mcp` URL. The `www` address redirects at Render's ingress; use either direct endpoint for MCP clients instead of relying on a client to follow redirects. For a rollback to code that only accepts one origin, restore its compatible origin environment and domain/health-check arrangement before deploying it.
-
-Render forwards requests through its ingress to the configured port; the backend must bind to `0.0.0.0`. That backend port is not itself a public listener outside the platform. [Web-service binding](https://render.com/docs/web-services#port-binding).
-
-Only the mounted disk persists across deploys. Render makes the disk available at runtime, not in build or pre-deploy commands; a disk-backed service runs one instance and has an interruption during redeployment. This configuration does not promise zero downtime. Keep an independent recovery plan for the store. [Persistent disk behavior](https://render.com/docs/disks).
-
-Render health checks use a verified custom domain as Host when one exists, otherwise the `onrender.com` hostname. Include every verified domain on the service as an explicit origin, including `www`: do not assume that a provider's internal probe passes through its public redirect. Test `/healthz` through each direct address and verify the public `www` redirect after any domain change. The endpoint shares the application request budgets: saturation can produce 429 or 503 even while the process is running. Measure real Render probe and restart behavior under the intended traffic before treating the configuration as an availability guarantee. [Health-check behavior](https://render.com/docs/health-checks).
+Confirm domain ownership, TLS and MCP discovery at every advertised address before giving the new address to readers.
 
 ## Portability fallback: VPS, Caddy and systemd
 
@@ -138,7 +130,7 @@ For a portable backup, quiesce the application and all store writers. Archive th
 
 ## Accept the actual public instance
 
-After deployment, compare the deployed Git SHA (from the Render deployment record or the VPS checkout) and the snapshot reported by the public service with the passing candidate record. Record the operator, the deployed identifiers and the results of the checks below. The [launch record](launch-readiness.md) identifies checks performed on earlier revisions.
+After deployment, compare the deployed Git SHA (from the Render deployment record or the VPS checkout) and the snapshot reported by the public service with the passing candidate record. Record the operator, the deployed identifiers and the results of the checks below. See [Checking a published edition](launch-readiness.md) for the public reading checks.
 
 1. Verify each configured HTTPS URL, certificate, HTTP-to-HTTPS behavior and absence of public access to the backend port. Confirm `/healthz`, `/status`, `/connect` and `/privacy` through each public address. Open each homepage as HTML, follow its `ai-catalog` link and read the URL from the inline MCP Server Card. Connect once using that URL and once using just the site address. Both calls to `get_corpus_status` must report the same snapshot. The advertised URL must use the host that served the catalog. Both public hosts must serve the same complete canonical body.
 2. Inspect the reported snapshot and source revision. Search for a known pattern, read its complete text, check source/license attribution and confirm that a planned body is unavailable. The instance must refuse an internal fixture if its active pointer is changed.

@@ -2,7 +2,7 @@
 id: OM.G10
 kind: guide
 title: Manufacturing Operations
-version: 0.1.3
+version: 0.1.4
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -22,7 +22,7 @@ source_refs:
   - id: Pound-Bell-Spearman-2014
     description: Edward S. Pound, Jeffrey H. Bell and Mark L. Spearman, Factory Physics for Managers, 2014. Chapters 3–9 connect operational choices with inventory, customer service and financial consequences.
   - id: Operations-Science-Applied-2026
-    description: Mark Spearman, Jeff Bell and Ed Pound, Operations Science Applied, 2026. The author's local dossier supplies selected readings of chapters 3, 5–6, 9, 12–13 and 15–16 on buffer choices, replenishment, service promises and shared production capacity.
+    description: Mark Spearman, Jeff Bell and Ed Pound, Operations Science Applied, 2026. This guide draws on chapters 3, 5–6, 9, 12–13 and 15–16 on buffer choices, replenishment, service promises and shared production capacity.
   - id: Roser-Pull-2021
     description: Christoph Roser, All About Pull Production, 2021. Section 6.7.1 distinguishes two events for returning a CONWIP card.
   - id: TENDON-TAMEFLOW-2022
@@ -172,4 +172,4 @@ For the coating trial, changing from 24 to 48 pieces reduces setups but can dela
 <a id="OM.G10:attribution"></a>
 ## Sources and attribution
 
-Anna Lubenchenko authored this AOM guide. The depot, clutch, bench, coating and service calculations are constructed examples. Wallace J. Hopp and Mark L. Spearman’s *Factory Physics*, third edition (2008), provides the stock model (ch. 2), flow bounds, buffering and batching (chs. 7–9), pull (ch. 10) and quality mechanisms (ch. 12). Edward S. Pound, Jeffrey H. Bell and Mark L. Spearman’s *Factory Physics for Managers* (2014), ch. 7, pp. 248–251, connects orders waiting for release to quoted lead times and capacity decisions. Mark Spearman, Jeff Bell and Ed Pound’s *Operations Science Applied* (2026), through the author's local dossier, supplies the buffer, replenishment and production-control contributions from chs. 3, 5–6, 9 and 12–13, with the shared-route applications from chs. 15–16. Steve Tendon's *The Book of TameFlow* (17 January 2022), chs. 11 and 13–14, supplies the narrower DBR, CCPM/MOVE and protective-capacity distinctions used through P05. Christoph Roser’s *All About Pull Production* (2021), §6.7.1, supplies the comparison of card-return events. [Public Sources and Attribution](../../bibliography.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+Anna Lubenchenko authored this AOM guide. The depot, clutch, bench, coating and service calculations are constructed examples. Wallace J. Hopp and Mark L. Spearman’s *Factory Physics*, third edition (2008), provides the stock model (ch. 2), flow bounds, buffering and batching (chs. 7–9), pull (ch. 10) and quality mechanisms (ch. 12). Edward S. Pound, Jeffrey H. Bell and Mark L. Spearman’s *Factory Physics for Managers* (2014), ch. 7, pp. 248–251, connects orders waiting for release to quoted lead times and capacity decisions. Mark Spearman, Jeff Bell and Ed Pound’s *Operations Science Applied* (2026) supplies the buffer, replenishment and production-control contributions from chs. 3, 5–6, 9 and 12–13, with the shared-route applications from chs. 15–16. Steve Tendon's *The Book of TameFlow* (17 January 2022), chs. 11 and 13–14, supplies the narrower DBR, CCPM/MOVE and protective-capacity distinctions used through P05. Christoph Roser’s *All About Pull Production* (2021), §6.7.1, supplies the comparison of card-return events. [Public Sources and Attribution](../../bibliography.md) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

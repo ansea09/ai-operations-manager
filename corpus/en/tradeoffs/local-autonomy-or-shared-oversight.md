@@ -2,9 +2,9 @@
 id: OM.T02
 kind: tradeoff
 title: Local Autonomy or Shared Oversight
-version: 0.2.5
+version: 0.2.6
 language: en
-updated: 2026-11-30
+updated: 2026-12-02
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -17,12 +17,10 @@ intended_use: Prepare a bounded comparison of local action and shared specialist
 applicability:
   - Oversight consumes scarce attention while local changes can affect shared systems or obligations.
 source_refs:
-  - id: AOM-OPS-GUIDES-2026-11-26
-    description: Internal design input for delegated decisions, actual capability and evidence-based oversight.
+  - id: AOM-OPERATING-GUIDES
+    description: The guide relates delegated decisions and oversight to the capability required for the work.
   - id: FPF-OPS11.1-423f9d3
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180
-  - id: AOM-R1R4-2026-11-26
-    description: Internal design input; no organization-specific authority is granted.
 relations:
   - type: requires_result
     target: OM.P15
@@ -65,7 +63,7 @@ Return a proposal specifying the permitted scope already established, the missin
 
 This choice aid adapts OPS.11.1's distinction between route, resource and authority changes. Source: Anatoly Levenchuk, FPF Library, read through MCP at snapshot `20261125T054841Z-7b084255babf17c2`; pinned source above and [licensing](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The example is constructed. Select the level of oversight from the actual authority, support and consequences of the delegated work.
 
-Version 0.2.0 adds the delegated-scope and support branches from internal design input. It does not change the organization's authority or establish practitioner competence through this text alone.
+Version 0.2.0 adds conditions for delegated decisions and the support they require. It does not change the organization's authority or establish practitioner competence through this text alone.
 
 <a id="OM.T02:attribution"></a>
 ## Attribution and source scope

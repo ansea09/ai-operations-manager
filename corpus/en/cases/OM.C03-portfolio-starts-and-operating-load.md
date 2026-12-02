@@ -2,25 +2,29 @@
 id: OM.C03
 kind: case
 title: Portfolio Build, Run and Protected Capacity
-version: 0.1.4
+version: 0.1.5
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-11-30
+updated: 2026-12-02
 editorial_status: published
 distribution: public
 topics:
   - service-portfolio
   - practice-capability
   - flow-capacity
-intended_use: Follow a post-launch service obligation through future workload, a capacity bound, a qualified handoff and checked alternative schedules.
+intended_use: Compare the future workload of a launch or a new customer group with qualified capacity, existing commitments and funds available on the required dates.
 applicability:
   - New delivery creates continuing demand on the same specialist needed by accepted future build work.
   - A proposed handoff or additional contributor changes both transition and continuing resource requirements.
+  - A customer group needs onboarding and continuing service across periods, with a payment due before or after the customer's advance.
 source_refs:
   - id: AOM-SEVEN-BOOKS-2026-11-26
     description: Constructed case informed by TameFlow and the CIO Guide. The case supplies its quantities, windows, capabilities and operating policy.
+  - id: FPF-MA8-9d38fbf
+    url: https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/MANAGEMENT-ACCOUNTING-PRINCIPLES-FRAMEWORK.md?plain=1#L1343-L1518
+    description: MA.8 supplies the distinction between customer groups, dated service and conditional receipts. The worked figures are constructed.
   - id: FPF-OPS19-423f9d3
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6056-L6292
 relations:
@@ -133,6 +137,22 @@ Return the scoped conflict, the four-hour original deficit, the transition's ten
 If authorized action follows, verify qualification, accepted responsibility, changed terms where required, actual work and matching acceptance separately. Preserve the original promise for later assessment. An operational launch, a handoff decision and fulfillment of Q are different events. Repeat this review only when a consequential premise changes.
 
 The [public bibliography](../../bibliography.md#seven-book-sources) identifies the TameFlow/CIO contributions: prospective workload, build-to-run demand and protection. OPS.19 supplies cross-case reconciliation under actual authority; the case adapts those contributions under its supplied assumptions. The schedules illustrate how M03, M11, P05 and P19 apply when the same expert must deliver a project and sustain a service.
+
+<a id="OM.C03:customer-cohorts-and-cash"></a>
+## Can the next customers start in April and receive support in May and June?
+
+**Separate constructed case.** A software service is considering an April start for a new group of customers. The offer covers onboarding on April 12 and a support session on May 12 and June 12. These are the only additional service duties under the three-month offer. Existing customers retain their contracted service. On each of those three days, their appointments occupy the qualified specialist from 09:00 to 12:00 and incident coverage protects 12:00–13:00. The specialist and new customers can use 13:00–17:00 for April onboarding and 13:00–15:00 for each later session. All other required inputs are available. The schedule fits at each date.
+
+The payer starts April with 250 available for this work after existing obligations, plus a separate 300 protected for service recovery. Activating the service requires a payment of 600 currency units on April 10. The new group owes an advance of 500. There are no other available receipts, payments or financing before April 15. The buyer has spending authority up to 600 using available funds. Only the finance owner can authorize another funding source; recovery funds must stay protected under the stated terms.
+
+| Change in the assumed date the advance clears | Funds available for the April 10 payment | Decision on the proposed start |
+|---|---:|---|
+| Advance clears April 8 | 250 + 500 = 750. Paying 600 leaves 150 available. | The authorized buyer can fund activation and the checked service windows fit. Confirm the cleared receipt before paying. |
+| Same advance clears April 15 | Only 250 is available. The April 10 shortfall is 350. | Return the 350 funding gap and its date to the finance owner. Revisit the start if financing is authorized and available in time, or if the parties agree a feasible new payment or start date. |
+
+The later receipt has the same face value. It arrives too late to make the proposed April 10 payment under the existing terms. The service owner can offer a different window; a later start still requires agreement from the affected parties.
+
+**Change only the support calendar.** Restore the April 8 receipt. Suppose an existing customer's accepted May 12 upgrade now occupies 13:00–15:00, the only window the new customers can attend that month. April onboarding and funding still fit, but this specialist cannot keep the existing appointment and serve the proposed group in the same window. Give the service owner the collision and check another qualified provider or an agreed change of appointment before offering the three-month service. Extra funding alone does not supply the missing person or customer availability. [P19 — customer groups across periods](../patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md#OM.P19:customer-cohorts)
 
 <a id="OM.C03:attribution"></a>
 ## Attribution and source scope

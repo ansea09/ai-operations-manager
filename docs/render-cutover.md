@@ -1,6 +1,6 @@
 # Rolling out the public library on Render
 
-The application release contains the corpus and its SQLite search index. Render starts a replacement instance while the current instance serves requests. Each process verifies the packaged snapshot against the release selection, obtains the current publication decision and uses a private temporary store. The readiness endpoint exercises a known search and a complete canonical read for the expected edition. Keep the existing Render service, region, custom domains and enabled Render subdomain when migrating. [Render deploy sequence](https://render.com/docs/deploys#zero-downtime-deploys) and [health checks](https://render.com/docs/health-checks).
+The application release contains the corpus and its SQLite search index. Render starts a replacement instance while the current instance serves requests. Each process verifies the packaged snapshot against the release selection, obtains the current publication decision and uses a private temporary store. The readiness endpoint exercises a known search and a complete canonical read for the expected edition. Check the domains and service selected for the migration. [Render deploy sequence](https://render.com/docs/deploys#zero-downtime-deploys) and [health checks](https://render.com/docs/health-checks).
 
 ## Publication decisions and cursors
 
@@ -61,7 +61,7 @@ The 30-second validity starts before the worker fetches the decision. A delayed 
 
 ## Check the publication decision from Render before deploying
 
-For each release to the existing service, test the candidate, publish its snapshot in the independent publication record and record the revision that admits it. The operator and Render can receive different copies of that record during propagation. For the 0.19.1 release, GitHub returned the new decision to the operator while the replacement instance reported `policy_snapshot_unlisted` throughout its 60-second startup window.
+For each release to the existing service, test the candidate, publish its snapshot in the independent publication record and record the revision that admits it. The operator and Render can receive different copies of that record during propagation.
 
 From a clean checkout of the approved Git commit, use an authenticated GitHub CLI and Render CLI. Set `AOM_SERVICE_ID` to the target service ID, `AOM_COMMIT` to the full approved Git SHA and `AOM_POLICY_REVISION` to the policy revision that admitted the candidate. Run the preflight on its own to see whether Render is ready.
 
@@ -74,17 +74,17 @@ The command builds the corpus snapshot from that checkout and checks that the pu
 
 ### Admit the candidate and deploy it once
 
-Keep Render automatic deployments off. Run the release command from a macOS operator workstation with the private release controller, the corrected URL-only client runner and its Codex runtime. The read-only publication preflight above runs independently.
+Keep Render automatic deployments off. Run the release command from a macOS operator workstation with the operator’s release controller, the corrected URL-only client runner and its Codex runtime. The read-only publication preflight above runs independently.
 
-Install the trusted private controller before the first release. Check out its **reviewed full Git commit** in a dedicated, clean worktree. Create `~/.config/ai-operations-manager/release-controller.json` with the absolute resolved path to that checkout's `scripts/release_client_gate.py` and its commit. If you use `XDG_CONFIG_HOME`, create the `ai-operations-manager` directory there. The directory and the file must belong to the operator, with write access limited to the owner. For example:
+Install the trusted release controller before the first release. Check out its **reviewed full Git commit** in a dedicated, clean worktree. Create `~/.config/ai-operations-manager/release-controller.json` with the absolute resolved path to that checkout's `scripts/release_client_gate.py` and its commit. If you use `XDG_CONFIG_HOME`, create the `ai-operations-manager` directory there. The directory and the file must belong to the operator, with write access limited to the owner. For example:
 
 ```json
-{"path":"/absolute/operator/checkout/scripts/release_client_gate.py","revision":"<full private Git commit>"}
+{"path":"/absolute/operator/checkout/scripts/release_client_gate.py","revision":"<full reviewed Git commit>"}
 ```
 
-Keep the pinned checkout available through the public trial. Updating this installation is a separate operator action after reviewing the new controller. The release command checks the pinned revision, tracked script and clean source. An optional `--trial-controller` argument must match the installation. Put the private trial directory outside both source repositories. It holds the frozen scenarios, exact candidate identity, first answers and the review.
+Keep the pinned checkout available through the public trial. Updating this installation is a separate operator action after reviewing the new controller. The release command checks the pinned revision, tracked script and clean source. An optional `--trial-controller` argument must match the installation. Store the trial directory outside both source repositories with access limited to its operator. It holds the frozen scenarios, exact candidate identity, first answers and the review.
 
-Start the rollout probe below. With the private candidate trials complete and reviewed, submit the release:
+Start the rollout probe below. With the candidate trials complete and reviewed, submit the release:
 
 ```sh
 python -B scripts/deploy_render.py --service "$AOM_SERVICE_ID" \
@@ -94,7 +94,7 @@ python -B scripts/deploy_render.py --service "$AOM_SERVICE_ID" \
 
 The controller must admit this exact commit and rebuilt snapshot for this service. The command checks main, the Render queue and publication policy, checks the same approval again, then saves its submission intent before requesting the commit once. It waits for Render to report that specific deploy ID and commit live. It records the first live observation and passes it to the controller to run the frozen scenarios against `https://operationsmanagement.tools/mcp` using the isolated client. It records `public_verified` when the public receipt matches the candidate plan, deploy ID, live observation, commit, snapshot and service, and the same deployment is still live.
 
-If public answers await review, complete the review in the private trial directory and resume. Resume after an interruption, wait timeout or uncertain create response with the same checkout, run directory and release arguments:
+If public answers await review, complete the review in the operator’s trial directory and resume. Resume after an interruption, wait timeout or uncertain create response with the same checkout, run directory and release arguments:
 
 ```sh
 python -B scripts/deploy_render.py --service "$AOM_SERVICE_ID" \
@@ -102,7 +102,7 @@ python -B scripts/deploy_render.py --service "$AOM_SERVICE_ID" \
   --trial-run "$AOM_TRIAL_DIR" --resume
 ```
 
-Resume reads the existing submission and its first public answers. When no deploy ID was returned, it compares Render history with the pre-submission history and requires exactly one new deployment for this commit. An ambiguous or missing match stops recovery. Retain `render-deployment.json` and the private evidence. A per-service lock and reservation under `$XDG_STATE_HOME/aom-render-releases` (default `~/.local/state/aom-render-releases`) serialize runs on the operator machine, including time spent waiting for public review. The reservation holds the authoritative submission and first live observation. Resume reconstructs the run-directory copy from that record. A confirmed terminal Render failure or successful public verification releases the reservation. If a confirmed public regression requires a corrective release, record the failed public review, coordinate with the release owner, confirm the actual service, deploy and queue, then retire the matching `<service-id>.pending` reservation under the service lock. Preserve the original run and use a fresh candidate and plan for the correction. Operators sharing a service across machines must coordinate ownership of the release window.
+Resume reads the existing submission and its first public answers. When no deploy ID was returned, it compares Render history with the pre-submission history and requires exactly one new deployment for this commit. An ambiguous or missing match stops recovery. Retain `render-deployment.json` with the trial results. A per-service lock and reservation under `$XDG_STATE_HOME/aom-render-releases` (default `~/.local/state/aom-render-releases`) serialize runs on the operator machine, including time spent waiting for public review. The reservation holds the authoritative submission and first live observation. Resume reconstructs the run-directory copy from that record. A confirmed terminal Render failure or successful public verification releases the reservation. If a confirmed public regression requires a corrective release, record the failed public review, coordinate with the release owner, confirm the actual service, deploy and queue, then retire the matching `<service-id>.pending` reservation under the service lock. Preserve the original run and use a fresh candidate and plan for the correction. Operators sharing a service across machines must coordinate ownership of the release window.
 
 ### Historical migration for a service predating the policy receipt
 
@@ -147,6 +147,6 @@ The default seven-second MCP response deadline includes connection establishment
 
 For rollback, choose a tested release-mode deployment whose snapshot still permits activation under the current policy. Check origins, secret configuration, the policy URL and availability of the target artifact. Render restores several deploy-specific settings. An older disk-dependent command requires the archived disk-store recovery path. Verify the actual deploy and run search and full read after switching. [Render rollback semantics](https://render.com/docs/rollbacks).
 
-One paid instance addresses planned replacement. Availability during an unexpected instance or regional failure requires a separately sized redundancy design.
+Size redundancy for the availability requirements of your installation.
 
 For separate client-path and independent-network observations, bounded operational retries and an explicit local stdio reserve, see [MCP client resilience](client-resilience.md). The default probe remains diagnostic; endpoint summaries preserve first-attempt failures even when an operational retry succeeds.

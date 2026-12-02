@@ -2,7 +2,7 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.10.1
+version: 0.11.0
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -27,7 +27,7 @@ applicability:
   - A reader needs English software search entry points for a work request, build failure or QA handoff.
 source_refs:
   - id: AOM-FPF-METHOD-ROUTES-2026-12-01
-    description: FPF Core C.22.2 informs the distinction between the observed situation, the affected work and the condition used to judge it.
+    description: FPF Core C.22.2 and C.40.PC inform the questions about the affected work, its consequences and the scale at which an improvement could matter.
   - id: FPF-OPERATING-DIAGNOSIS-9d38fbf
   - id: DECISION-QUALITY-FRAME
   - id: HERNAN-ROBINS-WHAT-IF
@@ -51,18 +51,22 @@ Use this guide to connect methods when their results serve one operating questio
 <a id="OM.G04:start-observation"></a>
 ## Describe what is happening
 
-Unsure where to start? Describe the problem in your own words. One occasion is enough. What happened, who felt the effect, and what did they need to happen? You can begin with a complaint, a suspected cause or an idea for a fix. You can also say which part you do not yet know.
+Unsure where to start? Describe one occasion in your own words. What happened, and what result did someone need? You can begin with a complaint, a suspected cause or an idea for a fix. You can also say which part you do not yet know.
 
 <a id="OM.G04:frame-the-problem"></a>
 ### How can I describe the problem before choosing a solution?
 
-Start with one episode. Whose work was affected, what did they need, and what actually happened? Keep the person's original account. Put the problem into one sentence they could correct or share on its own. Keep a proposed tool or suspected cause alongside it until the evidence supports its role.
+**After the episode, ask about consequences.** What changed for the person who needed the result? If this keeps happening, what could follow, and by when? Use what the person already told you. A late notice may have prevented someone from acting, or they may still have had time. Keep what happened, what someone expects and what remains unknown distinct. Put the problem into one sentence the person could correct or share. Keep any proposed tool or suspected cause alongside their account.
 
 “We need a dashboard. Yesterday the customer called after noon to say the order was late. That was the first our shift lead heard of it.” A first **problem statement** could be “On yesterday’s order the shift lead learned of the delay from the customer after noon. We do not yet know whether the lead could still reroute the order then.”
 
 Ask the person to reframe what matters in their own words before choosing a remedy. Here, ask “Which difficulty should the sentence capture for your shift, and how would you put it in your words? Was it when the lead heard, when the order arrived, or something else?” Use the correction in the next version. If their account already states the affected work and the gap clearly, use it. A problem statement can be the whole requested result.
 
-When the inquiry is open, volunteer one specific next step even if the person only described events. For this order, suggest comparing the first warning the lead could use with the last time dispatch could change the route. If the user needs a record, enter the known events in a timeline and identify the dispatch entry that could fill the gap. For help framing the problem with FPF Tools, follow the [connection and method guidance](using-ai-operations-manager.md#OM.G05:when-to-use-fpf-tools).
+**Before choosing a method, ask about the scale of possible improvement.** If this difficulty eased, what could improve for the recipient, by roughly how much and over what period? Start with the unit that matters to them, such as orders received on time. Use the facts to give a rough estimate or a bound and show its basis. A direction of improvement or one material obligation can be enough. If the scale is unknown, identify one observation that could narrow it.
+
+Suppose 12 of 60 orders missed their promise last month. Those 12 receipts had room to improve. Only four had a recorded warning before the last rerouting opportunity. Acting on those warnings could have helped at most four of the 12. Whether another route was feasible for any of the four is still open. To estimate what a dashboard would add, compare it with how the shift already receives warnings and account for the work it would take to respond.
+
+When the inquiry is open, volunteer one specific next step even if the person only described events. For one of the four orders, compare the warning time, the routes actually available and the promised receipt time. If the user needs a record, put the known events in a timeline and identify the dispatch entry that could fill the gap. For help framing the problem with FPF Tools, follow the [connection and method guidance](using-ai-operations-manager.md#OM.G05:when-to-use-fpf-tools).
 
 - The intended result or the person who needs it is still unclear. Read [OM.P13](../patterns/OM.P13-ground-and-qualify-a-work-request.md). A problem statement naming the affected work and the result needed.
 - The affected work is clear but accounts disagree about what happened. Read [OM.P02](../patterns/OM.P02-qualify-the-evidence.md). A comparison of the accounts and the observation that could settle the difference.

@@ -1,4 +1,5 @@
 """Exercise the release gate using a disposable Git history of public sources."""
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -53,6 +54,28 @@ class CitationReleaseTests(unittest.TestCase):
                 new_base = git('rev-parse', 'HEAD')
                 with self.assertRaisesRegex(ValueError, 'Preserve the existing source receipt'):
                     citations.verify(citations.empty_registry(), previous=new_base)
+                removed_unit = changed['units'][0]
+                removed_id = removed_unit['metadata']['id']
+                removed_key = registry['editions'][previous]['units'][removed_id]
+                digests = root / 'withdrawn.json'
+                digests.write_text(json.dumps([removed_unit['expected_body_sha256']]))
+                with patch.object(citations, 'WITHDRAWN_SOURCES', digests):
+                    with self.assertRaisesRegex(ValueError, 'current edition includes a withdrawn source'):
+                        citations.verify(registry)
+                    body = root / removed_unit['path']
+                    revised = body.read_bytes() + b'\nUpdated source.\n'
+                    body.write_bytes(revised)
+                    removed_unit['expected_body_sha256'] = hashlib.sha256(revised).hexdigest()
+                    selection.write_text(json.dumps(changed))
+                    with self.assertRaisesRegex(ValueError, 'differs from its pinned sources'):
+                        citations.verify(registry)
+                    current_base, _, _ = citations.source_receipt(new_base)
+                    filtered = citations.run([(previous, commit), (current_base, new_base)], previous=new_base)
+                    self.assertNotIn(removed_key, filtered['sources'])
+                    for receipt in filtered['editions'].values():
+                        self.assertNotIn(removed_id, receipt['units'])
+                        self.assertIn(changed['units'][1]['metadata']['id'], receipt['units'])
+                    self.assertEqual(filtered, citations.run(None, previous=new_base))
                 source = next(iter(registry['sources'].values()))
                 source['sha256'] = '0' * 64
                 with self.assertRaisesRegex(ValueError, 'differs from its pinned sources'):

@@ -2,7 +2,7 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.11.0
+version: 0.12.2
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -17,9 +17,9 @@ applicability:
   - A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.
   - An author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.
 source_refs:
-  - id: AOM-PUBLIC-CORPUS-0.6.0
-    url: https://github.com/ansea09/ai-operations-manager/tree/4bc12265587cc9211f33f42cc89224844e6a7102/corpus
-    description: Anna Lubenchenko, AI Operations Manager public corpus, release 0.6.0; source references and authored contribution accounts retained in this bibliography.
+  - id: AOM-PUBLIC-CORPUS
+    url: https://operationsmanagement.tools/catalogue
+    description: Anna Lubenchenko, AI Operations Manager. The catalogue identifies the published materials whose sources are listed here.
 relations:
   - type: explains
     target: OM.G06
@@ -33,7 +33,7 @@ relations:
 
 This bibliography identifies the sources behind the English AI Operations Manager library and the contribution used from each. Use the edition, section and contribution listed here to trace a particular claim.
 
-Anna Lubenchenko's original AOM text is licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). That credit applies to the newly authored AOM expression, explanations and constructed examples. The source authors below retain credit for their work. The AOM license does not license third-party books, course text, illustrations, recordings, participant contributions or client information. Those source materials are not included in this package. `distribution: public` permits distribution of the selected source texts; `editorial_status: published` records their release as authored text.
+Anna Lubenchenko's original AOM text is licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). That credit applies to the newly authored AOM expression, explanations and constructed examples. The source authors below retain credit for their work. Third-party works retain their own licenses. `distribution: public` permits distribution of the selected source texts; `editorial_status: published` records their release as authored text.
 
 <a id="OM.G08:seven-book-sources"></a>
 ## Seven-book sources
@@ -186,7 +186,7 @@ G12 uses the selected maintenance comparison in *Factory Physics*, third edition
 
 Todd R. Zabelle, *Built to Fail: Why Construction Projects Take So Long, Cost Too Much, and How to Fix It*. Forbes Books, 2024. Print ISBN 979-8-88750-158-1; electronic ISBN 979-8-88750-159-8.
 
-**Edition and sections:** Selected original passages from the supplied PDF: chapter 3, physical PDF pp. 89–94; chapter 4, pp. 111–115, 141–145 and 154–159; chapter 5, pp. 165–176; chapter 6, pp. 206–210; chapter 7, pp. 224–231; chapter 9, pp. 264–276; chapter 10, pp. 291–295. Physical PDF positions are used here rather than invented printed-page equivalents. The local Operations DPF dossier supplied the reading map; it and the book are not distributed in this package.
+**Edition and sections:** PDF page references for the cited edition: chapter 3, physical PDF pp. 89–94; chapter 4, pp. 111–115, 141–145 and 154–159; chapter 5, pp. 165–176; chapter 6, pp. 206–210; chapter 7, pp. 224–231; chapter 9, pp. 264–276; chapter 10, pp. 291–295. These numbers refer to pages in the PDF.
 
 **Contribution used in AOM:** G12 adapts the distinction between local work progress and a usable functional system, production release through shared downstream operations, preparation of constrained execution windows, staged supply and kitting, and comparison of product/process arrangements. Commercial and reporting consequences are treated as hypotheses to examine using the actual service terms and evidence. P15, P05, M03 and M13 provide the existing AOM methods used by these routes; this citation does not create a separate universal construction method.
 
@@ -201,7 +201,7 @@ Mark Spearman, Jeff Bell and Ed Pound. *Operations Science Applied*. Hercher, fi
 
 **Contribution used in AOM:** G07/P05 distinguish the means of protection and compare feasible combinations. G10 applies this distinction to make-to-stock, assemble-to-order, make-to-order and uncertain engineering or repair routes. G11 applies it to regional availability, parcel flow, departures and pickup-point intake: stock can precede demand, while a particular customer's delivery still requires usable processing and transport capacity. Both profiles retain the full time until replenishment becomes usable, competing claims, the distinction between service measures, and the effect of changed demand or mix.
 
-The buffer revision uses Anna Lubenchenko's local *Operations Science Applied* dossier, including its source locators and formula caveats. This identifies the reading basis; the dossier and underlying book are not distributed in the public package. The AOM prose and schedules are authored adaptations, not reported results from the book's companies. Specific queueing and inventory approximations, numerical utilisation targets, equal-cost conditions and reported scenario gains are not universal design rules. The profile examples do not rely on the edition's disputed formula renderings or arithmetic.
+AOM’s schedules and examples are authored adaptations of the cited chapters. Specific queueing and inventory approximations, numerical utilisation targets, equal-cost conditions and reported scenario gains are not universal design rules. The profile examples do not rely on the edition's disputed formula renderings or arithmetic.
 
 <a id="OM.G08:Warehouse-Distribution-Science-2019"></a>
 ### Warehouse & Distribution Science
@@ -290,6 +290,7 @@ The [AOM usage guide](en/overview/using-ai-operations-manager.md#OM.G05:when-to-
 
 | Question | Edition consulted for the G05 route | Current FPF method |
 | --- | --- | --- |
+| What consequence makes this problem worth investigating, and at what scale? | [C.40.PC, sections 4.3–4.5](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L92333-L92531) asks what difference would matter for the recipient, on what horizon and under what burdens. G04 and G05 apply this to an operating episode before selecting a method. | [C.40.PC in FPF Tools](https://fpf.tools/C.40.PC) |
 | How can we describe the operating problem before choosing a remedy? | The [problem-shaping selector](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L833-L841) and [C.22.2 ProblemCard](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L66845-L67550) informed the G04 episode and the G05 instructions. Both passages were consulted on 2 December 2026. | [C.22.2 in FPF Tools](https://fpf.tools/C.22.2) |
 | What does the source require for a counted unit? | [Pinned OPS.3 passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L1198-L1383) and [OPS.Reference §4](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L396-L402) pair the identity rule for one unit with its receiving use (who uses the count for which decision). G02 applies this distinction to a Jira Version record. Using it to represent release coordination depends on the team adopting that convention. | [OPS.3 in FPF Tools](https://fpf.tools/OPS.3) |
 | What correspondence can two sources support for this use? | [Pinned SIE.4 passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Engineering%20DPF%20Suite/SEMANTIC-INTEGRATION-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L848-L995) | [SIE.4 in FPF Tools](https://fpf.tools/SIE.4) |
@@ -353,14 +354,31 @@ Atlassian, official Jira Cloud documentation, checked 30 November 2026. [Enable 
 <a id="OM.G08:AOM-WORK-ITEM-BOUNDARIES-2026-12-01"></a>
 ### Choosing a work-item boundary
 
-Anna Lubenchenko, Software Operations DPF and work-item metamodel, editions of 30 November and 1 December 2026. The public English adaptation in G02, G07 and G09 develops decision rules for grouping, coordinating a whole, choosing a useful part and preserving history and counting rules when its boundary changes. The software examples are constructed. The [decision guide](en/concepts/classify-work-for-a-decision.md#OM.G02:choose-work-item-boundaries) sets out the method and the conditions for applying it.
+In G02, G07 and G09, Anna Lubenchenko develops decision rules for grouping, coordinating a whole, choosing a useful part and preserving history and counting rules when its boundary changes. The software examples are constructed. The [decision guide](en/concepts/classify-work-for-a-decision.md#OM.G02:choose-work-item-boundaries) sets out the method and the conditions for applying it.
 
-<a id="OM.G08:authored-examples-and-private-design-input"></a>
-## Authored examples and private design input
+<a id="OM.G08:teaching-cases"></a>
+## Teaching cases
 
 C01, C02 and C03 are constructed teaching cases. Their quantities, actors, calendars, receiving rules and changed conditions are supplied assumptions.
 
-The source-family identifiers `AOM-SEVEN-BOOKS-2026-11-26`, `AOM-OPS-GUIDES-2026-11-26`, `AOM-R1R4-2026-11-26` and `AOM-user-design-input-2026-11-20` record authoring lineage. The seven-book contribution is described above. The other identifiers record design questions informed by selected guides, private discussions or the owner's requirements; they are not public evidence datasets or licenses for another participant's expression. The package contains the newly authored AOM explanations and constructed cases, with their public methodological sources credited separately. It excludes raw course text, source books, discussion transcripts, participant quotations, client facts and private source locators.
+<a id="OM.G08:software-decision-subprofiles"></a>
+## Sources for project delivery, product decisions and enablement
+
+In the two software guides, Anna Lubenchenko applies the cited decision, accounting and engineering principles to a delivery promise, investment for a customer segment, and improvement of product-team work. The commercial comparison distinguishes the recipient of the service, the payer, the basis for the charge, acceptance, billing and collection. The investment comparison retains the decision date, cost of learning, continuing service, cash available to the payer and the authority to spend it. The examples, terms and quantities are constructed for this library.
+
+Anatoly Levenchuk, FPF Library, edition `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`: [PSDA.9](https://fpf.tools/PSDA.9) supports testing which assumption can change a decision; [MA.4](https://fpf.tools/MA.4) and [MA.8](https://fpf.tools/MA.8) distinguish dated cash from operating results and follow customer obligations over time; [HCD.12](https://fpf.tools/HCD.12) supplies the distinction between performance on a familiar task and transfer under changed conditions. [Source licence](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/LICENSING.md)
+
+For the limits of contribution per constraint hour and the conditions under which labor payments change, see [Schragenheim, Camp and Surace](#OM.G08:throughput-economics-2019) and [Bragg](#OM.G08:throughput-accounting-2007). The operating comparison uses feasible work and actual payment terms; releasing a salaried hour alone does not change payroll.
+
+<a id="OM.G08:FPF-PSDA9-9d38fbf"></a>
+### Testing whether further evidence could change a decision
+
+Anatoly Levenchuk, [PSDA.9, Test Robustness and Sensitivity of Decision Alternatives and Their Comparison](https://fpf.tools/PSDA.9). The edition and its use in P09 appear in [the subprofile sources](#OM.G08:software-decision-subprofiles).
+
+<a id="OM.G08:FPF-MA8-9d38fbf"></a>
+### Accounting for customers over time
+
+Anatoly Levenchuk, [MA.8, Account for Customer and Product Economics Over Time](https://fpf.tools/MA.8). P19 and the constructed C03 case use the customer group’s age and terms to place continuing obligations on a calendar. [Edition and application](#OM.G08:software-decision-subprofiles)
 
 <a id="OM.G08:source-identifiers-and-exact-editions"></a>
 ## Source identifiers and exact editions
@@ -370,7 +388,7 @@ A reference written as `source:<ID>` resolves to the section `OM.G08:<ID>`. Book
 <a id="OM.G08:SOURCE-SOFTWARE-OPERATIONS-PROFILE"></a>
 ### Software Operations profile and domain patterns
 
-Anna Lubenchenko, *Software Operations — Engineering Suite Application Profile*, edition 1.3.0 (15 October 2026), and *Software Operations DPF*, edition 0.2.0 (21 September 2026). The profile connects software demand, change, release and receiver acceptance. Its domain patterns trace a selected result across work items (SOPS.1), reconcile claims made in different tools (SOPS.3) and distinguish accepted delivery from an outcome that still needs an observer (SOPS.4).
+Anna Lubenchenko’s Software Operations guide connects software demand, change, release and receiver acceptance. It follows a result across work items, reconciles claims made in different tools and distinguishes accepted delivery from an outcome that still needs an observer.
 
 For G09, AOM selected the decisions an IT project, delivery or operations manager can act on, wrote the routes and examples in English and linked each route to an existing AOM method. The routes use AOM questions about task formulation, handoff, acceptance and flow. Examples in G09 are constructed.
 
@@ -388,32 +406,22 @@ Anna Lubenchenko, Operations Manager client skill 0.1.0, AI Operations Manager. 
 
 Anna Lubenchenko, AI Operations Manager, 30 November 2026. Authored synthesis connecting the existing operating methods, causal models, trade-offs and receiving-result guidance in G06 and G07. The entries in those guides point back to the full AOM units; this synthesis does not change their source editions or replace their procedures.
 
-<a id="OM.G08:AOM-OPS-GUIDES-2026-11-26"></a>
+<a id="OM.G08:AOM-OPERATING-GUIDES"></a>
 ### AOM operating-guide synthesis
 
 Anna Lubenchenko, AI Operations Manager, 26 November 2026. Authored operating-guide synthesis covering evidence, receiving work, shared resources, signals and operating choices. The public FPF and book entries identify the methodological source contributions; the AOM units supply their own procedures and constructed examples.
 
-<a id="OM.G08:AOM-PUBLIC-CORPUS-0.6.0"></a>
-### AI Operations Manager public corpus 0.6.0
+<a id="OM.G08:AOM-PUBLIC-CORPUS"></a>
+### AI Operations Manager public corpus
 
-Anna Lubenchenko, AI Operations Manager, public release 0.6.0, CC BY 4.0 for authored corpus text. The source references and contribution accounts in that corpus are the basis retained by this bibliography.
+Anna Lubenchenko, AI Operations Manager. The catalogue lists the published AOM materials. Each material identifies the sources that informed its explanations and constructed examples. Authored corpus text is licensed under CC BY 4.0.
 
-[Public source and retained edition](https://github.com/ansea09/ai-operations-manager/tree/4bc12265587cc9211f33f42cc89224844e6a7102/corpus).
-
-<a id="OM.G08:AOM-R1R4-2026-11-26"></a>
-### AOM R1–R4 design synthesis
-
-Anna Lubenchenko, AI Operations Manager, 26 November 2026. Identifier for the authored R1–R4 design synthesis used in the receiving-work, practice, capability and task-setting material. Its published contribution consists of the AOM explanations and constructed examples identified in the referencing units.
+[Published catalogue](https://operationsmanagement.tools/catalogue).
 
 <a id="OM.G08:AOM-SEVEN-BOOKS-2026-11-26"></a>
 ### AOM integration of the seven-book sources
 
 Anna Lubenchenko, AI Operations Manager, 26 November 2026. Authored integration of the seven editions identified in the seven-book section of this bibliography. The identifier connects the resulting operating explanations, examples and receiving-result contracts to that source family; the individual books retain their authors and edition-specific contributions.
-
-<a id="OM.G08:AOM-user-design-input-2026-11-20"></a>
-### AOM work-request and continuation requirements
-
-Anna Lubenchenko, AI Operations Manager design requirements, 20 November 2026. The requirements distinguish invisible work, an unclaimed necessary continuation, a grounded task formulation and preparation of a method with its next work product and recipient. P11–P14 contain the resulting authored methods.
 
 <a id="OM.G08:FPF-A3.2.DE-423f9d3"></a>
 ### FPF A.3.2.DE — a description for its intended use
