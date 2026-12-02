@@ -173,12 +173,12 @@
       "question": "Who owns the next step while this work waits for approval?",
       "check": "Check whether the receiving person or queue accepted this version and whether the agreed time or trigger for the next action has arrived. If responsibility is established and the action is not yet due, keep the existing arrangement while its conditions hold.",
       "decision_guide": {"label": "Decide whether to follow up now", "section": "OM.G04:diagnostic-assess-waiting"},
-      "phrases": ["waiting for approval", "awaiting approval", "wait for approval", "waiting on approval", "stuck in approvals", "stuck in approval", "awaiting sign off", "waiting for sign off", "pending sign off", "pending approval", "waiting for signoff", "approval queue", "approval backlog", "next owner", "who owns the next step", "who owns this now", "handoff", "hand off", "handover", "hand over"],
+      "phrases": ["waiting for approval", "awaiting approval", "wait for approval", "waiting on approval", "stuck in approvals", "stuck in approval", "awaiting sign off", "waiting for sign off", "pending sign off", "pending approval", "waiting for signoff", "approval queue", "approval backlog"],
       "exclude": [],
       "clues": [
         [["approval", "approvals", "signoff", "sign off", "review queue", "reviewer", "for review", "for a review", "waiting on review", "awaiting review", "qa queue"], ["who has", "who should", "who will", "who own", "whose", "next step", "next action", "pick it up", "pick this up", "acknowledge", "confirm receive", "accepted it", "got it", "take responsibility", "take ownership", "follow up", "waiting", "stuck", "no response", "no reply", "no word"]],
         [["wait", "pending", "stuck", "blocked", "stalled", "sitting", "aging"], ["approval", "sign off", "signoff", "review queue", "reviewer", "awaiting review", "for review", "for a review"]],
-        [["sent", "submitted", "forwarded", "passed", "handed", "queued"], ["who is responsible", "who owns", "whose turn", "who takes", "who picks", "next owner", "no confirmation", "no acknowledgement", "no acknowledgment"]],
+
         [["approval", "signoff", "sign off", "reviewer", "review queue", "for review"], ["send a reminder", "time to remind", "should we remind", "should i remind", "should we chase", "should i chase", "follow up now"]],
         [["approval", "signoff", "sign off", "reviewer", "review queue", "qa queue"], ["still waiting", "still pending", "held up", "stalled", "taking so long", "next action", "who owns", "who is responsible", "what happens next"]]
       ],
