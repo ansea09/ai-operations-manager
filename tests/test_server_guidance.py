@@ -123,6 +123,20 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 self.assertTrue(tool.annotations.readOnlyHint)
             self.assertEqual('ok',self.data(await client.call_tool('read_section',self.args()))['status'])
 
+    async def test_three_first_use_choices_are_discoverable_without_skills(self):
+        async with self.session() as (client, initialized):
+            discovered = await client.list_tools()
+            status_tool = next(tool for tool in discovered.tools if tool.name == 'get_corpus_status')
+            status = await client.call_tool('get_corpus_status', {})
+            self.assertNotIn('startup', self.data(status)['data'])
+            for surface in (initialized.instructions, status_tool.description, status.content[1].text):
+                choices = ['plan personal or team work', 'answer a question about work in progress',
+                           'prepare a case review with colleagues or a client']
+                positions = [surface.index(choice) for choice in choices]
+                self.assertEqual(sorted(positions), positions)
+                self.assertIn('Handle specific requests directly', surface)
+                self.assertIn('include_guide=true', surface)
+
     async def test_software_operations_route_is_discoverable_without_a_skill(self):
         async with self.session() as (client, init):
             status = await client.call_tool('get_corpus_status', {})

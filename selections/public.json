@@ -42,7 +42,7 @@
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.22.0-ia-first-step"
+      "revision": "aom-0.22.0-assistant-scenarios"
     }
   ],
   "unavailable_entries": [
@@ -439,7 +439,7 @@
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
     },
     {
-      "expected_body_sha256": "fc4fe8810ead7ac8133b96e9b4c62b2e278a1981463f0bad1e3dcf8b72cdd98e",
+      "expected_body_sha256": "f6835f5026448bc147645da39843979582859295178ef5dc2059bea424812567",
       "metadata": {
         "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
         "author": "Anna Lubenchenko",
@@ -486,7 +486,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.13.0",
+        "unit_version": "0.14.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/using-ai-operations-manager.md"

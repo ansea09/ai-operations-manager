@@ -1,21 +1,24 @@
 """Client navigation, separate from canonical corpus text and application data."""
 
 ENTRY_FALLBACK = (
-    'First method use: get_corpus_status(include_guide=true), then fully read OM.G05 and any continuation. '
-    'Reuse a complete reading only with the same edition and available context.'
+    'First use: get_corpus_status(include_guide=true). Read all of OM.G05 and any continuation. '
+    'Reuse in that edition while fully in context.'
+)
+
+SCENARIO_ENTRY = (
+    'Without a specific task, offer to plan personal or team work, answer a question about work in progress, '
+    'or prepare a case review with colleagues or a client. Handle specific requests directly.'
 )
 
 BOOTSTRAP = (
-    ENTRY_FALLBACK + ' No installed skill is required. Read the full profile: Software Operations (OM.G09) '
-    'for software delivery or IT service; Manufacturing Operations (OM.G10), production and line-side supply; '
-    'Marketplace Fulfillment and Pickup Networks (OM.G11), shipments, distribution, pickup and returns; '
-    'Maintenance & Field Service Operations (OM.G12), physical-asset maintenance and restoration. '
-    'Choose by result, not industry. For other domains, or if the profile is unavailable, use route="OM.G04". '
-    'See data.situation_entries for observations or proposed changes. If this subset lacks the guide, report it and use the catalogue. '
-    'Use read_materials for full units; finish all portions at one snapshot and check applicability. '
-    'Send only public terms; keep enterprise records in the client. For inquiry or handoff, start the case note: '
-    'return it populated with known case facts, open facts and how to check them. '
-    'The library supplies methods, not case evidence or authority.'
+    ENTRY_FALLBACK + ' ' + SCENARIO_ENTRY + ' Choose the full profile by result: '
+    'OM.G09 Software Operations for software delivery or IT service; OM.G10 Manufacturing Operations for production and line-side supply; '
+    'OM.G11 Marketplace Fulfillment and Pickup Networks for shipping, pickup and returns; '
+    'OM.G12 Maintenance & Field Service Operations for asset maintenance or restoration. '
+    'For other domains or if the profile is unavailable use route="OM.G04". See data.situation_entries for observations or proposed changes. '
+    'If this subset lacks the guide, say so and use the catalogue. Read applicable methods fully at one snapshot with read_materials. '
+    'Use public terms; keep enterprise records in the client. For an inquiry or handoff note, return it populated with known case facts, '
+    'open facts and how to check them. AOM supplies methods, not evidence or authority.'
 )
 
 PARTIAL_STARTUP = (
