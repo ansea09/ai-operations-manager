@@ -35,7 +35,7 @@
       "id": "AOM.Library",
       "language": "en",
       "title": "AI Operations Manager",
-      "version": "0.20.0"
+      "version": "0.21.0"
     }
   ],
   "scope": "authored_public_library_v1",
