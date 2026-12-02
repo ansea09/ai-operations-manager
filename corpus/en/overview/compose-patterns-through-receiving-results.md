@@ -2,9 +2,9 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.7.1
+version: 0.8.0
 language: en
-updated: 2026-12-01
+updated: 2026-12-02
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -64,7 +64,9 @@ Open [Ground the requested work](#OM.G04:diagnostic-ground-request) when its use
 
 For IT project, delivery and operations management, begin with the [Software Operations profile (OM.G09)](software-operations.md). It connects the software change and the running service to the specific receiving decision. Use the general routes below when the work calls for a broader operating question or the profile is unavailable.
 
-For a production planner deciding which order can enter a cell, or a plant manager choosing a buffer, lot size or delivery date, open [Manufacturing Operations (OM.G10)](manufacturing-operations.md). G10 also covers the kit and receiving window at a production line. For a seller shipment, a missed hub departure, a saturated pickup point or a disputed return across a distribution network, start with [Marketplace Fulfillment and Pickup Networks (OM.G11)](marketplace-fulfillment.md). Follow the method that supplies the missing result.
+For a production planner deciding which order can enter a cell, or a plant manager choosing a buffer, lot size or delivery date, open [Manufacturing Operations (OM.G10)](manufacturing-operations.md). G10 also covers the kit and receiving window at a production line. For a seller shipment, a missed hub departure, a saturated pickup point or a disputed return across a distribution network, start with [Marketplace Fulfillment and Pickup Networks (OM.G11)](marketplace-fulfillment.md).
+
+For a physical asset that needs diagnosis, planned maintenance or restoration, open [Maintenance & Field Service Operations (OM.G12)](maintenance-field-service-operations.md). It connects the required function to the feasible visit, intervention and evidence of restoration. Choose by the decision, so a dispatch software release still uses G09 and a production promise affected by downtime may also need G10. Follow the method that supplies the missing result.
 
 Begin with the result the user needs and the consequential fact that remains open. The routes below connect familiar situations to questions the library can answer. Several routes may contribute to one result; choose the missing contribution and reuse a sufficient current account. The [purpose guide G06](operations-management-purpose-and-architecture.md) explains the whole operating practice, while the [concept index G07](../concepts/operations-concepts-and-distinctions.md) resolves terms whose meaning changes the route.
 

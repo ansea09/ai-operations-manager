@@ -61,7 +61,7 @@ class SearchDiscoveryTests(unittest.TestCase):
         toc = response["data"]
         self.assertEqual("publication", toc["facets"]["count_scope"])
         expected = {"software-operations": "OM.G09", "manufacturing-operations": "OM.G10",
-                    "marketplace-fulfillment": "OM.G11"}
+                    "marketplace-fulfillment": "OM.G11", "maintenance-field-service": "OM.G12"}
         self.assertTrue(expected.keys().isdisjoint(row["value"] for row in toc["facets"]["topics"]))
         self.assertEqual(sum(row["count"] for row in toc["facets"]["kinds"]), len(toc["sections"]))
         self.assertEqual(expected.keys(), {profile["id"] for profile in toc["profiles"]})
@@ -103,7 +103,7 @@ class SearchDiscoveryTests(unittest.TestCase):
                 self.assertEqual({}, recovery["active_filters"])
                 self.assertEqual("no_literal_matches", recovery["reason"])
                 routes = [row for row in recovery["suggestions"] if row["kind"] == "question_route"]
-                self.assertEqual({"OM.G04:operating-questions", "OM.G09:choose-the-method", "OM.G10", "OM.G11"},
+                self.assertEqual({"OM.G04:operating-questions", "OM.G09:choose-the-method", "OM.G10", "OM.G11", "OM.G12"},
                                  {row["section"] for row in routes})
                 for row in routes:
                     self.assertEqual(self.snapshot, row["request"]["arguments"]["expected_snapshot"])
@@ -144,6 +144,49 @@ class SearchDiscoveryTests(unittest.TestCase):
         self.assertNotIn("topic", retry["request"]["arguments"])
         self.assertEqual(["OM.G10"], [row["id"] for row in self.library.call(retry["request"])["data"]["results"]])
         self.assertEqual(self.snapshot, guide["request"]["arguments"]["expected_snapshot"])
+
+    def test_maintenance_wording_offers_a_pinned_profile_without_inferring_restoration(self):
+        for query in ("Can a technician visit tomorrow restore the pump?",
+                      "How do we schedule preventive maintenance?", "The field service visit is complete"):
+            with self.subTest(query=query):
+                data = self.search(query)
+                recovery = data["recovery"]
+                self.assertEqual(query, recovery["effective_query"])
+                entry = next(row for row in recovery["entry_terms"] if row["id"] == "maintenance-field-service")
+                self.assertEqual(["OM.G12"], entry["source_sections"])
+                self.assertIn("does not establish restoration", entry["boundary"])
+                choices = [row for row in recovery["suggestions"] if row.get("entry_id") == entry["id"]]
+                self.assertTrue(choices)
+                for choice in choices:
+                    request = choice["request"]
+                    self.assertEqual(self.snapshot, request["arguments"]["expected_snapshot"])
+                    found = self.library.call(request)
+                    self.assertEqual("OM.G12", found["data"]["results"][0]["id"])
+
+    def test_maintenance_locator_does_not_hide_shared_method_readings(self):
+        data = self.search("OM.P05", topic="maintenance-field-service", kind="pattern")
+        self.assertEqual([], data["results"])
+        retry, guide = data["filter_context"]["suggestions"]
+        self.assertEqual("OM.G12", guide["section"])
+        self.assertEqual("pattern", retry["request"]["arguments"]["kind"])
+        self.assertEqual("OM.P05", retry["request"]["arguments"]["query"])
+        self.assertNotIn("topic", retry["request"]["arguments"])
+        found = self.library.call(retry["request"])
+        self.assertEqual(["OM.P05"], [row["id"] for row in found["data"]["results"]])
+
+    def test_maintenance_entry_is_an_option_not_an_industry_diagnosis(self):
+        data = self.search("Is our field service dispatch software release ready?")
+        recovery = data["recovery"]
+        entry = next(row for row in recovery["entry_terms"] if row["id"] == "maintenance-field-service")
+        self.assertIn("software release belongs in Software Operations", entry["boundary"])
+        routes = {row["section"] for row in recovery["suggestions"] if row["kind"] == "question_route"}
+        self.assertIn("OM.G09:choose-the-method", routes)
+        self.assertIn("OM.G12", routes)
+        self.assertFalse(recovery_needed("pipeline maintenance", empty=False))
+        plant = self.search("Where is the line-side kit for the next production run?")
+        self.assertEqual("OM.G10", plant["results"][0]["id"])
+        self.assertNotIn("maintenance-field-service", [
+            row["id"] for row in plant.get("recovery", {}).get("entry_terms", [])])
 
     def test_handover_hints_do_not_expand_nonempty_literal_results(self):
         original = self.search("handover")
@@ -255,7 +298,7 @@ class SearchDiscoveryTests(unittest.TestCase):
         dictionary = json.loads(DICTIONARY_PATH.read_text())
         self.assertTrue(dictionary["definition"])
         self.assertTrue(dictionary["maintenance_rule"])
-        self.assertLessEqual(len(dictionary["entries"]), 8)
+        self.assertLessEqual(len(dictionary["entries"]), 9)
         for entry in dictionary["entries"]:
             for field in ("definition", "boundary", "ordinary_example", "boundary_example"):
                 self.assertTrue(entry[field])
@@ -275,6 +318,7 @@ class SearchDiscoveryTests(unittest.TestCase):
             {"query": "handover"},
             {"query": "OM.G10", "topic": "manufacturing-operations"},
             {"query": "OM.G11", "topic": "marketplace-fulfillment"},
+            {"query": "OM.G12", "topic": "maintenance-field-service"},
         ]
         for args in cases:
             with self.subTest(args=args):

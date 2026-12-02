@@ -1,6 +1,6 @@
 # Finding and connecting operations methods
 
-Version 0.18.0 · 1 December 2026
+Version 0.22.0 · 2 December 2026
 
 ## Purpose and readers
 
@@ -10,7 +10,7 @@ Operations managers use the subject overview and question routes to select a use
 
 ## One publication, several ways to enter
 
-`AOM.Library` remains the publication. It contains 40 readable units: 17 patterns, seven causal models, eleven guides, three cases and two trade-off accounts. Eight separately declared planned units remain unavailable. Existing unit IDs continue to identify the same contributions.
+`AOM.Library` remains the publication. It contains 41 readable units: 17 patterns, seven causal models, twelve guides, three cases and two trade-off accounts. Eight separately declared planned units remain unavailable. Existing unit IDs continue to identify the same contributions.
 
 | Entry | Contribution |
 | --- | --- |
@@ -19,17 +19,24 @@ Operations managers use the subject overview and question routes to select a use
 | [OM.G09: Software Operations](../corpus/en/overview/software-operations.md) | Gives IT project, delivery and operations managers their first domain-specific reading after OM.G05. |
 | [OM.G10: Manufacturing Operations](../corpus/en/overview/manufacturing-operations.md) | Connects a plant decision about release, buffers, shared capacity or a delivery promise to the method it needs. |
 | [OM.G11: Marketplace Fulfillment and Pickup Networks](../corpus/en/overview/marketplace-fulfillment.md) | Follows the marketplace service promise across seller handover, fulfillment and distribution nodes, transport, pickup, customer collection and returns. |
+| [OM.G12: Maintenance & Field Service Operations](../corpus/en/overview/maintenance-field-service-operations.md) | Connects the physical asset's required function to a feasible diagnosis, visit, intervention and verification of restoration. |
 | [OM.G07: Operations Concepts and Distinctions](../corpus/en/concepts/operations-concepts-and-distinctions.md) | Locates definitions and distinctions whose interpretation can change an operating decision. |
 | [OM.G08: Public Sources and Attribution](../corpus/bibliography.md) | Resolves source identifiers to their public bibliographic or attribution entries. |
 | [OM.G05: Using AI Operations Manager](../corpus/en/overview/using-ai-operations-manager.md) | Explains edition selection, discovery, complete reading, search recovery and method use through MCP. |
 
-A topic is independent of a material's kind. The authored topic vocabulary is `work-requests`, `flow-capacity`, `commitments-forecasting`, `handoffs-acceptance`, `practice-capability`, `service-portfolio`, `library-use`, `software-operations`, `manufacturing-operations` and `marketplace-fulfillment`. Each domain topic locates its guide. Follow its links to full methods across topics. A unit can contribute to several topics. The catalogue reports the values and counts available in the selected edition, so clients can discover filters without guessing them.
+A topic is independent of a material's kind. The authored topic vocabulary is `work-requests`, `flow-capacity`, `commitments-forecasting`, `handoffs-acceptance`, `practice-capability`, `service-portfolio`, `library-use`, `software-operations`, `manufacturing-operations`, `marketplace-fulfillment` and `maintenance-field-service`. Each domain topic locates its guide. Follow its links to full methods across topics. A unit can contribute to several topics. The catalogue reports the values and counts available in the selected edition, so clients can discover filters without guessing them.
 
 Question routes are conditional. An old task can be waiting in an accepted queue, lack an accepted recipient, have a changed commitment or have an unreliable record. Those situations require different contributions. A sufficient existing result can finish the inquiry. The route does not infer a diagnosis from a matching title or impose a universal sequence of patterns.
 
+## Maintenance and field service entry
+
+G12 serves decisions about maintaining or restoring the required function of a physical asset. The profile is reachable from server initialization, G05, the home page, the catalogue and search recovery. The `maintenance-field-service` topic locates this guide; it does not restrict applicable general methods to one industry. A profile-filtered search offers the pinned G12 reading and a repeat of the same query without that topic. A deployment of dispatch software remains a G09 decision, while the production quantity affected by equipment downtime may also require G10.
+
+Authored entry phrases such as “field service”, “technician visit” and “preventive maintenance” offer optional short English searches. The original query and literal hits remain unchanged. The entry's boundary warns that a free technician, a completed visit or a closed work order does not establish restoration. Regression checks cover profile discovery and full reading, missing-profile behavior, conditional recovery, and retention of the software and production boundaries.
+
 ## Marketplace fulfillment in 0.18.0
 
-G11 serves operators of a logistics network. A reader deciding whether a pickup promise can be kept can trace the parcel beyond the warehouse to its receiving point. A reader serving a production line starts with G10. The retired `plant-warehouse-operations` catalogue filter points to manufacturing. Search preserves the submitted filter and offers the G10 guide and an explicit retry without the filter. The current catalogue lists only the three active profiles.
+G11 serves operators of a logistics network. A reader deciding whether a pickup promise can be kept can trace the parcel beyond the warehouse to its receiving point. A reader serving a production line starts with G10. The retired `plant-warehouse-operations` catalogue filter points to manufacturing. Search preserves the submitted filter and offers the G10 guide and an explicit retry without the filter. The current catalogue lists four active profiles.
 
 ## Starting with a situation in 0.17.0
 

@@ -2,12 +2,12 @@
 id: OM.G10
 kind: guide
 title: Manufacturing Operations
-version: 0.1.2
+version: 0.1.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-01
+updated: 2026-12-02
 editorial_status: published
 distribution: public
 topics:
@@ -53,6 +53,8 @@ relations:
 A service depot asks for nine calibrated temperature recorders at its receiving bench by 16:05. All nine units are on the test cart. The answer depends on who can run two chamber cycles, when the courier closes the load and whether the depot will sign for a partial shipment. Counting finished assemblies answers none of those questions.
 
 Use this guide when someone must promise a delivery, choose what to put on the floor, or decide which loss of good output to address. Start at the point where the decision takes effect. For a customer promise, work back from receipt. For a shift decision, find ready work that can use a real resource window. For a recurring shortage, examine the stock policy and production capacity over several replenishments. Link order lines, work orders and production lots by quantity and revision. A lot can serve several orders, and an order can draw on several lots. Follow the actual routing and acceptance rule far enough to see who bears the consequence. For a missing kit, jump to [the lot check](#OM.G10:kit). For a machine that alternates between idle shifts and late orders, start with [the shift evidence](#OM.G10:capacity).
+
+For the maintenance policy, repair or return to use of an identified installed asset, use [Maintenance and Field Service Operations](maintenance-field-service-operations.md). Stay with this guide for the resulting production quantity, stock, release or delivery decision. A plant can need both: the maintenance plan supplies an equipment availability condition, and the production plan tests what conforming output can reach its recipient under that condition.
 
 <a id="OM.G10:promise"></a>
 ## Can the depot rely on the 16:05 delivery?
