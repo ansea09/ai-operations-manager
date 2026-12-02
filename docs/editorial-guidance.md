@@ -48,6 +48,12 @@ approval authority. Keep the proposed or agreed status in the fragment. The
 reader must be able to tell whether the condition triggers the work, permits it
 or is necessary before it can occur. A short reply can go straight to the decision.
 
+For example, a tester who reproduces a problem can send the engineer the trace
+and the conditions for a repeat test. Opening a ticket in the team’s tracker is
+a separate decision. Attribute that step to the tester only if a stated team rule
+or delegation assigns it to them. The same distinction applies when a control
+run leaves the original report unexplained.
+
 Describe the actor, object, action, conditions, recipient and observable result
 where they matter. If a term has two plausible meanings that change the work,
 compare the results in the answer before asking for clarification. Say what
