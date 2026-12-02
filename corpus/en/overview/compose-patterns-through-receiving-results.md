@@ -2,9 +2,9 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.11.0
+version: 0.12.0
 language: en
-updated: 2026-12-02
+updated: 2026-12-03
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -62,7 +62,7 @@ Unsure where to start? Describe one occasion in your own words. What happened, a
 
 Ask the person to reframe what matters in their own words before choosing a remedy. Here, ask “Which difficulty should the sentence capture for your shift, and how would you put it in your words? Was it when the lead heard, when the order arrived, or something else?” Use the correction in the next version. If their account already states the affected work and the gap clearly, use it. A problem statement can be the whole requested result.
 
-**Before choosing a method, ask about the scale of possible improvement.** If this difficulty eased, what could improve for the recipient, by roughly how much and over what period? Start with the unit that matters to them, such as orders received on time. Use the facts to give a rough estimate or a bound and show its basis. A direction of improvement or one material obligation can be enough. If the scale is unknown, identify one observation that could narrow it.
+**Before choosing a method, ask about the scale of possible improvement.** Ask the user directly in your first reply, even if they have proposed a fix. “If this difficulty eased, what could improve for the recipient, by roughly how much and over what period?” Use their language and a unit that matters to them, such as orders received on time. If their facts already support a bound, give its basis and ask what part of that opportunity they could realistically reach. Wait for their answer before recommending a method. A qualitative answer or one material obligation can be enough. If they say the scale is unknown, identify one observation that could narrow it.
 
 Suppose 12 of 60 orders missed their promise last month. Those 12 receipts had room to improve. Only four had a recorded warning before the last rerouting opportunity. Acting on those warnings could have helped at most four of the 12. Whether another route was feasible for any of the four is still open. To estimate what a dashboard would add, compare it with how the shift already receives warnings and account for the work it would take to respond.
 
@@ -84,9 +84,11 @@ Open [Ground the requested work](#OM.G04:diagnostic-ground-request) when the eff
 <a id="OM.G04:start-proposed-change"></a>
 ## Check a proposed change
 
-“We need a dashboard for late orders.” Keep the proposed change in the request. Who would use it, at what moment, to make which decision? Check any existing agreement first. If the request also describes an episode, use that evidence directly. Ask for one missing fact when its answer would change the next action.
+“We need a dashboard for late orders.” Keep the proposal in the request. Establish who would use it and what they could still do when a warning arrived. If the user describes an episode, ask what actually happened to the people who needed the result. Use any facts they have already given.
 
-A shift lead may need time to reroute an order. Compare the first usable warning with the last rerouting opportunity on one order. A customer may instead require an agreed daily list of overdue orders. Prepare a sample for that recipient to check against the agreed fields and delivery time. The same dashboard can serve different decisions. An agreed deliverable can proceed to its remaining implementation or acceptance question.
+**Ask the user directly about the scale of the possible improvement in your first reply.** For a shift lead who needs time to reroute an order, ask “Compared with today, how many more orders a week do you think the team could deliver on time with an earlier warning?” Adapt the question to the person, the outcome and a meaningful period. A rough range or an important consequence for one recipient can be enough. If the user already gave an estimate, use it to ask how much of the improvement this change could plausibly deliver.
+
+Make the question the next step. Wait for their answer before selecting a method, outlining a trial or recommending an implementation. If they say they do not know, accept that answer. For example, compare the warning time on one recent order with the last opportunity to reroute it. This can show whether earlier notice would have helped at all. If a customer has already been promised a daily list, its agreed delivery can proceed while the team investigates any additional benefit from earlier warnings.
 
 Open [Ground the requested work](#OM.G04:diagnostic-ground-request) when its use or recipient remains unclear. Open [Prepare the next useful step](#OM.G04:diagnostic-prepare-next-step) when the grounds support a test, design choice or delivery step. Give the recipient a first version of that product. Enter the stated purpose, the proposed change and the scope of any agreement. For a missing fact, say where to check it and how it would change the decision. Reuse an adequate existing result when available.
 

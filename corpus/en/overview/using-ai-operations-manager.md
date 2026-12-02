@@ -2,9 +2,9 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.18.0
+version: 0.19.0
 language: en
-updated: 2026-12-02
+updated: 2026-12-03
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -133,11 +133,13 @@ Choose by the decision and the user's requested scope. A software release at a f
 <a id="OM.G05:choose-a-supported-continuation"></a>
 ## Resolve the consequential choice
 
-Accept the user's own wording and language. For an account of events use [Describe what is happening](compose-patterns-through-receiving-results.md#OM.G04:start-observation). For a requested tool, report or process use [Check a proposed change](compose-patterns-through-receiving-results.md#OM.G04:start-proposed-change). Read the relevant entry directly at the current snapshot when it will help. A mixed account can supply both the episode and the suggested change. Use those details immediately. A known material, a settled requirement or an adequate procedure can be followed directly.
+Accept the user's own wording and language. For an account of events use [Describe what is happening](compose-patterns-through-receiving-results.md#OM.G04:start-observation). For a requested tool, report or process use [Check a proposed change](compose-patterns-through-receiving-results.md#OM.G04:start-proposed-change). Read the relevant entry directly at the current snapshot when it will help. A mixed account can supply both the episode and the suggested change. Even a detailed feature request can leave the choice open. A known material, a settled requirement or an adequate procedure can be followed directly when that is the work the user requested.
 
 If the user is unsure where to start, invite them to describe one occasion. Use an episode already given. **After the episode, ask about consequences.** What actually changed for the recipient? What do they expect could follow, for whom and by when, if work continues this way? Use existing answers and ask only about the consequential gap. Give a first problem statement in the user's language. Keep the reported outcome, possible future loss or opportunity, suspected cause and proposed remedy distinct. Ask the user to restate or correct the part that changes the inquiry in their own words. Incorporate the correction. Reuse a clear formulation they have already given.
 
-**Before choosing a method, ask about the scale of possible improvement.** What could the recipient do or receive if the difficulty eased, and what difference could that make over a stated period? If the facts support a bound, calculate it now with the unit, period and limiting assumption. Distinguish all affected cases from the subset a proposed change could reach. Its additional effect depends on what would happen under current practice. If a number is unavailable, give the supported qualitative consequence and one way to narrow the estimate. Count financial savings only where a payment would actually change. Use the estimate to decide what merits investigation. A settled commitment or immediate protective action can proceed on its existing grounds.
+**Before choosing a method, ask about the scale of possible improvement.** Ask the user directly in your first reply, even when they have already suggested a solution. In their language, ask what could improve for the recipient compared with today, by roughly how much and over what period. For example, “If this worked, how many more requests a week could your team finish on time?” Use the guide to frame that question as the next step. Wait for their answer before selecting a method to read or recommend, outlining a trial or designing an implementation. Naming a metric for someone to collect later leaves the user's estimate unknown.
+
+When the facts already support a bound, calculate it with its unit, period and limiting assumption. Use it in the question to clarify which of the affected cases the proposal could actually help. Accept a rough range, a qualitative answer or “we don't know”. For an unknown estimate, suggest one observation that could narrow it. Count financial savings only where a payment would actually change. Use the answer to decide what merits investigation. A settled commitment or immediate protective action can proceed on its existing grounds.
 
 For an open inquiry, suggest one concrete next step in the same reply, even when the user only reports a situation. Say what to look at or try and what its result would change. If no episode is available yet, inviting one instance is the next step. A suggestion leaves the decision to act with the user. If the user explicitly asks for the formulation alone, deliver it and stop there. Apply the [FPF Tools guidance](#OM.G05:when-to-use-fpf-tools) whenever you are helping the user frame a problem.
 

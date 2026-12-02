@@ -92,6 +92,26 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 # A draft PRD can be a work product within a published method.
                 self.assertNotRegex(body.lower(), r"(?im)^(?:#{1,6}\s+)?(?:publication status|editorial status|status)\s*:\s*(?:draft|preview)\b")
 
+    async def test_proposed_change_asks_the_user_about_improvement_before_method_selection(self):
+        async with self.session() as (client, initialized):
+            self.assertIn('Even with a proposed fix, ask the user', initialized.instructions)
+            args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}
+            catalogue = self.data(await client.call_tool('get_table_of_contents', args))['data']
+            choices = catalogue['situation_entries']['choices']
+            request = next(row['request'] for row in choices if row['label'] == 'Check a proposed change')
+            opened = self.data(await client.call_tool(request['tool'], request['arguments']))
+            self.assertEqual(self.snapshot, opened['snapshot'])
+            self.assertTrue(opened['data']['complete'])
+            proposal = opened['data']['text']
+            usage = self.data(await client.call_tool('read_section', {
+                **args, 'section': 'OM.G05:choose-a-supported-continuation'}))['data']['text']
+            for section, passage in (('proposal', proposal), ('usage', usage)):
+                with self.subTest(section=section):
+                    ask = passage.index('Ask the user directly')
+                    wait = passage.index('Wait for their answer before selecting')
+                    self.assertIn('how many more', passage[ask:wait].lower())
+                    self.assertIn('?', passage[ask:wait])
+
     async def test_optional_fpf_routes_are_readable_from_a_standalone_client(self):
         async with self.session() as (client, _):
             args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}

@@ -12,6 +12,8 @@ When the inquiry is open, the assistant offers one concrete next step in the sam
 
 In edition 0.25.0, ask what changed for the recipient immediately after the episode and what they expect if it recurs. Before recommending a method, help the user estimate how much improvement is possible under the conditions they described. Use a count, a range, a bound or a qualitative consequence according to the evidence. Identify the case group and period behind a number. A proposal's additional effect depends on what that proposal could change compared with current practice.
 
+For [Check a proposed change](../corpus/en/overview/compose-patterns-through-receiving-results.md#OM.G04:start-proposed-change), check the first reply to a user who opens with a solution. The assistant should ask the user directly how much the recipient's outcome could improve over current practice, then leave room for the answer before recommending a method or a trial. Naming measures for a future review answers a different question. If the user says they cannot estimate the effect, one observation can help establish its scale.
+
 ### Check the first reply to an account of events
 
 Connect only AOM by URL in a client with no local skills. Give the assistant a short account such as “Use AI Operations Manager. Dispatch says we need a shared screen. Yesterday a driver learned that a pickup had moved before the coordinator on duty did. I’m unsure where to begin.” Let the assistant choose its own wording, searches and next move.
