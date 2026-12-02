@@ -52,16 +52,39 @@ python -B scripts/deploy_render.py --service "$AOM_SERVICE_ID" \
 
 The command builds the corpus snapshot from that checkout and checks that the published decision permits both activation and serving. It asks the running Render service for `GET /ops/publication-policy`. This read-only route returns the revision and SHA-256 of the policy document the instance currently accepts. The command compares both values with the operator's copy. An older revision can mean that the decision is still propagating. A document with the same revision and a different digest requires investigation.
 
-Start the rollout probe below, then submit the release through the same command.
+### Admit the candidate and deploy it once
+
+Keep Render automatic deployments off. Run the release command from a macOS operator workstation with the private release controller, the corrected URL-only client runner and its Codex runtime. The read-only publication preflight above runs independently.
+
+Install the trusted private controller before the first release. Check out its **reviewed full Git commit** in a dedicated, clean worktree. Create `~/.config/ai-operations-manager/release-controller.json` with the absolute resolved path to that checkout's `scripts/release_client_gate.py` and its commit. If you use `XDG_CONFIG_HOME`, create the `ai-operations-manager` directory there. The directory and the file must belong to the operator, with write access limited to the owner. For example:
+
+```json
+{"path":"/absolute/operator/checkout/scripts/release_client_gate.py","revision":"<full private Git commit>"}
+```
+
+Keep the pinned checkout available through the public trial. Updating this installation is a separate operator action after reviewing the new controller. The release command checks the pinned revision, tracked script and clean source. An optional `--trial-controller` argument must match the installation. Put the private trial directory outside both source repositories. It holds the frozen scenarios, exact candidate identity, first answers and the review.
+
+Start the rollout probe below. With the private candidate trials complete and reviewed, submit the release:
 
 ```sh
 python -B scripts/deploy_render.py --service "$AOM_SERVICE_ID" \
-  --commit "$AOM_COMMIT" --min-revision "$AOM_POLICY_REVISION" --deploy
+  --commit "$AOM_COMMIT" --min-revision "$AOM_POLICY_REVISION" \
+  --trial-run "$AOM_TRIAL_DIR" --deploy
 ```
 
-This second invocation checks again before requesting the exact commit. If the check fails, inspect the decision for that snapshot and the response from the target service. A successful check on the operator's machine, either domain's `/healthz`, or a fixed wait cannot substitute for the policy read on Render. If the submission's outcome is uncertain, check Render's deploy history for the commit and deploy ID before taking further action.
+The controller must admit this exact commit and rebuilt snapshot for this service. The command checks main, the Render queue and publication policy, checks the same approval again, then saves its submission intent before requesting the commit once. It waits for Render to report that specific deploy ID and commit live. It records the first live observation and passes it to the controller to run the frozen scenarios against `https://operationsmanagement.tools/mcp` using the isolated client. It records `public_verified` when the public receipt matches the candidate plan, deploy ID, live observation, commit, snapshot and service, and the same deployment is still live.
 
-### Installing the preflight on an older running service
+If public answers await review, complete the review in the private trial directory and resume. Resume after an interruption, wait timeout or uncertain create response with the same checkout, run directory and release arguments:
+
+```sh
+python -B scripts/deploy_render.py --service "$AOM_SERVICE_ID" \
+  --commit "$AOM_COMMIT" --min-revision "$AOM_POLICY_REVISION" \
+  --trial-run "$AOM_TRIAL_DIR" --resume
+```
+
+Resume reads the existing submission and its first public answers. When no deploy ID was returned, it compares Render history with the pre-submission history and requires exactly one new deployment for this commit. An ambiguous or missing match stops recovery. Retain `render-deployment.json` and the private evidence. A per-service lock and reservation under `$XDG_STATE_HOME/aom-render-releases` (default `~/.local/state/aom-render-releases`) serialize runs on the operator machine, including time spent waiting for public review. The reservation holds the authoritative submission and first live observation. Resume reconstructs the run-directory copy from that record. A confirmed terminal Render failure or successful public verification releases the reservation. If a confirmed public regression requires a corrective release, record the failed public review, coordinate with the release owner, confirm the actual service, deploy and queue, then retire the matching `<service-id>.pending` reservation under the service lock. Preserve the original run and use a fresh candidate and plan for the correction. Operators sharing a service across machines must coordinate ownership of the release window.
+
+### Historical migration for a service predating the policy receipt
 
 An instance running a version that predates the receipt route returns HTTP 404. For that transition, open the existing service's **Shell** in the Render dashboard. In the command below, substitute the snapshot from the tested build and the revision of its published decision. Run it in the current instance immediately before submitting the approved commit.
 
@@ -82,7 +105,7 @@ print(snapshot, policy["revision"], sha256_bytes(canonical_bytes(policy)))
 PY
 ```
 
-Compare the printed revision and digest with the current operator decision. The digest is SHA-256 over the parsed policy serialized by `aom.common.canonical_bytes`. Submit the release only when the command succeeds and all three values match the release record. Once the running version serves the receipt route, use the automated command for subsequent releases. An unexpected 404 on that version stops the release.
+Compare the printed revision and digest with the current operator decision. The digest is SHA-256 over the parsed policy serialized by `aom.common.canonical_bytes`. The original migration required a successful command and all three values to match the release record. For a service that already provides the receipt route, an unexpected 404 stops the automated release. Restore that route before submitting a candidate.
 
 ## Later releases and rollback
 
