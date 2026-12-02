@@ -46,6 +46,10 @@ The two situation entries address what a reader knows on arrival. One begins wit
 
 The site offers the entries beside discovery and after a zero-hit search. The MCP catalogue and empty-search result supply equivalent, snapshot-pinned reading requests under `situation_entries` when the selected edition contains the sections. These publication-wide choices are independent of the query and active filters. Literal hit counts, working-question suggestions and direct material retrieval retain their separate meanings. The opening guide tells a URL-only assistant how to use the entries in conversation.
 
+## Deciding whether an approval needs a reminder
+
+The approval question in search has a direct link to the waiting decision before its method choices. MCP clients can follow the optional `data.question_routes[].decision_guide.request` at the returned snapshot. The short approval page also explains the three possible actions. Confirm responsibility if receipt is unclear, keep the agreement while its conditions hold and the next action is still ahead, or check whether a due action has already happened and follow up if it remains outstanding. P12 helps reconcile an unresolved handoff. P03 applies when the team also needs to explain a delay.
+
 ## Problem descriptions and causal explanations in 0.23.0
 
 A reader can enter G04 through an observed problem. The busy-team, urgent-work and repeat-contact questions each identify the receiving result, competing mechanisms, a distinguishing observation and a conditional next use. M02 explains readiness, variation and waiting. M06 explains displacement and the recovery of commitments. Repeat contact draws on M05, P02 and P16. Each explanation can serve more than one problem or profile. A known fact can settle a local decision while the cause of a recurring loss remains open.

@@ -428,6 +428,11 @@ def create_app(store, *, public=None, ready_snapshot=None):
         for route in routes:
             args = route['request']['arguments']
             question = anchor(unit_url(args['section'], args['publication'], snapshot), route['question'])
+            decision_link = ''
+            if guide := route.get('decision_guide'):
+                target = guide['request']['arguments']
+                decision_link = '<p>' + anchor(unit_url(target['section'], target['publication'], snapshot),
+                                              guide['label']) + '</p>'
             choices = []
             for choice in route['choices']:
                 target = choice['request']['arguments']
@@ -435,8 +440,9 @@ def create_app(store, *, public=None, ready_snapshot=None):
                                 choice['title'] + ' (' + choice['unit'] + ')')
                 choices.append('<li>' + escape(choice['when']) + ' ' + method + ' — ' +
                                escape(choice['work_product']) + '</li>')
+            methods = '<ul>' + ''.join(choices) + '</ul>' if choices else ''
             cards.append('<article><h3>' + question + '</h3><p>' + escape(route['check']) +
-                         '</p><ul>' + ''.join(choices) + '</ul></article>')
+                         '</p>' + decision_link + methods + '</article>')
         return '<section aria-label="Working questions"><h2>Working questions</h2>' + ''.join(cards) + '</section>'
 
     def situation_navigation(data, snapshot):

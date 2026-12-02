@@ -207,6 +207,37 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                             self.assertTrue(any(urlsplit(link).path == '/unit/OM.G04:' + next_section
                                                 for link in read.links))
 
+    async def test_approval_search_and_short_page_open_the_same_waiting_decision(self):
+        short = 'OM.G04:approval-wait'
+        decision = 'OM.G04:diagnostic-assess-waiting'
+        label = 'Decide whether to follow up now'
+        async with self.web() as web:
+            response = await web.get('/search', params={'q': 'waiting for approval', 'snapshot': self.snapshot})
+            search = self.html(response)
+            decision_url = search.href_for(label)
+            self.assertEqual('/unit/' + decision, urlsplit(decision_url).path)
+            self.assertEqual({'publication': ['AOM.Library'], 'snapshot': [self.snapshot]},
+                             parse_qs(urlsplit(decision_url).query))
+            for uid in ('OM.P12', 'OM.P03'):
+                method_label = self.units[uid]['metadata']['title'] + ' (' + uid + ')'
+                self.assertLess(search.labels.index(label), search.labels.index(method_label))
+
+            short_urls = {url for url in search.links if urlsplit(url).path == '/unit/' + short}
+            self.assertEqual(1, len(short_urls))
+            short_page = await web.get(short_urls.pop())
+            self.html(short_page)
+            body = ReaderHTML()
+            body.feed(short_page.text.split('<div class="reading-body">', 1)[1].split('</div>', 1)[0])
+            self.assertIn(decision_url, body.links)
+            selected = self.html(await web.get(decision_url))
+            expected, _ = select_text(self.source('OM.G04'), 'OM.G04', decision)
+            self.assertEqual(expected, ''.join(selected.canonical))
+
+            filtered = await web.get('/search', params={'q': 'waiting for approval', 'kind': 'guide',
+                                                        'snapshot': self.snapshot})
+            self.assertEqual(decision_url, self.html(filtered).href_for(label))
+            self.assertNotIn('<ul></ul>', filtered.text)
+
     async def test_library_chrome_and_filter_only_search_use_the_active_edition(self):
         async with self.web() as web:
             home = await web.get('/')

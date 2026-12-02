@@ -2927,6 +2927,7 @@
         "request": {
           "$ref": "#/$defs/recovery_read_request"
         },
+        "decision_guide": {"$ref": "#/$defs/reader_choice"},
         "choices": {
           "type": "array",
           "items": {
@@ -2973,6 +2974,23 @@
       "additionalProperties": false
     },
     "browse_questions": {"$ref": "#/$defs/reader_choice_menu"},
+    "reader_choice": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "request": {
+          "$ref": "#/$defs/recovery_read_request"
+        }
+      },
+      "required": [
+        "label",
+        "request"
+      ],
+      "additionalProperties": false
+    },
     "reader_choice_menu": {
       "type": "object",
       "properties": {
@@ -2984,23 +3002,7 @@
         },
         "choices": {
           "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "label": {
-                "type": "string",
-                "minLength": 1
-              },
-              "request": {
-                "$ref": "#/$defs/recovery_read_request"
-              }
-            },
-            "required": [
-              "label",
-              "request"
-            ],
-            "additionalProperties": false
-          }
+          "items": {"$ref": "#/$defs/reader_choice"}
         }
       },
       "required": [
