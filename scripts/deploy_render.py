@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -20,7 +21,7 @@ if str(ROOT) not in sys.path:
 
 from aom.admission import FLAGS
 from aom.common import AOMError, canonical_bytes, sha256_bytes
-from aom.release_policy import _unique, parse_policy
+from aom.policy_document import _unique, parse_policy
 from scripts.build_release import build_release
 from scripts.check_public_package import check
 
@@ -71,6 +72,11 @@ def candidate_snapshot(commit):
 
 
 def authority_policy(timeout):
+    repository = os.environ.get('AOM_OPERATOR_POLICY_REPOSITORY')
+    if repository:
+        from scripts.publish_policy import read_authority
+        with tempfile.TemporaryDirectory(prefix='aom-policy-preflight-') as state:
+            return read_authority(repository, Path(state), timeout)
     # The Contents API resolves the moving operator branch on each read; deploys cannot pin an old permit.
     encoded = github(f'contents/policy.json?ref={POLICY_BRANCH}', '.content', timeout)
     raw = base64.b64decode(''.join(encoded.split()), validate=True)
@@ -107,7 +113,7 @@ def matching_policy(origin, snapshot, min_revision, wait):
         if remaining <= 0:
             message = 'The policy views did not match before the deadline.'
             if previous and last_seen:
-                message += f' GitHub revision {previous["revision"]}, Render revision {last_seen["revision"]}.'
+                message += f' Authority revision {previous["revision"]}, Render revision {last_seen["revision"]}.'
             raise Refused(message)
         return min(10, remaining)
 

@@ -30,6 +30,26 @@ Inspect the structured startup log before repeating a failed deployment. `startu
 
 Set the private pagination key on each instance from the same Render secret. Preserve the current 32-byte key when migrating. Newly generated keys belong to independent test installations. Pagination across replacement instances is supported for the same snapshot and compatible cursor rules. On an edition change, a client receiving snapshot_mismatch obtains the active snapshot and restarts the affected operation.
 
+### Two delivery origins
+
+The optional replicated mode distributes the same edition decisions to two read-only HTTPS origins. An operator commits `policy.json` once to the writable `aom-publication-control` branch. Two delivery workers fetch that branch independently and sign their copies using the operator's Ed25519 key. AOM needs only the public key. The decision still applies to an edition, including its exact historical citation links. The public receipt identifies the decision's revision and content hash across both origins.
+
+Choose two separately available read/write paths and one writable decision repository accessible during the planned outage. Give each origin an authenticated, atomic HTTPS PUT for one object and an HTTPS GET for the resulting public object. The issuer uses a direct URL and accepts a successful PUT with status 200, 201 or 204. Use a private worker host with a synchronized clock, authenticated Git reads, and one persistent state directory and write credential per destination. An outage of the repository or both delivery workers eventually closes reading when the last signed decisions expire.
+
+1. Outside the source tree, run `python -B scripts/publish_policy.py keygen --key "$ISSUER_KEY"` once. Retain the owner-only signing key on the trusted worker host and record the printed public key. Use a dedicated key for each authority and environment.
+2. Run one supervised instance of the following command per origin, each with its own state directory and destination. Supply the destination's write credential to its worker through `AOM_POLICY_WRITE_TOKEN` when the destination uses bearer authentication. Configure the object for atomic replacement and restrict write access to its issuer.
+
+   ```bash
+   python -B scripts/publish_policy.py deliver --repository "$POLICY_REPOSITORY" \
+     --state-dir "$WORKER_STATE" --key "$ISSUER_KEY" --destination "$WRITE_URL"
+   ```
+
+   Each worker confirms the current branch at the writable authority every ten seconds. Its persistent Git reference records the last accepted commit. A failed fetch, a backwards history or a conflicting revision prevents renewal. A frozen checkout is unsuitable as an authority. Use `--once` for a single delivery.
+3. Check that both origins return fresh signed decisions for the intended snapshot. Set `AOM_RELEASE_POLICY_URL` to the first signed object, `AOM_RELEASE_POLICY_RESERVE_URL` to the second and `AOM_RELEASE_POLICY_VERIFY_KEY` to the printed public key. Configure the three values together. Sites using the original single URL continue to serve the v1 policy document. If the writable authority is outside the usual GitHub repository, set `AOM_OPERATOR_POLICY_REPOSITORY` on the machine running the release preflight.
+4. Rehearse a switch with the primary origin offline. From one operator push, time how long the other origin takes to receive an edition withdrawal and when the site's historical link and MCP guidance stop offering it. Verify complete reads in the active edition throughout. For rollback to a single-source application, first confirm the legacy v1 endpoint is updated by the current authority and enforces its latest withdrawals. Rolling back the code cannot establish that fact.
+
+The 30-second validity starts before the worker fetches the decision. A delayed delivery or a repeated GET cannot renew it. Keep issuer and reader clocks synchronized. A slow or unavailable primary, an expired signed copy or a copy older than the revision already seen allows a reserve read within the request's existing timeout budget. A definitive denial applies immediately on acceptance. A bad signature, conflicting content at an accepted revision or failed TLS verification closes the read. Monitor each worker's delivery result, revision and absolute expiration. A successful HTTP GET alone cannot establish freshness.
+
 ## First migration from a Render disk
 
 1. Record the current service ID, both direct hostnames, exact Git commit, disk ID, active and previous snapshots, disposition revision and deployment settings. Keep an independently restorable encrypted copy of the entire disk store, including its hidden files, history, indexes and cursor key. Coordinate administrative writes during backup. Recheck the state immediately before cutover. Follow the [portable restoration procedure](deployment.md#backup-and-isolated-restoration). Keep secrets and backup material out of Git and build artifacts.

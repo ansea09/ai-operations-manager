@@ -1,9 +1,7 @@
 """Read publication decisions from the operator's release-independent HTTPS source."""
 from http.client import HTTPException
-import json
 import os
 from pathlib import Path
-import re
 import secrets
 import ssl
 import threading
@@ -14,18 +12,18 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from .admission import FLAGS
 from .common import AOMError, canonical_bytes, sha256_bytes
+from .policy_document import (FORMAT, FRESH_SECONDS, MAX_BYTES, MAX_LEASE_BYTES,
+                              ExpiredLease, parse_policy, read_lease, verification_key)
 
-FRESH_SECONDS = 30
 FETCH_TIMEOUT = 2
 STARTUP_WAIT_SECONDS = 60
 STARTUP_FETCH_TIMEOUT = 5
-MAX_BYTES = 65536
-FORMAT = "aom-publication-control-v1"
-_HASH = re.compile("[0-9a-f]{64}")
 _lock = threading.Lock()
 _source = None
 _last = None
 _expires = 0.0
+_signed_until = 0
+_clock_offset = None
 _retry_after = 0.0
 _last_failure = None
 
@@ -64,53 +62,25 @@ def managed(store):
     return "AOM_RELEASE_DIR" in os.environ or marker.exists() or marker.is_symlink()
 
 
-def _unique(pairs):
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            raise ValueError("Duplicate publication decision field.")
-        result[key] = value
-    return result
-
-
-def parse_policy(raw):
-    if len(raw) > MAX_BYTES:
-        raise ValueError("Publication control exceeds its size limit.")
-    try:
-        doc = json.loads(raw, object_pairs_hook=_unique)
-    except RecursionError as exc:
-        raise ValueError("Invalid publication control nesting.") from exc
-    if (not isinstance(doc, dict) or set(doc) != {"format", "revision", "editions"}
-            or doc["format"] != FORMAT or type(doc["revision"]) is not int
-            or doc["revision"] < 1 or not isinstance(doc["editions"], dict)):
-        raise ValueError("Invalid publication control record.")
-    for snapshot, item in doc["editions"].items():
-        if (not _HASH.fullmatch(snapshot) or not isinstance(item, dict)
-                or set(item) != {"disposition", "replacement"}
-                or not isinstance(item["disposition"], str) or item["disposition"] not in FLAGS):
-            raise ValueError("Invalid edition disposition.")
-        replacement = item["replacement"]
-        if replacement is not None and (not isinstance(replacement, str)
-                or not _HASH.fullmatch(replacement) or replacement == snapshot):
-            raise ValueError("Invalid replacement edition.")
-        if item["disposition"] == "corrected" and replacement is None:
-            raise ValueError("Corrected edition requires a replacement.")
-    return doc
-
-
 class _NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *args):
         return None
 
 
-def _fetch(url, *, timeout=FETCH_TIMEOUT, refresh=False):
+def _origin(url):
     try:
         target = urlsplit(url)
+        port = target.port
     except ValueError as exc:
         raise PublicationPolicyError("policy_configuration_invalid") from exc
     if (target.scheme != "https" or not target.hostname or target.username is not None
-            or target.password is not None or target.fragment or target.query):
+            or target.password is not None or target.fragment or target.query or port == 0):
         raise PublicationPolicyError("policy_configuration_invalid")
+    return target.hostname, port or 443
+
+
+def _read_bytes(url, timeout, refresh, limit):
+    _origin(url)
     # A distinct CDN cache key each interval bounds reuse of a mutable branch.
     query = f"aom_interval={int(time.time()) // FRESH_SECONDS}"
     if refresh:
@@ -125,43 +95,105 @@ def _fetch(url, *, timeout=FETCH_TIMEOUT, refresh=False):
             raise _http_failure(response.status)
         length = response.getheader("Content-Length")
         expected = int(length) if length is not None else None
-        if expected is not None and not 0 <= expected <= MAX_BYTES:
+        if expected is not None and not 0 <= expected <= limit:
             raise PublicationPolicyError("policy_document_invalid")
         body = bytearray()
-        while time.monotonic() < deadline and len(body) <= MAX_BYTES:
-            chunk = response.read1(MAX_BYTES + 1 - len(body))
+        while time.monotonic() < deadline and len(body) <= limit:
+            chunk = response.read1(limit + 1 - len(body))
             if not chunk:
                 if time.monotonic() >= deadline:
                     raise PublicationPolicyError("policy_fetch_timeout", retryable=True)
                 if expected is not None and len(body) != expected:
                     raise PublicationPolicyError("policy_response_incomplete", retryable=True)
-                return parse_policy(body)
+                return body
             body.extend(chunk)
-        if len(body) > MAX_BYTES:
+        if len(body) > limit:
             raise PublicationPolicyError("policy_document_invalid")
         raise PublicationPolicyError("policy_fetch_timeout", retryable=True)
 
 
+def _fetch(url, *, timeout=FETCH_TIMEOUT, refresh=False):
+    return parse_policy(_read_bytes(url, timeout, refresh, MAX_BYTES))
+
+
+def _check_revision(doc):
+    if _last is not None and (doc["revision"] < _last["revision"]
+            or doc["revision"] == _last["revision"] and doc != _last):
+        raise PublicationPolicyError("policy_revision_conflict")
+
+
+def _lease_now():
+    """Do not extend a signed permit if the wall clock steps backwards while serving."""
+    global _clock_offset
+    tick = time.monotonic()
+    offset = time.time() - tick
+    if _clock_offset is None or offset > _clock_offset:
+        _clock_offset = offset
+    return tick + _clock_offset
+
+
+def _replicated(primary, reserve, key_hex, timeout):
+    if _origin(primary) == _origin(reserve):
+        raise PublicationPolicyError("policy_configuration_invalid")
+    try:
+        key = verification_key(key_hex)
+    except ValueError as exc:
+        raise PublicationPolicyError("policy_configuration_invalid") from exc
+    deadline = time.monotonic() + timeout
+    for index, url in enumerate((primary, reserve)):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise PublicationPolicyError("policy_fetch_timeout", retryable=True)
+        try:
+            raw = _read_bytes(url, remaining if index else remaining / 2, True, MAX_LEASE_BYTES)
+            doc, until = read_lease(raw, key, _lease_now())
+            if _last is not None and doc["revision"] < _last["revision"]:
+                raise PublicationPolicyError("policy_replica_behind", retryable=True)
+            _check_revision(doc)
+            if time.monotonic() >= deadline:
+                raise PublicationPolicyError("policy_fetch_timeout", retryable=True)
+            return doc, until
+        except (ValueError, OSError, HTTPException, AOMError) as exc:
+            failure = (PublicationPolicyError("policy_lease_expired", retryable=True)
+                       if isinstance(exc, ExpiredLease) else _failure(exc))
+            if index or not failure.retryable:
+                if failure is exc:
+                    raise
+                raise failure from exc
+
+
 def _current(*, refresh=False, timeout=FETCH_TIMEOUT):
-    global _source, _last, _expires, _retry_after, _last_failure
+    global _source, _last, _expires, _signed_until, _retry_after, _last_failure
     url = os.environ.get("AOM_RELEASE_POLICY_URL", "")
+    reserve = os.environ.get("AOM_RELEASE_POLICY_RESERVE_URL", "")
+    key_hex = os.environ.get("AOM_RELEASE_POLICY_VERIFY_KEY", "")
     if not url:
         raise PublicationPolicyError("policy_source_missing")
     with _lock:
-        if _source != url:
-            _source, _last, _expires, _retry_after = url, None, 0.0, 0.0
+        source = (url, reserve, key_hex)
+        if _source != source:
+            _source, _last, _expires, _signed_until, _retry_after = source, None, 0.0, 0, 0.0
             _last_failure = None
         now = time.monotonic()
-        if not refresh and _last is not None and now < _expires:
+        if (not refresh and _last is not None and now < _expires
+                and (not _signed_until or _lease_now() < _signed_until)):
             return _last
         if not refresh and now < _retry_after:
             reason, retryable = _last_failure or ("policy_refresh_backoff", True)
             raise PublicationPolicyError(reason, retryable=retryable)
         try:
-            latest = _fetch(url, timeout=timeout, refresh=refresh)
-            if _last is not None and (latest["revision"] < _last["revision"]
-                    or latest["revision"] == _last["revision"] and latest != _last):
-                raise PublicationPolicyError("policy_revision_conflict")
+            if bool(reserve) != bool(key_hex):
+                raise PublicationPolicyError("policy_configuration_invalid")
+            if reserve:
+                latest, until = _replicated(url, reserve, key_hex, timeout)
+                remaining = until - _lease_now()
+                if remaining <= 0:
+                    raise PublicationPolicyError("policy_lease_expired", retryable=True)
+                expires = min(now + FRESH_SECONDS, time.monotonic() + remaining)
+            else:
+                latest = _fetch(url, timeout=timeout, refresh=refresh)
+                _check_revision(latest)
+                until, expires = 0, now + FRESH_SECONDS
         except (ValueError, OSError, HTTPException, AOMError) as exc:
             # A forced refresh failure also invalidates a still-fresh cached permit.
             _expires = 0.0
@@ -172,7 +204,7 @@ def _current(*, refresh=False, timeout=FETCH_TIMEOUT):
             if failure is exc:
                 raise
             raise failure from exc
-        _last, _expires = latest, now + FRESH_SECONDS
+        _last, _expires, _signed_until = latest, expires, until
         _retry_after, _last_failure = 0.0, None
         return latest
 
