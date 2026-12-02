@@ -128,6 +128,69 @@ class ReserveReaderTests(unittest.TestCase):
         self.sources[RESERVE] = self.lease(1)
         self.assertTrue(reader.decision(SNAPSHOT)["serve"])
 
+    def test_fast_start_recovers_on_delayed_reserve_renewals_after_alignment(self):
+        self.wall = 1027
+        self.sources[PRIMARY] = signed_lease(document(1), 998, self.key)
+        self.assertTrue(reader.decision(SNAPSHOT)["serve"])
+        self.sources[PRIMARY] = TimeoutError()
+        receipts = []
+        for elapsed in range(1, 122):
+            self.tick, self.wall = 50 + elapsed, 1000 + elapsed
+            # The issuer renews every ten seconds. Delivery takes four seconds.
+            issued = (self.wall - 4) // 10 * 10
+            self.sources[RESERVE] = signed_lease(document(2), issued, self.key)
+            try:
+                result = reader.decision(SNAPSHOT)
+            except reader.PublicationPolicyError as error:
+                self.assertEqual("policy_lease_expired", error.reason)
+            else:
+                if result["revision"] == 2 and result["serve"]:
+                    receipts.append(elapsed)
+        self.assertTrue(receipts, "The aligned reader never admitted a reserve renewal")
+        self.assertLessEqual(receipts[0], 60)
+        self.assertEqual(list(range(receipts[0], 122)), receipts)
+
+    def test_rollback_does_not_extend_an_unseen_copy_already_issued_at_bootstrap(self):
+        self.sources[PRIMARY] = self.lease(1, age=29)
+        self.assertTrue(reader.decision(SNAPSHOT)["serve"])
+        self.advance(2)
+        self.wall -= 20
+        self.sources[PRIMARY] = TimeoutError()
+        self.sources[RESERVE] = signed_lease(document(1), 972, self.key)
+        with self.assertRaises(reader.PublicationPolicyError) as error:
+            reader.decision(SNAPSHOT)
+        self.assertEqual("policy_lease_expired", error.exception.reason)
+
+    def test_correction_during_signature_verification_preserves_the_first_deadline(self):
+        original = reader.read_lease
+        self.wall = 1027
+        self.sources[PRIMARY] = self.sources[RESERVE] = signed_lease(document(1), 998, self.key)
+
+        def correct_after_verification(*args):
+            result = original(*args)
+            self.wall -= 27
+            return result
+
+        with patch.object(reader, "read_lease", side_effect=correct_after_verification):
+            self.assertTrue(reader.decision(SNAPSHOT)["serve"])
+        self.advance(2)
+        with self.assertRaises(reader.PublicationPolicyError) as error:
+            reader.decision(SNAPSHOT)
+        self.assertEqual("policy_lease_expired", error.exception.reason)
+
+    def test_fast_start_never_reopens_a_withdrawal_on_clock_correction(self):
+        self.wall = 1027
+        self.sources[PRIMARY] = signed_lease(document(2, "unavailable"), 998, self.key)
+        self.assertFalse(reader.decision(SNAPSHOT)["serve"])
+        self.wall -= 27
+        self.advance(40)
+        self.sources[PRIMARY] = self.lease(1)
+        self.sources[RESERVE] = self.lease(2, "unavailable")
+        self.assertFalse(reader.decision(SNAPSHOT, refresh=True)["serve"])
+        self.sources[RESERVE] = TimeoutError()
+        with self.assertRaises(reader.PublicationPolicyError):
+            reader.decision(SNAPSHOT, refresh=True)
+
     def test_small_forward_step_cannot_narrow_all_subsequent_windows(self):
         self.assertTrue(reader.decision(SNAPSHOT)["serve"])
         self.advance(1)

@@ -125,13 +125,14 @@ class _LeaseClock:
     """Track signed windows for one authority. The caller holds _lock."""
 
     def __init__(self):
-        self.offset = None
+        self.issuer_offset = None
+        self.initial_offset = None
         self.expired_until = 0
         self.deadlines = {}
 
     def now(self, tick):
         wall = time.time()
-        return wall if self.offset is None else max(wall, tick + self.offset)
+        return wall if self.issuer_offset is None else max(wall, tick + self.issuer_offset)
 
     def retire(self, until):
         if until > self.expired_until:
@@ -146,19 +147,33 @@ class _LeaseClock:
         self.retire(expired)
         return now
 
-    def accept(self, until, tick):
-        now = self.check(tick)
+    def accept(self, until, tick, verified_now):
+        now = max(self.check(tick), verified_now)
         if until <= self.expired_until or now >= until:
             raise ExpiredLease(until)
         deadline = tick + (until - now)
-        if until in self.deadlines:
-            deadline = min(deadline, self.deadlines[until])
-        # Bootstrap on a valid receipt. Only the issuer can advance the running
-        # time reference after that; a fast local wall sample cannot ratchet it up.
-        if self.offset is None:
-            self.offset = now - tick
+        # All leases last the same number of seconds. A bound on a later expiry
+        # also bounds an earlier one, even if it arrives from the other origin.
+        for end, bound in self.deadlines.items():
+            if until <= end:
+                deadline = min(deadline, bound - (end - until))
+        if tick >= deadline:
+            raise ExpiredLease(until)
+
+        issued_offset = (until - FRESH_SECONDS) - tick
+        if self.issuer_offset is None:
+            self.issuer_offset = issued_offset
+            self.initial_offset = now - tick
         else:
-            self.offset = max(self.offset, (until - FRESH_SECONDS) - tick)
+            self.issuer_offset = max(self.issuer_offset, issued_offset)
+
+        # Protect even an unseen copy that could already have been issued at
+        # this reading. This wall observation applies only through that window.
+        # A later local jump cannot advance it without issuer corroboration.
+        observed = min(now, tick + max(self.initial_offset, self.issuer_offset))
+        horizon = int(observed) + FRESH_SECONDS
+        horizon_tick = tick + (horizon - observed)
+        self.deadlines[horizon] = min(self.deadlines.get(horizon, horizon_tick), horizon_tick)
         self.deadlines[until] = deadline
         return deadline
 
@@ -180,14 +195,17 @@ def _replicated(primary, reserve, key_hex, timeout):
             raise PublicationPolicyError("policy_fetch_timeout", retryable=True)
         try:
             raw = _read_bytes(url, remaining if index else remaining / 2, True, MAX_LEASE_BYTES)
-            doc, until = read_lease(raw, key, _lease_clock.check(time.monotonic()))
+            checked_at = time.monotonic()
+            checked_now = _lease_clock.check(checked_at)
+            doc, until = read_lease(raw, key, checked_now)
             if _last is not None and doc["revision"] < _last["revision"]:
                 raise PublicationPolicyError("policy_replica_behind", retryable=True)
             _check_revision(doc)
             tick = time.monotonic()
             if tick >= deadline:
                 raise PublicationPolicyError("policy_fetch_timeout", retryable=True)
-            return doc, until, _lease_clock.accept(until, tick)
+            verified_now = checked_now + (tick - checked_at)
+            return doc, until, _lease_clock.accept(until, tick, verified_now)
         except ExpiredLease as exc:
             _lease_clock.retire(exc.until)
             if index:
