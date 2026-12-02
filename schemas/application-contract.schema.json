@@ -696,59 +696,7 @@
           "additionalProperties": false
         },
         {
-          "type": "object",
-          "properties": {
-            "tool": {
-              "const": "read_section"
-            },
-            "arguments": {
-              "type": "object",
-              "properties": {
-                "publication": {
-                  "type": "string",
-                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
-                },
-                "section": {
-                  "type": "string",
-                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
-                },
-                "expected_snapshot": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "offset": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "limit": {
-                  "type": "integer",
-                  "minimum": 1
-                },
-                "through": {
-                  "type": "string",
-                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
-                },
-                "detail_level": {
-                  "enum": [
-                    "compact",
-                    "full"
-                  ],
-                  "description": "Omitted means full for backward compatibility. Compact preserves text, citations, offsets and reading context while replacing expanded unit metadata with its compact summary and an explicit metadata_request."
-                }
-              },
-              "required": [
-                "publication",
-                "section",
-                "expected_snapshot"
-              ],
-              "additionalProperties": false
-            }
-          },
-          "required": [
-            "tool",
-            "arguments"
-          ],
-          "additionalProperties": false
+          "$ref": "#/$defs/section_read_request"
         },
         {
           "$ref": "#/$defs/read_materials_request"
@@ -785,6 +733,61 @@
           "additionalProperties": false
         }
       ]
+    },
+    "section_read_request": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "const": "read_section"
+        },
+        "arguments": {
+          "type": "object",
+          "properties": {
+            "publication": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+            },
+            "section": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+            },
+            "expected_snapshot": {
+              "type": "string",
+              "minLength": 1
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "through": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?::[A-Za-z0-9][A-Za-z0-9._-]{0,127})?(?![\\s\\S])"
+            },
+            "detail_level": {
+              "enum": [
+                "compact",
+                "full"
+              ],
+              "description": "Omitted means full for backward compatibility. Compact preserves text, citations, offsets and reading context while replacing expanded unit metadata with its compact summary and an explicit metadata_request."
+            }
+          },
+          "required": [
+            "publication",
+            "section",
+            "expected_snapshot"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "tool",
+        "arguments"
+      ],
+      "additionalProperties": false
     },
     "response": {
       "oneOf": [
@@ -1324,6 +1327,49 @@
               "required": [
                 "code",
                 "message"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "tool",
+            "status",
+            "snapshot",
+            "error"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "const": "read_pattern"
+            },
+            "status": {
+              "const": "error"
+            },
+            "snapshot": {
+              "type": "string",
+              "minLength": 1
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "const": "invalid_argument"
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "recovery": {
+                  "$ref": "#/$defs/section_read_request"
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "recovery"
               ],
               "additionalProperties": false
             }

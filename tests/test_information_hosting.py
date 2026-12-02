@@ -151,11 +151,42 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(200, connect.status_code)
             self.assertIn('Connect your MCP client', connect.text)
             self.assertIn(self.settings.origin + '/mcp', connect.text)
+            self.assertIn('average completion time for closed requests', connect.text)
+            self.assertIn('when their open request will be ready', connect.text)
+            self.assertIn('what should I check first?', connect.text)
+            connection = self.html(connect)
+            self.assertEqual('#first-question', connection.href_for('Try a working question'))
+            self.assertEqual(introduction.href_for('Read the worked example'),
+                             connection.href_for('See the worked example'))
 
             case = await web.get(introduction.href_for('Read the worked example'))
             self.assertEqual('/unit/OM.C02', case.url.path)
             self.assertEqual(self.snapshot, case.url.params['snapshot'])
             self.assertEqual(self.source('OM.C02'), ''.join(self.html(case).canonical))
+
+    async def test_introduction_offers_assistant_scenarios_after_the_definition(self):
+        scenarios = [
+            ('Plan your work or your team’s work', 'OM.G05:plan-work'),
+            ('Answer a question about work in progress', 'OM.G05:answer-in-progress'),
+            ('Prepare a case review with colleagues or a client', 'OM.G05:prepare-case-review'),
+        ]
+        async with self.web() as web:
+            response = await web.get('/introduction')
+            introduction = self.html(response)
+            heading = 'What can you do with your AI assistant?'
+            self.assertLess(response.text.index('An open library of methods'), response.text.index(heading))
+            self.assertLess(response.text.index(heading), response.text.index(scenarios[0][0]))
+            labels = [label for label, _ in scenarios]
+            self.assertEqual(labels, [label for label in introduction.labels if label in labels])
+            for label, section in scenarios:
+                with self.subTest(section=section):
+                    url = urlsplit(introduction.href_for(label))
+                    self.assertEqual('/unit/' + section, url.path)
+                    self.assertEqual({'publication': ['AOM.Library'], 'snapshot': [self.snapshot]},
+                                     parse_qs(url.query))
+                    material = self.html(await web.get(url.geturl()))
+                    expected, _ = select_text(self.source('OM.G05'), 'OM.G05', section)
+                    self.assertEqual(expected, ''.join(material.canonical))
 
     async def test_home_card_and_introduction_work_for_an_edition_without_situations_or_case(self):
         subset = build(ROOT / 'examples/i1/s1', Path('selection.json'), self.store)['snapshot']
@@ -170,12 +201,17 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             response = await web.get(card)
             self.assertEqual(200, response.status_code)
             self.assertEqual(subset, response.headers['X-AOM-Snapshot'])
+            self.assertNotIn('assistant-scenarios', response.text)
             introduction = ReaderHTML()
             introduction.feed(response.text)
             catalogue = await web.get(introduction.href_for('Browse the methods'), follow_redirects=True)
             self.assertEqual(200, catalogue.status_code)
             self.assertEqual(subset, catalogue.headers['X-AOM-Snapshot'])
             self.assertEqual('/connect', introduction.href_for('Connect your AI assistant'))
+            connect = await web.get('/connect')
+            self.assertEqual(200, connect.status_code)
+            self.assertIn('what should I check first?', connect.text)
+            self.assertNotIn('See the worked example', connect.text)
         for page in (home, introduction):
             self.assertFalse(any(urlsplit(url).path.startswith('/unit/OM.') for url in page.links))
         for label in ('Investigate an observed problem', 'Assess a proposed change', 'Read the worked example'):
@@ -321,9 +357,63 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             page = self.html(response)
             self.assertIn('through <code>' + keys[1], response.text)
             self.assertIn(''.join(page.canonical), self.source('OM.P13'))
+            current = page.href_for('Share current selection')
+            self.assertEqual({'through': [keys[1]]}, parse_qs(urlsplit(current).query))
+            self.assertEqual(page.canonical, self.html(await web.get(current)).canonical)
+            citation = page.href_for('Cite this edition')
+            self.assertEqual(self.params(through=keys[1]),
+                             {k: v[0] for k, v in parse_qs(urlsplit(citation).query).items()})
+            self.assertEqual(page.canonical, self.html(await web.get(citation)).canonical)
             for url in page.links:
-                if urlsplit(url).path.startswith(('/unit/', '/publication/')):
+                if url != current and urlsplit(url).path.startswith(('/unit/', '/publication/')):
                     self.assertEqual([self.snapshot], parse_qs(urlsplit(url).query)['snapshot'])
+
+    async def test_current_material_and_citation_land_on_the_same_text(self):
+        async with self.web() as web:
+            for uid in ('OM.P12', 'OM.C02', 'OM.M05'):
+                with self.subTest(uid=uid):
+                    short = '/unit/' + uid
+                    current = self.html(await web.get(short))
+                    self.assertEqual(current.href_for('Share current material'), short)
+                    self.assertEqual(''.join(current.canonical), self.source(uid))
+                    citation = current.href_for('Cite this edition')
+                    self.assertEqual(parse_qs(urlsplit(citation).query),
+                                     {'publication': ['AOM.Library'], 'snapshot': [self.snapshot]})
+                    self.assertEqual(current.canonical, self.html(await web.get(citation)).canonical)
+            for params in ({'publication': 'AOM.Library'}, {'snapshot': self.snapshot}):
+                self.assertEqual(''.join(self.html(await web.get('/unit/OM.C02', params=params)).canonical),
+                                 self.source('OM.C02'))
+            for path, params, status in (('/unit/OM.UNKNOWN', {}, 404), ('/unit/OM.C02', {'publication': 'UNKNOWN'}, 404),
+                                         ('/unit/OM.C02:missing', {}, 404), ('/unit/OM.M01', {}, 503),
+                                         ('/unit/OM.C02', {'snapshot': 'old'}, 409),
+                                         ('/unit/OM.C02', {'snapshot': ''}, 400)):
+                with self.subTest(path=path, params=params):
+                    self.assertEqual((await web.get(path, params=params)).status_code, status)
+
+    async def test_current_address_follows_a_material_into_another_publication(self):
+        short = '/unit/OM.C02'
+        source = Path(self.temp.name) / 'next-edition'
+        selection = self.selection
+        for row in selection['units'] + selection['license_files']:
+            target = source / row['path']
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((ROOT / row['path']).read_bytes())
+        new_publication = 'AOM.Second'
+        selection['publications'].append({**selection['publications'][0], 'id': new_publication})
+        self.units['OM.C02']['metadata']['publication'] = new_publication
+        (source / 'selection.json').write_text(json.dumps(selection))
+        next_snapshot = build(source, Path('selection.json'), self.store)['snapshot']
+        async with self.web() as web:
+            first = self.html(await web.get(short))
+            activate(self.store, next_snapshot, self.snapshot)
+            self.snapshot = next_snapshot
+            current = self.html(await web.get(short))
+            self.assertEqual(first.canonical, current.canonical)
+            citation = current.href_for('Cite this edition')
+            self.assertEqual({'publication': [new_publication], 'snapshot': [next_snapshot]},
+                             parse_qs(urlsplit(citation).query))
+            self.assertEqual(current.canonical, self.html(await web.get(citation)).canonical)
+            self.assertEqual(409, (await web.get(first.href_for('Cite this edition'))).status_code)
 
     async def test_relative_bibliography_and_guide_links_resolve_to_canonical_units(self):
         async with self.web() as web:
@@ -380,7 +470,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             clear = [url for url in page.links if urlsplit(url).path == '/search'
                      and parse_qs(urlsplit(url).query).get('q') == ['QA']]
             self.assertEqual(2, len(clear))
-            self.assertIn('0 matching materials', response.text)
+            self.assertIn('No material matched all the search words and filters.', response.text)
             self.assertEqual(1, sum(urlsplit(url).path == '/unit/OM.G09:choose-the-method' for url in page.links))
             self.assertEqual(['pattern'], parse_qs(urlsplit(clear[0]).query).get('kind'))
             clear_all = next(url for url in clear if 'kind' not in parse_qs(urlsplit(url).query))
@@ -423,6 +513,32 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             catalogue = await web.get('/publication/AOM.Library', params={'snapshot': self.snapshot})
             self.assertIn('OM.P12', self.html(catalogue).card_ids)
             self.assertNotIn('<dl class="method-fit">', catalogue.text)
+
+    async def test_empty_handoff_search_reaches_the_receipt_and_time_decision(self):
+        query = 'Who should pick up the work after we send it?'
+        decision = 'OM.G04:diagnostic-assess-waiting'
+        async with self.web() as web:
+            result = await web.get('/search', params={'q': query, 'snapshot': self.snapshot})
+            page = self.html(result)
+            self.assertFalse(page.card_ids)
+            self.assertLess(result.text.index('No material matched all the search words'),
+                            result.text.index('A working question to consider'))
+            question = 'Has the receiving person or queue accepted responsibility for this version of the work?'
+            target = page.href_for(question)
+            self.assertEqual('/unit/' + decision, urlsplit(target).path)
+            self.assertEqual([self.snapshot], parse_qs(urlsplit(target).query)['snapshot'])
+            resolved = await web.get(target)
+            self.assertEqual(200, resolved.status_code)
+            for consequence in ('keep the existing arrangement', 'check receipt and ownership',
+                                'ask the responsible person or queue for the action now due'):
+                self.assertIn(consequence, resolved.text)
+
+            approval = await web.get('/unit/OM.G04:approval-wait', params=self.params())
+            self.assertIn('Should we follow up now or wait until the agreed review time? <a href="' +
+                          escape(target, quote=True) + '">', approval.text)
+
+            unrelated = await web.get('/search', params={'q': 'glacier-marker', 'snapshot': self.snapshot})
+            self.assertNotIn('A working question to consider', unrelated.text)
 
     async def test_filtered_search_and_continuation_keep_the_query_and_snapshot(self):
         async with self.web() as web:

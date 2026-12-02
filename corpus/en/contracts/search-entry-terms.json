@@ -176,7 +176,7 @@
       "phrases": ["waiting for approval", "awaiting approval", "wait for approval", "waiting on approval", "stuck in approvals", "stuck in approval", "awaiting sign off", "waiting for sign off", "pending sign off", "pending approval", "waiting for signoff", "approval queue", "approval backlog", "next owner", "who owns the next step", "who owns this now", "handoff", "hand off", "handover", "hand over"],
       "exclude": [],
       "clues": [
-        [["send", "submit", "handed over", "pass on", "pass it on", "signoff", "sign off", "approval", "review queue", "waiting on review"], ["who has", "who should", "who will", "who own", "whose", "next step", "next action", "pick it up", "pick this up", "acknowledge", "confirm receive", "accepted it", "got it", "take responsibility", "take ownership", "follow up", "waiting", "stuck", "no response", "no reply", "no word"]],
+        [["approval", "approvals", "signoff", "sign off", "review queue", "reviewer", "for review", "for a review", "waiting on review", "awaiting review", "qa queue"], ["who has", "who should", "who will", "who own", "whose", "next step", "next action", "pick it up", "pick this up", "acknowledge", "confirm receive", "accepted it", "got it", "take responsibility", "take ownership", "follow up", "waiting", "stuck", "no response", "no reply", "no word"]],
         [["wait", "pending", "stuck", "blocked", "stalled", "sitting", "aging"], ["approval", "sign off", "signoff", "review queue", "reviewer", "awaiting review", "for review", "for a review"]],
         [["sent", "submitted", "forwarded", "passed", "handed", "queued"], ["who is responsible", "who owns", "whose turn", "who takes", "who picks", "next owner", "no confirmation", "no acknowledgement", "no acknowledgment"]],
         [["approval", "signoff", "sign off", "reviewer", "review queue", "for review"], ["send a reminder", "time to remind", "should we remind", "should i remind", "should we chase", "should i chase", "follow up now"]],
@@ -185,6 +185,19 @@
       "choices": [
         {"unit": "OM.P12", "when": "Receipt or responsibility for the next operation is unresolved.", "work_product": "A reconciled handoff record with receiving evidence and any authorized recovery step."},
         {"unit": "OM.P03", "when": "An identified queue owns the work and the reason for delay matters.", "work_product": "Evidence that distinguishes the limiting condition, or a bounded inquiry into the competing explanations."}
+      ]
+    },
+    {
+      "section": "OM.G04:diagnostic-assess-waiting",
+      "question": "Has the receiving person or queue accepted responsibility for this version of the work?",
+      "check": "If so, is their next action due under the agreed time or trigger?",
+      "phrases": ["next owner", "who owns the next step", "who owns this now", "handoff", "hand off", "handover", "hand over"],
+      "exclude": ["approval", "approvals", "sign off", "signoff", "review queue", "reviewer", "for review", "for a review", "waiting on review", "awaiting review", "qa queue"],
+      "clues": [
+        [["send", "submit", "forwarded", "passed", "handed", "queued", "left our desk", "pass on", "pass it on"], ["who has", "who should", "who will", "who own", "whose", "who is responsible", "who takes", "who picks", "next step", "next action", "pick it up", "pick this up", "acknowledge", "confirm receive", "accepted it", "got it", "take responsibility", "take ownership", "follow up", "chase it", "chase them", "no response", "no reply", "no word", "no confirmation", "no acknowledgement", "no acknowledgment"]]
+      ],
+      "choices": [
+        {"unit": "OM.P12", "when": "Unsure who accepted this version?", "work_product": "The message identifies the version and asks the receiving team to confirm responsibility for the next action."}
       ]
     }
   ],

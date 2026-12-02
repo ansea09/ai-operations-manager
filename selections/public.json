@@ -383,7 +383,7 @@
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
     },
     {
-      "expected_body_sha256": "1e11acef4ed6e261a737d4c5f5c7e20e1cc7e823f99dbfcb2cba58cfa30f3d2b",
+      "expected_body_sha256": "fc9652959e4a0ad098583be30dc93b649ad130a6bfa5390e40f0dd9894d19a5d",
       "metadata": {
         "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.\nA reader describes a delivery delay, displaced commitment or repeat contact and needs to distinguish possible explanations.\nA reader needs English software search entry points for a work request, build failure or QA handoff.",
         "author": "Anna Lubenchenko",
@@ -430,7 +430,7 @@
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
     },
     {
-      "expected_body_sha256": "f088925d5cb4e8eb4ae2402cf018bc28eacd23a659700f7cf0f3f76535dfce33",
+      "expected_body_sha256": "4e44f77ebd59451ed6fce058eb2398ec0d43cd8aec69ddfd06bfa5a8123e3dba",
       "metadata": {
         "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
         "author": "Anna Lubenchenko",

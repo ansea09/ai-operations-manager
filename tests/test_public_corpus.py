@@ -88,6 +88,25 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                     self.assertEqual(self.snapshot, response["snapshot"])
                     self.assertEqual(entry.get("section", entry.get("unit")), response["data"]["section"])
 
+    def test_startup_scenario_links_open_their_own_sections_in_order(self):
+        guide = "OM.G05"
+        chooser = guide + ":choose-a-scenario"
+        sections = [guide + ":" + slug for slug in ("plan-work", "answer-in-progress", "prepare-case-review")]
+        startup = self.call("get_corpus_status", include_guide=True)["data"]["startup"]
+        first_text = startup["items"][0]["data"]["text"]
+        menu = self.read(chooser)["data"]["text"]
+        self.assertIn(menu, first_text)
+        self.assertEqual(sections, re.findall(r"\]\(#(OM\.G05:[^)]+)\)", menu))
+        for section in sections:
+            with self.subTest(section=section):
+                response = self.read(section)
+                self.assertEqual("ok", response["status"])
+                self.assertEqual(self.snapshot, response["snapshot"])
+                result = response["data"]
+                self.assertTrue(result["complete"])
+                self.assertEqual(section, result["section"])
+                self.assertEqual(guide, result["parent_unit"])
+
     def test_every_authored_subsection_resolves_to_exact_canonical_positions(self):
         count = 0
         for uid, raw in self.original.items():

@@ -296,8 +296,10 @@ class Library:
         except AOMError as exc:
             if self.required_scope is not None and not admitted:
                 snapshot = "unavailable"
-            return {"tool": tool, "status": "error", "snapshot": snapshot,
-                    "error": exc.as_dict()}
+            error = exc.as_dict()
+            if tool == "read_pattern" and exc.next_request is not None and policy["discover"]:
+                error["recovery"] = exc.next_request
+            return {"tool": tool, "status": "error", "snapshot": snapshot, "error": error}
         except (OSError, ValueError, KeyError, TypeError, sqlite3.Error, UnicodeError):
             if self.required_scope is not None and not admitted:
                 snapshot = "unavailable"

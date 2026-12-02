@@ -10,6 +10,12 @@ When an operating question needs a work product, the server guide asks the assis
 
 ## Find the contribution your work needs
 
+An assistant connected to AOM can offer three starting points from its [usage guide](corpus/en/overview/using-ai-operations-manager.md#OM.G05:choose-a-scenario):
+
+1. [Plan your own or your team’s work](corpus/en/overview/using-ai-operations-manager.md#OM.G05:plan-work). Plan a personal day or week, or a team week, two-week period or sprint. Calendars and task trackers can supply context through the assistant. A list or export also works.
+2. [Answer someone about work in progress](corpus/en/overview/using-ai-operations-manager.md#OM.G05:answer-in-progress). Prepare a message the recipient can use now and identify the evidence needed for a more precise answer.
+3. [Prepare a case review with colleagues or a client](corpus/en/overview/using-ai-operations-manager.md#OM.G05:prepare-case-review). Bring the decision, competing accounts and the evidence that could settle the next step.
+
 **Start with your situation.** [Describe what is happening](corpus/en/overview/compose-patterns-through-receiving-results.md#OM.G04:start-observation) when you have noticed an episode and want to understand it. [Check a proposed change](corpus/en/overview/compose-patterns-through-receiving-results.md#OM.G04:start-proposed-change) when someone already wants a tool, report or procedure. Either entry can help you clarify the request, choose how to proceed or use a sufficient existing result. An assistant connected by URL can use these entries with a question in the user's own language.
 
 **For Project, Delivery and Operations Managers in IT**, start with the [Software Operations profile (G09)](corpus/en/overview/software-operations.md). Use it when deciding what software work can start, how to group or split work items for a decision, which unit to count, whether a release reached its intended users, or how an incident changes a delivery commitment. The profile identifies the evidence that would change each decision and points to the relevant methods.

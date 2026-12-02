@@ -28,7 +28,6 @@ class WorkingQuestionTests(unittest.TestCase):
             ("Do our timesheets capture the upkeep of the test environment?", "OM.P11", "OM.T01"),
             ("The request for another report is ambiguous.", "OM.P13", "OM.P14"),
             ("A sponsor asked for a feature; who would actually use it?", "OM.P13", "OM.P14"),
-            ("The package was sent yesterday. Who should pick it up?", "OM.P12", "OM.P03"),
             ("promised date", "OM.P06", "OM.P02"),
             ("Can we still promise Friday?", "OM.P06", "OM.P02"),
             ("Do we have enough people to ship next week?", "OM.P06", "OM.P02"),
@@ -52,6 +51,20 @@ class WorkingQuestionTests(unittest.TestCase):
                     self.assertEqual({"tool": "read_section", "arguments": {
                         "publication": "AOM.Library", "section": choice["unit"],
                         "expected_snapshot": SNAPSHOT}}, choice["request"])
+
+    def test_general_handoff_starts_with_receipt_and_due_time(self):
+        for query in ("The package was sent yesterday. Who should pick it up?",
+                      "Who should pick up the work after we send it?",
+                      "The permit packet left our desk yesterday. Should we chase it?",
+                      "handover"):
+            with self.subTest(query=query):
+                route, = self.routes(query)
+                self.assertEqual("OM.G04:diagnostic-assess-waiting", route["section"])
+                self.assertIn("accepted responsibility for this version", route["question"])
+                self.assertIn("due", route["check"])
+                self.assertEqual(["OM.P12"], [choice["unit"] for choice in route["choices"]])
+        route, = self.routes("I handed it over for approval. Who owns the next step?")
+        self.assertEqual("OM.G04:approval-wait", route["section"])
 
     def test_a_signal_or_a_similar_token_does_not_identify_a_decision(self):
         for query in ("javascript promise all returns a date", "date picker release friday",
@@ -127,7 +140,7 @@ class WorkingQuestionTests(unittest.TestCase):
         for card in self.cards:
             with self.subTest(route=card["section"]):
                 body, _ = select_text(guide, "OM.G04", card["section"], sections=sections)
-                self.assertIn("### " + card["question"], body)
+                self.assertIn(card["question"], body)
                 self.assertIn(card["check"], body)
                 for choice in card["choices"]:
                     self.assertIn(choice["when"], body)
