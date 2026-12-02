@@ -604,8 +604,8 @@
     },
     {
       "path": "docs/diagnostic-support.md",
-      "sha256": "73dc5ffb879709c289893eacf5c87707b9d9edca9451014024a6e1375e65e609",
-      "bytes": 11634,
+      "sha256": "4edd4f1f9f6f1fa6ffda7e0fb20f9052777bbe7ba95a800a11a4347f1a16049b",
+      "bytes": 13979,
       "license": "CC-BY-4.0"
     },
     {
@@ -1101,5 +1101,5 @@
       "sha256": "033a3b38d9f42f8e2f978bf0d836f03539f4b34dd119841dd1d0726ed5bf1696"
     }
   ],
-  "content_id": "fc65ef160ba061c27fbc4f06848b527591da287bea2e4977147282554b11911d"
+  "content_id": "f82b7f8fa3f8d3aed2c6de7de563870637ba6bb9b504f7c0c9df1857857a0544"
 }
