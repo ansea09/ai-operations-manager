@@ -242,9 +242,18 @@ class SearchDiscoveryTests(unittest.TestCase):
             self.assertTrue(reply["data"]["complete"])
             self.assertEqual(target.get("section", target.get("unit")), reply["data"]["section"])
 
+    def test_request_to_describe_the_problem_opens_the_framing_question(self):
+        query = "Help us describe the problem before choosing a solution."
+        route, = self.search(query)["question_routes"]
+        self.assertEqual("OM.G04:frame-the-problem", route["section"])
+        reply = self.library.call(route["request"])
+        self.assertEqual(self.snapshot, reply["snapshot"])
+        self.assertTrue(reply["data"]["complete"])
+        self.assertIn("Which difficulty should the sentence capture", reply["data"]["text"])
+
     def test_manual_directory_is_unranked_and_opens_current_sections(self):
         expected = {"delivery-promise", "unaccounted-work", "request-purpose", "approval-wait",
-                    "problem-late-orders", "problem-expedite-displacement", "problem-repeat-contact"}
+                    "problem-late-orders", "problem-expedite-displacement", "problem-repeat-contact", "frame-the-problem"}
         for query in ("glacier-marker", "What does the library contain?", "context " * 35):
             with self.subTest(query=query):
                 response = self.library.call({"tool": "search", "arguments": {"query": query}})

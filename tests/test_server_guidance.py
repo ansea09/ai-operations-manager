@@ -51,6 +51,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
         async with self.session() as (client,init):
             self.assertIn('OM.G05', init.instructions)
             self.assertIn('return it populated with known case facts', init.instructions)
+            self.assertIn('Suggest one next step unprompted', init.instructions)
             status = await client.call_tool('get_corpus_status', {})
             self.assertEqual(self.snapshot, self.data(status)['snapshot'])
             self.assertIn('Client retrieval guidance', status.content[1].text)
@@ -101,10 +102,17 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
 
             instructions = await read(route)
             bibliography = await read(sources)
-            for method in ('OPS.3', 'SIE.4', 'MA.2', 'OPS.16'):
+            for method in ('C.22.2', 'OPS.3', 'SIE.4', 'MA.2', 'OPS.16'):
                 with self.subTest(method=method):
                     self.assertIn(method, instructions)
                     self.assertIn('https://fpf.tools/' + method, bibliography)
+            self.assertIn('once during problem framing, without waiting for the user to ask', instructions)
+            self.assertIn('continue with AOM', instructions)
+            self.assertIn('If a connected FPF tool fails', instructions)
+            framing = await read('OM.G04:frame-the-problem')
+            self.assertIn('A first **problem statement**', framing)
+            self.assertIn('in their own words before choosing a remedy', framing)
+            self.assertIn('even if the person only described events', framing)
             for section, text in ((route, instructions), (sources, bibliography)):
                 with self.subTest(section=section):
                     row = next(line for line in text.splitlines()

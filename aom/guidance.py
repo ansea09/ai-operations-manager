@@ -6,13 +6,14 @@ ENTRY_FALLBACK = (
 )
 
 BOOTSTRAP = (
-    ENTRY_FALLBACK + ' No skill required. Read the full profile for the receiving result: '
+    ENTRY_FALLBACK + ' No skill required. Unsure where to start? Invite one problem episode. Help the user reframe it in their words. '
+    'For problem framing, use FPF Tools if connected or offer its connection once. Suggest one next step unprompted. '
+    'Read the full profile for the receiving result: '
     'Software Operations (OM.G09) for software delivery or IT service; Manufacturing Operations (OM.G10); Marketplace Fulfillment and Pickup '
     'Networks (OM.G11); Maintenance & Field Service Operations (OM.G12). For other domains or if the profile is unavailable, '
-    'use route="OM.G04". Its problem entries cover late orders, displaced promises and repeat contact. '
-    'See data.situation_entries for observations or proposed changes. If this subset lacks the guide, report it and '
-    'use the catalogue. Use read_materials for full units at one snapshot. Check applicability. '
-    'Use only public search terms. For an inquiry or handoff, start the case note: '
+    'use route="OM.G04". See data.situation_entries for observations or proposed changes. '
+    'If this subset lacks the guide, report it and use the catalogue. Use read_materials at one snapshot. '
+    'Check applicability. Use only public search terms. For an inquiry or handoff, start the case note: '
     'return it populated with known case facts, open facts and how to check them. '
     'The library provides methods; authority and evidence come from the case.'
 )

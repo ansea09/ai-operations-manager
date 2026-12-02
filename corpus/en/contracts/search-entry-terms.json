@@ -1,6 +1,6 @@
 {
   "schema_version": "aom-search-entry-terms-v1",
-  "dictionary_version": "1.6.0",
+  "dictionary_version": "1.7.0",
   "definition": "An entry term is a reader's wording that can lead to an authored operating question. It is a discovery aid, not a synonym assertion, diagnosis, or instruction to apply a method.",
   "maintenance_rule": "An editor adds or changes an entry only with an observed wording problem, an available authored source section, an ordinary example, a boundary example, and a regression check. Keep the list small; review terminology with changes to its source sections. Do not add private case text.",
   "matching_rule": "Match complete case-insensitive word sequences in the original query. Show at most two matching entries and two short English queries per entry. Working questions use the listed English word forms. A question matches an explicit phrase or one clue from each group in a rule, in any order. A single ambiguous symptom is insufficient. Exclusions apply to the whole question. Never change the submitted query automatically.",
@@ -149,6 +149,21 @@
       "choices": [
         {"unit": "OM.P11", "when": "Necessary work appears absent or hidden in an estimate.", "work_product": "A reconciled account of work, demand and where its load is already counted."},
         {"unit": "OM.T01", "when": "The load is understood and investment competes with current delivery.", "work_product": "A comparison of feasible delivery and capability options, including transition cost and the obligations each would displace."}
+      ]
+    },
+    {
+      "section": "OM.G04:frame-the-problem",
+      "question": "How can I describe the problem before choosing a solution?",
+      "check": "Start with one episode. Whose work was affected, what did they need, and what actually happened?",
+      "phrases": ["describe the problem", "describe our problem", "describe an operating problem", "frame the problem", "reframe the problem", "put the problem into words", "formulate the problem", "write a problem statement", "a better problem statement"],
+      "exclude": ["math problem", "algebra", "homework", "coding exercise", "problem statement parser", "translate the problem statement"],
+      "clues": [
+        [["where to start", "where to begin", "where do i start", "how do we start", "where should we begin", "how do i describe", "how can i describe"], ["operating problem", "operational problem", "this situation", "what happened at work", "problem at work"]],
+        [["problem statement", "problem formulation", "our problem", "the issue"], ["reword", "reframe", "put into words", "formulate", "help us describe", "struggling to describe"]]
+      ],
+      "choices": [
+        {"unit": "OM.P13", "when": "The intended result or the person who needs it is still unclear.", "work_product": "A problem statement naming the affected work and the result needed."},
+        {"unit": "OM.P02", "when": "The affected work is clear but accounts disagree about what happened.", "work_product": "A comparison of the accounts and the observation that could settle the difference."}
       ]
     },
     {

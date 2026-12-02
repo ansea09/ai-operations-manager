@@ -2,7 +2,7 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.9.0
+version: 0.10.0
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -22,9 +22,12 @@ intended_use: Select a useful continuation from an obtained result and changed c
 applicability:
   - Several methods are relevant but their actual input and result dependencies are unclear.
   - A new observation or result changes the appropriate continuation.
+  - Someone needs to describe a problem before choosing a remedy or deciding what to investigate.
   - A reader describes a delivery delay, displaced commitment or repeat contact and needs to distinguish possible explanations.
   - A reader needs English software search entry points for a work request, build failure or QA handoff.
 source_refs:
+  - id: AOM-FPF-METHOD-ROUTES-2026-12-01
+    description: FPF Core C.22.2 informs the distinction between the observed situation, the affected work and the condition used to judge it.
   - id: FPF-OPERATING-DIAGNOSIS-9d38fbf
   - id: DECISION-QUALITY-FRAME
   - id: HERNAN-ROBINS-WHAT-IF
@@ -48,7 +51,21 @@ Use this guide to connect methods when their results serve one operating questio
 <a id="OM.G04:start-observation"></a>
 ## Describe what is happening
 
-“We only hear about a late order when the customer calls.” Start with one episode. Who needed to act, by when, and what happened to that person or their work? Use the observations already available. A useful first product might be a timeline showing the promise, the first visible warning, who received it and the last moment a response could have helped. Put the known events directly into that timeline, including who reported them. Mark a missing event as unknown and name the record or observation that would locate it.
+Unsure where to start? Describe the problem in your own words. One occasion is enough. What happened, who felt the effect, and what did they need to happen? You can begin with a complaint, a suspected cause or an idea for a fix. You can also say which part you do not yet know.
+
+<a id="OM.G04:frame-the-problem"></a>
+### How can I describe the problem before choosing a solution?
+
+Start with one episode. Whose work was affected, what did they need, and what actually happened? Keep the person's original account. Put the problem into one sentence they could correct or share on its own. Keep a proposed tool or suspected cause alongside it until the evidence supports its role.
+
+“We need a dashboard. Yesterday the customer called after noon to say the order was late. That was the first our shift lead heard of it.” A first **problem statement** could be “On yesterday’s order the shift lead learned of the delay from the customer after noon. We do not yet know whether the lead could still reroute the order then.”
+
+Ask the person to reframe what matters in their own words before choosing a remedy. Here, ask “Which difficulty should the sentence capture for your shift, and how would you put it in your words? Was it when the lead heard, when the order arrived, or something else?” Use the correction in the next version. If their account already states the affected work and the gap clearly, use it. A problem statement can be the whole requested result.
+
+When the inquiry is open, volunteer one specific next step even if the person only described events. For this order, suggest comparing the first warning the lead could use with the last time dispatch could change the route. If the user needs a record, enter the known events in a timeline and identify the dispatch entry that could fill the gap. For help framing the problem with FPF Tools, follow the [connection and method guidance](using-ai-operations-manager.md#OM.G05:when-to-use-fpf-tools).
+
+- The intended result or the person who needs it is still unclear. Read [OM.P13](../patterns/OM.P13-ground-and-qualify-a-work-request.md). A problem statement naming the affected work and the result needed.
+- The affected work is clear but accounts disagree about what happened. Read [OM.P02](../patterns/OM.P02-qualify-the-evidence.md). A comparison of the accounts and the observation that could settle the difference.
 
 If a warning reached the team while someone could still act, trace the decision or handoff. If the first warning came after that opportunity, check where an earlier signal could have been obtained. Keep possible explanations open until an observation can distinguish them. For a future risk, use a bounded scenario and identify what would make it observable.
 

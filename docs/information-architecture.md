@@ -46,6 +46,8 @@ The two situation entries address what a reader knows on arrival. One begins wit
 
 The site offers the entries beside discovery and after a zero-hit search. The MCP catalogue and empty-search result supply equivalent, snapshot-pinned reading requests under `situation_entries` when the selected edition contains the sections. These publication-wide choices are independent of the query and active filters. Literal hit counts, working-question suggestions and direct material retrieval retain their separate meanings. The opening guide tells a URL-only assistant how to use the entries in conversation.
 
+Readers who want to describe a problem before choosing a solution can also find the [framing question](../corpus/en/overview/compose-patterns-through-receiving-results.md#OM.G04:frame-the-problem) in search and the working-question directory. It opens inside the observation entry. The first usable result is a problem statement the user can correct in their own words.
+
 ## Problem descriptions and causal explanations in 0.23.0
 
 A reader can enter G04 through an observed problem. The busy-team, urgent-work and repeat-contact questions each identify the receiving result, competing mechanisms, a distinguishing observation and a conditional next use. M02 explains readiness, variation and waiting. M06 explains displacement and the recovery of commitments. Repeat contact draws on M05, P02 and P16. Each explanation can serve more than one problem or profile. A known fact can settle a local decision while the cause of a recurring loss remains open.

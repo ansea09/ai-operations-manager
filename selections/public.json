@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "2aa9c25c6c883b11817a7431e8018279068c3d3ae471cbbd3f425e360b33c1ea"
+      "sha256": "a157ea2b583fa0ac52f7a39cc0c27b41d5c0f30ac9d654c39be5f2db91437f4b"
     }
   ],
   "publications": [
@@ -42,7 +42,7 @@
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.23.0-operating-problem-diagnosis"
+      "revision": "aom-0.23.0-problem-framing-entry"
     }
   ],
   "unavailable_entries": [
@@ -383,9 +383,9 @@
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
     },
     {
-      "expected_body_sha256": "0ccde70da96f9f079e66c72b7827a451ed0e43227e00d5ce9cbdabfcc07d1ff9",
+      "expected_body_sha256": "dc35c41e7c5c32f2be10d41b8baa3720bf3fca4703f5f02354e93a6beacd170d",
       "metadata": {
-        "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.\nA reader describes a delivery delay, displaced commitment or repeat contact and needs to distinguish possible explanations.\nA reader needs English software search entry points for a work request, build failure or QA handoff.",
+        "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.\nSomeone needs to describe a problem before choosing a remedy or deciding what to investigate.\nA reader describes a delivery delay, displaced commitment or repeat contact and needs to distinguish possible explanations.\nA reader needs English software search entry points for a work request, build failure or QA handoff.",
         "author": "Anna Lubenchenko",
         "distribution": "public",
         "editorial_status": "published",
@@ -408,6 +408,7 @@
           }
         ],
         "source_refs": [
+          "source:AOM-FPF-METHOD-ROUTES-2026-12-01",
           "source:FPF-OPERATING-DIAGNOSIS-9d38fbf",
           "source:DECISION-QUALITY-FRAME",
           "source:HERNAN-ROBINS-WHAT-IF",
@@ -424,13 +425,13 @@
           "practice-capability",
           "service-portfolio"
         ],
-        "unit_version": "0.9.0",
+        "unit_version": "0.10.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
     },
     {
-      "expected_body_sha256": "fbe67e733894d4fe17f1473a13a3187e249a7c84592ce06bc6bca6e348ac8ee5",
+      "expected_body_sha256": "2c4944f485cced4df8a1fe4259a6cf640cd5ebb2f281447dcc92f204541c1de2",
       "metadata": {
         "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
         "author": "Anna Lubenchenko",
@@ -477,7 +478,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.14.0",
+        "unit_version": "0.15.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/using-ai-operations-manager.md"
@@ -573,7 +574,7 @@
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "2aa9c25c6c883b11817a7431e8018279068c3d3ae471cbbd3f425e360b33c1ea",
+      "expected_body_sha256": "a157ea2b583fa0ac52f7a39cc0c27b41d5c0f30ac9d654c39be5f2db91437f4b",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -604,7 +605,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.10.0",
+        "unit_version": "0.11.0",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"

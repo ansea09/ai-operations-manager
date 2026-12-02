@@ -27,6 +27,8 @@ class WorkingQuestionTests(unittest.TestCase):
             ("Is the existing timeline realistic with our new scope?", "OM.P06", "OM.P02"),
             ("Do our timesheets capture the upkeep of the test environment?", "OM.P11", "OM.T01"),
             ("The request for another report is ambiguous.", "OM.P13", "OM.P14"),
+            ("Help us describe the problem before choosing a solution.", "OM.P13", "OM.P02"),
+            ("I'm not sure where to begin with this situation.", "OM.P13", "OM.P02"),
             ("A sponsor asked for a feature; who would actually use it?", "OM.P13", "OM.P14"),
             ("The package was sent yesterday. Who should pick it up?", "OM.P12", "OM.P03"),
             ("promised date", "OM.P06", "OM.P02"),
@@ -59,7 +61,8 @@ class WorkingQuestionTests(unittest.TestCase):
                       "How do I parse an HTTP request to fix this issue?",
                       "What is the release date of this guide?", "Where can I log in to the tool?", "what problem does the HTTP request solve",
                       "developer tooling command reference", "time zones in the build pipeline",
-                      "Friday", "approval", "work request", "OM.P12", "UUID timestamp conversion"):
+                      "Friday", "approval", "work request", "OM.P12", "UUID timestamp conversion",
+                      "Where do I start learning Python?", "Describe the problem in my algebra homework."):
             with self.subTest(query=query):
                 self.assertFalse(work_question_match(query))
                 self.assertEqual([], self.routes(query))
