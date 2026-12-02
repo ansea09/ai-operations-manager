@@ -2,12 +2,12 @@
 id: OM.G11
 kind: guide
 title: Marketplace Fulfillment and Pickup Networks
-version: 0.2.1
+version: 0.2.2
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-01
+updated: 2026-12-02
 editorial_status: published
 distribution: public
 topics:
@@ -24,7 +24,7 @@ source_refs:
   - id: Marketplace-Operator-Documentation
     description: Public operator examples of service models, regional inventory and transfers, pickup terms, partial collection, returns and refunds.
   - id: Operations-Science-Applied-2026
-    description: The author's local dossier supplies selected readings of chapters 3, 5–6, 9 and 12–13 on inventory, time and capacity protection, replenishment lead time, service measures and the capacity needed for parcel delivery.
+    description: This guide draws on chapters 3, 5–6, 9 and 12–13 on inventory, time and capacity protection, replenishment lead time, service measures and the capacity needed for parcel delivery.
   - id: TENDON-TAMEFLOW-2022
     description: Chapters 11 and 13–14 supply the DBR, CCPM/MOVE and protective-capacity distinctions; network examples are authored applications of the common AOM method.
 relations:
@@ -136,4 +136,4 @@ For a promise of complete readiness at a pickup point, take every order due in t
 <a id="OM.G11:attribution"></a>
 ## Attribution and source scope
 
-The numeric examples are constructed for this guide. The public sources illustrate warehouse mechanisms and service models. The buffer section uses Mark Spearman, Jeff Bell and Ed Pound's *Operations Science Applied* (2026), through the author's local dossier: chs. 3 and 5–6 for buffering and replenishment, ch. 9 for service and parcel-delivery capacity, and chs. 12–13 for control and inventory-service choices. The DBR, CCPM/MOVE and protective-capacity distinctions come through P05 and Steve Tendon's *The Book of TameFlow* (17 January 2022), chs. 11 and 13–14. Their application to marketplace and pickup operations is authored for AOM. Use the actual seller, carrier, pickup partner and customer agreements for a live decision. [Operations Science Applied source scope](../../bibliography.md#OM.G08:Operations-Science-Applied-2026) · [Operator sources](../../bibliography.md#OM.G08:Marketplace-Operator-Documentation) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+The numeric examples are constructed for this guide. The public sources illustrate warehouse mechanisms and service models. The buffer section uses Mark Spearman, Jeff Bell and Ed Pound's *Operations Science Applied* (2026), particularly chs. 3 and 5–6 for buffering and replenishment, ch. 9 for service and parcel-delivery capacity, and chs. 12–13 for control and inventory-service choices. The DBR, CCPM/MOVE and protective-capacity distinctions come through P05 and Steve Tendon's *The Book of TameFlow* (17 January 2022), chs. 11 and 13–14. Their application to marketplace and pickup operations is authored for AOM. Use the actual seller, carrier, pickup partner and customer agreements for a live decision. [Operations Science Applied source scope](../../bibliography.md#OM.G08:Operations-Science-Applied-2026) · [Operator sources](../../bibliography.md#OM.G08:Marketplace-Operator-Documentation) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

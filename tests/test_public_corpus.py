@@ -20,7 +20,7 @@ from scripts.check_engineering_contracts import validate, schema_support
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTION = ROOT / "selections/public.json"
-REVISION = "aom-0.25.0-software-subprofiles-problem-framing"
+REVISION = "aom-0.25.0-public-sources"
 SPEC = importlib.util.spec_from_file_location("prepare_public_selection_for_tests", ROOT / "scripts/prepare_public_selection.py")
 PREPARE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PREPARE)
@@ -123,7 +123,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                 self.assertEqual(uid, data['reading_context']['full_unit']['section'])
                 self.assertEqual(text.count('\n', 0, span['start_character']) + 1, span['line_start'])
                 count += 1
-        self.assertEqual(497, count)
+        self.assertEqual(495, count)
 
     def test_every_source_identifier_resolves_to_the_single_bibliography(self):
         cards = self.call('get_table_of_contents', publication='AOM.Library', expected_snapshot=self.snapshot)['data']['sections']
@@ -144,12 +144,12 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                     self.assertEqual(self.snapshot, source['expected_snapshot'])
                     self.assertEqual('ok', self.read(source['section'])['status'])
                     references.add(source['reference'])
-        self.assertEqual(34, len(references))
+        self.assertEqual(32, len(references))
         # The other source IDs retain direct public URLs in admitted metadata.
         # Their authored IDs also remain individually addressable in the catalogue.
         authored = {ref for raw in self.original.values()
                     for ref in re.findall(r"^  - id: (.+)$", raw.decode('utf-8').split('---', 2)[1], re.M)}
-        self.assertEqual(54, len(authored))
+        self.assertEqual(52, len(authored))
         for reference in authored:
             self.assertEqual('ok', self.read('OM.G08:' + reference)['status'], reference)
 
@@ -254,7 +254,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
             "checked independently during authoring",
             "qualified guide findings",
             "ai operations manager design proposal",
-            "authored proposals based on the user's design requirement",
+            "authored proposals based on",
         )
         for unit_id, original in self.original.items():
             with self.subTest(unit=unit_id):

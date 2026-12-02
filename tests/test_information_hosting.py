@@ -387,7 +387,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('Reuse or stop:', response.text)
             self.assertIn('Sources and attribution', response.text)
             self.assertIn('Select a Method and Prepare the Next Step (OM.P14)', response.text)
-            self.assertIn('AOM work-request and continuation requirements', response.text)
+            self.assertIn('AOM operating-guide synthesis', response.text)
             self.assertTrue(any(urlsplit(url).path.startswith('/unit/OM.G08') for url in page.links))
             selected = self.html(await web.get(sections[0]))
             selected_text = ''.join(selected.canonical)

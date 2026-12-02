@@ -2,7 +2,7 @@
 id: OM.P14
 kind: pattern
 title: Select a Method and Prepare the Next Step
-version: 0.5.3
+version: 0.5.4
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -21,14 +21,10 @@ applicability:
 source_refs:
   - id: AOM-SEVEN-BOOKS-2026-11-26
     description: Authored application informed by the cited seven-book sources; public editions, bounded contributions and transfer limits are identified in the bibliography.
-  - id: AOM-OPS-GUIDES-2026-11-26
-    description: Internal design input for work disposition, delegation, usable windows and support; examples are constructed.
-  - id: AOM-R1R4-2026-11-26
-    description: Internal authored extension from discussion material; examples are constructed.
+  - id: AOM-OPERATING-GUIDES
+    description: The guide covers work disposition, delegation, usable windows and support. The examples are constructed.
   - id: FPF-PUR-d325a051
     url: https://github.com/ailev/FPF/blob/d325a051ac7b2bb37cd870f90b4ed8b2d0426e58/FPF-Spec.md?plain=1#L110526-L110971
-  - id: AOM-user-design-input-2026-11-20
-    description: Request to connect method selection with inputs, planning, the next work product, its recipient and acceptance.
 relations:
   - type: requires_result
     target: OM.P13
@@ -199,9 +195,9 @@ The internal evaluation specification defines P14-A through P14-D and cross-cutt
 
 E.11.PUR by Anatoly Levenchuk, FPF Library, supplies the inspected fit aspects, applicability/recommendation distinction, comparison with no new use, result reuse and justified coordination. It was read in full through MCP FPF Tools at snapshot `20261119T222731Z-7829b2bb5a02c59d`, commit `d325a051ac7b2bb37cd870f90b4ed8b2d0426e58`; see the pinned source above and [licensing notice](https://github.com/ailev/FPF/blob/d325a051ac7b2bb37cd870f90b4ed8b2d0426e58/LICENSING.md). PUR coordinates pattern uses; it does not itself create a work plan. The preparation procedure here is an authored domain extension, not a claim to implement A.15 or the full FPF protocol. The examples are constructed.
 
-Version 0.2.0 adds the bounded R1–R4 application above and links to the new methods. The extension draws on the earlier source edition cited above.
+Version 0.2.0 added the application above and links to related methods.
 
-Version 0.3.0 adds executable work dispositions, the distinction between delegating execution and method choice, evidence-based support and oversight, and usable-window preparation. Internal design input informed these extensions.
+Version 0.3.0 adds executable work dispositions, the distinction between delegating execution and method choice, evidence-based support and oversight, and usable-window preparation.
 
 <a id="OM.P14:attribution"></a>
 ## Attribution and source scope

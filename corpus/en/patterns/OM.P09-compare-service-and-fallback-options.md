@@ -2,7 +2,7 @@
 id: OM.P09
 kind: pattern
 title: Compare Service and Fallback Options
-version: 0.1.8
+version: 0.1.9
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -24,8 +24,8 @@ source_refs:
   - id: FPF-PSDA9-9d38fbf
     url: https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/DECISION-DESIGN-PRINCIPLES-FRAMEWORK.md?plain=1#L2209-L2441
     description: PSDA.9, conditions under which a finding holds or reverses and when further information can change a decision.
-  - id: AOM-OPS-GUIDES-2026-11-26
-    description: Internal design input for the operating comparison and constructed cases.
+  - id: AOM-OPERATING-GUIDES
+    description: The guide compares the available service arrangements under the assumptions of each example.
 relations:
   - type: requires_result
     target: OM.P05

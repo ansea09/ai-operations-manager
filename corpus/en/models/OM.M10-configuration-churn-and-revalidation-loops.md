@@ -2,7 +2,7 @@
 id: OM.M10
 kind: model
 title: Configuration Churn and Revalidation Loops
-version: 0.1.5
+version: 0.1.6
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -20,8 +20,6 @@ applicability:
 source_refs:
   - id: FPF-OPS11.1-423f9d3
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180
-  - id: AOM-R1R4-2026-11-26
-    description: Internal design input from the R1–R4 review series; public methodological sources are identified separately in the bibliography. The examples below are constructed.
 relations:
   - type: explains
     target: OM.P15

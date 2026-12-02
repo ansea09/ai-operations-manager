@@ -1,16 +1,12 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Anna Lubenchenko
-# Oregon Starter web service. Preserve the existing service ID during migration.
-# The custom domain and assigned onrender.com address serve the same library.
+# Choose region and capacity for the target installation before applying the Blueprint.
 previews:
   generation: 'off'
 services:
   - type: web
     name: ai-operations-manager
     runtime: python
-    region: oregon
-    plan: starter
-    numInstances: 1
     autoDeployTrigger: 'off'
     renderSubdomainPolicy: enabled
     domains:

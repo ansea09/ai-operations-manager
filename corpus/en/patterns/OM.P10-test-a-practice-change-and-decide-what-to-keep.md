@@ -2,7 +2,7 @@
 id: OM.P10
 kind: pattern
 title: Test a Practice Change and Decide What to Keep
-version: 0.1.7
+version: 0.1.8
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -20,8 +20,8 @@ applicability:
 source_refs:
   - id: FPF-OPS16-423f9d3
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5277-L5566
-  - id: AOM-OPS-GUIDES-2026-11-26
-    description: Internal design input for distinguishing checks, evidence threats and deployment alternatives; examples are constructed.
+  - id: AOM-OPERATING-GUIDES
+    description: The guide distinguishes checks, threats to evidence and deployment alternatives in constructed examples.
 relations:
   - type: requires_result
     target: OM.P02
@@ -119,7 +119,7 @@ Include a case that remains open at the observation cutoff and a case stopped un
 
 Evaluation should distinguish current sufficient evidence from compulsory experimentation, independent cases from repeated rows, shared-resource interference from independent groups, missing outcomes from successful completion, prospective decisions from post-hoc selection, and assisted use from supported transfer.
 
-OPS.16 by Anatoly Levenchuk, FPF Library, was read in full through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. It supplies current-evidence reuse, candidate-status preservation, prospective trial work, separate occurrence/result evidence, protection and bounded operating decisions. See the pinned source above and [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The distinguishing-check and deployment branches are authored applications from internal design input. They do not claim to implement the full causal-inference, method-admission or organizational-change methods.
+OPS.16 by Anatoly Levenchuk, FPF Library, was read in full through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. It supplies current-evidence reuse, candidate-status preservation, prospective trial work, separate occurrence/result evidence, protection and bounded operating decisions. See the pinned source above and [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). AOM applies these distinctions to checks and deployment choices. They do not claim to implement the full causal-inference, method-admission or organizational-change methods.
 
 <a id="OM.P10:attribution"></a>
 ## Attribution and source scope

@@ -148,7 +148,7 @@ A successful search using a domain profile topic includes `data.filter_context`,
 
 The entry vocabulary is version 1.2.0 with seven groups and routes to the available domain guides. The new `missing-task-description` and `completion-evidence` groups supply bounded wording choices beside matching empty or nonempty queries. An absent description does not establish unreadiness when an accepted specification supplies the needed context; completed child tasks do not establish acceptance of the parent result. The vocabulary retains those boundaries and source sections. Its version and digest identify the serving resource separately from a corpus snapshot. Neither vocabulary help nor profile context changes the original query automatically.
 
-G05 now explains these search contracts. The release retains the seven tools, complete G05/G09 reading requirements, optional client skill, canonical method conditions, attribution, relations and snapshot/rollback semantics. It adds no model runtime, semantic retrieval, client records or private source material.
+G05 now explains these search contracts. The release retains the seven tools, complete G05/G09 reading requirements, optional client skill, canonical method conditions, attribution, relations and snapshot/rollback semantics.
 
 Acceptance for 0.11.0 is planned to check the following before a verification result is recorded:
 
