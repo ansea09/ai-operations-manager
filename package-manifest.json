@@ -87,10 +87,10 @@
       "sha256": "a0ad0c7cab1b5a4abcce045a557faba75e4b7a71a5e7c793e26cbcdb2b898b7b"
     },
     {
-      "bytes": 31054,
+      "bytes": 31202,
       "license": "CC-BY-4.0",
       "path": "README.md",
-      "sha256": "c581586a38a525f3e1b3f1c66ba7aad8f9d08c39a8ebcbac8f5ac09732a48c6b"
+      "sha256": "f47b1aaf8f47acc1c2b24222c8031b8b32c21b7e33b82bc11e7174b0dfc439f8"
     },
     {
       "bytes": 5405,
@@ -243,10 +243,10 @@
       "sha256": "85ad3fcbba90c757e916dfd6fbe299a2f0210d1bd1f29976a48f275cad42782d"
     },
     {
-      "bytes": 97166,
+      "bytes": 97079,
       "license": "MIT",
       "path": "aom/server.py",
-      "sha256": "12861a824744f312aa408f30a0e1e847fcd3cba6bfc09a836719c6b885c548f6"
+      "sha256": "ae4544939a8fc8d8eb3b52866ad1e21651fd024e6812e64d6e16f6ddedb332f5"
     },
     {
       "path": "aom/situations.py",
@@ -687,10 +687,10 @@
       "sha256": "e90da050747aa1040420e6cfb66c41cb4c3b6df6b91964f0943f0982925aadf7"
     },
     {
-      "bytes": 43808,
+      "bytes": 43920,
       "license": "CC-BY-4.0",
       "path": "docs/information-architecture.md",
-      "sha256": "f9968af7e367367b35cf47df7955529c36a3db5de4231d32178e96d820d7445e"
+      "sha256": "a9799b951552dcfd782ad2ba380ade611b6802b1c74221eb86ac5a4da04695ed"
     },
     {
       "bytes": 715,
@@ -1077,10 +1077,10 @@
       "sha256": "ad5b66186271c79cb8d38ce35910b5828e7fcaf22606f52655b2f8a48e3da67f"
     },
     {
-      "bytes": 50536,
+      "bytes": 51316,
       "license": "MIT",
       "path": "tests/test_information_hosting.py",
-      "sha256": "936c27587b30cef8fb542f133000d43aa842b1170b806ecbbb6fe22e2648414b"
+      "sha256": "33c357aa833d543554667c913002e690eb52dccb63144d79cd6cb3c4db4cfca5"
     },
     {
       "bytes": 13602,
@@ -1191,10 +1191,10 @@
       "license": "MIT"
     },
     {
-      "bytes": 45026,
+      "bytes": 45240,
       "license": "MIT",
       "path": "tests/test_server_guidance.py",
-      "sha256": "8ddaa8e816abaa65d20fc716d645d3a11c728c8794ec0757345769a750a846db"
+      "sha256": "170a7fc1b59e8816ad431d609c1db9390872c6a9db78a173a27360aa19c7f765"
     },
     {
       "path": "tests/test_situation_patterns.py",
@@ -1209,5 +1209,5 @@
       "sha256": "ce2a80c26fec2ec15d626668d6c5a8d92bdef3271c17c9751292f42eacdebac0"
     }
   ],
-  "content_id": "92ea4a1dfad397617adc327f7b1f4e7de9b1c9480b7df9ce0b43a362ae99afd9"
+  "content_id": "550968bca2c15d8fa4941b8d00fb58e32780bc1883f27068ddc7bc8782d47cd9"
 }
