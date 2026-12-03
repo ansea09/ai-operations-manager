@@ -2,7 +2,7 @@
 id: OM.G14
 kind: guide
 title: "Product Organizations: Product Management & Product Operations"
-version: 0.2.0
+version: 0.3.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -71,6 +71,16 @@ Compare admitting the new group now with a smaller or later launch. Check the sh
 ## Product Operations & Enablement: where does the team's practice break down?
 
 Follow one recent work product to its next recipient. Find the step that held up a decision and inspect what the practitioner could do with the access, tool and support available then. A product manager who can interpret customer evidence but lacks access needs a different intervention from one who has access and needs help interpreting conflicting evidence. If a generator omits a required field across experienced users, inspect the generator. If recipients disagree about which criterion governs a decision, bring the difference to the people who can settle it. Compare the current arrangement, a tool or process change, and targeted practice or coaching where the affected skill matters. [Trace a Work Product into Actual Use](../patterns/OM.P16-trace-a-work-product-into-actual-use.md)
+
+**Does the requirements template help teams decide?**
+
+Measure the time and work through the receiving team's decision, including review and corrections.
+
+**Constructed example.** A requirements template makes drafts faster. Engineering still takes five working days from the original request to a decision and sends more drafts back. The Product Operations Manager can report earlier drafts. They cannot yet recommend a wider rollout on the grounds of faster decisions. Ask an engineer to show which missing information caused a return. If it's already in the source, check whether the template lost it. If the question itself is unresolved, agree who can settle it.
+
+**Changed condition.** Another team used the revised template without coaching. For comparable requests it decided sooner, with fewer corrections and no extra review time. Keep the first team's result. Record the second team's cases, period, decision quality and support. This supports considering a limited extension under those conditions. A different work mix or unrecorded help could still explain the difference.
+
+Give the practice owner the current recommendation, evidence on both sides of the handover and the next observation that could reverse it. Check whether released time can serve another need and whether any payment actually changes. [Compare team measures](software-operations.md#OM.G09:compare-teams) · [Account for displaced work](../models/OM.M08-local-automation-and-displaced-burden.md) · [Compare a coached pilot](#OM.G14:academy-and-ai-tools)
 
 <a id="OM.G14:academy-and-ai-tools"></a>
 ## Should we extend a product academy and its AI tool to more teams?

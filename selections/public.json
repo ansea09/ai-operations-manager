@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "041a7fbe3cb11fffafd98abed267bfeecac5435b2e8f69061671dba748fde419"
+      "sha256": "d0ff4c34569a62d99fd29c95525166287b2ed5a70c986fd193734148eab33bdd"
     }
   ],
   "publications": [
@@ -35,14 +35,14 @@
       "id": "AOM.Library",
       "language": "en",
       "title": "AI Operations Manager",
-      "version": "0.28.0"
+      "version": "0.29.0"
     }
   ],
   "scope": "authored_public_library_v1",
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.28.0-software-decision-cases"
+      "revision": "aom-0.29.0-software-decision-reviews"
     }
   ],
   "unavailable_entries": [],
@@ -547,7 +547,7 @@
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "041a7fbe3cb11fffafd98abed267bfeecac5435b2e8f69061671dba748fde419",
+      "expected_body_sha256": "d0ff4c34569a62d99fd29c95525166287b2ed5a70c986fd193734148eab33bdd",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -578,15 +578,15 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.16.0",
+        "unit_version": "0.17.0",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"
     },
     {
-      "expected_body_sha256": "13e743f320d5d89bce9e992ad95cbf51f263d4f53e3557c4ff621b7320979a5c",
+      "expected_body_sha256": "129efde90c6cd66ba060852d7c7d5c030fd8994c42962e6631e64cc9b338e944",
       "metadata": {
-        "applicability": "A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.\nThe case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.",
+        "applicability": "A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.\nAn IT architect is assessing compatibility during a transition, a Release Manager is deciding whether to expand exposure, or a CTO is deciding when to invest.\nThe case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.",
         "author": "Anna Lubenchenko",
         "distribution": "public",
         "editorial_status": "published",
@@ -644,6 +644,7 @@
           }
         ],
         "source_refs": [
+          "source:FPF-SOFTWARE-TRANSITION-9d38fbf",
           "source:software-decision-subprofiles",
           "source:SOURCE-SOFTWARE-OPERATIONS-PROFILE",
           "source:AOM-WORK-ITEM-BOUNDARIES-2026-12-01",
@@ -655,7 +656,7 @@
           "software-operations",
           "library-use"
         ],
-        "unit_version": "0.8.1",
+        "unit_version": "0.9.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-operations.md"
@@ -904,7 +905,7 @@
       "path": "corpus/en/overview/maintenance-field-service-operations.md"
     },
     {
-      "expected_body_sha256": "6e7808165af9cfd18c357d37b14d65483ec87f0e32215ac3e0f281d61b742945",
+      "expected_body_sha256": "b9a2356001fda8972d4764b580b49a0d5da45605bdde174bd57f36a01632c43b",
       "metadata": {
         "applicability": "A customer, sponsor or receiving service needs a defined software result under proposed or agreed conditions.\nSeveral commitments compete for the same qualified person, supplier or acceptance window.",
         "author": "Anna Lubenchenko",
@@ -947,13 +948,13 @@
           "commitments-forecasting",
           "service-portfolio"
         ],
-        "unit_version": "0.2.0",
+        "unit_version": "0.3.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-project-organizations.md"
     },
     {
-      "expected_body_sha256": "61bc9c153302e61704f46775c50cac2e0a15f6e89c9b5ca600631beb009b6b3b",
+      "expected_body_sha256": "40625a95bfe0336db5445c9173ad38b22026b356efdb2fb002b19768be2fd728",
       "metadata": {
         "applicability": "A product decision concerns adoption, customer terms or continuing service across a product's life.\nProduct teams use internal tools, coaching or common practices, and someone must decide whether to support, change or extend them.",
         "author": "Anna Lubenchenko",
@@ -996,7 +997,7 @@
           "practice-capability",
           "service-portfolio"
         ],
-        "unit_version": "0.2.0",
+        "unit_version": "0.3.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-product-organizations.md"

@@ -2,7 +2,7 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.8.1
+version: 0.9.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -16,8 +16,11 @@ topics:
 intended_use: Help people delivering software, managing products or enabling product teams choose a method for a commitment, an investment, a change in practice or continuing service.
 applicability:
   - A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.
+  - An IT architect is assessing compatibility during a transition, a Release Manager is deciding whether to expand exposure, or a CTO is deciding when to invest.
   - The case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.
 source_refs:
+  - id: FPF-SOFTWARE-TRANSITION-9d38fbf
+    description: Engineering architecture, component compatibility, recovery and the timing of rollout observations and actions.
   - id: software-decision-subprofiles
     description: Authored commercial and decision comparisons for customer promises, product investment and enablement.
   - id: SOURCE-SOFTWARE-OPERATIONS-PROFILE
@@ -60,34 +63,40 @@ relations:
 
 # Software Operations
 
-Use this profile first for operating decisions faced by Project Managers, Delivery Managers and Operations Managers in IT. Use it also when the work itself establishes the context, for example when a team asks whether it can ship a change while protecting on-call coverage. Start with the decision due now, the person who will use it and the software or service result that person needs. If you already know the question, [choose a method for the decision due now](#OM.G09:choose-the-method). A job title alone may leave the domain unclear. If the actual case concerns another domain, use the [general operating questions in G04](compose-patterns-through-receiving-results.md).
+Use this profile first for operating decisions faced by Project Managers, Delivery Managers and Operations Managers in IT. An architect can use it to compare transition paths and give the release owner the limits of the evidence. A CTO can use the same finding to weigh a platform investment against delivery. Use it also when the work itself establishes the context, for example when a team asks whether it can ship a change while protecting on-call coverage. Start with the decision due now, the person who will use it and the software or service result that person needs. If you already know the question, [choose a method for the decision due now](#OM.G09:choose-the-method). A job title alone may leave the domain unclear. If the actual case concerns another domain, use the [general operating questions in G04](compose-patterns-through-receiving-results.md).
 
 <a id="OM.G09:software-subprofiles"></a>
 ## Which decision does the recipient need?
 
-Choose by the decision due now. For a customer delivery and a wider product investment, use both subprofiles. Give each owner a separate recommendation and count shared work once.
+For delivery and product investment, return separate recommendations and count shared work once.
 
 **Software guides**
 
-- [What can we promise this customer?](software-project-organizations.md#OM.G13:commitment) Project & Program Delivery. Give the customer lead the current agreement, forecast and any change that needs approval.
-- [Did the customer change the requirement?](software-project-organizations.md#OM.G13:requirement-change) Trace the decision into the task.
-- [Should we invest in a change for this customer group?](software-product-organizations.md#OM.G14:product-investment) Product Management. Give the product owner options, expected effects and evidence still needed.
-- [Does this tool or practice help product teams do their work?](software-product-organizations.md#OM.G14:product-operations) Product Operations & Enablement. Show which decision or action changed for a team and its recipient.
-- [Can the assistant publish the customer update?](software-product-organizations.md#OM.G14:assistant-action) Check authority and delivery.
+- [What can we promise this customer?](software-project-organizations.md#OM.G13:commitment) Separate the agreement, forecast and changes needing approval.
+- [Did the customer change the requirement?](software-project-organizations.md#OM.G13:requirement-change) Trace changes.
+- [Should we invest in a change for this customer group?](software-product-organizations.md#OM.G14:product-investment) Compare product options and the evidence still needed.
+- [Does this tool or practice help product teams do their work?](software-product-organizations.md#OM.G14:product-operations) Check whether the next team can act.
+- [Can the assistant publish the customer update?](software-product-organizations.md#OM.G14:assistant-action) Check publishing authority and delivery.
 - [Did we meet the sprint plan?](#OM.G09:sprint-scope) Compare original and revised scope.
-- [Do fewer bugs mean better quality?](#OM.G09:release-quality) Compare releases and user impact.
-- [What can the team start before a dependency is ready?](#OM.G09:portfolio-dependencies) Separate work that can start now from checks required before delivery.
-- [Did this release reach its intended users?](#OM.G09:identify-the-result) Name the version, audience, access and evidence of receipt or acceptance.
-- [Should we pause planned work for an incident or an operating signal?](#OM.G09:incident-priority) Start any required response now. Check which staffing decisions remain open.
-- [How much capacity should we reserve for incidents?](#OM.G09:buffers) Check overlapping calls and qualified cover in each service window before booking hours.
+- [Do fewer bugs mean better quality?](#OM.G09:release-quality) Check user impact.
+- [What can the team start before a dependency is ready?](#OM.G09:portfolio-dependencies) Separate start and delivery.
+- [Did this release reach its intended users?](#OM.G09:identify-the-result) Check version, audience, access and acceptance.
+- [Should we pause planned work for an incident or an operating signal?](#OM.G09:incident-priority) Start required response now.
+- [How much capacity should we reserve for incidents?](#OM.G09:buffers) Check overlapping calls and qualified cover.
+- [What changed our forecast?](software-project-organizations.md#OM.G13:replan-delivery) Reassess the promised date.
+- [Which milestone is at risk?](software-project-organizations.md#OM.G13:programme-milestone) Trace the delay.
+- [Can versions coexist?](#OM.G09:architecture-transition) Check transition and recovery with the architect.
+- [Can we release this build?](#OM.G09:release-decision) Check conditions for release or expansion.
+- [Address technical debt now?](#OM.G09:technical-debt) Show the CTO the delivery and support costs.
+- [Can PMO compare team times?](#OM.G09:compare-teams) Match start and completion events.
 
 **Shared AOM methods**
 
-- [Can we start another project with the people already committed?](../patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md) Compare starts, displaced work and who can agree to a change.
-- [Can recovery and planned work share the same people?](../patterns/OM.P05-protect-shared-capacity-and-control-release.md) Show feasible windows and the cover each option protects.
-- [Did anyone accept the handoff?](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md) Establish responsibility for this version and whether any action is due.
+- [Can we start another project with the people already committed?](../patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md) Show displaced work and who can agree to a change.
+- [Can recovery and planned work share the same people?](../patterns/OM.P05-protect-shared-capacity-and-control-release.md) Show feasible windows and protected service.
+- [Did anyone accept the handoff?](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md) Check responsibility and when the next action is due.
 
-Stop when the recipient can act. If the choice is still open, [compare other operating questions](#OM.G09:choose-the-method). Read any method you apply in full.
+Read each method you apply in full. [Other questions](#OM.G09:choose-the-method)
 
 <a id="OM.G09:commercial-basis"></a>
 ## What, if anything, does this integration entitle the customer or supplier to receive?
@@ -101,6 +110,63 @@ Stop when the recipient can act. If the choice is still open, [compare other ope
 | The customer says the integration would influence renewal. | Give the product decision holder the renewal hypothesis, evidence from the person making that choice and a bounded way to test it. Keep the possible receipt conditional. A sales estimate alone establishes neither a delivery promise nor a renewal. |
 
 If the agreement is unavailable, preserve the reported request and ask for the clause, order or confirmation from the person authorized to bind the parties. Delivery to one customer does not settle whether to offer the integration to a segment. Compare adoption, future support and funding across cohorts before widening it. [Decision and economic sources](../../bibliography.md#OM.G08:software-decision-subprofiles)
+
+<a id="OM.G09:architecture-transition"></a>
+## Can the old and new versions run together?
+
+Identify what each consumer must still be able to do during the change and after recovery.
+
+**Constructed example.** A branch must distinguish orders still awaiting review from orders approved for dispatch. Writer B introduces a pending-review status. A batch reader on A rejects it. The proposed recovery restores application A and retains the database and queued events. The architect can rule out enabling B's new writes while that reader is required. Restoring code A after the first such write leaves unreadable orders.
+
+| Transition to compare | Evidence the architect needs |
+| --- | --- |
+| Keep the old writer while upgrading readers | Every required reader handles the existing records and queued events. Delay the new behaviour until the readers can preserve its meaning. |
+| Introduce a compatibility adapter before enabling B | The exact reader, adapter and writer versions preserve pending review in processing and replay. Mapping it to approved would wrongly permit dispatch. Include the adapter's support cost and retirement condition. |
+
+**Changed condition.** A tested adapter preserves the status for the batch reader. That removes one incompatibility. Check other consumers, including the recovery version, against data and messages B can leave behind. Identify who controls writes during migration, how concurrent updates survive any backfill and which external effects need reconciliation. Hold the affected transition if a mandatory condition fails or its evidence is missing.
+
+Give the engineering owner a proposed architecture decision record. State the behaviour to preserve, selected component versions and bindings, intermediate states, evidence for each critical path, rejected alternatives, remaining risks and the change that would reopen the choice. One working combination establishes only that combination. The [release decision](#OM.G09:release-decision) and [investment decision](#OM.G09:technical-debt) each retain their own authority.
+
+[Engineering and control architecture sources](../../bibliography.md#OM.G08:FPF-SOFTWARE-TRANSITION-9d38fbf)
+
+<a id="OM.G09:release-decision"></a>
+## Can we release this build or expand the rollout?
+
+Match each required check to the build, configuration, environment and audience before recommending release.
+
+**Constructed example.** The mandatory export check passed on A. Configuration B changes that path. Its check is still open. Tell the Release Manager to hold the affected release decision under that rule. Carry forward unaffected evidence with its scope. Ask the engineering owner what the recovery procedure can restore across code, stored data, queued work and external actions. Record any remaining condition and who may decide. A deadline or an empty error dashboard cannot satisfy the check.
+
+**Changed condition.** The check passes on B, recovery is demonstrated for the changed state and the authorised owner permits a pilot. Define which user task must succeed, which failures require stopping, how soon observations arrive and who can act in time. A pilot can produce three different answers.
+
+- If the agreed evidence covers the pilot task and audience, present the next permitted expansion for decision.
+- If a stop condition is observed, follow the authorised protection procedure. Confirm that exposure changed and that affected users recovered.
+- If results are late, missing or cannot be attributed to B, report the decision as inconclusive and keep the agreed protection in place. A report sampled before B went live says nothing about B even if it arrives now.
+
+If the first reliable signal can arrive only after an irreversible effect, a stop command alone cannot protect users. Obtain an earlier check or a limited exposure that the owner can actually contain. After release, [verify reach and acceptance](#OM.G09:identify-the-result) separately.
+
+[What needs rechecking](../models/OM.M10-configuration-churn-and-revalidation-loops.md) · [Compatibility during transition](#OM.G09:architecture-transition) · [Engineering and control architecture sources](../../bibliography.md#OM.G08:FPF-SOFTWARE-TRANSITION-9d38fbf)
+
+<a id="OM.G09:technical-debt"></a>
+## Should we delay delivery to reduce technical debt?
+
+Compare the next delivery with a limited repair and a full transition over the same period.
+
+**Constructed example.** The only integration specialist would spend two weeks replacing a shared component. The platform team expects fewer manual checks. The CTO needs evidence of which checks would disappear, what that would enable, who would maintain both versions and which customer commitment would move. Ask the architect for the [compatible transition options](#OM.G09:architecture-transition) and the cost of keeping the current design. Faster checks alone establish neither a higher delivery rate nor a lower payment.
+
+**Changed condition.** The organisation requires supported versions, and support for the current component ends before the next delivery. Keeping it unchanged beyond that date is outside the rule. Compare the remaining compliant paths, funding dates, staffing and how to preserve service. If none is shown feasible, give the decision holder the gap and latest useful decision time. Record what would trigger a review.
+
+[Deliver now or invest in future capability](../tradeoffs/deliver-now-or-invest-in-future-capability.md) · [Scarce expertise](../models/OM.M11-scarce-expertise-and-deferred-capability-work.md)
+
+<a id="OM.G09:compare-teams"></a>
+## Can we compare delivery times across teams?
+
+Check what starts and ends each clock before combining the records.
+
+**Constructed example.** PMO is asked which team delivers sooner. Both report the same number of items over a month. One stops its clock at code merge and the other at customer acceptance. Report the two intervals by name. A ranking by delivery time is unsupported.
+
+**Changed condition.** Both teams can now identify acceptance events. Match each event to the same kind of deliverable and a comparable start. Retain open items at the cutoff, cancellations, returns and differences in work mix. If only a subset can be compared, name that subset, the omitted population and the decision the comparison can inform. Missing timestamps stay unknown. Give PMO the mapping and a worked record it can reproduce.
+
+[Qualify the evidence](../patterns/OM.P02-qualify-the-evidence.md) · [Check for metric distortion](../models/OM.M05-records-acceptance-and-metric-distortion.md) · [Assess a practice change](software-product-organizations.md#OM.G14:product-operations)
 
 <a id="OM.G09:identify-the-result"></a>
 ## Identify the software result and who can accept it

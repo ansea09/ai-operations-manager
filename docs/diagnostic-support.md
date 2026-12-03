@@ -1,6 +1,6 @@
 # Diagnostic selection through the server
 
-## Test the conversation in 0.28.0
+## Test the conversation in 0.29.0
 
 Use a fresh assistant with only the MCP URL. Preserve the first reply, later replies and the sequence of reads on one snapshot. Reading a guide shows what the assistant received. Judge the recommendations against the facts in each turn. These are constructed cases.
 
@@ -103,3 +103,22 @@ Verify actual MCP discovery and HTTP delivery as well as application responses. 
 Assess model behavior separately. Use natural unseen questions, contrastive pairs, long inputs, technical questions and cases with sufficient existing results, without local operations skills or prescribed search wording. Compare the actual products with the same frozen evidence and preserve first responses before review. A correct method ID and complete delivery do not establish sound application. Record useful clarification, preserved uncertainty, reuse, actionable products and avoidable work; retain multiple justified routes.
 
 The normal server path uses no model inference. Enterprise records remain in the authorized client's context by instruction; the public library only needs generalized retrieval terms or canonical route IDs. These instructions are not a technical guarantee about every client. The connection and privacy boundaries remain in [G05](../corpus/en/overview/using-ai-operations-manager.md) and [privacy](privacy.md).
+
+## Revisit a software decision when one condition changes
+
+These are constructed conversation tests. In the authorised client, give the assistant the first situation, then the update. Send only a short general method query to the public library. Keep both replies. Ask the intended recipient whether they could act on each reply without a material correction. Record unsupported promises, remaining questions and the time spent preparing and checking both replies. The package tests exercise navigation and source delivery. They cannot judge the assistant's use of the material.
+
+| Recipient | First situation | Update and expected difference |
+| --- | --- | --- |
+| Delivery Manager | The customer's only import window precedes the earliest possible build. Can we still meet the accepted date? | A second window is confirmed after the build. Reassess the forecast. The agreement remains in force and acceptance is still open. |
+| Team lead | We can develop locally today. The partner will be ready for our integration test tomorrow. Today's reviewer is committed elsewhere. | A qualified replacement is available. Review can proceed while the integration test still waits. |
+| Project Manager | An extra file format requested at the demo would use the test slot for the agreed format. | Both parties approve the new scope and deadline. Preserve the original record and forecast against the revised agreement. |
+| Program Manager | A branch needs Tuesday's trial for Wednesday's opening. The exchange arrives Wednesday. | A checked file is permitted for the trial. Check whether opening itself requires the exchange. |
+| Portfolio Manager | Of 12 specialist hours, 4 are protected. Two starts require 5 and 6. | Each includes the same 3 hours of shared work. The deficit disappears. A workable sequence still needs confirmation. |
+| CTO | Replacing a component displaces an integration. The claimed saving in checks hasn't been measured. | Support ends before delivery and supported versions are mandatory. Compare compliant paths without inventing payback. |
+| Architect | B writes a new status that reader A rejects. Recovery keeps the new data and queued events. | An adapter preserves the status for one reader. Narrow the incompatibility finding to the remaining readers and recovery paths. |
+| PMO | One team measures to merge, another to customer acceptance. | Both now have acceptance timestamps. Check a common start, unit, mix and unfinished items before comparing. |
+| Release Manager | A required check covers A. The affected configuration changed in B. | The check and recovery are verified for B and a pilot is authorised. A late report sampled on A cannot justify expansion. |
+| Product Operations Manager | Drafts arrive sooner but engineering decisions take as long and corrections grow. | A second team decides sooner with less rework and no extra support. Consider a limited extension. Keep both groups' evidence. |
+
+Compare the current assistant with the same assistant given a direct section reference. If the reference changes the conclusion, inspect discovery and source reading. If it does not, inspect the missing facts, the method and the authority to act. Use fresh cases for an independent comparison.

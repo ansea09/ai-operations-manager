@@ -2,7 +2,7 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.16.0
+version: 0.17.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -402,6 +402,15 @@ In the two software guides, Anna Lubenchenko applies the cited decision, account
 Anatoly Levenchuk, FPF Library, edition `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`: [PSDA.9](https://fpf.tools/PSDA.9) supports testing which assumption can change a decision; [MA.4](https://fpf.tools/MA.4) and [MA.8](https://fpf.tools/MA.8) distinguish dated cash from operating results and follow customer obligations over time; [HCD.12](https://fpf.tools/HCD.12) supplies the distinction between performance on a familiar task and transfer under changed conditions. [Source licence](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/LICENSING.md)
 
 For the limits of contribution per constraint hour and the conditions under which labor payments change, see [Schragenheim, Camp and Surace](#OM.G08:throughput-economics-2019) and [Bragg](#OM.G08:throughput-accounting-2007). The operating comparison uses feasible work and actual payment terms; releasing a salaried hour alone does not change payroll.
+
+<a id="OM.G08:FPF-SOFTWARE-TRANSITION-9d38fbf"></a>
+### Engineering and control architecture for software changes
+
+Anatoly Levenchuk, FPF Library, Engineering DPF Suite, revision `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`. [Source licence](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/LICENSING.md)
+
+In the Systems Engineering Principles Framework, [SYSE.6](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Engineering%20DPF%20Suite/SYSTEMS-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L3618-L4236) and [SYSE.53](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Engineering%20DPF%20Suite/SYSTEMS-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L13285-L13508) inform how G09 compares architectural choices and records a usable combination of component versions. [SYSE.34](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Engineering%20DPF%20Suite/SYSTEMS-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L14134-L14331) distinguishes forward compatibility from recovery after persistent changes. [SYSE.35](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Engineering%20DPF%20Suite/SYSTEMS-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L14332-L14495) relates release exposure to user observations and distinguishes proceeding, stopping and insufficient evidence.
+
+The Control Architecture Design Principles Framework contributes two questions by analogy. [CAD.5](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Engineering%20DPF%20Suite/CONTROL-ARCHITECTURE-DESIGN-PRINCIPLES-FRAMEWORK.md?plain=1#L316-L796) asks what the observations can establish at the time of action. [CAD.4](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Engineering%20DPF%20Suite/CONTROL-ARCHITECTURE-DESIGN-PRINCIPLES-FRAMEWORK.md?plain=1#L1310-L1465) asks whether the proposed action can actually take effect in time. G09 uses these questions to examine delayed pilot signals and the effect of stopping exposure. It makes no mathematical control guarantee. The software examples and role-specific recommendations are constructed for AOM.
 
 <a id="OM.G08:FPF-PSDA9-9d38fbf"></a>
 ### Testing whether further evidence could change a decision

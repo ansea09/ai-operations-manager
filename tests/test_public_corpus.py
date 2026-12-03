@@ -20,7 +20,7 @@ from scripts.check_engineering_contracts import validate, schema_support
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTION = ROOT / "selections/public.json"
-REVISION = "aom-0.28.0-software-decision-cases"
+REVISION = "aom-0.29.0-software-decision-reviews"
 SPEC = importlib.util.spec_from_file_location("prepare_public_selection_for_tests", ROOT / "scripts/prepare_public_selection.py")
 PREPARE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PREPARE)
@@ -110,6 +110,72 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                 page = self.call("search", query=term, expected_snapshot=self.snapshot)["data"]
                 self.assertFalse(page.get("question_routes"))
 
+    def test_software_reviews_from_two_languages_and_changed_conditions(self):
+        cases = [
+            ("OM.G13:replan-delivery", "Успеем поставить обещанный объём?",
+             "Can we revisit the delivery forecast?", "Friday remains the agreed date",
+             "without moving the second order"),
+            ("OM.G13:programme-milestone", "Как задержка повлияет на этап программы?",
+             "Will the programme delay affect our launch?", "Tuesday's calculation",
+             "whether opening itself requires the live exchange"),
+            ("OM.G09:architecture-transition", "Старая версия прочитает новые данные после отката?",
+             "Will the old consumer read new events?", "unreadable orders",
+             "including the recovery version"),
+            ("OM.G09:release-decision", "Можно ли выпускать сборку после перенастройки?",
+             "Should we expand the canary?", "hold the affected release decision",
+             "inconclusive"),
+            ("OM.G09:technical-debt", "Отложить поставку ради техдолга?",
+             "Defer delivery for a platform upgrade?", "which customer commitment would move",
+             "remaining compliant paths"),
+            ("OM.G09:compare-teams", "Можно сопоставить время цикла двух команд?",
+             "Compare lead times across teams", "ranking by delivery time is unsupported",
+             "Missing timestamps stay unknown"),
+            ("OM.G14:product-operations", "Помогает ли новый шаблон требований?",
+             "Should we expand the PRD template?", "cannot yet recommend a wider rollout",
+             "limited extension"),
+        ]
+        for section, ru, en, before, after in cases:
+            for query in (ru, en):
+                with self.subTest(query=query):
+                    data = self.call("search", query=query, expected_snapshot=self.snapshot)["data"]
+                    route = next(r for r in data["question_routes"] if r["section"] == section)
+                    read = self.library.call(route["request"])
+                    self.assertEqual(self.snapshot, read["snapshot"])
+                    self.assertEqual(section, read["data"]["section"])
+                    self.assertTrue(read["data"]["complete"])
+                    first, update = read["data"]["text"].split("**Changed condition.**")
+                    self.assertIn(before, first)
+                    self.assertIn(after, update)
+        for section, query in [
+            ("OM.G09:portfolio-dependencies", "Что делать, пока зависимость не готова?"),
+            ("OM.P19:enter-only-for-the-unresolved-cross-case-question",
+             "Запустить ещё один проект общей командой?"),
+            ("OM.G13:requirement-change", "Клиент попросил ещё один формат файла."),
+            ("OM.G13:requirement-change", "После демо изменился объём?"),
+            ("OM.G09:architecture-transition", "Как откатить миграцию, если формат события поменялся?"),
+            ("OM.G13:replan-delivery", "Поставка задерживается. Что обещать заказчику?"),
+            ("OM.P19:enter-only-for-the-unresolved-cross-case-question",
+             "Потянем проект с теми же разработчиками?"),
+        ]:
+            with self.subTest(query=query):
+                data = self.call("search", query=query, expected_snapshot=self.snapshot)["data"]
+                self.assertIn(section, [r["section"] for r in data["question_routes"]])
+        for query in ("архитектор", "CTO", "откат", "миграция данных", "Это не про техдолг",
+                      "Что такое технический долг?", "Can we expand the release notes?",
+                      "Как скачать шаблон требований для команды?"):
+            with self.subTest(query=query):
+                data = self.call("search", query=query, expected_snapshot=self.snapshot)["data"]
+                self.assertFalse(data.get("question_routes"))
+
+    def test_transition_evidence_and_limits_are_addressable(self):
+        source = "OM.G08:FPF-SOFTWARE-TRANSITION-9d38fbf"
+        for slug in ("architecture-transition", "release-decision"):
+            self.assertIn("bibliography.md#" + source, self.read("OM.G09:" + slug)["data"]["text"])
+        evidence = self.read(source)["data"]["text"]
+        for pattern in ("CAD.4", "CAD.5", "SYSE.6", "SYSE.34", "SYSE.35", "SYSE.53"):
+            self.assertIn("[" + pattern + "](https://github.com/ailev/FPF/blob/9d38fbf", evidence)
+        self.assertIn("by analogy", evidence)
+
     def test_release_quality_limits_the_claim_in_search_and_in_the_worked_answer(self):
         page = self.call("search", query="bug leakage", expected_snapshot=self.snapshot)["data"]
         route, = page["question_routes"]
@@ -184,12 +250,12 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                     self.assertEqual('ok', self.read(source['section'])['status'])
                     references.add(source['reference'])
         self.assertIn("source:AOM-PUBLIC-CORPUS", references)
-        self.assertEqual(51, len(references))
+        self.assertEqual(52, len(references))
         # The other source IDs retain direct public URLs in admitted metadata.
         # Their authored IDs also remain individually addressable in the catalogue.
         authored = {ref for raw in self.original.values()
                     for ref in re.findall(r"^  - id: (.+)$", raw.decode('utf-8').split('---', 2)[1], re.M)}
-        self.assertEqual(70, len(authored))
+        self.assertEqual(71, len(authored))
         for reference in authored:
             self.assertEqual('ok', self.read('OM.G08:' + reference)['status'], reference)
 
@@ -335,7 +401,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
     def test_current_source_revision_and_metadata_mapping_are_explicit(self):
         self.assertEqual([{"id": "AOM.Library", "revision": REVISION}], self.selection["source_revisions"])
         self.assertEqual([{"id": "AOM.Library", "title": "AI Operations Manager",
-                           "version": "0.28.0", "language": "en"}], self.selection["publications"])
+                           "version": "0.29.0", "language": "en"}], self.selection["publications"])
         for unit in self.selection["units"]:
             with self.subTest(id=unit["metadata"]["id"]):
                 self.assertTrue(unit["path"].startswith("corpus/en/") or (unit["metadata"]["id"] == "OM.G08" and unit["path"] == "corpus/bibliography.md"))

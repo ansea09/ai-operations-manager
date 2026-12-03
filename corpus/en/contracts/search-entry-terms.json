@@ -1,6 +1,6 @@
 {
   "schema_version": "aom-search-entry-terms-v1",
-  "dictionary_version": "1.15.1",
+  "dictionary_version": "1.16.0",
   "definition": "An entry term is a reader's wording that can lead to an authored operating question. It is a discovery aid, not a synonym assertion, diagnosis, or instruction to apply a method.",
   "maintenance_rule": "An editor adds or changes an entry only with an observed wording problem, an available authored source section, an ordinary example, a boundary example, and a regression check. Keep the list small; review terminology with changes to its source sections. Do not add private case text.",
   "matching_rule": "Match complete case-insensitive word sequences in the original query. Show at most two matching entries and two short English queries per entry. Working questions use the listed English word forms. A question matches an explicit phrase or one clue from each group in a rule, in any order. A single ambiguous symptom is insufficient. Exclusions apply to the whole question. Never change the submitted query automatically.",
@@ -150,13 +150,107 @@
       "choices": []
     },
     {
+      "section": "OM.G13:replan-delivery",
+      "standalone": true,
+      "question": "Can we still keep the delivery promise?",
+      "check": "Start with the accepted scope and the last forecast. Which new fact changes the remaining path to acceptance?",
+      "phrases": ["Can we still keep the delivery promise?", "replan delivery", "what changed our forecast"],
+      "clues": [
+        [["agreed date", "promised scope", "delivery forecast"], ["change", "changed", "still", "revisit"]],
+        [["поставить", "поставка", "поставки", "релиз", "выпуск", "объёма", "объема", "приёмка", "приёмочный импорт", "приемка"], ["подтвердить срок", "обещанный", "согласованный срок", "сдвинется срок", "успеем", "обещать заказчику", "обещать клиенту", "перенести срок", "срок под угрозой", "пересчитать прогноз"]]
+      ],
+      "exclude": ["weather forecast", "shipping calculator"],
+      "choices": []
+    },
+    {
+      "section": "OM.G13:programme-milestone",
+      "standalone": true,
+      "question": "Which programme milestone does the delay put at risk?",
+      "check": "Work back from the shared result to the last usable handover for each required input.",
+      "phrases": ["Which programme milestone does the delay put at risk?", "program dependencies", "programme dependencies"],
+      "clues": [
+        [["programme", "program"], ["delay", "slip", "late", "at risk"], ["milestone", "launch", "outcome"]],
+        [["этап программы", "результат программы", "запуск филиала", "запуска филиала", "веха программы"], ["задержка", "опоздание", "риск", "перенос", "сдвинется", "успеем", "задерживается", "сохраняется ли"]]
+      ],
+      "exclude": ["program code", "package manager"],
+      "choices": []
+    },
+    {
+      "section": "OM.G09:architecture-transition",
+      "standalone": true,
+      "question": "Can the old and new versions run together?",
+      "check": "Identify what each consumer must still be able to do during the change and after recovery.",
+      "phrases": ["Can the old and new versions run together?", "mixed versions migration", "schema migration compatibility", "can versions coexist"],
+      "clues": [
+        [["versions", "old reader", "old consumer", "previous version", "old version"], ["coexist", "read new data", "new writes", "schema migration", "read new events"]],
+        [["схему данных", "формат события", "формат событий", "схема данных", "миграция данных", "миграции данных", "старый потребитель", "старый сервис", "старый код", "прежняя версия", "совместимость версий", "старая версия"], ["две версии", "переходить", "миграции", "миграцию", "новые данные", "новые записи", "новый статус", "отката", "откат", "откатить", "старые события", "совместимы"]]
+      ],
+      "exclude": ["version control tutorial"],
+      "choices": []
+    },
+    {
+      "section": "OM.G09:release-decision",
+      "standalone": true,
+      "question": "Can we release this build or expand the rollout?",
+      "check": "Match each required check to the build, configuration, environment and audience before recommending release.",
+      "phrases": ["Can we release this build or expand the rollout?", "release readiness", "configuration revalidation", "go no go for release", "can we release this build", "допуск к релизу"],
+      "clues": [
+        [["build", "rollout", "canary", "pilot rollout"], ["go no go", "safe to release", "expand", "missing signals", "stop rollout", "revalidate", "hold the release"]],
+        [["сборку", "сборка", "сборки", "релиз", "пилот", "выкатку"], ["можно ли выпускать", "можно выпускать", "готова к выпуску", "расширять", "расширить", "остановить выкатку", "обязательная проверка", "повторная проверка"]]
+      ],
+      "exclude": ["release notes", "release party", "текст релизных заметок"],
+      "choices": []
+    },
+    {
+      "section": "OM.G09:technical-debt",
+      "standalone": true,
+      "question": "Should we delay delivery to reduce technical debt?",
+      "check": "Compare the next delivery with a limited repair and a full transition over the same period.",
+      "phrases": ["Should we delay delivery to reduce technical debt?", "technical debt", "tech debt", "техдолг", "техдолга", "технический долг", "технического долга"],
+      "clues": [
+        [["platform upgrade", "replace the component"], ["defer", "postpone", "invest", "delivery"]],
+        [["платформенная доработка", "обновление платформы"], ["поставку", "отодвинет", "перенос", "интеграцию"]]
+      ],
+      "exclude": ["definition of technical debt", "what is technical debt", "что такое техдолг", "что такое технический долг", "not about technical debt", "не про техдолг", "не про технический долг"],
+      "choices": []
+    },
+    {
+      "section": "OM.G09:compare-teams",
+      "standalone": true,
+      "question": "Can we compare delivery times across teams?",
+      "check": "Check what starts and ends each clock before combining the records.",
+      "phrases": ["Can we compare delivery times across teams?", "cross team lead times"],
+      "clues": [
+        [["teams", "across teams", "team times"], ["compare", "comparable", "compare teams"], ["lead time", "lead times", "delivery times", "cycle times", "closure rules"]],
+        [["команд", "команды", "командами"], ["сравнить", "сравнивать", "сопоставить", "сопоставимы"], ["сроки", "срокам", "времени поставки", "время поставки", "время цикла", "длительность", "правила закрытия"]]
+      ],
+      "exclude": [],
+      "choices": []
+    },
+    {
+      "section": "OM.G14:product-operations",
+      "standalone": true,
+      "question": "Does the requirements template help teams decide?",
+      "check": "Measure the time and work through the receiving team's decision, including review and corrections.",
+      "phrases": ["Does the requirements template help teams decide?", "does this tool or practice help product teams"],
+      "clues": [
+        [["requirements template", "PRD template", "product practice"], ["help", "decisions", "rework", "roll out", "expand", "adopt"]],
+        [["шаблон требований", "шаблона требований", "шаблон PRD", "практику команды"], ["решения", "принимать", "помогает", "расширять", "переделку", "внедрять", "доработку"]]
+      ],
+      "exclude": ["download template", "скачать шаблон"],
+      "choices": []
+    },
+    {
       "section": "OM.G13:requirement-change",
       "standalone": true,
       "question": "When does a request at a demo change the agreed scope?",
       "check": "Use requirements traceability to find the agreed behaviour, the work that implements it and the check the customer will use.",
       "phrases": ["requirements traceability", "did the customer change the requirement"],
       "exclude": [],
-      "clues": [[["demo", "meeting notes", "customer request"], ["scope", "requirement", "requirements", "specification"], ["change", "agreed", "approved", "proposed"]]],
+      "clues": [
+        [["demo", "meeting notes", "customer request"], ["scope", "requirement", "requirements", "specification"], ["change", "agreed", "approved", "proposed"]],
+        [["заказчик", "клиент", "демо", "демонстрации"], ["просит", "попросил", "изменил", "изменился", "согласован", "согласовали", "поменялся"], ["объём", "объем", "формат", "требования", "согласование"]]
+      ],
       "choices": []
     },
     {
@@ -196,7 +290,11 @@
       "check": "List what can start now, what must wait and what the recipient must verify before delivery. If those checks settle the start decision, stop here.",
       "phrases": ["what can we build before the dependency"],
       "exclude": ["dependency injection", "dependency scanner"],
-      "clues": [[["dependency", "dependencies", "partner", "api", "supplier", "vendor", "integration"],["development", "develop", "build", "coding", "implement", "implementation", "start work"],["delivery", "deliver", "release", "ship", "go live", "before", "wait", "ready", "live"]]],
+      "clues": [
+        [["dependency", "dependencies", "partner", "api", "supplier", "vendor", "integration"], ["development", "develop", "build", "coding", "implement", "implementation", "start work"], ["delivery", "deliver", "release", "ship", "go live", "before", "wait", "ready", "live"]],
+        [["start", "build"], ["dependency", "dependencies"], ["before", "waiting", "pending"]],
+        [["начать", "делать"], ["зависимость", "зависимости", "интеграционного теста"], ["пока", "не готова", "ждём", "ждем", "завтра"]]
+      ],
       "choices": [{"unit": "OM.P14", "when": "The team still needs to choose how to test whether work can start.", "work_product": "A note for the team naming the next test, who needs its result and which work stays on hold."}]
     },
     {
@@ -205,7 +303,10 @@
       "check": "Which promised work needs the same people in the same window? If both jobs fit and service and reserves stay covered, show the windows and stop.",
       "phrases": ["another project with the people already committed", "start another project", "shared specialist capacity"],
       "exclude": ["project template", "project file"],
-      "clues": [[["project", "projects", "initiative", "initiatives"],["start", "take on", "add", "launch", "kick off", "approve", "fit", "admit", "begin"],["specialists", "engineers", "reviewers", "people", "team", "developers", "staff", "specialist", "engineer"],["committed", "shared", "same", "booked", "busy", "tied up", "assigned", "taken", "overlap", "occupied", "at capacity", "fully allocated"]]],
+      "clues": [
+        [["project", "projects", "initiative", "initiatives"], ["start", "take on", "add", "launch", "kick off", "approve", "fit", "admit", "begin"], ["specialists", "engineers", "reviewers", "people", "team", "developers", "staff", "specialist", "engineer"], ["committed", "shared", "same", "booked", "busy", "tied up", "assigned", "taken", "overlap", "occupied", "at capacity", "fully allocated"]],
+        [["проект", "проекта", "запуска", "инициативы"], ["начать", "запустить", "принять оба", "запускать", "потянем", "возьмём", "возьмем"], ["теми же людьми", "же разработчиками", "та же команда", "специалиста", "общей командой", "одной командой"]]
+      ],
       "choices": [{"unit": "OM.P19", "when": "Starting now could displace work or protection another recipient relies on.", "work_product": "Options for the portfolio owner showing what can start now or later, what each option displaces and who can agree to the change."}]
     },
     {
