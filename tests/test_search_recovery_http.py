@@ -9,6 +9,7 @@ import unittest
 from urllib.parse import parse_qs, urlsplit
 
 from aom.build import build
+from aom.navigation import parse_sections
 from aom.store import activate
 from scripts.check_engineering_contracts import validate
 
@@ -78,6 +79,47 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
             self.assertFalse(target.scheme, url)
             if target.path.startswith(('/search', '/unit/', '/publication/')):
                 self.assertEqual([self.snapshot], parse_qs(target.query).get('snapshot'), url)
+
+    async def test_exact_headings_and_ids_open_the_same_passage_on_the_site_and_mcp(self):
+        from tests.test_information_hosting import ReaderHTML
+        schema = json.loads((ROOT / 'schemas/application-contract.schema.json').read_text())
+        units = json.loads((ROOT / 'selections/public.json').read_text())['units']
+        profiles = [row for row in units if 'OM.G09' <= row['metadata']['id'] <= 'OM.G16']
+        self.assertEqual(8, len(profiles))
+        async with self.session() as client, self.web() as web:
+            for row in profiles:
+                uid = row['metadata']['id']
+                body = (ROOT / row['path']).read_text()
+                sections = parse_sections(body, uid)
+                probes = [next(s for s in sections if s['level'] == 2)]
+                probes.extend(s for s in sections if s['id'] == 'OM.G09:portfolio-dependencies')
+                for section in probes:
+                    for query in (section['id'], section['title']):
+                        with self.subTest(query=query):
+                            reply = (await client.call_tool('search', {
+                                'query': query, 'limit': 1, 'expected_snapshot': self.snapshot})).structuredContent
+                            self.assertEqual([], validate(reply, schema['$defs']['response'], schema))
+                            first = reply['data']['results'][0]
+                            match = first['matching_section']
+                            self.assertEqual(section['id'], match['id'])
+                            req = match['request']
+                            read = (await client.call_tool(req['tool'], req['arguments'])).structuredContent
+                            self.assertEqual(self.snapshot, read['snapshot'])
+                            self.assertEqual(body[section['start']:section['end']], read['data']['text'])
+                            html = ReaderHTML()
+                            html.feed((await web.get('/search', params={'q': query, 'limit': 1})).text)
+                            self.assertEqual([uid], html.card_ids)
+                            parent = html.href_for('Read the complete material · ' + first['title'])
+                            self.assertEqual('/unit/' + uid, urlsplit(parent).path)
+                            url = html.href_for(section['title'])
+                            self.assertEqual('/unit/' + section['id'], urlsplit(url).path)
+                            self.assertEqual([self.snapshot], parse_qs(urlsplit(url).query)['snapshot'])
+                            reader = ReaderHTML()
+                            reader.feed((await web.get(url)).text)
+                            self.assertEqual(read['data']['text'], ''.join(reader.canonical))
+                            cited = ReaderHTML()
+                            cited.feed((await web.get(match['citation']['url'])).text)
+                            self.assertEqual(read['data']['text'], ''.join(cited.canonical))
 
     async def test_character_and_term_rejections_keep_form_and_offer_shorter_requests(self):
         queries = ['z' * 513, ' '.join(['work'] * 33)]

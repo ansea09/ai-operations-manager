@@ -25,7 +25,7 @@ DESCRIPTIONS = {
                           'to receive OM.G05 at that snapshot; finish any startup.next_request. Omit the argument for status only.'),
     'list_publications': 'List publications available for discovery in this edition.',
     'get_table_of_contents': 'Discover compact cards, publication-wide subject and type counts and separate domain profiles. A profile may list subprofiles with pinned reading requests. Publication contents may offer data.situation_entries for a reader to choose an observation or proposed change and open its pinned section. Supply unit for full metadata. route="OM.G04" returns diagnostic questions; a returned route ID gives conditions and optional reading requests. routes batches 1–8 unique anchored route IDs with individual outcomes, bounded to 128 KiB; split an oversized request. unit, route and routes are mutually exclusive. Keep expected_snapshot. Omitted details are not absent sources or relations; route conditions are not case findings.',
-    'search': 'Use query (not q) for English literal AND search. data.total_matches counts hits for these words and filters. Use method_fit.when and method_fit.work_product to check the case and recipient’s need. Follow a continuation only if its condition holds. Inspect first-page data.question_routes for distinguishing checks, conditional methods and work products, even beside literal hits. When offered, data.situation_entries or error.situation_entries lets the reader choose how to start from their situation. Follow the chosen read_section request. data.browse_questions or error.browse_questions offers a manual directory when available. Limits are 512 characters and 32 terms for execution, 4096 for intake. Execution-limit errors include error.details and error.recovery. Inspect data.filter_context for a legacy domain profile filter and recovery after no matches. Suggestions never rewrite or run the query. Compact is the default; use detail_level="full" for metadata. Read selected complete methods before use.',
+    'search': 'Use query (not q) for an ID, section heading or English literal AND search. Open matching_section.request for an exact hit. Compare parent titles and other_matching_sections for repeated headings. data.total_matches counts materials. Try the working question in plain English. Even beside hits, inspect data.question_routes for the decision, check and conditional choices. Check method_fit.when and method_fit.work_product. Read the complete method before use. In data or error, situation_entries and browse_questions offer optional pinned reads. Limits are 512 characters and 32 terms for execution, 4096 for intake. See error.details and error.recovery on rejection, data.recovery after no matches and data.filter_context for profile filters. Suggestions never run the query. Use detail_level="full" for metadata.',
     'read_pattern': 'Read a pattern by pattern_id at expected_snapshot. For a known case, model, guide or tradeoff, follow the read_section call in error.next_request. Use detail_level="compact" for canonical text with compact metadata and a metadata_request; default full preserves detailed metadata. Omit limit and offset for the full body; otherwise assemble portions using next_offset. Use read_materials for several selected complete units.',
     'read_section': 'Read publication and section at expected_snapshot; optional through selects an inclusive range within one unit. Use detail_level="compact" for canonical text with compact metadata; default full preserves detailed metadata. Omit limit and offset for all selected text; otherwise assemble portions using next_offset. A complete section is not a complete unit. Use read_materials for selected complete units.',
     'read_materials': 'Read 1–16 unique full unit IDs in one publication at expected_snapshot. detail_level defaults to compact; full adds detailed metadata without changing canonical text. max_bytes bounds application JSON (4096–131072; default 32768). Inspect each item status, assemble text portions, and follow the exact next_request until complete. Keep snapshot, units, level and budget unchanged with cursor. Read only needed units; complete delivery is not proof of reading or application.',
@@ -112,7 +112,11 @@ def make_mcp(library, *, public=False, contact_guidance=''):
     for source_branch in schema['$defs']['request']['oneOf']:
         branch = _inline_schema(source_branch, schema)
         name = branch['properties']['tool']['const']
-        definitions.append(types.Tool(name=name, description=DESCRIPTIONS[name] + '\n\n' + ENTRY_FALLBACK,
+        description = DESCRIPTIONS[name]
+        if name in ('read_section', 'read_pattern', 'read_materials'):
+            description += (' When citing a passage, copy citation.url exactly. If absent, give the section ID'
+                            ' and edition in plain text. Do not construct a web link from source_path.')
+        definitions.append(types.Tool(name=name, description=description + '\n\n' + ENTRY_FALLBACK,
             inputSchema=branch['properties']['arguments'],
             annotations=types.ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)))
 
@@ -310,12 +314,19 @@ def create_app(store, *, public=None, ready_snapshot=None):
                         '</dd></dl>' + anchor(unit_url(target, publication, snapshot), 'Read ' + target) + '</details>')
         return content
 
-    def card_html(card, snapshot, *, level=2, snippet=None, method_fit=None):
+    def card_html(card, snapshot, *, level=2, snippet=None, method_fit=None, exact_sections=()):
         uid = card['id']
-        heading = anchor(unit_url(uid, card['publication'], snapshot), card['title'])
+        parent = unit_url(uid, card['publication'], snapshot)
+        heading = anchor(parent, card['title'])
+        if exact_sections:
+            heading = '<br>'.join(anchor(unit_url(s['id'], card['publication'], snapshot),
+                                         s['title'] + (' (' + s['id'] + ')' if len(exact_sections) > 1 else ''))
+                                  for s in exact_sections)
         content = ('<article class="material-card" data-unit="' + escape(uid, quote=True) +
                    '"><div class="id">' + escape(uid) + ' · ' + escape(topic_name(card['kind'])) +
                    '</div><h' + str(level) + '>' + heading + '</h' + str(level) + '>')
+        if exact_sections:
+            content += '<p>' + anchor(parent, 'Read the complete material · ' + card['title']) + '</p>'
         if method_fit:
             content += method_fit_html(method_fit, card['publication'], snapshot)
         description = snippet if snippet is not None else card.get('intended_use')
@@ -870,12 +881,19 @@ def create_app(store, *, public=None, ready_snapshot=None):
             content += questions
         content += situation_navigation(data, snapshot)
         content += search_question_directory(data, snapshot)
-        content += search_recovery(data, snapshot)
+        exact_first = bool(data.get('results')) and 'request' in data['results'][0].get('matching_section', {})
+        if not exact_first:
+            content += search_recovery(data, snapshot)
         for row in data.get('results', []):
-            content += card_html(row['unit'], snapshot, snippet=row['snippet'], method_fit=row.get('method_fit'))
             matching = row.get('matching_section')
-            if matching:
+            exact = ([matching, *row.get('other_matching_sections', [])]
+                     if matching and 'request' in matching else [])
+            content += card_html(row['unit'], snapshot, snippet=row['snippet'],
+                                 method_fit=row.get('method_fit'), exact_sections=exact)
+            if matching and not exact:
                 content += '<p>' + anchor(unit_url(matching.get('section', matching.get('id', '')), row['citation']['publication'], snapshot), 'Read the matching section') + '</p>'
+        if exact_first:
+            content += search_recovery(data, snapshot)
         if not rejected and not data['results']:
             content += ('<p>No materials matched these literal words and filters. This does not establish '
                         'that a useful method is absent. Choose a shorter English query, clear filters '

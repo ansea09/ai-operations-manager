@@ -58,6 +58,32 @@ def _paragraphs(text):
         yield " ".join(lines), preferred
 
 
+class SectionLookup:
+    """Authored addresses for one verified snapshot. Never persist a reader's query."""
+
+    def __init__(self, sections):
+        self.addresses = {}
+        self.headings = {}
+        for uid, rows in sections.items():
+            seen = set()
+            for row in rows:
+                self.addresses[row["id"]] = row
+                # Aliases open by their own ID. Show the same passage only once.
+                if row["start"] not in seen:
+                    seen.add(row["start"])
+                    title = self._normalize(row["title"])
+                    self.headings.setdefault(title, {}).setdefault(uid, []).append(row)
+
+    @staticmethod
+    def _normalize(title):
+        return " ".join(title.casefold().split())
+
+    def matches(self, query):
+        if row := self.addresses.get(query):
+            return {row["parent_unit"]: [row]}
+        return self.headings.get(self._normalize(query), {})
+
+
 def make_snippet(text, terms):
     """Prefer a matching paragraph; fall back to applicability or first prose.
 

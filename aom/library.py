@@ -25,8 +25,8 @@ from .common import AOMError, canonical_bytes, sha256_bytes
 from .constraints import (IDENTIFIER, SECTION_IDENTIFIER, valid_topic, QUERY_LIMIT,
                           TOKEN_LIMIT, QUERY_INPUT_LIMIT, query_limit_details)
 from .snapshot import PUBLIC_SCOPE, PUBLIC_SCOPES, read_unit, verify_index, verify_snapshot
-from .search import make_snippet, search_phrase_query, search_terms
-from .discovery import (browse_questions, profile_filter_context, profile_route, question_routes, recovery_needed, search_recovery,
+from .search import SectionLookup, make_snippet, search_phrase_query, search_terms
+from .discovery import (browse_questions, discovery_sources, profile_filter_context, profile_route, question_routes, recovery_needed, search_recovery,
                         situation_entries, software_subprofiles, work_question_match, work_question_routes)
 from .store import active_snapshot, cursor_secret
 from .navigation import (parse_sections, select_text, source_range, citation,
@@ -195,13 +195,15 @@ class Library:
             self._handles.pop(snapshot, None)
             index_signature = _index_signature(directory)
             invalid_index_signature = None
+            sections = {}
             try:
                 # Normal cold load establishes both canonical and derived data.
-                manifest = verify_snapshot(directory, check_index=True)
+                manifest = verify_snapshot(directory, check_index=True, sections=sections)
             except AOMError:
                 # An unavailable index must not prevent exact canonical reads.
                 # This fallback cannot hide canonical/manifest corruption.
-                manifest = verify_snapshot(directory, check_index=False)
+                sections.clear()
+                manifest = verify_snapshot(directory, check_index=False, sections=sections)
                 if _index_signature(directory) == index_signature:
                     invalid_index_signature = index_signature
                 index_signature = None
@@ -210,6 +212,7 @@ class Library:
             if index_signature is not None and _index_signature(directory) != index_signature:
                 raise AOMError("unavailable", "Search index changed during validation.")
             handle = _SnapshotHandle(manifest, signature, index_signature, invalid_index_signature)
+            handle.lookup = SectionLookup(sections)
             self._handles[snapshot] = handle
             while len(self._handles) > HANDLE_LIMIT:
                 self._handles.popitem(last=False)
@@ -388,6 +391,8 @@ class Library:
             "detail_level": args.get("detail_level", "compact") if tool == "search" else None})
         request_hash = sha256_bytes(canonical_bytes(parameters))
         rules = 'aom-read-materials-v1' if tool == 'read_materials' else CURSOR_RULES_VERSION
+        if tool == 'search':
+            rules += '-sections-v1'
         return {"version": 2, "rules_version": rules, "tool": tool,
                 "snapshot": snapshot, "request_sha256": request_hash, "position": position}
 
@@ -821,7 +826,17 @@ class Library:
         # differences when the same literal AND request is reordered.
         terms = sorted(search_terms(query))
         ranking_values = []
-        if query in units:
+        lookup = handle.lookup
+        exact = {} if query in units else lookup.matches(query.strip())
+        parent, sep, _ = query.strip().partition(':')
+        addressed = sep and parent in units and SECTION_IDENTIFIER.fullmatch(query.strip())
+        prefix = sorted(uid for uid in exact
+                        if ("kind" not in args or units[uid]["kind"] == args["kind"])
+                        and ("topic" not in args or args["topic"] in units[uid]["topics"]))
+        if addressed or (exact and not terms):
+            # A complete section address never falls through to scattered word hits.
+            select, ordering = "SELECT u.id FROM units AS u WHERE 0", ""
+        elif query in units:
             select = "SELECT u.id FROM units AS u WHERE u.id = ?"
             values.append(query)
             ordering = " ORDER BY u.id"
@@ -835,6 +850,9 @@ class Library:
             select = ("SELECT u.id FROM search_index JOIN units AS u ON u.id = search_index.id "
                       "WHERE search_index MATCH ?")
             values.append(expression)
+            if prefix:
+                select += " AND u.id NOT IN (SELECT value FROM json_each(?))"
+                values.append(json.dumps(prefix))
             # Keep matching/ranking in SQLite before paging. Distinct title
             # coverage remains strongest. A literal adjacent pair then favors
             # connected concepts over scattered mentions, with no kind or ID
@@ -864,11 +882,14 @@ class Library:
             connection.execute("PRAGMA query_only=ON")
             # SQL may still scan/rank matching rows. Only at most limit + 1 IDs
             # cross into Python, and only this page's bodies become snippets.
-            ids = [row[0] for row in connection.execute(
-                select + ordering + " LIMIT ? OFFSET ?", (*values, *ranking_values, limit + 1, position))]
+            ids = prefix[position:position + limit + 1]
+            ids.extend(row[0] for row in connection.execute(
+                select + ordering + " LIMIT ? OFFSET ?",
+                (*values, *ranking_values, limit + 1 - len(ids), max(0, position - len(prefix)))))
             total_matches = position + len(ids)
             if len(ids) > limit:
-                total_matches = connection.execute("SELECT count(*) FROM (" + select + ")", values).fetchone()[0]
+                total_matches = len(prefix) + connection.execute(
+                    "SELECT count(*) FROM (" + select + ")", values).fetchone()[0]
         finally:
             connection.close()
         if position and not ids:
@@ -877,9 +898,13 @@ class Library:
         for uid in ids[:limit]:
             unit = units[uid]
             text = self._text(directory, unit)
-            indexed = search_text(text, uid, handle.manifest['content_identity']['index_rules_version'],
-                                  handle.entries[uid]['metadata'])
-            snippet = make_snippet(indexed, [] if query in units else terms)
+            if uid in exact:
+                first = exact[uid][0]
+                snippet = make_snippet(text[first["heading_start"]:first["end"]], [])
+            else:
+                indexed = search_text(text, uid, handle.manifest['content_identity']['index_rules_version'],
+                                      handle.entries[uid]['metadata'])
+                snippet = make_snippet(indexed, [] if query in units else terms)
             result = {"id": uid, "kind": unit["kind"], "title": unit["title"],
                       "snippet": snippet, "citation": self._citation(unit, handle, snapshot),
                       'unit': (self._card(unit, handle, snapshot, catalogue)
@@ -888,8 +913,17 @@ class Library:
             fit = self._method_fit(unit, handle)
             if fit:
                 result['method_fit'] = fit
-            section = matching_section(text, snippet, parse_sections(text, uid))
-            if section:
+            if uid in exact:
+                matches = []
+                for section in exact[uid]:
+                    entry = self._section_entry(section, text, unit, handle, snapshot)
+                    entry["request"] = {"tool": "read_section", "arguments": {
+                        "publication": unit["publication"], "section": section["id"], "expected_snapshot": snapshot}}
+                    matches.append(entry)
+                result["matching_section"] = matches[0]
+                if len(matches) > 1:
+                    result["other_matching_sections"] = matches[1:]
+            elif section := matching_section(text, snippet, parse_sections(text, uid)):
                 result['matching_section'] = self._section_entry(section, text, unit, handle, snapshot)
             results.append(result)
         cursor = self._cursor("search", args, snapshot, position + limit) if len(ids) > limit else None
@@ -901,12 +935,11 @@ class Library:
     def _discovery_sections(self, directory, handle):
         # Verify authored route availability in this admitted immutable edition.
         sections = set()
-        for route in question_routes():
-            uid, _, subsection = route["section"].partition(":")
+        for uid, needs_sections in discovery_sources().items():
             unit = handle.units.get(uid)
             if unit and unit["publication"] == "AOM.Library":
                 sections.add(uid)
-                if subsection:
+                if needs_sections:
                     sections.update(self._section_ids(directory, unit))
         return sections
 
@@ -914,9 +947,10 @@ class Library:
         data = {"detail_level": args.get("detail_level", "compact"),
                 "results": results, "next_cursor": cursor, "total_matches": total_matches}
         query = args["query"]
-        known_item = bool(results) and (query in handle.units or
+        known_item = bool(results) and (query in handle.units or query.strip() in handle.lookup.addresses or
                     query.strip().casefold() == results[0]["title"].casefold())
-        first_lookup = not known_item and not args.get("cursor")
+        exact_heading = bool(results) and "request" in results[0].get("matching_section", {})
+        first_lookup = not (known_item or exact_heading or args.get("cursor"))
         show_questions = first_lookup and work_question_match(query)
         show_directory = first_lookup and (not results or "?" in query or len(query.split()) >= 4)
         needs_recovery = not known_item and recovery_needed(query, empty=not results)

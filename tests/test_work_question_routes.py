@@ -17,6 +17,7 @@ class WorkingQuestionTests(unittest.TestCase):
         cls.sections = {card["section"] for card in cls.cards}
         selected = json.loads((ROOT / "selections/public.json").read_text())["units"]
         cls.units = {row["metadata"]["id"]: row["metadata"] for row in selected}
+        cls.paths = {row["metadata"]["id"]: ROOT / row["path"] for row in selected}
 
     def routes(self, query, **kwargs):
         return work_question_routes(query, self.sections, SNAPSHOT, units=self.units, **kwargs)
@@ -137,16 +138,17 @@ class WorkingQuestionTests(unittest.TestCase):
             self.assertFalse(work_question_match(unrelated))
 
     def test_every_compact_route_agrees_with_its_canonical_readable_section(self):
-        guide = (ROOT / "corpus/en/overview/compose-patterns-through-receiving-results.md").read_text()
-        sections = parse_sections(guide, "OM.G04")
         self.assertEqual(len(self.sections), len(self.cards))
         for card in self.cards:
             with self.subTest(route=card["section"]):
-                body, _ = select_text(guide, "OM.G04", card["section"], sections=sections)
+                uid = card["section"].partition(":")[0]
+                guide = self.paths[uid].read_text()
+                body, _ = select_text(guide, uid, card["section"], sections=parse_sections(guide, uid))
                 self.assertIn(card["question"], body)
                 self.assertIn(card["check"], body)
                 for choice in card["choices"]:
                     self.assertIn(choice["when"], body)
                     self.assertIn(choice["work_product"], body)
-                    self.assertIn("[" + choice["unit"] + "](", body)
+                    if uid != choice["unit"]:
+                        self.assertIn("[" + choice["unit"] + "](", body)
                     self.assertIn(choice["unit"], self.units)

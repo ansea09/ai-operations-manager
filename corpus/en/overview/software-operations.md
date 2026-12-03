@@ -2,7 +2,7 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.6.0
+version: 0.6.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -118,6 +118,16 @@ Carry the open decision into the work product and its completion criteria. If tw
 <a id="OM.G09:portfolio-dependencies"></a>
 ### Which dependency gates development, and which gates delivery?
 
+**What can we build before the dependency is ready?** List what can start now, what must wait and what the recipient must verify before delivery. If those checks settle the start decision, stop here.
+
+**When to continue**
+
+The team still needs to choose how to test whether work can start. Use [OM.P14](../patterns/OM.P14-select-a-method-and-prepare-the-next-step.md) to prepare the next step.
+
+**What the recipient gets**
+
+A note for the team naming the next test, who needs its result and which work stays on hold.
+
 **Constructed example.** Two proposed features use the same partner API. If its contract is still undecided, hold the implementation that depends on it. Once the contract is agreed and a compatible test double is available, the teams can build and test their integrations in parallel with partner activation, subject to capacity. Before accepting either feature for customers, verify the real service, access for the intended audience and the agreed behaviour. Put each dependency against the action it actually gates. [Standing on Bits, pp. 54–56](../../bibliography.md#OM.G08:bits-dependencies)
 
 <a id="OM.G09:portfolio-capacity-and-value"></a>
@@ -138,6 +148,18 @@ Once the recipient can act on the agreed scope, hand over the example and the ev
 
 <a id="OM.G09:buffers"></a>
 ## Which protection does this release or service need?
+
+**How much capacity should we reserve for incidents?** A monthly total cannot justify booking a percentage of next week. Test the proposed share against the response owed, overlapping calls and qualified cover by window. Until then, leave the amount open.
+
+**When to continue**
+
+Recovery and planned work may need the same qualified capacity. Use [OM.P05](../patterns/OM.P05-protect-shared-capacity-and-control-release.md) to compare feasible arrangements.
+
+**What the recipient gets**
+
+A proposal for the service owner showing cover by window, the workload it can absorb, work displaced and when to revise the reserve.
+
+Record any proposed percentage as a scenario for comparison. Before allocating hours, replay recent calls against next week’s rota. For each call, mark the arrival, the response deadline, the time and skills needed, and who could respond if the first engineer were busy. A quiet week can still contain two calls in the same hour. Keep the current cover in place while the service owner checks any gaps.
 
 A release date, a ready backlog and an on-call rota do not describe the same provision. Start with the result at risk: an accepted release for a specified audience, a constrained verification window, or restoration of a client's service. Identify the buffer even when the team has only an informal habit of preparing early or keeping a qualified colleague available. Use [P05](../patterns/OM.P05-protect-shared-capacity-and-control-release.md#OM.P05:choose-buffer-protection) for the shared method and its operating rule.
 

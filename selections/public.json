@@ -42,7 +42,7 @@
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.25.0-operating-profiles"
+      "revision": "aom-section-search-decisions"
     }
   ],
   "unavailable_entries": [
@@ -620,7 +620,7 @@
       "path": "corpus/bibliography.md"
     },
     {
-      "expected_body_sha256": "c7dfc837241a99a81f5197929c483f7b4e967f557d71ddbb27841b0fa14c3408",
+      "expected_body_sha256": "dac43884479d15fd47e5a3ab4e945262a8f8de24e32bc2156140b0eccac54ce0",
       "metadata": {
         "applicability": "A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.\nThe case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.",
         "author": "Anna Lubenchenko",
@@ -691,7 +691,7 @@
           "software-operations",
           "library-use"
         ],
-        "unit_version": "0.6.0",
+        "unit_version": "0.6.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-operations.md"
@@ -2519,7 +2519,7 @@
       "path": "corpus/en/patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md"
     },
     {
-      "expected_body_sha256": "6ab7036ec40693b23cf55c9692f305d35e8183ad592bd3afc573a448bcca7891",
+      "expected_body_sha256": "e92d42a007240ebaf52923ae4d285323cf342c437130e026f518e5946cbce51d",
       "metadata": {
         "applicability": "Individually reasonable admission, service, improvement or financial decisions cannot coexist under the same resource and protection conditions.\nNew releases create future operating demand or a proposed reallocation moves burden to another commitment or recipient.",
         "author": "Anna Lubenchenko",
@@ -2584,7 +2584,7 @@
           "flow-capacity",
           "commitments-forecasting"
         ],
-        "unit_version": "0.1.10",
+        "unit_version": "0.1.11",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md"
