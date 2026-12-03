@@ -2,7 +2,7 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.12.0
+version: 0.13.0
 language: en
 updated: 2026-12-03
 author: Anna Lubenchenko
@@ -81,14 +81,25 @@ For a recurring operating problem, choose the question that matches the receivin
 
 Open [Ground the requested work](#OM.G04:diagnostic-ground-request) when the effect, recipient or criterion still changes the decision. Open [Prepare the next useful step](#OM.G04:diagnostic-prepare-next-step) when the purpose is clear and the choice concerns how to investigate or act. An existing procedure or sufficient answer can settle the question directly.
 
+<a id="OM.G04:unexplained-outcome"></a>
+### What if the usual explanations leave something unexplained?
+
+Name the fact each explanation leaves open. “Could this still happen if the suspected delay never occurred?” Follow the result into the next person's work. Check what the record counted, what the recipient actually needed and whether two conditions had to coincide. Keep a new explanation when it accounts for a missing fact or predicts a different observation. Show what you would expect to see under each live explanation. When the cases differ, say which ones each explanation covers. [Compare mechanisms and revise the finding](../patterns/OM.P03-discriminate-the-operating-constraint.md#OM.P03:unexplained-outcome).
+
+Before recommending another check, say how its possible findings would change a decision or the explanation owed to someone. Could the result arrive in time, at what cost and with what access? If every finding supports the same urgent action, take that action under the existing authority. Any later investigation needs its own purpose. [Decide whether a check is worth doing](../patterns/OM.P14-select-a-method-and-prepare-the-next-step.md#OM.P14:value-of-a-check).
+
 <a id="OM.G04:start-proposed-change"></a>
 ## Check a proposed change
 
-“We need a dashboard for late orders.” Keep the proposal in the request. Establish who would use it and what they could still do when a warning arrived. If the user describes an episode, ask what actually happened to the people who needed the result. Use any facts they have already given.
+“We need a dashboard for late orders.” Keep that proposal alongside a first account of what people find difficult today. If the difficulty is unclear, ask the user to describe one occasion and correct the account in their own words. What actually happened to the person who needed the result? If work continues this way, who could be affected, how and by when? Use any answers already given.
 
 **Ask the user directly about the scale of the possible improvement in your first reply.** For a shift lead who needs time to reroute an order, ask “Compared with today, how many more orders a week do you think the team could deliver on time with an earlier warning?” Adapt the question to the person, the outcome and a meaningful period. A rough range or an important consequence for one recipient can be enough. If the user already gave an estimate, use it to ask how much of the improvement this change could plausibly deliver.
 
-Make the question the next step. Wait for their answer before selecting a method, outlining a trial or recommending an implementation. If they say they do not know, accept that answer. For example, compare the warning time on one recent order with the last opportunity to reroute it. This can show whether earlier notice would have helped at all. If a customer has already been promised a daily list, its agreed delivery can proceed while the team investigates any additional benefit from earlier warnings.
+Make the question the next step. Wait for their answer before selecting a method, outlining a trial or recommending an implementation. If the answer is already in the request, use it now.
+
+**Show what the answer changes.** Restate the difficulty, who experiences it and what improvement is within reach. In a constructed example the shift lead says every warning came in time, but no alternative vehicle was available on three trips last week. Investigate whether a vehicle could have been available on those trips. If a vehicle was available but the warning came too late, trace when a usable warning could have reached the lead. Either answer changes what to examine before investing in a dashboard.
+
+If they say they do not know, accept that answer. Compare one recent warning with the last feasible rerouting time to see whether earlier notice could have helped on that trip. If the customer has already been promised a daily list, its delivery can proceed on that agreement. If the facts defeat the initial account, [reopen the explanation](#OM.G04:unexplained-outcome).
 
 Open [Ground the requested work](#OM.G04:diagnostic-ground-request) when its use or recipient remains unclear. Open [Prepare the next useful step](#OM.G04:diagnostic-prepare-next-step) when the grounds support a test, design choice or delivery step. Give the recipient a first version of that product. Enter the stated purpose, the proposed change and the scope of any agreement. For a missing fact, say where to check it and how it would change the decision. Reuse an adequate existing result when available.
 

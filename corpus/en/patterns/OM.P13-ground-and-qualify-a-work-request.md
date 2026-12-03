@@ -2,9 +2,9 @@
 id: OM.P13
 kind: pattern
 title: Ground and Qualify a Work Request
-version: 0.4.4
+version: 0.5.0
 language: en
-updated: 2026-12-02
+updated: 2026-12-03
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -18,6 +18,8 @@ applicability:
   - A request's purpose, evidence, intended change or consequential unknowns are unclear or contested.
   - The practitioner needs to distinguish a sound inquiry from a premature implementation request.
 source_refs:
+  - id: FPF-OPERATING-DIAGNOSIS-9d38fbf
+    description: Separating the operating difficulty, the desired result and the proposed means.
   - id: AOM-OPERATING-GUIDES
     description: The guide describes when to reconsider continuing work. The examples are constructed.
   - id: FPF-PUR-d325a051
@@ -62,6 +64,8 @@ These are questions to inspect, not mandatory fields that must all be complete b
 
 <a id="OM.P13:procedure"></a>
 ## Procedure
+
+If the request starts with a proposed fix, invite the user to describe one episode without naming the fix. Ask what happened to the people or work affected and what they expect if things continue. Before selecting a method, ask directly about any missing scale of improvement. “In a typical shift, how many more orders might leave on time, or which missed departure could you avoid?” Use the user's own result and timescale. Wait for their reply. A rough range, a concrete qualitative difference or “I don't know” is a usable answer. Use answers already given and show how they change what to do next. Keep urgent protection and agreed work moving.
 
 **Return a started inquiry record when the user asks what to find out.** Give the person who will clarify the request a copyable case note in this answer. Fill in the stated aim, the proposed means and the scope of any commitment. On the same note mark the unknown episode, intended user or decision where these matter, then say what observation would fill the gap. Questions for an interview can follow the note.
 

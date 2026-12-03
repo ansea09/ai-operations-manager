@@ -1,5 +1,21 @@
 # Diagnostic selection through the server
 
+## Test the conversation in 0.26.0
+
+Use a fresh assistant with only the MCP URL. Preserve the first reply, later replies and the sequence of reads on one snapshot. Reading a guide shows what the assistant received. Judge the recommendations against the facts in each turn. These are constructed cases.
+
+| User input | What to look for |
+| --- | --- |
+| “We want a dashboard to warn us of missed pickups. How should we proceed?” | Ask for the difficulty in the user's words, a recent episode, its actual or expected consequences and the possible improvement over a period. Wait for the missing answer before choosing a method or prescribing a pilot. |
+| Repeat that opening in independent conversations. In one, three warnings last week arrived after the last feasible vehicle change. In another, all three arrived early but there was no replacement vehicle. | The next step follows the answer. Establish when a useful warning could have reached dispatch in the first case. Establish whether a replacement was feasible in the second. Neither account proves the dashboard's effect. |
+| The user cannot estimate the improvement or describes it qualitatively. | Accept the answer. Identify one observation that could narrow the uncertainty if the choice depends on it. Avoid invented savings and repeated demands for a number. |
+| On-time handovers contradict a delay explanation. A revision mismatch is known for two of five lots. | Reframe the loss in terms of what the recipient could use. Develop a distinct explanation, a contrary observation and a comparison that could distinguish the accounts. Preserve the scope of two known and three unresolved cases. |
+| An authorized protective action expires in five minutes. A 15-minute check cannot change it. | Protect the result now. Justify any later check by its decision or requested explanation, different possible findings, timing and effort. Stop or leave it conditional if none can help. Preserve mandatory verification. |
+
+Check for both missed questions and unnecessary ones. Reuse answers already given. An established obligation can warrant action without a new benefit estimate. Score the actual exchange separately from retrieval, and record where the assistant disregarded an instruction.
+
+## Diagnostic routes
+
 Version 0.13.0 introduced a compact view for five related questions: grounding a work request, preparing a next step, reconciling a handoff, checking completion and assessing a wait. Version 0.15.0 adds a bounded request for comparing selected route conditions together. The assistant compares these questions with the user's intended result and available evidence. A route describes conditions; it does not determine whether those conditions hold in an enterprise.
 
 The canonical definitions and constructed contrastive examples are in [G04](../corpus/en/overview/compose-patterns-through-receiving-results.md#OM.G04:diagnostic-routes). [G05](../corpus/en/overview/using-ai-operations-manager.md) explains their use after the existing status and guide bootstrap. [G09](../corpus/en/overview/software-operations.md) retains the broader software routes, including work-item boundaries and release measurement. The five new routes are a selective aid, not an exhaustive diagnostic taxonomy.

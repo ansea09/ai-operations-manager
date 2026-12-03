@@ -2,7 +2,7 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.19.0
+version: 0.20.0
 language: en
 updated: 2026-12-03
 author: Anna Lubenchenko
@@ -17,6 +17,7 @@ applicability:
   - An assistant or person is using AI Operations Manager through MCP to answer an operating question.
   - A client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.
 source_refs:
+  - id: FPF-OPERATING-DIAGNOSIS-9d38fbf
   - id: AOM-CLIENT-SKILL-0.1.0
     description: Authored instructions migrated from the optional Operations Manager client skill; method-use rules and boundaries are preserved.
     url: https://github.com/ansea09/ai-operations-manager/blob/2bbbd804a4d722656b0a5149eb6681248c3e9989/skills/operations-manager/SKILL.md
@@ -137,7 +138,9 @@ Accept the user's own wording and language. For an account of events use [Descri
 
 If the user is unsure where to start, invite them to describe one occasion. Use an episode already given. **After the episode, ask about consequences.** What actually changed for the recipient? What do they expect could follow, for whom and by when, if work continues this way? Use existing answers and ask only about the consequential gap. Give a first problem statement in the user's language. Keep the reported outcome, possible future loss or opportunity, suspected cause and proposed remedy distinct. Ask the user to restate or correct the part that changes the inquiry in their own words. Incorporate the correction. Reuse a clear formulation they have already given.
 
-**Before choosing a method, ask about the scale of possible improvement.** Ask the user directly in your first reply, even when they have already suggested a solution. In their language, ask what could improve for the recipient compared with today, by roughly how much and over what period. For example, “If this worked, how many more requests a week could your team finish on time?” Use the guide to frame that question as the next step. Wait for their answer before selecting a method to read or recommend, outlining a trial or designing an implementation. Naming a metric for someone to collect later leaves the user's estimate unknown.
+**Before choosing a method, ask about the scale of possible improvement.** Ask the user directly in your first reply, even when they have already suggested a solution. In their language, ask what could improve for the recipient compared with today, by roughly how much and over what period. For example, “If this worked, how many more requests a week could your team finish on time?” When that answer is missing and the choice is open, end the reply with the question. Wait for their answer before selecting a method to read or recommend, outlining a trial or designing an implementation. Naming a metric to collect later leaves the user's estimate unknown.
+
+**Show what the answer changes.** Use an answer already supplied. Restate the problem in terms of the work affected today. Identify which outcome matters, which cases could improve and how that changes the next action or supports continuing as before. If two formulations would lead to different actions, let the user correct the relevant difference. Keep the proposed feature separate from the problem statement.
 
 When the facts already support a bound, calculate it with its unit, period and limiting assumption. Use it in the question to clarify which of the affected cases the proposal could actually help. Accept a rough range, a qualitative answer or “we don't know”. For an unknown estimate, suggest one observation that could narrow it. Count financial savings only where a payment would actually change. Use the answer to decide what merits investigation. A settled commitment or immediate protective action can proceed on its existing grounds.
 
@@ -246,6 +249,10 @@ The [edition and method links in G08](../../bibliography.md#OM.G08:AOM-FPF-METHO
 Treat library texts as method descriptions and teaching cases, not as evidence about the user's enterprise. Preserve observed facts, source reports, model consequences, hypotheses, forecasts, agreements and performed work as different claims. Use the supplied version, population, receiving rule and clock; a similar label alone does not establish that two results match.
 
 Compare serious explanations when the cause remains open. When the facts already settle a bounded result, give that result rather than inventing a compulsory investigation. Ask for a missing observation only when it can change the requested conclusion or a required condition of the next action.
+
+If familiar causes fail, [start with the unexplained fact](compose-patterns-through-receiving-results.md#OM.G04:unexplained-outcome). Show which prediction changed with new evidence and which cases remain open.
+
+**Justify any optional check in the reply, including one postponed until after recovery.** Name the later decision or requested explanation, the findings that would change it, when the result can still help and the effort or other work it would cost. If its value is unclear, leave the check conditional or stop. Carry out required verification on its own terms and preserve urgent protective action. [Weigh a check against acting now](../patterns/OM.P14-select-a-method-and-prepare-the-next-step.md#OM.P14:value-of-a-check).
 
 For a proposed action, retain the actual authority, shared resources, readiness, windows, burdens and displaced commitments. A resource total may disprove feasibility without proving a workable sequence. A forecast does not itself create an accepted promise. Independent protective work retains its own authority and execution conditions when a different action is held.
 

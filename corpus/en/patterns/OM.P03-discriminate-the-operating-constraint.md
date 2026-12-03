@@ -2,9 +2,9 @@
 id: OM.P03
 kind: pattern
 title: Discriminate the Operating Constraint
-version: 0.2.2
+version: 0.3.0
 language: en
-updated: 2026-12-02
+updated: 2026-12-03
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -18,6 +18,8 @@ applicability:
   - A required result is delayed, unavailable or restricted and the explanation changes the operating response.
   - A sufficient resource or dependency bound may settle the question without a new experiment.
 source_refs:
+  - id: FPF-OPERATING-DIAGNOSIS-9d38fbf
+    description: Generating and distinguishing explanations when the current accounts leave evidence unexplained.
   - id: AOM-OPERATING-GUIDES
     description: AOM draws on the operating guides listed in the bibliography. The examples are constructed.
   - id: FPF-OPS9-423f9d3
@@ -83,6 +85,21 @@ Missing evidence should name a particular unresolved question. It does not estab
 6. **Explain the proposed response separately.** For each serious response trace: changed condition → intermediate operating event → required result, then identify displaced work, extra setup, returns or shifted waiting. State which links are observed, supplied by a valid deterministic model or still hypotheses. A cause outside the team's control may justify mitigation, a different service offer or an authorized later promise. Those responses can be useful without eliminating the original cause.
 7. **Compare feasible responses with continuing the current arrangement.** Inspect the accessible lever, required inputs and capability, usable windows, full cost and affected commitments. Use [OM.P05](OM.P05-protect-shared-capacity-and-control-release.md) for a shared-resource conflict and [OM.P06](OM.P06-reconcile-scope-forecast-and-promise.md) for a promise affected by the result. A plausible effect is not an allocated resource or permission to act.
 8. **Return the bounded result and stopping condition.** State what is supported, unresolved or ruled out, the scope of any recommended intervention, who can decide it and what changed condition would reopen the conclusion. An explanation can complete the assignment without executing an intervention or demonstrating its effect.
+
+<a id="OM.P03:unexplained-outcome"></a>
+## When the usual causes leave an outcome unexplained
+
+Begin with the observation that does not fit. Could the recipient still lose the result on a day when the suspected cause was absent? Trace what happened across the boundary where the record says the work was done. A record may count a different event. A necessary input may have changed. Two conditions that are harmless separately may matter together. Explain how the suggested mechanism could produce this particular outcome. Revise the problem statement if the evidence changes what failed or for whom.
+
+What does the new account add to the ones already tried? Which facts fit, and which count against it? What could we observe here that would look different under the alternatives? A new name for the same mechanism adds little. Different mechanisms may also predict the same observation. Change what you observe or leave the distinction open. Once the evidence settles the question, stop generating alternatives.
+
+In a constructed example, printed cartons arrive before packing starts. The packing team rejects two lots because the printed revision is obsolete. Late delivery cannot explain those rejections. Compare the approved artwork, the print on a carton and the revision required at packing for each rejected lot.
+
+- If the artwork was current but the print differed, trace which file the printer used.
+- If the print matches the artwork and the requirement changed after approval, find when the change could have reached printing or packing.
+- If all three agree, neither account explains the rejection. Ask the packing team to show what prevented use. Keep lots without comparable evidence open.
+
+Record which explanation survived for which lots and what would overturn it. [Weigh the next check](OM.P14-select-a-method-and-prepare-the-next-step.md#OM.P14:value-of-a-check) before asking people to collect more evidence.
 
 <a id="OM.P03:discriminating-record-and-return"></a>
 ## Discriminating record and return

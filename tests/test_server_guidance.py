@@ -67,14 +67,14 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_publication_labels_and_application_status(self):
         async with self.session() as (client, init):
             self.assertNotRegex(init.instructions.lower(), r"\b(?:draft|preview)\b")
-            self.assertEqual('0.25.1', init.serverInfo.version)
+            self.assertEqual('0.26.0', init.serverInfo.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
             self.assertEqual({'available_units': 47, 'required_units': 53}, status['completeness'])
             self.assertNotIn('validation', status)
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
             self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
-                              'version': '0.25.0', 'language': 'en'}], pubs)
+                              'version': '0.26.0', 'language': 'en'}], pubs)
             tools = await client.list_tools()
             for tool in tools.tools:
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
@@ -111,6 +111,30 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                     wait = passage.index('Wait for their answer before selecting')
                     self.assertIn('how many more', passage[ask:wait].lower())
                     self.assertIn('?', passage[ask:wait])
+                    self.assertLess(wait, passage.index('Show what the answer changes'))
+
+    async def test_follow_the_unexplained_outcome_to_a_decision_about_checking(self):
+        async with self.session() as (client, _):
+            args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}
+
+            async def read(section):
+                result = self.data(await client.call_tool('read_section', {**args, 'section': section}))
+                self.assertEqual(self.snapshot, result['snapshot'])
+                self.assertTrue(result['data']['complete'])
+                return result['data']['text']
+
+            entry = await read('OM.G04:start-observation')
+            generation = 'OM.P03:unexplained-outcome'
+            value = 'OM.P14:value-of-a-check'
+            self.assertIn(generation, entry)
+            self.assertIn(value, entry)
+            compare = await read(generation)
+            self.assertIn('which explanation survived for which lots', compare)
+            self.assertIn(value, compare)
+            check = await read(value)
+            self.assertIn('including an inconclusive one', check)
+            self.assertIn('After recovery, make a separate decision', check)
+            self.assertIn('Keep mandatory checks in force', check)
 
     async def test_optional_fpf_routes_are_readable_from_a_standalone_client(self):
         async with self.session() as (client, _):

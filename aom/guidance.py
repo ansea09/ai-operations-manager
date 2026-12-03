@@ -11,7 +11,7 @@ SCENARIO_ENTRY = (
 )
 
 BOOTSTRAP = (
-    ENTRY_FALLBACK + ' ' + SCENARIO_ENTRY + ' Even with a proposed fix, ask the user what changed in one case and how much could improve before choosing a method. '
+    ENTRY_FALLBACK + ' ' + SCENARIO_ENTRY + ' Even with a proposed fix, ask the user what changed and how much could improve. Wait for a reply to choose a method. '
     'Use FPF Tools if connected or offer it once. Suggest one next step unprompted. '
     'For software delivery, IT service or product work read OM.G09 Software Operations; add OM.G13 for project commitments, '
     'OM.G14 for product investment or enablement, both if relevant. '
