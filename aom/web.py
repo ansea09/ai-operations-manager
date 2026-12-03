@@ -3,6 +3,7 @@ from base64 import b64encode
 from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
+from typing import NamedTuple
 
 
 ASSETS = Path(__file__).with_name('assets')
@@ -19,6 +20,87 @@ BOOK = (
 )
 
 
+class Scenario(NamedTuple):
+    label: str
+    description: str
+    action: str
+    prompt: str
+
+
+# The keys are public OM.G05 section suffixes. Only these names travel in links.
+SCENARIOS = {
+    'plan-work': Scenario(
+        'Plan your work or your team’s work',
+        'Plan your day or week around your commitments. Your assistant can use a calendar, a personal task '
+        'tracker, or both. Use a connected team tracker or an export to decide what fits into the next week, '
+        'the next two weeks or the upcoming sprint, and what the team can defer.',
+        'Start a plan with my assistant',
+        'Help me plan my work for a day or a week, or my team’s work for one or two weeks or a sprint. '
+        'Ask whose plan and which dates if I haven’t said. Offer to connect my calendar, my personal tracker '
+        'or both for my own plan, or our team tracker for a team plan. A list or export also works.\n\n'
+        'Show what fits, what to defer, the first action and what could change the plan. '
+        'Leave my calendar and trackers unchanged.'),
+    'answer-in-progress': Scenario(
+        'Answer a question about work in progress',
+        'When a customer asks when an open request will be ready, prepare a reply from what you know '
+        'and identify what to check before promising a date.',
+        'Prepare a reply with my assistant',
+        'Help me answer a question about work in progress. Ask who needs the reply, what they asked '
+        'and what we know about this item if I haven’t said.\n\nWrite a message I can send now. '
+        'Keep any existing promise clear. Separately, tell me what to check if it could change the answer. '
+        'Leave the message unsent.'),
+    'prepare-case-review': Scenario(
+        'Prepare a case review with colleagues or a client',
+        'Bring a brief to the meeting that sets out the decision, the explanations people have offered '
+        'and the evidence that could help them choose the next step.',
+        'Prepare a case review with my assistant',
+        'Help me prepare a case review with colleagues or a client. Ask what we observed '
+        'and what we need to decide if I haven’t said.\n\nWrite a meeting brief with the known facts, '
+        'possible explanations, a check that could distinguish them and a next step for each outcome. '
+        'Leave the decision and any agreed follow-up for the participants to record.'),
+}
+
+REPLY_EXAMPLE = ('Use AI Operations Manager. Our report shows the average completion time for closed requests. '
+                 'A customer wants to know when their open request will be ready. '
+                 'What can I tell them now, and what should I check first?')
+
+
+def connect_url(key):
+    return '/connect?scenario=' + key + '#first-question' if key in SCENARIOS else '/connect'
+
+
+def first_question(key, choices, example_link):
+    menu, example = '', ''
+    title, prompt = 'Try a working question', REPLY_EXAMPLE
+    if key:
+        scenario = SCENARIOS[key]
+        title = scenario.label
+        prompt = ('Use AI Operations Manager. ' + scenario.prompt +
+                  ' Use only general terms in public library calls. Keep my task details in this chat.')
+        links = []
+        for choice in choices:
+            active = ' aria-current="page"' if choice == key else ''
+            links.append(f'<li><a href="{connect_url(choice)}"{active}>{escape(SCENARIOS[choice].label)}</a></li>')
+        menu = ('<nav aria-labelledby="choose-task"><h2 id="choose-task">What would you like to do?</h2>'
+                '<ul class="scenario-list">' + ''.join(links) + '</ul></nav>')
+    if key == 'answer-in-progress':
+        example = ('<details><summary>Example of a customer question</summary><p>' +
+                   escape(REPLY_EXAMPLE) + '</p>' + example_link + '</details>')
+    elif not key:
+        example = example_link
+    return (
+        menu + '<section aria-labelledby="first-question"><h2 id="first-question" tabindex="-1">' + escape(title) + '</h2>'
+        '<p>Already connected? Copy the prompt into your assistant and add your details there. '
+        'Copying does not send anything. If you need to connect first, use the '
+        '<a href="#server-address">server address</a>. No skill installation is required.</p>'
+        '<pre id="question-text" tabindex="-1">' + escape(prompt) + '</pre>'
+        '<button class="button" id="copy-question" type="button" hidden>Copy prompt</button>'
+        '<noscript><p>Select the prompt above and copy it.</p></noscript>'
+        '<div id="question-copy-status" class="copy-status" role="status"></div>' +
+        example + ('<p><a href="#choose-task">Choose another task</a></p>' if len(choices) > 1 else '') + '</section>'
+    )
+
+
 def home_introduction(catalogue_url, reading_urls, *, show_book):
     introduction = (
         '<div class="hero"><div class="hero-copy"><h1>AI Operations Manager</h1>'
@@ -33,21 +115,9 @@ def home_introduction(catalogue_url, reading_urls, *, show_book):
         'and judge which trade-offs make sense in your situation.</p></div>'
         + (BOOK if show_book else '') + '</div>'
     )
-    scenarios = (
-        ('OM.G05:plan-work', 'Plan your work or your team’s work',
-         'Plan your day or week around your commitments. Your assistant can use a calendar, a personal task '
-         'tracker, or both. Use a connected team tracker or an export to decide what fits into the next week, '
-         'the next two weeks or the upcoming sprint, and what the team can defer.'),
-        ('OM.G05:answer-in-progress', 'Answer a question about work in progress',
-         'When a customer asks when an open request will be ready, prepare a reply from what you know '
-         'and identify what to check before promising a date.'),
-        ('OM.G05:prepare-case-review', 'Prepare a case review with colleagues or a client',
-         'Bring a brief to the meeting that sets out the decision, the explanations people have offered '
-         'and the evidence that could help them choose the next step.'),
-    )
     scenario_items = ''.join(
-        f'<li><strong><a href="{escape(reading_urls[sid], quote=True)}">{label}</a></strong> {description}</li>'
-        for sid, label, description in scenarios if sid in reading_urls
+        f'<li><strong><a href="{escape(url, quote=True)}">{escape(item.label)}</a></strong> {escape(item.description)}</li>'
+        for key, item in SCENARIOS.items() if (url := reading_urls.get('OM.G05:' + key))
     )
     assistant_uses = (
         '<section class="home-section" id="assistant-scenarios"><h2>What can you do with your AI assistant?</h2>'
@@ -176,7 +246,7 @@ def edition_page(status):
 
 
 def layout(title, content, snapshot, *, public, section='', catalogue='/catalogue', search=None, version='',
-           official=False, edition_data=None, contact_label=''):
+           official=False, edition_data=None, contact_label='', scenario=None):
     def nav_link(url, label, key):
         active = ' aria-current="page"' if key == section else ''
         return f'<a href="{escape(url, quote=True)}"{active}>{label}</a>'
@@ -184,7 +254,7 @@ def layout(title, content, snapshot, *, public, section='', catalogue='/catalogu
     navigation = nav_link('/', 'Library', 'home')
     if catalogue:
         navigation += nav_link(catalogue, 'Catalogue', 'catalogue')
-    navigation += nav_link('/connect', 'Connect MCP', 'connect')
+    navigation += nav_link(connect_url(scenario), 'Connect MCP', 'connect')
     if contact_label:
         navigation += nav_link('/feedback', escape(contact_label), 'feedback')
     discovery = 'Public methods library' if public else 'Local methods library'

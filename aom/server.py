@@ -10,7 +10,8 @@ from pathlib import Path
 from urllib.parse import quote, urlencode
 
 from . import __version__, release_policy
-from .web import ASSETS, BOOK, CATALOG, MARK_IMAGE, about_library, edition_page, home_introduction, icon, layout, search_box
+from .web import (ASSETS, BOOK, CATALOG, MARK_IMAGE, SCENARIOS, about_library, connect_url, edition_page,
+                  first_question, home_introduction, icon, layout, search_box)
 from .archives import archived_source
 from .common import AOMError
 from .constraints import valid_identifier
@@ -206,7 +207,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
             yield
 
     async def page(title, content, snapshot='unavailable', status=200, *, search_form=None,
-                   section='', catalogue='/catalogue', version='', corpus_status=None):
+                   section='', catalogue='/catalogue', version='', corpus_status=None, scenario=None):
         edition_data = None
         visible_snapshot = None if official and snapshot == 'unavailable' else snapshot
         if official and snapshot != 'unavailable':
@@ -221,7 +222,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
                 visible_snapshot = corpus_status['snapshot']
         body = layout(title, content, visible_snapshot, public=public is not None, section=section,
                       catalogue=catalogue, search=search_form, version=version, official=official, edition_data=edition_data,
-                      contact_label=feedback.contact_label if feedback.enabled else '')
+                      contact_label=feedback.contact_label if feedback.enabled else '', scenario=scenario)
         policy = ("default-src 'none'; style-src 'self'; img-src 'self'; "
                   "font-src https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
         if section == 'connect':
@@ -802,6 +803,14 @@ def create_app(store, *, public=None, ready_snapshot=None):
         content += material_references(request, card, args, snapshot, navigation_available)
         if selected:
             content += '<p class="hint">' + escape(data['reading_context']['notice']) + '</p>'
+        scenario = None
+        if (navigation_available and args['publication'] == 'AOM.Library' and card['id'] == 'OM.G05'
+                and 'through' not in args):
+            key = args['section'].partition(':')[2]
+            if key in SCENARIOS:
+                scenario = key
+                content += ('<p class="actions"><a class="button" href="' + connect_url(key) + '">' +
+                            escape(SCENARIOS[key].action) + '</a></p>')
         rendered, links = view.render(data['text'], page_heading=title)
         content += rendered
         if selected:
@@ -823,7 +832,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
         content += '<details><summary>View source — exact canonical Markdown</summary><pre id="canonical-text">' + escape(data['text']) + '</pre></details>'
         content += routes + relationships(card, snapshot, cards) + sources(card, snapshot, sections)
         content += '<p class="meta">Content SHA-256: <code>' + escape(data['content_sha256']) + '</code></p></article></div>'
-        return await page(title, content, snapshot, catalogue=catalogue_url,
+        return await page(title, content, snapshot, catalogue=catalogue_url, scenario=scenario,
                     search_form=filter_form(catalogue['data'].get('facets', {}), snapshot) if navigation_available else '')
 
     async def search(request: Request):
@@ -912,23 +921,27 @@ def create_app(store, *, public=None, ready_snapshot=None):
                     catalogue=contents_url(publication, snapshot), section='catalogue')
 
     async def connect(request):
+        selected = request.query_params.getlist('scenario')
+        if selected and (len(selected) != 1 or selected[0] not in SCENARIOS):
+            return await page('Choose a task', '<h1>Choose a task</h1><p>This link does not select a single '
+                              'available task. <a href="/connect">Open the connection guide</a>.</p>', status=400)
         result = await invoke('get_corpus_status', {})
         if result['status'] != 'ok': return await error(result)
         origin = site_origin(request)
         health_origins = managed_origins if origin in managed_origins else (origin,)
         health_urls = ' and '.join(host + '/healthz' for host in health_origins)
         codex_prompt = (
-            f'Connect to AI Operations Manager at {origin}/. If this chat already has a connector for this site, '
-            'use it. Otherwise, discover the MCP endpoint from the site and connect using Streamable HTTP '
-            'without credentials.\n\n'
+            f'Connect to AI Operations Manager at {origin}/mcp using Streamable HTTP without credentials. '
+            'Use the existing connector if there is one. If the client needs a site address to '
+            f'discover the MCP endpoint, use {origin}/.\n\n'
             'Call get_corpus_status with no arguments. Show the status, snapshot and unit counts from the tool response.\n\n'
             'If discovery, connection or the tool call times out, use this same environment to send '
             f'an HTTP GET to {health_urls}. For each URL, report the HTTP status or exact network error '
             'and the time with time zone. If the environment blocks a request, report the restriction.'
         )
         claude_prompt = (
-            f'Use the AI Operations Manager connector for {origin}/. If it is unavailable in this chat, '
-            'show me how to add or enable it using this site address and No sign-in.\n\n'
+            f'Use the AI Operations Manager connector for {origin}/mcp. If it is unavailable in this chat, '
+            'show me how to add or enable it using this server address and No sign-in.\n\n'
             'Once connected, call get_corpus_status with no arguments. Show the status, snapshot, '
             'and available and required unit counts from the tool response.\n\n'
             'If I report a timeout during setup or the tool call times out, include the exact error. '
@@ -947,7 +960,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
               <li>Sign in to Claude and open <a href="https://claude.ai/plugins">Plugins</a>.
               Choose <strong>Add</strong>, then <strong>Add custom connector</strong>.</li>
               <li>Enter <strong>AI Operations Manager</strong> as the name. Paste
-              <code>{escape(origin)}/</code> into <strong>MCP server URL</strong>.
+              <code>{escape(origin)}/mcp</code> into <strong>MCP server URL</strong>.
               Select <strong>Continue</strong>.</li>
               <li>Under <strong>Authentication</strong>, select <strong>No sign-in</strong>.
               Claude may already have selected it and marked it <strong>Detected</strong>.
@@ -976,37 +989,34 @@ def create_app(store, *, public=None, ready_snapshot=None):
                       if 'OM.G05' in available else '')
         example_link = (anchor(unit_url('OM.C02', 'AOM.Library', snapshot), 'See the worked example')
                         if 'OM.C02' in available else '')
+        guide = await section_index(available & {'OM.G05'}, 'AOM.Library', snapshot)
+        choices = [key for key in SCENARIOS if 'OM.G05:' + key in guide.get('OM.G05', {})]
+        if selected and selected[0] not in choices:
+            return await page('Task unavailable', '<h1>This task is unavailable in the current edition</h1>'
+                              '<p><a href="/connect">Open the connection guide</a>.</p>', snapshot, status=404)
+        scenario = selected[0] if selected else next(iter(choices), None)
         return await page('Connect to AI Operations Manager',
             '<section class="connect"><nav class="breadcrumb" aria-label="Connection location"><a href="/">Library</a> / Connect MCP</nav>'
             '<div class="kicker">Model Context Protocol</div><h1>Connect your MCP client</h1>'
             '<p class="lead">Use these same methods in your assistant. Add the server address to your client and choose Streamable HTTP.</p>'
             '<div class="server-card">' + MARK_IMAGE + '<div><h2>AI Operations Manager</h2><small>Read-only</small></div></div>'
             '<label for="server-address">Server address</label><div class="copy-row"><input id="server-address" readonly value="' +
-            escape(origin + '/', quote=True) + '"><button class="button secondary" id="copy-address" type="button" hidden>Copy address</button></div>'
+            escape(origin + '/mcp', quote=True) + '"><button class="button secondary" id="copy-address" type="button" hidden>Copy address</button></div>'
             '<div id="copy-status" class="copy-status" role="status"></div>'
             '<p>Authentication: none. The eight tools only read this English methods library. '
             'Your client sends tool arguments, including search terms, to this service. '
             'Do not send client records, personal data or secrets.</p>'
-            '<details><summary>Explicit MCP endpoint</summary><pre>' + escape(origin) + '/mcp</pre></details>'
             '<nav class="aux-links" aria-label="Client instructions">' + guide_link +
             '<a href="#codex">Connect from Codex</a>' + ('<a href="#claude">Connect from claude.ai</a>' if public else '') +
-            '<a href="#first-question">Try a working question</a></nav>'
+            '<a href="#first-question">Try a working question</a></nav>' +
+            first_question(scenario, choices, example_link) +
             '<h2 id="codex">Connect from Codex</h2>'
             '<p>Paste this prompt into the Codex chat where you want to use the library.</p>'
             '<pre>' + escape(codex_prompt) + '</pre>' + claude_guide +
-            '<h2 id="first-question">Try a working question</h2>'
-            '<p>Once connected, paste this question into your assistant. No skill installation is required.</p>'
-            '<pre id="question-text" tabindex="-1">Use AI Operations Manager. Our report shows the average completion time '
-            'for closed requests. A customer wants to know when their open request will be ready. '
-            'What can I tell them now, and what should I check first?</pre>'
-            '<div class="actions"><button class="button secondary" id="copy-question" type="button" hidden>Copy question</button>' +
-            example_link + '</div><div id="question-copy-status" class="copy-status" role="status"></div>'
+            '<h2>After connecting</h2><p><a href="#first-question">Return to your prompt</a>.</p>'
             '<p>Test the connection by asking your client to call <code>get_corpus_status</code> '
             'and <code>list_publications</code>, then read a complete method. '
             'Use each method with the evidence and applicability conditions stated in its text.</p>'
-            '<p>No skill installation is required. You can start by telling your assistant about one incident. '
-            'For example, “Use AI Operations Manager. Yesterday a customer told us their order was late. '
-            'That was the first our shift lead heard of it.”</p>'
             '<p>For first use call <code>get_corpus_status</code> with <code>include_guide: true</code>. '
             'Read <code>OM.G05</code> in <code>data.startup</code> and follow any <code>next_request</code> '
             'until the guide is complete. It uses the same snapshot as status. If a local subset lacks it, report that limit. '
@@ -1038,7 +1048,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
             'If both are already available in this chat, your assistant can use them together. '
             'For a single source check, you can also open the cited method directly.</p>'
             '<p>The server uses no model API key. Your client model and this hosting service have separate costs.</p></section>',
-            snapshot, section='connect', corpus_status=result)
+            snapshot, section='connect', corpus_status=result, scenario=scenario if selected else None)
 
     # The operator notice is a trusted HTML fragment in the reviewed source package.
     # Load it once, independently of the active corpus or its serving disposition.

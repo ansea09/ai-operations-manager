@@ -195,13 +195,16 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(200, connect.status_code)
             self.assertIn('Connect your MCP client', connect.text)
             self.assertIn(self.settings.origin + '/mcp', connect.text)
-            self.assertIn('average completion time for closed requests', connect.text)
-            self.assertIn('when their open request will be ready', connect.text)
-            self.assertIn('what should I check first?', connect.text)
             connection = self.html(connect)
             self.assertEqual('#first-question', connection.href_for('Try a working question'))
+            self.assertIn('Help me plan my work', connect.text)
+            self.assertNotIn('average completion time for closed requests', connect.text)
+            reply = await web.get(connection.href_for('Answer a question about work in progress'))
+            self.assertIn('average completion time for closed requests', reply.text)
+            self.assertIn('when their open request will be ready', reply.text)
+            self.assertIn('what should I check first?', reply.text)
             self.assertEqual(introduction.href_for('Read the worked example'),
-                             connection.href_for('See the worked example'))
+                             self.html(reply).href_for('See the worked example'))
 
             case = await web.get(introduction.href_for('Read the worked example'))
             self.assertEqual('/unit/OM.C02', case.url.path)
@@ -232,6 +235,50 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                     expected, _ = select_text(self.source('OM.G05'), 'OM.G05', section)
                     self.assertEqual(expected, ''.join(material.canonical))
 
+    async def test_scenario_action_and_header_keep_the_task_through_connection(self):
+        actions = {
+            'plan-work': ('Start a plan with my assistant', 'what to defer'),
+            'answer-in-progress': ('Prepare a reply with my assistant', 'Leave the message unsent'),
+            'prepare-case-review': ('Prepare a case review with my assistant', 'a next step for each outcome'),
+        }
+        async with self.web() as web:
+            intro = self.html(await web.get('/introduction'))
+            direct = self.html(await web.get('/connect'))
+            choices = [link for link in direct.links if urlsplit(link).path == '/connect' and '?' in link]
+            self.assertEqual(['/connect?scenario=' + key + '#first-question' for key in actions], choices)
+            for key, (action, product) in actions.items():
+                with self.subTest(key=key):
+                    path = '/unit/OM.G05:' + key
+                    link, = [url for url in intro.links if urlsplit(url).path == path]
+                    section = self.html(await web.get(link + '&private=PRIVATE_MARKER'))
+                    target = section.href_for(action)
+                    self.assertEqual('/connect?scenario=' + key + '#first-question', target)
+                    self.assertEqual(target, section.href_for('Connect MCP'))
+                    response = await web.get(target)
+                    reader = self.html(response)
+                    self.assertIn('href="' + target + '" aria-current="page"', response.text)
+                    self.assertIn('id="server-address" readonly value="' + self.settings.origin + '/mcp"', response.text)
+                    self.assertEqual('#first-question', reader.href_for('Return to your prompt'))
+                    prompt, = re.findall(r'<pre id="question-text"[^>]*>([^<]+)</pre>', response.text)
+                    self.assertIn(product, prompt)
+                    self.assertIn('only general terms', prompt)
+                    self.assertNotIn('PRIVATE_MARKER', response.text)
+                    self.assertIn('Copy prompt</button>', response.text)
+                    self.assertIn('<noscript>', response.text)
+                    self.assertEqual('no-referrer', response.headers['referrer-policy'])
+            for path in ('/unit/OM.G05', '/unit/OM.G05:choose-a-scenario',
+                         '/unit/OM.G05:plan-work?through=OM.G05:answer-in-progress'):
+                self.assertEqual('/connect', self.html(await web.get(path)).href_for('Connect MCP'))
+
+    async def test_invalid_scenario_is_never_echoed_or_silently_replaced(self):
+        async with self.web() as web:
+            for query in ('scenario=', 'scenario=PRIVATE_MARKER', 'scenario=plan-work&scenario=answer-in-progress'):
+                response = await web.get('/connect?' + query)
+                self.assertEqual(400, response.status_code)
+                self.assertNotIn('PRIVATE_MARKER', response.text)
+                self.assertNotIn('id="question-text"', response.text)
+                self.assertIn('href="/connect">Open the connection guide', response.text)
+
     async def test_home_card_and_introduction_work_for_an_edition_without_situations_or_case(self):
         subset = build(ROOT / 'examples/i1/s1', Path('selection.json'), self.store)['snapshot']
         activate(self.store, subset, self.snapshot)
@@ -256,6 +303,11 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(200, connect.status_code)
             self.assertIn('what should I check first?', connect.text)
             self.assertNotIn('See the worked example', connect.text)
+            self.assertNotIn('/connect?scenario=', connect.text)
+            unavailable = await web.get('/connect?scenario=plan-work')
+            self.assertEqual(404, unavailable.status_code)
+            self.assertIn('unavailable in the current edition', unavailable.text)
+            self.assertNotIn('id="question-text"', unavailable.text)
         for page in (home, introduction):
             self.assertFalse(any(urlsplit(url).path.startswith('/unit/OM.') for url in page.links))
         for label in ('Investigate an observed problem', 'Assess a proposed change', 'Read the worked example'):
