@@ -2,7 +2,7 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.13.2
+version: 0.14.0
 language: en
 updated: 2026-12-03
 author: Anna Lubenchenko
@@ -36,6 +36,9 @@ source_refs:
   - id: AOM-SEVEN-BOOKS-2026-11-26
     description: Authored receiving-result contracts and constructed branching examples informed by the cited sources; public editions and contributions are identified in the bibliography.
 relations:
+  - type: explains
+    target: OM.G09
+    note: The release example distinguishes work waiting for access, a decision or a coordinated change across teams.
   - type: explains
     target: OM.P14
     note: An actual receiving input and fit condition determine a continuation; listed order does not.
@@ -363,6 +366,11 @@ If the question is solely technical, such as the syntax of a compiler flag or a 
 The library uses literal word matching: all query terms must match a candidate. It does not infer synonyms or silently run semantic expansion. After a successful empty search, restate the same receiving question with fewer general words; remove a restrictive `kind` filter when looking for guides as well as patterns. The queries in the table are options, not terms to concatenate into one long request. Read the selected full method and its ordinary limits. If no candidate fits, return the precise library gap rather than force a method choice. Errors or a changed snapshot require their own recovery; they are not empty results.
 
 These constructed examples illustrate conditional routes. P13, P14 and P12 need not run in sequence. Reuse adequate grounding, established receiving responsibility and current results; stop when the user's bounded question is answered.
+
+<a id="OM.G04:release-waits"></a>
+### Every release waits for the manager
+
+What did the manager do that allowed the last release to proceed? Distinguish missing access, required approval and incompatible service versions. Separate the action due now from any proposal to change who decides. See [Work and decision rights across teams](software-operations.md#OM.G09:team-decision-rights).
 
 <a id="OM.G04:give-each-operational-connection-a-receiving-meaning"></a>
 ## Give each operational connection a receiving meaning

@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "041a7fbe3cb11fffafd98abed267bfeecac5435b2e8f69061671dba748fde419"
+      "sha256": "3f3630bc940687d39b4f63830e7b3e0bd47a6eb69519cec8e5492cbd29f288ac"
     }
   ],
   "publications": [
@@ -42,7 +42,7 @@
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.28.0-software-decision-cases"
+      "revision": "aom-0.28.0-team-decision-rights"
     }
   ],
   "unavailable_entries": [],
@@ -345,7 +345,7 @@
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
     },
     {
-      "expected_body_sha256": "ab8d7a7e4c5b8b2ff83cef7941d86262ed55431c6e8dd036b21684ba9b835d20",
+      "expected_body_sha256": "a978f7673734ac3c5d9cd6d18869326eb6c2e43f79e33b4fd9b211f76e4baf8a",
       "metadata": {
         "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.\nSomeone needs to describe a problem before choosing a remedy or deciding what to investigate.\nA reader describes a delivery delay, displaced commitment or repeat contact and needs to distinguish possible explanations.\nA reader needs English software search entry points for a work request, build failure or QA handoff.",
         "author": "Anna Lubenchenko",
@@ -358,6 +358,11 @@
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
         "relations": [
+          {
+            "note": "The release example distinguishes work waiting for access, a decision or a coordinated change across teams.",
+            "relation_type": "explains",
+            "target": "OM.G09"
+          },
           {
             "note": "An actual receiving input and fit condition determine a continuation; listed order does not.",
             "relation_type": "explains",
@@ -387,7 +392,7 @@
           "practice-capability",
           "service-portfolio"
         ],
-        "unit_version": "0.13.2",
+        "unit_version": "0.14.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
@@ -547,7 +552,7 @@
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "041a7fbe3cb11fffafd98abed267bfeecac5435b2e8f69061671dba748fde419",
+      "expected_body_sha256": "3f3630bc940687d39b4f63830e7b3e0bd47a6eb69519cec8e5492cbd29f288ac",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -578,13 +583,13 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.16.0",
+        "unit_version": "0.17.0",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"
     },
     {
-      "expected_body_sha256": "13e743f320d5d89bce9e992ad95cbf51f263d4f53e3557c4ff621b7320979a5c",
+      "expected_body_sha256": "c2b23c4f22dfa4f18a0e4ec4615e42e08eec7eb12601e2a9002478484863569d",
       "metadata": {
         "applicability": "A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.\nThe case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.",
         "author": "Anna Lubenchenko",
@@ -597,6 +602,11 @@
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
         "relations": [
+          {
+            "note": "Compare local release decisions with shared oversight once the required action and its consequences are known.",
+            "relation_type": "explains",
+            "target": "OM.T02"
+          },
           {
             "note": "Routes an existing or proposed delivery commitment to its scope, date, acceptance and authorized decision.",
             "relation_type": "explains",
@@ -644,6 +654,8 @@
           }
         ],
         "source_refs": [
+          "source:CIO-TAMEFLOW-2014",
+          "source:FPF-OCE7-9d38fbf",
           "source:software-decision-subprofiles",
           "source:SOURCE-SOFTWARE-OPERATIONS-PROFILE",
           "source:AOM-WORK-ITEM-BOUNDARIES-2026-12-01",
@@ -655,7 +667,7 @@
           "software-operations",
           "library-use"
         ],
-        "unit_version": "0.8.1",
+        "unit_version": "0.9.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-operations.md"

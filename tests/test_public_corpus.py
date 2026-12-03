@@ -20,7 +20,7 @@ from scripts.check_engineering_contracts import validate, schema_support
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTION = ROOT / "selections/public.json"
-REVISION = "aom-0.28.0-software-decision-cases"
+REVISION = "aom-0.28.0-team-decision-rights"
 SPEC = importlib.util.spec_from_file_location("prepare_public_selection_for_tests", ROOT / "scripts/prepare_public_selection.py")
 PREPARE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PREPARE)
@@ -184,12 +184,13 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                     self.assertEqual('ok', self.read(source['section'])['status'])
                     references.add(source['reference'])
         self.assertIn("source:AOM-PUBLIC-CORPUS", references)
-        self.assertEqual(51, len(references))
+        self.assertIn("source:FPF-OCE7-9d38fbf", references)
+        self.assertEqual(52, len(references))
         # The other source IDs retain direct public URLs in admitted metadata.
         # Their authored IDs also remain individually addressable in the catalogue.
         authored = {ref for raw in self.original.values()
                     for ref in re.findall(r"^  - id: (.+)$", raw.decode('utf-8').split('---', 2)[1], re.M)}
-        self.assertEqual(70, len(authored))
+        self.assertEqual(71, len(authored))
         for reference in authored:
             self.assertEqual('ok', self.read('OM.G08:' + reference)['status'], reference)
 

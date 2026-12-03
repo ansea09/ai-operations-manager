@@ -2,7 +2,7 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.8.1
+version: 0.9.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -18,6 +18,10 @@ applicability:
   - A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.
   - The case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.
 source_refs:
+  - id: CIO-TAMEFLOW-2014
+    description: Chapters 2, 3 and 8 inform the questions about recurring review work and the cost of borrowing a specialist.
+  - id: FPF-OCE7-9d38fbf
+    description: OCE.7 connects the choice of service boundaries with the allocation of work and decisions between teams.
   - id: software-decision-subprofiles
     description: Authored commercial and decision comparisons for customer promises, product investment and enablement.
   - id: SOURCE-SOFTWARE-OPERATIONS-PROFILE
@@ -29,6 +33,9 @@ source_refs:
   - id: TENDON-STANDING-ON-BITS-2022
     description: Steve Tendon, Standing on Bits, first edition. Pages 17 and 34–38 describe the two release signals, pp. 25–31 and 44–48 distinguish three views of the constraint, and pp. 49–50 and 54–56 connect project and portfolio decisions to software work.
 relations:
+  - type: explains
+    target: OM.T02
+    note: Compare local release decisions with shared oversight once the required action and its consequences are known.
   - type: explains
     target: OM.G13
     note: Routes an existing or proposed delivery commitment to its scope, date, acceptance and authorized decision.
@@ -77,6 +84,7 @@ Choose by the decision due now. For a customer delivery and a wider product inve
 - [Did we meet the sprint plan?](#OM.G09:sprint-scope) Compare original and revised scope.
 - [Do fewer bugs mean better quality?](#OM.G09:release-quality) Compare releases and user impact.
 - [What can the team start before a dependency is ready?](#OM.G09:portfolio-dependencies) Separate work that can start now from checks required before delivery.
+- [Why does every release wait for the manager?](#OM.G09:team-decision-rights) Identify who can act or decide and what the teams must coordinate.
 - [Did this release reach its intended users?](#OM.G09:identify-the-result) Name the version, audience, access and evidence of receipt or acceptance.
 - [Should we pause planned work for an incident or an operating signal?](#OM.G09:incident-priority) Start any required response now. Check which staffing decisions remain open.
 - [How much capacity should we reserve for incidents?](#OM.G09:buffers) Check overlapping calls and qualified cover in each service window before booking hours.
@@ -120,6 +128,48 @@ A status note for the delivery lead with the version, audience and time each sou
 For a project or initiative, establish the promised behaviour, intended users, required parts and applicable scope version. Then follow the links that matter for the decision. A work item coordinates a portion of work. A tracker record describes it. A build identifies a configuration. A deployment puts that configuration in an environment. Availability establishes who can actually use the behaviour under specified conditions. Acceptance applies the agreed criteria to a particular result. An expected business effect needs its own observation period and evidence.
 
 When the roadmap, tracker and release record disagree, write down the disputed claim, the source identifier on each side, what the link means and the version or time it covers. The same release label can group several work items. One test run can support two deliveries. Count an execution once when measuring resource use, and evaluate its relevance separately for each delivery. For each claim, identify the record that can establish it. A release entry can establish which issues were linked to the version at that time. Reconcile those links with the intended scope. The deployment log supplies environment and build, and an enablement record can establish audience. An unknown mapping stays open. If a component, audience or scope changes, return the affected forecast or acceptance decision to its owner and retain the evidence whose conditions still hold.
+
+<a id="OM.G09:team-decision-rights"></a>
+## How should teams divide the work and decide who can release a change?
+
+“Every release waits for the manager.” Start with the most recent release. **What did the manager do that allowed the work to continue?** Ask the people involved and check the record for that version. The manager may have run the deployment, approved the release or arranged a cutover with another team. A tracker can show the same wait in all three cases.
+
+If you are considering a change to organizational architecture, make the decision rights explicit. Who may decide to release? Who may carry out the deployment, and can they do so? What must another team do for the change to work? If the record says only “waiting,” keep the cause open. Ask for the action that ended the wait and the rule or technical condition that made it necessary.
+
+In these three constructed cases, Delivery calculates the expected delivery date. Orders wants customers to see that date on their order details page. The rules in each case are illustrative.
+
+**1. The team made the release decision. The assigned operator could not deploy.**
+
+Orders has authority to release this change. The required checks passed and the team approved the release. The deployment system denied access to the assigned operator. The manager ran the deployment instead.
+
+For a release still waiting, confirm the operator's entitlement for the target environment and request restoration through the approved process. If time is short, check whether another qualified, authorized operator is available. If this recurs, check how assignments and access are kept in sync. On the next eligible release, verify that the assigned operator can carry out the deployment. Closing an access request alone leaves that question open.
+
+**2. The operator can deploy. The release rule requires the manager's approval.**
+
+Orders changes only how it displays the date Delivery already supplies. The previous display can be restored. Checks passed, but the rule still requires approval for every release. For this release, obtain the manager's approval or use a substitute expressly authorized by the rule.
+
+For future releases, ask what the manager checks and what evidence the team would need to make that judgment. If the same error keeps coming back from review, find where the team could catch it earlier. Keep mandatory reviews in place. If the team can make the judgment itself, send a proposal like this one to whoever may change the rule.
+
+> Orders may decide to release a display-only change if the calculation, shared data formats and customer commitments are unchanged, all required checks pass and the team has verified how to restore the previous display. If any condition fails or is unknown, use the existing approval process. An unmet mandatory check still blocks release.
+
+The proposal grants no authority until it is approved and takes effect. Use [Local Autonomy or Shared Oversight](../tradeoffs/local-autonomy-or-shared-oversight.md) to specify which decision would move and which obligations would remain.
+
+**3. Both teams may release. Their service versions cannot run together during the change.**
+
+Delivery is changing the date format in a shared schema. A compatibility check shows that the current Orders version cannot read the new format and the new Orders version cannot read the old one. The manager usually coordinates the two teams. Approval alone leaves either deployment order unsafe.
+
+Hold this release until both teams have agreed and tested a safe transition. Specify who changes the schema and each service, how orders are protected during the switch, who may halt it and how service and data will be recovered if only one part changes.
+
+For future releases, compare a coordinated cutover with a named coordinator and escalation conditions against a staged migration that temporarily supports both formats. Test the mixed versions before claiming the teams can release independently. Include the frequency and cost of joint releases and the work of supporting and retiring the old format. [FPF OCE.7](https://fpf.tools/OCE.7) develops this joint decision about the product and the organization.
+
+**Record two decisions separately**
+
+- For this release, record the outstanding action, who may decide and who can perform it, the remaining conditions and how to check the customer result. For the intended customer and order, verify that the displayed date agrees with Delivery's calculation. Check the agreed acceptance conditions with [OM.P08](../patterns/OM.P08-verify-acceptance-and-closure.md).
+- For recurring work, record the proposed change or the reason to keep the rule, its scope, who may approve it and when to reconsider it. Compare waiting time, customer results and work shifted to other teams. If a specialist helps with the cutover, identify which commitment would move and who will support the service afterward. Check that the specialist is available for both demands.
+
+One release can explain one wait. Before generalizing, use [OM.P15](../patterns/OM.P15-reconstruct-the-operating-arrangement.md) to trace comparable releases, including ones that went ahead without the manager. Conditions can coexist. Restoring access still leaves any required approval and compatibility checks in force.
+
+The questions about repeated review and shared specialists draw on [Hannan, Müller and Robinson](../../bibliography.md#OM.G08:CIO-TAMEFLOW-2014). The release scenarios and proposed rule are AOM examples.
 
 <a id="OM.G09:choose-what-to-track"></a>
 ## What should the team track, split or count?
