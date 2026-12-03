@@ -40,7 +40,7 @@ For a causal explanation, return the affected result, comparison and known event
 
 ## Choose a route and read its conditions
 
-For first use, obtain the current snapshot and G05 from `get_corpus_status` with `include_guide: true`, completing any guide continuation. Reuse a complete G05 reading only while its edition and context remain available. Explicitly read G09 in full for software delivery or IT operations; compact detail preserves the canonical text. When choosing among the five covered questions remains useful, call the existing `get_table_of_contents` tool:
+For first use, obtain the current snapshot and G05 from `get_corpus_status` with `include_guide: true`, completing any guide continuation. Reuse a complete G05 reading only while its edition and context remain available. For software work, open the relevant section or the short G09 decision overview. Compact detail preserves the selected text. When choosing among the five covered questions remains useful, call the existing `get_table_of_contents` tool:
 
 ```json
 {

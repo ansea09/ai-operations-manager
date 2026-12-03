@@ -6,7 +6,7 @@ The server offers five related changes. Choose the one that fits the next retrie
 
 | Retrieval decision | Request or behavior | What remains required |
 | --- | --- | --- |
-| Start a conversation that lacks the usage guide | `get_corpus_status({"include_guide": true})` returns status and a bounded G05 reading at one snapshot | Inspect the guide item and finish its continuation before claiming a complete reading. Read G09 explicitly for software delivery or IT service work. |
+| Start a conversation that lacks the usage guide | `get_corpus_status({"include_guide": true})` returns status and a bounded G05 reading at one snapshot | Inspect the guide item and finish its continuation before claiming a complete reading. For software work, open the relevant section or the short G09 overview. |
 | Read several already selected complete units | `read_materials` accepts 1–16 unique full unit IDs | Inspect every item and assemble any portions. Select only materials needed for the current result. |
 | Read canonical text without repeating detailed metadata | `detail_level: "compact"` on full-text tools | Preserve the text and attribution; use the returned `metadata_request` when detailed sources or relations matter. |
 | Compare several live diagnostic alternatives | `get_table_of_contents` with `routes` accepts 1–8 unique anchored route IDs | Inspect each route's conditions and status. A route is authored guidance, not evidence about the case. |
@@ -16,7 +16,7 @@ The server offers five related changes. Choose the one that fits the next retrie
 
 Call status with `{"include_guide": true}` when G05 is not already read and available in the current context. A successful response has the normal status information plus `data.startup`, which has the same shape as `read_materials.data` and contains only G05. It uses the response's top-level snapshot. The status-and-guide application JSON is bounded to 32,768 bytes; follow `data.startup.next_request` if the guide does not fit. The continuation is an ordinary `read_materials` call pinned to the same snapshot.
 
-Status can succeed when a local edition lacks G05. Inspect the startup item's `status` and `error`; report the unavailable guide and use the available catalogue. Success of the outer status call does not establish that the guide was read. Startup never loads G09 or the rest of the library automatically. For software work, explicitly read all of G09 after G05, using compact detail and the same snapshot, before general discovery.
+Status can succeed when a local edition lacks G05. Inspect the startup item's `status` and `error`; report the unavailable guide and use the available catalogue. Success of the outer status call does not establish that the guide was read. Startup never loads G09 or the rest of the library automatically. For software work, read the relevant section directly or open `OM.G09:software-subprofiles` with compact detail at the same snapshot. Follow the selected request and read any method you apply in full.
 
 When a complete guide reading remains available and the edition is unchanged, reuse it. If only a fresh status check is needed, call `get_corpus_status` with `{}`; its existing payload is preserved. Retrieve the guide again after an edition change or loss of reading context. A saved response, a remembered title or another agent's claim of reading does not make the source text available to the current reasoning.
 

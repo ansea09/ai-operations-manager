@@ -12,6 +12,12 @@ Include only material you have the right to contribute. Exclude confidential or 
 
 For software changes, run the checks in [README.md](README.md) and explain any failing or unexecuted checks. Corpus edits must preserve IDs and machine contracts or update their dependants together. For a schema change, identify the behavior the check exercises.
 
+## Extending Software Operations
+
+Keep reusable operating methods in the shared library. Put software-specific conditions such as version, audience access or on-call cover in a software guide. Create a separate guide when it serves a distinct set of decisions, recipients and work products. Link to shared methods instead of copying their procedures.
+
+Keep the G09 decision overview short. Each question is one Markdown list item with a relative link followed by the result the reader needs. Use the form `- [Question?](#OM.G09:buffers) Expected result.` For a shared method, link to its complete file. The site and MCP derive their choices from these lines in the selected edition. Check both channels, including an edition without one of the guides. Preserve existing IDs and links. Read the complete applicable method and recover any context that could change the decision.
+
 ## Terms for a contribution
 
 Submit owned code, schemas and machine contracts under MIT, and owned corpus text, narrative examples and explanatory documentation under CC BY 4.0, following [LICENSING.md](LICENSING.md). Retain third-party attribution and supply the original license and exact source for any third-party material that the package must redistribute. The maintainer must be able to distinguish your contribution from that material.

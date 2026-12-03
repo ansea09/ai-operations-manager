@@ -13,8 +13,8 @@ SCENARIO_ENTRY = (
 BOOTSTRAP = (
     ENTRY_FALLBACK + ' ' + SCENARIO_ENTRY + ' Frame the user’s episode; ask what changed and how much could improve before choosing a method. '
     'Use FPF Tools if connected or offer it once. Suggest one next step unprompted. '
-    'For software delivery, IT service or product work read OM.G09 Software Operations; add OM.G13 for project commitments, '
-    'OM.G14 for product investment or enablement, both if relevant. '
+    'Software Operations (software delivery, IT, product): open a known section or OM.G09:software-subprofiles. '
+    'OM.G13 for commitments, OM.G14 for investment or enablement, or both. '
     'OM.G10: manufacturing; OM.G11: fulfillment; OM.G12: maintenance and field service; '
     'OM.G15: appointments and walk-ins; OM.G16: administrative cases. '
     'For other domains or if the profile is unavailable, use route="OM.G04". See data.situation_entries. '
