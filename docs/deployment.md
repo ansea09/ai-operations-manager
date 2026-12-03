@@ -14,7 +14,11 @@ Each release includes its search index. The VPS files describe a persistent-stor
 
 ## Runtime contract
 
-Both templates use Python 3.13.5 and the locked serving dependencies. Render runs the release builder at build time and supplies the resulting directory to the startup script. The VPS template builds and activates the selection in its persistent store. In that mode promotion of a different snapshot requires the observed predecessor in `AOM_EXPECTED_CURRENT`. A withdrawal from discovery permits exact reads while disabling search.
+Both templates use Python 3.14.10 and the locked serving dependencies. Render runs the release builder at build time and supplies the resulting directory to the startup script. The VPS template builds and activates the selection in its persistent store. In that mode promotion of a different snapshot requires the observed predecessor in `AOM_EXPECTED_CURRENT`. A withdrawal from discovery permits exact reads while disabling search.
+
+The [Python version file](../.python-version) also selects the interpreter in Source checks. An existing Render service can override that file with `PYTHON_VERSION`. Check the service setting before a planned upgrade. The release build stops with `python_version_mismatch` if the interpreter differs. For a rollback that rebuilds an older commit, restore its Python setting and serving pins together.
+
+Start with a fresh virtual environment for MCP SDK 2.3.0. The SDK now uses `httpx2`. AOM continues to serve clients that use `initialize` and accepts `server/discover` from clients using protocol 2026-07-28. The scheduled reading probe retains its own pinned revision and interpreter for continuity.
 
 | Variable | Meaning |
 | --- | --- |
@@ -62,7 +66,7 @@ The [Blueprint](../render.yaml) uses manual code deployments. Select the plan an
 
 1. Select the exact commit that passed the [candidate trials](#test-the-release-candidate-before-deployment). Check the proposed service, region, capacity and storage against the target installation.
 2. For the existing service, update its configuration without creating another paid service. For a new installation, review the paid compute/disk configuration and replace the project-specific root and `www` domains with domains you control. A Render-only installation can omit `domains`, `AOM_ADDITIONAL_ORIGINS` and `AOM_RENDER_ORIGIN`, deriving `AOM_PUBLIC_ORIGIN` directly from `RENDER_EXTERNAL_URL` instead.
-3. Use the build and start commands in the Blueprint. Configure the shared cursor secret and publish the edition decision before the deployment. `PYTHON_VERSION=3.13.5` selects the pinned runtime. [Python version setting](https://render.com/docs/python-version).
+3. Use the build and start commands in the Blueprint. Configure the shared cursor secret and publish the edition decision before the deployment. `PYTHON_VERSION=3.14.10` selects the pinned runtime. [Python version setting](https://render.com/docs/python-version).
 4. Verify that the full SHA selected for deployment matches the passing trial record. For an existing release-mode service, record the policy revision that admits the intended snapshot. Use the [Render preflight and deploy command](render-cutover.md#check-the-publication-decision-from-render-before-deploying) to confirm that the running instance sees that decision before submitting the commit. Then run the [hosted acceptance checks](#accept-the-actual-public-instance). Keep the actual environment and Blueprint declarations aligned: a later Blueprint sync can restore declared values. `RENDER_EXTERNAL_URL` remains the Render address. Deploy support for both exact origins before verifying the custom domain, so the health check continues to accept either Host.
 
 ### Connect a custom domain
@@ -73,13 +77,13 @@ Confirm domain ownership, TLS and MCP discovery at every advertised address befo
 
 ## Portability fallback: VPS, Caddy and systemd
 
-Use a Linux host with systemd and Caddy. Install Python 3.13.5 and Caddy through the host's maintained installation process; the template does not build Python or maintain the OS. Point the chosen hostname at the server and expose only the intended public TLS/HTTP ports and your restricted administration channel. Keep backend port 8080 private. Caddy can obtain and renew a public certificate for a reachable public DNS name. [Caddy automatic HTTPS](https://caddyserver.com/docs/automatic-https).
+Use a Linux host with systemd and Caddy. Install Python 3.14.10 and Caddy through the host's maintained installation process; the template does not build Python or maintain the OS. Point the chosen hostname at the server and expose only the intended public TLS/HTTP ports and your restricted administration channel. Keep backend port 8080 private. Caddy can obtain and renew a public certificate for a reachable public DNS name. [Caddy automatic HTTPS](https://caddyserver.com/docs/automatic-https).
 
 Place a checkout of the commit that passed the [candidate trials](#test-the-release-candidate-before-deployment) at `/opt/aom/app` and create its serving environment at `/opt/aom/venv`. Keep both owned by the deployment operator, not writable by the service user. Create an unprivileged `aom` user and group. From the checkout, the operator prepares these files:
 
 ```bash
-python3.13 --version
-sudo python3.13 -m venv /opt/aom/venv
+python3.14 --version
+sudo python3.14 -m venv /opt/aom/venv
 sudo /opt/aom/venv/bin/python -m pip install -r /opt/aom/app/requirements-serving.lock
 sudo /opt/aom/venv/bin/python -m pip check
 sudo install -d -m 0755 /etc/aom
@@ -88,7 +92,7 @@ sudoedit /etc/aom/public.env
 sudo install -m 0644 deploy/aom.service.example /etc/systemd/system/aom.service
 ```
 
-Check that the first command reports exactly 3.13.5. Set the real public origin in `/etc/aom/public.env` before starting the service. The system unit creates persistent `/var/lib/aom` for that user, limits memory/CPU/tasks, keeps the source filesystem read-only and permits its state directory to remain writable. These are starting operating limits, not a load-test result. [systemd execution and state directories](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html), [resource controls](https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html).
+Check that the first command reports exactly 3.14.10. Set the real public origin in `/etc/aom/public.env` before starting the service. The system unit creates persistent `/var/lib/aom` for that user, limits memory/CPU/tasks, keeps the source filesystem read-only and permits its state directory to remain writable. These are starting operating limits, not a load-test result. [systemd execution and state directories](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html), [resource controls](https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html).
 
 Use the Caddy template in a dedicated instance, replacing its hostname with the same value used in the origin. If the server already hosts other sites, merge the reviewed settings rather than replacing its whole configuration. The proxy preserves Host and uses Caddy's normal streaming behavior; no response buffer is configured. Caddy flushes event-stream responses immediately. [Reverse-proxy behavior](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy).
 

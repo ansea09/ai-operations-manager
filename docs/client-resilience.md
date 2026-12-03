@@ -46,6 +46,11 @@ The probe records bounded peer IP and TLS negotiation/phase metadata, including
 the peer before a failed handshake. It retains no request payload, authorization
 header, private key, certificate contents or raw exception text. On runtimes
 without the optional TLS event callback, that coverage is explicitly unavailable.
+The probe uses the Python TLS context with certificate and hostname verification.
+It honors `SSL_CERT_FILE` first, then `SSL_CERT_DIR`, and otherwise uses the
+pinned `certifi` bundle. The manual probe uses the checked-out interpreter
+and dependencies. The scheduled or explicitly periodic run retains the
+historical client and interpreter pinned in the workflow.
 
 ## Keep the two observation points separate
 

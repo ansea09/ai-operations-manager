@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import platform
 import shutil
 import sys
 import tempfile
@@ -104,6 +105,11 @@ def main(argv=None):
     parser.add_argument('--output', type=Path, default=ROOT / '.aom-release')
     args = parser.parse_args(argv)
     try:
+        # Render's service environment can override the repository runtime.
+        # Refuse a mismatched build before publishing a replacement instance.
+        if platform.python_version() != (ROOT / '.python-version').read_text().strip():
+            print(json.dumps({'status': 'python_version_mismatch'}), file=sys.stderr)
+            return 1
         snapshot = build_release(ROOT, args.output)
         print(json.dumps({'status': 'public_release_built', 'snapshot': snapshot}))
         return 0

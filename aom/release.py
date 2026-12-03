@@ -26,11 +26,12 @@ from .snapshot import verify_snapshot, _json, PUBLIC_SCOPES
 FORMAT = 'aom-local-release-v1'
 RESTORE_FORMAT = 'aom-local-restoration-v1'
 MODULES = frozenset({'__init__', '__main__', 'common', 'constraints', 'profiles',
-                     'snapshot', 'build', 'library', 'navigation', 'search', 'guidance', 'editorial',
+                     'snapshot', 'build', 'library', 'navigation', 'search', 'situations', 'guidance', 'editorial',
                      'store', 'admission', 'policy_document', 'release_policy', 'release', 'server', 'hosting', 'discovery', 'reading', 'diagnostic', 'web', 'feedback_routes', 'archives'})
 # Include newer optional helpers without rejecting valid older archives.
-REQUIRED_MODULES = MODULES - {'policy_document', 'release_policy', 'server', 'search', 'guidance', 'editorial', 'navigation', 'hosting', 'discovery', 'reading', 'diagnostic', 'web', 'feedback_routes', 'archives'}
+REQUIRED_MODULES = MODULES - {'policy_document', 'release_policy', 'server', 'search', 'situations', 'guidance', 'editorial', 'navigation', 'hosting', 'discovery', 'reading', 'diagnostic', 'web', 'feedback_routes', 'archives'}
 MODULE_RESOURCES = {'discovery': ('corpus/en/contracts/search-entry-terms.json',),
+                    'situations': ('corpus/en/contracts/pattern-situations.json',),
                     'web': ('aom/assets/library.css', 'aom/assets/mark.svg', 'aom/assets/connect.js')}
 SCHEMA_PATH = 'app/schemas/application-contract.schema.json'
 LOCK_PATH = 'app/requirements-serving.lock'

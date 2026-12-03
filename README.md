@@ -1,6 +1,6 @@
 # AI Operations Manager
 
-**Server 0.26.0 · Library edition 0.26.0.** An open, read-only library of operations management methods, with an English corpus, a small HTML reader and Model Context Protocol (MCP) access. It helps a person or an MCP client inspect explanations, assumptions, examples and source references. Normal library operations use no LLM, model API key or enterprise connector.
+**Server 0.27.0 · Library edition 0.27.0.** An open, read-only library of operations management methods, with an English corpus, a small HTML reader and Model Context Protocol (MCP) access. It helps a person or an MCP client inspect explanations, assumptions, examples and source references. Normal library operations use no LLM, model API key or enterprise connector.
 
 Have a question about a decision or how to apply a method? [Ask the author](https://operationsmanagement.tools/feedback) for a free reply by email within 14 calendar days of receipt. You can ask your AI assistant to help write the question in your language, edit it and send it yourself. Use the [GitHub issue chooser](https://github.com/ansea09/ai-operations-manager/issues/new/choose) if you want a public discussion.
 
@@ -70,10 +70,10 @@ The [information architecture and checks](docs/information-architecture.md) desc
 
 ## Install and run locally
 
-Clone this repository or extract a reviewed source package, then use that directory as your working directory. Create the virtual environment and store in sibling directories, as shown below, so generated files remain outside the source package. The build requires the store and source directories not to overlap. The recorded environment is Python 3.13.5 on macOS arm64 with SQLite FTS5 and JSON1. HTTP and stdio use MCP Python SDK 1.30.0 and the exact serving pins; compatibility with every Python version or platform has not been established.
+Clone this repository or extract a reviewed source package, then use that directory as your working directory. Create the virtual environment and store in sibling directories, as shown below, so generated files remain outside the source package. The build requires the store and source directories not to overlap. The recorded environment is Python 3.14.10 on macOS arm64 with SQLite FTS5 and JSON1. HTTP and stdio use MCP Python SDK 2.3.0 and the exact serving pins; compatibility with every Python version or platform has not been established.
 
 ```bash
-python3 -m venv ../aom-venv
+python3.14 -m venv ../aom-venv
 source ../aom-venv/bin/activate
 python -m pip install -r requirements-serving.lock
 python -B -m aom build --source-root . --selection selections/public.json --store ../aom-store

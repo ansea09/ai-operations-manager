@@ -18,9 +18,9 @@ from aom.store import activate, active_snapshot
 from scripts.check_engineering_contracts import validate, schema_support
 
 ROOT = Path(__file__).resolve().parents[1]
-SDK = importlib.util.find_spec('mcp') is not None and importlib.util.find_spec('httpx') is not None
+SDK = importlib.util.find_spec('mcp') is not None and importlib.util.find_spec('httpx2') is not None
 if SDK:
-    import httpx
+    import httpx2
     from mcp import ClientSession
     from mcp.client.streamable_http import streamable_http_client
     from aom.hosting import PublicHosting
@@ -526,8 +526,8 @@ class PublicEfficientReadingTests(unittest.IsolatedAsyncioTestCase):
         origin = 'https://efficient.example'
         app = create_app(self.store, public=PublicHosting(origin, burst=1000, rate_per_second=1000))
         async with app.router.lifespan_context(app):
-            async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=origin) as http:
-                async with streamable_http_client(origin + '/mcp', http_client=http) as (read, write, _):
+            async with httpx2.AsyncClient(transport=httpx2.ASGITransport(app=app), base_url=origin) as http:
+                async with streamable_http_client(origin + '/mcp', http_client=http) as (read, write):
                     async with ClientSession(read, write) as client:
                         initialized = await client.initialize()
                         tools = (await client.list_tools()).tools
@@ -539,7 +539,7 @@ class PublicEfficientReadingTests(unittest.IsolatedAsyncioTestCase):
                             self.assertIn('get_corpus_status(include_guide=true)', tool.description)
                             self.assertLess(len(tool.description), 1200)
                             with self.subTest(input_schema=tool.name):
-                                schema = tool.inputSchema
+                                schema = tool.input_schema
                                 Draft202012Validator.check_schema(schema)
                                 # Validate with only the schema sent by MCP. A reference
                                 # into the server's unpublished contract cannot work here.
@@ -566,28 +566,28 @@ class PublicEfficientReadingTests(unittest.IsolatedAsyncioTestCase):
                                                       'max_bytes', 'cursor'}, set(schema['properties']))
                                     self.assertEqual('array', schema['properties']['units']['type'])
                         status = await client.call_tool('get_corpus_status', {})
-                        self.assertFalse(status.isError)
-                        self.assertEqual(status.structuredContent, json.loads(status.content[0].text))
+                        self.assertFalse(status.is_error)
+                        self.assertEqual(status.structured_content, json.loads(status.content[0].text))
                         retrieval = [item.text for item in status.content[1:]
                                      if item.text != EDITORIAL_GUIDANCE]
                         self.assertLess(sum(map(len, retrieval)), 1200)
                         self.assertEqual(EDITORIAL_GUIDANCE, status.content[-1].text)
                         started = await client.call_tool('get_corpus_status', {'include_guide': True})
-                        self.assertFalse(started.isError)
-                        self.assertEqual(started.structuredContent, json.loads(started.content[0].text))
+                        self.assertFalse(started.is_error)
+                        self.assertEqual(started.structured_content, json.loads(started.content[0].text))
                         self.assertLessEqual(len(started.content[0].text.encode('utf-8')), 32768)
-                        startup = started.structuredContent['data']['startup']
+                        startup = started.structured_content['data']['startup']
                         if startup['complete'] and all(item['status'] == 'ok' for item in startup['items']):
                             self.assertEqual(2, len(started.content))
                             self.assertEqual(EDITORIAL_GUIDANCE, started.content[1].text)
                         arguments = {'publication': 'AOM.Library', 'units': ['OM.G05'],
                                      'expected_snapshot': self.snapshot, 'max_bytes': 32768}
                         result = await client.call_tool('read_materials', arguments)
-                        self.assertFalse(result.isError)
-                        self.assertEqual(result.structuredContent, json.loads(result.content[0].text))
+                        self.assertFalse(result.is_error)
+                        self.assertEqual(result.structured_content, json.loads(result.content[0].text))
                         self.assertLessEqual(len(result.content[0].text.encode('utf-8')), 32768)
-                        self.assertEqual('compact', result.structuredContent['data']['detail_level'])
-                        self.assertEqual('OM.G05', result.structuredContent['data']['items'][0]['id'])
+                        self.assertEqual('compact', result.structured_content['data']['detail_level'])
+                        self.assertEqual('OM.G05', result.structured_content['data']['items'][0]['id'])
 
 
 if __name__ == '__main__':

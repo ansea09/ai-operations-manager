@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "purpose": "Declared Python dependencies for the source package; recipients install these packages themselves.",
-  "recorded_at": "2026-11-30",
-  "package_version": "0.26.0",
+  "recorded_at": "2026-12-03",
+  "package_version": "0.27.0",
   "distribution": "source-only; no vendored third-party packages or interpreter",
   "requirements": [
     {
       "path": "requirements-serving.lock",
-      "sha256": "a0d22a4eeb1b37440b5b21eb8c5100fed8c81eee70f73667fab6ddb433afd3f5"
+      "sha256": "af85d30671080fd74244ce486b43244a9d25ff1964b8b3724f7666fd7dc6ff23"
     },
     {
       "path": "requirements-authoring.txt",
@@ -130,40 +130,28 @@
       ]
     },
     {
-      "name": "httpcore",
-      "version": "1.0.9",
+      "name": "httpcore2",
+      "version": "2.17.1",
       "requirement_file": "requirements-serving.lock",
       "license_expression": "BSD-3-Clause",
-      "exact_version_metadata": "https://pypi.org/pypi/httpcore/1.0.9/json",
+      "exact_version_metadata": "https://pypi.org/pypi/httpcore2/2.17.1/json",
       "upstream_sources": [
-        "https://pypi.org/pypi/httpcore/1.0.9/json",
-        "https://www.encode.io/httpcore",
-        "https://www.encode.io/httpcore/",
-        "https://github.com/encode/httpcore"
+        "https://pypi.org/pypi/httpcore2/2.17.1/json",
+        "https://github.com/pydantic/httpx2/blob/main/src/httpcore2/CHANGELOG.md",
+        "https://github.com/pydantic/httpx2",
+        "https://github.com/pydantic/httpx2/blob/main/src/httpcore2"
       ]
     },
     {
-      "name": "httpx",
-      "version": "0.29.0",
+      "name": "httpx2",
+      "version": "2.17.1",
       "requirement_file": "requirements-serving.lock",
       "license_expression": "BSD-3-Clause",
-      "exact_version_metadata": "https://pypi.org/pypi/httpx/0.29.0/json",
+      "exact_version_metadata": "https://pypi.org/pypi/httpx2/2.17.1/json",
       "upstream_sources": [
-        "https://pypi.org/pypi/httpx/0.29.0/json",
-        "https://github.com/encode/httpx/blob/master/CHANGELOG.md",
-        "https://www.python-httpx.org",
-        "https://github.com/encode/httpx"
-      ]
-    },
-    {
-      "name": "httpx-sse",
-      "version": "0.4.3",
-      "requirement_file": "requirements-serving.lock",
-      "license_expression": "MIT",
-      "exact_version_metadata": "https://pypi.org/pypi/httpx-sse/0.4.3/json",
-      "upstream_sources": [
-        "https://pypi.org/pypi/httpx-sse/0.4.3/json",
-        "https://github.com/florimondmanca/httpx-sse"
+        "https://pypi.org/pypi/httpx2/2.17.1/json",
+        "https://github.com/pydantic/httpx2/blob/main/src/httpx2/CHANGELOG.md",
+        "https://github.com/pydantic/httpx2"
       ]
     },
     {
@@ -224,13 +212,28 @@
     },
     {
       "name": "mcp",
-      "version": "1.30.0",
+      "version": "2.3.0",
       "requirement_file": "requirements-serving.lock",
       "license_expression": "MIT",
-      "exact_version_metadata": "https://pypi.org/pypi/mcp/1.30.0/json",
+      "exact_version_metadata": "https://pypi.org/pypi/mcp/2.3.0/json",
       "upstream_sources": [
-        "https://pypi.org/pypi/mcp/1.30.0/json",
+        "https://pypi.org/pypi/mcp/2.3.0/json",
         "https://modelcontextprotocol.io",
+        "https://py.sdk.modelcontextprotocol.io/",
+        "https://github.com/modelcontextprotocol/python-sdk",
+        "https://github.com/modelcontextprotocol/python-sdk/issues"
+      ]
+    },
+    {
+      "name": "mcp-types",
+      "version": "2.3.0",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "MIT",
+      "exact_version_metadata": "https://pypi.org/pypi/mcp-types/2.3.0/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/mcp-types/2.3.0/json",
+        "https://modelcontextprotocol.io",
+        "https://py.sdk.modelcontextprotocol.io/",
         "https://github.com/modelcontextprotocol/python-sdk",
         "https://github.com/modelcontextprotocol/python-sdk/issues"
       ]
@@ -244,6 +247,18 @@
       "upstream_sources": [
         "https://pypi.org/pypi/mdurl/0.1.2/json",
         "https://github.com/executablebooks/mdurl"
+      ]
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.45.3",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "Apache-2.0",
+      "exact_version_metadata": "https://pypi.org/pypi/opentelemetry-api/1.45.3/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/opentelemetry-api/1.45.3/json",
+        "https://github.com/open-telemetry/opentelemetry-python/tree/main/opentelemetry-api",
+        "https://github.com/open-telemetry/opentelemetry-python"
       ]
     },
     {
@@ -272,20 +287,6 @@
       ]
     },
     {
-      "name": "pydantic-settings",
-      "version": "2.16.3",
-      "requirement_file": "requirements-serving.lock",
-      "license_expression": "MIT",
-      "exact_version_metadata": "https://pypi.org/pypi/pydantic-settings/2.16.3/json",
-      "upstream_sources": [
-        "https://pypi.org/pypi/pydantic-settings/2.16.3/json",
-        "https://github.com/pydantic/pydantic-settings",
-        "https://github.com/sponsors/samuelcolvin",
-        "https://github.com/pydantic/pydantic-settings/releases",
-        "https://docs.pydantic.dev/dev-v2/concepts/pydantic_settings/"
-      ]
-    },
-    {
       "name": "pydantic_core",
       "version": "2.50.5",
       "requirement_file": "requirements-serving.lock",
@@ -307,17 +308,6 @@
       "upstream_sources": [
         "https://pypi.org/pypi/PyJWT/2.15.1/json",
         "https://github.com/jpadilla/pyjwt"
-      ]
-    },
-    {
-      "name": "python-dotenv",
-      "version": "1.2.4",
-      "requirement_file": "requirements-serving.lock",
-      "license_expression": "BSD-3-Clause",
-      "exact_version_metadata": "https://pypi.org/pypi/python-dotenv/1.2.4/json",
-      "upstream_sources": [
-        "https://pypi.org/pypi/python-dotenv/1.2.4/json",
-        "https://github.com/theskumar/python-dotenv"
       ]
     },
     {
@@ -404,6 +394,18 @@
         "https://starlette.dev/",
         "https://starlette.dev/release-notes/",
         "https://github.com/sponsors/Kludex"
+      ]
+    },
+    {
+      "name": "truststore",
+      "version": "0.10.5",
+      "requirement_file": "requirements-serving.lock",
+      "license_expression": "MIT",
+      "exact_version_metadata": "https://pypi.org/pypi/truststore/0.10.5/json",
+      "upstream_sources": [
+        "https://pypi.org/pypi/truststore/0.10.5/json",
+        "https://truststore.readthedocs.io",
+        "https://github.com/sethmlarson/truststore"
       ]
     },
     {

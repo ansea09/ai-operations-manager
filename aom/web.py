@@ -172,7 +172,7 @@ def search_box(query='', *, fields='', hidden=''):
     return (
         '<form class="method-search" action="/search" role="search" aria-label="Find a method">'
         '<div class="search-row"><label class="search-field"><span class="visually-hidden">Find a method</span>'
-        '<input type="search" name="q" maxlength="4096" placeholder="Search by word, title or ID" value="'
+        '<input type="search" name="q" maxlength="4096" placeholder="Situation, words, title or ID" value="'
         + escape(query, quote=True) + '"></label><button class="button">Search</button></div>'
         + fields + hidden + '</form>'
     )

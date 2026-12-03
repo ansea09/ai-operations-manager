@@ -26,7 +26,7 @@ DESCRIPTIONS = {
                           'to receive OM.G05 at that snapshot; finish any startup.next_request. Omit the argument for status only.'),
     'list_publications': 'List publications available for discovery in this edition.',
     'get_table_of_contents': 'Discover compact cards, publication-wide subject and type counts and separate domain profiles. For Software Operations, overview opens a short menu with pinned decision_entries. Subprofiles show a decision question, guide title and pinned read of the full guide. Type case means a worked example. G05 helps prepare a case review. G16 covers administrative cases. Publication contents may offer data.situation_entries for a reader to choose an observation or proposed change and open its pinned section. Supply unit for full metadata. route="OM.G04" returns diagnostic questions; a returned route ID gives conditions and optional reading requests. routes batches 1–8 unique anchored route IDs with individual outcomes, bounded to 128 KiB; split an oversized request. unit, route and routes are mutually exclusive. Keep expected_snapshot. Omitted details are not absent sources or relations; route conditions are not case findings.',
-    'search': 'Use query (not q) for an ID, section heading or English literal AND search. Open matching_section.request for an exact hit. Compare parent titles and other_matching_sections for repeated headings. data.total_matches counts materials. Try the working question in plain English. Even beside hits, inspect data.question_routes for the decision, check and conditional choices. Check method_fit.when and method_fit.work_product. Read the complete method before use. In data or error, situation_entries and browse_questions offer optional pinned reads. Limits are 512 characters and 32 terms for execution, 4096 for intake. See error.details and error.recovery on rejection, data.recovery after no matches and data.filter_context for profile filters. Counted retries keep the query. Choose one explicitly. Type case means worked example. Use detail_level="full" for metadata.',
+    'search': 'Use query (not q) for an ID, section heading or English literal AND search. Open matching_section.request for an exact hit. Compare parent titles and other_matching_sections for repeated headings. data.total_matches counts materials. For a situation in English or Russian, inspect data.pattern_suggestions separately. When status is clarify, ask its question if unanswered. Check each candidate’s when and follow its pinned request. Even beside hits, inspect data.question_routes for the decision, check and conditional choices. Check method_fit.when and method_fit.work_product. Read the complete method before use. In data or error, situation_entries and browse_questions offer optional pinned reads. Limits are 512 characters and 32 terms for execution, 4096 for intake. See error.details and error.recovery on rejection, data.recovery after no matches and data.filter_context for profile filters. Counted retries keep the query. Choose one explicitly. Type case means worked example. Use detail_level="full" for metadata.',
     'read_pattern': 'Read a pattern by pattern_id at expected_snapshot. For a known case, model, guide or tradeoff, follow the read_section call in error.next_request. Use detail_level="compact" for canonical text with compact metadata and a metadata_request; default full preserves detailed metadata. Omit limit and offset for the full body; otherwise assemble portions using next_offset. Use read_materials for several selected complete units.',
     'read_section': 'Read publication and section at expected_snapshot; optional through selects an inclusive range within one unit. Use detail_level="compact" for canonical text with compact metadata; default full preserves detailed metadata. Omit limit and offset for all selected text; otherwise assemble portions using next_offset. A complete section is not a complete unit. Use read_materials for selected complete units.',
     'read_materials': 'Read 1–16 unique full unit IDs in one publication at expected_snapshot. detail_level defaults to compact; full adds detailed metadata without changing canonical text. max_bytes bounds application JSON (4096–131072; default 32768). Inspect each item status, assemble text portions, and follow the exact next_request until complete. Keep snapshot, units, level and budget unchanged with cursor. Read only needed units; complete delivery is not proof of reading or application.',
@@ -99,15 +99,12 @@ def _inline_schema(value, document):
 
 
 def make_mcp(library, *, public=False, contact_guidance=''):
+    from mcp import MCPError
     from mcp.server.lowlevel import Server
     import mcp.types as types
+    from pydantic import ValidationError
     _bound_sdk_diagnostics()
     mode = 'Public methods library.' if public else 'Local methods library.'
-    server = Server('AI Operations Manager', version=__version__, website_url=library.public_origin,
-                    icons=[types.Icon(**icon(library.public_origin))],
-                    instructions='Use for operational decisions, including what to tell a recipient, whether work is complete, and what to verify before acting. ' + mode + ' No installed skill is required. ' + BOOTSTRAP
-                    + (' ' + contact_guidance if contact_guidance else '')
-                    + '\n\n' + EDITORIAL_GUIDANCE)
     schema = json.loads((Path(__file__).resolve().parents[1] / 'schemas/application-contract.schema.json').read_text())
     definitions = []
     for source_branch in schema['$defs']['request']['oneOf']:
@@ -118,22 +115,21 @@ def make_mcp(library, *, public=False, contact_guidance=''):
             description += (' When citing a passage, copy citation.url exactly. If absent, give the section ID'
                             ' and edition in plain text. Do not construct a web link from source_path.')
         definitions.append(types.Tool(name=name, description=description + '\n\n' + ENTRY_FALLBACK,
-            inputSchema=branch['properties']['arguments'],
-            annotations=types.ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)))
+            input_schema=branch['properties']['arguments'],
+            annotations=types.ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)))
 
-    @server.list_tools()
-    async def list_tools():
-        return definitions
+    async def list_tools(_ctx, _params):
+        return types.ListToolsResult(tools=definitions)
 
-    @server.call_tool(validate_input=False)
-    async def call_tool(name, arguments):
+    async def call_tool(_ctx, params):
         # Library validation returns bounded diagnostics rather than reflecting
         # arbitrary caller input in SDK-generated validation errors.
         import anyio
+        name, arguments = params.name, params.arguments or {}
         try:
             result = await anyio.to_thread.run_sync(library.call, {'tool': name, 'arguments': arguments})
         except Exception:
-            return types.CallToolResult(content=[types.TextContent(type='text', text='Unsupported library operation.')], isError=True)
+            return types.CallToolResult(content=[types.TextContent(type='text', text='Unsupported library operation.')], is_error=True)
         content = [types.TextContent(type='text', text=json.dumps(result, ensure_ascii=False))]
         hint = response_guidance(result)
         if public and result.get('error', {}).get('code') == 'snapshot_mismatch' and name in {'read_section', 'read_pattern'}:
@@ -149,7 +145,27 @@ def make_mcp(library, *, public=False, contact_guidance=''):
         if name == 'get_corpus_status' and result['status'] == 'ok':
             content.append(types.TextContent(type='text', text=EDITORIAL_GUIDANCE,
                 annotations=types.Annotations(audience=['assistant'])))
-        return types.CallToolResult(content=content, structuredContent=result, isError=result['status'] != 'ok')
+        return types.CallToolResult(content=content, structured_content=result, is_error=result['status'] != 'ok')
+
+    async def bounded_errors(ctx, call_next):
+        # SDK 2 includes the unknown method name in error.data. Keep protocol
+        # codes usable for negotiation without echoing client text on stdio.
+        try:
+            return await call_next(ctx)
+        except MCPError as exc:
+            if exc.code == types.METHOD_NOT_FOUND:
+                raise MCPError(types.METHOD_NOT_FOUND, 'Method not found') from None
+            raise
+        except ValidationError:
+            raise MCPError(types.INVALID_PARAMS, 'Invalid request parameters') from None
+
+    server = Server('AI Operations Manager', version=__version__, website_url=library.public_origin,
+                    icons=[types.Icon(**icon(library.public_origin))],
+                    instructions='Use for operational decisions, including what to tell a recipient, whether work is complete, and what to verify before acting. ' + mode + ' No installed skill is required. ' + BOOTSTRAP
+                    + (' ' + contact_guidance if contact_guidance else '')
+                    + '\n\n' + EDITORIAL_GUIDANCE,
+                    on_list_tools=list_tools, on_call_tool=call_tool)
+    server.middleware.append(bounded_errors)
     return server
 
 
@@ -462,6 +478,34 @@ def create_app(store, *, public=None, ready_snapshot=None):
                 links.append(anchor(unit_url(sid, publication, snapshot), route['label'] + ' (' + sid + ')'))
         return ('<nav class="question-routes" aria-label="Operating questions"><p>' +
                 ' · '.join(links) + '</p></nav>') if links else ''
+
+    def pattern_choices(data):
+        suggestions = data.get('pattern_suggestions')
+        if not suggestions:
+            return ''
+        ru = suggestions['language'] == 'ru'
+        heading = 'Паттерны по ситуации' if ru else 'Patterns by situation'
+        parts = ['<section class="question-routes" aria-labelledby="pattern-choices" lang="' +
+                 ('ru' if ru else 'en') + '"><h2 id="pattern-choices">' + heading + '</h2>']
+        if message := suggestions.get('message'):
+            parts.append('<p>' + escape(message) + '</p>')
+        if question := suggestions.get('question'):
+            parts.append('<p><strong>' + escape(question) + '</strong></p>')
+            if not suggestions['candidates']:
+                prompt = ('Добавьте ответ к описанию ситуации в поле поиска.'
+                          if ru else 'Add your answer to the situation in the search box.')
+                parts.append('<p>' + prompt + '</p>')
+        if suggestions['candidates']:
+            intro = ('Сверьте условия применения с вашей ситуацией. Названия и условия приведены на языке оригинала.'
+                     if ru else 'Check the conditions below before choosing a pattern.')
+            parts.append('<p>' + intro + '</p><ul lang="en">')
+            for item in suggestions['candidates']:
+                target = item['request']['arguments']
+                url = unit_url(target['section'], target['publication'], target['expected_snapshot'])
+                link = anchor(url, item['title'] + ' (' + item['unit'] + ')')
+                parts.append('<li class="material-card">' + link + '<p>' + escape(item['when']) + '</p></li>')
+            parts.append('</ul>')
+        return ''.join(parts) + '</section>'
 
     def search_work_questions(data, snapshot):
         routes = data.get('question_routes', [])
@@ -979,6 +1023,9 @@ def create_app(store, *, public=None, ready_snapshot=None):
         catalogue = await invoke('get_table_of_contents', {'publication': publication, 'expected_snapshot': snapshot})
         if catalogue['status'] != 'ok': return await error(catalogue)
         data = result['error'] if rejected else result['data']
+        suggestion = data.get('pattern_suggestions', {})
+        ru = suggestion.get('language') == 'ru'
+        selected = suggestion.get('status') in ('suggested', 'clarify')
         if rejected:
             limits, received = data['details']['limits'], data['details']['received']
             content = ('<h1>Search was not run</h1><p>' + escape(data['message']) + '</p><p>' +
@@ -988,13 +1035,20 @@ def create_app(store, *, public=None, ready_snapshot=None):
                        ' terms. Choose a shorter query or one of the available routes below.</p>')
         else:
             count = data['total_matches']
-            if count:
+            heading = '<h1 lang="ru">Результаты поиска</h1>' if ru else '<h1>Search results</h1>'
+            if ru:
+                summary = (f'По всем словам запроса с учётом фильтров найдено материалов — {count}.'
+                           if count else 'Совпадений по всем словам запроса с учётом фильтров нет.')
+            elif count:
                 noun = 'material' if count == 1 else 'materials'
                 summary = f'{count} matching {noun} for these words and filters.'
             else:
                 summary = 'No material matched all the search words and filters.'
-            content = '<h1>Search results</h1><p>' + summary + '</p>'
+            content = heading + pattern_choices(data)
+            content += ('<p lang="ru">' if ru else '<p>') + summary + '</p>'
         questions = search_work_questions(data, snapshot)
+        if suggestion and questions:
+            questions = '<details><summary>Working questions and other choices</summary>' + questions + '</details>'
         empty = not rejected and data['total_matches'] == 0
         if empty:
             retries = [row for key in ('filter_context', 'recovery')
@@ -1003,7 +1057,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
                 content += ('<aside class="recovery"><h2>Change filters</h2>'
                             '<p>These counts use the same search words in this edition.</p>' +
                             search_suggestions(retries, snapshot) + '</aside>')
-            elif data.get('recovery', {}).get('active_filters'):
+            elif not selected and data.get('recovery', {}).get('active_filters'):
                 content += '<p>Removing filters alone gives no matches. Try a shorter English question.</p>'
             content += questions
         content += filter_form(catalogue['data'].get('facets', {}), snapshot, query=args['query'],
@@ -1015,11 +1069,15 @@ def create_app(store, *, public=None, ready_snapshot=None):
         if not rejected and (args.get('kind') == 'case' or args.get('topic') == 'case-transaction'
                              or args['query'].strip().lower() in ('case', 'case review')):
             content += await case_choices(catalogue['data'], snapshot)
-        content += situation_navigation(data, snapshot)
-        content += search_question_directory(data, snapshot)
+        navigation = situation_navigation(data, snapshot) + search_question_directory(data, snapshot)
         exact_first = bool(data.get('results')) and 'request' in data['results'][0].get('matching_section', {})
         if not exact_first:
-            content += search_recovery(data, snapshot)
+            navigation += search_recovery(data, snapshot)
+        if navigation and selected:
+            label = ('<summary lang="ru">Другие способы поиска в библиотеке</summary>'
+                     if ru else '<summary>Other ways to search the library</summary>')
+            navigation = '<details>' + label + navigation + '</details>'
+        content += navigation
         for row in data.get('results', []):
             matching = row.get('matching_section')
             exact = ([matching, *row.get('other_matching_sections', [])]
@@ -1030,7 +1088,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
                 content += '<p>' + anchor(unit_url(matching.get('section', matching.get('id', '')), row['citation']['publication'], snapshot), 'Read the matching section') + '</p>'
         if exact_first:
             content += search_recovery(data, snapshot)
-        if not rejected and not data['results']:
+        if not rejected and not selected and not data['results']:
             content += ('<p>No materials matched these literal words and filters. This does not establish '
                         'that a useful method is absent. Choose a shorter English query '
                         'or follow an available operating question. Read the selected method before applying it.</p>')
@@ -1311,11 +1369,11 @@ def create_app(store, *, public=None, ready_snapshot=None):
                             candidate = value.get('id')
                             if type(candidate) is int or (type(candidate) is str and len(candidate) <= 128):
                                 correlation = candidate
-                        envelope = types.JSONRPCMessage.model_validate(value).root
+                        envelope = types.jsonrpc_message_adapter.validate_python(value, by_name=False)
                         if isinstance(envelope, types.JSONRPCRequest):
-                            types.ClientRequest.model_validate(envelope.model_dump(exclude_none=True))
+                            types.client_request_adapter.validate_python(value, by_name=False)
                         elif isinstance(envelope, types.JSONRPCNotification):
-                            types.ClientNotification.model_validate(envelope.model_dump(exclude_none=True))
+                            types.client_notification_adapter.validate_python(value, by_name=False)
                         else:
                             raise ValueError('Unsolicited response')
                     except (ValueError, TypeError, UnicodeError):

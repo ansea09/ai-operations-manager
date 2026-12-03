@@ -13,11 +13,11 @@ from aom.feedback_routes import FeedbackRoutes
 from aom.store import activate
 
 try:
-    import httpx
+    import httpx2
     from mcp import ClientSession
     from mcp.client.streamable_http import streamable_http_client
 except ImportError:
-    httpx = None
+    httpx2 = None
 
 from aom.hosting import PublicHosting
 from aom.server import create_app
@@ -78,7 +78,7 @@ class ConfigurationTests(unittest.TestCase):
             self.assertIn('14 calendar days', routes.guidance(FORK))
 
 
-@unittest.skipUnless(httpx, 'Install serving dependencies for the contact HTTP and MCP tests.')
+@unittest.skipUnless(httpx2, 'Install serving dependencies for the contact HTTP and MCP tests.')
 class ContactTests(unittest.IsolatedAsyncioTestCase):
     async def test_material_question_carries_only_the_public_unit_id_to_the_contact_page(self):
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {'AOM_FEEDBACK_EMAIL': MAILBOX}, clear=True):
@@ -86,7 +86,7 @@ class ContactTests(unittest.IsolatedAsyncioTestCase):
             snapshot = build(ROOT, Path('selections/public.json'), store)['snapshot']
             activate(store, snapshot, None)
             app = create_app(store, public=PublicHosting(ORIGIN, burst=1000, rate_per_second=1000))
-            async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=ORIGIN) as web:
+            async with httpx2.AsyncClient(transport=httpx2.ASGITransport(app=app), base_url=ORIGIN) as web:
                 for section, kind in (('OM.C02', 'case'), ('OM.C02:answer-the-hour-5-question', 'case'),
                                       ('OM.M05', 'model'), ('OM.G09', 'guide'), ('OM.P12', 'method'), ('OM.P08', 'method'),
                                       ('OM.T01', 'trade-off')):
@@ -121,7 +121,7 @@ class ContactTests(unittest.IsolatedAsyncioTestCase):
     async def test_free_email_can_be_read_without_the_corpus_and_opens_a_blank_draft(self):
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {'AOM_FEEDBACK_EMAIL': MAILBOX}, clear=True):
             app = create_app(Path(tmp), public=PublicHosting(ORIGIN))
-            async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=ORIGIN) as web:
+            async with httpx2.AsyncClient(transport=httpx2.ASGITransport(app=app), base_url=ORIGIN) as web:
                 response = await web.get('/feedback?q=private-case-marker')
                 self.assertEqual(200, response.status_code)
                 self.assertEqual('no-referrer', response.headers['Referrer-Policy'])
@@ -149,7 +149,7 @@ class ContactTests(unittest.IsolatedAsyncioTestCase):
             for origin in (ORIGIN, FORK):
                 with self.subTest(origin=origin):
                     app = create_app(Path(tmp), public=PublicHosting(origin))
-                    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=origin) as web:
+                    async with httpx2.AsyncClient(transport=httpx2.ASGITransport(app=app), base_url=origin) as web:
                         response = await web.get('/feedback')
                         self.assertEqual(200, response.status_code)
                         self.assertNotIn('mailto:', response.text)
@@ -166,8 +166,8 @@ class ContactTests(unittest.IsolatedAsyncioTestCase):
             app = create_app(store, public=PublicHosting(ORIGIN, additional_origins=(ALIAS,),
                                                          burst=1000, rate_per_second=1000))
             async with app.router.lifespan_context(app):
-                async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=ALIAS) as web:
-                    async with streamable_http_client(ALIAS + '/mcp', http_client=web) as (read, write, _):
+                async with httpx2.AsyncClient(transport=httpx2.ASGITransport(app=app), base_url=ALIAS) as web:
+                    async with streamable_http_client(ALIAS + '/mcp', http_client=web) as (read, write):
                         async with ClientSession(read, write) as client:
                             init = await client.initialize()
                             for fragment in (ORIGIN + '/feedback', MAILBOX, '14 calendar days', 'in the user’s language',
@@ -175,17 +175,17 @@ class ContactTests(unittest.IsolatedAsyncioTestCase):
                                 self.assertIn(fragment, init.instructions)
                             tools = (await client.list_tools()).tools
                             self.assertEqual(8, len(tools))
-                            self.assertTrue(all(tool.annotations.readOnlyHint for tool in tools))
+                            self.assertTrue(all(tool.annotations.read_only_hint for tool in tools))
                             status = await client.call_tool('get_corpus_status', {})
-                            self.assertEqual('ok', status.structuredContent['status'])
-                            self.assertNotIn('/feedback', json.dumps(status.structuredContent))
+                            self.assertEqual('ok', status.structured_content['status'])
+                            self.assertNotIn('/feedback', json.dumps(status.structured_content))
                             self.assertTrue(any(ORIGIN + '/feedback' in item.text and MAILBOX in item.text
                                                 for item in status.content[1:]))
                             guide = await client.call_tool('read_section', {
                                 'publication': 'AOM.Library', 'section': 'OM.G05', 'expected_snapshot': snapshot})
-                            self.assertEqual('ok', guide.structuredContent['status'])
-                            self.assertTrue(guide.structuredContent['data']['complete'])
-                            self.assertIn('OM.G05:ask-the-author', guide.structuredContent['data']['text'])
+                            self.assertEqual('ok', guide.structured_content['status'])
+                            self.assertTrue(guide.structured_content['data']['complete'])
+                            self.assertIn('OM.G05:ask-the-author', guide.structured_content['data']['text'])
                     for path in ('/', '/about', '/unit/OM.P14'):
                         params = {'publication': 'AOM.Library', 'snapshot': snapshot} if path.startswith('/unit/') else {}
                         response = await web.get(path, params=params)

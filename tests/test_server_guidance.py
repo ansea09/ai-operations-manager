@@ -12,9 +12,9 @@ from aom.admission import record_disposition
 from aom.build import build
 from aom.store import activate
 from scripts.check_engineering_contracts import validate
-SDK = importlib.util.find_spec('mcp') is not None and importlib.util.find_spec('httpx') is not None
+SDK = importlib.util.find_spec('mcp') is not None and importlib.util.find_spec('httpx2') is not None
 if SDK:
-    import httpx
+    import httpx2
     from mcp import ClientSession, StdioServerParameters
     from mcp.client.stdio import stdio_client
     from mcp.client.streamable_http import streamable_http_client
@@ -38,16 +38,16 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def session(self, app=None, origin=None):
         app = app or self.app; origin = origin or self.origin
         async with app.router.lifespan_context(app):
-            async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=origin) as http:
-                async with streamable_http_client(origin+'/mcp', http_client=http) as (read,write,_):
+            async with httpx2.AsyncClient(transport=httpx2.ASGITransport(app=app), base_url=origin) as http:
+                async with streamable_http_client(origin+'/mcp', http_client=http) as (read, write):
                     async with ClientSession(read,write) as client:
                         initialized = await client.initialize()
                         yield client, initialized
     def args(self):
         return dict(publication='AOM.Library', section='OM.G05', expected_snapshot=self.snapshot)
     def data(self, response):
-        self.assertEqual(response.structuredContent, json.loads(response.content[0].text))
-        return response.structuredContent
+        self.assertEqual(response.structured_content, json.loads(response.content[0].text))
+        return response.structured_content
     async def test_http_bootstrap_complete_read_without_skills(self):
         async with self.session() as (client,init):
             self.assertIn('OM.G05', init.instructions)
@@ -67,14 +67,14 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_publication_labels_and_application_status(self):
         async with self.session() as (client, init):
             self.assertNotRegex(init.instructions.lower(), r"\b(?:draft|preview)\b")
-            self.assertEqual('0.26.0', init.serverInfo.version)
+            self.assertEqual('0.27.0', init.server_info.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
             self.assertEqual({'available_units': 53, 'required_units': 53}, status['completeness'])
             self.assertNotIn('validation', status)
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
             self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
-                              'version': '0.26.0', 'language': 'en'}], pubs)
+                              'version': '0.27.0', 'language': 'en'}], pubs)
             tools = await client.list_tools()
             for tool in tools.tools:
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
@@ -208,7 +208,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             discovered = await client.list_tools(); self.assertEqual(8,len(discovered.tools))
             for tool in discovered.tools:
                 self.assertIn('OM.G05',tool.description); self.assertIn('get_corpus_status',tool.description)
-                self.assertTrue(tool.annotations.readOnlyHint)
+                self.assertTrue(tool.annotations.read_only_hint)
             self.assertEqual('ok',self.data(await client.call_tool('read_section',self.args()))['status'])
 
     async def test_three_first_use_choices_are_discoverable_without_skills(self):
@@ -293,8 +293,8 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
 
         schema = json.loads((ROOT / 'schemas/application-contract.schema.json').read_text())
         args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}
-        async with self.session() as (client, _), httpx.AsyncClient(
-                transport=httpx.ASGITransport(app=self.app), base_url=self.origin) as web:
+        async with self.session() as (client, _), httpx2.AsyncClient(
+                transport=httpx2.ASGITransport(app=self.app), base_url=self.origin) as web:
             catalogue = self.data(await client.call_tool('get_table_of_contents', args))
             profile = next(p for p in catalogue['data']['profiles'] if p['id'] == 'software-operations')
             req = profile['overview']
@@ -357,7 +357,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual({**args, 'section': 'OM.G13'}, project['request']['arguments'])
             missing = self.data(await client.call_tool('read_section', {**args, 'section': 'OM.G14'}))
             self.assertEqual('unavailable', missing['error']['code'])
-        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=self.app), base_url=self.origin) as web:
+        async with httpx2.AsyncClient(transport=httpx2.ASGITransport(app=self.app), base_url=self.origin) as web:
             page = await web.get('/')
             self.assertIn('/unit/OM.G13?', page.text)
             self.assertNotIn('/unit/OM.G14?', page.text)
@@ -511,7 +511,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             for uid in ('OM.G05', 'OM.G04'):
                 guide = self.data(await client.call_tool('read_section', {**args, 'section': uid}))['data']
                 self.assertTrue(guide['complete'])
-        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=self.app), base_url=self.origin) as web:
+        async with httpx2.AsyncClient(transport=httpx2.ASGITransport(app=self.app), base_url=self.origin) as web:
             home = await web.get('/')
             self.assertEqual(200, home.status_code)
             self.assertNotIn('/unit/OM.G09', home.text)
@@ -532,7 +532,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
         policy = {'editions': {subset: permit, old: permit}, 'revision': 1}
         (self.store / '.release-policy').touch()
         with patch('aom.release_policy._current', return_value=policy):
-            async with httpx.AsyncClient(transport=httpx.ASGITransport(app=self.app), base_url=self.origin) as web:
+            async with httpx2.AsyncClient(transport=httpx2.ASGITransport(app=self.app), base_url=self.origin) as web:
                 result = await web.get('/unit/OM.G09', params={'publication': 'AOM.Library', 'snapshot': old})
                 self.assertEqual(409, result.status_code)
                 self.assertIn('Open the cited edition', result.text)
@@ -550,7 +550,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             result = await client.call_tool('search',dict(query='work request',kind='pattern',expected_snapshot=self.snapshot))
             self.assertIn('OM.P13',[x['id'] for x in self.data(result)['data']['results']]); self.assertEqual(1,len(result.content))
             invalid = await client.call_tool('search',dict(query='work request',kind='invalid'))
-            self.assertTrue(invalid.isError); self.assertEqual(1,len(invalid.content))
+            self.assertTrue(invalid.is_error); self.assertEqual(1,len(invalid.content))
     async def test_partial_guide_reassembles_canonical_text(self):
         async with self.session() as (client,_):
             complete = self.data(await client.call_tool('read_section',self.args()))['data']
@@ -570,7 +570,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 with self.subTest(uid=uid):
                     reply = await client.call_tool('read_pattern', {
                         'pattern_id': uid, 'expected_snapshot': self.snapshot, **options})
-                    self.assertTrue(reply.isError)
+                    self.assertTrue(reply.is_error)
                     result = self.data(reply)
                     self.assertEqual('error', result['status'])
                     self.assertEqual(self.snapshot, result['snapshot'])
@@ -585,7 +585,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                         'publication': 'AOM.Library', 'section': uid, 'expected_snapshot': self.snapshot,
                         **options}}, request)
                     read = await client.call_tool(request['tool'], request['arguments'])
-                    self.assertFalse(read.isError)
+                    self.assertFalse(read.is_error)
                     result = self.data(read)
                     self.assertEqual(self.snapshot, result['snapshot'])
                     data = result['data']
@@ -602,7 +602,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                                         ('OM.P12', self.snapshot, None)):
                 with self.subTest(uid=uid):
                     reply = await client.call_tool('read_pattern', {'pattern_id': uid, 'expected_snapshot': snapshot})
-                    self.assertEqual(code is not None, reply.isError)
+                    self.assertEqual(code is not None, reply.is_error)
                     result = self.data(reply)
                     if code is None:
                         self.assertEqual('pattern', result['data']['kind'])

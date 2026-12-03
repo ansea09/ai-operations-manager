@@ -5,7 +5,6 @@ skips these tests explicitly rather than claiming protocol checks were run.
 """
 from contextlib import asynccontextmanager
 import asyncio
-from datetime import timedelta
 from html.parser import HTMLParser
 import importlib.util
 import json
@@ -25,9 +24,9 @@ from aom.common import sha256_bytes
 from aom.library import TOOLS
 from aom.store import activate
 
-SDK_AVAILABLE = importlib.util.find_spec("mcp") is not None and importlib.util.find_spec("httpx") is not None
+SDK_AVAILABLE = importlib.util.find_spec("mcp") is not None and importlib.util.find_spec("httpx2") is not None
 if SDK_AVAILABLE:
-    import httpx
+    import httpx2
     from mcp import ClientSession, StdioServerParameters
     from mcp.client.stdio import stdio_client
     from mcp.client.streamable_http import streamable_http_client
@@ -80,20 +79,20 @@ class ArchitectureTransportTests(unittest.IsolatedAsyncioTestCase):
         self.app = create_app(self.store)
 
     def factory(self, *, headers=None, timeout=None, auth=None):
-        return httpx.AsyncClient(transport=httpx.ASGITransport(app=self.app),
+        return httpx2.AsyncClient(transport=httpx2.ASGITransport(app=self.app),
                                  headers=headers, timeout=timeout, auth=auth)
 
     @asynccontextmanager
     async def session(self):
         async with self.app.router.lifespan_context(self.app):
-            async with self.factory(timeout=httpx.Timeout(5)) as http:
-                async with streamable_http_client(BASE_URL + "/mcp", http_client=http) as (read, write, _):
-                    async with ClientSession(read, write, read_timeout_seconds=timedelta(seconds=5)) as client:
+            async with self.factory(timeout=httpx2.Timeout(5)) as http:
+                async with streamable_http_client(BASE_URL + "/mcp", http_client=http) as (read, write):
+                    async with ClientSession(read, write, read_timeout_seconds=5) as client:
                         await client.initialize()
                         yield client
 
     def web_client(self):
-        return httpx.AsyncClient(transport=httpx.ASGITransport(app=self.app), base_url=BASE_URL)
+        return httpx2.AsyncClient(transport=httpx2.ASGITransport(app=self.app), base_url=BASE_URL)
 
     def read_arguments(self, snapshot=None, **kwargs):
         return dict(pattern_id=self.pattern["id"], expected_snapshot=snapshot or self.snapshot, **kwargs)
@@ -103,10 +102,10 @@ class ArchitectureTransportTests(unittest.IsolatedAsyncioTestCase):
             "publication": self.pattern["publication"], "snapshot": snapshot or self.snapshot})
 
     def application_result(self, response, expected_status="ok"):
-        result = response.structuredContent
+        result = response.structured_content
         self.assertIsInstance(result, dict, response)
         self.assertEqual(expected_status, result["status"], result)
-        self.assertEqual(expected_status != "ok", response.isError)
+        self.assertEqual(expected_status != "ok", response.is_error)
         self.assertEqual(result, json.loads(response.content[0].text))
         return result
 
@@ -115,9 +114,9 @@ class ArchitectureTransportTests(unittest.IsolatedAsyncioTestCase):
             discovered = await client.list_tools()
             self.assertEqual(TOOLS, {tool.name for tool in discovered.tools})
             for tool in discovered.tools:
-                self.assertTrue(tool.annotations.readOnlyHint)
-                self.assertFalse(tool.annotations.destructiveHint)
-                self.assertEqual("object", tool.inputSchema["type"])
+                self.assertTrue(tool.annotations.read_only_hint)
+                self.assertFalse(tool.annotations.destructive_hint)
+                self.assertEqual("object", tool.input_schema["type"])
             complete = self.application_result(await client.call_tool("read_pattern", self.read_arguments()))
             self.assertEqual(self.snapshot, complete["snapshot"])
             self.assertEqual(self.text, complete["data"]["text"])
@@ -203,7 +202,7 @@ class ArchitectureTransportTests(unittest.IsolatedAsyncioTestCase):
             handler = CapturedLogs()
             with patch.object(logging.getLogger(), "handlers", [handler]):
                 unknown = await client.call_tool("unsupported_" + marker, {})
-            self.assertTrue(unknown.isError)
+            self.assertTrue(unknown.is_error)
             self.assertNotIn(marker, str(unknown))
             self.assertNotIn(marker, "\n".join(handler.messages))
 
@@ -293,7 +292,7 @@ class ArchitectureTransportTests(unittest.IsolatedAsyncioTestCase):
             "--store", str(self.store), "--port", str(port), cwd=ROOT,
             stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
         try:
-            async with httpx.AsyncClient(timeout=httpx.Timeout(2), trust_env=False) as http:
+            async with httpx2.AsyncClient(timeout=httpx2.Timeout(2), trust_env=False) as http:
                 for _ in range(100):
                     if process.returncode is not None:
                         self.fail("The loopback server exited before readiness")
@@ -301,13 +300,13 @@ class ArchitectureTransportTests(unittest.IsolatedAsyncioTestCase):
                         ready = await http.get(url + "/status")
                         if ready.status_code == 200:
                             break
-                    except httpx.TransportError:
+                    except httpx2.TransportError:
                         pass
                     await asyncio.sleep(0.05)
                 else:
                     self.fail("The loopback server did not become ready")
-                async with streamable_http_client(url + "/mcp", http_client=http) as (read, write, _):
-                    async with ClientSession(read, write, read_timeout_seconds=timedelta(seconds=5)) as client:
+                async with streamable_http_client(url + "/mcp", http_client=http) as (read, write):
+                    async with ClientSession(read, write, read_timeout_seconds=5) as client:
                         await client.initialize()
                         self.assertEqual(TOOLS, {tool.name for tool in (await client.list_tools()).tools})
                         response = self.application_result(await client.call_tool("read_pattern", self.read_arguments()))
@@ -329,7 +328,7 @@ class ArchitectureTransportTests(unittest.IsolatedAsyncioTestCase):
             args=["-B", "-m", "aom", "stdio", "--store", str(self.store)], env=environment, cwd=ROOT)
         with tempfile.TemporaryFile(mode="w+") as errors:
             async with stdio_client(parameters, errlog=errors) as (read, write):
-                async with ClientSession(read, write, read_timeout_seconds=timedelta(seconds=5)) as client:
+                async with ClientSession(read, write, read_timeout_seconds=5) as client:
                     await client.initialize()
                     self.assertEqual(TOOLS, {tool.name for tool in (await client.list_tools()).tools})
                     result = self.application_result(await client.call_tool("read_pattern", self.read_arguments()))
@@ -337,7 +336,7 @@ class ArchitectureTransportTests(unittest.IsolatedAsyncioTestCase):
                     result = self.application_result(await client.call_tool("search", {"query": "queue"}))
                     self.assertTrue(result["data"]["results"])
                     unknown = await client.call_tool("unsupported_PRIVATE_STDIO_MARKER", {})
-                    self.assertTrue(unknown.isError)
+                    self.assertTrue(unknown.is_error)
             errors.seek(0)
             diagnostic = errors.read()
             self.assertNotIn(self.text, diagnostic)
