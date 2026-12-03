@@ -361,9 +361,13 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('unavailable', missing['error']['code'])
         async with httpx2.AsyncClient(transport=httpx2.ASGITransport(app=self.app), base_url=self.origin) as web:
             page = await web.get('/')
-            self.assertIn('/unit/OM.G13?', page.text)
+            overview = '/software-operations?snapshot=' + snapshot
+            self.assertIn(overview, page.text)
+            self.assertIn('/unit/OM.G09?', page.text)
+            self.assertNotIn('/unit/OM.G13?', page.text)
             self.assertNotIn('/unit/OM.G14?', page.text)
-            section = await web.get('/software-operations')
+            section = await web.get(overview)
+            self.assertIn('/unit/OM.G13?', section.text)
             self.assertIn('/unit/OM.G13:commitment?', section.text)
             self.assertNotIn('/unit/OM.G14', section.text)
 
