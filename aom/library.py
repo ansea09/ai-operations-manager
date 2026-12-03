@@ -27,7 +27,8 @@ from .constraints import (IDENTIFIER, SECTION_IDENTIFIER, valid_topic, QUERY_LIM
 from .snapshot import PUBLIC_SCOPE, PUBLIC_SCOPES, read_unit, verify_index, verify_snapshot
 from .search import SectionLookup, make_snippet, search_phrase_query, search_terms
 from .discovery import (browse_questions, discovery_sources, profile_filter_context, profile_route, question_routes, recovery_needed, search_recovery,
-                        situation_entries, software_subprofiles, work_question_match, work_question_routes)
+                        situation_entries, software_subprofiles, SOFTWARE_OVERVIEW, software_decisions,
+                        work_question_match, work_question_routes)
 from .store import active_snapshot, cursor_secret
 from .navigation import (parse_sections, select_text, source_range, citation,
                          source_locator, matching_section, external_url, prose_start)
@@ -365,6 +366,12 @@ class Library:
                     error["filter_context"] = context
                 return {"tool": tool, "status": "error", "snapshot": snapshot, "error": error}
             data = self._dispatch(tool, args, snapshot, directory, handle, position)
+            if (tool == 'read_section' and args['publication'] == 'AOM.Library'
+                    and args['section'] == SOFTWARE_OVERVIEW and policy['discover']
+                    and not args.get('through') and not data['offset'] and data['complete']):
+                decisions = software_decisions(data['text'], handle.entries, handle.lookup.addresses, snapshot)
+                if decisions:
+                    data['decision_entries'] = decisions
             return {"tool": tool, "status": "ok", "snapshot": snapshot, "data": deepcopy(data)}
         except AOMError as exc:
             if self.required_scope is not None and not admitted:
@@ -780,6 +787,10 @@ class Library:
                                        'publication': publication, 'section': uid, 'expected_snapshot': snapshot}}}
                         if uid == 'OM.G09' and (subprofiles := software_subprofiles(units, snapshot)):
                             profile['subprofiles'] = subprofiles
+                        if uid == 'OM.G09' and SOFTWARE_OVERVIEW in handle.lookup.addresses:
+                            profile['overview'] = {'tool': 'read_section', 'arguments': {
+                                'publication': publication, 'section': SOFTWARE_OVERVIEW,
+                                'detail_level': 'compact', 'expected_snapshot': snapshot}}
                         profiles.append(profile)
             result = {'publication': publication, 'detail_level': 'compact', 'sections': cards, 'profiles': profiles,
                       'facets': {'count_scope': 'publication',

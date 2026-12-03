@@ -255,6 +255,52 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 self.assertTrue(read['data']['complete'])
                 self.assertEqual(choice['label'], read['data']['unit']['title'])
 
+    async def test_software_decisions_have_one_source_and_open_identical_pinned_readings(self):
+        from tests.test_information_hosting import ReaderHTML
+        from urllib.parse import urlsplit, parse_qs
+
+        schema = json.loads((ROOT / 'schemas/application-contract.schema.json').read_text())
+        args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}
+        async with self.session() as (client, _), httpx.AsyncClient(
+                transport=httpx.ASGITransport(app=self.app), base_url=self.origin) as web:
+            catalogue = self.data(await client.call_tool('get_table_of_contents', args))
+            profile = next(p for p in catalogue['data']['profiles'] if p['id'] == 'software-operations')
+            req = profile['overview']
+            overview = self.data(await client.call_tool(req['tool'], req['arguments']))
+            self.assertEqual([], validate(overview, schema['$defs']['response'], schema))
+            entries = overview['data']['decision_entries']
+            self.assertLess(len(overview['data']['text']), 3000)
+            self.assertEqual({
+                'OM.G13:commitment', 'OM.G14:product-investment', 'OM.G14:product-operations',
+                'OM.G09:portfolio-dependencies', 'OM.G09:identify-the-result', 'OM.G09:buffers',
+                'OM.P19', 'OM.P05', 'OM.P12'}, {e['request']['arguments']['section'] for e in entries})
+            partial = self.data(await client.call_tool(req['tool'], {**req['arguments'], 'limit': 50}))
+            self.assertNotIn('decision_entries', partial['data'])
+            home = ReaderHTML()
+            home.feed((await web.get('/')).text)
+            url = next(link for link in home.links if urlsplit(link).path == '/software-operations')
+            self.assertEqual([self.snapshot], parse_qs(urlsplit(url).query)['snapshot'])
+            portal = ReaderHTML()
+            page = await web.get(url)
+            self.assertEqual(200, page.status_code)
+            portal.feed(page.text)
+            self.assertIn('Shared AOM methods', page.text)
+            for choice in entries:
+                target = choice['request']
+                self.assertIn(choice['label'], overview['data']['text'])
+                self.assertIn(choice['result'], overview['data']['text'])
+                link = portal.href_for(choice['label'])
+                self.assertEqual([self.snapshot], parse_qs(urlsplit(link).query)['snapshot'])
+                self.assertEqual(self.snapshot, target['arguments']['expected_snapshot'])
+                read = self.data(await client.call_tool(target['tool'], target['arguments']))['data']
+                self.assertTrue(read['complete'])
+                self.assertEqual(choice['kind'], read['kind'])
+                rendered = ReaderHTML()
+                rendered.feed((await web.get(link)).text)
+                self.assertEqual(read['text'], ''.join(rendered.canonical))
+            self.assertEqual(409, (await web.get('/software-operations?snapshot=' + '0' * 64)).status_code)
+            self.assertEqual(400, (await web.get('/software-operations?task=example')).status_code)
+
     async def test_subset_offers_only_the_software_subprofile_it_can_read(self):
         selection = json.loads((self.source / 'selections/public.json').read_text())
         product = next(unit for unit in selection['units'] if unit['metadata']['id'] == 'OM.G14')
@@ -277,6 +323,9 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             page = await web.get('/')
             self.assertIn('/unit/OM.G13?', page.text)
             self.assertNotIn('/unit/OM.G14?', page.text)
+            section = await web.get('/software-operations')
+            self.assertIn('/unit/OM.G13:commitment?', section.text)
+            self.assertNotIn('/unit/OM.G14', section.text)
 
     async def test_work_item_decisions_are_reachable_from_the_software_profile(self):
         async with self.session() as (client, _):
@@ -428,6 +477,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             home = await web.get('/')
             self.assertEqual(200, home.status_code)
             self.assertNotIn('/unit/OM.G09', home.text)
+            self.assertEqual(404, (await web.get('/software-operations')).status_code)
 
     async def test_saved_citation_survives_removal_from_the_active_catalogue(self):
         selection = json.loads((self.source / 'selections/public.json').read_bytes())
