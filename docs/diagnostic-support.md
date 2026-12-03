@@ -1,6 +1,6 @@
 # Diagnostic selection through the server
 
-## Test the conversation in 0.29.0
+## Test the conversation in 0.28.0
 
 Use a fresh assistant with only the MCP URL. Preserve the first reply, later replies and the sequence of reads on one snapshot. Reading a guide shows what the assistant received. Judge the recommendations against the facts in each turn. These are constructed cases.
 

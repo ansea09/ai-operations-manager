@@ -35,14 +35,14 @@
       "id": "AOM.Library",
       "language": "en",
       "title": "AI Operations Manager",
-      "version": "0.29.0"
+      "version": "0.28.0"
     }
   ],
   "scope": "authored_public_library_v1",
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.29.0-software-decision-reviews"
+      "revision": "aom-0.28.0-software-decision-cases"
     }
   ],
   "unavailable_entries": [],
