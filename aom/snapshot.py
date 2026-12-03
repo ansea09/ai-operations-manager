@@ -319,14 +319,16 @@ def verify_manifest(snapshot_dir: Path) -> dict:
     return _as_unavailable(_verify_manifest, snapshot_dir)
 
 
-def _read_unit(folder, unit):
+def _read_unit(folder, unit, sections=None):
     raw = _relative_file(Path(folder), unit["content_path"]).read_bytes()
     if sha256_bytes(raw) != unit["text_sha256"]:
         _fail("Canonical text integrity failed.", "unavailable")
     body = raw.decode("utf-8")
     if not body.strip() or "\x00" in body:
         _fail("Canonical text is invalid.", "unavailable")
-    parse_sections(body, unit["id"])
+    parsed = parse_sections(body, unit["id"])
+    if sections is not None:
+        sections[unit["id"]] = parsed
     return body
 
 
@@ -363,7 +365,7 @@ def verify_index(snapshot_dir: Path, manifest: dict) -> None:
     return _as_unavailable(_verify_index, snapshot_dir, manifest)
 
 
-def _verify_snapshot(snapshot_dir, check_index):
+def _verify_snapshot(snapshot_dir, check_index, sections):
     folder = Path(snapshot_dir)
     manifest = _verify_manifest(folder)
     expected_files = {"manifest.json", "index.sqlite"} | {u["content_path"] for u in manifest["units"]}
@@ -379,7 +381,7 @@ def _verify_snapshot(snapshot_dir, check_index):
             _fail("Snapshot contains an unexpected directory.", "unavailable")
     if actual_files - expected_files or expected_files - actual_files - ({"index.sqlite"} if not check_index else set()):
         _fail("Snapshot package contains missing or unexpected files.", "unavailable")
-    bodies = {u["id"]: _read_unit(folder, u) for u in manifest["units"]}
+    bodies = {u["id"]: _read_unit(folder, u, sections) for u in manifest["units"]}
     units = {unit['id']: unit for unit in manifest['units']}
     unavailable = {entry['id'] for entry in manifest['content_identity'].get('unavailable_entries', [])}
     if manifest['content_identity']['index_rules_version'] == INDEX_RULES:
@@ -390,6 +392,6 @@ def _verify_snapshot(snapshot_dir, check_index):
     return manifest
 
 
-def verify_snapshot(snapshot_dir: Path, check_index: bool = True) -> dict:
+def verify_snapshot(snapshot_dir: Path, check_index: bool = True, *, sections=None) -> dict:
     """Verify a whole immutable candidate without performing source admission."""
-    return _as_unavailable(_verify_snapshot, snapshot_dir, check_index)
+    return _as_unavailable(_verify_snapshot, snapshot_dir, check_index, sections)

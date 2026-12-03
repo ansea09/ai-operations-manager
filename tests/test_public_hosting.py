@@ -157,17 +157,17 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                             'Forwarded': 'host=evil.example;proto=http', 'X-Forwarded-Host': 'evil.example',
                             'X-Forwarded-Proto': 'http'})
                         self.assertEqual(200, connection.status_code)
-                        self.assertIn('<pre>' + origin + '/mcp</pre>', connection.text)
+                        self.assertIn('id="server-address" readonly value="' + origin + '/mcp"', connection.text)
                         codex_section = connection.text.split('<h2 id="codex">', 1)[1].split('<h2', 1)[0]
                         prompt = codex_section.split('<pre>', 1)[1].split('</pre>', 1)[0]
-                        self.assertIn('Connect to AI Operations Manager at ' + origin + '/', prompt)
+                        self.assertIn('Connect to AI Operations Manager at ' + origin + '/mcp ', prompt)
                         self.assertIn('discover the MCP endpoint', prompt)
                         self.assertIn('get_corpus_status with no arguments', prompt)
                         self.assertIn(primary + '/healthz', prompt)
                         self.assertIn(alias + '/healthz', prompt)
                         claude_section = connection.text.split('<h2 id="claude">', 1)[1].split('<h2', 1)[0]
                         claude_prompt = claude_section.split('<pre>', 1)[1].split('</pre>', 1)[0]
-                        self.assertIn('Use the AI Operations Manager connector for ' + origin + '/', claude_prompt)
+                        self.assertIn('Use the AI Operations Manager connector for ' + origin + '/mcp.', claude_prompt)
                         self.assertIn('No sign-in', claude_prompt)
                         self.assertIn('get_corpus_status with no arguments', claude_prompt)
                         self.assertIn(primary + '/healthz', claude_prompt)
@@ -577,7 +577,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             for origin in settings.origins:
                 async with self.web(app, origin, {'Origin': origin}) as http:
                     connection = await http.get('/connect')
-                    self.assertIn('<pre>' + origin + '/mcp</pre>', connection.text)
+                    self.assertIn('id="server-address" readonly value="' + origin + '/mcp"', connection.text)
                     self.assertEqual(200, (await http.get('/healthz')).status_code)
                     async with streamable_http_client(origin+'/mcp', http_client=http) as (read, write, _):
                         async with ClientSession(read, write) as client:

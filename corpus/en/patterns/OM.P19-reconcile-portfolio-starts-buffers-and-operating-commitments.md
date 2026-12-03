@@ -2,7 +2,7 @@
 id: OM.P19
 kind: pattern
 title: Reconcile Portfolio Starts, Buffers and Operating Commitments
-version: 0.1.10
+version: 0.1.11
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -70,6 +70,16 @@ Return a short supported reconfiguration, bounded continuation, justified refusa
 
 <a id="OM.P19:enter-only-for-the-unresolved-cross-case-question"></a>
 ## Enter only for the unresolved cross-case question
+
+**Can we start another project with the people already committed?** Which promised work needs the same people in the same window? If both jobs fit and service and reserves stay covered, show the windows and stop.
+
+**When to continue**
+
+Starting now could displace work or protection another recipient relies on. When that changes the decision, use the procedure below.
+
+**What the recipient gets**
+
+Options for the portfolio owner showing what can start now or later, what each option displaces and who can agree to the change.
 
 Use [OM.P05](OM.P05-protect-shared-capacity-and-control-release.md) when one current resource arrangement settles the question, P06 for one forecast/promise reconciliation, and P09 for a comparison their adequate results already support. Reuse a mature integrated account if it preserves the material conditions. Neither the word portfolio nor the number of projects requires a new master plan.
 

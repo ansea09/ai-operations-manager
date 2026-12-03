@@ -35,6 +35,15 @@ def question_routes():
     return _dictionary()[0]["routes"]
 
 
+def discovery_sources():
+    dictionary = _dictionary()[0]
+    sources = {}
+    for row in dictionary["routes"] + dictionary["working_questions"]:
+        uid, _, subsection = row["section"].partition(":")
+        sources[uid] = bool(subsection) or sources.get(uid, False)
+    return sources
+
+
 def profile_route(topic):
     if not topic:
         return None
@@ -141,7 +150,10 @@ def work_question_routes(query, available_sections, snapshot, *, units, kind=Non
             if unit and unit["publication"] == "AOM.Library" and (choices or matches_filters(unit)):
                 route["decision_guide"] = {"label": guide["label"],
                                            "request": _read_section(guide["section"], snapshot)}
-        if choices or "decision_guide" in route:
+        source = units.get(section.partition(":")[0])
+        standalone = (card.get("standalone") and source and source["publication"] == "AOM.Library"
+                      and matches_filters(source))
+        if choices or "decision_guide" in route or standalone:
             routes.append(route)
             if len(routes) >= _MAX_ENTRY_GROUPS:
                 break

@@ -8,7 +8,8 @@ import unittest
 from aom.build import build
 from aom.discovery import DICTIONARY_PATH, recovery_needed
 from aom.library import Library
-from aom.navigation import select_text
+from aom.search import SectionLookup
+from aom.navigation import parse_sections, select_text
 from aom.snapshot import AUTHORED_SELECTION_VERSION
 from aom.store import activate
 from scripts.check_engineering_contracts import validate, schema_support
@@ -31,6 +32,72 @@ class SearchDiscoveryTests(unittest.TestCase):
             "query": query, "expected_snapshot": self.snapshot, **arguments}})
         self.assertEqual("ok", response["status"], response)
         return response["data"]
+
+    def test_section_lookup_keeps_distinct_passages_and_direct_aliases(self):
+        text = ('<a id="A:one"></a>\n<a id="A:alias"></a>\n## The choice\nFirst\n'
+                '<a id="A:two"></a>\n## The choice\nSecond\n')
+        lookup = SectionLookup({'A': parse_sections(text, 'A')})
+        self.assertEqual(['A:one', 'A:two'], [s['id'] for s in lookup.matches('THE  choice')['A']])
+        self.assertEqual('A:alias', lookup.matches('A:alias')['A'][0]['id'])
+        self.assertFalse(lookup.matches('A:absent'))
+
+    def test_repeated_heading_preserves_parent_context_counts_filters_and_paging(self):
+        query = 'Procedure'
+        data = self.search(query, limit=3, kind='pattern')
+        total = data['total_matches']
+        rows = data['results'][:]
+        while data['next_cursor']:
+            data = self.search(query, limit=3, kind='pattern', cursor=data['next_cursor'])
+            self.assertEqual(total, data['total_matches'])
+            rows.extend(data['results'])
+        self.assertEqual(total, len({row['id'] for row in rows}))
+        self.assertEqual(total, len(rows))
+        exact = [r for r in rows if 'request' in r.get('matching_section', {})]
+        self.assertGreater(len(exact), 1)
+        self.assertEqual(exact, rows[:len(exact)])
+        for row in exact:
+            self.assertEqual(row['id'], row['matching_section']['parent_unit'])
+        for filters in ({'kind': 'pattern'}, {'topic': 'manufacturing-operations'}):
+            self.assertEqual(0, self.search('OM.G09:buffers', **filters)['total_matches'])
+        self.assertEqual(0, self.search('OM.G09:incident')['total_matches'])
+
+    def test_three_decisions_and_existing_routes(self):
+        probes = [
+            ('Which dependency blocks development and which blocks delivery?', 'OM.G09:portfolio-dependencies'),
+            ('Can we build before the partner goes live?', 'OM.G09:portfolio-dependencies'),
+            ('Should we start another project when the same specialists are already committed?',
+             'OM.P19:enter-only-for-the-unresolved-cross-case-question'),
+            ('Can we take on a new initiative while our engineers are booked?',
+             'OM.P19:enter-only-for-the-unresolved-cross-case-question'),
+            ('How much capacity should we reserve for incidents?', 'OM.G09:buffers'),
+            ('How many hours do we set aside for outages?', 'OM.G09:buffers'),
+            ('Can we promise the client a delivery date?', 'OM.G04:delivery-promise'),
+            ('Should I chase an approval?', 'OM.G04:approval-wait'),
+        ]
+        counts = []
+        for question, target in probes:
+            with self.subTest(question=question):
+                data = self.search(question)
+                counts.append(data['total_matches'])
+                card = data['question_routes'][0]
+                self.assertEqual(target, card['section'])
+                read = self.library.call(card['request'])
+                self.assertIn(card['check'], read['data']['text'])
+                for choice in card['choices']:
+                    self.assertIn(choice['work_product'], read['data']['text'])
+        self.assertIn(0, counts[:6])
+        self.assertTrue(any(counts[:6]))
+        for query in ('incident reserve', 'Can we build before the partner goes live?'):
+            card, = self.search(query, topic='software-operations')['question_routes']
+            self.assertTrue(card['section'].startswith('OM.G09:'))
+            self.assertEqual([], card['choices'])
+        reserve = self.search('incident reserve')['question_routes'][0]
+        self.assertIn('leave the amount open', reserve['check'])
+        plan = self.search('Can the team fit another item into this sprint?')
+        self.assertEqual('OM.G05:plan-work', plan['results'][0]['matching_section']['id'])
+        for query in ('dependency injection before build', 'reserve disk space for incident logs',
+                      'start a project template for the same team'):
+            self.assertNotIn('question_routes', self.search(query))
 
     def test_filter_recovery_preserves_query_snapshot_and_display_choice(self):
         data = self.search("QA", kind="pattern", topic="software-operations", detail_level="full", limit=3)
@@ -299,7 +366,8 @@ class SearchDiscoveryTests(unittest.TestCase):
     def test_manual_directory_is_unranked_and_opens_current_sections(self):
         expected = {"delivery-promise", "unaccounted-work", "request-purpose", "approval-wait",
                     "diagnostic-assess-waiting", "problem-late-orders", "problem-expedite-displacement",
-                    "problem-repeat-contact", "frame-the-problem"}
+                    "problem-repeat-contact", "frame-the-problem", "portfolio-dependencies",
+                    "buffers", "enter-only-for-the-unresolved-cross-case-question"}
         for query in ("glacier-marker", "What does the library contain?", "context " * 35):
             with self.subTest(query=query):
                 response = self.library.call({"tool": "search", "arguments": {"query": query}})

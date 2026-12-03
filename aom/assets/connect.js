@@ -21,4 +21,4 @@ function enableCopy(buttonId, targetId, statusId, label) {
 }
 
 enableCopy('copy-address', 'server-address', 'copy-status', 'Server address');
-enableCopy('copy-question', 'question-text', 'question-copy-status', 'Question');
+enableCopy('copy-question', 'question-text', 'question-copy-status', 'Prompt');

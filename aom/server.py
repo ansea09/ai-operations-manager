@@ -10,7 +10,8 @@ from pathlib import Path
 from urllib.parse import quote, urlencode
 
 from . import __version__, release_policy
-from .web import ASSETS, BOOK, CATALOG, MARK_IMAGE, about_library, edition_page, home_introduction, icon, layout, search_box
+from .web import (ASSETS, BOOK, CATALOG, MARK_IMAGE, SCENARIOS, about_library, connect_url, edition_page,
+                  first_question, home_introduction, icon, layout, search_box)
 from .archives import archived_source
 from .common import AOMError
 from .constraints import valid_identifier
@@ -25,7 +26,7 @@ DESCRIPTIONS = {
                           'to receive OM.G05 at that snapshot; finish any startup.next_request. Omit the argument for status only.'),
     'list_publications': 'List publications available for discovery in this edition.',
     'get_table_of_contents': 'Discover compact cards, publication-wide subject and type counts and separate domain profiles. A profile may list subprofiles with pinned reading requests. Publication contents may offer data.situation_entries for a reader to choose an observation or proposed change and open its pinned section. Supply unit for full metadata. route="OM.G04" returns diagnostic questions; a returned route ID gives conditions and optional reading requests. routes batches 1–8 unique anchored route IDs with individual outcomes, bounded to 128 KiB; split an oversized request. unit, route and routes are mutually exclusive. Keep expected_snapshot. Omitted details are not absent sources or relations; route conditions are not case findings.',
-    'search': 'Use query (not q) for English literal AND search. data.total_matches counts hits for these words and filters. Use method_fit.when and method_fit.work_product to check the case and recipient’s need. Follow a continuation only if its condition holds. Inspect first-page data.question_routes for distinguishing checks, conditional methods and work products, even beside literal hits. When offered, data.situation_entries or error.situation_entries lets the reader choose how to start from their situation. Follow the chosen read_section request. data.browse_questions or error.browse_questions offers a manual directory when available. Limits are 512 characters and 32 terms for execution, 4096 for intake. Execution-limit errors include error.details and error.recovery. Inspect data.filter_context for a legacy domain profile filter and recovery after no matches. Suggestions never rewrite or run the query. Compact is the default; use detail_level="full" for metadata. Read selected complete methods before use.',
+    'search': 'Use query (not q) for an ID, section heading or English literal AND search. Open matching_section.request for an exact hit. Compare parent titles and other_matching_sections for repeated headings. data.total_matches counts materials. Try the working question in plain English. Even beside hits, inspect data.question_routes for the decision, check and conditional choices. Check method_fit.when and method_fit.work_product. Read the complete method before use. In data or error, situation_entries and browse_questions offer optional pinned reads. Limits are 512 characters and 32 terms for execution, 4096 for intake. See error.details and error.recovery on rejection, data.recovery after no matches and data.filter_context for profile filters. Suggestions never run the query. Use detail_level="full" for metadata.',
     'read_pattern': 'Read a pattern by pattern_id at expected_snapshot. For a known case, model, guide or tradeoff, follow the read_section call in error.next_request. Use detail_level="compact" for canonical text with compact metadata and a metadata_request; default full preserves detailed metadata. Omit limit and offset for the full body; otherwise assemble portions using next_offset. Use read_materials for several selected complete units.',
     'read_section': 'Read publication and section at expected_snapshot; optional through selects an inclusive range within one unit. Use detail_level="compact" for canonical text with compact metadata; default full preserves detailed metadata. Omit limit and offset for all selected text; otherwise assemble portions using next_offset. A complete section is not a complete unit. Use read_materials for selected complete units.',
     'read_materials': 'Read 1–16 unique full unit IDs in one publication at expected_snapshot. detail_level defaults to compact; full adds detailed metadata without changing canonical text. max_bytes bounds application JSON (4096–131072; default 32768). Inspect each item status, assemble text portions, and follow the exact next_request until complete. Keep snapshot, units, level and budget unchanged with cursor. Read only needed units; complete delivery is not proof of reading or application.',
@@ -112,7 +113,11 @@ def make_mcp(library, *, public=False, contact_guidance=''):
     for source_branch in schema['$defs']['request']['oneOf']:
         branch = _inline_schema(source_branch, schema)
         name = branch['properties']['tool']['const']
-        definitions.append(types.Tool(name=name, description=DESCRIPTIONS[name] + '\n\n' + ENTRY_FALLBACK,
+        description = DESCRIPTIONS[name]
+        if name in ('read_section', 'read_pattern', 'read_materials'):
+            description += (' When citing a passage, copy citation.url exactly. If absent, give the section ID'
+                            ' and edition in plain text. Do not construct a web link from source_path.')
+        definitions.append(types.Tool(name=name, description=description + '\n\n' + ENTRY_FALLBACK,
             inputSchema=branch['properties']['arguments'],
             annotations=types.ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)))
 
@@ -202,7 +207,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
             yield
 
     async def page(title, content, snapshot='unavailable', status=200, *, search_form=None,
-                   section='', catalogue='/catalogue', version='', corpus_status=None):
+                   section='', catalogue='/catalogue', version='', corpus_status=None, scenario=None):
         edition_data = None
         visible_snapshot = None if official and snapshot == 'unavailable' else snapshot
         if official and snapshot != 'unavailable':
@@ -217,7 +222,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
                 visible_snapshot = corpus_status['snapshot']
         body = layout(title, content, visible_snapshot, public=public is not None, section=section,
                       catalogue=catalogue, search=search_form, version=version, official=official, edition_data=edition_data,
-                      contact_label=feedback.contact_label if feedback.enabled else '')
+                      contact_label=feedback.contact_label if feedback.enabled else '', scenario=scenario)
         policy = ("default-src 'none'; style-src 'self'; img-src 'self'; "
                   "font-src https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
         if section == 'connect':
@@ -310,12 +315,19 @@ def create_app(store, *, public=None, ready_snapshot=None):
                         '</dd></dl>' + anchor(unit_url(target, publication, snapshot), 'Read ' + target) + '</details>')
         return content
 
-    def card_html(card, snapshot, *, level=2, snippet=None, method_fit=None):
+    def card_html(card, snapshot, *, level=2, snippet=None, method_fit=None, exact_sections=()):
         uid = card['id']
-        heading = anchor(unit_url(uid, card['publication'], snapshot), card['title'])
+        parent = unit_url(uid, card['publication'], snapshot)
+        heading = anchor(parent, card['title'])
+        if exact_sections:
+            heading = '<br>'.join(anchor(unit_url(s['id'], card['publication'], snapshot),
+                                         s['title'] + (' (' + s['id'] + ')' if len(exact_sections) > 1 else ''))
+                                  for s in exact_sections)
         content = ('<article class="material-card" data-unit="' + escape(uid, quote=True) +
                    '"><div class="id">' + escape(uid) + ' · ' + escape(topic_name(card['kind'])) +
                    '</div><h' + str(level) + '>' + heading + '</h' + str(level) + '>')
+        if exact_sections:
+            content += '<p>' + anchor(parent, 'Read the complete material · ' + card['title']) + '</p>'
         if method_fit:
             content += method_fit_html(method_fit, card['publication'], snapshot)
         description = snippet if snippet is not None else card.get('intended_use')
@@ -791,6 +803,14 @@ def create_app(store, *, public=None, ready_snapshot=None):
         content += material_references(request, card, args, snapshot, navigation_available)
         if selected:
             content += '<p class="hint">' + escape(data['reading_context']['notice']) + '</p>'
+        scenario = None
+        if (navigation_available and args['publication'] == 'AOM.Library' and card['id'] == 'OM.G05'
+                and 'through' not in args):
+            key = args['section'].partition(':')[2]
+            if key in SCENARIOS:
+                scenario = key
+                content += ('<p class="actions"><a class="button" href="' + connect_url(key) + '">' +
+                            escape(SCENARIOS[key].action) + '</a></p>')
         rendered, links = view.render(data['text'], page_heading=title)
         content += rendered
         if selected:
@@ -812,7 +832,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
         content += '<details><summary>View source — exact canonical Markdown</summary><pre id="canonical-text">' + escape(data['text']) + '</pre></details>'
         content += routes + relationships(card, snapshot, cards) + sources(card, snapshot, sections)
         content += '<p class="meta">Content SHA-256: <code>' + escape(data['content_sha256']) + '</code></p></article></div>'
-        return await page(title, content, snapshot, catalogue=catalogue_url,
+        return await page(title, content, snapshot, catalogue=catalogue_url, scenario=scenario,
                     search_form=filter_form(catalogue['data'].get('facets', {}), snapshot) if navigation_available else '')
 
     async def search(request: Request):
@@ -870,12 +890,19 @@ def create_app(store, *, public=None, ready_snapshot=None):
             content += questions
         content += situation_navigation(data, snapshot)
         content += search_question_directory(data, snapshot)
-        content += search_recovery(data, snapshot)
+        exact_first = bool(data.get('results')) and 'request' in data['results'][0].get('matching_section', {})
+        if not exact_first:
+            content += search_recovery(data, snapshot)
         for row in data.get('results', []):
-            content += card_html(row['unit'], snapshot, snippet=row['snippet'], method_fit=row.get('method_fit'))
             matching = row.get('matching_section')
-            if matching:
+            exact = ([matching, *row.get('other_matching_sections', [])]
+                     if matching and 'request' in matching else [])
+            content += card_html(row['unit'], snapshot, snippet=row['snippet'],
+                                 method_fit=row.get('method_fit'), exact_sections=exact)
+            if matching and not exact:
                 content += '<p>' + anchor(unit_url(matching.get('section', matching.get('id', '')), row['citation']['publication'], snapshot), 'Read the matching section') + '</p>'
+        if exact_first:
+            content += search_recovery(data, snapshot)
         if not rejected and not data['results']:
             content += ('<p>No materials matched these literal words and filters. This does not establish '
                         'that a useful method is absent. Choose a shorter English query, clear filters '
@@ -894,23 +921,27 @@ def create_app(store, *, public=None, ready_snapshot=None):
                     catalogue=contents_url(publication, snapshot), section='catalogue')
 
     async def connect(request):
+        selected = request.query_params.getlist('scenario')
+        if selected and (len(selected) != 1 or selected[0] not in SCENARIOS):
+            return await page('Choose a task', '<h1>Choose a task</h1><p>This link does not select a single '
+                              'available task. <a href="/connect">Open the connection guide</a>.</p>', status=400)
         result = await invoke('get_corpus_status', {})
         if result['status'] != 'ok': return await error(result)
         origin = site_origin(request)
         health_origins = managed_origins if origin in managed_origins else (origin,)
         health_urls = ' and '.join(host + '/healthz' for host in health_origins)
         codex_prompt = (
-            f'Connect to AI Operations Manager at {origin}/. If this chat already has a connector for this site, '
-            'use it. Otherwise, discover the MCP endpoint from the site and connect using Streamable HTTP '
-            'without credentials.\n\n'
+            f'Connect to AI Operations Manager at {origin}/mcp using Streamable HTTP without credentials. '
+            'Use the existing connector if there is one. If the client needs a site address to '
+            f'discover the MCP endpoint, use {origin}/.\n\n'
             'Call get_corpus_status with no arguments. Show the status, snapshot and unit counts from the tool response.\n\n'
             'If discovery, connection or the tool call times out, use this same environment to send '
             f'an HTTP GET to {health_urls}. For each URL, report the HTTP status or exact network error '
             'and the time with time zone. If the environment blocks a request, report the restriction.'
         )
         claude_prompt = (
-            f'Use the AI Operations Manager connector for {origin}/. If it is unavailable in this chat, '
-            'show me how to add or enable it using this site address and No sign-in.\n\n'
+            f'Use the AI Operations Manager connector for {origin}/mcp. If it is unavailable in this chat, '
+            'show me how to add or enable it using this server address and No sign-in.\n\n'
             'Once connected, call get_corpus_status with no arguments. Show the status, snapshot, '
             'and available and required unit counts from the tool response.\n\n'
             'If I report a timeout during setup or the tool call times out, include the exact error. '
@@ -929,7 +960,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
               <li>Sign in to Claude and open <a href="https://claude.ai/plugins">Plugins</a>.
               Choose <strong>Add</strong>, then <strong>Add custom connector</strong>.</li>
               <li>Enter <strong>AI Operations Manager</strong> as the name. Paste
-              <code>{escape(origin)}/</code> into <strong>MCP server URL</strong>.
+              <code>{escape(origin)}/mcp</code> into <strong>MCP server URL</strong>.
               Select <strong>Continue</strong>.</li>
               <li>Under <strong>Authentication</strong>, select <strong>No sign-in</strong>.
               Claude may already have selected it and marked it <strong>Detected</strong>.
@@ -958,37 +989,34 @@ def create_app(store, *, public=None, ready_snapshot=None):
                       if 'OM.G05' in available else '')
         example_link = (anchor(unit_url('OM.C02', 'AOM.Library', snapshot), 'See the worked example')
                         if 'OM.C02' in available else '')
+        guide = await section_index(available & {'OM.G05'}, 'AOM.Library', snapshot)
+        choices = [key for key in SCENARIOS if 'OM.G05:' + key in guide.get('OM.G05', {})]
+        if selected and selected[0] not in choices:
+            return await page('Task unavailable', '<h1>This task is unavailable in the current edition</h1>'
+                              '<p><a href="/connect">Open the connection guide</a>.</p>', snapshot, status=404)
+        scenario = selected[0] if selected else next(iter(choices), None)
         return await page('Connect to AI Operations Manager',
             '<section class="connect"><nav class="breadcrumb" aria-label="Connection location"><a href="/">Library</a> / Connect MCP</nav>'
             '<div class="kicker">Model Context Protocol</div><h1>Connect your MCP client</h1>'
             '<p class="lead">Use these same methods in your assistant. Add the server address to your client and choose Streamable HTTP.</p>'
             '<div class="server-card">' + MARK_IMAGE + '<div><h2>AI Operations Manager</h2><small>Read-only</small></div></div>'
             '<label for="server-address">Server address</label><div class="copy-row"><input id="server-address" readonly value="' +
-            escape(origin + '/', quote=True) + '"><button class="button secondary" id="copy-address" type="button" hidden>Copy address</button></div>'
+            escape(origin + '/mcp', quote=True) + '"><button class="button secondary" id="copy-address" type="button" hidden>Copy address</button></div>'
             '<div id="copy-status" class="copy-status" role="status"></div>'
             '<p>Authentication: none. The eight tools only read this English methods library. '
             'Your client sends tool arguments, including search terms, to this service. '
             'Do not send client records, personal data or secrets.</p>'
-            '<details><summary>Explicit MCP endpoint</summary><pre>' + escape(origin) + '/mcp</pre></details>'
             '<nav class="aux-links" aria-label="Client instructions">' + guide_link +
             '<a href="#codex">Connect from Codex</a>' + ('<a href="#claude">Connect from claude.ai</a>' if public else '') +
-            '<a href="#first-question">Try a working question</a></nav>'
+            '<a href="#first-question">Try a working question</a></nav>' +
+            first_question(scenario, choices, example_link) +
             '<h2 id="codex">Connect from Codex</h2>'
             '<p>Paste this prompt into the Codex chat where you want to use the library.</p>'
             '<pre>' + escape(codex_prompt) + '</pre>' + claude_guide +
-            '<h2 id="first-question">Try a working question</h2>'
-            '<p>Once connected, paste this question into your assistant. No skill installation is required.</p>'
-            '<pre id="question-text" tabindex="-1">Use AI Operations Manager. Our report shows the average completion time '
-            'for closed requests. A customer wants to know when their open request will be ready. '
-            'What can I tell them now, and what should I check first?</pre>'
-            '<div class="actions"><button class="button secondary" id="copy-question" type="button" hidden>Copy question</button>' +
-            example_link + '</div><div id="question-copy-status" class="copy-status" role="status"></div>'
+            '<h2>After connecting</h2><p><a href="#first-question">Return to your prompt</a>.</p>'
             '<p>Test the connection by asking your client to call <code>get_corpus_status</code> '
             'and <code>list_publications</code>, then read a complete method. '
             'Use each method with the evidence and applicability conditions stated in its text.</p>'
-            '<p>No skill installation is required. You can start by telling your assistant about one incident. '
-            'For example, “Use AI Operations Manager. Yesterday a customer told us their order was late. '
-            'That was the first our shift lead heard of it.”</p>'
             '<p>For first use call <code>get_corpus_status</code> with <code>include_guide: true</code>. '
             'Read <code>OM.G05</code> in <code>data.startup</code> and follow any <code>next_request</code> '
             'until the guide is complete. It uses the same snapshot as status. If a local subset lacks it, report that limit. '
@@ -1020,7 +1048,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
             'If both are already available in this chat, your assistant can use them together. '
             'For a single source check, you can also open the cited method directly.</p>'
             '<p>The server uses no model API key. Your client model and this hosting service have separate costs.</p></section>',
-            snapshot, section='connect', corpus_status=result)
+            snapshot, section='connect', corpus_status=result, scenario=scenario if selected else None)
 
     # The operator notice is a trusted HTML fragment in the reviewed source package.
     # Load it once, independently of the active corpus or its serving disposition.
