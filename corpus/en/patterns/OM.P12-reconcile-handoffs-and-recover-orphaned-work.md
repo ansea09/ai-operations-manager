@@ -2,9 +2,9 @@
 id: OM.P12
 kind: pattern
 title: Reconcile Handoffs and Recover Orphaned Work
-version: 0.4.3
+version: 0.4.4
 language: en
-updated: 2026-12-02
+updated: 2026-12-03
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -112,7 +112,7 @@ Return the affected case and version, expected continuation, transfer rule, evid
 
 For a confirmed unclaimed continuation, name the evidence and scope that establish the gap. If authority or the receiving arrangement is disputed, retain that dispute. An explicit decline is a useful event but does not by itself settle who must now discharge an outstanding obligation.
 
-Use [OM.P11](OM.P11-discover-and-account-for-invisible-work.md) when recovery reveals missing coordination or enabling work. Use [OM.P05](OM.P05-protect-shared-capacity-and-control-release.md) for capacity and [OM.P06](OM.P06-reconcile-scope-forecast-and-promise.md) for a changed promise. Use [OM.P04](OM.P04-prepare-and-admit-work-proportionately.md) for proportionate preparation and admission when that question remains open. OM.P08 (final acceptance) remains planned. A consumer description or a link does not establish that its check was completed.
+Use [OM.P11](OM.P11-discover-and-account-for-invisible-work.md) when recovery reveals missing coordination or enabling work. Use [OM.P05](OM.P05-protect-shared-capacity-and-control-release.md) for capacity and [OM.P06](OM.P06-reconcile-scope-forecast-and-promise.md) for a changed promise. Use [OM.P04](OM.P04-prepare-and-admit-work-proportionately.md) for proportionate preparation and admission when that question remains open. Once responsibility is clear, stop if that settles the handoff. Open [OM.P08](OM.P08-verify-acceptance-and-closure.md) if the recipient still needs a decision on acceptance or closure.
 
 <a id="OM.P12:software-search-entry-points"></a>
 ## Software search entry points

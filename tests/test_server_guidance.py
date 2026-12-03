@@ -70,7 +70,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('0.26.0', init.serverInfo.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
-            self.assertEqual({'available_units': 47, 'required_units': 53}, status['completeness'])
+            self.assertEqual({'available_units': 53, 'required_units': 53}, status['completeness'])
             self.assertNotIn('validation', status)
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
             self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
@@ -80,7 +80,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
             contents = self.data(await client.call_tool('get_table_of_contents', {
                 'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}))['data']['sections']
-            self.assertEqual(47, len(contents))
+            self.assertEqual(53, len(contents))
             for unit in contents:
                 result = self.data(await client.call_tool('read_section', {
                     'publication': 'AOM.Library', 'section': unit['id'],
@@ -91,6 +91,33 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 self.assertNotRegex(header.lower(), r"(?m)^(?:editorial_status|distribution):.*\b(?:draft|preview)\b")
                 # A draft PRD can be a work product within a published method.
                 self.assertNotRegex(body.lower(), r"(?im)^(?:#{1,6}\s+)?(?:publication status|editorial status|status)\s*:\s*(?:draft|preview)\b")
+
+    async def test_search_and_read_result_patterns_and_causal_models_without_skills(self):
+        queries = {
+            'What counts as done?': 'OM.P01',
+            'Can we accept this result and close the work?': 'OM.P08',
+            'rework': 'OM.M01',
+            'missing scope': 'OM.M04',
+            'manual fallback': 'OM.M07',
+            'automation review': 'OM.M08',
+        }
+        async with self.session() as (client, _):
+            for query, uid in queries.items():
+                with self.subTest(query=query):
+                    page = self.data(await client.call_tool('search', {
+                        'query': query, 'expected_snapshot': self.snapshot}))
+                    hit = page['data']['results'][0]
+                    self.assertEqual(uid, hit['id'])
+                    args = {'expected_snapshot': page['snapshot']}
+                    if hit['kind'] == 'pattern':
+                        result = await client.call_tool('read_pattern', {**args, 'pattern_id': uid})
+                    else:
+                        result = await client.call_tool('read_section', {
+                            **args, 'publication': hit['citation']['publication'], 'section': uid})
+                    item = self.data(result)['data']
+                    self.assertEqual(uid, item['id'])
+                    self.assertTrue(item['complete'])
+                    self.assertIn('**Constructed example.**', item['text'])
 
     async def test_proposed_change_asks_the_user_about_improvement_before_method_selection(self):
         async with self.session() as (client, initialized):
@@ -537,7 +564,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
         paths = {u['metadata']['id']: self.source / u['path'] for u in selection['units']}
         async with self.session() as (client, _):
             for uid, kind, options in (
-                    ('OM.C02', 'case', {}), ('OM.M05', 'model', {}),
+                    ('OM.C02', 'case', {}), ('OM.M01', 'model', {}), ('OM.M05', 'model', {}),
                     ('OM.G09', 'guide', {'detail_level': 'compact', 'offset': 17, 'limit': 40}),
                     ('OM.T01', 'tradeoff', {'detail_level': 'full'})):
                 with self.subTest(uid=uid):
@@ -571,7 +598,6 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_read_pattern_only_offers_recovery_for_an_available_unit_at_this_snapshot(self):
         async with self.session() as (client, _):
             for uid, snapshot, code in (('OM.UNKNOWN', self.snapshot, 'not_found'),
-                                        ('OM.M01', self.snapshot, 'unavailable'),
                                         ('OM.C02', '0' * 64, 'snapshot_mismatch'),
                                         ('OM.P12', self.snapshot, None)):
                 with self.subTest(uid=uid):

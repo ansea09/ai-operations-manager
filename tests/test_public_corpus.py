@@ -20,7 +20,7 @@ from scripts.check_engineering_contracts import validate, schema_support
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTION = ROOT / "selections/public.json"
-REVISION = "aom-0.26.0-search-decisions"
+REVISION = "aom-0.26.0-result-and-acceptance"
 SPEC = importlib.util.spec_from_file_location("prepare_public_selection_for_tests", ROOT / "scripts/prepare_public_selection.py")
 PREPARE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PREPARE)
@@ -146,7 +146,8 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                     self.assertEqual(self.snapshot, source['expected_snapshot'])
                     self.assertEqual('ok', self.read(source['section'])['status'])
                     references.add(source['reference'])
-        self.assertEqual(50, len(references))
+        self.assertIn("source:AOM-PUBLIC-CORPUS", references)
+        self.assertEqual(51, len(references))
         # The other source IDs retain direct public URLs in admitted metadata.
         # Their authored IDs also remain individually addressable in the catalogue.
         authored = {ref for raw in self.original.values()
@@ -228,8 +229,8 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                                  ids(topic=topic, kind='pattern'))
 
     def test_all_published_bodies_read_in_full_without_rewriting_frontmatter_or_status(self):
-        self.assertEqual(47, len(self.selection["units"]))
-        self.assertEqual(47, len(self.manifest["units"]))
+        self.assertEqual(53, len(self.selection["units"]))
+        self.assertEqual(53, len(self.manifest["units"]))
         self.assertEqual("authored_public_library_v1", self.manifest["content_identity"]["scope"])
         for unit in self.selection["units"]:
             meta = unit["metadata"]
@@ -263,13 +264,14 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                 body = " ".join(original.decode("utf-8").casefold().split())
                 self.assertEqual([], [label for label in labels if label in body])
 
-    def test_planned_body_is_unavailable_while_unknown_id_is_not_found(self):
-        absent = {u["id"]: u for u in self.selection["unavailable_entries"]}
-        self.assertEqual(6, len(absent))
-        self.assertEqual("planned", absent["OM.P08"]["status"])
-        self.assertEqual("pattern", absent["OM.P08"]["kind"])
-        self.assertNotIn("OM.P08", self.original)
-        self.assertEqual("unavailable", self.read("OM.P08")["error"]["code"])
+    def test_result_patterns_and_causal_models_are_readable_from_the_question_guide(self):
+        self.assertEqual([], self.selection["unavailable_entries"])
+        for uid in ("OM.M01", "OM.M04", "OM.M07", "OM.M08", "OM.P01", "OM.P08"):
+            with self.subTest(uid=uid):
+                self.assertIn(f"[{uid}](", self.original["OM.G04"].decode())
+                item = self.read(uid)["data"]
+                self.assertEqual("model" if uid.startswith("OM.M") else "pattern", item["kind"])
+                self.assertTrue(item["complete"])
         self.assertEqual("not_found", self.read("OM.UNKNOWN")["error"]["code"])
 
     def test_handoff_query_retrieves_p12_and_related_complete_bodies(self):
@@ -324,12 +326,12 @@ class PublicSelectionPreparationTests(unittest.TestCase):
         self.assertEqual(["OM.P11", "OM.P12", "OM.P15"], [u["metadata"]["id"] for u in selection["units"]])
         absent = {u["id"]: u for u in selection["unavailable_entries"]}
         self.assertEqual("unavailable", absent["OM.P13"]["status"])
-        self.assertEqual("planned", absent["OM.P08"]["status"])
+        self.assertEqual("unavailable", absent["OM.P08"]["status"])
         self.assertEqual("guide", absent["OM.G04"]["kind"])
 
     def test_missing_selection_duplicate_ids_and_missing_body_are_rejected(self):
         for kwargs in ({}, {"all_units": True, "ids": ["OM.P12"]},
-                       {"ids": ["OM.P12", "OM.P12"]}, {"ids": ["OM.P08"]}):
+                       {"ids": ["OM.P12", "OM.P12"]}, {"ids": ["OM.P98"]}):
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                 PREPARE.prepare_selection(ROOT, REVISION, **kwargs)
 

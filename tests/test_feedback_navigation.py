@@ -88,7 +88,7 @@ class ContactTests(unittest.IsolatedAsyncioTestCase):
             app = create_app(store, public=PublicHosting(ORIGIN, burst=1000, rate_per_second=1000))
             async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=ORIGIN) as web:
                 for section, kind in (('OM.C02', 'case'), ('OM.C02:answer-the-hour-5-question', 'case'),
-                                      ('OM.M05', 'model'), ('OM.G09', 'guide'), ('OM.P12', 'method'),
+                                      ('OM.M05', 'model'), ('OM.G09', 'guide'), ('OM.P12', 'method'), ('OM.P08', 'method'),
                                       ('OM.T01', 'trade-off')):
                     with self.subTest(section=section):
                         uid = section.split(':')[0]
@@ -105,7 +105,7 @@ class ContactTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn('mailto:' + MAILBOX, links)
                 self.assertTrue(all('OM.C02' not in url for url in links if url.startswith(('https://github.com/', 'mailto:'))))
                 self.assertNotIn('private-case-marker', context.text)
-                for query in ('material=OM.Z999', 'material=OM.P08', 'material=OM.C02%3Aanswer-the-hour-5-question',
+                for query in ('material=OM.Z999', 'material=OM.P98', 'material=OM.C02%3Aanswer-the-hour-5-question',
                               'material=OM.C02&material=OM.M05', 'material=private-case-marker'):
                     with self.subTest(query=query):
                         generic = await web.get('/feedback?' + query)
