@@ -108,12 +108,16 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                 self.assertEqual(guide, result["parent_unit"])
 
     def test_every_authored_subsection_resolves_to_exact_canonical_positions(self):
-        count = 0
         for uid, raw in self.original.items():
             text = raw.decode('utf-8')
             parts = self.call('get_table_of_contents', publication='AOM.Library', unit=uid,
                               expected_snapshot=self.snapshot)['data']['sections']
-            self.assertTrue(parts, uid)
+            # Check the published index against the authored anchors in source
+            # order. A count alone misses a dropped and a duplicated section.
+            anchors = re.findall(r'^<a id="([^"]+)"></a>$', text, re.MULTILINE)
+            self.assertTrue(anchors, uid)
+            self.assertEqual(len(anchors), len(set(anchors)), uid)
+            self.assertEqual(anchors, [part['id'] for part in parts], uid)
             for part in parts:
                 data = self.read(part['id'])['data']; span = data['source_range']
                 self.assertEqual(text[span['start_character']:span['end_character']], data['text'])
@@ -122,8 +126,6 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                 self.assertEqual(uid, data['parent_unit'])
                 self.assertEqual(uid, data['reading_context']['full_unit']['section'])
                 self.assertEqual(text.count('\n', 0, span['start_character']) + 1, span['line_start'])
-                count += 1
-        self.assertEqual(551, count)
 
     def test_every_source_identifier_resolves_to_the_single_bibliography(self):
         cards = self.call('get_table_of_contents', publication='AOM.Library', expected_snapshot=self.snapshot)['data']['sections']

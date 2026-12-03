@@ -1047,10 +1047,10 @@
       "license": "MIT"
     },
     {
-      "bytes": 23737,
+      "bytes": 24036,
       "license": "MIT",
       "path": "tests/test_public_corpus.py",
-      "sha256": "fd72a1196866ab9a675eb412e4352fd78a5b5b8b47691b475948f746f0d7aa01"
+      "sha256": "b0e7e8dab348f96065af81136b5e3bcb9b244ca632d1bd57eb418958efd1f072"
     },
     {
       "bytes": 54892,
@@ -1149,5 +1149,5 @@
       "sha256": "6b686dd992e77c3ca0dc0c2c7da469b1f4381173f2f36253f5086f59dabf22ec"
     }
   ],
-  "content_id": "c470faa3ac29fe0f868b3986f0405b4776e7cc4a37de51381a3ee29252213058"
+  "content_id": "f2293c34e94c8cd252ee7eab0e6e1d756cbbcd035e3530afbb83368bbbe5a798"
 }
