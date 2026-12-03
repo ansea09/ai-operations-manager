@@ -102,6 +102,58 @@
         "OM.P04": "fc8509753ba3cdff917913da25fbf5deb438ac78194db4b1254d25ca1122ed4f"
       }
     },
+    "74cf7f5cdb005eac7c7a42723ee8e1ddec3efa4771f429adfe749f341caa36f2": {
+      "commit": "e2a8b26118a6dd112e19ee9f1cb1dd5075f6bab9",
+      "units": {
+        "OM.C01": "71003b532878cc4fb8cf9be74d2f492d29498b70e9be1ce11114190d7e44b20c",
+        "OM.C02": "cfe75964b2eadc794242f9f9357e4f54e97115eb6985621834617add7587f77d",
+        "OM.C03": "1bc72cf118d36cad65cbe192c81d778d3cc20f3396b265b42a3ae3d27bd730bd",
+        "OM.G01": "5b3243943e1484c6707ff63cec3655cde407e55455cdc710e6a1f8afbc859b34",
+        "OM.G02": "b729961495a9f9bedbcda57fe94edb83bb91bc91d586e65bb21008617952b1d3",
+        "OM.G03": "4aba2b39af3dec4b932b876561acff7a0e66fc5f9fc0e7cc7155ec1772428969",
+        "OM.G04": "8d19bcc8607e7a087fcc806b4db0ffdf48c4e3d397be4f6b7a01d310492da6b3",
+        "OM.G05": "ed2683ed583251a4f6293a135bdc790830a2ae4e186d5f0354719baa0ec78bef",
+        "OM.G06": "64ab2cd4df9c1875f3455a6937598dc8b174a8906cfd083375e956783ae40f5b",
+        "OM.G07": "a6848bdeb8332fca4d765f7c7b891a02f51c500adaa06c8dbaf493dcaf62c799",
+        "OM.G08": "d94c0ac7a8125e55974ab0eadee19c2aa15bd1a446b5e1cbc5a762c4a5ddb58f",
+        "OM.G09": "81722bbd61c41a5064d7b3c0040975843c06ea74708d160df5f44c655b4eebd9",
+        "OM.G10": "7c439c2fc33f76d8aa6d569aa13a0254180c579dbcc5c4124d50d106c7ebb83b",
+        "OM.G11": "af6d8ffbd5dce791c3ade3e7f3714fa59edb2f0f1f078053249a5fbc9ed421df",
+        "OM.G12": "ecb18c9795c44579b9684d28115b4153b32af981ddfa3dd74f28281fcc39ac90",
+        "OM.G13": "db6b6fe388ddb35bcacfde700c468dcdc3a28c97c7bc246c62bb261fcc59165b",
+        "OM.G14": "8a9384a823136d89b8ab03cbf8859ef76231a8012c4a338d3e4f9501e544eb1e",
+        "OM.G15": "cb7245607f4767839f451ec2915bcef38ab1df765bff737d749f3ed2df28f972",
+        "OM.G16": "ed6782a79fbc29a3ce659198802d21b9ee35c920c7c33b19f62b2f416682ea8d",
+        "OM.M02": "3429ea0487614813524edd5d6effd250f64319f4a3538f33bc4bc13d62d0de7e",
+        "OM.M03": "c4ac2176a8f9b2a1ec4853f7e87f6a98ef724bdef984faed00f5ed3b4b3f47ba",
+        "OM.M05": "a44ad67caa7f01eba002d5b80f5bb72b76b551eaef54ce1425ae6f71f6c8d1bf",
+        "OM.M06": "d36c39ef63cb7294f001385b90e61be3263aa2ed1c808c6ddb7974876a3086f3",
+        "OM.M09": "ad769713d661078624375b48791262286e96fc05b54668978a6418eedfe82065",
+        "OM.M10": "fcddceae304c9cc9eef955690557493da39e8d7b38028e6b88371c8ca9a58188",
+        "OM.M11": "d214ee806638dc43f6e431802b1f1afade384398ae055b5d98540db682aa04d2",
+        "OM.M12": "656d3802df2c478316e65f7263166b7d961aeee27ec6afafb31734f85c40a6df",
+        "OM.M13": "1eb694ad4a19c25294c847c73b1c292c225e6ba50e202e32925021a3950c8df3",
+        "OM.P02": "6f13929678a4e727cf89977caa6dfb8f346b43f660886f111aa1439569715f77",
+        "OM.P03": "461fbe9ca4412893be1646ae389694b434ee74136afaab91966966282970f042",
+        "OM.P04": "142330795ca536a44e5ed276a300a7ec6947b502cd2b438ec88a018a6562d50f",
+        "OM.P05": "ffc69da4f2189fd095ab3f0818870101625ae232c1d29a194eccdf2297ca56de",
+        "OM.P06": "bbb0602bb40a8197d14daff5387ab2c37548b269d68821c2a57b4674555ab835",
+        "OM.P07": "813dfacf6e1c2656375872b822a103087b295eb603bfbb6161849c75e7eb6321",
+        "OM.P09": "a9d43d08ee95ca61699d643891716f660c99b769347fa1e36b14a0f22a14efe3",
+        "OM.P10": "6436343c257e6853e265a5b652ee2d14c64d350b151f2e2b4c7ad004cc114474",
+        "OM.P11": "6b4a33c76ab10d9b07e20d5ed32c886aef19261e3b92f16369c048afae607f5c",
+        "OM.P12": "e0dd981bd454067facbb006ecdea5f735230d26aee398091ee997027acb8209b",
+        "OM.P13": "639545aca1af6c3b582e054bd43c50aa3675e4537317d4d834cf3994224fb0b4",
+        "OM.P14": "043f2da539472ee37988c6f1315cc9c426ed049250eb49517632529720698e2c",
+        "OM.P15": "fb17097d89f400e88bc0dd65508f82d5b71ac5a6dbf57dedf86a87ea881c9d4f",
+        "OM.P16": "89ab6963a938305d0b0053b559f33ce4d571b1581f23554d1d194cae23e14efc",
+        "OM.P17": "0aeea6a226e8339fb844bea2f23ea25efb009d3950068eba6db13dbcdc47b566",
+        "OM.P18": "f0b80ded4f4f77a3838da115f4327df5e865c71cb348085bf4aa60b069991936",
+        "OM.P19": "f2fc77940e3e275ee6da0adc77933fa8aa14c825be63ef551c3ba66a735430c2",
+        "OM.T01": "64e045e7a989b191fc1280aade2710826314fc7a32959e5d6d995566d84091c8",
+        "OM.T02": "30fd7c64b281746f2109a12e1a8d0fe086b87ca9133e103a9bd9ebeadeeca7aa"
+      }
+    },
     "89a66330412494e0afcc33ff73bd16c7de31d19db00ce38b22dfcf28f26cc15e": {
       "commit": "8ad573e08674b3d561635ea438cfd76b08b49f88",
       "units": {
@@ -305,6 +357,66 @@
   },
   "format": "aom-public-citation-archive-v1",
   "sources": {
+    "043f2da539472ee37988c6f1315cc9c426ed049250eb49517632529720698e2c": {
+      "kind": "pattern",
+      "path": "corpus/en/patterns/OM.P14-select-a-method-and-prepare-the-next-step.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.P14:attribution": [
+          202,
+          205
+        ],
+        "OM.P14:choose-an-inquiry-by-the-result-it-can-supply": [
+          128,
+          142
+        ],
+        "OM.P14:constructed-example-selecting-the-next-check": [
+          107,
+          127
+        ],
+        "OM.P14:fit-the-next-result-to-a-usable-window": [
+          162,
+          170
+        ],
+        "OM.P14:grounds": [
+          191,
+          201
+        ],
+        "OM.P14:inputs": [
+          67,
+          77
+        ],
+        "OM.P14:mechanism": [
+          60,
+          66
+        ],
+        "OM.P14:prepare-stopping-deferral-or-delegation-as-real-continuations": [
+          143,
+          161
+        ],
+        "OM.P14:procedure": [
+          78,
+          89
+        ],
+        "OM.P14:result": [
+          90,
+          106
+        ],
+        "OM.P14:trade-offs-stopping-and-recheck": [
+          184,
+          190
+        ],
+        "OM.P14:use": [
+          51,
+          59
+        ],
+        "OM.P14:variant-slice-work-for-earlier-usable-feedback": [
+          171,
+          183
+        ]
+      },
+      "sha256": "25405d6b89255958f02104f01676e4ba17132025c33135149f416e350083cc74"
+    },
     "078f64e8226bd8ade6ae4a7c2d0adaa5a615f73f068103e325155609c7819e15": {
       "kind": "guide",
       "path": "corpus/en/overview/software-operations.md",
@@ -384,6 +496,62 @@
         ]
       },
       "sha256": "b74623bd98a9acbd69aea2583e06376485614a4c4badf28dcedff208b6818ae9"
+    },
+    "0aeea6a226e8339fb844bea2f23ea25efb009d3950068eba6db13dbcdc47b566": {
+      "kind": "pattern",
+      "path": "corpus/en/patterns/OM.P17-establish-and-verify-practice-adoption.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.P17:attribution": [
+          154,
+          157
+        ],
+        "OM.P17:change-support-according-to-the-delegated-scope": [
+          129,
+          137
+        ],
+        "OM.P17:constructed-example-familiar-use-succeeds-an-unfamiliar-branch-fails": [
+          105,
+          117
+        ],
+        "OM.P17:distinctions-that-change-the-conclusion": [
+          55,
+          68
+        ],
+        "OM.P17:grounds": [
+          145,
+          153
+        ],
+        "OM.P17:inputs": [
+          76,
+          85
+        ],
+        "OM.P17:mechanism": [
+          69,
+          75
+        ],
+        "OM.P17:procedure": [
+          86,
+          97
+        ],
+        "OM.P17:result": [
+          98,
+          104
+        ],
+        "OM.P17:trade-offs-and-recheck": [
+          138,
+          144
+        ],
+        "OM.P17:use": [
+          48,
+          54
+        ],
+        "OM.P17:verify-the-action-behind-an-embedded-control": [
+          118,
+          128
+        ]
+      },
+      "sha256": "5a2782785174563d81b2087c4d47780567fc00b8fb8fe323d6b8161ce13f014d"
     },
     "0e60c4fd0e505f356dc35f842c9a2dfcbe064cc05770f46f20fa8af92eaeda82": {
       "kind": "guide",
@@ -537,6 +705,50 @@
       },
       "sha256": "bd8a4b0dc6c0b17a468c981362332c57ebb289eb311b676e31ea37c813a3cc5e"
     },
+    "1bc72cf118d36cad65cbe192c81d778d3cc20f3396b265b42a3ae3d27bd730bd": {
+      "kind": "case",
+      "path": "corpus/en/cases/OM.C03-portfolio-starts-and-operating-load.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.C03:a-changed-acceptance-or-support-condition-reopens-the-result": [
+          125,
+          131
+        ],
+        "OM.C03:alternative-a-prepare-a-supported-handoff": [
+          82,
+          108
+        ],
+        "OM.C03:alternative-b-independent-qualified-provision-is-already-available": [
+          109,
+          117
+        ],
+        "OM.C03:alternatives-that-do-not-yet-settle-the-choice": [
+          118,
+          124
+        ],
+        "OM.C03:attribution": [
+          157,
+          160
+        ],
+        "OM.C03:customer-cohorts-and-cash": [
+          141,
+          156
+        ],
+        "OM.C03:first-correction-the-new-launch-changes-the-next-week-s-demand": [
+          69,
+          81
+        ],
+        "OM.C03:receiving-product-and-follow-through": [
+          132,
+          140
+        ],
+        "OM.C03:the-account-received-by-the-manager": [
+          49,
+          68
+        ]
+      },
+      "sha256": "b939f17e317075e24c8dec883991c8ebe3c7e18cef3c8b0997c1f993b1b77352"
+    },
     "1c069c3c98dac53849eeedad8de3bd7ca2fa9c6559ac883c505a3260631d3558": {
       "kind": "guide",
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md",
@@ -636,6 +848,46 @@
         ]
       },
       "sha256": "b5f4e61363c82ec404451dd47d392e413d4192a34df2b795ab9bd330fa13c9df"
+    },
+    "1eb694ad4a19c25294c847c73b1c292c225e6ba50e202e32925021a3950c8df3": {
+      "kind": "model",
+      "path": "corpus/en/models/OM.M13-targets-distort-work-and-reporting.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.M13:attribution": [
+          133,
+          136
+        ],
+        "OM.M13:constructed-case-and-changed-condition": [
+          91,
+          103
+        ],
+        "OM.M13:grounds": [
+          126,
+          132
+        ],
+        "OM.M13:mechanism-and-evidence-needed": [
+          53,
+          74
+        ],
+        "OM.M13:question": [
+          44,
+          52
+        ],
+        "OM.M13:test-the-mechanism-and-choose-a-response": [
+          75,
+          90
+        ],
+        "OM.M13:usable-return-burden-and-short-path": [
+          117,
+          125
+        ],
+        "OM.M13:variant-consequential-deadlines-and-delayed-bad-news": [
+          104,
+          116
+        ]
+      },
+      "sha256": "411a4bc0c060441099a0640c28cb90f38858ab36a643a5aabe897e4ec34a366d"
     },
     "1fac828ed9b77d5d8c7474482c7a403e1e6ac5be9cfc115b7b7ab6c0a96845bf": {
       "kind": "pattern",
@@ -821,6 +1073,22 @@
       },
       "sha256": "75c79bace7f56f303ad5d56fcebce735fb03919a54b98fa38c8077f49b35e936"
     },
+    "30fd7c64b281746f2109a12e1a8d0fe086b87ca9133e103a9bd9ebeadeeca7aa": {
+      "kind": "tradeoff",
+      "path": "corpus/en/tradeoffs/local-autonomy-or-shared-oversight.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.T02:attribution": [
+          68,
+          71
+        ],
+        "OM.T02:establish-what-is-delegated": [
+          49,
+          67
+        ]
+      },
+      "sha256": "56e5e7e93b54f49f18ec95a6e02484ec34038adf0f3dfcffd78601e978492d09"
+    },
     "31aeb967685fd13e0a425128bc3312786625bff9333a4a9df2f15e61cff9dca2": {
       "kind": "guide",
       "path": "corpus/en/overview/using-ai-operations-manager.md",
@@ -944,6 +1212,50 @@
         ]
       },
       "sha256": "fbe67e733894d4fe17f1473a13a3187e249a7c84592ce06bc6bca6e348ac8ee5"
+    },
+    "461fbe9ca4412893be1646ae389694b434ee74136afaab91966966282970f042": {
+      "kind": "pattern",
+      "path": "corpus/en/patterns/OM.P03-discriminate-the-operating-constraint.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.P03:attribution": [
+          134,
+          137
+        ],
+        "OM.P03:constructed-example-a-queue-with-two-explanations": [
+          100,
+          108
+        ],
+        "OM.P03:constructed-short-path-sufficient-bound-and-feasible-sequence": [
+          109,
+          119
+        ],
+        "OM.P03:cost-authority-stopping-and-reopening": [
+          120,
+          126
+        ],
+        "OM.P03:discriminating-record-and-return": [
+          87,
+          99
+        ],
+        "OM.P03:grounds": [
+          127,
+          133
+        ],
+        "OM.P03:inputs": [
+          64,
+          74
+        ],
+        "OM.P03:procedure": [
+          75,
+          86
+        ],
+        "OM.P03:use": [
+          55,
+          63
+        ]
+      },
+      "sha256": "8c8e5b2465a91c07c65821ff8a0c5e00cb6f50ab441101d7398d73e60c4e86c6"
     },
     "4aba2b39af3dec4b932b876561acff7a0e66fc5f9fc0e7cc7155ec1772428969": {
       "kind": "guide",
@@ -1224,6 +1536,30 @@
         ]
       },
       "sha256": "d71af95a228028ccd6f1a2c51ac3e506fad3eff41665500dabc08175fe438cbc"
+    },
+    "5b3243943e1484c6707ff63cec3655cde407e55455cdc710e6a1f8afbc859b34": {
+      "kind": "guide",
+      "path": "corpus/en/overview/from-team-work-to-recipient-use.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.G01:attribution": [
+          83,
+          86
+        ],
+        "OM.G01:constructed-example-and-useful-continuation": [
+          60,
+          68
+        ],
+        "OM.G01:grounds": [
+          78,
+          82
+        ],
+        "OM.G01:separate-the-supplied-object-its-description-and-the-work-episode": [
+          69,
+          77
+        ]
+      },
+      "sha256": "b70750c28568c255a6227608b4a595e126357fce2b05a88821287b3b43bbea52"
     },
     "5b3aefd4a6124d6793583b8f165d2b6f5f83ce8ac592132233831a77f6146c8c": {
       "kind": "guide",
@@ -1541,6 +1877,102 @@
       },
       "sha256": "0ccde70da96f9f079e66c72b7827a451ed0e43227e00d5ce9cbdabfcc07d1ff9"
     },
+    "639545aca1af6c3b582e054bd43c50aa3675e4537317d4d834cf3994224fb0b4": {
+      "kind": "pattern",
+      "path": "corpus/en/patterns/OM.P13-ground-and-qualify-a-work-request.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.P13:attribution": [
+          152,
+          155
+        ],
+        "OM.P13:constructed-example-introduce-automated-tests": [
+          105,
+          113
+        ],
+        "OM.P13:ground-characteristics-in-a-receiving-scenario": [
+          114,
+          122
+        ],
+        "OM.P13:grounds": [
+          141,
+          151
+        ],
+        "OM.P13:inputs": [
+          53,
+          62
+        ],
+        "OM.P13:mechanism": [
+          46,
+          52
+        ],
+        "OM.P13:procedure": [
+          63,
+          77
+        ],
+        "OM.P13:reconsider-work-that-already-continues": [
+          123,
+          133
+        ],
+        "OM.P13:result": [
+          78,
+          93
+        ],
+        "OM.P13:software-search-entry-points": [
+          94,
+          104
+        ],
+        "OM.P13:trade-offs-stopping-and-recheck": [
+          134,
+          140
+        ],
+        "OM.P13:use": [
+          39,
+          45
+        ]
+      },
+      "sha256": "46fd696917474b57afb7f6e1035004fbb24dce1d3a72e4a3f2d400b138fb0505"
+    },
+    "6436343c257e6853e265a5b652ee2d14c64d350b151f2e2b4c7ad004cc114474": {
+      "kind": "pattern",
+      "path": "corpus/en/patterns/OM.P10-test-a-practice-change-and-decide-what-to-keep.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.P10:attribution": [
+          124,
+          127
+        ],
+        "OM.P10:constructed-example-a-readiness-change-and-shared-qa": [
+          92,
+          116
+        ],
+        "OM.P10:grounds": [
+          117,
+          123
+        ],
+        "OM.P10:inputs": [
+          62,
+          71
+        ],
+        "OM.P10:mechanism": [
+          55,
+          61
+        ],
+        "OM.P10:procedure": [
+          72,
+          84
+        ],
+        "OM.P10:result": [
+          85,
+          91
+        ],
+        "OM.P10:use": [
+          48,
+          54
+        ]
+      },
+      "sha256": "ca50c21bc60246c0982a5b242cdac4a9b2a5f7a31c61abf81e1ccb0e7cf5d940"
+    },
     "64ab2cd4df9c1875f3455a6937598dc8b174a8906cfd083375e956783ae40f5b": {
       "kind": "guide",
       "path": "corpus/en/overview/operations-management-purpose-and-architecture.md",
@@ -1581,6 +2013,62 @@
       },
       "sha256": "552643ec5361a14eef2cf9ab259b0505cd392bf8bb1afb02b5dbcac2be54c9ec"
     },
+    "64e045e7a989b191fc1280aade2710826314fc7a32959e5d6d995566d84091c8": {
+      "kind": "tradeoff",
+      "path": "corpus/en/tradeoffs/deliver-now-or-invest-in-future-capability.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.T01:attribution": [
+          112,
+          115
+        ],
+        "OM.T01:connect-released-hours-to-an-attainable-consequence": [
+          80,
+          92
+        ],
+        "OM.T01:protect-the-provision-used-for-preparation-and-later-service": [
+          93,
+          111
+        ]
+      },
+      "sha256": "6b5c88ddcb7f8ed41d9bfabec73284555d58e3f67484ad6c82c7e12817d2bd7f"
+    },
+    "656d3802df2c478316e65f7263166b7d961aeee27ec6afafb31734f85c40a6df": {
+      "kind": "model",
+      "path": "corpus/en/models/OM.M12-tampering-amplifies-process-variation.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.M12:attribution": [
+          117,
+          120
+        ],
+        "OM.M12:constructed-case-and-changed-condition": [
+          90,
+          100
+        ],
+        "OM.M12:discriminate-before-changing-the-process": [
+          74,
+          89
+        ],
+        "OM.M12:grounds": [
+          110,
+          116
+        ],
+        "OM.M12:mechanism": [
+          52,
+          73
+        ],
+        "OM.M12:options-usable-return-and-stopping-rule": [
+          101,
+          109
+        ],
+        "OM.M12:question": [
+          43,
+          51
+        ]
+      },
+      "sha256": "4507ac5075c8ee3d294204822f10a784a0d6b165494ca0681ef6f30b528c1dec"
+    },
     "678a446a0a325d230d23a6a2bc8aa18d9b941ed0a58d11ccccbf539f65e12b39": {
       "kind": "guide",
       "path": "corpus/en/overview/software-operations.md",
@@ -1620,6 +2108,58 @@
         ]
       },
       "sha256": "5af59e4a2ada810be5dca17de1c27d1c90b1ced846dc3feccca3703450edaa24"
+    },
+    "6b4a33c76ab10d9b07e20d5ed32c886aef19261e3b92f16369c048afae607f5c": {
+      "kind": "pattern",
+      "path": "corpus/en/patterns/OM.P11-discover-and-account-for-invisible-work.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.P11:attribution": [
+          149,
+          152
+        ],
+        "OM.P11:constructed-example-repairing-a-developer-tool": [
+          104,
+          114
+        ],
+        "OM.P11:grounds": [
+          140,
+          148
+        ],
+        "OM.P11:inputs": [
+          68,
+          77
+        ],
+        "OM.P11:mechanism": [
+          59,
+          67
+        ],
+        "OM.P11:procedure": [
+          78,
+          88
+        ],
+        "OM.P11:receiving-use-and-practice-support": [
+          115,
+          123
+        ],
+        "OM.P11:recover-the-origin-of-unplanned-demand": [
+          124,
+          132
+        ],
+        "OM.P11:result": [
+          89,
+          103
+        ],
+        "OM.P11:trade-offs-stopping-and-recheck": [
+          133,
+          139
+        ],
+        "OM.P11:use": [
+          50,
+          58
+        ]
+      },
+      "sha256": "f1b14e16224cde623b22810e8f75ceaec51beca61cba970c5462da9b133fa228"
     },
     "6f13929678a4e727cf89977caa6dfb8f346b43f660886f111aa1439569715f77": {
       "kind": "pattern",
@@ -1672,6 +2212,38 @@
         ]
       },
       "sha256": "d8cec4fb9473edbd6243d2a69529b403ecaffcc401973d1eb599673bf92c6fbd"
+    },
+    "71003b532878cc4fb8cf9be74d2f492d29498b70e9be1ce11114190d7e44b20c": {
+      "kind": "case",
+      "path": "corpus/en/cases/OM.C01-release-recovery-with-shared-qa.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.C01:a-changed-condition-changes-the-decision": [
+          83,
+          91
+        ],
+        "OM.C01:attribution": [
+          101,
+          104
+        ],
+        "OM.C01:construct-and-check-an-answer": [
+          68,
+          82
+        ],
+        "OM.C01:raw-account": [
+          43,
+          60
+        ],
+        "OM.C01:reconstruct-the-consequential-operations": [
+          61,
+          67
+        ],
+        "OM.C01:work-product-and-follow-through": [
+          92,
+          100
+        ]
+      },
+      "sha256": "34ea0ed816983004a627d176adce3e2b968886eddf2f191c07cd24a222e6842d"
     },
     "782b7cbab81552fd3f38f3637e71b435999b2f0aad5e96fd3f350553e32f4a27": {
       "kind": "guide",
@@ -1740,6 +2312,50 @@
         ]
       },
       "sha256": "ce3c16476acb1ff6fe21f5280a9410d2bd4f58030a09132483717e03d91ab99c"
+    },
+    "7c439c2fc33f76d8aa6d569aa13a0254180c579dbcc5c4124d50d106c7ebb83b": {
+      "kind": "guide",
+      "path": "corpus/en/overview/manufacturing-operations.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.G10:attribution": [
+          172,
+          175
+        ],
+        "OM.G10:batch": [
+          148,
+          162
+        ],
+        "OM.G10:buffers": [
+          112,
+          131
+        ],
+        "OM.G10:capacity": [
+          132,
+          147
+        ],
+        "OM.G10:demand": [
+          98,
+          111
+        ],
+        "OM.G10:kit": [
+          89,
+          97
+        ],
+        "OM.G10:promise": [
+          59,
+          75
+        ],
+        "OM.G10:release": [
+          76,
+          88
+        ],
+        "OM.G10:review": [
+          163,
+          171
+        ]
+      },
+      "sha256": "7271391b11b8d117763b8bc448626475238042d825238764998181712aa1c819"
     },
     "7da6e66b79e22f1a6ac9d1e2e72895d96f9871a476625d5c94cc41018f254710": {
       "kind": "guide",
@@ -1941,6 +2557,122 @@
       },
       "sha256": "a6ca793076dfc6b5e6d281e9768c395ec2891ec8ce60a6048a2dd1c08ce6ef03"
     },
+    "813dfacf6e1c2656375872b822a103087b295eb603bfbb6161849c75e7eb6321": {
+      "kind": "pattern",
+      "path": "corpus/en/patterns/OM.P07-admit-an-expedite-and-account-for-displacement.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.P07:attribution": [
+          142,
+          145
+        ],
+        "OM.P07:constructed-example-response-now-promise-decision-separately": [
+          96,
+          118
+        ],
+        "OM.P07:costs-stopping-and-reopening": [
+          126,
+          134
+        ],
+        "OM.P07:counterexample-apparent-urgency-and-conflicting-priorities": [
+          119,
+          125
+        ],
+        "OM.P07:grounds": [
+          135,
+          141
+        ],
+        "OM.P07:inputs": [
+          65,
+          75
+        ],
+        "OM.P07:procedure": [
+          76,
+          88
+        ],
+        "OM.P07:result": [
+          89,
+          95
+        ],
+        "OM.P07:use": [
+          56,
+          64
+        ]
+      },
+      "sha256": "f6be91393a7ffd504deff9699510da37b405a1a35cfa236fc785301db79ef239"
+    },
+    "81722bbd61c41a5064d7b3c0040975843c06ea74708d160df5f44c655b4eebd9": {
+      "kind": "guide",
+      "path": "corpus/en/overview/software-operations.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.G09:attribution": [
+          233,
+          238
+        ],
+        "OM.G09:buffers": [
+          139,
+          185
+        ],
+        "OM.G09:check-action-and-agreement": [
+          107,
+          122
+        ],
+        "OM.G09:check-counter-meaning": [
+          204,
+          225
+        ],
+        "OM.G09:choose-the-method": [
+          186,
+          203
+        ],
+        "OM.G09:choose-what-to-track": [
+          94,
+          106
+        ],
+        "OM.G09:commercial-basis": [
+          74,
+          86
+        ],
+        "OM.G09:critical-chain-software": [
+          179,
+          185
+        ],
+        "OM.G09:handoff-within-scope": [
+          128,
+          138
+        ],
+        "OM.G09:help-or-replan": [
+          170,
+          178
+        ],
+        "OM.G09:identify-the-result": [
+          87,
+          93
+        ],
+        "OM.G09:portfolio-capacity-and-value": [
+          123,
+          127
+        ],
+        "OM.G09:portfolio-dependencies": [
+          118,
+          122
+        ],
+        "OM.G09:software-subprofiles": [
+          65,
+          73
+        ],
+        "OM.G09:two-level-release": [
+          158,
+          169
+        ],
+        "OM.G09:use-the-evidence-and-stop": [
+          226,
+          232
+        ]
+      },
+      "sha256": "c7dfc837241a99a81f5197929c483f7b4e967f557d71ddbb27841b0fa14c3408"
+    },
     "8239df11d5fa5a6299e1a428fd6635ec4aa05bb1d0e9716f2e2e6908293d2993": {
       "kind": "guide",
       "path": "corpus/en/overview/manufacturing-operations.md",
@@ -2021,6 +2753,78 @@
       },
       "sha256": "e2ff344574c71ea8de0ad315fa97737692798a0471623def84cee0bc52d5f809"
     },
+    "89ab6963a938305d0b0053b559f33ce4d571b1581f23554d1d194cae23e14efc": {
+      "kind": "pattern",
+      "path": "corpus/en/patterns/OM.P16-trace-a-work-product-into-actual-use.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.P16:attribution": [
+          115,
+          118
+        ],
+        "OM.P16:constructed-example-a-procedure-changes-between-delivery-and-use": [
+          88,
+          100
+        ],
+        "OM.P16:grounds": [
+          108,
+          114
+        ],
+        "OM.P16:inputs": [
+          60,
+          69
+        ],
+        "OM.P16:mechanism": [
+          53,
+          59
+        ],
+        "OM.P16:procedure": [
+          70,
+          80
+        ],
+        "OM.P16:result": [
+          81,
+          87
+        ],
+        "OM.P16:trade-offs-and-recheck": [
+          101,
+          107
+        ],
+        "OM.P16:use": [
+          46,
+          52
+        ]
+      },
+      "sha256": "0f2333a63fcb5ef4653c2685bbdc60c016fe6aeebbcf6593affa218900b2021e"
+    },
+    "8a9384a823136d89b8ab03cbf8859ef76231a8012c4a338d3e4f9501e544eb1e": {
+      "kind": "guide",
+      "path": "corpus/en/overview/software-product-organizations.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.G14:academy-and-ai-tools": [
+          63,
+          73
+        ],
+        "OM.G14:attribution": [
+          74,
+          77
+        ],
+        "OM.G14:cohort-commitments": [
+          51,
+          57
+        ],
+        "OM.G14:product-investment": [
+          44,
+          50
+        ],
+        "OM.G14:product-operations": [
+          58,
+          62
+        ]
+      },
+      "sha256": "a34a0bc6702a724eaebb64c5c1f77de4e8a0b87f6964ea28d66c96ca2f3c877d"
+    },
     "8ca818523b4cbd08b08d35644a804ea28816c1625d86ef561f1f4028f18f0c76": {
       "kind": "guide",
       "path": "corpus/en/overview/using-ai-operations-manager.md",
@@ -2056,6 +2860,130 @@
         ]
       },
       "sha256": "16205b0bbd7ba1be44f103f4e16adc19969d511e217e8fdd4e867a536da4b8f4"
+    },
+    "8d19bcc8607e7a087fcc806b4db0ffdf48c4e3d397be4f6b7a01d310492da6b3": {
+      "kind": "guide",
+      "path": "corpus/en/overview/compose-patterns-through-receiving-results.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.G04:approval-wait": [
+          188,
+          203
+        ],
+        "OM.G04:attribution": [
+          403,
+          406
+        ],
+        "OM.G04:constructed-branching-example": [
+          375,
+          390
+        ],
+        "OM.G04:contrast-assess-waiting": [
+          320,
+          326
+        ],
+        "OM.G04:contrast-check-completion": [
+          311,
+          319
+        ],
+        "OM.G04:contrast-ground-request": [
+          290,
+          296
+        ],
+        "OM.G04:contrast-prepare-next-step": [
+          297,
+          303
+        ],
+        "OM.G04:contrast-reconcile-handoff": [
+          304,
+          310
+        ],
+        "OM.G04:delivery-promise": [
+          164,
+          171
+        ],
+        "OM.G04:diagnostic-assess-waiting": [
+          273,
+          289
+        ],
+        "OM.G04:diagnostic-check-completion": [
+          258,
+          272
+        ],
+        "OM.G04:diagnostic-ground-request": [
+          213,
+          227
+        ],
+        "OM.G04:diagnostic-prepare-next-step": [
+          228,
+          242
+        ],
+        "OM.G04:diagnostic-reconcile-handoff": [
+          243,
+          257
+        ],
+        "OM.G04:diagnostic-routes": [
+          204,
+          212
+        ],
+        "OM.G04:frame-the-problem": [
+          56,
+          83
+        ],
+        "OM.G04:give-each-operational-connection-a-receiving-meaning": [
+          345,
+          353
+        ],
+        "OM.G04:grounds": [
+          398,
+          402
+        ],
+        "OM.G04:operating-questions": [
+          93,
+          203
+        ],
+        "OM.G04:problem-expedite-displacement": [
+          139,
+          150
+        ],
+        "OM.G04:problem-late-orders": [
+          127,
+          138
+        ],
+        "OM.G04:problem-repeat-contact": [
+          151,
+          163
+        ],
+        "OM.G04:read-the-relation-in-its-declared-direction": [
+          354,
+          374
+        ],
+        "OM.G04:request-purpose": [
+          180,
+          187
+        ],
+        "OM.G04:review-a-composed-method-from-the-recipient-s-position": [
+          391,
+          397
+        ],
+        "OM.G04:software-search-entry-points": [
+          327,
+          344
+        ],
+        "OM.G04:start-observation": [
+          51,
+          83
+        ],
+        "OM.G04:start-proposed-change": [
+          84,
+          92
+        ],
+        "OM.G04:unaccounted-work": [
+          172,
+          179
+        ]
+      },
+      "sha256": "21db73cb1f4d04ff51c619dc232e1150da2dfba9d3165a5351795f01d4e75ac7"
     },
     "8d363b4ea6c0774eb7a475d2c6927f365f18e18dd3c1630bdaba8c135e0a6f37": {
       "kind": "guide",
@@ -2501,6 +3429,50 @@
       },
       "sha256": "f673c0433c213f3db1b0ba1a303436ebe76afe0de5f1e61fbe16e02354ff12fc"
     },
+    "a9d43d08ee95ca61699d643891716f660c99b769347fa1e36b14a0f22a14efe3": {
+      "kind": "pattern",
+      "path": "corpus/en/patterns/OM.P09-compare-service-and-fallback-options.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.P09:attribution": [
+          131,
+          134
+        ],
+        "OM.P09:constructed-example-an-additional-capacity-block-changes-the-comparison": [
+          101,
+          123
+        ],
+        "OM.P09:grounds": [
+          124,
+          130
+        ],
+        "OM.P09:information-before-commitment": [
+          85,
+          93
+        ],
+        "OM.P09:inputs": [
+          63,
+          72
+        ],
+        "OM.P09:mechanism": [
+          56,
+          62
+        ],
+        "OM.P09:procedure": [
+          73,
+          84
+        ],
+        "OM.P09:result": [
+          94,
+          100
+        ],
+        "OM.P09:use": [
+          49,
+          55
+        ]
+      },
+      "sha256": "d536e7200cad31975a3db43f378780ebe01aab523b5b77daba7905d4f17a767e"
+    },
     "ab1eeb893b70c14b7d95a1ba85cb7c8dd8a1eac1219596617807e2dc0ebbbc80": {
       "kind": "guide",
       "path": "corpus/en/overview/plant-warehouse-operations.md",
@@ -2540,6 +3512,130 @@
         ]
       },
       "sha256": "e3b3d4e566e11211fec864774ac634f841adce6ca75f94536872c12fc5f874b1"
+    },
+    "ad769713d661078624375b48791262286e96fc05b54668978a6418eedfe82065": {
+      "kind": "model",
+      "path": "corpus/en/models/OM.M09-method-to-use-drift.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.M09:attribution": [
+          106,
+          109
+        ],
+        "OM.M09:competing-explanations-and-a-discriminating-check": [
+          68,
+          82
+        ],
+        "OM.M09:constructed-case-and-changed-condition": [
+          83,
+          91
+        ],
+        "OM.M09:grounds": [
+          101,
+          105
+        ],
+        "OM.M09:mechanism": [
+          47,
+          67
+        ],
+        "OM.M09:options-costs-and-useful-return": [
+          92,
+          100
+        ],
+        "OM.M09:question": [
+          40,
+          46
+        ]
+      },
+      "sha256": "e51cfaba65a18567c0b0e3ced8b47e0f1273111d8d45393da660acfcc4884322"
+    },
+    "af6d8ffbd5dce791c3ade3e7f3714fa59edb2f0f1f078053249a5fbc9ed421df": {
+      "kind": "guide",
+      "path": "corpus/en/overview/marketplace-fulfillment.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.G11:attribution": [
+          253,
+          258
+        ],
+        "OM.G11:availability": [
+          110,
+          114
+        ],
+        "OM.G11:buffers": [
+          144,
+          163
+        ],
+        "OM.G11:competing-reservations": [
+          115,
+          121
+        ],
+        "OM.G11:customer-work": [
+          99,
+          109
+        ],
+        "OM.G11:demand-and-capacity": [
+          135,
+          143
+        ],
+        "OM.G11:dispatch-cutoff": [
+          164,
+          174
+        ],
+        "OM.G11:economics": [
+          235,
+          245
+        ],
+        "OM.G11:exceptions": [
+          207,
+          211
+        ],
+        "OM.G11:handover": [
+          182,
+          190
+        ],
+        "OM.G11:incentives": [
+          228,
+          234
+        ],
+        "OM.G11:network": [
+          81,
+          87
+        ],
+        "OM.G11:pickup-point": [
+          175,
+          181
+        ],
+        "OM.G11:policy-discrepancy": [
+          212,
+          220
+        ],
+        "OM.G11:replenishment": [
+          122,
+          134
+        ],
+        "OM.G11:returns": [
+          198,
+          206
+        ],
+        "OM.G11:service": [
+          221,
+          227
+        ],
+        "OM.G11:service-terms": [
+          88,
+          98
+        ],
+        "OM.G11:uncertain-outcome": [
+          191,
+          197
+        ],
+        "OM.G11:working-result": [
+          246,
+          252
+        ]
+      },
+      "sha256": "5b479bdb3b3f0f3dd061a7a11379755975c4ee080c338a88c534a7dd4981b907"
     },
     "b1ec0872297f1073d56b9e13dce94d095f2fe2311d70bf73bd47be45ec657cd2": {
       "kind": "guide",
@@ -2588,6 +3684,90 @@
         ]
       },
       "sha256": "977bccb8d0774b3f9b898cd67fd8fb7d53b9f564f2d7708d044b4918f86bd062"
+    },
+    "b729961495a9f9bedbcda57fe94edb83bb91bc91d586e65bb21008617952b1d3": {
+      "kind": "guide",
+      "path": "corpus/en/concepts/classify-work-for-a-decision.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.G02:attribution": [
+          128,
+          131
+        ],
+        "OM.G02:choose-work-item-boundaries": [
+          55,
+          63
+        ],
+        "OM.G02:constructed-examples": [
+          108,
+          118
+        ],
+        "OM.G02:decompose-work-for-the-next-decision": [
+          64,
+          72
+        ],
+        "OM.G02:distinguish-why-work-was-outside-the-plan": [
+          93,
+          107
+        ],
+        "OM.G02:forecast-and-count-after-decomposition": [
+          73,
+          79
+        ],
+        "OM.G02:return-and-check": [
+          119,
+          127
+        ],
+        "OM.G02:version-group-release-item-and-release-type": [
+          80,
+          92
+        ]
+      },
+      "sha256": "1a5c557286b201aee33054c944bf217e0c70ab040dd17f7da92408f007eca83f"
+    },
+    "bbb0602bb40a8197d14daff5387ab2c37548b269d68821c2a57b4674555ab835": {
+      "kind": "pattern",
+      "path": "corpus/en/patterns/OM.P06-reconcile-scope-forecast-and-promise.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.P06:attribution": [
+          175,
+          178
+        ],
+        "OM.P06:backtest-limitation-costs-and-reopening": [
+          159,
+          167
+        ],
+        "OM.P06:constructed-example-a-known-calendar-and-a-selected-sampler": [
+          128,
+          158
+        ],
+        "OM.P06:constructed-example-events-to-an-exact-resampling-calculation": [
+          92,
+          127
+        ],
+        "OM.P06:grounds": [
+          168,
+          174
+        ],
+        "OM.P06:inputs": [
+          61,
+          70
+        ],
+        "OM.P06:procedure": [
+          71,
+          84
+        ],
+        "OM.P06:result": [
+          85,
+          91
+        ],
+        "OM.P06:use": [
+          54,
+          60
+        ]
+      },
+      "sha256": "42ee8b2bc4840fc21fa01c1f84ccaeb04fa8b99a2db2724a53dc1296407892e0"
     },
     "bfa80bfbbfd71f6ab1834ee7f38b3286dc52424fe6c73b6089e8c250f6465801": {
       "kind": "guide",
@@ -2677,6 +3857,106 @@
       },
       "sha256": "a96bfac3b0dbea1d22f032dbc86f963ca660988c01a228ac55a7e1178e39a2b4"
     },
+    "c4ac2176a8f9b2a1ec4853f7e87f6a98ef724bdef984faed00f5ed3b4b3f47ba": {
+      "kind": "model",
+      "path": "corpus/en/models/OM.M03-shared-capacity-active-work-and-waiting.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.M03:action-burden-and-receiving-product": [
+          110,
+          118
+        ],
+        "OM.M03:attribution": [
+          128,
+          131
+        ],
+        "OM.M03:boundary-and-quantities": [
+          47,
+          62
+        ],
+        "OM.M03:constructed-case-waiting-and-future-demand": [
+          99,
+          109
+        ],
+        "OM.M03:discriminate-the-explanation": [
+          85,
+          98
+        ],
+        "OM.M03:future-workload-is-distinct-from-the-current-queue": [
+          74,
+          84
+        ],
+        "OM.M03:grounds": [
+          119,
+          127
+        ],
+        "OM.M03:mechanism": [
+          63,
+          73
+        ]
+      },
+      "sha256": "d34bc0b78f7ac5bee8431e0d5329ea463603a3b3b55307230ee0e66655d8ffb9"
+    },
+    "cb7245607f4767839f451ec2915bcef38ab1df765bff737d749f3ed2df28f972": {
+      "kind": "guide",
+      "path": "corpus/en/overview/scheduled-walk-in-service-operations.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.G15:attribution": [
+          250,
+          259
+        ],
+        "OM.G15:changes-and-offers": [
+          164,
+          180
+        ],
+        "OM.G15:choose-the-service": [
+          194,
+          206
+        ],
+        "OM.G15:completion-and-measures": [
+          218,
+          230
+        ],
+        "OM.G15:events-and-waits": [
+          111,
+          128
+        ],
+        "OM.G15:joint-window": [
+          140,
+          148
+        ],
+        "OM.G15:money-and-capacity": [
+          207,
+          217
+        ],
+        "OM.G15:parties-and-obligations": [
+          102,
+          110
+        ],
+        "OM.G15:protection-and-load": [
+          181,
+          193
+        ],
+        "OM.G15:readiness": [
+          129,
+          139
+        ],
+        "OM.G15:scope": [
+          91,
+          101
+        ],
+        "OM.G15:walk-in": [
+          149,
+          163
+        ],
+        "OM.G15:working-result": [
+          231,
+          249
+        ]
+      },
+      "sha256": "a0c51b2d5592b8505c8375ea6a9e046495fc56e43a11039e4a152aecd1fa5cf0"
+    },
     "cc44d5081f11b2fcde4348ef003ce660c37b993f7a62c683680444b9e67fd575": {
       "kind": "guide",
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md",
@@ -2764,6 +4044,54 @@
         ]
       },
       "sha256": "efca11bf4cc50626f11a1668aebc233d91f43ffdf98ab0992fc1ee76c271ee9f"
+    },
+    "d214ee806638dc43f6e431802b1f1afade384398ae055b5d98540db682aa04d2": {
+      "kind": "model",
+      "path": "corpus/en/models/OM.M11-scarce-expertise-and-deferred-capability-work.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.M11:attribution": [
+          144,
+          147
+        ],
+        "OM.M11:competing-explanations-and-a-discriminating-check": [
+          87,
+          102
+        ],
+        "OM.M11:constructed-case-and-changed-condition": [
+          103,
+          115
+        ],
+        "OM.M11:grounds": [
+          137,
+          143
+        ],
+        "OM.M11:how-post-launch-work-can-reinforce-dependence": [
+          76,
+          86
+        ],
+        "OM.M11:mechanism": [
+          57,
+          75
+        ],
+        "OM.M11:options-burden-and-future-evidence": [
+          116,
+          124
+        ],
+        "OM.M11:question": [
+          50,
+          56
+        ],
+        "OM.M11:reconsider-what-can-actually-be-delegated": [
+          132,
+          136
+        ],
+        "OM.M11:useful-return-stopping-and-recheck": [
+          125,
+          131
+        ]
+      },
+      "sha256": "84b62673a484c2b47133d26930aa345764c961a7fb2511af5dfbd32dd99d946b"
     },
     "d244815c1d8ec8d7b79a87cca081abbd66e29f6e8a692dc7e9188ea7d9f797a9": {
       "kind": "guide",
@@ -2893,6 +4221,378 @@
       },
       "sha256": "fd1b8a1ca4e11bd0fc9f4a40886541271d7008716b4fa7d22a4468f21bd41edb"
     },
+    "d94c0ac7a8125e55974ab0eadee19c2aa15bd1a446b5e1cbc5a762c4a5ddb58f": {
+      "kind": "guide",
+      "path": "corpus/bibliography.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.G08:AOM-CLIENT-SKILL-0.1.0": [
+          428,
+          434
+        ],
+        "OM.G08:AOM-CONTENT-ARCHITECTURE-2026-11-30": [
+          435,
+          439
+        ],
+        "OM.G08:AOM-DECISION-DPF-0.6-SERVICE": [
+          570,
+          578
+        ],
+        "OM.G08:AOM-FINANCE-DPF-0.3-SERVICE": [
+          588,
+          596
+        ],
+        "OM.G08:AOM-FPF-METHOD-ROUTES-2026-12-01": [
+          317,
+          332
+        ],
+        "OM.G08:AOM-MARKETING-DPF-0.3-SERVICE": [
+          579,
+          587
+        ],
+        "OM.G08:AOM-MONETIZATION-DPF-0.6-SERVICE": [
+          597,
+          605
+        ],
+        "OM.G08:AOM-OPERATING-GUIDES": [
+          440,
+          444
+        ],
+        "OM.G08:AOM-PUBLIC-CORPUS": [
+          445,
+          451
+        ],
+        "OM.G08:AOM-SEVEN-BOOKS-2026-11-26": [
+          452,
+          456
+        ],
+        "OM.G08:AOM-WORK-ITEM-BOUNDARIES-2026-12-01": [
+          385,
+          389
+        ],
+        "OM.G08:ATLASSIAN-JIRA-VERSIONS-2026-11-30": [
+          378,
+          384
+        ],
+        "OM.G08:BOGSNES-2016-CH4": [
+          296,
+          305
+        ],
+        "OM.G08:CIO-TAMEFLOW-2014": [
+          65,
+          73
+        ],
+        "OM.G08:DECISION-QUALITY-FRAME": [
+          338,
+          342
+        ],
+        "OM.G08:FPF-A3.2.DE-423f9d3": [
+          457,
+          463
+        ],
+        "OM.G08:FPF-C28-423f9d3": [
+          464,
+          470
+        ],
+        "OM.G08:FPF-CASE-COMMITMENTS-9d38fbf": [
+          670,
+          676
+        ],
+        "OM.G08:FPF-ECO-SERVICE-9d38fbf": [
+          652,
+          662
+        ],
+        "OM.G08:FPF-FIN2-9d38fbf": [
+          641,
+          651
+        ],
+        "OM.G08:FPF-MA8-9d38fbf": [
+          409,
+          413
+        ],
+        "OM.G08:FPF-MNT-9d38fbf": [
+          348,
+          356
+        ],
+        "OM.G08:FPF-OPERATING-DIAGNOSIS-9d38fbf": [
+          333,
+          337
+        ],
+        "OM.G08:FPF-OPS-15-1-6888fbea": [
+          471,
+          477
+        ],
+        "OM.G08:FPF-OPS-MAINTENANCE-9d38fbf": [
+          357,
+          363
+        ],
+        "OM.G08:FPF-OPS-MARKETPLACE-9d38fbf": [
+          663,
+          669
+        ],
+        "OM.G08:FPF-OPS-SCHEDULED-SERVICE-9d38fbf": [
+          562,
+          569
+        ],
+        "OM.G08:FPF-OPS-WORK-UNITS-9d38fbf": [
+          369,
+          377
+        ],
+        "OM.G08:FPF-OPS102-423f9d3": [
+          478,
+          484
+        ],
+        "OM.G08:FPF-OPS11.1-423f9d3": [
+          485,
+          491
+        ],
+        "OM.G08:FPF-OPS13-423f9d3": [
+          492,
+          498
+        ],
+        "OM.G08:FPF-OPS14-423f9d3": [
+          499,
+          505
+        ],
+        "OM.G08:FPF-OPS15.1-423f9d3": [
+          506,
+          512
+        ],
+        "OM.G08:FPF-OPS16-423f9d3": [
+          513,
+          519
+        ],
+        "OM.G08:FPF-OPS18-423f9d3": [
+          520,
+          526
+        ],
+        "OM.G08:FPF-OPS19-423f9d3": [
+          527,
+          533
+        ],
+        "OM.G08:FPF-OPS20-423f9d3": [
+          534,
+          540
+        ],
+        "OM.G08:FPF-OPS7-423f9d3": [
+          541,
+          547
+        ],
+        "OM.G08:FPF-OPS8-9d38fbf": [
+          364,
+          368
+        ],
+        "OM.G08:FPF-OPS9-423f9d3": [
+          548,
+          554
+        ],
+        "OM.G08:FPF-PSDA9-9d38fbf": [
+          404,
+          408
+        ],
+        "OM.G08:FPF-PUR-d325a051": [
+          555,
+          561
+        ],
+        "OM.G08:FPF-SERVICE-CHOICE-9d38fbf": [
+          630,
+          640
+        ],
+        "OM.G08:GROMOV-TOLOLAEVA-OBLIGATIONS-2025": [
+          606,
+          618
+        ],
+        "OM.G08:HERNAN-ROBINS-WHAT-IF": [
+          343,
+          347
+        ],
+        "OM.G08:HOPE-FRASER-2003-CH1": [
+          287,
+          295
+        ],
+        "OM.G08:HOPP-LOVEJOY-HOSPITAL-2013": [
+          209,
+          217
+        ],
+        "OM.G08:HUERTA-DE-SOTO-AUSTRIAN-I-2024": [
+          677,
+          683
+        ],
+        "OM.G08:HUERTA-DE-SOTO-AUSTRIAN-II-2024": [
+          684,
+          690
+        ],
+        "OM.G08:ILYAKHOV-TEKST-PO-POLOCHKAM-2022": [
+          698,
+          703
+        ],
+        "OM.G08:ILYAKHOV-YASNO-PONYATNO-2021": [
+          691,
+          697
+        ],
+        "OM.G08:Marketplace-Operator-Documentation": [
+          242,
+          246
+        ],
+        "OM.G08:NEAVE-2014-CH4": [
+          269,
+          277
+        ],
+        "OM.G08:NIST-SEMATECH-6.3.2": [
+          278,
+          286
+        ],
+        "OM.G08:Operations-Science-Applied-2026": [
+          218,
+          236
+        ],
+        "OM.G08:PHILLIPS-PRICING-2021": [
+          619,
+          629
+        ],
+        "OM.G08:Pound-Bell-Spearman-2014": [
+          174,
+          182
+        ],
+        "OM.G08:Roser-Pull-2021": [
+          165,
+          173
+        ],
+        "OM.G08:SOURCE-SOFTWARE-OPERATIONS-PROFILE": [
+          419,
+          427
+        ],
+        "OM.G08:TAMEFLOW-PATTERNS-2016-02-18": [
+          54,
+          64
+        ],
+        "OM.G08:TENDON-MUELLER-HYPER-PRODUCTIVE-2015": [
+          120,
+          127
+        ],
+        "OM.G08:TENDON-STANDING-ON-BITS-2022": [
+          128,
+          164
+        ],
+        "OM.G08:TENDON-TAMEFLOW-2022": [
+          43,
+          53
+        ],
+        "OM.G08:Vacanti-ActionableAgile-2015": [
+          74,
+          82
+        ],
+        "OM.G08:Vacanti-Seele-FlowMetrics-2022": [
+          101,
+          114
+        ],
+        "OM.G08:Vacanti-WhenWillItBeDone-2018": [
+          83,
+          91
+        ],
+        "OM.G08:Warehouse-Distribution-Science-2019": [
+          237,
+          241
+        ],
+        "OM.G08:ZABELLE-BUILT-TO-FAIL-2024": [
+          196,
+          208
+        ],
+        "OM.G08:bits-age": [
+          145,
+          149
+        ],
+        "OM.G08:bits-constraint": [
+          140,
+          144
+        ],
+        "OM.G08:bits-critical-chain": [
+          155,
+          159
+        ],
+        "OM.G08:bits-dependencies": [
+          150,
+          154
+        ],
+        "OM.G08:bits-escalation": [
+          160,
+          164
+        ],
+        "OM.G08:bits-release": [
+          135,
+          139
+        ],
+        "OM.G08:factory-physics-2008": [
+          183,
+          195
+        ],
+        "OM.G08:flow-resource-and-economic-sources": [
+          115,
+          265
+        ],
+        "OM.G08:fpf-and-operations-management-principles": [
+          306,
+          389
+        ],
+        "OM.G08:kanban-pocket-guide-2022": [
+          92,
+          100
+        ],
+        "OM.G08:seven-book-sources": [
+          38,
+          114
+        ],
+        "OM.G08:software-decision-subprofiles": [
+          395,
+          413
+        ],
+        "OM.G08:source-identifiers-and-exact-editions": [
+          414,
+          703
+        ],
+        "OM.G08:teaching-cases": [
+          390,
+          394
+        ],
+        "OM.G08:throughput-accounting-2007": [
+          256,
+          265
+        ],
+        "OM.G08:throughput-economics-2019": [
+          247,
+          255
+        ],
+        "OM.G08:variation-targets-and-reporting": [
+          266,
+          305
+        ]
+      },
+      "sha256": "2177c9a35cb051b70f49b4bda99e2c4382bbf34a2c5e7a942bea2c3d70a021a2"
+    },
+    "db6b6fe388ddb35bcacfde700c468dcdc3a28c97c7bc246c62bb261fcc59165b": {
+      "kind": "guide",
+      "path": "corpus/en/overview/software-project-organizations.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.G13:attribution": [
+          69,
+          72
+        ],
+        "OM.G13:commitment": [
+          44,
+          54
+        ],
+        "OM.G13:information-before-commitment": [
+          62,
+          68
+        ],
+        "OM.G13:protect-the-window": [
+          55,
+          61
+        ]
+      },
+      "sha256": "4a48b2ed2db0cd861ee2ca12b1491287acb94b0013e69b18b4bb9212e8f4b8cd"
+    },
     "de7cd83a736668ab599aee209dd65e9739a73b2e0ded9d4c69578590defb9468": {
       "kind": "guide",
       "path": "corpus/en/overview/software-operations.md",
@@ -2936,6 +4636,70 @@
         ]
       },
       "sha256": "a890f8d724b196b2ba18593155e007fe23397f4c3704a3136bc7f071d7b6a0ba"
+    },
+    "e0dd981bd454067facbb006ecdea5f735230d26aee398091ee997027acb8209b": {
+      "kind": "pattern",
+      "path": "corpus/en/patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.P12:attribution": [
+          167,
+          170
+        ],
+        "OM.P12:constructed-example-a-review-request-with-no-accepted-owner": [
+          124,
+          134
+        ],
+        "OM.P12:distinguish-the-events": [
+          62,
+          75
+        ],
+        "OM.P12:escalation-return": [
+          76,
+          84
+        ],
+        "OM.P12:grounds": [
+          158,
+          166
+        ],
+        "OM.P12:inputs": [
+          85,
+          94
+        ],
+        "OM.P12:mechanism": [
+          53,
+          61
+        ],
+        "OM.P12:preserve-what-a-message-actually-changes": [
+          144,
+          150
+        ],
+        "OM.P12:procedure": [
+          95,
+          105
+        ],
+        "OM.P12:result": [
+          106,
+          116
+        ],
+        "OM.P12:shared-cases-and-local-receiving-work": [
+          135,
+          143
+        ],
+        "OM.P12:software-search-entry-points": [
+          117,
+          123
+        ],
+        "OM.P12:trade-offs-stopping-and-recheck": [
+          151,
+          157
+        ],
+        "OM.P12:use": [
+          44,
+          52
+        ]
+      },
+      "sha256": "8329251e123fce61bf2792f8440f83341a6484c49491ea4a64fe3d2f5a4b538b"
     },
     "e28c4258235be1564885a3b1f6c02a768fc081078b0b4d4f9502c973925ce7cf": {
       "kind": "guide",
@@ -3101,6 +4865,258 @@
       },
       "sha256": "d127b990734691071c2f59bf5582d9a4cf26e0b22242447febea3450a0d16fc2"
     },
+    "ecb18c9795c44579b9684d28115b4153b32af981ddfa3dd74f28281fcc39ac90": {
+      "kind": "guide",
+      "path": "corpus/en/overview/maintenance-field-service-operations.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.G12:attribution": [
+          313,
+          322
+        ],
+        "OM.G12:diagnosis": [
+          142,
+          150
+        ],
+        "OM.G12:measures": [
+          276,
+          288
+        ],
+        "OM.G12:policy": [
+          129,
+          141
+        ],
+        "OM.G12:policy-discrepancy": [
+          267,
+          275
+        ],
+        "OM.G12:protection": [
+          221,
+          242
+        ],
+        "OM.G12:readiness": [
+          164,
+          187
+        ],
+        "OM.G12:repeat-work": [
+          260,
+          266
+        ],
+        "OM.G12:replenishment": [
+          188,
+          198
+        ],
+        "OM.G12:restoration-flow": [
+          116,
+          128
+        ],
+        "OM.G12:return-to-service": [
+          243,
+          259
+        ],
+        "OM.G12:schedule": [
+          199,
+          220
+        ],
+        "OM.G12:scope": [
+          96,
+          106
+        ],
+        "OM.G12:service-choice-and-money": [
+          151,
+          163
+        ],
+        "OM.G12:service-terms": [
+          107,
+          115
+        ],
+        "OM.G12:working-result": [
+          289,
+          312
+        ]
+      },
+      "sha256": "e6a270cdd7a2554442a713bfc95a039c39820c18646e8aae1bf8b8d47a484efc"
+    },
+    "ed2683ed583251a4f6293a135bdc790830a2ae4e186d5f0354719baa0ec78bef": {
+      "kind": "guide",
+      "path": "corpus/en/overview/using-ai-operations-manager.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.G05:answer-in-progress": [
+          82,
+          88
+        ],
+        "OM.G05:apply-the-method-within-its-conditions": [
+          241,
+          251
+        ],
+        "OM.G05:ask-the-author": [
+          109,
+          117
+        ],
+        "OM.G05:choose-a-scenario": [
+          55,
+          65
+        ],
+        "OM.G05:choose-a-supported-continuation": [
+          133,
+          153
+        ],
+        "OM.G05:choose-the-operating-profile": [
+          118,
+          132
+        ],
+        "OM.G05:navigate-the-library-and-its-sections": [
+          154,
+          172
+        ],
+        "OM.G05:plan-work": [
+          66,
+          81
+        ],
+        "OM.G05:prepare-case-review": [
+          89,
+          95
+        ],
+        "OM.G05:read-selected-materials-efficiently": [
+          173,
+          185
+        ],
+        "OM.G05:recover-a-successful-empty-search": [
+          195,
+          219
+        ],
+        "OM.G05:retrieve-the-method-actually-needed": [
+          186,
+          194
+        ],
+        "OM.G05:return-the-receiving-result": [
+          252,
+          267
+        ],
+        "OM.G05:start-through-the-connected-server": [
+          96,
+          108
+        ],
+        "OM.G05:when-to-use-fpf-tools": [
+          220,
+          240
+        ]
+      },
+      "sha256": "c874022f697313e155dfcc511ea0409504a07ff1e50b97c677609043e109b99d"
+    },
+    "ed6782a79fbc29a3ce659198802d21b9ee35c920c7c33b19f62b2f416682ea8d": {
+      "kind": "guide",
+      "path": "corpus/en/overview/case-transaction-operations.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.G16:case-and-result": [
+          93,
+          103
+        ],
+        "OM.G16:choose-the-method": [
+          213,
+          232
+        ],
+        "OM.G16:closing-and-continuation": [
+          202,
+          212
+        ],
+        "OM.G16:communication": [
+          161,
+          175
+        ],
+        "OM.G16:events-and-evidence": [
+          104,
+          123
+        ],
+        "OM.G16:execution-and-settlement": [
+          150,
+          160
+        ],
+        "OM.G16:flow-and-capacity": [
+          176,
+          190
+        ],
+        "OM.G16:limits-and-recheck": [
+          262,
+          267
+        ],
+        "OM.G16:parties-and-authority": [
+          124,
+          136
+        ],
+        "OM.G16:prepare-next-operation": [
+          137,
+          149
+        ],
+        "OM.G16:scope": [
+          76,
+          92
+        ],
+        "OM.G16:service-and-economics": [
+          191,
+          201
+        ],
+        "OM.G16:worked-cases": [
+          233,
+          261
+        ]
+      },
+      "sha256": "6c1599c9ed8ea07e8f5566a156b918ac88bf767b6ae09feabc70014e552c52be"
+    },
+    "f0b80ded4f4f77a3838da115f4327df5e865c71cb348085bf4aa60b069991936": {
+      "kind": "pattern",
+      "path": "corpus/en/patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.P18:alternatives-stopping-and-recheck": [
+          132,
+          140
+        ],
+        "OM.P18:attribution": [
+          174,
+          177
+        ],
+        "OM.P18:constructed-example-service-loss-and-restart": [
+          119,
+          131
+        ],
+        "OM.P18:distinguish-reserve-signals-and-information-failures": [
+          158,
+          166
+        ],
+        "OM.P18:grounds": [
+          167,
+          173
+        ],
+        "OM.P18:inputs": [
+          78,
+          84
+        ],
+        "OM.P18:match-the-evidence-to-the-response": [
+          97,
+          109
+        ],
+        "OM.P18:procedure": [
+          85,
+          96
+        ],
+        "OM.P18:result": [
+          110,
+          118
+        ],
+        "OM.P18:use": [
+          71,
+          77
+        ],
+        "OM.P18:variant-review-aging-work-and-choose-the-next-intervention": [
+          141,
+          157
+        ]
+      },
+      "sha256": "e83d8d4ba716f0577f05dcf3e7e28e286ca98604950f1417245fc8457de861e4"
+    },
     "f29b661a812ee74050e430a1f229f382bf2b01d6b3c3be04dce8fbbe50eadfcb": {
       "kind": "guide",
       "path": "corpus/en/overview/software-operations.md",
@@ -3140,6 +5156,54 @@
         ]
       },
       "sha256": "4cff0d2ce1dd43e6604fa5457cdad5226fc95b3e4179c8f1e7c8b4c01db959e3"
+    },
+    "f2fc77940e3e275ee6da0adc77933fa8aa14c825be63ef551c3ba66a735430c2": {
+      "kind": "pattern",
+      "path": "corpus/en/patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.P19:attribution": [
+          166,
+          169
+        ],
+        "OM.P19:constructed-application-and-contrasting-returns": [
+          148,
+          156
+        ],
+        "OM.P19:customer-cohorts": [
+          128,
+          136
+        ],
+        "OM.P19:enter-only-for-the-unresolved-cross-case-question": [
+          71,
+          77
+        ],
+        "OM.P19:grounds": [
+          157,
+          165
+        ],
+        "OM.P19:minimum-account": [
+          78,
+          86
+        ],
+        "OM.P19:procedure": [
+          87,
+          98
+        ],
+        "OM.P19:read-future-workload-without-mistaking-it-for-readiness": [
+          99,
+          118
+        ],
+        "OM.P19:reallocate-only-the-provision-the-receiver-can-use": [
+          119,
+          127
+        ],
+        "OM.P19:result": [
+          137,
+          147
+        ]
+      },
+      "sha256": "6ab7036ec40693b23cf55c9692f305d35e8183ad592bd3afc573a448bcca7891"
     },
     "f4a96f33f992771d75a58ae0a3ecfd7509473839dfb805c20f14f509d5c4d7be": {
       "kind": "guide",
@@ -3205,6 +5269,58 @@
       },
       "sha256": "d0aee60d4aea025a860524b9306a4d2c53d86faa997affac9e882dfa253d50d6"
     },
+    "fb17097d89f400e88bc0dd65508f82d5b71ac5a6dbf57dedf86a87ea881c9d4f": {
+      "kind": "pattern",
+      "path": "corpus/en/patterns/OM.P15-reconstruct-the-operating-arrangement.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.P15:a-sufficient-definition-of-workflow": [
+          117,
+          127
+        ],
+        "OM.P15:attribution": [
+          142,
+          145
+        ],
+        "OM.P15:constructed-example-two-stations-use-one-specialist": [
+          93,
+          103
+        ],
+        "OM.P15:grounds": [
+          135,
+          141
+        ],
+        "OM.P15:inputs": [
+          65,
+          74
+        ],
+        "OM.P15:mechanism": [
+          58,
+          64
+        ],
+        "OM.P15:procedure": [
+          75,
+          85
+        ],
+        "OM.P15:result": [
+          86,
+          92
+        ],
+        "OM.P15:trade-offs-and-recheck": [
+          128,
+          134
+        ],
+        "OM.P15:turn-the-account-into-a-checkable-operating-answer": [
+          104,
+          116
+        ],
+        "OM.P15:use": [
+          51,
+          57
+        ]
+      },
+      "sha256": "cd39fd1c874b2f4823e27206232d55744a2d59de0bbdc650039249724e953832"
+    },
     "fc8509753ba3cdff917913da25fbf5deb438ac78194db4b1254d25ca1122ed4f": {
       "kind": "pattern",
       "path": "corpus/en/patterns/OM.P04-prepare-and-admit-work-proportionately.md",
@@ -3248,6 +5364,114 @@
         ]
       },
       "sha256": "57202b1431b2ca6d62ffb85da3204bb17c004a81497861e8d6ebd5a08753c624"
+    },
+    "fcddceae304c9cc9eef955690557493da39e8d7b38028e6b88371c8ca9a58188": {
+      "kind": "model",
+      "path": "corpus/en/models/OM.M10-configuration-churn-and-revalidation-loops.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.M10:attribution": [
+          105,
+          108
+        ],
+        "OM.M10:competing-explanations-and-a-discriminating-check": [
+          62,
+          74
+        ],
+        "OM.M10:constructed-case-and-changed-condition": [
+          75,
+          83
+        ],
+        "OM.M10:grounds": [
+          100,
+          104
+        ],
+        "OM.M10:mechanism": [
+          43,
+          61
+        ],
+        "OM.M10:options-and-their-costs": [
+          84,
+          92
+        ],
+        "OM.M10:question": [
+          36,
+          42
+        ],
+        "OM.M10:useful-return-stopping-and-recheck": [
+          93,
+          99
+        ]
+      },
+      "sha256": "c1c5b802231a5974d7215989e817c848d58acfcee1190ee270a0948a5ac5a93f"
+    },
+    "ffc69da4f2189fd095ab3f0818870101625ae232c1d29a194eccdf2297ca56de": {
+      "kind": "pattern",
+      "path": "corpus/en/patterns/OM.P05-protect-shared-capacity-and-control-release.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.P05:attribution": [
+          245,
+          248
+        ],
+        "OM.P05:choose-buffer-protection": [
+          147,
+          171
+        ],
+        "OM.P05:compare-a-return-with-repair-at-the-point-of-discovery": [
+          214,
+          224
+        ],
+        "OM.P05:constructed-batching-comparison-and-counterexample": [
+          140,
+          146
+        ],
+        "OM.P05:constructed-event-replay-a-slot-and-a-return": [
+          125,
+          139
+        ],
+        "OM.P05:constructed-example-the-order-changes-feasibility": [
+          110,
+          124
+        ],
+        "OM.P05:constructed-replay-input-protection-and-deadline-protection-disagree": [
+          193,
+          206
+        ],
+        "OM.P05:cost-authority-stopping-and-reopening": [
+          225,
+          233
+        ],
+        "OM.P05:grounds": [
+          234,
+          244
+        ],
+        "OM.P05:include-future-visits-before-deciding-the-next-start": [
+          207,
+          213
+        ],
+        "OM.P05:inputs": [
+          75,
+          83
+        ],
+        "OM.P05:make-each-buffer-s-operating-rule-explicit": [
+          172,
+          206
+        ],
+        "OM.P05:procedure": [
+          84,
+          96
+        ],
+        "OM.P05:result": [
+          97,
+          109
+        ],
+        "OM.P05:use": [
+          68,
+          74
+        ]
+      },
+      "sha256": "6e291522d5df2124561eb301d242cdee4a9e04bffa52f543e21409cc2560ff9b"
     }
   }
 }
