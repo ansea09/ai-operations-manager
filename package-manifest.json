@@ -87,10 +87,10 @@
       "sha256": "a0ad0c7cab1b5a4abcce045a557faba75e4b7a71a5e7c793e26cbcdb2b898b7b"
     },
     {
-      "bytes": 31054,
+      "bytes": 31110,
       "license": "CC-BY-4.0",
       "path": "README.md",
-      "sha256": "c581586a38a525f3e1b3f1c66ba7aad8f9d08c39a8ebcbac8f5ac09732a48c6b"
+      "sha256": "08c17432ea70f429515735799ddf83e308ab80e8385466e4ba53cabfb33cedac"
     },
     {
       "bytes": 5405,
@@ -243,10 +243,10 @@
       "sha256": "85ad3fcbba90c757e916dfd6fbe299a2f0210d1bd1f29976a48f275cad42782d"
     },
     {
-      "bytes": 97166,
+      "bytes": 97035,
       "license": "MIT",
       "path": "aom/server.py",
-      "sha256": "12861a824744f312aa408f30a0e1e847fcd3cba6bfc09a836719c6b885c548f6"
+      "sha256": "f1ef7fcfaabe35732dd3b0889535504f5c19894a528529badefe640a9412ba3e"
     },
     {
       "path": "aom/situations.py",
@@ -687,10 +687,10 @@
       "sha256": "e90da050747aa1040420e6cfb66c41cb4c3b6df6b91964f0943f0982925aadf7"
     },
     {
-      "bytes": 43808,
+      "bytes": 43853,
       "license": "CC-BY-4.0",
       "path": "docs/information-architecture.md",
-      "sha256": "f9968af7e367367b35cf47df7955529c36a3db5de4231d32178e96d820d7445e"
+      "sha256": "0ec0d4bcbc2a75068ae6980c0c84e561cf77bb7014fff18ca339a22284fbc6d5"
     },
     {
       "bytes": 715,
@@ -1077,10 +1077,10 @@
       "sha256": "ad5b66186271c79cb8d38ce35910b5828e7fcaf22606f52655b2f8a48e3da67f"
     },
     {
-      "bytes": 50536,
+      "bytes": 51175,
       "license": "MIT",
       "path": "tests/test_information_hosting.py",
-      "sha256": "936c27587b30cef8fb542f133000d43aa842b1170b806ecbbb6fe22e2648414b"
+      "sha256": "1c2ab15d0439fa5621f25e809e2a925a282bcdb657e783ad93623895f5231b73"
     },
     {
       "bytes": 13602,
@@ -1209,5 +1209,5 @@
       "sha256": "ce2a80c26fec2ec15d626668d6c5a8d92bdef3271c17c9751292f42eacdebac0"
     }
   ],
-  "content_id": "92ea4a1dfad397617adc327f7b1f4e7de9b1c9480b7df9ce0b43a362ae99afd9"
+  "content_id": "a1921af0e6370f3040f05d20bf0d7f53a24d76689db08646aa37d72c69d6939c"
 }

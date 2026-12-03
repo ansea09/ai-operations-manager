@@ -128,11 +128,6 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
         async with self.web() as web:
             response = await web.get('/')
             page = self.html(response)
-            profile_links = [url for url in page.links if urlsplit(url).path == '/unit/OM.G09']
-            self.assertTrue(profile_links)
-            self.assertEqual([self.snapshot], parse_qs(urlsplit(profile_links[0]).query)['snapshot'])
-            profile = self.html(await web.get(profile_links[0]))
-            self.assertEqual(self.source('OM.G09'), ''.join(profile.canonical))
         for role in ('project managers', 'delivery managers', 'operations managers in it'):
             self.assertIn(role, response.text.lower())
         for uid in ('OM.G04', 'OM.G05', 'OM.G06', 'OM.G07', 'OM.G08'):
@@ -151,18 +146,32 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             route = next(url for url in page.links if urlsplit(url).path == '/unit/' + sid)
             self.assertEqual([self.snapshot], parse_qs(urlsplit(route).query)['snapshot'])
 
-    async def test_home_links_both_decision_guides_from_inside_software_operations(self):
+    async def test_home_software_card_ends_after_description_and_opens_all_guides(self):
         async with self.web() as web:
             home = await web.get('/')
             self.html(home)
             _, software_card = home.text.split('<article id="software-operations">', 1)
+            software_card = software_card.split('</article>', 1)[0]
+            description = ('I work in IT. For Project Managers, Delivery Managers, '
+                           'Operations Managers in IT and product operations teams.')
+            self.assertTrue(software_card.endswith('<p>' + description + '</p>'))
+            self.assertIn('OM.G09', software_card)
             card = ReaderHTML()
-            card.feed(software_card.split('</article>', 1)[0])
+            card.feed(software_card)
+            self.assertEqual(['Software Operations'], card.labels)
+            overview, = card.links
+            self.assertEqual('/software-operations', urlsplit(overview).path)
+            self.assertEqual([self.snapshot], parse_qs(urlsplit(overview).query)['snapshot'])
+            profile = self.html(await web.get(overview))
+            guide = profile.href_for('Read the complete Software Operations guide')
+            self.assertEqual('/unit/OM.G09', urlsplit(guide).path)
+            self.assertEqual([self.snapshot], parse_qs(urlsplit(guide).query)['snapshot'])
+            self.assertEqual(self.source('OM.G09'), ''.join(self.html(await web.get(guide)).canonical))
             for uid, question in [('OM.G13', 'What can we promise this customer?'),
                                   ('OM.G14', 'Should we invest in a change for this customer group?')]:
                 title = self.units[uid]['metadata']['title']
                 self.assertIn(question, self.source('OM.G09'))
-                url = card.href_for(question + ' ' + title)
+                url = profile.href_for(question + ' ' + title)
                 self.assertEqual('/unit/' + uid, urlsplit(url).path)
                 self.assertEqual([self.snapshot], parse_qs(urlsplit(url).query)['snapshot'])
                 self.assertEqual(self.source(uid), ''.join(self.html(await web.get(url)).canonical))
