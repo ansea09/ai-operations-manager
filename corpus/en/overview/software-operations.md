@@ -2,7 +2,7 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.8.0
+version: 0.8.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -154,7 +154,7 @@ If the dashboard calls a ratio **focus factor**, ask for its numerator, denomina
 <a id="OM.G09:release-quality"></a>
 ## Do fewer bugs mean better quality?
 
-Check whether the releases cover comparable work and observation periods. Show total defects, defects per unit of scope and the share first found after release.
+Say up front that these defect counts alone cannot establish whether overall release quality changed. Name the measure that rose or fell. If asked “Did quality improve?”, avoid a bare yes or no, even in a headline. Compare the work covered and the observation periods.
 
 **Constructed example.** The QA lead counts each confirmed defect once, against the change that introduced it. Both releases use the same rule for what counts as a shipped change. The count includes defects in those changes first found during testing or in the first 14 days of user access. Here **bug leakage** means the share of those defects first found after release.
 
@@ -163,7 +163,11 @@ Check whether the releases cover comparable work and observation periods. Show t
 | Earlier | 12 | 24 | 24/12 = 2 | 6/24 = 25% |
 | Later | 6 | 18 | 18/6 = 3 | 9/18 = 50% |
 
-**Note to the QA lead.** Total defects fell from 24 to 18, while defects per change rose from 2 to 3 and the share first found after release doubled. Before changing the release checks, compare change size and risk, severity, affected users and detection effort. If several later defects affected the same user action, inspect whether a representative check would have caught them. A serious incident can require an immediate response under the existing rule.
+**Note to the QA lead.** We can’t tell from these counts whether overall release quality changed. Total confirmed defects fell from 24 to 18, while defects per change rose from 2 to 3. More defects were first found after release (6 to 9), and their share rose from 25% to 50%.
+
+The share tells us when defects were found. It gives a typo and a blocked payment equal weight. It can also rise if testing finds fewer defects, even when the number first found after release stays the same. A falling share has the same limitation.
+
+For a broader assessment, agree which user outcomes matter. Check, for example, how often users could complete a payment and how severe the failures were. Compare change size, risk, usage and detection effort. If several later defects affected the same user action, inspect whether a representative check would have caught them. A serious incident can require an immediate response under the existing rule.
 
 **Change one condition.** If the later figures cover only two days of user access, label them provisional. Compare both releases through day two if records allow, or return at day 14. Keep the confirmed incidents visible. [Qualify the evidence](../patterns/OM.P02-qualify-the-evidence.md) and [interpret the signal](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md) before attributing a change to the team or process.
 

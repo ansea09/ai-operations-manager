@@ -110,6 +110,21 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                 page = self.call("search", query=term, expected_snapshot=self.snapshot)["data"]
                 self.assertFalse(page.get("question_routes"))
 
+    def test_release_quality_limits_the_claim_in_search_and_in_the_worked_answer(self):
+        page = self.call("search", query="bug leakage", expected_snapshot=self.snapshot)["data"]
+        route, = page["question_routes"]
+        self.assertEqual("OM.G09:release-quality", route["section"])
+        self.assertIn("cannot establish whether overall release quality changed", route["check"])
+        text = self.library.call(route["request"])["data"]["text"]
+        guidance, example = text.split("**Constructed example.**", 1)
+        self.assertIn(route["check"], guidance)
+        self.assertIn("avoid a bare yes or no", guidance)
+        note = example.split("**Note to the QA lead.** ", 1)[1]
+        self.assertTrue(note.startswith("We can’t tell from these counts whether overall release quality changed."))
+        self.assertIn("their share rose from 25% to 50%", note)
+        self.assertIn("A falling share has the same limitation", note)
+        self.assertIn("label them provisional", note)
+
     def test_startup_scenario_links_open_their_own_sections_in_order(self):
         guide = "OM.G05"
         chooser = guide + ":choose-a-scenario"
