@@ -71,6 +71,8 @@ Michael Hannan, Wolfram Müller and Hilbert Robinson, *The CIO's Guide to Breakt
 
 **Contribution used in AOM:** M03/M11/P19/T01 and constructed case C03 use the conditional build-to-run demand mechanism, project staggering and portfolio protection. M13/P18 consider timely decisions and the consequences of early or adverse reports. Source-reported improvements do not become AOM effect estimates; forced common deadlines and blanket prohibitions on changing commitments are not adopted.
 
+G09 draws on chapter 2, *When IT Is the System Constraint*, for demand on a specialist during delivery and subsequent operation. Chapter 3, *Lean Process Value Stream Analysis*, considers repeated reviews, rework and required steps. Chapter 8, obstacles 7–8, examines the effect on the team lending a specialist and limits on reassignment. The release cases, approval rule and compatibility conditions are AOM constructions.
+
 <a id="OM.G08:Vacanti-ActionableAgile-2015"></a>
 ### Actionable Agile Metrics for Predictability
 
@@ -329,6 +331,11 @@ The [AOM usage guide](en/overview/using-ai-operations-manager.md#OM.G05:when-to-
 | What grounds a decision to retain or change a way of operating? | [Pinned OPS.16 passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5277-L5566) | [OPS.16 in FPF Tools](https://fpf.tools/OPS.16) |
 
 To audit an existing AOM claim, follow the specific unit's source reference. For example, G02/G07 identify the [edition used for work units](#OM.G08:FPF-OPS-WORK-UNITS-9d38fbf), while P10 identifies an [earlier edition for practice-change trials](#OM.G08:FPF-OPS16-423f9d3). To apply a companion method today, use the current-method link and record the edition returned for that reading. A newer edition can be compared with the earlier one when the conclusion depends on a change.
+
+<a id="OM.G08:FPF-OCE7-9d38fbf"></a>
+### Coordinate product and organization architecture decisions
+
+Anatoly Levenchuk, *FPF Library*, Organization Change Engineering Principles Framework, [OCE.7, edition 9d38fbf](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/ORGANIZATION-CHANGE-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L1910-L2131), [licensing](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/LICENSING.md). G09 adapts the comparison of product and organization choices to a constructed release across two services.
 
 <a id="OM.G08:FPF-OPERATING-DIAGNOSIS-9d38fbf"></a>
 ### Operating problems, competing explanations and intervention effects

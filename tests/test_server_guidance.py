@@ -315,7 +315,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 'OM.G09:architecture-transition', 'OM.G09:release-decision',
                 'OM.G09:technical-debt', 'OM.G09:compare-teams',
                 'OM.G09:portfolio-dependencies', 'OM.G09:identify-the-result',
-                'OM.G09:incident-priority', 'OM.G09:buffers',
+                'OM.G09:incident-priority', 'OM.G09:buffers', 'OM.G09:team-decision-rights',
                 'OM.P19', 'OM.P05', 'OM.P12'}, {e['request']['arguments']['section'] for e in entries})
             partial = self.data(await client.call_tool(req['tool'], {**req['arguments'], 'limit': 50}))
             self.assertNotIn('decision_entries', partial['data'])
@@ -343,6 +343,37 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(read['text'], ''.join(rendered.canonical))
             self.assertEqual(409, (await web.get('/software-operations?snapshot=' + '0' * 64)).status_code)
             self.assertEqual(400, (await web.get('/software-operations?task=example')).status_code)
+
+    async def test_release_wait_entry_opens_the_team_decision_in_both_channels(self):
+        from tests.test_information_hosting import ReaderHTML
+        from urllib.parse import urlsplit, parse_qs
+
+        entry = 'OM.G04:release-waits'
+        section = 'OM.G09:team-decision-rights'
+        args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}
+        async with self.session() as (client, _), httpx2.AsyncClient(
+                transport=httpx2.ASGITransport(app=self.app), base_url=self.origin) as web:
+            for query, expected in (('every release waits for the manager', entry),
+                                    ('organizational architecture', section)):
+                result = self.data(await client.call_tool('search', {
+                    'expected_snapshot': self.snapshot, 'query': query}))['data']
+                self.assertIn(expected, [hit.get('matching_section', {}).get('id')
+                                         for hit in result['results']])
+            start = self.data(await client.call_tool('read_section', {**args, 'section': entry}))['data']
+            self.assertIn('software-operations.md#' + section, start['text'])
+            page = ReaderHTML()
+            page.feed((await web.get('/unit/' + entry, params={'snapshot': self.snapshot})).text)
+            link, = {href for href in page.links if urlsplit(href).path == '/unit/' + section}
+            self.assertEqual([self.snapshot], parse_qs(urlsplit(link).query)['snapshot'])
+            target = self.data(await client.call_tool('read_section', {**args, 'section': section}))['data']
+            self.assertTrue(target['complete'])
+            for ref in ('CIO-TAMEFLOW-2014', 'FPF-OCE7-9d38fbf'):
+                self.assertIn('source:' + ref, target['citation']['source_refs'])
+            page = ReaderHTML()
+            page.feed((await web.get(link)).text)
+            self.assertEqual(target['text'], ''.join(page.canonical))
+            for action in ('request restoration', 'obtain the manager', 'Hold this release'):
+                self.assertIn(action, target['text'])
 
     async def test_subset_offers_only_the_software_subprofile_it_can_read(self):
         selection = json.loads((self.source / 'selections/public.json').read_text())
