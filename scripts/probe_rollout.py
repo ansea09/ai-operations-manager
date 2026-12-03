@@ -16,6 +16,7 @@ import ssl
 import time
 from urllib.parse import urlsplit
 
+import anyio
 import httpx
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
@@ -135,8 +136,10 @@ class ProbeTrace:
         if len(self.requests) < 24:  # Two bounded attempts need at most 11 requests.
             self.requests.append(state)
         request.extensions['aom_probe'] = state
+        pending_tls = None
 
         async def trace(event, info):
+            nonlocal pending_tls
             component, _, action = event.rpartition('.')
             name = component.rsplit('.', 1)[-1]
             if name not in {'connect_tcp', 'start_tls', 'send_request_headers',
@@ -163,8 +166,18 @@ class ProbeTrace:
                     # Save the socket peer BEFORE TLS: failures must still have
                     # the actual connected IP, not a later DNS lookup result.
                     connection_details(row, info.get('return_value'))
+                    if name == 'connect_tcp' and request.url.scheme == 'https':
+                        pending_tls = info.get('return_value')
                 if name == 'start_tls':
                     self.active_tls = None
+                    stream, pending_tls = pending_tls, None
+                    # During the handshake the pool does not yet own the
+                    # stream. httpcore handles ordinary TLS errors, but
+                    # cancellation by the MCP session bypasses that cleanup.
+                    if (action == 'failed' and stream is not None
+                            and isinstance(info.get('exception'), asyncio.CancelledError)):
+                        with anyio.CancelScope(shield=True):
+                            await stream.aclose()
                 if action == 'failed':
                     row['phase'] = name
                     row['transport_outcome'] = 'interrupted'
