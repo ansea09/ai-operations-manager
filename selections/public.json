@@ -42,47 +42,10 @@
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.26.0-search-decisions"
+      "revision": "aom-0.26.0-result-and-acceptance"
     }
   ],
-  "unavailable_entries": [
-    {
-      "id": "OM.M01",
-      "kind": "model",
-      "reason": "Required unit is planned; no canonical body is present in corpus/en.",
-      "status": "planned"
-    },
-    {
-      "id": "OM.M04",
-      "kind": "model",
-      "reason": "Required unit is planned; no canonical body is present in corpus/en.",
-      "status": "planned"
-    },
-    {
-      "id": "OM.M07",
-      "kind": "model",
-      "reason": "Required unit is planned; no canonical body is present in corpus/en.",
-      "status": "planned"
-    },
-    {
-      "id": "OM.M08",
-      "kind": "model",
-      "reason": "Required unit is planned; no canonical body is present in corpus/en.",
-      "status": "planned"
-    },
-    {
-      "id": "OM.P01",
-      "kind": "pattern",
-      "reason": "Required unit is planned; no canonical body is present in corpus/en.",
-      "status": "planned"
-    },
-    {
-      "id": "OM.P08",
-      "kind": "pattern",
-      "reason": "Required unit is planned; no canonical body is present in corpus/en.",
-      "status": "planned"
-    }
-  ],
+  "unavailable_entries": [],
   "units": [
     {
       "expected_body_sha256": "34ea0ed816983004a627d176adce3e2b968886eddf2f191c07cd24a222e6842d",
@@ -382,7 +345,7 @@
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
     },
     {
-      "expected_body_sha256": "547c8be58e2343b36d90a55731efc3bb704ce84cc4e07a5b5147150969e7c2b3",
+      "expected_body_sha256": "ab8d7a7e4c5b8b2ff83cef7941d86262ed55431c6e8dd036b21684ba9b835d20",
       "metadata": {
         "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.\nSomeone needs to describe a problem before choosing a remedy or deciding what to investigate.\nA reader describes a delivery delay, displaced commitment or repeat contact and needs to distinguish possible explanations.\nA reader needs English software search entry points for a work request, build failure or QA handoff.",
         "author": "Anna Lubenchenko",
@@ -424,7 +387,7 @@
           "practice-capability",
           "service-portfolio"
         ],
-        "unit_version": "0.13.1",
+        "unit_version": "0.13.2",
         "validation_refs": []
       },
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
@@ -1219,6 +1182,49 @@
       "path": "corpus/en/overview/case-transaction-operations.md"
     },
     {
+      "expected_body_sha256": "c0a2c51b191f20c5df77ad3be1df01b20e992877dbbc822b4efb832adcdb0bc5",
+      "metadata": {
+        "applicability": "Work returns for correction and someone proposes more preparation or review before every start.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "published",
+        "id": "OM.M01",
+        "intended_use": "Explain how a missing decision at the start of a job can consume a later review or production slot.",
+        "kind": "model",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "A specific preventable return sets a limit on what an extra admission check might save.",
+            "relation_type": "explains",
+            "target": "OM.P04"
+          },
+          {
+            "note": "The recipient’s intended use may have been available when the team chose what to make.",
+            "relation_type": "explains",
+            "target": "OM.P13"
+          },
+          {
+            "note": "A job can wait for a qualified slot even when the original requirements were clear.",
+            "relation_type": "shows_boundary",
+            "target": "OM.M02"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-PUBLIC-CORPUS"
+        ],
+        "title": "Incomplete Preparation and Rework Load",
+        "topics": [
+          "work-requests",
+          "flow-capacity"
+        ],
+        "unit_version": "0.1.0",
+        "validation_refs": []
+      },
+      "path": "corpus/en/models/OM.M01-incomplete-preparation-and-rework-load.md"
+    },
+    {
       "expected_body_sha256": "d55d2c9d956796eab6bfd43022ba27d4161a6cb2c1fee8ff676f608a739bc9ea",
       "metadata": {
         "applicability": "A delivery is late or a queue is growing, and changing capacity, preparation, release or acceptance would have different consequences.\nA local change appears to shorten waiting, and the recipient needs to know where the elapsed time went.",
@@ -1308,6 +1314,49 @@
         "validation_refs": []
       },
       "path": "corpus/en/models/OM.M03-shared-capacity-active-work-and-waiting.md"
+    },
+    {
+      "expected_body_sha256": "39f60bbca80a20fd89e46f69e5909b90b405814c0c2eaf412da37050a2ff3d00",
+      "metadata": {
+        "applicability": "A date or confidence level for tracked tasks is being used to promise delivery, launch or acceptance.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "published",
+        "id": "OM.M04",
+        "intended_use": "Check whether a forecast covers the whole result someone is about to promise.",
+        "kind": "model",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "A date for a subset of work can be mistaken for the date of the promised result.",
+            "relation_type": "explains",
+            "target": "OM.P06"
+          },
+          {
+            "note": "The receiving condition determines which work must be accounted for.",
+            "relation_type": "explains",
+            "target": "OM.P01"
+          },
+          {
+            "note": "Work can be recorded accurately and still be excluded from a particular forecast.",
+            "relation_type": "shows_boundary",
+            "target": "OM.P11"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-PUBLIC-CORPUS"
+        ],
+        "title": "Missing Scope and False Forecast Confidence",
+        "topics": [
+          "commitments-forecasting",
+          "work-requests"
+        ],
+        "unit_version": "0.1.0",
+        "validation_refs": []
+      },
+      "path": "corpus/en/models/OM.M04-missing-scope-and-false-forecast-confidence.md"
     },
     {
       "expected_body_sha256": "5c35d58dbc4739d7c33641be35b54ff715c317356efc1f897526ba4ddafaee97",
@@ -1405,6 +1454,92 @@
       "path": "corpus/en/models/OM.M06-expedites-displacement-and-commitment-churn.md"
     },
     {
+      "expected_body_sha256": "0c7a2a0a894051e1a3a1e00343c70ad786d9fda1e5e1242ac610fe3b995c6ed8",
+      "metadata": {
+        "applicability": "A provider reports success but the promised service may still depend on a partner, customer or manual step.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "published",
+        "id": "OM.M07",
+        "intended_use": "Trace a service promise across external actions, settlement and manual exceptions.",
+        "kind": "model",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "The obligation and receiving deadline determine whether a manual alternative delivers the same service.",
+            "relation_type": "explains",
+            "target": "OM.P09"
+          },
+          {
+            "note": "Evidence from an intermediary may stop short of the event the customer was promised.",
+            "relation_type": "explains",
+            "target": "OM.P08"
+          },
+          {
+            "note": "A partner can accept the next action without yet delivering the agreed result.",
+            "relation_type": "shows_boundary",
+            "target": "OM.P12"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-PUBLIC-CORPUS"
+        ],
+        "title": "Service Commitments, External Work and Manual Fallbacks",
+        "topics": [
+          "service-portfolio",
+          "handoffs-acceptance"
+        ],
+        "unit_version": "0.1.0",
+        "validation_refs": []
+      },
+      "path": "corpus/en/models/OM.M07-service-commitments-external-work-and-manual-fallbacks.md"
+    },
+    {
+      "expected_body_sha256": "f2384f0109c3f5485ab443de0d76c27cec2bbd32fb0c4328e38f0c0daaf8ebaa",
+      "metadata": {
+        "applicability": "A faster tool is credited with a saving while review, exceptions, upkeep or receiving work may have increased.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "published",
+        "id": "OM.M08",
+        "intended_use": "Estimate work saved or shifted across the whole operation when one step is automated.",
+        "kind": "model",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Work removed from the maker’s record may reappear as review, exception handling or tooling support.",
+            "relation_type": "explains",
+            "target": "OM.P11"
+          },
+          {
+            "note": "Compare the current and proposed practice over a common workload and quality threshold.",
+            "relation_type": "explains",
+            "target": "OM.P10"
+          },
+          {
+            "note": "Even lower total effort may require more time at a constrained review step.",
+            "relation_type": "shows_boundary",
+            "target": "OM.M03"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-PUBLIC-CORPUS"
+        ],
+        "title": "Local Automation and Displaced Burden",
+        "topics": [
+          "practice-capability",
+          "flow-capacity"
+        ],
+        "unit_version": "0.1.0",
+        "validation_refs": []
+      },
+      "path": "corpus/en/models/OM.M08-local-automation-and-displaced-burden.md"
+    },
+    {
       "expected_body_sha256": "e51cfaba65a18567c0b0e3ced8b47e0f1273111d8d45393da660acfcc4884322",
       "metadata": {
         "applicability": "A procedure, test method, reusable tool or other enabling work product is transformed or adapted by its recipients.\nThe provider cannot explain whether the delivered version remains usable under the receiving conditions.",
@@ -1445,7 +1580,7 @@
       "path": "corpus/en/models/OM.M09-method-to-use-drift.md"
     },
     {
-      "expected_body_sha256": "c1c5b802231a5974d7215989e817c848d58acfcee1190ee270a0948a5ac5a93f",
+      "expected_body_sha256": "4bc0f53a74628f3f607a099fec71f7ec106d5595742c1abe21fd9068caada3f9",
       "metadata": {
         "applicability": "A release or integrated result changes while its components are being assembled or checked.\nRepeated work may reflect changed evidence scope, defects, unstable inputs or resource waiting.",
         "author": "Anna Lubenchenko",
@@ -1477,7 +1612,7 @@
           "practice-capability",
           "flow-capacity"
         ],
-        "unit_version": "0.1.6",
+        "unit_version": "0.1.7",
         "validation_refs": []
       },
       "path": "corpus/en/models/OM.M10-configuration-churn-and-revalidation-loops.md"
@@ -1613,6 +1748,56 @@
         "validation_refs": []
       },
       "path": "corpus/en/models/OM.M13-targets-distort-work-and-reporting.md"
+    },
+    {
+      "expected_body_sha256": "5dfb0454eb9ca93c7c91068c71d8572bed20b00ae9ebca9c9311d1f34b67bf49",
+      "metadata": {
+        "applicability": "The purpose is understood, but different interpretations of the output, scope or receiving rule would change the work.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "published",
+        "id": "OM.P01",
+        "intended_use": "Agree what the recipient must receive and how the parties will recognize completion before committing work.",
+        "kind": "pattern",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "receiving_result": "The maker and recipient get a short result description with agreed conditions, proposed checks, the accepting authority and the one open choice most likely to change the work.",
+        "relations": [
+          {
+            "note": "Check what falls outside the current plan but inside the promised result.",
+            "relation_type": "uses_model",
+            "target": "OM.M04"
+          },
+          {
+            "condition": "Different accounts of the need imply different receiving conditions.",
+            "note": "Resolve a disputed purpose before specifying a costly deliverable.",
+            "relation_type": "continues_with",
+            "result": "The competing descriptions of the result and the intended use that would distinguish them.",
+            "reuse_or_stop": "Use the existing agreement if it already settles the purpose.",
+            "target": "OM.P13"
+          },
+          {
+            "condition": "A version has been delivered or offered for acceptance and a closure decision is due.",
+            "note": "Revisit the receiving conditions when a candidate is ready.",
+            "relation_type": "continues_with",
+            "result": "The result, scope, mandatory criteria and accepting authority identified here.",
+            "reuse_or_stop": "Reuse a matching disposition if the authorized decision is already recorded.",
+            "target": "OM.P08"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-PUBLIC-CORPUS"
+        ],
+        "title": "Frame the Accepted Result",
+        "topics": [
+          "work-requests",
+          "handoffs-acceptance"
+        ],
+        "unit_version": "0.1.0",
+        "validation_refs": []
+      },
+      "path": "corpus/en/patterns/OM.P01-frame-the-accepted-result.md"
     },
     {
       "expected_body_sha256": "d8cec4fb9473edbd6243d2a69529b403ecaffcc401973d1eb599673bf92c6fbd",
@@ -1980,6 +2165,60 @@
       "path": "corpus/en/patterns/OM.P07-admit-an-expedite-and-account-for-displacement.md"
     },
     {
+      "expected_body_sha256": "fe4d5f0c3e6db0930c8f6f61046c0767fd3362ae0e3ef587dc012303232825eb",
+      "metadata": {
+        "applicability": "A result is reported complete and someone needs to know which version and scope are accepted or still open.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "published",
+        "id": "OM.P08",
+        "intended_use": "Decide what a particular delivery, check or acceptance record permits the owner to close.",
+        "kind": "pattern",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "receiving_result": "The decision owner gets a closure note naming the accepted scope, matching evidence, open obligations and the next authorized action.",
+        "relations": [
+          {
+            "note": "Distinguish the recorded completion event from the event required by the agreement.",
+            "relation_type": "uses_model",
+            "target": "OM.M05"
+          },
+          {
+            "note": "A revised configuration may change what earlier checks cover.",
+            "relation_type": "uses_model",
+            "target": "OM.M10"
+          },
+          {
+            "condition": "An open condition requires another party to act and the receiving rule leaves responsibility unresolved.",
+            "note": "Recover responsibility for a necessary next action.",
+            "relation_type": "continues_with",
+            "result": "The exact version and the action still needed for disposition.",
+            "reuse_or_stop": "Use an established queue or owner. Stop if the agreement calls for no further action.",
+            "target": "OM.P12"
+          },
+          {
+            "condition": "The recipient needs to know whether the accepted result was used or had the intended effect.",
+            "note": "Trace actual use only if a receiving question remains.",
+            "relation_type": "continues_with",
+            "result": "The accepted version and the boundary of the recorded decision.",
+            "reuse_or_stop": "Stop at acceptance if it settles the request and use is outside the obligation.",
+            "target": "OM.P16"
+          }
+        ],
+        "source_refs": [
+          "source:AOM-PUBLIC-CORPUS"
+        ],
+        "title": "Verify Acceptance and Closure",
+        "topics": [
+          "handoffs-acceptance"
+        ],
+        "unit_version": "0.1.0",
+        "validation_refs": []
+      },
+      "path": "corpus/en/patterns/OM.P08-verify-acceptance-and-closure.md"
+    },
+    {
       "expected_body_sha256": "d536e7200cad31975a3db43f378780ebe01aab523b5b77daba7905d4f17a767e",
       "metadata": {
         "applicability": "Earlier service, added capacity, reduced scope, deferral or another provider must be compared under current obligations.\nReleased hours, contribution per hour or a positive eventual cash result are being used to justify an operating choice.",
@@ -2140,7 +2379,7 @@
       "path": "corpus/en/patterns/OM.P11-discover-and-account-for-invisible-work.md"
     },
     {
-      "expected_body_sha256": "8329251e123fce61bf2792f8440f83341a6484c49491ea4a64fe3d2f5a4b538b",
+      "expected_body_sha256": "c24978bb09ce4cd74cd6ff6cbef937f63590442b4e21df3ae5c4e779893bc402",
       "metadata": {
         "applicability": "A request, completed contribution or expected acceptance has no reliable account of its next responsible step.\nThe practitioner can inspect the applicable handoff rule and evidence from the sending and receiving sides.",
         "author": "Anna Lubenchenko",
@@ -2180,7 +2419,7 @@
         "topics": [
           "handoffs-acceptance"
         ],
-        "unit_version": "0.4.3",
+        "unit_version": "0.4.4",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md"

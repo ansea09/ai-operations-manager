@@ -569,7 +569,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(''.join(self.html(await web.get('/unit/OM.C02', params=params)).canonical),
                                  self.source('OM.C02'))
             for path, params, status in (('/unit/OM.UNKNOWN', {}, 404), ('/unit/OM.C02', {'publication': 'UNKNOWN'}, 404),
-                                         ('/unit/OM.C02:missing', {}, 404), ('/unit/OM.M01', {}, 503),
+                                         ('/unit/OM.C02:missing', {}, 404), ('/unit/OM.M01', {}, 200),
                                          ('/unit/OM.C02', {'snapshot': 'old'}, 409),
                                          ('/unit/OM.C02', {'snapshot': ''}, 400)):
                 with self.subTest(path=path, params=params):
@@ -781,7 +781,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                 ('OM.P13:retired-section', None, 'OM.P13', None),
                 (first, 'OM.P13:retired-section', 'OM.P13', None),
                 ('OM.P999', None, None, None),
-                ('OM.M01', None, None, None),  # planned, absent from the edition
+                ('OM.M01', None, 'OM.M01', None),
             ):
                 with self.subTest(start=start, end=end):
                     params = self.params(snapshot=stale)
