@@ -197,6 +197,11 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             profiles = {row['id']: row for row in response['data']['profiles']}
             self.assertEqual(len(profiles), 6)
             software = profiles.pop('software-operations')
+            self.assertEqual(['What can we promise this customer?',
+                              'Should we invest in a change for this customer group?'],
+                             [row['question'] for row in software['subprofiles']])
+            kinds = response['data']['facets']['kinds']
+            self.assertEqual('Worked examples', next(row['label'] for row in kinds if row['value'] == 'case'))
             self.assertEqual('OM.G09', software['request']['arguments']['section'])
             self.assertFalse(any('subprofiles' in row for row in profiles.values()))
             self.assertEqual(['OM.G13', 'OM.G14'], [row['request']['arguments']['section']

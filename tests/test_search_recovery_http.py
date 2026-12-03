@@ -121,6 +121,47 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                             cited.feed((await web.get(match['citation']['url'])).text)
                             self.assertEqual(read['data']['text'], ''.join(cited.canonical))
 
+    async def test_case_review_task_and_counts_for_the_same_query_in_mcp_and_html(self):
+        schema = json.loads((ROOT / 'schemas/application-contract.schema.json').read_text())
+        async with self.session() as client, self.web() as web:
+            result = (await client.call_tool('search', {'query': 'case review'})).structuredContent
+            self.assertEqual([], validate(result, schema['$defs']['response'], schema))
+            self.assertGreater(result['data']['total_matches'], 0)
+            route = result['data']['question_routes'][0]
+            self.assertEqual('OM.G05:prepare-case-review', route['section'])
+            request = route['request']
+            read = (await client.call_tool(request['tool'], request['arguments'])).structuredContent
+            self.assertIn(route['check'], read['data']['text'])
+            for query in ('QA', 'OM.C02', 'OM.G09:buffers', 'Which protection does this release or service need?',
+                          'noresultsxyz'):
+                with self.subTest(query=query):
+                    opts = {'kind': 'case', 'topic': 'library-use', 'limit': 1, 'detail_level': 'full'}
+                    result = (await client.call_tool('search', {'query': query, **opts})).structuredContent
+                    self.assertEqual([], validate(result, schema['$defs']['response'], schema))
+                    self.assertEqual(0, result['data']['total_matches'])
+                    retries = [r for r in result['data']['recovery']['suggestions'] if 'total_matches' in r]
+                    self.assertEqual(query != 'noresultsxyz', bool(retries))
+                    response = await web.get('/search', params={'q': query, **opts})
+                    page = SearchHTML(response.text)
+                    self.assert_pinned_links(page)
+                    links = [parse_qs(urlsplit(link).query) for link in page.links
+                             if parse_qs(urlsplit(link).query).get('q') == [query]]
+                    self.assertEqual(len(retries), len(links))
+                    if query == 'QA':
+                        self.assertEqual({'retry_without_topic', 'retry_without_kind', 'retry_without_filters'},
+                                         {r['kind'] for r in retries})
+                    for retry in retries:
+                        request = retry['request']
+                        args = request['arguments']
+                        self.assertEqual((query, 1, 'full', self.snapshot),
+                                         (args['query'], args['limit'], args['detail_level'], args['expected_snapshot']))
+                        self.assertIn({'q': [query], 'snapshot': [self.snapshot],
+                                       **{k: [str(args[k])] for k in opts if k in args}}, links)
+                        found = (await client.call_tool(request['tool'], args)).structuredContent['data']
+                        self.assertGreater(found['total_matches'], 0)
+                        self.assertEqual(retry['total_matches'], found['total_matches'])
+                        self.assertIn(retry['label'], response.text)
+
     async def test_character_and_term_rejections_keep_form_and_offer_shorter_requests(self):
         queries = ['z' * 513, ' '.join(['work'] * 33)]
         async with self.web() as web:
@@ -274,7 +315,7 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(200, reading.status_code)
             self.assertIn('Maintenance and Field Service Operations', reading.text)
 
-    async def test_scheduled_service_search_preserves_russian_wording_and_shared_method_retry(self):
+    async def test_scheduled_service_search_keeps_russian_wording_and_offers_a_guide_when_filters_cannot_help(self):
         async with self.web() as web:
             query = 'Можно ли принять клиента без записи перед следующим приёмом?'
             response = await web.get('/search', params={
@@ -290,10 +331,8 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
             reading = await web.get(guide)
             self.assertEqual(200, reading.status_code)
             self.assertIn('Scheduled and Walk-in Service Operations', reading.text)
-            retry = next(link for link in page.links if urlsplit(link).path == '/search'
-                         and parse_qs(urlsplit(link).query).get('q') == [query]
-                         and parse_qs(urlsplit(link).query).get('kind') == ['pattern'])
-            self.assertNotIn('topic', parse_qs(urlsplit(retry).query))
+            self.assertIn('Removing filters alone gives no matches', response.text)
+            self.assertFalse(any(parse_qs(urlsplit(link).query).get('q') == [query] for link in page.links))
             self.assert_pinned_links(page)
 
     async def test_former_plant_catalogue_link_shows_the_manufacturing_guide(self):

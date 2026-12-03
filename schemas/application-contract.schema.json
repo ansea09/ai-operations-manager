@@ -1639,6 +1639,7 @@
           "items": {
             "type": "object",
             "properties": {
+              "label": {"type": "string", "minLength": 1},
               "value": {
                 "enum": [
                   "model",
@@ -1734,6 +1735,7 @@
         "arguments": {
           "type": "object",
           "properties": {
+            "topic": {"type": "string", "minLength": 1},
             "query": {
               "type": "string",
               "minLength": 1
@@ -1818,8 +1820,9 @@
           "type": "object",
           "properties": {
             "kind": {
-              "const": "retry_without_filters"
+              "enum": ["retry_without_filters", "retry_without_kind", "retry_without_topic"]
             },
+            "total_matches": {"type": "integer", "minimum": 1},
             "label": {
               "type": "string",
               "minLength": 1
@@ -1902,6 +1905,7 @@
             "kind": {
               "const": "retry_without_profile_filter"
             },
+            "total_matches": {"type": "integer", "minimum": 1},
             "label": {
               "type": "string",
               "minLength": 1
@@ -3129,6 +3133,7 @@
     "reader_choice": {
       "type": "object",
       "properties": {
+        "question": {"type": "string", "minLength": 1},
         "label": {
           "type": "string",
           "minLength": 1

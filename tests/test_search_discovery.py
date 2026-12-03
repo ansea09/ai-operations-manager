@@ -116,10 +116,8 @@ class SearchDiscoveryTests(unittest.TestCase):
         profile_only = self.search("noresultsxyz", topic="software-operations")
         actions = [row["request"] for key in ("filter_context", "recovery")
                    for row in profile_only[key]["suggestions"]]
-        retry = actions[0]
-        self.assertEqual("noresultsxyz", retry["arguments"]["query"])
-        self.assertNotIn("topic", retry["arguments"])
-        self.assertEqual(1, actions.count(retry))
+        self.assertIn("no materials without filters", profile_only["recovery"]["notice"])
+        self.assertFalse(any(row["arguments"].get("query") == "noresultsxyz" for row in actions))
         self.assertEqual(len(actions), len({json.dumps(action, sort_keys=True) for action in actions}))
 
     def test_publication_wide_facets_and_independent_profile_entry(self):
@@ -367,7 +365,7 @@ class SearchDiscoveryTests(unittest.TestCase):
         expected = {"delivery-promise", "unaccounted-work", "request-purpose", "approval-wait",
                     "diagnostic-assess-waiting", "problem-late-orders", "problem-expedite-displacement",
                     "problem-repeat-contact", "frame-the-problem", "portfolio-dependencies",
-                    "buffers", "enter-only-for-the-unresolved-cross-case-question"}
+                    "buffers", "enter-only-for-the-unresolved-cross-case-question", "prepare-case-review"}
         for query in ("glacier-marker", "What does the library contain?", "context " * 35):
             with self.subTest(query=query):
                 response = self.library.call({"tool": "search", "arguments": {"query": query}})

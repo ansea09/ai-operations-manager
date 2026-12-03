@@ -113,13 +113,19 @@ def _read_section(section, snapshot):
         "publication": "AOM.Library", "section": section, "expected_snapshot": snapshot}}
 
 
+def kind_label(kind, *, plural=True):
+    singular = "Worked example" if kind == "case" else kind.capitalize()
+    return singular + ("s" if plural else "")
+
+
 def software_subprofiles(units, snapshot):
     """Offer only software decision guides readable in this publication and edition."""
     choices = []
-    for uid in ('OM.G13', 'OM.G14'):
+    for uid, question in (('OM.G13', 'What can we promise this customer?'),
+                          ('OM.G14', 'Should we invest in a change for this customer group?')):
         unit = units.get(uid)
         if unit and unit['publication'] == 'AOM.Library' and unit['kind'] == 'guide':
-            choices.append({'label': unit['title'], 'request': _read_section(uid, snapshot)})
+            choices.append({'question': question, 'label': unit['title'], 'request': _read_section(uid, snapshot)})
     return choices
 
 
@@ -188,7 +194,15 @@ def _question_route(route, snapshot):
             "request": _read_section(route["section"], snapshot)}
 
 
-def profile_filter_context(args, snapshot, *, available_sections, rejected=False):
+def _retry(kind, label, args, count=None):
+    suggestion = {"kind": kind, "label": label, "request": {"tool": "search", "arguments": args}}
+    if count is not None:
+        noun = "material" if count == 1 else "materials"
+        suggestion.update(label=f"{label} ({count} {noun})", total_matches=count)
+    return suggestion
+
+
+def profile_filter_context(args, snapshot, *, available_sections, rejected=False, counts=None):
     """Offer a pinned guide when present and an explicit retry across topics."""
     topic = args.get("topic")
     route = profile_route(topic)
@@ -201,14 +215,14 @@ def profile_filter_context(args, snapshot, *, available_sections, rejected=False
     if topic in route.get("former_topics", ()):
         notice = (f"The {topic} filter was retired. Plant stock and line-side supply are covered by "
                   f"{route['topic']}. Literal search uses the filter as submitted." if guide_available else notice)
-    if not rejected:
+    count = counts["kind" if "kind" in args else "all"] if counts is not None else None
+    if not rejected and count != 0:
         retry_args = {key: value for key, value in args.items() if key not in ("topic", "cursor")}
         retry_args["expected_snapshot"] = snapshot
         retry_args.setdefault("detail_level", "compact")
         retry_args.setdefault("limit", 20)
-        suggestions.insert(0, {"kind": "retry_without_profile_filter",
-                            "label": "Retry the same query without the profile filter",
-                            "request": {"tool": "search", "arguments": retry_args}})
+        suggestions.insert(0, _retry("retry_without_profile_filter",
+                                     "Retry the same query without the profile filter", retry_args, count))
     return {
         "topic": topic, "role": "profile_locator",
         "notice": notice + " Removing this topic keeps the same query and any other filters.",
@@ -216,7 +230,7 @@ def profile_filter_context(args, snapshot, *, available_sections, rejected=False
     }
 
 
-def search_recovery(args, snapshot, *, empty, available_sections, rejected=False):
+def search_recovery(args, snapshot, *, empty, available_sections, rejected=False, counts=None):
     """Offer optional choices, distinguishing rejected queries from empty searches."""
     dictionary, digest = _dictionary()
     query = args["query"]
@@ -232,8 +246,17 @@ def search_recovery(args, snapshot, *, empty, available_sections, rejected=False
     base = {"expected_snapshot": snapshot, "detail_level": args.get("detail_level", "compact"),
             "limit": args.get("limit", 20)}
     if empty and filters and not rejected:
-        suggestions.append({"kind": "retry_without_filters", "label": "Retry the same query without filters",
-                            "request": {"tool": "search", "arguments": {**base, "query": query}}})
+        retry = {**base, "query": query}
+        if counts is not None and len(filters) == 2:
+            if counts["kind"]:
+                label = "Remove the topic and keep " + kind_label(args["kind"]).lower()
+                suggestions.append(_retry("retry_without_topic", label, {**retry, "kind": args["kind"]}, counts["kind"]))
+            if counts["topic"]:
+                label = "Remove the material type and keep " + args["topic"].replace("-", " ")
+                suggestions.append(_retry("retry_without_kind", label, {**retry, "topic": args["topic"]}, counts["topic"]))
+        if counts is None or counts["all"]:
+            suggestions.append(_retry("retry_without_filters", "Retry the same query without filters",
+                                      retry, counts["all"] if counts is not None else None))
     selected_profile = profile_route(args.get("topic"))
     for route in dictionary["routes"]:
         if selected_profile and route.get("topic") and route != selected_profile:
@@ -251,7 +274,8 @@ def search_recovery(args, snapshot, *, empty, available_sections, rejected=False
                                 "query": suggested, "entry_id": entry["id"],
                                 "request": {"tool": "search", "arguments": {**base, "query": suggested}}})
     if selected_profile:
-        context = profile_filter_context(args, snapshot, available_sections=available_sections, rejected=rejected)
+        context = profile_filter_context(args, snapshot, available_sections=available_sections,
+                                         rejected=rejected, counts=counts)
         offered = [suggestion["request"] for suggestion in context["suggestions"]]
         suggestions = [suggestion for suggestion in suggestions if suggestion["request"] not in offered]
     notice = ("The query exceeded a search limit and was rejected before literal search. "
@@ -259,6 +283,9 @@ def search_recovery(args, snapshot, *, empty, available_sections, rejected=False
               "these optional choices do not establish a cause or select a method.") if rejected else (
               dictionary["empty_result_rule"] if empty else
               "These entry terms are optional discovery choices. Search used the original query; a wording match does not select a method or establish a cause.")
+    if empty and filters and counts is not None and not counts["all"]:
+        notice = ("These words also match no materials without filters. Try a shorter English question "
+                  "or choose a working question below.")
     return {
         "reason": "query_limit_exceeded" if rejected else "no_literal_matches" if empty else "entry_wording_help",
         "original_query": query, "effective_query": None if rejected else query, "active_filters": filters,

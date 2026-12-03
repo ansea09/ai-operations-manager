@@ -35,7 +35,7 @@ UNAVAILABLE_STARTUP = (
 
 EMPTY_SEARCH = (
     'No matches in this successful search. This does not establish that a method or cause is absent. '
-    'Preserve the original question and inspect data.recovery for pinned optional requests: retry without filters, a shorter English query or available general or domain question routes. '
+    'Inspect data.recovery for pinned options. Counted filter changes keep the question. If none help, try a shorter English query or a working question. '
     'Use one genuinely different formulation or inspect contents instead of looping over synonyms. '
     'For operating-question routes, look for OM.G04 in the catalogue and read it if available. Use catalogue topics and unit cards to find an adequate candidate. '
     'A search hit is a candidate, not a diagnosis. Keep the response snapshot for connected reads.'

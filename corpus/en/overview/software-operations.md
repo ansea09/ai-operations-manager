@@ -2,7 +2,7 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.6.1
+version: 0.6.2
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -65,8 +65,10 @@ Use this profile first for operating decisions faced by Project Managers, Delive
 <a id="OM.G09:software-subprofiles"></a>
 ## Which decision does the recipient need?
 
-- [Project Organizations — Project & Program Delivery (G13)](software-project-organizations.md). Use this when someone needs to make, deliver or renegotiate a named commitment. Give the delivery lead the acceptance conditions, feasible plan or change that requires a decision.
-- [Product Organizations — Product Management & Product Operations (G14)](software-product-organizations.md). Use this to decide whether to invest in a product for a group of users or change how product teams work. For an academy, internal AI tool or playbook, follow the Product Operations & Enablement section to the work a PM and its recipient can actually do.
+- **What can we promise this customer?**\
+  [Project Organizations — Project & Program Delivery (G13)](software-project-organizations.md). Use this when someone needs to make, deliver or renegotiate a named commitment. Give the delivery lead the acceptance conditions, feasible plan or change that requires a decision.
+- **Should we invest in a change for this customer group?**\
+  [Product Organizations — Product Management & Product Operations (G14)](software-product-organizations.md). Use this to decide whether to invest in a product for a group of users or change how product teams work. For an academy, internal AI tool or playbook, follow the Product Operations & Enablement section to the work a PM and its recipient can actually do.
 - An incident, failed handoff or release check can go straight to the [common operating methods](#OM.G09:choose-the-method). In a portfolio decision use [P19](../patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md) to reconcile simultaneous claims on the same people and windows.
 
 Select by the facts of the work. The name of the department can change while the decision stays the same. If a customer delivery and a wider product investment are both being considered, read both subprofiles. Return the customer's delivery or change decision to its owner and the separate investment question to the product decision holder. Count shared work and receipts once.
