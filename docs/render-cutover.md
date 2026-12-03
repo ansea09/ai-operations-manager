@@ -74,6 +74,12 @@ The command builds the corpus snapshot from that checkout and checks that the pu
 
 ### Admit the candidate and deploy it once
 
+New scope-v2 releases follow the [change-based check policy](release-checks.md).
+The controller runs a real public MCP smoke for every deployment and repeats AI
+scenarios when the frozen change plan requires them. The descriptions of identical
+candidate/public suites below still apply to legacy version-1 plans and the broad
+scope-v2 route. Keep a running release on its original immutable controller.
+
 Keep Render automatic deployments off. Run the release command from a macOS operator workstation with the operator’s release controller, the corrected URL-only client runner and its Codex runtime. The read-only publication preflight above runs independently.
 
 Install the trusted release controller before the first release. Check out its **reviewed full Git commit** in a dedicated, clean worktree. Create `~/.config/ai-operations-manager/release-controller.json` with the absolute resolved path to that checkout's `scripts/release_client_gate.py` and its commit. If you use `XDG_CONFIG_HOME`, create the `ai-operations-manager` directory there. The directory and the file must belong to the operator, with write access limited to the owner. For example:

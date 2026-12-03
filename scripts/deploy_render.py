@@ -55,7 +55,7 @@ def github(path, selector, timeout=10):
                     f'repos/{REPO}/{path}', '--jq', selector], timeout)
 
 
-def service_origin(service_id):
+def service_record(service_id):
     rows = json.loads(command(['render', 'services', '--output', 'json']))
     matches = [r['service'] for r in rows if r.get('service', {}).get('id') == service_id]
     if len(matches) != 1:
@@ -66,7 +66,28 @@ def service_origin(service_id):
             or svc.get('autoDeploy') != 'no' or svc.get('autoDeployTrigger') != 'off'
             or not re.fullmatch(r'https://[a-z0-9]+(?:-[a-z0-9]+)*\.onrender\.com', url)):
         raise Refused('Render did not identify a web service with manual deploys for this repository, main branch and provider origin.')
-    return url
+    return svc
+
+
+def service_origin(service_id):
+    return service_record(service_id)['serviceDetails']['url']
+
+
+def service_configuration(service_id):
+    """Bind observed deployment settings; never store commands or secret values."""
+    svc = service_record(service_id)
+    details = svc['serviceDetails']
+    fields = {key: svc[key] for key in ('repo', 'branch', 'autoDeploy', 'autoDeployTrigger', 'rootDir')}
+    fields.update({key: details[key] for key in
+                   ('env', 'runtime', 'healthCheckPath', 'plan', 'region', 'numInstances')})
+    fields.update({key: details['envSpecificDetails'][key] for key in ('buildCommand', 'startCommand')})
+    return {'origin': details['url'], 'schema': 1,
+            'sha256': sha256_bytes(canonical_bytes(fields)), 'covered_fields': sorted(fields),
+            'unobserved': ['environment_variable_values', 'secret_files', 'provider_internal_configuration']}
+
+
+def package_identity():
+    return check(ROOT)['content_id']
 
 
 def candidate_snapshot(commit):
@@ -227,7 +248,7 @@ def trusted_controller(requested):
     return controller, pin['revision']
 
 
-def trial_receipt(controller, phase, run_dir, identity, expected_plan=None, live=None):
+def trial_receipt(controller, phase, run_dir, identity, expected_plan=None, live=None, binding=None):
     cmd = [sys.executable, '-B', str(controller), phase, '--run', str(run_dir),
            '--commit', identity['commit'], '--snapshot', identity['snapshot'], '--service', identity['service']]
     if live is not None:
@@ -237,6 +258,13 @@ def trial_receipt(controller, phase, run_dir, identity, expected_plan=None, live
     if trial.returncode:
         raise Refused(f'The {phase} client gate is incomplete or failed. Inspect the recorded trial run.')
     result = json.loads(trial.stdout, object_pairs_hook=_unique)
+    if not isinstance(result, dict):
+        raise Refused('The trial controller returned a non-object receipt.')
+    if result.get('release_policy') is not None:
+        if (result.get('release_policy') != 'aom-release-scope-v1' or binding is None
+                or result.get('configuration_sha256') != binding['service_configuration']['sha256']
+                or result.get('package_content_id') != binding['package_content_id']):
+            raise Refused('The scope-based admission differs from the frozen package or service configuration.')
     expected = dict(identity, status={'admit': 'admitted', 'public': 'public_verified'}[phase])
     if live is not None:
         expected.update(live)
@@ -279,7 +307,7 @@ def wait_live(state, wait):
         time.sleep(min(5, remaining))
 
 
-def release(args, snapshot, origin):
+def release(args, snapshot, configuration, package_id):
     if args.trial_run is None:
         raise Refused('Supply --trial-run and install the trusted release controller for a release.')
     run_dir = Path(args.trial_run).resolve(strict=True)
@@ -288,6 +316,7 @@ def release(args, snapshot, origin):
             or run_dir.is_relative_to(controller.parents[1])):
         raise Refused('Keep the trial directory separate from the release and controller checkouts.')
     identity = {'commit': args.commit, 'snapshot': snapshot, 'service': args.service}
+    origin = configuration['origin']
     state_file = run_dir / 'render-deployment.json'
     with service_lock(args.service) as pending:
         reserved = json.loads(pending.read_text(), object_pairs_hook=_unique) if pending.exists() else None
@@ -304,12 +333,17 @@ def release(args, snapshot, origin):
             atomic_json(state_file, state)
 
         binding = dict(identity, origin=origin, min_revision=args.min_revision,
-                       controller=str(controller), controller_revision=revision)
+                       controller=str(controller), controller_revision=revision,
+                       package_content_id=package_id, service_configuration=configuration)
+
+        def unchanged():
+            if package_identity() != package_id or service_configuration(args.service) != configuration:
+                raise Refused('Candidate package or observed service configuration changed. Reconcile this run before release.')
         if args.resume:
             state = reserved['state']
             if any(state.get(k) != v for k, v in binding.items()):
                 raise Refused('The saved release identity or controller changed.')
-            trial_receipt(controller, 'admit', run_dir, identity, state['plan_sha256'])
+            trial_receipt(controller, 'admit', run_dir, identity, state['plan_sha256'], binding=binding)
             if 'deploy_id' not in state:
                 matches = [row for row in deploy_history(args.service) if row['commit']['id'] == args.commit
                            and row['id'] not in state['prior_deploys']]
@@ -321,15 +355,17 @@ def release(args, snapshot, origin):
             if github('git/ref/heads/main', '.object.sha') != args.commit:
                 raise Refused('The candidate is not the current main commit.')
             check_queue(args.service, args.commit)
-            plan = trial_receipt(controller, 'admit', run_dir, identity)
+            plan = trial_receipt(controller, 'admit', run_dir, identity, binding=binding)
             witness = matching_policy(origin, snapshot, args.min_revision, args.wait_seconds)
             if trusted_controller(controller) != (controller, revision) or candidate_snapshot(args.commit) != snapshot:
                 raise Refused('The local candidate or trial controller changed while waiting.')
-            trial_receipt(controller, 'admit', run_dir, identity, plan)
+            trial_receipt(controller, 'admit', run_dir, identity, plan, binding=binding)
             if github('git/ref/heads/main', '.object.sha') != args.commit:
                 raise Refused('Main changed while waiting. Recheck the intended candidate.')
             prior = check_queue(args.service, args.commit)
-            state = dict(binding, status='submitting', plan_sha256=plan, prior_deploys=prior, policy=witness)
+            unchanged()
+            state = dict(binding, status='submitting', plan_sha256=plan, prior_deploys=prior, policy=witness,
+                         submission_started_at=datetime.now(timezone.utc).isoformat())
             save(state)
             state.update(deploy_id=submit(args.service, args.commit), status='submitted')
             save(state)
@@ -341,8 +377,9 @@ def release(args, snapshot, origin):
             if trusted_controller(controller) != (controller, revision):
                 raise Refused('The installed trial controller changed during deployment.')
             live = {k: state[k] for k in ('deploy_id', 'live_observed_at')}
-            trial_receipt(controller, 'public', run_dir, identity, state['plan_sha256'], live)
+            trial_receipt(controller, 'public', run_dir, identity, state['plan_sha256'], live, binding=binding)
             wait_live(state, 0)
+            unchanged()
         except DeployEnded:
             state['status'] = 'deployment_ended'
             save(state)
@@ -351,27 +388,36 @@ def release(args, snapshot, origin):
         state['status'] = 'public_verified'
         save(state)
         pending.unlink(missing_ok=True)
-        return {k: state[k] for k in ('status', 'deploy_id', 'live_observed_at', 'commit', 'snapshot', 'service', 'plan_sha256', 'policy')}
+        return {k: state[k] for k in ('status', 'deploy_id', 'live_observed_at', 'commit', 'snapshot', 'service',
+                                     'package_content_id', 'service_configuration', 'plan_sha256', 'policy')}
 
 
 def run(args):
+    if getattr(args, 'configuration_only', False):
+        if not re.fullmatch(r'srv-[a-z0-9]+', args.service) or args.deploy or args.resume:
+            raise Refused('Configuration observation requires one service and no deployment action.')
+        return {'service': args.service, 'service_configuration': service_configuration(args.service)}
     if (not re.fullmatch(r'srv-[a-z0-9]+', args.service) or args.min_revision < 1
             or not 1 <= args.wait_seconds <= 900 or not 1 <= args.deploy_wait_seconds <= 3600):
         raise Refused('Supply a valid service, revision and bounded wait times.')
     snapshot = candidate_snapshot(args.commit)
-    origin = service_origin(args.service)
+    package_id = package_identity()
+    configuration = service_configuration(args.service)
+    origin = configuration['origin']
     if args.deploy or args.resume:
-        return release(args, snapshot, origin)
+        return release(args, snapshot, configuration, package_id)
     witness = matching_policy(origin, snapshot, args.min_revision, args.wait_seconds)
     return dict(commit=args.commit, snapshot=snapshot, service=args.service, origin=origin,
+                package_content_id=package_id, service_configuration=configuration,
                 policy=witness, status='preflight_passed')
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--service', required=True)
-    parser.add_argument('--commit', required=True)
-    parser.add_argument('--min-revision', required=True, type=int, help='Revision of the operator decision or later')
+    parser.add_argument('--commit')
+    parser.add_argument('--min-revision', type=int, help='Revision of the operator decision or later')
+    parser.add_argument('--configuration-only', action='store_true', help='Read the observed configuration without building, publication preflight or deploying')
     parser.add_argument('--wait-seconds', type=int, default=360, help='Maximum time to reconcile policy views (1–900)')
     action = parser.add_mutually_exclusive_group()
     action.add_argument('--deploy', action='store_true', help='Admit, submit once, wait for live and verify public trials')
@@ -380,7 +426,10 @@ def main(argv=None):
     parser.add_argument('--trial-controller', type=Path, help='Optional cross-check against the installed trial controller')
     parser.add_argument('--deploy-wait-seconds', type=int, default=900, help='Wait for the exact deploy to go live (1–3600)')
     try:
-        print(json.dumps(run(parser.parse_args(argv))))
+        args = parser.parse_args(argv)
+        if not args.configuration_only and (args.commit is None or args.min_revision is None):
+            parser.error('--commit and --min-revision are required except with --configuration-only')
+        print(json.dumps(run(args)))
         return 0
     except Refused as exc:
         print(json.dumps({'status': 'refused', 'reason': str(exc)}), file=sys.stderr)
