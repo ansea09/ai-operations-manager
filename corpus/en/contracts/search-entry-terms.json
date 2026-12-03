@@ -1,6 +1,6 @@
 {
   "schema_version": "aom-search-entry-terms-v1",
-  "dictionary_version": "1.13.0",
+  "dictionary_version": "1.14.0",
   "definition": "An entry term is a reader's wording that can lead to an authored operating question. It is a discovery aid, not a synonym assertion, diagnosis, or instruction to apply a method.",
   "maintenance_rule": "An editor adds or changes an entry only with an observed wording problem, an available authored source section, an ordinary example, a boundary example, and a regression check. Keep the list small; review terminology with changes to its source sections. Do not add private case text.",
   "matching_rule": "Match complete case-insensitive word sequences in the original query. Show at most two matching entries and two short English queries per entry. Working questions use the listed English word forms. A question matches an explicit phrase or one clue from each group in a rule, in any order. A single ambiguous symptom is insufficient. Exclusions apply to the whole question. Never change the submitted query automatically.",
@@ -126,11 +126,15 @@
       "question": "Does anyone use this project report to make a decision?",
       "check": "Trace the latest report to a recipient and a decision or other required use. Check who relies on it and who can change the reporting obligation. A missing read receipt or reply leaves use unknown.",
       "phrases": ["who uses the project report", "project report usefulness"],
-      "exclude": ["report template", "report generator", "report file format", "project report font"],
+      "exclude": ["report template", "report generator", "report file format", "project report font", "report generation", "report automation", "cron job", "duplicate emails", "duplicate recurring reports"],
       "clues": [
         [
           ["project report", "project status report", "status report", "weekly report", "steering report", "portfolio report", "project reporting", "weekly reporting", "weekly project update", "reporting meeting", "reporting ritual"],
-          ["need", "needed", "keep", "use", "uses", "read", "reads", "useful", "necessary", "required", "relies on", "simplify", "change", "drop", "retire", "stop", "scrap", "skip", "worth", "purpose", "decision", "value"]
+          ["need", "needed", "keep", "use", "uses", "read", "reads", "useful", "necessary", "required", "relies on", "simplify", "shorten", "cancel", "discontinue", "change", "drop", "retire", "stop", "scrap", "skip", "worth", "purpose", "decision", "value"]
+        ],
+        [
+          ["recurring report", "recurring reports", "regular report", "regular reports", "periodic report", "periodic reports", "monthly report", "monthly reports", "weekly report", "weekly reports", "quarterly report", "quarterly reports", "recurring reporting"],
+          ["stop", "stopping", "cancel", "cancelling", "canceling", "discontinue", "retire", "drop", "scrap", "simplify", "simplifying", "shorten", "trim", "scale back", "less often", "keep", "continue", "still need", "still needed", "still necessary"]
         ]
       ],
       "choices": [{"unit": "OM.P16", "when": "The report’s use or the consequences of changing it remain unclear.", "work_product": "A recommendation for the report owner to keep, simplify or retire it, with the use to preserve, any open check and who can agree to a change."}]
@@ -163,6 +167,25 @@
       "exclude": ["project template", "project file"],
       "clues": [[["project", "projects", "initiative", "initiatives"],["start", "take on", "add", "launch", "kick off", "approve", "fit", "admit", "begin"],["specialists", "engineers", "reviewers", "people", "team", "developers", "staff", "specialist", "engineer"],["committed", "shared", "same", "booked", "busy", "tied up", "assigned", "taken", "overlap", "occupied", "at capacity", "fully allocated"]]],
       "choices": [{"unit": "OM.P19", "when": "Starting now could displace work or protection another recipient relies on.", "work_product": "Options for the portfolio owner showing what can start now or later, what each option displaces and who can agree to the change."}]
+    },
+    {
+      "section": "OM.G09:incident-priority",
+      "standalone": true,
+      "question": "Should we pause planned work for an incident or an operating signal?",
+      "check": "Follow any mandatory incident response now. A warning alone may leave the impact unclear. For choices still open, check who needs help, by when, whether a safe workaround will do and which promise is at risk if someone switches tasks.",
+      "phrases": [],
+      "exclude": ["incident report template", "incident drill", "incident simulation"],
+      "clues": [
+        [
+          ["incident", "incidents", "outage", "outages", "service disruption", "production issue", "production failure", "operating signal", "operating signals", "operational signal", "operational signals", "service alert"],
+          ["interrupt", "interrupting", "pause", "stop", "suspend", "delay", "defer", "postpone", "preempt", "pre empt", "divert", "switch", "reassign", "pull", "take priority", "prioritize", "prioritise", "instead of", "ahead of", "put on hold", "drop"],
+          ["planned work", "scheduled work", "committed work", "project work", "sprint", "roadmap", "feature", "release", "delivery", "developer", "developers", "engineer", "engineers", "specialist", "team"]
+        ]
+      ],
+      "choices": [
+        {"unit": "OM.P09", "when": "The response rules leave a choice between a workaround and diverting someone from planned work.", "work_product": "A recommendation for the incident lead and the owner of the affected work, with the help due now, the commitment at risk, who can agree to a change and when to reconsider."},
+        {"unit": "OM.P18", "when": "A signal has arrived and it is unclear what happened or whether it calls for intervention.", "work_product": "A note for the responder with the observed event, affected users, what remains uncertain and the next check that could change the response."}
+      ]
     },
     {
       "section": "OM.G09:buffers",

@@ -365,7 +365,7 @@ class SearchDiscoveryTests(unittest.TestCase):
         expected = {"delivery-promise", "unaccounted-work", "request-purpose", "approval-wait",
                     "diagnostic-assess-waiting", "problem-late-orders", "problem-expedite-displacement",
                     "problem-repeat-contact", "frame-the-problem", "portfolio-dependencies",
-                    "identify-the-result", "product-investment", "project-report",
+                    "identify-the-result", "product-investment", "project-report", "incident-priority",
                     "buffers", "enter-only-for-the-unresolved-cross-case-question", "prepare-case-review"}
         for query in ("glacier-marker", "What does the library contain?", "context " * 35):
             with self.subTest(query=query):

@@ -150,6 +150,11 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                 ('Should we delay a roadmap feature to fix repeated customer complaints?',
                  ['OM.G14:product-investment', 'OM.G04:problem-repeat-contact']),
                 ('Should we keep this reporting ritual or retire it?', ['OM.P16:project-report']),
+                ('Should we stop a recurring report?', ['OM.P16:project-report']),
+                ('Can we simplify the regular report?', ['OM.P16:project-report']),
+                ('Should we interrupt planned work for an incident?', ['OM.G09:incident-priority']),
+                ('Should we interrupt planned work to respond to an operating signal?',
+                 ['OM.G09:incident-priority']),
             ]:
                 with self.subTest(query=query):
                     result = (await client.call_tool('search', {'query': query})).structuredContent
