@@ -361,6 +361,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             page = await web.get('/')
             overview = '/software-operations?snapshot=' + snapshot
             self.assertIn(overview, page.text)
+            self.assertIn('/unit/OM.G09?', page.text)
             self.assertNotIn('/unit/OM.G13?', page.text)
             self.assertNotIn('/unit/OM.G14?', page.text)
             section = await web.get(overview)

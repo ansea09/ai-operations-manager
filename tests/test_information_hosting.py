@@ -146,7 +146,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             route = next(url for url in page.links if urlsplit(url).path == '/unit/' + sid)
             self.assertEqual([self.snapshot], parse_qs(urlsplit(route).query)['snapshot'])
 
-    async def test_home_software_card_ends_after_description_and_opens_all_guides(self):
+    async def test_home_software_card_ends_with_full_guide_link_and_opens_profile(self):
         async with self.web() as web:
             home = await web.get('/')
             self.html(home)
@@ -154,16 +154,18 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             software_card = software_card.split('</article>', 1)[0]
             description = ('I work in IT. For Project Managers, Delivery Managers, '
                            'Operations Managers in IT and product operations teams.')
-            self.assertTrue(software_card.endswith('<p>' + description + '</p>'))
+            guide_label = 'Read the complete Software Operations guide'
+            self.assertIn('<p>' + description + '</p>', software_card)
+            self.assertTrue(software_card.endswith(guide_label + '</a></p>'))
             self.assertIn('OM.G09', software_card)
             card = ReaderHTML()
             card.feed(software_card)
-            self.assertEqual(['Software Operations'], card.labels)
-            overview, = card.links
+            self.assertEqual(['Software Operations', guide_label], card.labels)
+            overview, guide = card.links
             self.assertEqual('/software-operations', urlsplit(overview).path)
             self.assertEqual([self.snapshot], parse_qs(urlsplit(overview).query)['snapshot'])
             profile = self.html(await web.get(overview))
-            guide = profile.href_for('Read the complete Software Operations guide')
+            self.assertEqual(guide, profile.href_for(guide_label))
             self.assertEqual('/unit/OM.G09', urlsplit(guide).path)
             self.assertEqual([self.snapshot], parse_qs(urlsplit(guide).query)['snapshot'])
             self.assertEqual(self.source('OM.G09'), ''.join(self.html(await web.get(guide)).canonical))

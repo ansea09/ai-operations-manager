@@ -738,7 +738,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
             content += ('<article id="' + escape(profile['id'], quote=True) + '"><span class="id">' + escape(uid) +
                         '</span><h3><a aria-label="' + escape(heading + ' profile', quote=True) + '" href="' +
                         escape(profile_url(profile, snapshot), quote=True) + '">' + escape(heading) + '</a></h3><p>' +
-                        escape(description) + '</p></article>')
+                        escape(description) + '</p>' + full_profile_link(profile, snapshot) + '</article>')
         if profile_ids:
             content += '</div></section>'
         content += ('<aside class="agent-strip"><h2>Use the library with your assistant</h2>'
