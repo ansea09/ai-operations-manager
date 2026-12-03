@@ -393,10 +393,10 @@
       "license": "CC-BY-4.0"
     },
     {
-      "bytes": 53199,
+      "bytes": 53533,
       "license": "CC-BY-4.0",
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md",
-      "sha256": "7375efe0075d5144ecb9976d70809dcbb4f0f27aab27d1118a62aa985500c0fb"
+      "sha256": "bced5fdf37b292260d5eab00632bb5f9cf48ff88f6cc24ab208639f8fd3606da"
     },
     {
       "bytes": 7504,
@@ -876,7 +876,7 @@
       "bytes": 143458,
       "license": "MIT",
       "path": "selections/public.json",
-      "sha256": "6babce176165067efd38f9714c8e92f96007afa8569efe251b81cee788981b6e"
+      "sha256": "9c0dcb26cfea2f5aab33d2e4762e0893eb98cba3ae9f517ba646493a0bfd3f15"
     },
     {
       "path": "selections/withdrawn-source-digests.json",
@@ -1101,10 +1101,10 @@
       "sha256": "a134d80f1d4973dc225b85ee529abbcc513b452ee28348f2146ed151960002b5"
     },
     {
-      "bytes": 29242,
+      "bytes": 30559,
       "license": "MIT",
       "path": "tests/test_search_recovery_http.py",
-      "sha256": "132bd73602c691657926975d52c08e3f5498b4ae93d0f2f4a36751fe91a99583"
+      "sha256": "1736cfd99335e237ff152c28a78084f4b6d0038145386584cc4ea303c72cab83"
     },
     {
       "bytes": 21514,
@@ -1125,5 +1125,5 @@
       "sha256": "e06d67d64059d418f86b2a772e7b3e2d69238709c45353b9a84c415318746564"
     }
   ],
-  "content_id": "d5c4894431f18bf52c752d6ef1ad60ecf9d94beebe52f1b461dbf4574a5a9486"
+  "content_id": "e4687cb8973b70f4b81103a26d47efdd406ddd5a4e7b4729044ded921090d3aa"
 }

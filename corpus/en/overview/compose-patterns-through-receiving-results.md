@@ -2,7 +2,7 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.11.1
+version: 0.11.2
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -87,6 +87,8 @@ Open [Ground the requested work](#OM.G04:diagnostic-ground-request) when the eff
 “We need a dashboard for late orders.” Keep the proposed change in the request. Who would use it, at what moment, to make which decision? Check any existing agreement first. If the request also describes an episode, use that evidence directly. Ask for one missing fact when its answer would change the next action.
 
 A shift lead may need time to reroute an order. Compare the first usable warning with the last rerouting opportunity on one order. A customer may instead require an agreed daily list of overdue orders. Prepare a sample for that recipient to check against the agreed fields and delivery time. The same dashboard can serve different decisions. An agreed deliverable can proceed to its remaining implementation or acceptance question.
+
+If someone wants to simplify or stop an existing project report and its use is unclear, [check who relies on the latest report](../patterns/OM.P16-trace-a-work-product-into-actual-use.md#OM.P16:project-report). Check which obligations would still apply. If that settles the question, give the report owner a recommendation and stop.
 
 Open [Ground the requested work](#OM.G04:diagnostic-ground-request) when its use or recipient remains unclear. Open [Prepare the next useful step](#OM.G04:diagnostic-prepare-next-step) when the grounds support a test, design choice or delivery step. Give the recipient a first version of that product. Enter the stated purpose, the proposed change and the scope of any agreement. For a missing fact, say where to check it and how it would change the decision. Reuse an adequate existing result when available.
 

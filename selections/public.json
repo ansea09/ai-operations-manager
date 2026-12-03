@@ -382,7 +382,7 @@
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
     },
     {
-      "expected_body_sha256": "7375efe0075d5144ecb9976d70809dcbb4f0f27aab27d1118a62aa985500c0fb",
+      "expected_body_sha256": "bced5fdf37b292260d5eab00632bb5f9cf48ff88f6cc24ab208639f8fd3606da",
       "metadata": {
         "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.\nSomeone needs to describe a problem before choosing a remedy or deciding what to investigate.\nA reader describes a delivery delay, displaced commitment or repeat contact and needs to distinguish possible explanations.\nA reader needs English software search entry points for a work request, build failure or QA handoff.",
         "author": "Anna Lubenchenko",
@@ -424,7 +424,7 @@
           "practice-capability",
           "service-portfolio"
         ],
-        "unit_version": "0.11.1",
+        "unit_version": "0.11.2",
         "validation_refs": []
       },
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"

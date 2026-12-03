@@ -121,6 +121,26 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                             cited.feed((await web.get(match['citation']['url'])).text)
                             self.assertEqual(read['data']['text'], ''.join(cited.canonical))
 
+    async def test_proposed_report_change_links_to_use_check_in_the_same_edition(self):
+        from tests.test_information_hosting import ReaderHTML
+        start = 'OM.G04:start-proposed-change'
+        target = 'OM.P16:project-report'
+        args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}
+        async with self.session() as client, self.web() as web:
+            source = (await client.call_tool('read_section', {**args, 'section': start})).structuredContent
+            self.assertIn('#' + target + ')', source['data']['text'])
+            page = ReaderHTML()
+            page.feed((await web.get('/unit/' + start, params={
+                'publication': 'AOM.Library', 'snapshot': self.snapshot})).text)
+            url, = {link for link in page.links if urlsplit(link).path == '/unit/' + target}
+            self.assertEqual({'publication': ['AOM.Library'], 'snapshot': [self.snapshot]},
+                             parse_qs(urlsplit(url).query))
+            report = ReaderHTML()
+            report.feed((await web.get(url)).text)
+            read = (await client.call_tool('read_section', {**args, 'section': target})).structuredContent
+            self.assertEqual(self.snapshot, read['snapshot'])
+            self.assertEqual(read['data']['text'], ''.join(report.canonical))
+
     async def test_decision_hints_open_identical_passages_in_mcp_and_html(self):
         from tests.test_information_hosting import ReaderHTML
         schema = json.loads((ROOT / 'schemas/application-contract.schema.json').read_text())
