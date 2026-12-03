@@ -940,8 +940,8 @@
     },
     {
       "path": "selections/citation-archive.json",
-      "bytes": 195517,
-      "sha256": "0bae2b928e83f8faaa14533446d0b61be4b168980aff24e4c4faa1cffff1186c",
+      "bytes": 199724,
+      "sha256": "7db93da4a4d6413456eda06c638d3723579db1b1a8311af8b570b6a52d0aacf8",
       "license": "MIT"
     },
     {
@@ -1209,5 +1209,5 @@
       "sha256": "ce2a80c26fec2ec15d626668d6c5a8d92bdef3271c17c9751292f42eacdebac0"
     }
   ],
-  "content_id": "27e9ba008b6121ec501789925102aae5d43ba9a9ee7368c133ab684b3ef283cf"
+  "content_id": "92ea4a1dfad397617adc327f7b1f4e7de9b1c9480b7df9ce0b43a362ae99afd9"
 }
