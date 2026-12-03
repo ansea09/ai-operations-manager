@@ -46,6 +46,14 @@ To open a particular passage, search for its full section ID (for example, `OM.G
 
 For a work decision, try a short question in your own words. Can development begin before a partner service goes live? Can another project start when the same reviewers are already booked? How much time should the team set aside for incidents? On the first page, `question_routes` can offer a section to read, facts to check, and conditional methods with the product a recipient needs. These suggestions are separate from the count, even when it is zero. Read the selected section, fill in the facts you have and identify what could change the decision. Read a complete method if the decision still needs it.
 
+Try these questions in website search or in the MCP `search` tool.
+
+| Question | Where to look and what to prepare |
+| --- | --- |
+| Did the release reach the users? | G09 helps you tell the delivery lead which users had access, what was accepted and what still needs checking. |
+| Should we delay a feature because of recurring complaints? | G14 compares the options for the product owner. G04 helps support establish which needs remain unresolved. |
+| Do we still need this project report? | P16 traces the report to a decision or required use before you recommend keeping, simplifying or retiring it. |
+
 For ordinary queries and the remaining results after exact heading matches, search keeps literal AND matching over its indexed text. Index v2 excludes reserved diagnostic route and contrastive-example sections from method-search ranking; exact full readings and route access retain them. Historical v1 snapshots keep their original full-body index. Within that candidate set, it ranks by distinct query terms in the title, then the presence of an adjacent pair of query terms in either order, then BM25 and the unit ID. This helps connected wording surface without inferring synonyms or guaranteeing that the first result fits the decision. Executed queries are limited to 512 Unicode characters and 32 raw alphanumeric word occurrences; repeated words count and underscores separate words. A query accepted for intake up to 4,096 characters but exceeding either execution limit receives a structured `invalid_argument` error with counts and optional recovery requests. Search has not run, and the query is never silently shortened. Longer input receives a bounded validation error.
 
 Under Software Operations, each available project or product subprofile shows its decision question first. In MCP, `question` names the decision, `label` retains the guide title and `request` opens the complete guide. The material type **Worked examples** still uses `kind=case`. Search for `case review` to prepare a discussion of your own situation in G05. Case and Transaction Operations (G16) covers administrative work such as processing an application or a claim.

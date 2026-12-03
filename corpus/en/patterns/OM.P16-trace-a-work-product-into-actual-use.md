@@ -2,7 +2,7 @@
 id: OM.P16
 kind: pattern
 title: Trace a Work Product into Actual Use
-version: 0.1.8
+version: 0.1.9
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -49,6 +49,23 @@ relations:
 A team counts delivered instructions, reports, tools or component releases but does not know whether the receiver can use them under the intended conditions. A receiver may quietly translate a procedure into another tool, repair missing inputs, use an older version or choose a legitimate alternative. Delivery and acceptance records answer their own questions; they do not establish each later use or its effect.
 
 The first useful result is an account of one consequential receiving episode: which product/version was available, what the recipient tried to do, what they actually did, what changed along the way and what result is supported. Use existing adequate observations before commissioning new fieldwork. An unknown can be a complete bounded finding when further inquiry would not improve the receiving decision enough to warrant its burden.
+
+<a id="OM.P16:project-report"></a>
+## Does anyone use this project report to make a decision?
+
+Trace the latest report to a recipient and a decision or other required use. Check who relies on it and who can change the reporting obligation. A missing read receipt or reply leaves use unknown.
+
+Ask the recipient which entry they last relied on, what they did with it and what would happen without the next issue. They may use it to confirm that no intervention is due. Check whether it also serves an agreed customer, audit or recordkeeping requirement. If the evidence settles the question, give the owner a recommendation and stop.
+
+**When to continue**
+
+The report’s use or the consequences of changing it remain unclear. Follow the procedure below for one issue of the report.
+
+**What the recipient gets**
+
+A recommendation for the report owner to keep, simplify or retire it, with the use to preserve, any open check and who can agree to a change.
+
+If the owner wants to test whether a shorter report improves decisions or saves time, use [OM.P10](OM.P10-test-a-practice-change-and-decide-what-to-keep.md). If the question is whether teams routinely use the reporting practice across eligible projects, use [OM.P17](OM.P17-establish-and-verify-practice-adoption.md). Neither inquiry is required to establish what happened to one report.
 
 <a id="OM.P16:mechanism"></a>
 ## Mechanism and alternatives

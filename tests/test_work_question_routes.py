@@ -22,6 +22,41 @@ class WorkingQuestionTests(unittest.TestCase):
     def routes(self, query, **kwargs):
         return work_question_routes(query, self.sections, SNAPSHOT, units=self.units, **kwargs)
 
+    def test_release_complaints_and_reporting_questions(self):
+        release = "OM.G09:identify-the-result"
+        feature = "OM.G14:product-investment"
+        contact = "OM.G04:problem-repeat-contact"
+        report = "OM.P16:project-report"
+        for card in self.cards:
+            if card["section"] in {release, feature, contact, report}:
+                with self.subTest(label=card["question"]):
+                    self.assertEqual(card["section"], self.routes(card["question"])[0]["section"])
+        for query, expected in [
+            ("Can all tenants use the deployed version?", [release]),
+            ("Has the update reached everyone?", [release]),
+            ("Should we put off a feature because customers keep complaining?", [feature, contact]),
+            ("Move a roadmap item for recurring complaints?", [feature, contact]),
+            ("Why are we getting recurring customer complaints?", [contact]),
+            ("Do we need this project report?", [report]),
+            ("Who relies on our weekly status report?", [report]),
+        ]:
+            with self.subTest(query=query):
+                self.assertEqual(expected, [r["section"] for r in self.routes(query)])
+        for query in ("Did users receive the release notes?",
+                      "Should we keep the feature after one complaint?",
+                      "What font should we use in our project report template?",
+                      "How do I create a reporting ritual?"):
+            with self.subTest(query=query):
+                self.assertTrue({release, feature, contact, report}.isdisjoint(
+                    r["section"] for r in self.routes(query)))
+
+        query = "Should we postpone the feature after repeated complaints?"
+        guides = self.routes(query, kind="guide")
+        self.assertEqual([feature, contact], [r["section"] for r in guides])
+        self.assertTrue(all(not r["choices"] for r in guides))
+        remaining = work_question_routes(query, self.sections - {feature}, SNAPSHOT, units=self.units)
+        self.assertEqual([contact], [r["section"] for r in remaining])
+
     def test_manager_wording_leads_to_a_conditional_method_and_work_product(self):
         for query, first, other in [
             ("Sales wants to know when we can ship the release.", "OM.P06", "OM.P02"),

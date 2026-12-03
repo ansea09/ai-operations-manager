@@ -2,7 +2,7 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.6.2
+version: 0.6.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -88,6 +88,18 @@ If the agreement is unavailable, preserve the reported request and ask for the c
 
 <a id="OM.G09:identify-the-result"></a>
 ## Identify the software result and who can accept it
+
+**Did this release reach its intended users?** Match the deployed version to the intended audience. Check who could use the promised behaviour and when. Tell the delivery lead which groups have confirmed access, what is still unknown and whether acceptance was recorded. Stop if that answers the question.
+
+A successful deployment and a flag enabled for a pilot group justify different statements. If a pilot user has completed the intended step, report that observation for that user and version. Check other groups separately. Actual use, formal acceptance and a business effect each need their own evidence.
+
+**When to continue**
+
+Deployment, rollout or access records leave a gap that matters to the answer. Read [OM.P02](../patterns/OM.P02-qualify-the-evidence.md) to establish which claim each record supports.
+
+**What the recipient gets**
+
+A status note for the delivery lead with the version, audience and time each source covers, and the next access check.
 
 For a project or initiative, establish the promised behaviour, intended users, required parts and applicable scope version. Then follow the links that matter for the decision. A work item coordinates a portion of work. A tracker record describes it. A build identifies a configuration. A deployment puts that configuration in an environment. Availability establishes who can actually use the behaviour under specified conditions. Acceptance applies the agreed criteria to a particular result. An expected business effect needs its own observation period and evidence.
 

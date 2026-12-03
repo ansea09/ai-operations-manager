@@ -1,6 +1,6 @@
 {
   "schema_version": "aom-search-entry-terms-v1",
-  "dictionary_version": "1.12.0",
+  "dictionary_version": "1.13.0",
   "definition": "An entry term is a reader's wording that can lead to an authored operating question. It is a discovery aid, not a synonym assertion, diagnosis, or instruction to apply a method.",
   "maintenance_rule": "An editor adds or changes an entry only with an observed wording problem, an available authored source section, an ordinary example, a boundary example, and a regression check. Keep the list small; review terminology with changes to its source sections. Do not add private case text.",
   "matching_rule": "Match complete case-insensitive word sequences in the original query. Show at most two matching entries and two short English queries per entry. Working questions use the listed English word forms. A question matches an explicit phrase or one clue from each group in a rule, in any order. A single ambiguous symptom is insufficient. Exclusions apply to the whole question. Never change the submitted query automatically.",
@@ -71,6 +71,71 @@
   },
   "working_questions": [
     {
+      "section": "OM.G14:product-investment",
+      "standalone": true,
+      "question": "Should we defer a planned feature to address recurring complaints?",
+      "check": "Compare keeping the feature on schedule, helping affected users now and deferring it to free time for a fix. Show the product owner who gains, whose promise or work would move and which missing fact could change the choice. Complaint counts alone cannot settle it.",
+      "phrases": [],
+      "exclude": ["complaint template", "sample complaints", "test data"],
+      "clues": [
+        [
+          ["roadmap", "feature", "features", "product backlog", "product investment"],
+          ["delay", "pause", "defer", "postpone", "shelve", "reschedule", "pull", "put off", "push back", "drop", "hold", "prioritize", "prioritise", "ahead of", "instead of", "move", "slip", "vs", "versus", "trade off"],
+          ["repeated", "repeat", "repeating", "recurring", "same issue", "same problem", "same complaint", "same complaints", "again", "keep complaining", "keeps complaining", "keep reporting", "multiple", "repeatedly", "persist", "persistent"],
+          ["complaint", "complaints", "complain", "complaining", "complained", "customers report", "customers reporting", "customers keep reporting", "support contacts", "support tickets"]
+        ]
+      ],
+      "choices": [{"unit": "OM.P09", "when": "The choice still depends on the benefit or cost of a fix compared with a workaround.", "work_product": "A comparison for the product owner over the same period, including support effort, displaced work and the evidence that would change the recommendation."}]
+    },
+    {
+      "section": "OM.G04:problem-repeat-contact",
+      "standalone": true,
+      "question": "Why are customers contacting us again?",
+      "check": "Check whether the contacts concern one unresolved need, a planned follow-up or separate problems. Tell support what each customer still needs and which record or conversation could settle it.",
+      "phrases": ["customers contacting us again", "customers still call back", "customers keep calling back", "repeat contacts after closure", "call back after we close their tickets"],
+      "exclude": ["callback function", "callback url", "callback handler", "phone number format", "complaint template", "sample complaints", "test data"],
+      "clues": [
+        [["repeated", "repeat", "repeating", "recurring", "same issue", "same problem", "same complaint", "same complaints", "again", "keep complaining", "keeps complaining", "keep reporting", "multiple", "repeatedly", "persist", "persistent"], ["complaint", "complaints", "complain", "complaining", "complained", "customers report", "customers reporting", "customers keep reporting", "support contacts", "support tickets"]],
+        [["call back", "called back", "calling back", "contact again", "call again", "return visit", "repeat contact", "contact us again", "chase us again", "write again", "still calling", "get back in touch", "come back"], ["closed", "close", "resolved", "resolve", "complete", "done", "marked fixed", "closure"], ["ticket", "case", "customer", "service", "request", "user", "support"]]
+      ],
+      "choices": [
+        {"unit": "OM.M05", "when": "Closure counts and the recipient’s actual result appear to disagree.", "work_product": "A reconciliation of what closed, what the recipient received and whether the counting rule changed."},
+        {"unit": "OM.P02", "when": "The records leave the meaning or coverage of an event uncertain.", "work_product": "A qualified statement of what the records establish and a named source for the missing fact."},
+        {"unit": "OM.P16", "when": "The question is what happened when the recipient tried to use the result.", "work_product": "An account of the receiving episode showing the outcome, remaining need and a justified continuation."}
+      ]
+    },
+    {
+      "section": "OM.G09:identify-the-result",
+      "standalone": true,
+      "question": "Did this release reach its intended users?",
+      "check": "Match the deployed version to the intended audience. Check who could use the promised behaviour and when. Tell the delivery lead which groups have confirmed access, what is still unknown and whether acceptance was recorded. Stop if that answers the question.",
+      "phrases": ["rollout coverage", "release availability for users"],
+      "exclude": ["press release", "mailing list", "release announcement", "release notes"],
+      "clues": [
+        [
+          ["release", "rollout", "roll out", "deployment", "deployed", "released", "rolled out", "build", "version", "update", "new feature"],
+          ["users", "user", "customers", "tenants", "tenant", "audience", "everyone", "accounts", "cohort", "clients"],
+          ["reach", "reached", "get", "got", "see", "use", "available", "live", "access", "enabled", "rolled out", "receive", "received", "visible", "turned on"]
+        ]
+      ],
+      "choices": [{"unit": "OM.P02", "when": "Deployment, rollout or access records leave a gap that matters to the answer.", "work_product": "A status note for the delivery lead with the version, audience and time each source covers, and the next access check."}]
+    },
+    {
+      "section": "OM.P16:project-report",
+      "standalone": true,
+      "question": "Does anyone use this project report to make a decision?",
+      "check": "Trace the latest report to a recipient and a decision or other required use. Check who relies on it and who can change the reporting obligation. A missing read receipt or reply leaves use unknown.",
+      "phrases": ["who uses the project report", "project report usefulness"],
+      "exclude": ["report template", "report generator", "report file format", "project report font"],
+      "clues": [
+        [
+          ["project report", "project status report", "status report", "weekly report", "steering report", "portfolio report", "project reporting", "weekly reporting", "weekly project update", "reporting meeting", "reporting ritual"],
+          ["need", "needed", "keep", "use", "uses", "read", "reads", "useful", "necessary", "required", "relies on", "simplify", "change", "drop", "retire", "stop", "scrap", "skip", "worth", "purpose", "decision", "value"]
+        ]
+      ],
+      "choices": [{"unit": "OM.P16", "when": "The report’s use or the consequences of changing it remain unclear.", "work_product": "A recommendation for the report owner to keep, simplify or retire it, with the use to preserve, any open check and who can agree to a change."}]
+    },
+    {
       "section": "OM.G05:prepare-case-review",
       "standalone": true,
       "question": "Prepare a case review with colleagues or a client",
@@ -136,21 +201,6 @@
       "choices": [
         {"unit": "OM.M06", "when": "The open question is whether a priority change caused another order to lose its place.", "work_product": "A before-and-after sequence identifying the affected order, its recovery window and the evidence for any later escalation."},
         {"unit": "OM.P07", "when": "Someone must decide whether and how to admit this urgent work.", "work_product": "An urgency decision under the applicable rule, with qualified provision, displacement, recovery and any promise that needs attention."}
-      ]
-    },
-    {
-      "section": "OM.G04:problem-repeat-contact",
-      "question": "Why do customers call back after we close their tickets?",
-      "check": "Link the original request, agreed service, closure event and later contact. Did the recipient still need the original result, expect a planned follow-up, or raise a new issue?",
-      "phrases": ["customers still call back", "customers keep calling back", "repeat contacts after closure", "call back after we close their tickets"],
-      "exclude": ["callback function", "callback url", "callback handler", "phone number format"],
-      "clues": [
-        [["call back", "called back", "calling back", "contact again", "call again", "return visit", "repeat contact", "contact us again", "chase us again", "write again", "still calling", "get back in touch", "come back"], ["closed", "close", "resolved", "resolve", "complete", "done", "marked fixed", "closure"], ["ticket", "case", "customer", "service", "request", "user", "support"]]
-      ],
-      "choices": [
-        {"unit": "OM.M05", "when": "Closure counts and the recipient’s actual result appear to disagree.", "work_product": "A reconciliation of what closed, what the recipient received and whether the counting rule changed."},
-        {"unit": "OM.P02", "when": "The records leave the meaning or coverage of an event uncertain.", "work_product": "A qualified statement of what the records establish and a named source for the missing fact."},
-        {"unit": "OM.P16", "when": "The question is what happened when the recipient tried to use the result.", "work_product": "An account of the receiving episode showing the outcome, remaining need and a justified continuation."}
       ]
     },
     {

@@ -121,6 +121,38 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                             cited.feed((await web.get(match['citation']['url'])).text)
                             self.assertEqual(read['data']['text'], ''.join(cited.canonical))
 
+    async def test_decision_hints_open_identical_passages_in_mcp_and_html(self):
+        from tests.test_information_hosting import ReaderHTML
+        schema = json.loads((ROOT / 'schemas/application-contract.schema.json').read_text())
+        async with self.session() as client, self.web() as web:
+            for query, expected in [
+                ('Did the release reach the users?', ['OM.G09:identify-the-result']),
+                ('Should we delay a roadmap feature to fix repeated customer complaints?',
+                 ['OM.G14:product-investment', 'OM.G04:problem-repeat-contact']),
+                ('Should we keep this reporting ritual or retire it?', ['OM.P16:project-report']),
+            ]:
+                with self.subTest(query=query):
+                    result = (await client.call_tool('search', {'query': query})).structuredContent
+                    self.assertEqual([], validate(result, schema['$defs']['response'], schema))
+                    routes = result['data']['question_routes']
+                    self.assertEqual(expected, [r['section'] for r in routes])
+                    page = ReaderHTML()
+                    page.feed((await web.get('/search', params={'q': query})).text)
+                    for route in routes:
+                        req = route['request']
+                        read = (await client.call_tool(req['tool'], req['arguments'])).structuredContent
+                        self.assertEqual(self.snapshot, read['snapshot'])
+                        body = read['data']['text']
+                        self.assertIn(route['check'], body)
+                        for choice in route['choices']:
+                            self.assertIn(choice['work_product'], body)
+                        url = page.href_for(route['question'])
+                        self.assertEqual('/unit/' + route['section'], urlsplit(url).path)
+                        self.assertEqual([self.snapshot], parse_qs(urlsplit(url).query)['snapshot'])
+                        reader = ReaderHTML()
+                        reader.feed((await web.get(url)).text)
+                        self.assertEqual(body, ''.join(reader.canonical))
+
     async def test_case_review_task_and_counts_for_the_same_query_in_mcp_and_html(self):
         schema = json.loads((ROOT / 'schemas/application-contract.schema.json').read_text())
         async with self.session() as client, self.web() as web:

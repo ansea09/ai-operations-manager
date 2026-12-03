@@ -2,7 +2,7 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.11.0
+version: 0.11.1
 language: en
 updated: 2026-12-02
 author: Anna Lubenchenko
@@ -77,7 +77,7 @@ For a recurring operating problem, choose the question that matches the receivin
 
 - [Why are orders late when everyone is busy?](#OM.G04:problem-late-orders)
 - [Why does every urgent job seem to create another one?](#OM.G04:problem-expedite-displacement)
-- [Why do customers call back after we close their tickets?](#OM.G04:problem-repeat-contact)
+- [Why are customers contacting us again?](#OM.G04:problem-repeat-contact)
 
 Open [Ground the requested work](#OM.G04:diagnostic-ground-request) when the effect, recipient or criterion still changes the decision. Open [Prepare the next useful step](#OM.G04:diagnostic-prepare-next-step) when the purpose is clear and the choice concerns how to investigate or act. An existing procedure or sufficient answer can settle the question directly.
 
@@ -149,7 +149,14 @@ Compare the sequence before the request with the feasible sequence after it. A r
 If the remaining decision is what date to tell a recipient, continue to [the delivery promise](#OM.G04:delivery-promise).
 
 <a id="OM.G04:problem-repeat-contact"></a>
-### Why do customers call back after we close their tickets?
+### Why are customers contacting us again?
+
+Check whether the contacts concern one unresolved need, a planned follow-up or separate problems. Tell support what each customer still needs and which record or conversation could settle it.
+
+Several complaints can come from the same person or concern different failures. Check who was affected, what they tried and what happened. Arrange any help already owed. Stop here if this settles the service question. If a proposed fix would delay a feature, take the affected users and the unresolved trade-off to [the product investment decision](software-product-organizations.md#OM.G14:product-investment).
+
+<a id="OM.G04:contacts-after-closure"></a>
+#### Why do customers call back after we close their tickets?
 
 Link the original request, agreed service, closure event and later contact. Did the recipient still need the original result, expect a planned follow-up, or raise a new issue?
 
