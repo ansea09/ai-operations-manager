@@ -20,7 +20,7 @@ from scripts.check_engineering_contracts import validate, schema_support
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTION = ROOT / "selections/public.json"
-REVISION = "aom-0.26.0-diagnosis-and-navigation"
+REVISION = "aom-0.26.0-search-decisions"
 SPEC = importlib.util.spec_from_file_location("prepare_public_selection_for_tests", ROOT / "scripts/prepare_public_selection.py")
 PREPARE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PREPARE)

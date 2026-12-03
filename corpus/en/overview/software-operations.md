@@ -2,7 +2,7 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.7.0
+version: 0.7.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -74,6 +74,7 @@ Choose by the decision due now. For a customer delivery and a wider product inve
 - [Does this tool or practice help product teams do their work?](software-product-organizations.md#OM.G14:product-operations) Product Operations & Enablement. Show which decision or action changed for a team and its recipient.
 - [What can the team start before a dependency is ready?](#OM.G09:portfolio-dependencies) Separate work that can start now from checks required before delivery.
 - [Did this release reach its intended users?](#OM.G09:identify-the-result) Name the version, audience, access and evidence of receipt or acceptance.
+- [Should we pause planned work for an incident or an operating signal?](#OM.G09:incident-priority) Start any required response now. Check which staffing decisions remain open.
 - [How much capacity should we reserve for incidents?](#OM.G09:buffers) Check overlapping calls and qualified cover in each service window before booking hours.
 
 **Shared AOM methods**
@@ -99,6 +100,18 @@ If the agreement is unavailable, preserve the reported request and ask for the c
 
 <a id="OM.G09:identify-the-result"></a>
 ## Identify the software result and who can accept it
+
+**Did this release reach its intended users?** Match the deployed version to the intended audience. Check who could use the promised behaviour and when. Tell the delivery lead which groups have confirmed access, what is still unknown and whether acceptance was recorded. Stop if that answers the question.
+
+A successful deployment and a flag enabled for a pilot group justify different statements. If a pilot user has completed the intended step, report that observation for that user and version. Check other groups separately. Actual use, formal acceptance and a business effect each need their own evidence.
+
+**When to continue**
+
+Deployment, rollout or access records leave a gap that matters to the answer. Read [OM.P02](../patterns/OM.P02-qualify-the-evidence.md) to establish which claim each record supports.
+
+**What the recipient gets**
+
+A status note for the delivery lead with the version, audience and time each source covers, and the next access check.
 
 For a project or initiative, establish the promised behaviour, intended users, required parts and applicable scope version. Then follow the links that matter for the decision. A work item coordinates a portion of work. A tracker record describes it. A build identifies a configuration. A deployment puts that configuration in an environment. Availability establishes who can actually use the behaviour under specified conditions. Acceptance applies the agreed criteria to a particular result. An expected business effect needs its own observation period and evidence.
 
@@ -158,6 +171,31 @@ A requester may name a tool when describing the problem. Record it as their prop
 Once the recipient can act on the agreed scope, hand over the example and the evidence they need. Leave adjacent questions out of the handoff criteria. If a follow-up is useful, label it optional and keep it separate in both the message to the requester and the team's work product. There is no need to obtain a decision to exclude work the requester never included. If someone later requests a wider change, capture who authorised it and revisit the affected decision.
 
 **Constructed example.** A station asks for larger departure times on its printed timetable and mentions that travellers also consult a stop map. Once the station lead has identified the hard-to-read line and the reading distance, the designer can take the example and prepare a proof. Asking the lead whether the map should also be redesigned would add a decision the designer does not need. The answer changes if a signed print specification requires a shared type size on the timetable and map. In that case the print owner must provide the map's minimum type size before the designer can select the final size. The designer can still measure the available space while waiting.
+
+<a id="OM.G09:incident-priority"></a>
+## Should we pause planned work for an incident or an operating signal?
+
+Follow any mandatory incident response now. A warning alone may leave the impact unclear. For choices still open, check who needs help, by when, whether a safe workaround will do and which promise is at risk if someone switches tasks.
+
+If a response plan or service agreement requires immediate action, start it or alert the designated responder without waiting for an estimate or a priority meeting. If you cannot establish which rule applies, ask the on-call lead now. An incident label alone tells you neither its severity nor how many users need help.
+
+**When to check the signal**
+
+A signal has arrived and it is unclear what happened or whether it calls for intervention. Use [OM.P18](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md) to check its meaning while any required response proceeds.
+
+**What the responder gets**
+
+A note for the responder with the observed event, affected users, what remains uncertain and the next check that could change the response. If no intervention is due, keep the current plan and state when to check again.
+
+**When to continue**
+
+The response rules leave a choice between a workaround and diverting someone from planned work. Use [OM.P09](../patterns/OM.P09-compare-service-and-fallback-options.md) to compare both options through the next service deadline. Check that the workaround is permitted, that someone can deliver it in time and that the recipient can use the result. Estimate which promised work would move if the same specialist handles recovery. If the required response already settles staffing, report the effect on planned work and stop.
+
+**What the recipient gets**
+
+A recommendation for the incident lead and the owner of the affected work, with the help due now, the commitment at risk, who can agree to a change and when to reconsider. Include the next check if impact or recovery time is unknown. For example, bring the decision back immediately if the workaround cannot meet the next deadline.
+
+For future on-call cover, [check the capacity to reserve](#OM.G09:buffers). If repeated complaints raise a separate decision about postponing a feature, [compare the product options](software-product-organizations.md#OM.G14:product-investment).
 
 <a id="OM.G09:buffers"></a>
 ## Which protection does this release or service need?

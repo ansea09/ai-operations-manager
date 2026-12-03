@@ -282,7 +282,8 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertLess(len(overview['data']['text']), 3000)
             self.assertEqual({
                 'OM.G13:commitment', 'OM.G14:product-investment', 'OM.G14:product-operations',
-                'OM.G09:portfolio-dependencies', 'OM.G09:identify-the-result', 'OM.G09:buffers',
+                'OM.G09:portfolio-dependencies', 'OM.G09:identify-the-result',
+                'OM.G09:incident-priority', 'OM.G09:buffers',
                 'OM.P19', 'OM.P05', 'OM.P12'}, {e['request']['arguments']['section'] for e in entries})
             partial = self.data(await client.call_tool(req['tool'], {**req['arguments'], 'limit': 50}))
             self.assertNotIn('decision_entries', partial['data'])

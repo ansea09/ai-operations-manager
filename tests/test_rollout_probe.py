@@ -142,7 +142,7 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_stalled_tls_keeps_actual_peer_and_client_hello(self):
         stopped = asyncio.Event()
-        accepted = asyncio.Event()
+        accepted = asyncio.get_running_loop().create_future()
         tasks = set()
 
         async def serve(reader, writer):
@@ -151,7 +151,7 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
             try:
                 header = await reader.readexactly(5)
                 self.assertEqual(22, header[0])  # TLS handshake record.
-                accepted.set()
+                accepted.set_result(reader)
                 await stopped.wait()  # Intentionally send no ServerHello.
             finally:
                 writer.close()
@@ -163,9 +163,13 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
         output = io.StringIO()
         try:
             with redirect_stdout(output):
-                ok = await probe.sample(f'https://127.0.0.1:{port}/mcp', 1, .2)
+                # Cancel mid-handshake before HTTPX's own connect timeout.
+                ok = await probe.sample(f'https://127.0.0.1:{port}/mcp', 1, .2, connect_timeout=2)
             self.assertFalse(ok)
-            self.assertTrue(accepted.is_set())
+            self.assertTrue(accepted.done())
+            # Drain the rest of ClientHello and require EOF from the client
+            # before shutting down the server.
+            await asyncio.wait_for(accepted.result().read(), timeout=1)
             rows = [json.loads(line) for line in output.getvalue().splitlines()]
             request = next(r for r in rows if r['outcome'] == 'failed')['http_requests'][0]
             self.assertEqual({'ip': '127.0.0.1', 'port': port, 'ip_version': 4}, request['peer'])

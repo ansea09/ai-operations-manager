@@ -22,6 +22,81 @@ class WorkingQuestionTests(unittest.TestCase):
     def routes(self, query, **kwargs):
         return work_question_routes(query, self.sections, SNAPSHOT, units=self.units, **kwargs)
 
+    def test_report_decisions_and_live_incidents_have_separate_routes(self):
+        report = "OM.P16:project-report"
+        incident = "OM.G09:incident-priority"
+        for query, expected in [
+            ("Should we stop a recurring report?", report),
+            ("Could we simplify our monthly reports?", report),
+            ("Should we keep or cancel this regular report?", report),
+            ("What must we preserve when simplifying a periodic report?", report),
+            ("Should we interrupt planned work for an incident?", incident),
+            ("Should we interrupt planned work to respond to an operating signal?", incident),
+            ("Can we pull an engineer off the sprint during an outage?", incident),
+            ("The incident requires immediate response. Should we pause the release?", incident),
+            ("How much capacity should we reserve for incidents?", "OM.G09:buffers"),
+        ]:
+            with self.subTest(query=query):
+                route, = self.routes(query)
+                self.assertEqual(expected, route["section"])
+                if expected == incident:
+                    self.assertIn("mandatory incident response now", route["check"])
+                    choice, signal = route["choices"]
+                    self.assertEqual("OM.P09", choice["unit"])
+                    self.assertIn("rules leave a choice", choice["when"])
+                    self.assertEqual("OM.P18", signal["unit"])
+                    self.assertIn("unclear", signal["when"])
+                if expected == report:
+                    self.assertIn("reporting obligation", route["check"])
+        for query in ("How do we automate a recurring report?",
+                      "Simplify our recurring report generation script",
+                      "How do we stop duplicate emails for the weekly report?",
+                      "Should we pause the sprint for an incident drill?",
+                      "How should we interpret operating signals?",
+                      "Change the incident report template for the release",
+                      "How long did the outage last?"):
+            with self.subTest(query=query):
+                self.assertTrue({incident, report}.isdisjoint(r["section"] for r in self.routes(query)))
+        query = "Should we interrupt planned work for an incident?"
+        self.assertEqual([], work_question_routes(query, self.sections - {incident},
+                                                  SNAPSHOT, units=self.units))
+        self.assertEqual([], self.routes(query, kind="case"))
+
+    def test_release_complaints_and_reporting_questions(self):
+        release = "OM.G09:identify-the-result"
+        feature = "OM.G14:product-investment"
+        contact = "OM.G04:problem-repeat-contact"
+        report = "OM.P16:project-report"
+        for card in self.cards:
+            if card["section"] in {release, feature, contact, report}:
+                with self.subTest(label=card["question"]):
+                    self.assertEqual(card["section"], self.routes(card["question"])[0]["section"])
+        for query, expected in [
+            ("Can all tenants use the deployed version?", [release]),
+            ("Has the update reached everyone?", [release]),
+            ("Should we put off a feature because customers keep complaining?", [feature, contact]),
+            ("Move a roadmap item for recurring complaints?", [feature, contact]),
+            ("Why are we getting recurring customer complaints?", [contact]),
+            ("Do we need this project report?", [report]),
+            ("Who relies on our weekly status report?", [report]),
+        ]:
+            with self.subTest(query=query):
+                self.assertEqual(expected, [r["section"] for r in self.routes(query)])
+        for query in ("Did users receive the release notes?",
+                      "Should we keep the feature after one complaint?",
+                      "What font should we use in our project report template?",
+                      "How do I create a reporting ritual?"):
+            with self.subTest(query=query):
+                self.assertTrue({release, feature, contact, report}.isdisjoint(
+                    r["section"] for r in self.routes(query)))
+
+        query = "Should we postpone the feature after repeated complaints?"
+        guides = self.routes(query, kind="guide")
+        self.assertEqual([feature, contact], [r["section"] for r in guides])
+        self.assertTrue(all(not r["choices"] for r in guides))
+        remaining = work_question_routes(query, self.sections - {feature}, SNAPSHOT, units=self.units)
+        self.assertEqual([contact], [r["section"] for r in remaining])
+
     def test_manager_wording_leads_to_a_conditional_method_and_work_product(self):
         for query, first, other in [
             ("Sales wants to know when we can ship the release.", "OM.P06", "OM.P02"),

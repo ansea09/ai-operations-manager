@@ -2,7 +2,7 @@
 id: OM.G14
 kind: guide
 title: "Product Organizations: Product Management & Product Operations"
-version: 0.1.0
+version: 0.1.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -43,6 +43,18 @@ What should change in the product for its users? Or what should change in how pr
 
 <a id="OM.G14:product-investment"></a>
 ## Should we invest in a change for this customer group?
+
+**Should we defer a planned feature to address recurring complaints?** Compare keeping the feature on schedule, helping affected users now and deferring it to free time for a fix. Show the product owner who gains, whose promise or work would move and which missing fact could change the choice. Complaint counts alone cannot settle it.
+
+If the immediate question is [why customers are contacting us again](compose-patterns-through-receiving-results.md#OM.G04:problem-repeat-contact), start with what happened to those customers. A workaround may help them while the feature stays on schedule. Before proposing a change, check severity, the number of distinct users affected, the time needed for the remedy and who can renegotiate any displaced commitment. If the current plan covers both needs, show how and stop.
+
+**When to continue**
+
+The choice still depends on the benefit or cost of a fix compared with a workaround. Read [OM.P09](../patterns/OM.P09-compare-service-and-fallback-options.md) to compare the feasible options.
+
+**What the recipient gets**
+
+A comparison for the product owner over the same period, including support effort, displaced work and the evidence that would change the recommendation.
 
 Identify the users, the work the change would enable and the observable result for them. Recover the current offer for that group. The user, the person who accepts delivery and the payer can be different parties. Follow the [commercial basis for the integration](software-operations.md#OM.G09:commercial-basis) to tell an existing entitlement, a separately ordered service and a possible renewal apart.
 

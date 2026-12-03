@@ -2,7 +2,7 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.13.0
+version: 0.13.1
 language: en
 updated: 2026-12-03
 author: Anna Lubenchenko
@@ -77,7 +77,7 @@ For a recurring operating problem, choose the question that matches the receivin
 
 - [Why are orders late when everyone is busy?](#OM.G04:problem-late-orders)
 - [Why does every urgent job seem to create another one?](#OM.G04:problem-expedite-displacement)
-- [Why do customers call back after we close their tickets?](#OM.G04:problem-repeat-contact)
+- [Why are customers contacting us again?](#OM.G04:problem-repeat-contact)
 
 Open [Ground the requested work](#OM.G04:diagnostic-ground-request) when the effect, recipient or criterion still changes the decision. Open [Prepare the next useful step](#OM.G04:diagnostic-prepare-next-step) when the purpose is clear and the choice concerns how to investigate or act. An existing procedure or sufficient answer can settle the question directly.
 
@@ -100,6 +100,8 @@ Make the question the next step. Wait for their answer before selecting a method
 **Show what the answer changes.** Restate the difficulty, who experiences it and what improvement is within reach. In a constructed example the shift lead says every warning came in time, but no alternative vehicle was available on three trips last week. Investigate whether a vehicle could have been available on those trips. If a vehicle was available but the warning came too late, trace when a usable warning could have reached the lead. Either answer changes what to examine before investing in a dashboard.
 
 If they say they do not know, accept that answer. Compare one recent warning with the last feasible rerouting time to see whether earlier notice could have helped on that trip. If the customer has already been promised a daily list, its delivery can proceed on that agreement. If the facts defeat the initial account, [reopen the explanation](#OM.G04:unexplained-outcome).
+
+If someone wants to simplify or stop an existing project report and its use is unclear, [check who relies on the latest report](../patterns/OM.P16-trace-a-work-product-into-actual-use.md#OM.P16:project-report). Check which obligations would still apply. If that settles the question, give the report owner a recommendation and stop.
 
 Open [Ground the requested work](#OM.G04:diagnostic-ground-request) when its use or recipient remains unclear. Open [Prepare the next useful step](#OM.G04:diagnostic-prepare-next-step) when the grounds support a test, design choice or delivery step. Give the recipient a first version of that product. Enter the stated purpose, the proposed change and the scope of any agreement. For a missing fact, say where to check it and how it would change the decision. Reuse an adequate existing result when available.
 
@@ -162,7 +164,14 @@ Compare the sequence before the request with the feasible sequence after it. A r
 If the remaining decision is what date to tell a recipient, continue to [the delivery promise](#OM.G04:delivery-promise).
 
 <a id="OM.G04:problem-repeat-contact"></a>
-### Why do customers call back after we close their tickets?
+### Why are customers contacting us again?
+
+Check whether the contacts concern one unresolved need, a planned follow-up or separate problems. Tell support what each customer still needs and which record or conversation could settle it.
+
+Several complaints can come from the same person or concern different failures. Check who was affected, what they tried and what happened. Arrange any help already owed. Stop here if this settles the service question. If a proposed fix would delay a feature, take the affected users and the unresolved trade-off to [the product investment decision](software-product-organizations.md#OM.G14:product-investment).
+
+<a id="OM.G04:contacts-after-closure"></a>
+#### Why do customers call back after we close their tickets?
 
 Link the original request, agreed service, closure event and later contact. Did the recipient still need the original result, expect a planned follow-up, or raise a new issue?
 

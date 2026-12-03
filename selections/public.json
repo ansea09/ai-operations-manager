@@ -42,7 +42,7 @@
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.26.0-diagnosis-and-navigation"
+      "revision": "aom-0.26.0-search-decisions"
     }
   ],
   "unavailable_entries": [
@@ -382,7 +382,7 @@
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
     },
     {
-      "expected_body_sha256": "48a8dd0ed1c60862060b45cb3c8e03be3feb9fadefccc7631496381b9c1b043f",
+      "expected_body_sha256": "547c8be58e2343b36d90a55731efc3bb704ce84cc4e07a5b5147150969e7c2b3",
       "metadata": {
         "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.\nSomeone needs to describe a problem before choosing a remedy or deciding what to investigate.\nA reader describes a delivery delay, displaced commitment or repeat contact and needs to distinguish possible explanations.\nA reader needs English software search entry points for a work request, build failure or QA handoff.",
         "author": "Anna Lubenchenko",
@@ -424,7 +424,7 @@
           "practice-capability",
           "service-portfolio"
         ],
-        "unit_version": "0.13.0",
+        "unit_version": "0.13.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
@@ -621,7 +621,7 @@
       "path": "corpus/bibliography.md"
     },
     {
-      "expected_body_sha256": "39b4331c68f728a80c970233675de221651372472c3658e21c1c84d3efc2a196",
+      "expected_body_sha256": "c73c6607561793081a5b718fb0b864e4e1b0d5e61e922253120b3927e25b536d",
       "metadata": {
         "applicability": "A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.\nThe case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.",
         "author": "Anna Lubenchenko",
@@ -692,7 +692,7 @@
           "software-operations",
           "library-use"
         ],
-        "unit_version": "0.7.0",
+        "unit_version": "0.7.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-operations.md"
@@ -990,7 +990,7 @@
       "path": "corpus/en/overview/software-project-organizations.md"
     },
     {
-      "expected_body_sha256": "a34a0bc6702a724eaebb64c5c1f77de4e8a0b87f6964ea28d66c96ca2f3c877d",
+      "expected_body_sha256": "26617b0576f4455a63f2c7ca6861a289b7481db643826dcbf57eb57b02dfb33e",
       "metadata": {
         "applicability": "A product decision concerns adoption, customer terms or continuing service across a product's life.\nProduct teams use internal tools, coaching or common practices, and someone must decide whether to support, change or extend them.",
         "author": "Anna Lubenchenko",
@@ -1033,7 +1033,7 @@
           "practice-capability",
           "service-portfolio"
         ],
-        "unit_version": "0.1.0",
+        "unit_version": "0.1.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-product-organizations.md"
@@ -2339,7 +2339,7 @@
       "path": "corpus/en/patterns/OM.P15-reconstruct-the-operating-arrangement.md"
     },
     {
-      "expected_body_sha256": "0f2333a63fcb5ef4653c2685bbdc60c016fe6aeebbcf6593affa218900b2021e",
+      "expected_body_sha256": "ae2c36cd479a5367fc7283fd5a7ad9cbbad6fb6c46d447c5074b5d393a358e26",
       "metadata": {
         "applicability": "A product has been delivered or accepted but its use and adaptations remain consequentially unclear.\nRepeated downstream repair or inconsistent versions may arise between the supplied product and the conditions of use.",
         "author": "Anna Lubenchenko",
@@ -2384,7 +2384,7 @@
           "handoffs-acceptance",
           "practice-capability"
         ],
-        "unit_version": "0.1.8",
+        "unit_version": "0.1.9",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P16-trace-a-work-product-into-actual-use.md"
