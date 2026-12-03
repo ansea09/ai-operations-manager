@@ -16,7 +16,7 @@ services:
     healthCheckPath: /healthz
     envVars:
       - key: PYTHON_VERSION
-        value: '3.13.5'
+        value: '3.14.10'
       - key: PYTHONDONTWRITEBYTECODE
         value: '1'
       - key: PYTHONUNBUFFERED

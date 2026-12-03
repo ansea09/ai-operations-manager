@@ -20,6 +20,33 @@ ROOT = Path(__file__).resolve().parents[1]
 KEY = bytes(range(32)).hex()
 
 
+class RuntimeTests(unittest.TestCase):
+    def test_serving_pins_match_the_dependency_inventory(self):
+        inventory = json.loads((ROOT / 'DEPENDENCIES.json').read_bytes())
+        filename = 'requirements-serving.lock'
+        raw = (ROOT / filename).read_bytes()
+        receipt, = (ref for ref in inventory['requirements'] if ref['path'] == filename)
+        self.assertEqual(sha256_bytes(raw), receipt['sha256'])
+        pins = dict(line.split('==') for line in raw.decode().splitlines() if line and not line.startswith('#'))
+        self.assertEqual(inventory['counts']['serving'], len(pins))
+        self.assertEqual(pins, {item['name']: item['version'] for item in inventory['packages']
+                                if item['requirement_file'] == filename})
+        self.assertEqual(pins['mcp'], pins['mcp-types'])
+
+    def test_blueprint_and_source_checks_use_the_project_interpreter(self):
+        version = (ROOT / '.python-version').read_text().strip()
+        self.assertRegex(version, r'^3\.\d+\.\d+$')
+        self.assertIn(f"- key: PYTHON_VERSION\n        value: '{version}'", (ROOT / 'render.yaml').read_text())
+        self.assertIn("python-version-file: '.python-version'", (ROOT / '.github/workflows/ci.yml').read_text())
+
+    def test_release_command_refuses_a_different_interpreter_before_build(self):
+        with patch.object(builder.platform, 'python_version', return_value='0.0.0'), \
+                patch.object(builder, 'build_release') as build, redirect_stderr(StringIO()) as output:
+            self.assertEqual(1, builder.main([]))
+            build.assert_not_called()
+            self.assertEqual({'status': 'python_version_mismatch'}, json.loads(output.getvalue()))
+
+
 class DisklessReleaseTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

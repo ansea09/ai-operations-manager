@@ -291,9 +291,11 @@ class ReleasePolicyTests(unittest.TestCase):
     def test_startup_retries_service_unavailable_but_honors_subsequent_denial(self):
         self.publish(2, 'republication_blocked')
         self.open.reset_mock()
-        self.open.side_effect = [HTTPError(URL, 503, 'private upstream failure', {}, None), Response(self.raw)]
+        unavailable = HTTPError(URL, 503, 'private upstream failure', {}, None)
+        self.open.side_effect = [unavailable, Response(self.raw)]
         with self.assertRaises(policy.PublicationPolicyError) as refused:
             policy.wait_for_publication(self.snapshot)
+        self.assertTrue(unavailable.closed)
         self.assertEqual('policy_activation_forbidden', refused.exception.reason)
         self.assertEqual(2, self.open.call_count)
         self.assertEqual(101, self.now)

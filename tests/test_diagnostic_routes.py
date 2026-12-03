@@ -276,7 +276,7 @@ class PublicRouteTests(unittest.TestCase):
 
 class RouteHTTPTests(unittest.IsolatedAsyncioTestCase):
     async def test_discovered_schema_and_actual_http_route_delivery(self):
-        import httpx
+        import httpx2
         from mcp import ClientSession
         from mcp.client.streamable_http import streamable_http_client
         from aom.server import create_app
@@ -286,23 +286,23 @@ class RouteHTTPTests(unittest.IsolatedAsyncioTestCase):
             activate(store, snapshot, None)
             app = create_app(store)
             async with app.router.lifespan_context(app):
-                async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://localhost:8080') as http:
-                    async with streamable_http_client('http://localhost:8080/mcp', http_client=http) as (read, write, _):
+                async with httpx2.AsyncClient(transport=httpx2.ASGITransport(app=app), base_url='http://localhost:8080') as http:
+                    async with streamable_http_client('http://localhost:8080/mcp', http_client=http) as (read, write):
                         async with ClientSession(read, write) as client:
                             init = await client.initialize()
                             self.assertIn('route="OM.G04"', init.instructions)
                             tools = (await client.list_tools()).tools
                             self.assertEqual(8, len(tools))
                             definition = next(t for t in tools if t.name == 'get_table_of_contents')
-                            self.assertIn('route', definition.inputSchema['properties'])
+                            self.assertIn('route', definition.input_schema['properties'])
                             args = {'publication': 'AOM.Library', 'route': 'OM.G04', 'expected_snapshot': snapshot}
                             directory = await client.call_tool('get_table_of_contents', args)
-                            self.assertEqual(directory.structuredContent, json.loads(directory.content[0].text))
-                            self.assertEqual(5, len(directory.structuredContent['data']['routes']))
-                            request = directory.structuredContent['data']['routes'][0]['detail_request']
+                            self.assertEqual(directory.structured_content, json.loads(directory.content[0].text))
+                            self.assertEqual(5, len(directory.structured_content['data']['routes']))
+                            request = directory.structured_content['data']['routes'][0]['detail_request']
                             full = await client.call_tool(request['tool'], request['arguments'])
-                            validate({'request': request, 'response': full.structuredContent})
-                            self.assertEqual(snapshot, full.structuredContent['data']['route']['citation']['snapshot'])
+                            validate({'request': request, 'response': full.structured_content})
+                            self.assertEqual(snapshot, full.structured_content['data']['route']['citation']['snapshot'])
 
 
 if __name__ == '__main__':

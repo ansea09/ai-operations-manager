@@ -16,7 +16,7 @@ import sys
 import tempfile
 import time
 
-import httpx
+import httpx2
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -116,7 +116,7 @@ def read_witness(origin, timeout):
     deadline = time.monotonic() + timeout
     headers = {'Accept': 'application/json', 'Cache-Control': 'no-cache'}
     raw = bytearray()
-    with httpx.stream('GET', origin + '/ops/publication-policy', headers=headers,
+    with httpx2.stream('GET', origin + '/ops/publication-policy', headers=headers,
                       follow_redirects=False, timeout=timeout) as response:
         if response.status_code != 200:
             raise Refused(f'Render publication probe returned HTTP {response.status_code}.')
@@ -195,15 +195,15 @@ def served_identity(origin):
     from mcp.client.streamable_http import streamable_http_client
 
     async def read():
-        async with asyncio.timeout(25), httpx.AsyncClient(timeout=10, follow_redirects=False) as http:
-            async with streamable_http_client(origin + '/mcp', http_client=http) as (incoming, outgoing, _):
+        async with asyncio.timeout(25), httpx2.AsyncClient(timeout=10, follow_redirects=False) as http:
+            async with streamable_http_client(origin + '/mcp', http_client=http) as (incoming, outgoing):
                 async with ClientSession(incoming, outgoing) as client:
-                    server = (await client.initialize()).serverInfo
+                    server = (await client.initialize()).server_info
                     reply = await client.call_tool('get_corpus_status', {})
-                    value = reply.structuredContent
+                    value = reply.structured_content
                     if value is None:
                         value = json.loads(reply.content[0].text, object_pairs_hook=_unique)
-                    if (reply.isError or server.name != 'AI Operations Manager' or value.get('status') != 'ok'
+                    if (reply.is_error or server.name != 'AI Operations Manager' or value.get('status') != 'ok'
                             or value.get('tool') != 'get_corpus_status'
                             or not DIGEST.fullmatch(value.get('snapshot', ''))
                             or value.get('data', {}).get('server_version') != server.version):
@@ -492,7 +492,7 @@ def main(argv=None):
         return 0
     except Refused as exc:
         print(json.dumps({'status': 'refused', 'reason': str(exc)}), file=sys.stderr)
-    except (AOMError, KeyError, TypeError, ValueError, OSError, httpx.HTTPError) as exc:
+    except (AOMError, KeyError, TypeError, ValueError, OSError, httpx2.HTTPError) as exc:
         print(json.dumps({'status': 'refused', 'reason': 'Unavailable or invalid preflight input.',
                           'error_type': type(exc).__name__}), file=sys.stderr)
     return 1

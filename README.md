@@ -70,10 +70,10 @@ The [information architecture and checks](docs/information-architecture.md) desc
 
 ## Install and run locally
 
-Clone this repository or extract a reviewed source package, then use that directory as your working directory. Create the virtual environment and store in sibling directories, as shown below, so generated files remain outside the source package. The build requires the store and source directories not to overlap. The recorded environment is Python 3.13.5 on macOS arm64 with SQLite FTS5 and JSON1. HTTP and stdio use MCP Python SDK 1.30.0 and the exact serving pins; compatibility with every Python version or platform has not been established.
+Clone this repository or extract a reviewed source package, then use that directory as your working directory. Create the virtual environment and store in sibling directories, as shown below, so generated files remain outside the source package. The build requires the store and source directories not to overlap. The recorded environment is Python 3.14.10 on macOS arm64 with SQLite FTS5 and JSON1. HTTP and stdio use MCP Python SDK 2.3.0 and the exact serving pins; compatibility with every Python version or platform has not been established.
 
 ```bash
-python3 -m venv ../aom-venv
+python3.14 -m venv ../aom-venv
 source ../aom-venv/bin/activate
 python -m pip install -r requirements-serving.lock
 python -B -m aom build --source-root . --selection selections/public.json --store ../aom-store

@@ -14,9 +14,9 @@ from aom.store import activate
 from scripts.check_engineering_contracts import validate
 
 ROOT = Path(__file__).resolve().parents[1]
-SDK = importlib.util.find_spec('mcp') is not None and importlib.util.find_spec('httpx') is not None
+SDK = importlib.util.find_spec('mcp') is not None and importlib.util.find_spec('httpx2') is not None
 if SDK:
-    import httpx
+    import httpx2
     from mcp import ClientSession
     from mcp.client.streamable_http import streamable_http_client
     from aom.hosting import PublicHosting
@@ -61,13 +61,13 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
         self.app = create_app(self.store, public=PublicHosting(self.origin, burst=1000, rate_per_second=1000))
 
     def web(self):
-        return httpx.AsyncClient(transport=httpx.ASGITransport(app=self.app), base_url=self.origin)
+        return httpx2.AsyncClient(transport=httpx2.ASGITransport(app=self.app), base_url=self.origin)
 
     @asynccontextmanager
     async def session(self):
         async with self.app.router.lifespan_context(self.app):
             async with self.web() as web:
-                async with streamable_http_client(self.origin + '/mcp', http_client=web) as (read, write, _):
+                async with streamable_http_client(self.origin + '/mcp', http_client=web) as (read, write):
                     async with ClientSession(read, write) as client:
                         await client.initialize()
                         yield client
@@ -90,13 +90,13 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                     ('Заявка зависла', []), ('Какая завтра погода?', [])):
                 with self.subTest(query=query):
                     response = await client.call_tool('search', {'query': query, 'kind': 'pattern'})
-                    self.assertEqual([], validate(response.structuredContent, schema['$defs']['response'], schema))
-                    v = response.structuredContent['data']['pattern_suggestions']
+                    self.assertEqual([], validate(response.structured_content, schema['$defs']['response'], schema))
+                    v = response.structured_content['data']['pattern_suggestions']
                     self.assertEqual(expected, [item['unit'] for item in v['candidates']])
                     self.assertIn('data.pattern_suggestions', response.content[1].text)
                     page = await web.get('/search', params={'q': query, 'kind': 'pattern'})
                     self.assertEqual(200, page.status_code)
-                    if not response.structuredContent['data']['total_matches']:
+                    if not response.structured_content['data']['total_matches']:
                         summary = ('Совпадений по всем словам запроса' if v['language'] == 'ru'
                                    else 'No material matched all the search words')
                         self.assertLess(page.text.index('id="pattern-choices"'), page.text.index(summary))
@@ -109,7 +109,7 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                     for card, link in zip(v['candidates'], html.links):
                         self.assertIn(card['unit'], block)
                         req = card['request']
-                        original = (await client.call_tool(req['tool'], req['arguments'])).structuredContent
+                        original = (await client.call_tool(req['tool'], req['arguments'])).structured_content
                         self.assertTrue(original['data']['complete'])
                         doc = ReaderHTML()
                         doc.feed((await web.get(link)).text)
@@ -133,13 +133,13 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                     for query in (section['id'], section['title']):
                         with self.subTest(query=query):
                             reply = (await client.call_tool('search', {
-                                'query': query, 'limit': 1, 'expected_snapshot': self.snapshot})).structuredContent
+                                'query': query, 'limit': 1, 'expected_snapshot': self.snapshot})).structured_content
                             self.assertEqual([], validate(reply, schema['$defs']['response'], schema))
                             first = reply['data']['results'][0]
                             match = first['matching_section']
                             self.assertEqual(section['id'], match['id'])
                             req = match['request']
-                            read = (await client.call_tool(req['tool'], req['arguments'])).structuredContent
+                            read = (await client.call_tool(req['tool'], req['arguments'])).structured_content
                             self.assertEqual(self.snapshot, read['snapshot'])
                             self.assertEqual(body[section['start']:section['end']], read['data']['text'])
                             html = ReaderHTML()
@@ -163,7 +163,7 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
         target = 'OM.P16:project-report'
         args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}
         async with self.session() as client, self.web() as web:
-            source = (await client.call_tool('read_section', {**args, 'section': start})).structuredContent
+            source = (await client.call_tool('read_section', {**args, 'section': start})).structured_content
             self.assertIn('#' + target + ')', source['data']['text'])
             page = ReaderHTML()
             page.feed((await web.get('/unit/' + start, params={
@@ -173,7 +173,7 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                              parse_qs(urlsplit(url).query))
             report = ReaderHTML()
             report.feed((await web.get(url)).text)
-            read = (await client.call_tool('read_section', {**args, 'section': target})).structuredContent
+            read = (await client.call_tool('read_section', {**args, 'section': target})).structured_content
             self.assertEqual(self.snapshot, read['snapshot'])
             self.assertEqual(read['data']['text'], ''.join(report.canonical))
 
@@ -193,7 +193,7 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                  ['OM.G09:incident-priority']),
             ]:
                 with self.subTest(query=query):
-                    result = (await client.call_tool('search', {'query': query})).structuredContent
+                    result = (await client.call_tool('search', {'query': query})).structured_content
                     self.assertEqual([], validate(result, schema['$defs']['response'], schema))
                     routes = result['data']['question_routes']
                     self.assertEqual(expected, [r['section'] for r in routes])
@@ -201,7 +201,7 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                     page.feed((await web.get('/search', params={'q': query})).text)
                     for route in routes:
                         req = route['request']
-                        read = (await client.call_tool(req['tool'], req['arguments'])).structuredContent
+                        read = (await client.call_tool(req['tool'], req['arguments'])).structured_content
                         self.assertEqual(self.snapshot, read['snapshot'])
                         body = read['data']['text']
                         self.assertIn(route['check'], body)
@@ -217,19 +217,19 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
     async def test_case_review_task_and_counts_for_the_same_query_in_mcp_and_html(self):
         schema = json.loads((ROOT / 'schemas/application-contract.schema.json').read_text())
         async with self.session() as client, self.web() as web:
-            result = (await client.call_tool('search', {'query': 'case review'})).structuredContent
+            result = (await client.call_tool('search', {'query': 'case review'})).structured_content
             self.assertEqual([], validate(result, schema['$defs']['response'], schema))
             self.assertGreater(result['data']['total_matches'], 0)
             route = result['data']['question_routes'][0]
             self.assertEqual('OM.G05:prepare-case-review', route['section'])
             request = route['request']
-            read = (await client.call_tool(request['tool'], request['arguments'])).structuredContent
+            read = (await client.call_tool(request['tool'], request['arguments'])).structured_content
             self.assertIn(route['check'], read['data']['text'])
             for query in ('QA', 'OM.C02', 'OM.G09:buffers', 'Which protection does this release or service need?',
                           'noresultsxyz'):
                 with self.subTest(query=query):
                     opts = {'kind': 'case', 'topic': 'library-use', 'limit': 1, 'detail_level': 'full'}
-                    result = (await client.call_tool('search', {'query': query, **opts})).structuredContent
+                    result = (await client.call_tool('search', {'query': query, **opts})).structured_content
                     self.assertEqual([], validate(result, schema['$defs']['response'], schema))
                     self.assertEqual(0, result['data']['total_matches'])
                     retries = [r for r in result['data']['recovery']['suggestions'] if 'total_matches' in r]
@@ -250,7 +250,7 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                                          (args['query'], args['limit'], args['detail_level'], args['expected_snapshot']))
                         self.assertIn({'q': [query], 'snapshot': [self.snapshot],
                                        **{k: [str(args[k])] for k in opts if k in args}}, links)
-                        found = (await client.call_tool(request['tool'], args)).structuredContent['data']
+                        found = (await client.call_tool(request['tool'], args)).structured_content['data']
                         self.assertGreater(found['total_matches'], 0)
                         self.assertEqual(retry['total_matches'], found['total_matches'])
                         self.assertIn(retry['label'], response.text)
@@ -357,14 +357,14 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(all('OM.G05' in tool.description for tool in tools.tools))
             usage = await client.call_tool('read_section', {
                 'publication': 'AOM.Library', 'section': 'OM.G05', 'expected_snapshot': self.snapshot})
-            self.assertTrue(usage.structuredContent['data']['complete'])
+            self.assertTrue(usage.structured_content['data']['complete'])
             for topic, uid in profiles.items():
                 with self.subTest(topic=topic):
                     self.assertIn(uid, status.content[1].text)
-                    self.assertIn(uid, usage.structuredContent['data']['text'])
+                    self.assertIn(uid, usage.structured_content['data']['text'])
                     result = await client.call_tool('search', {
                         'query': uid, 'topic': topic, 'expected_snapshot': self.snapshot})
-                    data = result.structuredContent['data']
+                    data = result.structured_content['data']
                     self.assertEqual([uid], [item['id'] for item in data['results']])
                     retry, guide = data['filter_context']['suggestions']
                     self.assertEqual(uid, guide['section'])
@@ -376,7 +376,7 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                                 'OM.G15': 'scheduled-walk-in-service-operations.md',
                                 'OM.G16': 'case-transaction-operations.md'}.get(uid, topic + '.md')
                     source = ROOT / 'corpus/en/overview' / filename
-                    self.assertEqual(source.read_text(), read.structuredContent['data']['text'])
+                    self.assertEqual(source.read_text(), read.structured_content['data']['text'])
         async with self.web() as web:
             response = await web.get('/')
             home = SearchHTML(response.text)
@@ -444,18 +444,18 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn('situation_entries', descriptions[tool])
             catalog = await client.call_tool('get_table_of_contents', {
                 'publication': 'AOM.Library', 'expected_snapshot': self.snapshot})
-            menu = catalog.structuredContent['data']['situation_entries']
+            menu = catalog.structured_content['data']['situation_entries']
             for query, key in [('glacier-marker', 'data'), ('context ' * 35, 'error')]:
                 response = await client.call_tool('search', {'query': query, 'expected_snapshot': self.snapshot})
-                self.assertEqual(menu, response.structuredContent[key]['situation_entries'])
+                self.assertEqual(menu, response.structured_content[key]['situation_entries'])
                 self.assertIn(key + '.situation_entries', response.content[1].text)
                 self.assertNotIn(query, response.content[1].text)
             for choice in menu['choices']:
                 request = choice['request']
                 read = await client.call_tool(request['tool'], request['arguments'])
-                self.assertFalse(read.isError)
-                self.assertEqual(self.snapshot, read.structuredContent['snapshot'])
-                self.assertTrue(read.structuredContent['data']['complete'])
+                self.assertFalse(read.is_error)
+                self.assertEqual(self.snapshot, read.structured_content['snapshot'])
+                self.assertTrue(read.structured_content['data']['complete'])
 
     async def test_mcp_search_shows_pattern_fit_and_conditional_continuations(self):
         schema = json.loads((ROOT / 'schemas/application-contract.schema.json').read_text())
@@ -465,8 +465,8 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
             async def search(query, **arguments):
                 response = await client.call_tool('search', {
                     'query': query, 'expected_snapshot': self.snapshot, **arguments})
-                self.assertFalse(response.isError)
-                value = response.structuredContent
+                self.assertFalse(response.is_error)
+                value = response.structured_content
                 self.assertEqual(value, json.loads(response.content[0].text))
                 self.assertEqual([], validate(value, schema['$defs']['response'], schema))
                 return value['data']
@@ -502,14 +502,14 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
             search = next(tool for tool in tools.tools if tool.name == 'search')
             for text in ('512', '32', '4096', 'error.recovery', 'data.filter_context'):
                 self.assertIn(text, search.description)
-            query_schema = search.inputSchema['properties']['query']
+            query_schema = search.input_schema['properties']['query']
             self.assertEqual([], validate('z' * 4096, query_schema, {}))
             self.assertTrue(validate('z' * 4097, query_schema, {}))
             query = 'z' * 513
             response = await client.call_tool('search', {
                 'query': query, 'topic': 'software-operations', 'expected_snapshot': self.snapshot})
-            self.assertTrue(response.isError)
-            result = response.structuredContent
+            self.assertTrue(response.is_error)
+            result = response.structured_content
             self.assertEqual(result, json.loads(response.content[0].text))
             self.assertEqual(self.snapshot, result['snapshot'])
             self.assertEqual('query_limit_exceeded', result['error']['details']['reason'])
@@ -523,8 +523,8 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn(query, hint)
             normal = await client.call_tool('search', {
                 'query': 'work request', 'topic': 'software-operations', 'expected_snapshot': self.snapshot})
-            self.assertFalse(normal.isError)
-            self.assertTrue(normal.structuredContent['data']['results'])
+            self.assertFalse(normal.is_error)
+            self.assertTrue(normal.structured_content['data']['results'])
             self.assertIn('data.filter_context', normal.content[1].text)
             self.assertNotIn('No matches', normal.content[1].text)
 

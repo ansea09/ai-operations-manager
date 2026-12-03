@@ -10,7 +10,7 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
-import httpx
+import httpx2
 
 from scripts import deploy_render as gate
 
@@ -162,8 +162,8 @@ class RenderPreflightTests(unittest.TestCase):
                 self.assertEqual(('GET', ORIGIN + '/ops/publication-policy'), (method, url))
                 self.assertFalse(kwargs['follow_redirects'])
                 self.assertEqual('no-cache', kwargs['headers']['Cache-Control'])
-                yield httpx.Response(status, text=body)
-            with self.subTest(status=status, body=body[:40]), patch.object(gate.httpx, 'stream', mock_stream):
+                yield httpx2.Response(status, text=body)
+            with self.subTest(status=status, body=body[:40]), patch.object(gate.httpx2, 'stream', mock_stream):
                 with self.assertRaises((ValueError, gate.Refused)):
                     gate.read_witness(ORIGIN, 5)
 

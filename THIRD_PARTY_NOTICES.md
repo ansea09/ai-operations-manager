@@ -4,11 +4,11 @@ The project's MIT and CC BY 4.0 grants cover the selected owned work. Third-part
 
 ## MCP Python SDK
 
-The adapters use the official [MCP Python SDK, version 1.30.0](https://github.com/modelcontextprotocol/python-sdk/tree/v1.30.0), distributed under MIT.
+The adapters use the official [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk), distributed under MIT. The [serving requirements](requirements-serving.lock) pin the SDK and its protocol types.
 
 Copyright (c) 2024 Anthropic, PBC
 
-The complete, unchanged [SDK MIT notice](LICENSES/MCP-Python-SDK-MIT.txt) is included from the [pinned upstream license](https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/v1.26.0/LICENSE). Preserve it for any SDK or example expression copied or adapted into the adapters. This notice is retained conservatively because the adapters were developed with the SDK's examples; it does not assert that every adapter statement originates in the SDK. The source package does not vendor the SDK distribution.
+The complete [SDK MIT notice](LICENSES/MCP-Python-SDK-MIT.txt) came from [SDK 1.26.0](https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/v1.26.0/LICENSE) and matches the [2.3.0 license](https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/v2.3.0/LICENSE) byte for byte. The adapters were developed with the SDK's examples. Preserve the notice for any SDK or example expression copied or adapted into the adapters. The source package does not vendor the SDK distribution.
 
 ## First Principles Framework
 
@@ -33,7 +33,7 @@ The [bibliography](corpus/bibliography.md) preserves author, title, edition and 
 
 ## Installed dependencies
 
-[DEPENDENCIES.json](DEPENDENCIES.json) lists the 31 serving pins and one optional authoring pin, with license expressions, exact-version PyPI metadata and upstream locations. Recipients install those dependencies from the requirements files. The package contains no wheels, virtual environment, interpreter, container image or bundled native libraries.
+[DEPENDENCIES.json](DEPENDENCIES.json) lists the serving and optional authoring dependencies with license expressions, exact-version PyPI metadata and upstream locations. Recipients install those dependencies from the requirements files. The package contains no wheels, virtual environment, interpreter, container image or bundled native libraries.
 
 The inventory describes the declared Python dependencies. It is not a complete inventory of components compiled into every platform-specific wheel. Redistributing an installed environment or binary bundle requires preserving the applicable component licenses and notices, including covered-source obligations where relevant. Such a bundle is outside this source package.
 

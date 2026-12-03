@@ -4,12 +4,13 @@ import argparse
 import asyncio
 import copy
 from contextvars import ContextVar
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 import hashlib
 import ipaddress
 import json
 import logging
 import math
+import os
 from pathlib import Path
 import re
 import ssl
@@ -17,9 +18,11 @@ import time
 from urllib.parse import urlsplit
 
 import anyio
-import httpx
-from mcp import ClientSession
+import certifi
+import httpx2
+from mcp import ClientSession, MCPError
 from mcp.client.streamable_http import streamable_http_client
+from mcp.types import REQUEST_TIMEOUT
 
 GUIDE = 'OM.G05'
 HASH = re.compile(r'[a-f0-9]{64}')
@@ -78,9 +81,14 @@ class ProbeTrace:
         self.tls_trace_available = False
 
     def ssl_context(self):
-        # Match HTTPX's existing trust/env defaults; do not disable verification
-        # or change protocol/cipher negotiation for the sake of diagnostics.
-        context = httpx.create_ssl_context()
+        # Retain the probe's CA selection. A native truststore wrapper on
+        # macOS can accept _msg_callback without delivering handshake events.
+        if cafile := os.environ.get('SSL_CERT_FILE'):
+            context = ssl.create_default_context(cafile=cafile)
+        elif capath := os.environ.get('SSL_CERT_DIR'):
+            context = ssl.create_default_context(capath=capath)
+        else:
+            context = ssl.create_default_context(cafile=certifi.where())
         if hasattr(context, '_msg_callback'):
             try:
                 context._msg_callback = self.tls_message
@@ -120,7 +128,7 @@ class ProbeTrace:
             value = json.loads(request.content)
             if not isinstance(value, dict):
                 value = {}
-        except (ValueError, httpx.RequestNotRead):
+        except (ValueError, httpx2.RequestNotRead):
             value = {}
         method = value.get('method')
         row = {'rpc_method': method if method in RPC_METHODS else 'other',
@@ -172,7 +180,7 @@ class ProbeTrace:
                     self.active_tls = None
                     stream, pending_tls = pending_tls, None
                     # During the handshake the pool does not yet own the
-                    # stream. httpcore handles ordinary TLS errors, but
+                    # stream. httpcore2 handles ordinary TLS errors, but
                     # cancellation by the MCP session bypasses that cleanup.
                     if (action == 'failed' and stream is not None
                             and isinstance(info.get('exception'), asyncio.CancelledError)):
@@ -201,14 +209,14 @@ class ProbeTrace:
         # A reused connection has no connect/start_tls events on this request.
         connection_details(row, response.extensions.get('network_stream'))
         if response.status_code == 202 and row['rpc_method'] == 'notifications/initialized':
-            # MCP SDK 1.30 returns on 202 without consuming the HTTP stream.
+            # The MCP SDK returns on 202 without consuming the HTTP stream.
             # Even an empty body must reach EOF to make HTTP/1.1 reusable.
             # Otherwise every first tool call pays for another TCP/TLS handshake.
             size = 0
             async for chunk in response.aiter_bytes():
                 size += len(chunk)
                 if size > 65536:
-                    raise httpx.RemoteProtocolError('Notification response exceeds the probe limit.')
+                    raise httpx2.RemoteProtocolError('Notification response exceeds the probe limit.')
             row['phase'] = 'complete'
             state['finished'] = time.monotonic()
             state['finished_wall'] = time.time()
@@ -258,22 +266,22 @@ def transient_failure(exc):
         if isinstance(chain, ssl.SSLCertVerificationError):
             return False
         chain = chain.__cause__ or chain.__context__
-    return (isinstance(exc, (httpx.ConnectTimeout, httpx.ReadTimeout, httpx.WriteTimeout,
-                            httpx.ConnectError, httpx.ReadError, httpx.WriteError))
-            or getattr(getattr(exc, 'error', None), 'code', None) == 408)
+    return (isinstance(exc, (httpx2.ConnectTimeout, httpx2.ReadTimeout, httpx2.WriteTimeout,
+                            httpx2.ConnectError, httpx2.ReadError, httpx2.WriteError))
+            or isinstance(exc, MCPError) and exc.code == REQUEST_TIMEOUT)
 
 
 def failure(exc):
     if isinstance(exc, BaseExceptionGroup):
         return failure(exc.exceptions[0])
-    for cls, kind in ((httpx.ConnectTimeout, 'connect'), (httpx.ReadTimeout, 'read'),
-                      (httpx.WriteTimeout, 'write'), (httpx.PoolTimeout, 'pool'),
+    for cls, kind in ((httpx2.ConnectTimeout, 'connect'), (httpx2.ReadTimeout, 'read'),
+                      (httpx2.WriteTimeout, 'write'), (httpx2.PoolTimeout, 'pool'),
                       (TimeoutError, 'operation')):
         if isinstance(exc, cls):
             return {'reason': 'timeout', 'timeout_kind': kind}
-    if getattr(getattr(exc, 'error', None), 'code', None) == 408:
+    if isinstance(exc, MCPError) and exc.code == REQUEST_TIMEOUT:
         return {'reason': 'timeout', 'timeout_kind': 'mcp_response'}
-    if isinstance(exc, httpx.HTTPStatusError):
+    if isinstance(exc, httpx2.HTTPStatusError):
         return {'reason': 'http_error', 'http_status': exc.response.status_code}
     return {'reason': 'transport_error'}
 
@@ -333,7 +341,7 @@ async def operation(client, context, tool, args, trace):
         fields['retryable'] = transient_failure(exc)
     else:
         try:
-            value = result.structuredContent
+            value = result.structured_content
             if value['tool'] != tool:
                 raise ValueError()
             reported = value['snapshot']
@@ -346,7 +354,7 @@ async def operation(client, context, tool, args, trace):
                     fields['reason'] = 'snapshot_mismatch'
                 else:
                     fields['reason'] = code if code in ('invalid_argument', 'unavailable', 'not_found') else 'application_error'
-            elif (value['status'] == 'ok' and not result.isError and snapshot
+            elif (value['status'] == 'ok' and not result.is_error and snapshot
                   and (not expected or snapshot == expected)):
                 fields.update(validated_fields(tool, value['data']))
                 outcome = 'ok'
@@ -365,11 +373,11 @@ async def sample(url, number, timeout, *, connect_timeout=None, context_extra=No
     ok = True
     trace = ProbeTrace()
     try:
-        async with httpx.AsyncClient(timeout=httpx.Timeout(timeout, connect=connect_timeout or timeout),
+        async with httpx2.AsyncClient(timeout=httpx2.Timeout(timeout, connect=connect_timeout or timeout),
                 follow_redirects=False, verify=trace.ssl_context(),
                 event_hooks={'request': [trace.request], 'response': [trace.response]}) as http:
-            async with streamable_http_client(url, http_client=http, terminate_on_close=False) as (read, write, _):
-                async with ClientSession(read, write, read_timeout_seconds=timedelta(seconds=timeout)) as client:
+            async with streamable_http_client(url, http_client=http, terminate_on_close=False) as (read, write):
+                async with ClientSession(read, write, read_timeout_seconds=timeout) as client:
                     if not await setup_operation(client, context, 'initialize', trace):
                         for name in ('tools/list', *TOOLS):
                             emit(context, name, 'skipped', reason='initialization_failed')

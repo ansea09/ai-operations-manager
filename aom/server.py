@@ -99,15 +99,12 @@ def _inline_schema(value, document):
 
 
 def make_mcp(library, *, public=False, contact_guidance=''):
+    from mcp import MCPError
     from mcp.server.lowlevel import Server
     import mcp.types as types
+    from pydantic import ValidationError
     _bound_sdk_diagnostics()
     mode = 'Public methods library.' if public else 'Local methods library.'
-    server = Server('AI Operations Manager', version=__version__, website_url=library.public_origin,
-                    icons=[types.Icon(**icon(library.public_origin))],
-                    instructions='Use for operational decisions, including what to tell a recipient, whether work is complete, and what to verify before acting. ' + mode + ' No installed skill is required. ' + BOOTSTRAP
-                    + (' ' + contact_guidance if contact_guidance else '')
-                    + '\n\n' + EDITORIAL_GUIDANCE)
     schema = json.loads((Path(__file__).resolve().parents[1] / 'schemas/application-contract.schema.json').read_text())
     definitions = []
     for source_branch in schema['$defs']['request']['oneOf']:
@@ -118,22 +115,21 @@ def make_mcp(library, *, public=False, contact_guidance=''):
             description += (' When citing a passage, copy citation.url exactly. If absent, give the section ID'
                             ' and edition in plain text. Do not construct a web link from source_path.')
         definitions.append(types.Tool(name=name, description=description + '\n\n' + ENTRY_FALLBACK,
-            inputSchema=branch['properties']['arguments'],
-            annotations=types.ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)))
+            input_schema=branch['properties']['arguments'],
+            annotations=types.ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)))
 
-    @server.list_tools()
-    async def list_tools():
-        return definitions
+    async def list_tools(_ctx, _params):
+        return types.ListToolsResult(tools=definitions)
 
-    @server.call_tool(validate_input=False)
-    async def call_tool(name, arguments):
+    async def call_tool(_ctx, params):
         # Library validation returns bounded diagnostics rather than reflecting
         # arbitrary caller input in SDK-generated validation errors.
         import anyio
+        name, arguments = params.name, params.arguments or {}
         try:
             result = await anyio.to_thread.run_sync(library.call, {'tool': name, 'arguments': arguments})
         except Exception:
-            return types.CallToolResult(content=[types.TextContent(type='text', text='Unsupported library operation.')], isError=True)
+            return types.CallToolResult(content=[types.TextContent(type='text', text='Unsupported library operation.')], is_error=True)
         content = [types.TextContent(type='text', text=json.dumps(result, ensure_ascii=False))]
         hint = response_guidance(result)
         if public and result.get('error', {}).get('code') == 'snapshot_mismatch' and name in {'read_section', 'read_pattern'}:
@@ -149,7 +145,27 @@ def make_mcp(library, *, public=False, contact_guidance=''):
         if name == 'get_corpus_status' and result['status'] == 'ok':
             content.append(types.TextContent(type='text', text=EDITORIAL_GUIDANCE,
                 annotations=types.Annotations(audience=['assistant'])))
-        return types.CallToolResult(content=content, structuredContent=result, isError=result['status'] != 'ok')
+        return types.CallToolResult(content=content, structured_content=result, is_error=result['status'] != 'ok')
+
+    async def bounded_errors(ctx, call_next):
+        # SDK 2 includes the unknown method name in error.data. Keep protocol
+        # codes usable for negotiation without echoing client text on stdio.
+        try:
+            return await call_next(ctx)
+        except MCPError as exc:
+            if exc.code == types.METHOD_NOT_FOUND:
+                raise MCPError(types.METHOD_NOT_FOUND, 'Method not found') from None
+            raise
+        except ValidationError:
+            raise MCPError(types.INVALID_PARAMS, 'Invalid request parameters') from None
+
+    server = Server('AI Operations Manager', version=__version__, website_url=library.public_origin,
+                    icons=[types.Icon(**icon(library.public_origin))],
+                    instructions='Use for operational decisions, including what to tell a recipient, whether work is complete, and what to verify before acting. ' + mode + ' No installed skill is required. ' + BOOTSTRAP
+                    + (' ' + contact_guidance if contact_guidance else '')
+                    + '\n\n' + EDITORIAL_GUIDANCE,
+                    on_list_tools=list_tools, on_call_tool=call_tool)
+    server.middleware.append(bounded_errors)
     return server
 
 
@@ -1353,11 +1369,11 @@ def create_app(store, *, public=None, ready_snapshot=None):
                             candidate = value.get('id')
                             if type(candidate) is int or (type(candidate) is str and len(candidate) <= 128):
                                 correlation = candidate
-                        envelope = types.JSONRPCMessage.model_validate(value).root
+                        envelope = types.jsonrpc_message_adapter.validate_python(value, by_name=False)
                         if isinstance(envelope, types.JSONRPCRequest):
-                            types.ClientRequest.model_validate(envelope.model_dump(exclude_none=True))
+                            types.client_request_adapter.validate_python(value, by_name=False)
                         elif isinstance(envelope, types.JSONRPCNotification):
-                            types.ClientNotification.model_validate(envelope.model_dump(exclude_none=True))
+                            types.client_notification_adapter.validate_python(value, by_name=False)
                         else:
                             raise ValueError('Unsolicited response')
                     except (ValueError, TypeError, UnicodeError):

@@ -19,9 +19,9 @@ from aom.navigation import select_text
 from aom.store import activate
 
 ROOT = Path(__file__).resolve().parents[1]
-SDK = importlib.util.find_spec('mcp') is not None and importlib.util.find_spec('httpx') is not None
+SDK = importlib.util.find_spec('mcp') is not None and importlib.util.find_spec('httpx2') is not None
 if SDK:
-    import httpx
+    import httpx2
     from aom.server import create_app
 
 
@@ -97,7 +97,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
         self.units = {unit['metadata']['id']: unit for unit in self.selection['units']}
 
     def web(self):
-        return httpx.AsyncClient(transport=httpx.ASGITransport(app=self.app), base_url=self.settings.origin)
+        return httpx2.AsyncClient(transport=httpx2.ASGITransport(app=self.app), base_url=self.settings.origin)
 
     def params(self, **extra):
         return {'publication': 'AOM.Library', 'snapshot': self.snapshot, **extra}
@@ -285,7 +285,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
         subset = build(ROOT / 'examples/i1/s1', Path('selection.json'), self.store)['snapshot']
         activate(self.store, subset, self.snapshot)
         app = create_app(self.store)
-        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://localhost') as web:
+        async with httpx2.AsyncClient(transport=httpx2.ASGITransport(app=app), base_url='http://localhost') as web:
             response = await web.get('/')
             self.assertEqual(200, response.status_code)
             home = ReaderHTML()
@@ -497,7 +497,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
         activate(self.store, old, self.snapshot)
         path = '/unit/FIX.P01'
         app = create_app(self.store)
-        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://localhost') as web:
+        async with httpx2.AsyncClient(transport=httpx2.ASGITransport(app=app), base_url='http://localhost') as web:
             before = await web.get(path, params={'publication': 'FIX.LIBRARY', 'snapshot': old})
             self.assertEqual(200, before.status_code)
             page = ReaderHTML()

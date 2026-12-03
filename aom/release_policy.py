@@ -45,6 +45,12 @@ def _failure(exc):
     if isinstance(exc, PublicationPolicyError):
         return exc
     if isinstance(exc, HTTPError):
+        # urllib raises before the response context is entered. Release that
+        # response before retrying or consulting a second policy source.
+        try:
+            exc.close()
+        except OSError:
+            pass  # A close failure must not change the received HTTP decision.
         return _http_failure(exc.code)
     cause = exc.reason if isinstance(exc, URLError) else exc
     if isinstance(cause, ssl.SSLCertVerificationError):

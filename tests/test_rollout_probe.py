@@ -15,9 +15,9 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-SDK = importlib.util.find_spec('mcp') is not None and importlib.util.find_spec('httpx') is not None
+SDK = importlib.util.find_spec('mcp') is not None and importlib.util.find_spec('httpx2') is not None
 if SDK:
-    import httpx
+    import httpx2
     from mcp import ClientSession
     from mcp.client.streamable_http import streamable_http_client
     spec = importlib.util.spec_from_file_location('probe_rollout',
@@ -71,19 +71,19 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
             if value['method'] == 'initialize':
                 initializations += 1
                 if initializations <= failures:
-                    raise httpx.ConnectTimeout('private diagnostic detail')
+                    raise httpx2.ConnectTimeout('private diagnostic detail')
             if slow:
                 await asyncio.sleep(1)
             if value['method'] == 'notifications/initialized':
-                return httpx.Response(202)
-            return httpx.Response(200, json=self.tool_reply(value, bad_digest=bad_digest))
+                return httpx2.Response(202)
+            return httpx2.Response(200, json=self.tool_reply(value, bad_digest=bad_digest))
 
-        base = httpx.AsyncClient
+        base = httpx2.AsyncClient
         def factory(**kwargs):
-            return base(transport=httpx.MockTransport(handle), **kwargs)
+            return base(transport=httpx2.MockTransport(handle), **kwargs)
         output = io.StringIO()
         start = time.monotonic()
-        with patch.object(probe.httpx, 'AsyncClient', factory), redirect_stdout(output):
+        with patch.object(probe.httpx2, 'AsyncClient', factory), redirect_stdout(output):
             result = await probe.resilient_sample('https://library.example/mcp', 1,
                 self.settings(mode=mode, sample_timeout=sample_timeout))
         rows = [json.loads(line) for line in output.getvalue().splitlines()]
@@ -134,10 +134,10 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_certificate_application_and_mixed_group_failures_are_not_retryable(self):
         cert = ssl.SSLCertVerificationError('private certificate detail')
-        wrapped = httpx.ConnectError('private URL')
+        wrapped = httpx2.ConnectError('private URL')
         wrapped.__cause__ = cert
-        for error in [wrapped, ValueError('bad content'), httpx.PoolTimeout('capacity'),
-                      ExceptionGroup('mixed', [httpx.ConnectTimeout('temporary'), cert])]:
+        for error in [wrapped, ValueError('bad content'), httpx2.PoolTimeout('capacity'),
+                      ExceptionGroup('mixed', [httpx2.ConnectTimeout('temporary'), cert])]:
             self.assertFalse(probe.transient_failure(error))
 
     async def test_stalled_tls_keeps_actual_peer_and_client_hello(self):
@@ -163,7 +163,7 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
         output = io.StringIO()
         try:
             with redirect_stdout(output):
-                # Cancel mid-handshake before HTTPX's own connect timeout.
+                # Cancel mid-handshake before the HTTP client's connect timeout.
                 ok = await probe.sample(f'https://127.0.0.1:{port}/mcp', 1, .2, connect_timeout=2)
             self.assertFalse(ok)
             self.assertTrue(accepted.done())
@@ -205,7 +205,10 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
             task = asyncio.current_task()
             tasks.add(task)
             try:
-                await reader.readuntil(b'\r\n\r\n')
+                headers = await reader.readuntil(b'\r\n\r\n')
+                length = next(int(line.split(b':', 1)[1]) for line in headers.lower().splitlines()
+                              if line.startswith(b'content-length:'))
+                await reader.readexactly(length)
                 writer.write(b'HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\n{}')
                 await writer.drain()
             finally:
@@ -224,14 +227,13 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
             server_context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
             server_context.load_cert_chain(cert_path, key_path)
             server_context.set_alpn_protocols(['http/1.1'])
-            client_context = ssl.create_default_context(cafile=str(cert_path))
             trace = probe.ProbeTrace()
-            with patch.object(probe.httpx, 'create_ssl_context', return_value=client_context):
+            with patch.dict('os.environ', SSL_CERT_FILE=str(cert_path)):
                 verify = trace.ssl_context()
             server = await asyncio.start_server(serve, '127.0.0.1', 0, ssl=server_context)
             port = server.sockets[0].getsockname()[1]
             try:
-                async with httpx.AsyncClient(verify=verify, timeout=2,
+                async with httpx2.AsyncClient(verify=verify, timeout=2,
                         event_hooks={'request': [trace.request], 'response': [trace.response]}) as client:
                     await client.post(f'https://127.0.0.1:{port}/mcp', json={'method': 'initialize'})
             finally:
@@ -253,7 +255,7 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_handshake_payloads_are_ignored_and_message_log_is_bounded(self):
         trace = probe.ProbeTrace()
-        request = httpx.Request('POST', 'https://example.test', json={'method': 'initialize'})
+        request = httpx2.Request('POST', 'https://example.test', json={'method': 'initialize'})
         await trace.request(request)
         await request.extensions['trace']('connection.start_tls.started', {})
         for _ in range(50):
@@ -305,9 +307,9 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
                 before = connections
                 trace = probe.ProbeTrace()
                 hooks = {'request': [trace.request], 'response': [trace.response]} if consume else {}
-                async with httpx.AsyncClient(event_hooks=hooks, timeout=2) as http:
-                    async with streamable_http_client(url, http_client=http, terminate_on_close=False) as (read, write, _):
-                        async with ClientSession(read, write, read_timeout_seconds=timedelta(seconds=2)) as client:
+                async with httpx2.AsyncClient(event_hooks=hooks, timeout=2) as http:
+                    async with streamable_http_client(url, http_client=http, terminate_on_close=False) as (read, write):
+                        async with ClientSession(read, write, read_timeout_seconds=2) as client:
                             await client.initialize()
                             await client.list_tools()
                             await client.list_tools()
@@ -328,17 +330,17 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
         async def handle(request):
             value = json.loads(request.content)
             methods.append(value['method'])
-            if value['method'] == 'notifications/initialized':
-                return httpx.Response(202)
+            if value['method'] in ('notifications/initialized', 'notifications/cancelled'):
+                return httpx2.Response(202)
             if value['method'] == 'tools/list':
                 await asyncio.sleep(.2)
-            return httpx.Response(200, json=rpc_result(value))
+            return httpx2.Response(200, json=rpc_result(value))
 
-        base = httpx.AsyncClient
+        base = httpx2.AsyncClient
         def factory(**kwargs):
-            return base(transport=httpx.MockTransport(handle), **kwargs)
+            return base(transport=httpx2.MockTransport(handle), **kwargs)
         output = io.StringIO()
-        with patch.object(probe.httpx, 'AsyncClient', factory), redirect_stdout(output):
+        with patch.object(probe.httpx2, 'AsyncClient', factory), redirect_stdout(output):
             ok = await probe.sample('https://library.example/mcp', 1, .03)
         rows = [json.loads(line) for line in output.getvalue().splitlines()]
         self.assertFalse(ok)
@@ -351,7 +353,7 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_trace_distinguishes_tls_and_response_wait_without_private_data(self):
         trace = probe.ProbeTrace()
-        request = httpx.Request('POST', 'https://library.example/mcp?secret-query',
+        request = httpx2.Request('POST', 'https://library.example/mcp?secret-query',
             headers={'Authorization': 'secret-header'},
             json={'method': 'tools/call', 'params': {'name': 'search', 'arguments': {'query': 'private-query'}}})
         with patch.object(probe.time, 'monotonic', return_value=0):
@@ -373,21 +375,21 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
     async def test_non_json_and_unknown_rpc_names_are_not_logged(self):
         trace = probe.ProbeTrace()
         for body in (b'private-invalid-json', b'{"method":"private-method"}', b'{"method":"tools/call","params":null}'):
-            await trace.request(httpx.Request('POST', 'https://example.test', content=body))
+            await trace.request(httpx2.Request('POST', 'https://example.test', content=body))
         serialized = json.dumps(trace.since(0))
         self.assertNotIn('private-', serialized)
 
     async def test_notification_body_is_bounded(self):
         trace = probe.ProbeTrace()
-        request = httpx.Request('POST', 'https://example.test', json={'method': 'notifications/initialized'})
+        request = httpx2.Request('POST', 'https://example.test', json={'method': 'notifications/initialized'})
         await trace.request(request)
-        response = httpx.Response(202, content=b'x' * 65537, request=request)
-        with self.assertRaises(httpx.RemoteProtocolError):
+        response = httpx2.Response(202, content=b'x' * 65537, request=request)
+        with self.assertRaises(httpx2.RemoteProtocolError):
             await trace.response(response)
 
     async def test_timeout_types_and_group_do_not_retain_exception_text(self):
-        for cls, kind in ((httpx.ConnectTimeout, 'connect'), (httpx.ReadTimeout, 'read'),
-                          (httpx.PoolTimeout, 'pool'), (httpx.WriteTimeout, 'write'), (TimeoutError, 'operation')):
+        for cls, kind in ((httpx2.ConnectTimeout, 'connect'), (httpx2.ReadTimeout, 'read'),
+                          (httpx2.PoolTimeout, 'pool'), (httpx2.WriteTimeout, 'write'), (TimeoutError, 'operation')):
             self.assertEqual({'reason': 'timeout', 'timeout_kind': kind},
                              probe.failure(ExceptionGroup('private', [cls('private')])) )
 

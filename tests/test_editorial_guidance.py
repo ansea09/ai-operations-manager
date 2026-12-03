@@ -16,9 +16,9 @@ from aom.store import activate
 
 ROOT = Path(__file__).resolve().parents[1]
 MARKER = 'AOM editorial guidance v2.2.3 (not source text):'
-SDK = importlib.util.find_spec('mcp') is not None and importlib.util.find_spec('httpx') is not None
+SDK = importlib.util.find_spec('mcp') is not None and importlib.util.find_spec('httpx2') is not None
 if SDK:
-    import httpx
+    import httpx2
     from mcp import ClientSession, StdioServerParameters
     from mcp.client.stdio import stdio_client
     from mcp.client.streamable_http import streamable_http_client
@@ -47,16 +47,16 @@ class EditorialGuidanceTests(unittest.IsolatedAsyncioTestCase):
         app = app or self.app
         origin = origin or self.origin
         async with app.router.lifespan_context(app):
-            async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=origin) as http:
-                async with streamable_http_client(origin + '/mcp', http_client=http) as (read, write, _):
+            async with httpx2.AsyncClient(transport=httpx2.ASGITransport(app=app), base_url=origin) as http:
+                async with streamable_http_client(origin + '/mcp', http_client=http) as (read, write):
                     async with ClientSession(read, write) as client:
                         initialized = await client.initialize()
                         yield client, initialized
 
     def assert_delivery(self, response, expected, *, editorial):
-        self.assertEqual(expected, response.structuredContent)
+        self.assertEqual(expected, response.structured_content)
         self.assertEqual(expected, json.loads(response.content[0].text))
-        self.assertEqual(expected['status'] != 'ok', response.isError)
+        self.assertEqual(expected['status'] != 'ok', response.is_error)
         texts = [json.dumps(expected, ensure_ascii=False)]
         hint = response_guidance(expected)
         if hint:
@@ -64,7 +64,7 @@ class EditorialGuidanceTests(unittest.IsolatedAsyncioTestCase):
         if editorial:
             texts.append(EDITORIAL_GUIDANCE)
         self.assertEqual(texts, [block.text for block in response.content])
-        self.assertNotIn(MARKER, json.dumps(response.structuredContent))
+        self.assertNotIn(MARKER, json.dumps(response.structured_content))
         for block in response.content:
             self.assertEqual('text', block.type)
             if block.text == EDITORIAL_GUIDANCE:
@@ -100,7 +100,7 @@ class EditorialGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 response = await client.call_tool(request['tool'], request['arguments'])
                 self.assert_delivery(response, expected, editorial=True)
                 self.assertIn(PARTIAL_STARTUP, response.content[1].text)
-                startup = response.structuredContent['data']['startup']
+                startup = response.structured_content['data']['startup']
                 self.assertFalse(startup['complete'])
                 pieces = [startup['items'][0]['data']['text']]
                 for _ in range(32):
@@ -112,7 +112,7 @@ class EditorialGuidanceTests(unittest.IsolatedAsyncioTestCase):
                     expected = self.app.state.library.call(request)
                     response = await client.call_tool(request['tool'], request['arguments'])
                     self.assert_delivery(response, expected, editorial=False)
-                    startup = response.structuredContent['data']
+                    startup = response.structured_content['data']
                     part = startup['items'][0]['data']
                     self.assertEqual(sum(map(len, pieces)), part['offset'])
                     pieces.append(part['text'])
@@ -170,7 +170,7 @@ class EditorialGuidanceTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_website_status_catalogue_and_llms_remain_free_of_editorial_guidance(self):
         async with self.app.router.lifespan_context(self.app):
-            async with httpx.AsyncClient(transport=httpx.ASGITransport(app=self.app),
+            async with httpx2.AsyncClient(transport=httpx2.ASGITransport(app=self.app),
                                          base_url=self.origin) as http:
                 for path in ('/', '/llms.txt', '/.well-known/ai-catalog.json', '/status',
                              '/connect', '/privacy',
