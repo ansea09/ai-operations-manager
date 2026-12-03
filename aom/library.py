@@ -26,6 +26,7 @@ from .constraints import (IDENTIFIER, SECTION_IDENTIFIER, valid_topic, QUERY_LIM
                           TOKEN_LIMIT, QUERY_INPUT_LIMIT, query_limit_details)
 from .snapshot import PUBLIC_SCOPE, PUBLIC_SCOPES, read_unit, verify_index, verify_snapshot
 from .search import SectionLookup, make_snippet, search_phrase_query, search_terms
+from .situations import pattern_suggestions
 from .discovery import (browse_questions, discovery_sources, kind_label, profile_filter_context, profile_route, question_routes, recovery_needed, search_recovery,
                         situation_entries, software_subprofiles, SOFTWARE_OVERVIEW, software_decisions,
                         work_question_match, work_question_routes)
@@ -998,4 +999,15 @@ class Library:
             context = profile_filter_context(args, snapshot, available_sections=sections, counts=counts)
             if context:
                 data["filter_context"] = context
+        # Keep the literal result set and cursor completely independent. Do not
+        # reinterpret even a filtered-out exact address or title as a situation.
+        name = query.strip()
+        if (first_lookup and args.get("kind") in (None, "pattern")
+                and "AOM.Library" in handle.publications
+                and not re.fullmatch(r"OM\.\S+", name, re.I)
+                and not handle.lookup.matches(name)
+                and not any(u["title"].casefold() == name.casefold() for u in handle.units.values())):
+            suggestions = pattern_suggestions(query, snapshot, handle.entries, topic=args.get("topic"))
+            if suggestions and (suggestions["status"] != "no_match" or not results or show_directory):
+                data["pattern_suggestions"] = suggestions
         return data

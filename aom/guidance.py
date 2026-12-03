@@ -71,6 +71,17 @@ def response_guidance(result):
             return PARTIAL_STARTUP
         if result.get('tool') == 'search':
             hints = []
+            suggestion = result['data'].get('pattern_suggestions', {})
+            if suggestion.get('status') == 'clarify':
+                hints.append('Use data.pattern_suggestions.question to distinguish the cases. '
+                             'Ask the reader only if the answer is still missing.')
+            if suggestion.get('candidates'):
+                hints.append('Check data.pattern_suggestions.candidates against the situation. '
+                             'Read the applicable complete pattern via its pinned request before use.')
+            if suggestion.get('status') == 'no_match':
+                hints.append('data.pattern_suggestions found no pattern for this wording and filters. '
+                             'Do not infer a recommendation from navigation aids or force an operating '
+                             'method on an unrelated question.')
             if result['data'].get('filter_context'):
                 hints.append(PROFILE_FILTER)
             if result['data'].get('question_routes'):
@@ -80,7 +91,7 @@ def response_guidance(result):
                 hints.append('Choose an optional starting point from data.situation_entries and follow its pinned read_section request.')
             if result['data'].get('browse_questions'):
                 hints.append('You can choose a decision from data.browse_questions, an unranked directory for the whole publication.')
-            if not result['data']['results']:
+            if not result['data']['results'] and suggestion.get('status') not in ('suggested', 'clarify'):
                 hints.append(EMPTY_SEARCH)
             return ' '.join(hints) or None
         return None

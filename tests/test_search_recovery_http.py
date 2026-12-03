@@ -80,6 +80,42 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
             if target.path.startswith(('/search', '/unit/', '/publication/')):
                 self.assertEqual([self.snapshot], parse_qs(target.query).get('snapshot'), url)
 
+    async def test_situation_choices_open_one_canonical_pattern_in_html_and_mcp(self):
+        from tests.test_information_hosting import ReaderHTML
+        schema = json.loads((ROOT / 'schemas/application-contract.schema.json').read_bytes())
+        async with self.session() as client, self.web() as web:
+            for query, expected in (
+                    ('Работу передали, но непонятно кто принял.', ['OM.P12']),
+                    ('Which date can we promise for delivery?', ['OM.P06']),
+                    ('Заявка зависла', []), ('Какая завтра погода?', [])):
+                with self.subTest(query=query):
+                    response = await client.call_tool('search', {'query': query, 'kind': 'pattern'})
+                    self.assertEqual([], validate(response.structuredContent, schema['$defs']['response'], schema))
+                    v = response.structuredContent['data']['pattern_suggestions']
+                    self.assertEqual(expected, [item['unit'] for item in v['candidates']])
+                    self.assertIn('data.pattern_suggestions', response.content[1].text)
+                    page = await web.get('/search', params={'q': query, 'kind': 'pattern'})
+                    self.assertEqual(200, page.status_code)
+                    if not response.structuredContent['data']['total_matches']:
+                        summary = ('Совпадений по всем словам запроса' if v['language'] == 'ru'
+                                   else 'No material matched all the search words')
+                        self.assertLess(page.text.index('id="pattern-choices"'), page.text.index(summary))
+                    block = page.text.split('id="pattern-choices">', 1)[1].split('</section>', 1)[0]
+                    html = SearchHTML(block)
+                    self.assertEqual(len(expected), len(html.links))
+                    self.assert_pinned_links(html)
+                    if not expected:
+                        self.assertIn(v.get('question') or v['message'], block)
+                    for card, link in zip(v['candidates'], html.links):
+                        self.assertIn(card['unit'], block)
+                        req = card['request']
+                        original = (await client.call_tool(req['tool'], req['arguments'])).structuredContent
+                        self.assertTrue(original['data']['complete'])
+                        doc = ReaderHTML()
+                        doc.feed((await web.get(link)).text)
+                        self.assertEqual(original['data']['text'], ''.join(doc.canonical))
+                        self.assertIn(card['when'].splitlines()[0], original['data']['text'])
+
     async def test_exact_headings_and_ids_open_the_same_passage_on_the_site_and_mcp(self):
         from tests.test_information_hosting import ReaderHTML
         schema = json.loads((ROOT / 'schemas/application-contract.schema.json').read_text())
