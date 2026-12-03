@@ -1,6 +1,6 @@
 # Finding and connecting operations methods
 
-Version 0.25.0 · 2 December 2026
+Software Operations navigation · 3 December 2026
 
 ## Purpose and readers
 
@@ -10,19 +10,21 @@ Operations managers use the subject overview and question routes to select a use
 
 ## Software decisions within one domain
 
+The Software Operations link on the homepage and in the catalogue opens `/software-operations`. The MCP catalogue preserves the full G09 request and adds an optional `overview` request. A complete standalone read of that overview offers `data.decision_entries` during discovery. Each entry includes a question, the recipient’s result, the kind of material and a compact reading request at the same snapshot. The website uses the same entries. The older topic filter still selects G09 only. Full guides, their section addresses and shared methods keep their identities. The 0.10 and 0.11 reading rules below describe those historical editions.
+
 The homepage and catalogue list two optional readings under Software Operations. [Project Organizations](../corpus/en/overview/software-project-organizations.md) covers a proposed or existing commitment. [Product Organizations](../corpus/en/overview/software-product-organizations.md) covers a product investment and the work of enabling product teams. An integration can call for both a customer delivery and a separate decision to invest for a segment. Ordinary software service questions can use G09 directly. In an MCP edition where a child guide is present, its catalogue entry under the software profile carries the full reading request pinned to that snapshot.
 
 To check selection, give fresh clients the same proposed integration twice, varying only the department name. Their decisions should agree. Change only the evidence of an accepted delivery date and check that the agent protects the commitment and names the recipient of any change request. In a hybrid case also ask for the wider investment decision. For enablement, compare time to first draft with time until engineering can use the document and include the reviewer's workload.
 
 ## One publication, several ways to enter
 
-`AOM.Library` remains the publication. It contains 45 readable units: 17 patterns, nine causal models, fourteen guides, three cases and two trade-off accounts. Six separately declared planned units remain unavailable. Existing unit IDs continue to identify the same contributions.
+`AOM.Library` remains the publication. It contains 47 readable units: 17 patterns, nine causal models, sixteen guides, three cases and two trade-off accounts. Six separately declared planned units remain unavailable. Existing unit IDs continue to identify the same contributions.
 
 | Entry | Contribution |
 | --- | --- |
 | [OM.G06: Purpose and Architecture](../corpus/en/overview/operations-management-purpose-and-architecture.md) | Explains the work of the operations manager and how results, commitments, flow, resources, trade-offs and development fit together. |
 | [OM.G04: Compose Patterns through Receiving Results](../corpus/en/overview/compose-patterns-through-receiving-results.md) | Connects a working question to conditional candidates, the result needed next and a sufficient stopping point. |
-| [OM.G09: Software Operations](../corpus/en/overview/software-operations.md) | Gives IT project, delivery and operations managers their first domain-specific reading after OM.G05. |
+| [OM.G09: Software Operations](../corpus/en/overview/software-operations.md) | Offers a short decision overview and direct access to software sections after OM.G05. |
 | [OM.G10: Manufacturing Operations](../corpus/en/overview/manufacturing-operations.md) | Connects a plant decision about release, buffers, shared capacity or a delivery promise to the method it needs. |
 | [OM.G11: Marketplace Fulfillment and Pickup Networks](../corpus/en/overview/marketplace-fulfillment.md) | Follows the marketplace service promise across seller handover, fulfillment and distribution nodes, transport, pickup, customer collection and returns. |
 | [OM.G12: Maintenance & Field Service Operations](../corpus/en/overview/maintenance-field-service-operations.md) | Connects the physical asset's required function to a feasible diagnosis, visit, intervention and verification of restoration. |

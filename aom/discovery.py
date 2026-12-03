@@ -9,6 +9,7 @@ from __future__ import annotations
 from functools import lru_cache
 import hashlib
 import json
+import posixpath
 from pathlib import Path
 import re
 
@@ -111,6 +112,34 @@ def work_question_match(query):
 def _read_section(section, snapshot):
     return {"tool": "read_section", "arguments": {
         "publication": "AOM.Library", "section": section, "expected_snapshot": snapshot}}
+
+
+SOFTWARE_OVERVIEW = "OM.G09:software-subprofiles"
+
+
+def software_decisions(text, entries, addresses, snapshot):
+    """Project question links from the selected overview, never from another edition."""
+    paths = {e["path"]: e["metadata"] for e in entries.values()
+             if e["metadata"]["publication"] == "AOM.Library"}
+    origin = entries["OM.G09"]["path"]
+    choices = []
+    for line in text.splitlines():
+        match = re.fullmatch(r"- \[([^\]]+\?)\]\(([^\s)]+)\) (.+)", line)
+        if not match:
+            continue
+        label, destination, result = match.groups()
+        path, _, fragment = destination.partition("#")
+        path = posixpath.normpath(posixpath.join(posixpath.dirname(origin), path)) if path else origin
+        target = paths.get(path)
+        if not target or target["kind"] not in {"guide", "pattern"}:
+            continue
+        uid = target["id"]
+        if fragment and addresses.get(fragment, {}).get("parent_unit") != uid:
+            continue
+        request = _read_section(fragment or uid, snapshot)
+        request["arguments"]["detail_level"] = "compact"
+        choices.append({"label": label, "result": result, "kind": target["kind"], "request": request})
+    return choices
 
 
 def kind_label(kind, *, plural=True):

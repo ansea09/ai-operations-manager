@@ -25,7 +25,7 @@ DESCRIPTIONS = {
     'get_corpus_status': (SCENARIO_ENTRY + ' Identify the edition, source revisions and coverage. Set include_guide=true '
                           'to receive OM.G05 at that snapshot; finish any startup.next_request. Omit the argument for status only.'),
     'list_publications': 'List publications available for discovery in this edition.',
-    'get_table_of_contents': 'Discover compact cards, publication-wide subject and type counts and separate domain profiles. Subprofiles show a decision question, guide title and pinned read. Type case means a worked example. G05 helps prepare a case review. G16 covers administrative cases. Publication contents may offer data.situation_entries for a reader to choose an observation or proposed change and open its pinned section. Supply unit for full metadata. route="OM.G04" returns diagnostic questions; a returned route ID gives conditions and optional reading requests. routes batches 1–8 unique anchored route IDs with individual outcomes, bounded to 128 KiB; split an oversized request. unit, route and routes are mutually exclusive. Keep expected_snapshot. Omitted details are not absent sources or relations; route conditions are not case findings.',
+    'get_table_of_contents': 'Discover compact cards, publication-wide subject and type counts and separate domain profiles. For Software Operations, overview opens a short menu with pinned decision_entries. Subprofiles show a decision question, guide title and pinned read of the full guide. Type case means a worked example. G05 helps prepare a case review. G16 covers administrative cases. Publication contents may offer data.situation_entries for a reader to choose an observation or proposed change and open its pinned section. Supply unit for full metadata. route="OM.G04" returns diagnostic questions; a returned route ID gives conditions and optional reading requests. routes batches 1–8 unique anchored route IDs with individual outcomes, bounded to 128 KiB; split an oversized request. unit, route and routes are mutually exclusive. Keep expected_snapshot. Omitted details are not absent sources or relations; route conditions are not case findings.',
     'search': 'Use query (not q) for an ID, section heading or English literal AND search. Open matching_section.request for an exact hit. Compare parent titles and other_matching_sections for repeated headings. data.total_matches counts materials. Try the working question in plain English. Even beside hits, inspect data.question_routes for the decision, check and conditional choices. Check method_fit.when and method_fit.work_product. Read the complete method before use. In data or error, situation_entries and browse_questions offer optional pinned reads. Limits are 512 characters and 32 terms for execution, 4096 for intake. See error.details and error.recovery on rejection, data.recovery after no matches and data.filter_context for profile filters. Counted retries keep the query. Choose one explicitly. Type case means worked example. Use detail_level="full" for metadata.',
     'read_pattern': 'Read a pattern by pattern_id at expected_snapshot. For a known case, model, guide or tradeoff, follow the read_section call in error.next_request. Use detail_level="compact" for canonical text with compact metadata and a metadata_request; default full preserves detailed metadata. Omit limit and offset for the full body; otherwise assemble portions using next_offset. Use read_materials for several selected complete units.',
     'read_section': 'Read publication and section at expected_snapshot; optional through selects an inclusive range within one unit. Use detail_level="compact" for canonical text with compact metadata; default full preserves detailed metadata. Omit limit and offset for all selected text; otherwise assemble portions using next_offset. A complete section is not a complete unit. Use read_materials for selected complete units.',
@@ -266,6 +266,19 @@ def create_app(store, *, public=None, ready_snapshot=None):
         name = value.replace('-', ' ')
         return name.title() + ' profile' if profile_route(value) else name.capitalize()
 
+    def profile_url(profile, snapshot):
+        if profile['id'] == 'software-operations' and profile.get('overview'):
+            return '/software-operations?' + urlencode({'snapshot': snapshot})
+        args = profile['request']['arguments']
+        return unit_url(args['section'], args['publication'], snapshot)
+
+    def full_profile_link(profile, snapshot):
+        if not profile.get('overview'):
+            return ''
+        args = profile['request']['arguments']
+        return '<p>' + anchor(unit_url(args['section'], args['publication'], snapshot),
+                              'Read the complete ' + profile['title'] + ' guide') + '</p>'
+
     def empty_intersection(cards, pub, snapshot, kind, topic):
         by_kind = sum(card['kind'] == kind for card in cards)
         by_topic = sum(topic in card['topics'] for card in cards)
@@ -311,7 +324,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
                 label = profile['title'] + ' profile'
                 if profile['id'] == 'software-operations':
                     label = 'I work in IT: ' + label
-                entry = anchor(unit_url(args['section'], args['publication'], snapshot), label)
+                entry = anchor(profile_url(profile, snapshot), label) + full_profile_link(profile, snapshot)
                 links.append('<li>' + entry + search_suggestions(profile.get('subprofiles', ()), snapshot) + '</li>')
         return '<nav aria-label="Operating profiles"><ul>' + ''.join(links) + '</ul></nav>' if links else ''
 
@@ -572,6 +585,55 @@ def create_app(store, *, public=None, ready_snapshot=None):
         return RedirectResponse(contents_url(pub['id'], result['snapshot'], **filters), status_code=303,
                                 headers={'Cache-Control': 'no-store'})
 
+    async def software_operations(request: Request):
+        query = request.query_params
+        if set(query) - {'snapshot'} or len(query.getlist('snapshot')) > 1:
+            return await page('Library response', '<p>Invalid profile address.</p>', status=400)
+        status = await invoke('list_publications', {'expected_snapshot': query['snapshot']} if query else {})
+        if status['status'] != 'ok':
+            if status['error']['code'] == 'snapshot_mismatch':
+                return await page('Edition changed', '<p>This edition is no longer current. ' +
+                                  anchor('/software-operations', 'Open current Software Operations') + '</p>',
+                                  status['snapshot'], 409)
+            return await error(status)
+        publication, snapshot = 'AOM.Library', status['snapshot']
+        toc = await invoke('get_table_of_contents', {'publication': publication, 'expected_snapshot': snapshot})
+        if toc['status'] != 'ok':
+            return await error(toc)
+        profile = next((row for row in toc['data']['profiles'] if row['id'] == 'software-operations'), None)
+        if not profile:
+            return await page('Software Operations', '<p>This edition has no Software Operations profile.</p>' +
+                              anchor('/catalogue', 'Browse the catalogue'), snapshot, 404)
+        reading = profile.get('overview', profile['request'])
+        result = await invoke(reading['tool'], reading['arguments'])
+        if result['status'] != 'ok':
+            return await error(result)
+        data = result['data']
+        source = unit_url(data['section'], publication, snapshot)
+        if not data.get('decision_entries'):
+            return RedirectResponse(source, status_code=303, headers={'Cache-Control': 'no-store'})
+        catalogue = contents_url(publication, snapshot)
+        content = ('<nav aria-label="Reading location">' + anchor('/', 'Library') + ' / Software Operations</nav>'
+                   '<h1>Software Operations</h1><h2>What do you need to decide?</h2>'
+                   '<p>Choose a question about software delivery, a product or an IT service. '
+                   'If a customer commitment and a wider product investment are both at stake, '
+                   'prepare a separate recommendation for each owner. Count shared work once.</p>')
+        for kind, heading in [('guide', 'Software guides'), ('pattern', 'Shared AOM methods')]:
+            entries = [entry for entry in data['decision_entries'] if entry['kind'] == kind]
+            if entries:
+                content += '<section><h2>' + heading + '</h2><div class="profiles">'
+                for entry in entries:
+                    target = entry['request']['arguments']['section']
+                    content += ('<article><h3>' + anchor(unit_url(target, publication, snapshot), entry['label']) +
+                                '</h3><p>' + escape(entry['result']) + '</p></article>')
+                content += '</div></section>'
+        content += ('<p>Stop when the recipient can act. Read any method you apply in full.</p>' +
+                    anchor(source, 'Open the decision overview in this edition') +
+                    '<h2>Complete guides</h2>' + full_profile_link(profile, snapshot) +
+                    search_suggestions(profile.get('subprofiles', ()), snapshot) +
+                    '<p>' + anchor(catalogue, 'Browse all AOM materials') + '</p>')
+        return await page('Software Operations', content, snapshot, catalogue=catalogue)
+
     async def home(request: Request):
         result = await invoke('list_publications', {})
         if result['status'] != 'ok': return await error(result)
@@ -631,8 +693,9 @@ def create_app(store, *, public=None, ready_snapshot=None):
                            }.get(profile['id'], cards[uid]['intended_use'])
             content += ('<article id="' + escape(profile['id'], quote=True) + '"><span class="id">' + escape(uid) +
                         '</span><h3><a aria-label="' + escape(heading + ' profile', quote=True) + '" href="' +
-                        escape(unit_url(uid, publication, snapshot), quote=True) + '">' + escape(heading) + '</a></h3><p>' +
-                        escape(description) + '</p>' + search_suggestions(profile.get('subprofiles', ()), snapshot) + '</article>')
+                        escape(profile_url(profile, snapshot), quote=True) + '">' + escape(heading) + '</a></h3><p>' +
+                        escape(description) + '</p>' + full_profile_link(profile, snapshot) +
+                        search_suggestions(profile.get('subprofiles', ()), snapshot) + '</article>')
         if profile_ids:
             content += '</div></section>'
         content += ('<aside class="agent-strip"><h2>Use the library with your assistant</h2>'
@@ -822,6 +885,10 @@ def create_app(store, *, public=None, ready_snapshot=None):
         breadcrumb = anchor('/', 'Library')
         if catalogue_url:
             breadcrumb += ' / ' + anchor(catalogue_url, 'Browse the catalogue')
+            if card['id'] in ('OM.G09', 'OM.G13', 'OM.G14'):
+                for profile in catalogue['data']['profiles']:
+                    if profile['id'] == 'software-operations' and profile.get('overview'):
+                        breadcrumb += ' / ' + anchor(profile_url(profile, snapshot), 'Software Operations')
         content = ('<nav class="breadcrumb" aria-label="Reading location">' + breadcrumb + ' / ' +
                    escape(card['id']) + '</nav><div class="reader"><aside class="local-nav" aria-label="Material navigation">')
         if selected:
@@ -1082,8 +1149,8 @@ def create_app(store, *, public=None, ready_snapshot=None):
             'until the guide is complete. It uses the same snapshot as status. If a local subset lacks it, report that limit. '
             'Reuse a complete guide reading while its edition and context remain available; a status-only call with no arguments remains supported. '
             'The server supplies instructions; whether the client loads and follows them must be checked in that client.</p>'
-            '<p>For software delivery, IT service or decisions about a software product and how its teams work, ask the assistant to read the complete Software Operations '
-            'profile (<code>OM.G09</code>) explicitly after the usage guide, using compact detail at the same snapshot. '
+            '<p>For software delivery, IT service or decisions about a software product and how its teams work, open the relevant Software Operations section or the short decision overview '
+            '(<code>OM.G09:software-subprofiles</code>) after the usage guide. Use compact detail at the same snapshot. '
             'For project commitments or acceptance, open the available Project Organizations subprofile. For product '
             'investment or Product Operations, open Product Organizations. Use both when separate decisions are due; '
             'a shared software service question can stay in the main profile. '
@@ -1179,6 +1246,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
     app = Starlette(routes=[Route('/', home), Route('/introduction', home), Route('/catalogue', catalogue_entry), Route('/assets/{name}', asset),
         Route('/llms.txt', agent_guide), Route(catalog_path, ai_catalog),
         Route('/publication/{publication}', contents), Route('/unit/{unit}', unit),
+        Route('/software-operations', software_operations),
         Route('/search', search), Route('/status', status), Route('/healthz', health),
         Route('/ops/publication-policy', PublicationPolicyReceipt()),
         Route('/connect', connect), Route('/privacy', privacy), Route('/feedback', contact), *information_routes,

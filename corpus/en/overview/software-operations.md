@@ -2,12 +2,12 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.6.4
+version: 0.7.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-02
+updated: 2026-12-03
 editorial_status: published
 distribution: public
 topics:
@@ -65,13 +65,25 @@ Use this profile first for operating decisions faced by Project Managers, Delive
 <a id="OM.G09:software-subprofiles"></a>
 ## Which decision does the recipient need?
 
-- **What can we promise this customer?**\
-  [Project Organizations — Project & Program Delivery (G13)](software-project-organizations.md). Use this when someone needs to make, deliver or renegotiate a named commitment. Give the delivery lead the acceptance conditions, feasible plan or change that requires a decision.
-- **Should we invest in a change for this customer group?**\
-  [Product Organizations — Product Management & Product Operations (G14)](software-product-organizations.md). Use this to decide whether to invest in a product for a group of users or change how product teams work. For an academy, internal AI tool or playbook, follow the Product Operations & Enablement section to the work a PM and its recipient can actually do.
-- An incident, failed handoff or release check can go straight to the [common operating methods](#OM.G09:choose-the-method). In a portfolio decision use [P19](../patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md) to reconcile simultaneous claims on the same people and windows.
+Choose by the decision due now. For a customer delivery and a wider product investment, use both subprofiles. Give each owner a separate recommendation and count shared work once.
 
-Select by the facts of the work. The name of the department can change while the decision stays the same. If a customer delivery and a wider product investment are both being considered, read both subprofiles. Return the customer's delivery or change decision to its owner and the separate investment question to the product decision holder. Count shared work and receipts once.
+**Software guides**
+
+- [What can we promise this customer?](software-project-organizations.md#OM.G13:commitment) Project & Program Delivery. Give the customer lead the current agreement, forecast and any change that needs approval.
+- [Should we invest in a change for this customer group?](software-product-organizations.md#OM.G14:product-investment) Product Management. Give the product owner options, expected effects and evidence still needed.
+- [Does this tool or practice help product teams do their work?](software-product-organizations.md#OM.G14:product-operations) Product Operations & Enablement. Show which decision or action changed for a team and its recipient.
+- [What can the team start before a dependency is ready?](#OM.G09:portfolio-dependencies) Separate work that can start now from checks required before delivery.
+- [Did this release reach its intended users?](#OM.G09:identify-the-result) Name the version, audience, access and evidence of receipt or acceptance.
+- [Should we pause planned work for an incident or an operating signal?](#OM.G09:incident-priority) Start any required response now. Check which staffing decisions remain open.
+- [How much capacity should we reserve for incidents?](#OM.G09:buffers) Check overlapping calls and qualified cover in each service window before booking hours.
+
+**Shared AOM methods**
+
+- [Can we start another project with the people already committed?](../patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md) Compare starts, displaced work and who can agree to a change.
+- [Can recovery and planned work share the same people?](../patterns/OM.P05-protect-shared-capacity-and-control-release.md) Show feasible windows and the cover each option protects.
+- [Did anyone accept the handoff?](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md) Establish responsibility for this version and whether any action is due.
+
+Stop when the recipient can act. If the choice is still open, [compare other operating questions](#OM.G09:choose-the-method). Read any method you apply in full.
 
 <a id="OM.G09:commercial-basis"></a>
 ## What, if anything, does this integration entitle the customer or supplier to receive?

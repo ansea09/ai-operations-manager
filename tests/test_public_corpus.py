@@ -20,7 +20,7 @@ from scripts.check_engineering_contracts import validate, schema_support
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTION = ROOT / "selections/public.json"
-REVISION = "aom-section-search-decisions"
+REVISION = "aom-0.26.0-search-decisions"
 SPEC = importlib.util.spec_from_file_location("prepare_public_selection_for_tests", ROOT / "scripts/prepare_public_selection.py")
 PREPARE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PREPARE)
@@ -108,12 +108,16 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                 self.assertEqual(guide, result["parent_unit"])
 
     def test_every_authored_subsection_resolves_to_exact_canonical_positions(self):
-        count = 0
         for uid, raw in self.original.items():
             text = raw.decode('utf-8')
             parts = self.call('get_table_of_contents', publication='AOM.Library', unit=uid,
                               expected_snapshot=self.snapshot)['data']['sections']
-            self.assertTrue(parts, uid)
+            # Check the published index against the authored anchors in source
+            # order. A count alone misses a dropped and a duplicated section.
+            anchors = re.findall(r'^<a id="([^"]+)"></a>$', text, re.MULTILINE)
+            self.assertTrue(anchors, uid)
+            self.assertEqual(len(anchors), len(set(anchors)), uid)
+            self.assertEqual(anchors, [part['id'] for part in parts], uid)
             for part in parts:
                 data = self.read(part['id'])['data']; span = data['source_range']
                 self.assertEqual(text[span['start_character']:span['end_character']], data['text'])
@@ -122,8 +126,6 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                 self.assertEqual(uid, data['parent_unit'])
                 self.assertEqual(uid, data['reading_context']['full_unit']['section'])
                 self.assertEqual(text.count('\n', 0, span['start_character']) + 1, span['line_start'])
-                count += 1
-        self.assertEqual(554, count)
 
     def test_every_source_identifier_resolves_to_the_single_bibliography(self):
         cards = self.call('get_table_of_contents', publication='AOM.Library', expected_snapshot=self.snapshot)['data']['sections']
@@ -294,7 +296,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
     def test_current_source_revision_and_metadata_mapping_are_explicit(self):
         self.assertEqual([{"id": "AOM.Library", "revision": REVISION}], self.selection["source_revisions"])
         self.assertEqual([{"id": "AOM.Library", "title": "AI Operations Manager",
-                           "version": "0.25.0", "language": "en"}], self.selection["publications"])
+                           "version": "0.26.0", "language": "en"}], self.selection["publications"])
         for unit in self.selection["units"]:
             with self.subTest(id=unit["metadata"]["id"]):
                 self.assertTrue(unit["path"].startswith("corpus/en/") or (unit["metadata"]["id"] == "OM.G08" and unit["path"] == "corpus/bibliography.md"))

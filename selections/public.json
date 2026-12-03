@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "2177c9a35cb051b70f49b4bda99e2c4382bbf34a2c5e7a942bea2c3d70a021a2"
+      "sha256": "041a7fbe3cb11fffafd98abed267bfeecac5435b2e8f69061671dba748fde419"
     }
   ],
   "publications": [
@@ -35,14 +35,14 @@
       "id": "AOM.Library",
       "language": "en",
       "title": "AI Operations Manager",
-      "version": "0.25.0"
+      "version": "0.26.0"
     }
   ],
   "scope": "authored_public_library_v1",
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-section-search-decisions"
+      "revision": "aom-0.26.0-search-decisions"
     }
   ],
   "unavailable_entries": [
@@ -382,7 +382,7 @@
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
     },
     {
-      "expected_body_sha256": "bced5fdf37b292260d5eab00632bb5f9cf48ff88f6cc24ab208639f8fd3606da",
+      "expected_body_sha256": "547c8be58e2343b36d90a55731efc3bb704ce84cc4e07a5b5147150969e7c2b3",
       "metadata": {
         "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.\nSomeone needs to describe a problem before choosing a remedy or deciding what to investigate.\nA reader describes a delivery delay, displaced commitment or repeat contact and needs to distinguish possible explanations.\nA reader needs English software search entry points for a work request, build failure or QA handoff.",
         "author": "Anna Lubenchenko",
@@ -424,13 +424,13 @@
           "practice-capability",
           "service-portfolio"
         ],
-        "unit_version": "0.11.2",
+        "unit_version": "0.13.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
     },
     {
-      "expected_body_sha256": "c874022f697313e155dfcc511ea0409504a07ff1e50b97c677609043e109b99d",
+      "expected_body_sha256": "920a1fb1c956094a7eba700dccabdf62bd39c6d6d37d487d64735db1c0d1d5c7",
       "metadata": {
         "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
         "author": "Anna Lubenchenko",
@@ -480,6 +480,7 @@
           }
         ],
         "source_refs": [
+          "source:FPF-OPERATING-DIAGNOSIS-9d38fbf",
           "https://github.com/ansea09/ai-operations-manager/blob/2bbbd804a4d722656b0a5149eb6681248c3e9989/skills/operations-manager/SKILL.md",
           "source:AOM-FPF-METHOD-ROUTES-2026-12-01"
         ],
@@ -487,7 +488,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.18.0",
+        "unit_version": "0.20.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/using-ai-operations-manager.md"
@@ -583,7 +584,7 @@
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "2177c9a35cb051b70f49b4bda99e2c4382bbf34a2c5e7a942bea2c3d70a021a2",
+      "expected_body_sha256": "041a7fbe3cb11fffafd98abed267bfeecac5435b2e8f69061671dba748fde419",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -614,13 +615,13 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.15.0",
+        "unit_version": "0.16.0",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"
     },
     {
-      "expected_body_sha256": "c7dd5ef2900d2ae85592580f4364599f3964a586320608b93597033f684774a4",
+      "expected_body_sha256": "c73c6607561793081a5b718fb0b864e4e1b0d5e61e922253120b3927e25b536d",
       "metadata": {
         "applicability": "A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.\nThe case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.",
         "author": "Anna Lubenchenko",
@@ -691,7 +692,7 @@
           "software-operations",
           "library-use"
         ],
-        "unit_version": "0.6.4",
+        "unit_version": "0.7.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-operations.md"
@@ -1672,7 +1673,7 @@
       "path": "corpus/en/patterns/OM.P02-qualify-the-evidence.md"
     },
     {
-      "expected_body_sha256": "8c8e5b2465a91c07c65821ff8a0c5e00cb6f50ab441101d7398d73e60c4e86c6",
+      "expected_body_sha256": "54e878ffbf33a30cdc16667095c8a76cd39db52a13ccc831a051bf291578e48e",
       "metadata": {
         "applicability": "A required result is delayed, unavailable or restricted and the explanation changes the operating response.\nA sufficient resource or dependency bound may settle the question without a new experiment.",
         "author": "Anna Lubenchenko",
@@ -1717,6 +1718,7 @@
           }
         ],
         "source_refs": [
+          "source:FPF-OPERATING-DIAGNOSIS-9d38fbf",
           "source:AOM-OPERATING-GUIDES",
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L2787-L3006",
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/FPF-Spec.md?plain=1#L71242-L72027"
@@ -1725,7 +1727,7 @@
         "topics": [
           "flow-capacity"
         ],
-        "unit_version": "0.2.2",
+        "unit_version": "0.3.0",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P03-discriminate-the-operating-constraint.md"
@@ -2184,7 +2186,7 @@
       "path": "corpus/en/patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md"
     },
     {
-      "expected_body_sha256": "46fd696917474b57afb7f6e1035004fbb24dce1d3a72e4a3f2d400b138fb0505",
+      "expected_body_sha256": "1fd00e30d1590b71df0b258c517e1f7de783ebee0dae81407111095684b19154",
       "metadata": {
         "applicability": "A request's purpose, evidence, intended change or consequential unknowns are unclear or contested.\nThe practitioner needs to distinguish a sound inquiry from a premature implementation request.",
         "author": "Anna Lubenchenko",
@@ -2213,6 +2215,7 @@
           }
         ],
         "source_refs": [
+          "source:FPF-OPERATING-DIAGNOSIS-9d38fbf",
           "source:AOM-OPERATING-GUIDES",
           "https://github.com/ailev/FPF/blob/d325a051ac7b2bb37cd870f90b4ed8b2d0426e58/FPF-Spec.md?plain=1#L110526-L110971"
         ],
@@ -2220,13 +2223,13 @@
         "topics": [
           "work-requests"
         ],
-        "unit_version": "0.4.4",
+        "unit_version": "0.5.0",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P13-ground-and-qualify-a-work-request.md"
     },
     {
-      "expected_body_sha256": "25405d6b89255958f02104f01676e4ba17132025c33135149f416e350083cc74",
+      "expected_body_sha256": "28a11cde19ec8e5f6e84ffc0dd7ad8444779250bbaa20ff958212ac85394bb5a",
       "metadata": {
         "applicability": "A sufficiently grounded request leaves the method or actionable next step unresolved.\nSeveral approaches, an existing result or a conditional continuation may serve the current decision.",
         "author": "Anna Lubenchenko",
@@ -2266,6 +2269,7 @@
           }
         ],
         "source_refs": [
+          "source:FPF-OPERATING-DIAGNOSIS-9d38fbf",
           "source:AOM-SEVEN-BOOKS-2026-11-26",
           "source:AOM-OPERATING-GUIDES",
           "https://github.com/ailev/FPF/blob/d325a051ac7b2bb37cd870f90b4ed8b2d0426e58/FPF-Spec.md?plain=1#L110526-L110971"
@@ -2275,7 +2279,7 @@
           "work-requests",
           "practice-capability"
         ],
-        "unit_version": "0.5.4",
+        "unit_version": "0.6.0",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P14-select-a-method-and-prepare-the-next-step.md"

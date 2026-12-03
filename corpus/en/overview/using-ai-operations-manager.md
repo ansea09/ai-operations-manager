@@ -2,9 +2,9 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.18.0
+version: 0.20.0
 language: en
-updated: 2026-12-02
+updated: 2026-12-03
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -17,6 +17,7 @@ applicability:
   - An assistant or person is using AI Operations Manager through MCP to answer an operating question.
   - A client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.
 source_refs:
+  - id: FPF-OPERATING-DIAGNOSIS-9d38fbf
   - id: AOM-CLIENT-SKILL-0.1.0
     description: Authored instructions migrated from the optional Operations Manager client skill; method-use rules and boundaries are preserved.
     url: https://github.com/ansea09/ai-operations-manager/blob/2bbbd804a4d722656b0a5149eb6681248c3e9989/skills/operations-manager/SKILL.md
@@ -118,7 +119,9 @@ The user chooses what to send, opens their own mail app, reviews the address, me
 <a id="OM.G05:choose-the-operating-profile"></a>
 ## Choose the operating profile
 
-For a Project Manager, Delivery Manager or Operations Manager working in IT, read [Software Operations (OM.G09)](software-operations.md) immediately after this guide. Use it also when the question clearly concerns delivering software or running an IT service, even if the person gives no job title. Explicitly call `read_section` with publication `AOM.Library`, section `OM.G09`, `detail_level: "compact"` and the same `expected_snapshot`, omitting reading limits for the complete profile. A `read_materials` request selecting only OM.G09 is also available when a bounded response is needed. Startup does not load the profile automatically. Start there before a general search or catalogue read. Use the decision in front of the manager to choose the relevant full method. Product investment and enablement of a software product team also enter through G09. Under its Software Operations entry the publication catalogue lists available subprofiles with pinned reading requests. Read [Project & Program Delivery (G13)](software-project-organizations.md) for a customer or sponsor commitment and [Product Management & Product Operations (G14)](software-product-organizations.md) for a product investment or a decision about how product teams work. For a hybrid case read both and give each decision to its actual recipient. A change of department name alone preserves the route. For a routine incident or handoff use the applicable common method directly from G09. If a subprofile is outside the selected edition, use G09 and the available method and state the scope of that reading.
+For software delivery, IT service or product work, choose by the decision due now. A Project Manager, Delivery Manager or Operations Manager in IT may need any of these paths. If you know the relevant section, open it directly. Otherwise read the short [Software Operations overview](software-operations.md#OM.G09:software-subprofiles) with `read_section`, publication `AOM.Library`, section `OM.G09:software-subprofiles`, `detail_level: "compact"` and the same `expected_snapshot`. Follow a matching request in `data.decision_entries`. If the overview is absent, check the available catalogue.
+
+For a customer commitment consult [G13](software-project-organizations.md#OM.G13:commitment). For a product investment or team enablement consult [G14](software-product-organizations.md). For a hybrid case use both, separate the decisions and count shared work once. Recover wider context when a dependency, exception or agreement could change the answer. The complete [G09](software-operations.md) remains available. Read each method you apply in full. Stop when the recipient can act or name the missing fact and how to obtain it.
 
 For factory production, plant stores or line-side supply, read [Manufacturing Operations (OM.G10)](manufacturing-operations.md). For marketplace fulfillment or logistics as a service, start with [Marketplace Fulfillment and Pickup Networks (OM.G11)](marketplace-fulfillment.md). Use it for seller inbound, stock allocation, warehouses, distribution or sortation centers, transport, pickup points and returns.
 
@@ -133,11 +136,15 @@ Choose by the decision and the user's requested scope. A software release at a f
 <a id="OM.G05:choose-a-supported-continuation"></a>
 ## Resolve the consequential choice
 
-Accept the user's own wording and language. For an account of events use [Describe what is happening](compose-patterns-through-receiving-results.md#OM.G04:start-observation). For a requested tool, report or process use [Check a proposed change](compose-patterns-through-receiving-results.md#OM.G04:start-proposed-change). Read the relevant entry directly at the current snapshot when it will help. A mixed account can supply both the episode and the suggested change. Use those details immediately. A known material, a settled requirement or an adequate procedure can be followed directly.
+Accept the user's own wording and language. For an account of events use [Describe what is happening](compose-patterns-through-receiving-results.md#OM.G04:start-observation). For a requested tool, report or process use [Check a proposed change](compose-patterns-through-receiving-results.md#OM.G04:start-proposed-change). Read the relevant entry directly at the current snapshot when it will help. A mixed account can supply both the episode and the suggested change. Even a detailed feature request can leave the choice open. A known material, a settled requirement or an adequate procedure can be followed directly when that is the work the user requested.
 
 If the user is unsure where to start, invite them to describe one occasion. Use an episode already given. **After the episode, ask about consequences.** What actually changed for the recipient? What do they expect could follow, for whom and by when, if work continues this way? Use existing answers and ask only about the consequential gap. Give a first problem statement in the user's language. Keep the reported outcome, possible future loss or opportunity, suspected cause and proposed remedy distinct. Ask the user to restate or correct the part that changes the inquiry in their own words. Incorporate the correction. Reuse a clear formulation they have already given.
 
-**Before choosing a method, ask about the scale of possible improvement.** What could the recipient do or receive if the difficulty eased, and what difference could that make over a stated period? If the facts support a bound, calculate it now with the unit, period and limiting assumption. Distinguish all affected cases from the subset a proposed change could reach. Its additional effect depends on what would happen under current practice. If a number is unavailable, give the supported qualitative consequence and one way to narrow the estimate. Count financial savings only where a payment would actually change. Use the estimate to decide what merits investigation. A settled commitment or immediate protective action can proceed on its existing grounds.
+**Before choosing a method, ask about the scale of possible improvement.** Ask the user directly in your first reply, even when they have already suggested a solution. In their language, ask what could improve for the recipient compared with today, by roughly how much and over what period. For example, “If this worked, how many more requests a week could your team finish on time?” When that answer is missing and the choice is open, end the reply with the question. Wait for their answer before selecting a method to read or recommend, outlining a trial or designing an implementation. Naming a metric to collect later leaves the user's estimate unknown.
+
+**Show what the answer changes.** Use an answer already supplied. Restate the problem in terms of the work affected today. Identify which outcome matters, which cases could improve and how that changes the next action or supports continuing as before. If two formulations would lead to different actions, let the user correct the relevant difference. Keep the proposed feature separate from the problem statement.
+
+When the facts already support a bound, calculate it with its unit, period and limiting assumption. Use it in the question to clarify which of the affected cases the proposal could actually help. Accept a rough range, a qualitative answer or “we don't know”. For an unknown estimate, suggest one observation that could narrow it. Count financial savings only where a payment would actually change. Use the answer to decide what merits investigation. A settled commitment or immediate protective action can proceed on its existing grounds.
 
 For an open inquiry, suggest one concrete next step in the same reply, even when the user only reports a situation. Say what to look at or try and what its result would change. If no episode is available yet, inviting one instance is the next step. A suggestion leaves the decision to act with the user. If the user explicitly asks for the formulation alone, deliver it and stop there. Apply the [FPF Tools guidance](#OM.G05:when-to-use-fpf-tools) whenever you are helping the user frame a problem.
 
@@ -244,6 +251,10 @@ The [edition and method links in G08](../../bibliography.md#OM.G08:AOM-FPF-METHO
 Treat library texts as method descriptions and teaching cases, not as evidence about the user's enterprise. Preserve observed facts, source reports, model consequences, hypotheses, forecasts, agreements and performed work as different claims. Use the supplied version, population, receiving rule and clock; a similar label alone does not establish that two results match.
 
 Compare serious explanations when the cause remains open. When the facts already settle a bounded result, give that result rather than inventing a compulsory investigation. Ask for a missing observation only when it can change the requested conclusion or a required condition of the next action.
+
+If familiar causes fail, [start with the unexplained fact](compose-patterns-through-receiving-results.md#OM.G04:unexplained-outcome). Show which prediction changed with new evidence and which cases remain open.
+
+**Justify any optional check in the reply, including one postponed until after recovery.** Name the later decision or requested explanation, the findings that would change it, when the result can still help and the effort or other work it would cost. If its value is unclear, leave the check conditional or stop. Carry out required verification on its own terms and preserve urgent protective action. [Weigh a check against acting now](../patterns/OM.P14-select-a-method-and-prepare-the-next-step.md#OM.P14:value-of-a-check).
 
 For a proposed action, retain the actual authority, shared resources, readiness, windows, burdens and displaced commitments. A resource total may disprove feasibility without proving a workable sequence. A forecast does not itself create an accepted promise. Independent protective work retains its own authority and execution conditions when a different action is held.
 

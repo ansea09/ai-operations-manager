@@ -2,9 +2,9 @@
 id: OM.P14
 kind: pattern
 title: Select a Method and Prepare the Next Step
-version: 0.5.4
+version: 0.6.0
 language: en
-updated: 2026-12-02
+updated: 2026-12-03
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -19,6 +19,8 @@ applicability:
   - A sufficiently grounded request leaves the method or actionable next step unresolved.
   - Several approaches, an existing result or a conditional continuation may serve the current decision.
 source_refs:
+  - id: FPF-OPERATING-DIAGNOSIS-9d38fbf
+    description: Assessing when further information could improve a decision or a requested explanation.
   - id: AOM-SEVEN-BOOKS-2026-11-26
     description: Authored application informed by the cited seven-book sources; public editions, bounded contributions and transfer limits are identified in the bibliography.
   - id: AOM-OPERATING-GUIDES
@@ -139,6 +141,15 @@ The approaches below are concrete candidates for an unresolved question, not com
 | Can the proposed operation be carried out under the intended conditions? | Use adequate current evidence or prepare a justified authorized check under OM.P10 with required inputs, protected service and a meaningful receiving result | A new check needs provision and permission; a successful occurrence does not establish retained adoption |
 
 For example, if a feedback form is proposed before the team knows which adaptations recipients make, a feasible walkthrough can produce the needed account first. Include participant time, review and follow-up. If sufficient current use evidence already exists, reuse it instead. [Classify Work for a Decision](../concepts/classify-work-for-a-decision.md) similarly limits classifications to distinctions that change this choice.
+
+<a id="OM.P14:value-of-a-check"></a>
+## Is a further check worth doing?
+
+Name the person who can use the finding and the last time it can help. Say what they could do or conclude under each plausible result, including an inconclusive one. Can someone get the evidence in time? Count their effort, the delay and the work displaced. Compare a smaller check, acting on what is already known, and stopping. A requested explanation or a required verification can be useful even when today's action is settled.
+
+In a constructed example, a dispatcher can still secure a vehicle for today's orders. Comparing records would take 15 minutes and the booking window closes in five. If both possible findings warrant booking now, recommend securing the vehicle within the dispatcher's authority. Explain what the booking protects and what is still uncertain.
+
+After recovery, make a separate decision about investigating. If tomorrow's pickup time can still be changed, compare the agreed time, actual arrival and time the goods were ready for one affected pickup. A vehicle arriving before the agreed time could warrant confirming the slot with the carrier. Goods ready after the agreed time could warrant changing the warehouse sequence. If the records cannot tell these apart, keep the cause open. Spend the 15 minutes only if the relevant people can use the finding in time and the expected benefit justifies the work. Otherwise stop or specify when to reopen. Keep mandatory checks in force.
 
 <a id="OM.P14:prepare-stopping-deferral-or-delegation-as-real-continuations"></a>
 ## Prepare stopping, deferral or delegation as real continuations

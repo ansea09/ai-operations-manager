@@ -354,6 +354,20 @@
         "source_range": {
           "$ref": "#/$defs/source_range"
         },
+        "decision_entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {"type": "string", "minLength": 1},
+              "kind": {"enum": ["guide", "pattern"]},
+              "result": {"type": "string", "minLength": 1},
+              "request": {"$ref": "#/$defs/section_read_request"}
+            },
+            "required": ["label", "kind", "result", "request"],
+            "additionalProperties": false
+          }
+        },
         "reading_context": {
           "$ref": "#/$defs/reading_context"
         },
@@ -1016,6 +1030,7 @@
                           "request": {
                             "$ref": "#/$defs/recovery_read_request"
                           },
+                          "overview": {"$ref": "#/$defs/section_read_request"},
                           "subprofiles": {
                             "type": "array",
                             "minItems": 1,

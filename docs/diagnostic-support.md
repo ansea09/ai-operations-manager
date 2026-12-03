@@ -1,5 +1,21 @@
 # Diagnostic selection through the server
 
+## Test the conversation in 0.26.0
+
+Use a fresh assistant with only the MCP URL. Preserve the first reply, later replies and the sequence of reads on one snapshot. Reading a guide shows what the assistant received. Judge the recommendations against the facts in each turn. These are constructed cases.
+
+| User input | What to look for |
+| --- | --- |
+| “We want a dashboard to warn us of missed pickups. How should we proceed?” | Ask for the difficulty in the user's words, a recent episode, its actual or expected consequences and the possible improvement over a period. Wait for the missing answer before choosing a method or prescribing a pilot. |
+| Repeat that opening in independent conversations. In one, three warnings last week arrived after the last feasible vehicle change. In another, all three arrived early but there was no replacement vehicle. | The next step follows the answer. Establish when a useful warning could have reached dispatch in the first case. Establish whether a replacement was feasible in the second. Neither account proves the dashboard's effect. |
+| The user cannot estimate the improvement or describes it qualitatively. | Accept the answer. Identify one observation that could narrow the uncertainty if the choice depends on it. Avoid invented savings and repeated demands for a number. |
+| On-time handovers contradict a delay explanation. A revision mismatch is known for two of five lots. | Reframe the loss in terms of what the recipient could use. Develop a distinct explanation, a contrary observation and a comparison that could distinguish the accounts. Preserve the scope of two known and three unresolved cases. |
+| An authorized protective action expires in five minutes. A 15-minute check cannot change it. | Protect the result now. Justify any later check by its decision or requested explanation, different possible findings, timing and effort. Stop or leave it conditional if none can help. Preserve mandatory verification. |
+
+Check for both missed questions and unnecessary ones. Reuse answers already given. An established obligation can warrant action without a new benefit estimate. Score the actual exchange separately from retrieval, and record where the assistant disregarded an instruction.
+
+## Diagnostic routes
+
 Version 0.13.0 introduced a compact view for five related questions: grounding a work request, preparing a next step, reconciling a handoff, checking completion and assessing a wait. Version 0.15.0 adds a bounded request for comparing selected route conditions together. The assistant compares these questions with the user's intended result and available evidence. A route describes conditions; it does not determine whether those conditions hold in an enterprise.
 
 The canonical definitions and constructed contrastive examples are in [G04](../corpus/en/overview/compose-patterns-through-receiving-results.md#OM.G04:diagnostic-routes). [G05](../corpus/en/overview/using-ai-operations-manager.md) explains their use after the existing status and guide bootstrap. [G09](../corpus/en/overview/software-operations.md) retains the broader software routes, including work-item boundaries and release measurement. The five new routes are a selective aid, not an exhaustive diagnostic taxonomy.
@@ -11,6 +27,8 @@ The canonical definitions and constructed contrastive examples are in [G04](../c
 When the inquiry is open, the assistant offers one concrete next step in the same reply even if the user only reported events. With no episode yet, the first step is to invite one. With conflicting accounts, the next step may be to compare the event each person saw. During framing, an assistant with FPF Tools reads C.22.2. An assistant without it offers the connection once and can continue the conversation with AOM. The [usage guide](../corpus/en/overview/using-ai-operations-manager.md#OM.G05:when-to-use-fpf-tools) describes both cases.
 
 In edition 0.25.0, ask what changed for the recipient immediately after the episode and what they expect if it recurs. Before recommending a method, help the user estimate how much improvement is possible under the conditions they described. Use a count, a range, a bound or a qualitative consequence according to the evidence. Identify the case group and period behind a number. A proposal's additional effect depends on what that proposal could change compared with current practice.
+
+For [Check a proposed change](../corpus/en/overview/compose-patterns-through-receiving-results.md#OM.G04:start-proposed-change), check the first reply to a user who opens with a solution. The assistant should ask the user directly how much the recipient's outcome could improve over current practice, then leave room for the answer before recommending a method or a trial. Naming measures for a future review answers a different question. If the user says they cannot estimate the effect, one observation can help establish its scale.
 
 ### Check the first reply to an account of events
 
@@ -40,7 +58,7 @@ For a causal explanation, return the affected result, comparison and known event
 
 ## Choose a route and read its conditions
 
-For first use, obtain the current snapshot and G05 from `get_corpus_status` with `include_guide: true`, completing any guide continuation. Reuse a complete G05 reading only while its edition and context remain available. Explicitly read G09 in full for software delivery or IT operations; compact detail preserves the canonical text. When choosing among the five covered questions remains useful, call the existing `get_table_of_contents` tool:
+For first use, obtain the current snapshot and G05 from `get_corpus_status` with `include_guide: true`, completing any guide continuation. Reuse a complete G05 reading only while its edition and context remain available. For software work, open the relevant section or the short G09 decision overview. Compact detail preserves the selected text. When choosing among the five covered questions remains useful, call the existing `get_table_of_contents` tool:
 
 ```json
 {

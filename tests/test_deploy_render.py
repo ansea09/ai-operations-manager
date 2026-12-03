@@ -19,6 +19,8 @@ SNAPSHOT = 'a' * 64
 COMMIT = 'b' * 40
 ORIGIN = 'https://test-library.onrender.com'
 SERVICE = 'srv-aom1'
+CONFIG = {'origin': ORIGIN, 'schema': 1, 'sha256': 'd' * 64,
+          'covered_fields': ['startCommand'], 'unobserved': ['environment_variable_values']}
 POLICY = {'format': 'aom-publication-control-v1', 'revision': 3, 'editions': {
     SNAPSHOT: {'disposition': 'available', 'replacement': None}}}
 
@@ -28,6 +30,26 @@ def receipt(doc):
 
 
 class RenderPreflightTests(unittest.TestCase):
+    def test_configuration_observation_does_not_build_or_deploy(self):
+        args = SimpleNamespace(service=SERVICE, configuration_only=True, deploy=False, resume=False)
+        with patch.object(gate, 'service_configuration', return_value=CONFIG), \
+                patch.object(gate, 'candidate_snapshot') as build, patch.object(gate, 'submit') as submit:
+            self.assertEqual({'service': SERVICE, 'service_configuration': CONFIG}, gate.run(args))
+            build.assert_not_called(); submit.assert_not_called()
+
+    def test_scope_receipt_binds_frozen_configuration_and_package(self):
+        identity = {'commit': COMMIT, 'snapshot': SNAPSHOT, 'service': SERVICE}
+        binding = {'service_configuration': CONFIG, 'package_content_id': 'c' * 64}
+        result = {**identity, 'status': 'admitted', 'plan_sha256': 'f' * 64,
+                  'release_policy': 'aom-release-scope-v1', 'configuration_sha256': CONFIG['sha256'],
+                  'package_content_id': 'c' * 64}
+        with patch.object(gate.subprocess, 'run', return_value=SimpleNamespace(returncode=0, stdout=json.dumps(result))):
+            self.assertEqual('f' * 64, gate.trial_receipt(Path('/controller'), 'admit', Path('/run'), identity, binding=binding))
+            for changed in (None, {**binding, 'package_content_id': '0' * 64},
+                            {**binding, 'service_configuration': {**CONFIG, 'sha256': '0' * 64}}):
+                with self.subTest(binding=changed), self.assertRaises(gate.Refused):
+                    gate.trial_receipt(Path('/controller'), 'admit', Path('/run'), identity, binding=changed)
+
     def test_unchanged_permit_in_newer_revision_works(self):
         with patch.object(gate, 'authority_policy', return_value=POLICY), \
                 patch.object(gate, 'read_witness', return_value=receipt(POLICY)):
@@ -119,6 +141,22 @@ class RenderPreflightTests(unittest.TestCase):
                     gate.candidate_snapshot(COMMIT)
             build.assert_not_called()
 
+    def test_service_configuration_tracks_startup_changes_without_disclosing_commands(self):
+        service = {'repo': 'repo', 'branch': 'main', 'autoDeploy': 'no', 'autoDeployTrigger': 'off',
+                   'rootDir': '', 'serviceDetails': {'url': ORIGIN, 'env': 'python', 'runtime': 'python',
+                   'plan': 'starter', 'region': 'oregon', 'healthCheckPath': '/healthz', 'numInstances': 1,
+                   'envSpecificDetails': {'buildCommand': 'build private-value', 'startCommand': 'start private-value'}}}
+        with patch.object(gate, 'service_record', return_value=service):
+            before = gate.service_configuration(SERVICE)
+            service['serviceDetails']['envSpecificDetails']['startCommand'] += ' changed'
+            after = gate.service_configuration(SERVICE)
+            self.assertNotEqual(before['sha256'], after['sha256'])
+            self.assertNotIn('private-value', json.dumps(after))
+            self.assertIn('environment_variable_values', after['unobserved'])
+            del service['serviceDetails']['runtime']
+            with self.assertRaises(KeyError):
+                gate.service_configuration(SERVICE)
+
     def test_inflight_or_duplicate_live_commit_blocks_submitting(self):
         for status in ['update_in_progress', 'queued', 'live']:
             with self.subTest(status=status), patch.object(gate, 'command', return_value=json.dumps([
@@ -176,7 +214,8 @@ print(json.dumps(result))
         stack.enter_context(patch.dict(os.environ, {'XDG_CONFIG_HOME': str(self.root/'config'),
                                                    'XDG_STATE_HOME': str(self.root/'state')}))
         self.build = stack.enter_context(patch.object(gate, 'candidate_snapshot', return_value=SNAPSHOT))
-        stack.enter_context(patch.object(gate, 'service_origin', return_value=ORIGIN))
+        self.configuration = stack.enter_context(patch.object(gate, 'service_configuration', return_value=CONFIG))
+        self.package = stack.enter_context(patch.object(gate, 'package_identity', return_value='c' * 64))
         self.main = stack.enter_context(patch.object(gate, 'github', return_value=COMMIT))
         self.witness = stack.enter_context(patch.object(gate, 'matching_policy', return_value=receipt(POLICY)))
         self.created = []
@@ -230,6 +269,8 @@ print(json.dumps(result))
         self.assertEqual(['admit', 'admit', 'public'], self.phases())
         self.assertEqual(1, len(self.created))
         self.assertEqual('public_verified', self.record()['status'])
+        self.assertEqual('c' * 64, result['package_content_id'])
+        self.assertEqual(CONFIG, result['service_configuration'])
         with self.assertRaisesRegex(gate.Refused, '--resume'):
             gate.run(self.args)
         self.assertEqual(1, len(self.created))
@@ -271,6 +312,40 @@ print(json.dumps(result))
         with self.assertRaisesRegex(gate.Refused, 'changed'):
             gate.run(self.args)
         self.assertEqual([], self.created)
+
+    def test_package_or_configuration_change_before_submit_blocks_side_effect(self):
+        for field, mock, before, after in (
+                ('package', self.package, 'c' * 64, 'e' * 64),
+                ('configuration', self.configuration, CONFIG, dict(CONFIG, sha256='e' * 64))):
+            with self.subTest(field=field):
+                mock.side_effect = [before, after]
+                with self.assertRaisesRegex(gate.Refused, 'package or observed service configuration changed'):
+                    gate.run(self.args)
+                mock.side_effect = None
+                self.assertEqual([], self.created)
+
+    def test_configuration_change_after_live_retains_unresolved_run_without_redeploy(self):
+        self.configuration.side_effect = [CONFIG, CONFIG, dict(CONFIG, sha256='e' * 64)]
+        with self.assertRaisesRegex(gate.Refused, 'configuration changed'):
+            gate.run(self.args)
+        self.assertEqual('live_pending_public', self.record()['status'])
+        self.assertEqual(1, len(self.created))
+        self.configuration.side_effect = None
+        self.configuration.return_value = dict(CONFIG, sha256='e' * 64)
+        with self.assertRaisesRegex(gate.Refused, 'saved release identity'):
+            self.resume()
+        self.configuration.return_value = CONFIG
+        self.assertEqual('public_verified', self.resume()['status'])
+        self.assertEqual(1, len(self.created))
+
+    def test_same_snapshot_does_not_allow_resuming_with_another_package(self):
+        (self.trials / 'fail-public').touch()
+        with self.assertRaises(gate.Refused):
+            gate.run(self.args)
+        self.package.return_value = 'e' * 64
+        with self.assertRaisesRegex(gate.Refused, 'saved release identity'):
+            self.resume()
+        self.assertEqual(1, len(self.created))
 
     def test_pending_content_review_keeps_live_record_and_resumes_without_deploy(self):
         fail = self.trials / 'fail-public'

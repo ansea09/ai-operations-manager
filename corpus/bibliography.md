@@ -2,14 +2,14 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.15.0
+version: 0.16.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
-updated: 2026-12-02
+updated: 2026-12-03
 topics:
   - library-use
 intended_use: Resolve an AOM source identifier to its author, edition, contribution and public source locator while preserving attribution and the source's scope.
@@ -334,6 +334,8 @@ To audit an existing AOM claim, follow the specific unit's source reference. For
 ### Operating problems, competing explanations and intervention effects
 
 Anatoly Levenchuk, *FPF Library*, edition at source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`. The problem entries in G04 and models M02 and M06 adapt the distinctions between urgency and obligation, readiness and capacity, candidate explanation and supported effect. The timelines, alternative schedules and customer-contact cases are AOM constructions. Source passages in this edition follow. [OPS.7](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L1968-L2170) · [OPS.9](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L2787-L3006) · [OPS.10](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3009-L3205) · [B.5.2](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L52018-L52332) · [C.28](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L71242-L72027)
+
+G04, G05, P03, P13 and P14 also draw on [B.5.PI](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L52996-L53231) and [PSDA.1](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/DECISION-DESIGN-PRINCIPLES-FRAMEWORK.md?plain=1#L462-L652) for framing the problem, [B.5.2.1](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L52568-L52766) for generating explanations, [C.28.CM](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L72028-L72259) for comparing their causal implications and [C.11.DUA](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L60560-L60820) for deciding whether to seek more information. Anna Lubenchenko's *Decision Making DPF* 0.6 (DM.05, DM.06, DM.09 and DM.16) informs the comparison of acting now, checking and stopping. The questions about scale, their timing and the operating examples are AOM applications. The comparison in P03 uses novelty, quality and diversity relative to explanations already considered. It calls for no numerical score.
 
 <a id="OM.G08:DECISION-QUALITY-FRAME"></a>
 ### Decision Quality

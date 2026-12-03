@@ -67,14 +67,14 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_publication_labels_and_application_status(self):
         async with self.session() as (client, init):
             self.assertNotRegex(init.instructions.lower(), r"\b(?:draft|preview)\b")
-            self.assertEqual('0.25.1', init.serverInfo.version)
+            self.assertEqual('0.26.0', init.serverInfo.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
             self.assertEqual({'available_units': 47, 'required_units': 53}, status['completeness'])
             self.assertNotIn('validation', status)
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
             self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
-                              'version': '0.25.0', 'language': 'en'}], pubs)
+                              'version': '0.26.0', 'language': 'en'}], pubs)
             tools = await client.list_tools()
             for tool in tools.tools:
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
@@ -91,6 +91,50 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 self.assertNotRegex(header.lower(), r"(?m)^(?:editorial_status|distribution):.*\b(?:draft|preview)\b")
                 # A draft PRD can be a work product within a published method.
                 self.assertNotRegex(body.lower(), r"(?im)^(?:#{1,6}\s+)?(?:publication status|editorial status|status)\s*:\s*(?:draft|preview)\b")
+
+    async def test_proposed_change_asks_the_user_about_improvement_before_method_selection(self):
+        async with self.session() as (client, initialized):
+            self.assertIn('Even with a proposed fix, ask the user', initialized.instructions)
+            args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}
+            catalogue = self.data(await client.call_tool('get_table_of_contents', args))['data']
+            choices = catalogue['situation_entries']['choices']
+            request = next(row['request'] for row in choices if row['label'] == 'Check a proposed change')
+            opened = self.data(await client.call_tool(request['tool'], request['arguments']))
+            self.assertEqual(self.snapshot, opened['snapshot'])
+            self.assertTrue(opened['data']['complete'])
+            proposal = opened['data']['text']
+            usage = self.data(await client.call_tool('read_section', {
+                **args, 'section': 'OM.G05:choose-a-supported-continuation'}))['data']['text']
+            for section, passage in (('proposal', proposal), ('usage', usage)):
+                with self.subTest(section=section):
+                    ask = passage.index('Ask the user directly')
+                    wait = passage.index('Wait for their answer before selecting')
+                    self.assertIn('how many more', passage[ask:wait].lower())
+                    self.assertIn('?', passage[ask:wait])
+                    self.assertLess(wait, passage.index('Show what the answer changes'))
+
+    async def test_follow_the_unexplained_outcome_to_a_decision_about_checking(self):
+        async with self.session() as (client, _):
+            args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}
+
+            async def read(section):
+                result = self.data(await client.call_tool('read_section', {**args, 'section': section}))
+                self.assertEqual(self.snapshot, result['snapshot'])
+                self.assertTrue(result['data']['complete'])
+                return result['data']['text']
+
+            entry = await read('OM.G04:start-observation')
+            generation = 'OM.P03:unexplained-outcome'
+            value = 'OM.P14:value-of-a-check'
+            self.assertIn(generation, entry)
+            self.assertIn(value, entry)
+            compare = await read(generation)
+            self.assertIn('which explanation survived for which lots', compare)
+            self.assertIn(value, compare)
+            check = await read(value)
+            self.assertIn('including an inconclusive one', check)
+            self.assertIn('After recovery, make a separate decision', check)
+            self.assertIn('Keep mandatory checks in force', check)
 
     async def test_optional_fpf_routes_are_readable_from_a_standalone_client(self):
         async with self.session() as (client, _):
@@ -216,6 +260,58 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 self.assertTrue(read['data']['complete'])
                 self.assertEqual(choice['label'], read['data']['unit']['title'])
 
+    async def test_software_decisions_have_one_source_and_open_identical_pinned_readings(self):
+        from tests.test_information_hosting import ReaderHTML
+        from urllib.parse import urlsplit, parse_qs
+
+        schema = json.loads((ROOT / 'schemas/application-contract.schema.json').read_text())
+        args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}
+        async with self.session() as (client, _), httpx.AsyncClient(
+                transport=httpx.ASGITransport(app=self.app), base_url=self.origin) as web:
+            catalogue = self.data(await client.call_tool('get_table_of_contents', args))
+            profile = next(p for p in catalogue['data']['profiles'] if p['id'] == 'software-operations')
+            req = profile['overview']
+            overview = self.data(await client.call_tool(req['tool'], req['arguments']))
+            self.assertEqual([], validate(overview, schema['$defs']['response'], schema))
+            entries = overview['data']['decision_entries']
+            questions = {e['request']['arguments']['section']: e['label'] for e in entries}
+            for subprofile, entry in zip(profile['subprofiles'],
+                                         ['OM.G13:commitment', 'OM.G14:product-investment'], strict=True):
+                self.assertEqual(subprofile['question'], questions[entry])
+                self.assertEqual(subprofile['request']['arguments']['section'], entry.split(':')[0])
+            self.assertLess(len(overview['data']['text']), 3000)
+            self.assertEqual({
+                'OM.G13:commitment', 'OM.G14:product-investment', 'OM.G14:product-operations',
+                'OM.G09:portfolio-dependencies', 'OM.G09:identify-the-result',
+                'OM.G09:incident-priority', 'OM.G09:buffers',
+                'OM.P19', 'OM.P05', 'OM.P12'}, {e['request']['arguments']['section'] for e in entries})
+            partial = self.data(await client.call_tool(req['tool'], {**req['arguments'], 'limit': 50}))
+            self.assertNotIn('decision_entries', partial['data'])
+            home = ReaderHTML()
+            home.feed((await web.get('/')).text)
+            url = next(link for link in home.links if urlsplit(link).path == '/software-operations')
+            self.assertEqual([self.snapshot], parse_qs(urlsplit(url).query)['snapshot'])
+            portal = ReaderHTML()
+            page = await web.get(url)
+            self.assertEqual(200, page.status_code)
+            portal.feed(page.text)
+            self.assertIn('Shared AOM methods', page.text)
+            for choice in entries:
+                target = choice['request']
+                self.assertIn(choice['label'], overview['data']['text'])
+                self.assertIn(choice['result'], overview['data']['text'])
+                link = portal.href_for(choice['label'])
+                self.assertEqual([self.snapshot], parse_qs(urlsplit(link).query)['snapshot'])
+                self.assertEqual(self.snapshot, target['arguments']['expected_snapshot'])
+                read = self.data(await client.call_tool(target['tool'], target['arguments']))['data']
+                self.assertTrue(read['complete'])
+                self.assertEqual(choice['kind'], read['kind'])
+                rendered = ReaderHTML()
+                rendered.feed((await web.get(link)).text)
+                self.assertEqual(read['text'], ''.join(rendered.canonical))
+            self.assertEqual(409, (await web.get('/software-operations?snapshot=' + '0' * 64)).status_code)
+            self.assertEqual(400, (await web.get('/software-operations?task=example')).status_code)
+
     async def test_subset_offers_only_the_software_subprofile_it_can_read(self):
         selection = json.loads((self.source / 'selections/public.json').read_text())
         product = next(unit for unit in selection['units'] if unit['metadata']['id'] == 'OM.G14')
@@ -238,6 +334,9 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             page = await web.get('/')
             self.assertIn('/unit/OM.G13?', page.text)
             self.assertNotIn('/unit/OM.G14?', page.text)
+            section = await web.get('/software-operations')
+            self.assertIn('/unit/OM.G13:commitment?', section.text)
+            self.assertNotIn('/unit/OM.G14', section.text)
 
     async def test_work_item_decisions_are_reachable_from_the_software_profile(self):
         async with self.session() as (client, _):
@@ -389,6 +488,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             home = await web.get('/')
             self.assertEqual(200, home.status_code)
             self.assertNotIn('/unit/OM.G09', home.text)
+            self.assertEqual(404, (await web.get('/software-operations')).status_code)
 
     async def test_saved_citation_survives_removal_from_the_active_catalogue(self):
         selection = json.loads((self.source / 'selections/public.json').read_bytes())
