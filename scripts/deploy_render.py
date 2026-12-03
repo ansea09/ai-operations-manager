@@ -188,6 +188,51 @@ def check_queue(service_id, commit):
     return [deploy['id'] for deploy in history]
 
 
+def served_identity(origin):
+    """Read the actual serving edition, independently of the provider's Git record."""
+    import asyncio
+    from mcp import ClientSession
+    from mcp.client.streamable_http import streamable_http_client
+
+    async def read():
+        async with asyncio.timeout(25), httpx.AsyncClient(timeout=10, follow_redirects=False) as http:
+            async with streamable_http_client(origin + '/mcp', http_client=http) as (incoming, outgoing, _):
+                async with ClientSession(incoming, outgoing) as client:
+                    server = (await client.initialize()).serverInfo
+                    reply = await client.call_tool('get_corpus_status', {})
+                    value = reply.structuredContent
+                    if value is None:
+                        value = json.loads(reply.content[0].text, object_pairs_hook=_unique)
+                    if (reply.isError or server.name != 'AI Operations Manager' or value.get('status') != 'ok'
+                            or value.get('tool') != 'get_corpus_status'
+                            or not DIGEST.fullmatch(value.get('snapshot', ''))
+                            or value.get('data', {}).get('server_version') != server.version):
+                        raise Refused('The public MCP returned an invalid serving identity.')
+                    return {'snapshot': value['snapshot'], 'server_version': server.version}
+    return asyncio.run(read())
+
+
+def deployment_baseline(service):
+    """Call while holding the service lock; no unfinished provider deployment is admissible."""
+    origin = service_origin(service)
+
+    def current():
+        rows = deploy_history(service)
+        live = [r for r in rows if r['status'] == 'live']
+        if any(r['status'] not in FINISHED for r in rows) or len(live) != 1:
+            raise Refused('A unique completed live deployment is required for the release baseline.')
+        row = live[0]
+        if not re.fullmatch(r'dep-[a-z0-9]+', row['id']) or not re.fullmatch('[0-9a-f]{40}', row['commit']['id']):
+            raise Refused('Invalid provider baseline identity.')
+        return {'deploy_id': row['id'], 'commit': row['commit']['id']}
+
+    before = current()
+    observed = served_identity(origin)
+    if current() != before:
+        raise Refused('The deployed base changed during observation. Reconcile the release plan.')
+    return {'schema': 1, 'service': service, 'origin': origin, **before, **observed}
+
+
 def atomic_json(path, data):
     # A killed operator process must leave either complete state or no provider write.
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False, mode='w') as stream:
@@ -261,10 +306,12 @@ def trial_receipt(controller, phase, run_dir, identity, expected_plan=None, live
     if not isinstance(result, dict):
         raise Refused('The trial controller returned a non-object receipt.')
     if result.get('release_policy') is not None:
-        if (result.get('release_policy') != 'aom-release-scope-v1' or binding is None
+        if (result.get('release_policy') != 'aom-release-scope-v2' or binding is None
                 or result.get('configuration_sha256') != binding['service_configuration']['sha256']
-                or result.get('package_content_id') != binding['package_content_id']):
-            raise Refused('The scope-based admission differs from the frozen package or service configuration.')
+                or result.get('package_content_id') != binding['package_content_id']
+                or result.get('publication_base') != binding.get('publication_base')
+                or not isinstance(result.get('publication_base'), dict)):
+            raise Refused('The scope-based admission differs from the package, configuration or published baseline.')
     expected = dict(identity, status={'admit': 'admitted', 'public': 'public_verified'}[phase])
     if live is not None:
         expected.update(live)
@@ -334,7 +381,8 @@ def release(args, snapshot, configuration, package_id):
 
         binding = dict(identity, origin=origin, min_revision=args.min_revision,
                        controller=str(controller), controller_revision=revision,
-                       package_content_id=package_id, service_configuration=configuration)
+                       package_content_id=package_id, service_configuration=configuration,
+                       publication_base=reserved['state'].get('publication_base') if args.resume else deployment_baseline(args.service))
 
         def unchanged():
             if package_identity() != package_id or service_configuration(args.service) != configuration:
@@ -364,6 +412,8 @@ def release(args, snapshot, configuration, package_id):
                 raise Refused('Main changed while waiting. Recheck the intended candidate.')
             prior = check_queue(args.service, args.commit)
             unchanged()
+            if deployment_baseline(args.service) != binding['publication_base']:
+                raise Refused('The published baseline changed after candidate checks. Freeze a new plan before deployment.')
             state = dict(binding, status='submitting', plan_sha256=plan, prior_deploys=prior, policy=witness,
                          submission_started_at=datetime.now(timezone.utc).isoformat())
             save(state)
@@ -393,6 +443,14 @@ def release(args, snapshot, configuration, package_id):
 
 
 def run(args):
+    if getattr(args, 'baseline_only', False):
+        if (not re.fullmatch(r'srv-[a-z0-9]+', args.service) or args.deploy or args.resume
+                or getattr(args, 'configuration_only', False)):
+            raise Refused('Baseline observation requires one service and no deployment action.')
+        with service_lock(args.service) as pending:
+            if pending.exists():
+                raise Refused('Resolve the current service reservation before choosing a release baseline.')
+            return {'service': args.service, 'publication_base': deployment_baseline(args.service)}
     if getattr(args, 'configuration_only', False):
         if not re.fullmatch(r'srv-[a-z0-9]+', args.service) or args.deploy or args.resume:
             raise Refused('Configuration observation requires one service and no deployment action.')
@@ -418,6 +476,7 @@ def main(argv=None):
     parser.add_argument('--commit')
     parser.add_argument('--min-revision', type=int, help='Revision of the operator decision or later')
     parser.add_argument('--configuration-only', action='store_true', help='Read the observed configuration without building, publication preflight or deploying')
+    parser.add_argument('--baseline-only', action='store_true', help='Observe the completed live deployment and actual MCP edition without deploying')
     parser.add_argument('--wait-seconds', type=int, default=360, help='Maximum time to reconcile policy views (1–900)')
     action = parser.add_mutually_exclusive_group()
     action.add_argument('--deploy', action='store_true', help='Admit, submit once, wait for live and verify public trials')
@@ -427,8 +486,8 @@ def main(argv=None):
     parser.add_argument('--deploy-wait-seconds', type=int, default=900, help='Wait for the exact deploy to go live (1–3600)')
     try:
         args = parser.parse_args(argv)
-        if not args.configuration_only and (args.commit is None or args.min_revision is None):
-            parser.error('--commit and --min-revision are required except with --configuration-only')
+        if not (args.configuration_only or args.baseline_only) and (args.commit is None or args.min_revision is None):
+            parser.error('--commit and --min-revision are required except for read-only configuration/baseline observation')
         print(json.dumps(run(args)))
         return 0
     except Refused as exc:

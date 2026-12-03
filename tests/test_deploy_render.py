@@ -21,6 +21,8 @@ ORIGIN = 'https://test-library.onrender.com'
 SERVICE = 'srv-aom1'
 CONFIG = {'origin': ORIGIN, 'schema': 1, 'sha256': 'd' * 64,
           'covered_fields': ['startCommand'], 'unobserved': ['environment_variable_values']}
+BASE = {'schema': 1, 'service': SERVICE, 'origin': ORIGIN, 'deploy_id': 'dep-old',
+        'commit': '1' * 40, 'snapshot': '2' * 64, 'server_version': '0.26.0'}
 POLICY = {'format': 'aom-publication-control-v1', 'revision': 3, 'editions': {
     SNAPSHOT: {'disposition': 'available', 'replacement': None}}}
 
@@ -30,6 +32,23 @@ def receipt(doc):
 
 
 class RenderPreflightTests(unittest.TestCase):
+    def test_baseline_observation_is_read_only_and_rejects_reserved_service(self):
+        args = SimpleNamespace(service=SERVICE, baseline_only=True, configuration_only=False, deploy=False, resume=False)
+        with tempfile.TemporaryDirectory() as tmp:
+            pending = Path(tmp) / 'pending'
+            @contextmanager
+            def lock(service):
+                self.assertEqual(SERVICE, service)
+                yield pending
+            with patch.object(gate, 'service_lock', side_effect=lock), \
+                    patch.object(gate, 'deployment_baseline', return_value=BASE) as observe, \
+                    patch.object(gate, 'candidate_snapshot') as build, patch.object(gate, 'submit') as submit:
+                self.assertEqual({'service': SERVICE, 'publication_base': BASE}, gate.run(args))
+                pending.write_text('{}')
+                with self.assertRaisesRegex(gate.Refused, 'reservation'): gate.run(args)
+                self.assertEqual(1, observe.call_count)
+                build.assert_not_called(); submit.assert_not_called()
+
     def test_configuration_observation_does_not_build_or_deploy(self):
         args = SimpleNamespace(service=SERVICE, configuration_only=True, deploy=False, resume=False)
         with patch.object(gate, 'service_configuration', return_value=CONFIG), \
@@ -39,16 +58,44 @@ class RenderPreflightTests(unittest.TestCase):
 
     def test_scope_receipt_binds_frozen_configuration_and_package(self):
         identity = {'commit': COMMIT, 'snapshot': SNAPSHOT, 'service': SERVICE}
-        binding = {'service_configuration': CONFIG, 'package_content_id': 'c' * 64}
+        binding = {'service_configuration': CONFIG, 'package_content_id': 'c' * 64, 'publication_base': BASE}
         result = {**identity, 'status': 'admitted', 'plan_sha256': 'f' * 64,
-                  'release_policy': 'aom-release-scope-v1', 'configuration_sha256': CONFIG['sha256'],
-                  'package_content_id': 'c' * 64}
+                  'release_policy': 'aom-release-scope-v2', 'configuration_sha256': CONFIG['sha256'],
+                  'package_content_id': 'c' * 64, 'publication_base': BASE}
         with patch.object(gate.subprocess, 'run', return_value=SimpleNamespace(returncode=0, stdout=json.dumps(result))):
             self.assertEqual('f' * 64, gate.trial_receipt(Path('/controller'), 'admit', Path('/run'), identity, binding=binding))
             for changed in (None, {**binding, 'package_content_id': '0' * 64},
+                            {**binding, 'publication_base': {**BASE, 'commit': '3' * 40}},
                             {**binding, 'service_configuration': {**CONFIG, 'sha256': '0' * 64}}):
                 with self.subTest(binding=changed), self.assertRaises(gate.Refused):
                     gate.trial_receipt(Path('/controller'), 'admit', Path('/run'), identity, binding=changed)
+        for old in ({**result, 'release_policy': 'aom-release-scope-v1'},
+                    {k: v for k, v in result.items() if k != 'publication_base'}):
+            with patch.object(gate.subprocess, 'run', return_value=SimpleNamespace(returncode=0, stdout=json.dumps(old))):
+                with self.assertRaises(gate.Refused):
+                    gate.trial_receipt(Path('/controller'), 'admit', Path('/run'), identity, binding=binding)
+
+    def test_baseline_joins_provider_commit_and_served_edition(self):
+        row = {'id': BASE['deploy_id'], 'status': 'live', 'commit': {'id': BASE['commit']}}
+        with patch.object(gate, 'service_origin', return_value=ORIGIN), \
+                patch.object(gate, 'served_identity', return_value={k: BASE[k] for k in ('snapshot', 'server_version')}), \
+                patch.object(gate, 'deploy_history', return_value=[row]):
+            self.assertEqual(BASE, gate.deployment_baseline(SERVICE))
+        changed = {**row, 'id': 'dep-replaced'}
+        with patch.object(gate, 'service_origin', return_value=ORIGIN), \
+                patch.object(gate, 'served_identity', return_value={k: BASE[k] for k in ('snapshot', 'server_version')}), \
+                patch.object(gate, 'deploy_history', side_effect=[[row], [changed]]):
+            with self.assertRaisesRegex(gate.Refused, 'changed during observation'):
+                gate.deployment_baseline(SERVICE)
+
+    def test_baseline_refuses_missing_ambiguous_or_inflight_live_state(self):
+        row = {'id': BASE['deploy_id'], 'status': 'live', 'commit': {'id': BASE['commit']}}
+        for rows in ([], [row, row], [dict(row, status='deactivated')],
+                     [row, dict(row, id='dep-next', status='build_in_progress')]):
+            with self.subTest(rows=rows), patch.object(gate, 'service_origin', return_value=ORIGIN), \
+                    patch.object(gate, 'deploy_history', return_value=rows), patch.object(gate, 'served_identity') as mcp:
+                with self.assertRaises(gate.Refused): gate.deployment_baseline(SERVICE)
+                mcp.assert_not_called()
 
     def test_unchanged_permit_in_newer_revision_works(self):
         with patch.object(gate, 'authority_policy', return_value=POLICY), \
@@ -215,6 +262,7 @@ print(json.dumps(result))
                                                    'XDG_STATE_HOME': str(self.root/'state')}))
         self.build = stack.enter_context(patch.object(gate, 'candidate_snapshot', return_value=SNAPSHOT))
         self.configuration = stack.enter_context(patch.object(gate, 'service_configuration', return_value=CONFIG))
+        self.baseline = stack.enter_context(patch.object(gate, 'deployment_baseline', return_value=BASE))
         self.package = stack.enter_context(patch.object(gate, 'package_identity', return_value='c' * 64))
         self.main = stack.enter_context(patch.object(gate, 'github', return_value=COMMIT))
         self.witness = stack.enter_context(patch.object(gate, 'matching_policy', return_value=receipt(POLICY)))
@@ -241,6 +289,14 @@ print(json.dumps(result))
                 raise gate.Refused('timeout')
             return json.dumps(row)
         stack.enter_context(patch.object(gate, 'command', side_effect=provider))
+
+    def test_changed_published_base_after_admission_prevents_provider_write(self):
+        self.baseline.side_effect = [BASE, {**BASE, 'deploy_id': 'dep-other'}]
+        with self.assertRaisesRegex(gate.Refused, 'baseline changed'):
+            gate.run(self.args)
+        self.assertEqual([], self.created)
+        self.assertFalse((self.trials / 'render-deployment.json').exists())
+        self.assertFalse((gate.operator_state_dir() / (SERVICE + '.pending')).exists())
 
     def phases(self):
         path = self.trials / 'phases'

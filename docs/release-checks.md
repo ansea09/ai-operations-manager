@@ -27,6 +27,20 @@ the changed behavior. The frozen plan records the baseline, candidate, policy,
 affected files, cases, criteria and per-trial time budget. The controller recomputes
 the requirements; editing a list to empty cannot waive a required test.
 
+The comparison base is the observed live deployment, not an arbitrary candidate
+ancestor. Policy `aom-release-scope-v2` binds its deployment ID, full commit,
+server version and served snapshot to the plan and admission receipt. The
+controller independently builds that commit and verifies its version and snapshot
+against the serving MCP. A newer intermediate commit cannot hide unpublished
+behavior changes and turn a broad release into a tooling-only change.
+
+Before checks and candidate trials, and again under the service lock immediately
+before submission, the observed base must still match. Another publication requires
+a new plan. Resuming the same submitted deployment retains its recorded predecessor;
+its own candidate becoming live is not a baseline conflict. Older frozen runs use
+their original controller and candidate; the new command refuses shortened
+scope-v1 receipts without the baseline binding.
+
 ## Candidate quality and actual deployment
 
 An AI trial uses a fresh isolated assistant, the ordinary user question and only
@@ -61,6 +75,15 @@ Read the current observed configuration without building or deploying:
 ```sh
 python -B scripts/deploy_render.py --service "$AOM_SERVICE_ID" --configuration-only
 ```
+
+Observe the completed deployment and serving edition without building or deploying:
+
+```sh
+python -B scripts/deploy_render.py --service "$AOM_SERVICE_ID" --baseline-only
+```
+
+This observation holds the service lock and refuses pending reservations or an
+in-progress deployment. Provider identity is checked again after the MCP read.
 
 ## Reuse and continuation
 
@@ -100,6 +123,12 @@ On timeout the task-owned process group is stopped and the first artifacts remai
 incomplete. No automatic rerun replaces them. The report separates completed MCP
 calls from other elapsed time. The remainder includes unobserved service and
 network waiting; it must not be labelled model computation.
+
+Completed tool and answer events are appended to a private `events.jsonl` journal
+and synced before the runner consumes them; reasoning events are excluded. Normal
+completion and handled SIGTERM export that journal as `events.json.gz`. SIGKILL
+cannot run finalization, but already-written events remain in the journal. An
+interrupted journal tail is retained for diagnosis, not accepted as a passing trial.
 
 Trials remain sequential on the operator's Mac. Moving independent trials to an
 approved cloud runtime is a separate operating change. This procedure changes

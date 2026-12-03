@@ -658,8 +658,8 @@
     },
     {
       "path": "docs/release-checks.md",
-      "sha256": "995f5fe5b5ee7ebaf35228e0436f4bd015e9ab57246a65210f1bdb636e104499",
-      "bytes": 6971,
+      "sha256": "a46db4e2060b1f8d5a63289b3c7ea6306d94f3ba8e9d85e911cf4eb6dfe9b4bf",
+      "bytes": 8631,
       "license": "CC-BY-4.0"
     },
     {
@@ -837,10 +837,10 @@
       "sha256": "9cfc61ba483bddae6862d34a73dc76ea9d9869c59ec0ba274cb8e7972a80a60c"
     },
     {
-      "bytes": 23580,
+      "bytes": 27334,
       "license": "MIT",
       "path": "scripts/deploy_render.py",
-      "sha256": "4afdfd5eeb75eda488f91c4157c9a8f5d719620c497c3e9d0e4132b49a317aa2"
+      "sha256": "abca7da54f07ad1337e903fbb04af27a6f56b3e4c8e25a8805892d253e935236"
     },
     {
       "path": "scripts/local_mcp.py",
@@ -957,10 +957,10 @@
       "license": "MIT"
     },
     {
-      "bytes": 22990,
+      "bytes": 27042,
       "license": "MIT",
       "path": "tests/test_deploy_render.py",
-      "sha256": "7d3d514b3283b7420d318059061e4e7fafbd92de158ef999ba4e48eb48137911"
+      "sha256": "829dbfd42e898ebcaee99053a2a3131613bd1f5b3facff165d1ad77f5d636b3e"
     },
     {
       "path": "tests/test_diagnostic_routes.py",
@@ -1149,5 +1149,5 @@
       "sha256": "ce2a80c26fec2ec15d626668d6c5a8d92bdef3271c17c9751292f42eacdebac0"
     }
   ],
-  "content_id": "8385434549f20a3c4cde7dc79c13011343b6b3ee154fc41b6fc6159f5dd079ab"
+  "content_id": "590060d0723379fa0c8f01ea66c322b256fb2672fe066b854b16808ae78c7f77"
 }
