@@ -158,9 +158,11 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             _, software_card = home.text.split('<article id="software-operations">', 1)
             card = ReaderHTML()
             card.feed(software_card.split('</article>', 1)[0])
-            for uid in ('OM.G13', 'OM.G14'):
+            for uid, question in [('OM.G13', 'What can we promise this customer?'),
+                                  ('OM.G14', 'Should we invest in a change for this customer group?')]:
                 title = self.units[uid]['metadata']['title']
-                url = card.href_for(title)
+                self.assertIn(question, self.source('OM.G09'))
+                url = card.href_for(question + ' ' + title)
                 self.assertEqual('/unit/' + uid, urlsplit(url).path)
                 self.assertEqual([self.snapshot], parse_qs(urlsplit(url).query)['snapshot'])
                 self.assertEqual(self.source(uid), ''.join(self.html(await web.get(url)).canonical))
@@ -412,6 +414,26 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(400, invalid.status_code)
                 self.assertIn('Unknown catalogue filter', invalid.text)
 
+    async def test_empty_catalogue_offers_each_nonempty_filter_and_distinguishes_case_uses(self):
+        async with self.web() as web:
+            response = await web.get('/catalogue', params={'kind': 'case', 'topic': 'library-use'},
+                                     follow_redirects=True)
+            empty = self.html(response)
+            self.assertFalse(empty.card_ids)
+            self.assertIn('No worked examples about library use in this edition', response.text)
+            for label, filters, count in [
+                ('See all 3 worked examples', {'kind': ['case']}, 3),
+                ('See all 6 materials about library use', {'topic': ['library-use']}, 6),
+            ]:
+                link = empty.href_for(label)
+                self.assertEqual({'snapshot': [self.snapshot], **filters}, parse_qs(urlsplit(link).query))
+                self.assertEqual(count, len(self.html(await web.get(link)).card_ids))
+            for label, target in [('Prepare a review of your own situation', 'OM.G05:prepare-case-review'),
+                                  ('Handle an application, claim or other administrative case', 'OM.G16')]:
+                link = empty.href_for(label)
+                self.assertEqual('/unit/' + target, urlsplit(link).path)
+                self.assertTrue(self.html(await web.get(link)).canonical)
+
     async def test_profile_entry_and_legacy_bookmark_remain_distinct_from_subjects(self):
         async with self.web() as web:
             catalogue = await web.get('/publication/AOM.Library', params=self.params())
@@ -422,7 +444,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('Browse without the profile filter', old.text)
             old = await web.get('/publication/AOM.Library', params=self.params(topic='software-operations', kind='pattern'))
             self.assertEqual([], self.html(old).card_ids)
-            self.assertIn('0 materials', old.text)
+            self.assertIn('No patterns about software operations profile', old.text)
 
     async def test_complete_read_preserves_source_and_exposes_sections_relations_sources(self):
         async with self.web() as web:
@@ -633,11 +655,11 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertFalse(page.card_ids)
             clear = [url for url in page.links if urlsplit(url).path == '/search'
                      and parse_qs(urlsplit(url).query).get('q') == ['QA']]
-            self.assertEqual(2, len(clear))
+            self.assertEqual(3, len(clear))
             self.assertIn('No material matched all the search words and filters.', response.text)
             self.assertEqual(1, sum(urlsplit(url).path == '/unit/OM.G09:choose-the-method' for url in page.links))
             self.assertEqual(['pattern'], parse_qs(urlsplit(clear[0]).query).get('kind'))
-            clear_all = next(url for url in clear if 'kind' not in parse_qs(urlsplit(url).query))
+            clear_all = next(url for url in clear if not {'kind', 'topic'} & parse_qs(urlsplit(url).query).keys())
             cleared = parse_qs(urlsplit(clear_all).query)
             self.assertNotIn('topic', cleared)
             self.assertNotIn('kind', cleared)

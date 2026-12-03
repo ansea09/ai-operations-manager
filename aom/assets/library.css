@@ -187,6 +187,8 @@ summary { color: var(--navy); font-weight: 600; cursor: pointer; padding: .4rem 
 pre { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--sheet); padding: 1rem; border: 1px solid var(--rule); border-radius: 3px; font: var(--text-ui)/1.55 var(--mono); }
 code { overflow-wrap: anywhere; }
 .connect { max-width: 52rem; }
+.decision-link { display: block; margin-block: .5rem; }
+.decision-link small { display: block; color: var(--slate); font-size: var(--text-label); }
 .scenario-list a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .scenario-list a[aria-current] { font-weight: 700; text-decoration: underline; }
 #first-question { scroll-margin-top: 1rem; }

@@ -241,6 +241,11 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             profiles = {row['id']: row for row in response['data']['profiles']}
             self.assertEqual(len(profiles), 6)
             software = profiles.pop('software-operations')
+            self.assertEqual(['What can we promise this customer?',
+                              'Should we invest in a change for this customer group?'],
+                             [row['question'] for row in software['subprofiles']])
+            kinds = response['data']['facets']['kinds']
+            self.assertEqual('Worked examples', next(row['label'] for row in kinds if row['value'] == 'case'))
             self.assertEqual('OM.G09', software['request']['arguments']['section'])
             self.assertFalse(any('subprofiles' in row for row in profiles.values()))
             self.assertEqual(['OM.G13', 'OM.G14'], [row['request']['arguments']['section']
@@ -269,6 +274,11 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             overview = self.data(await client.call_tool(req['tool'], req['arguments']))
             self.assertEqual([], validate(overview, schema['$defs']['response'], schema))
             entries = overview['data']['decision_entries']
+            questions = {e['request']['arguments']['section']: e['label'] for e in entries}
+            for subprofile, entry in zip(profile['subprofiles'],
+                                         ['OM.G13:commitment', 'OM.G14:product-investment'], strict=True):
+                self.assertEqual(subprofile['question'], questions[entry])
+                self.assertEqual(subprofile['request']['arguments']['section'], entry.split(':')[0])
             self.assertLess(len(overview['data']['text']), 3000)
             self.assertEqual({
                 'OM.G13:commitment', 'OM.G14:product-investment', 'OM.G14:product-operations',

@@ -15,7 +15,7 @@ from .web import (ASSETS, BOOK, CATALOG, MARK_IMAGE, SCENARIOS, about_library, c
 from .archives import archived_source
 from .common import AOMError
 from .constraints import valid_identifier
-from .discovery import profile_route, question_routes
+from .discovery import kind_label, profile_route, question_routes
 from .editorial import EDITORIAL_GUIDANCE
 from .library import Library
 from .guidance import BOOTSTRAP, ENTRY_FALLBACK, SCENARIO_ENTRY, response_guidance
@@ -25,8 +25,8 @@ DESCRIPTIONS = {
     'get_corpus_status': (SCENARIO_ENTRY + ' Identify the edition, source revisions and coverage. Set include_guide=true '
                           'to receive OM.G05 at that snapshot; finish any startup.next_request. Omit the argument for status only.'),
     'list_publications': 'List publications available for discovery in this edition.',
-    'get_table_of_contents': 'Discover compact cards, publication-wide subject and type counts and separate domain profiles. For Software Operations, overview opens a short menu with pinned decision_entries. Subprofiles open full guides. Publication contents may offer data.situation_entries for a reader to choose an observation or proposed change and open its pinned section. Supply unit for full metadata. route="OM.G04" returns diagnostic questions; a returned route ID gives conditions and optional reading requests. routes batches 1–8 unique anchored route IDs with individual outcomes, bounded to 128 KiB; split an oversized request. unit, route and routes are mutually exclusive. Keep expected_snapshot. Omitted details are not absent sources or relations; route conditions are not case findings.',
-    'search': 'Use query (not q) for an ID, section heading or English literal AND search. Open matching_section.request for an exact hit. Compare parent titles and other_matching_sections for repeated headings. data.total_matches counts materials. Try the working question in plain English. Even beside hits, inspect data.question_routes for the decision, check and conditional choices. Check method_fit.when and method_fit.work_product. Read the complete method before use. In data or error, situation_entries and browse_questions offer optional pinned reads. Limits are 512 characters and 32 terms for execution, 4096 for intake. See error.details and error.recovery on rejection, data.recovery after no matches and data.filter_context for profile filters. Suggestions never run the query. Use detail_level="full" for metadata.',
+    'get_table_of_contents': 'Discover compact cards, publication-wide subject and type counts and separate domain profiles. For Software Operations, overview opens a short menu with pinned decision_entries. Subprofiles show a decision question, guide title and pinned read of the full guide. Type case means a worked example. G05 helps prepare a case review. G16 covers administrative cases. Publication contents may offer data.situation_entries for a reader to choose an observation or proposed change and open its pinned section. Supply unit for full metadata. route="OM.G04" returns diagnostic questions; a returned route ID gives conditions and optional reading requests. routes batches 1–8 unique anchored route IDs with individual outcomes, bounded to 128 KiB; split an oversized request. unit, route and routes are mutually exclusive. Keep expected_snapshot. Omitted details are not absent sources or relations; route conditions are not case findings.',
+    'search': 'Use query (not q) for an ID, section heading or English literal AND search. Open matching_section.request for an exact hit. Compare parent titles and other_matching_sections for repeated headings. data.total_matches counts materials. Try the working question in plain English. Even beside hits, inspect data.question_routes for the decision, check and conditional choices. Check method_fit.when and method_fit.work_product. Read the complete method before use. In data or error, situation_entries and browse_questions offer optional pinned reads. Limits are 512 characters and 32 terms for execution, 4096 for intake. See error.details and error.recovery on rejection, data.recovery after no matches and data.filter_context for profile filters. Counted retries keep the query. Choose one explicitly. Type case means worked example. Use detail_level="full" for metadata.',
     'read_pattern': 'Read a pattern by pattern_id at expected_snapshot. For a known case, model, guide or tradeoff, follow the read_section call in error.next_request. Use detail_level="compact" for canonical text with compact metadata and a metadata_request; default full preserves detailed metadata. Omit limit and offset for the full body; otherwise assemble portions using next_offset. Use read_materials for several selected complete units.',
     'read_section': 'Read publication and section at expected_snapshot; optional through selects an inclusive range within one unit. Use detail_level="compact" for canonical text with compact metadata; default full preserves detailed metadata. Omit limit and offset for all selected text; otherwise assemble portions using next_offset. A complete section is not a complete unit. Use read_materials for selected complete units.',
     'read_materials': 'Read 1–16 unique full unit IDs in one publication at expected_snapshot. detail_level defaults to compact; full adds detailed metadata without changing canonical text. max_bytes bounds application JSON (4096–131072; default 32768). Inspect each item status, assemble text portions, and follow the exact next_request until complete. Keep snapshot, units, level and budget unchanged with cursor. Read only needed units; complete delivery is not proof of reading or application.',
@@ -261,6 +261,8 @@ def create_app(store, *, public=None, ready_snapshot=None):
         return '<a href="' + escape(url, quote=True) + '">' + escape(label) + '</a>'
 
     def topic_name(value):
+        if value == 'case-transaction':
+            return 'Case and Transaction Operations profile'
         name = value.replace('-', ' ')
         return name.title() + ' profile' if profile_route(value) else name.capitalize()
 
@@ -277,6 +279,43 @@ def create_app(store, *, public=None, ready_snapshot=None):
         return '<p>' + anchor(unit_url(args['section'], args['publication'], snapshot),
                               'Read the complete ' + profile['title'] + ' guide') + '</p>'
 
+    def empty_intersection(cards, pub, snapshot, kind, topic):
+        by_kind = sum(card['kind'] == kind for card in cards)
+        by_topic = sum(topic in card['topics'] for card in cards)
+        name = topic_name(topic).lower()
+        options = []
+        if by_kind:
+            label = ('See the ' + kind_label(kind, plural=False).lower() if by_kind == 1
+                     else f'See all {by_kind} ' + kind_label(kind).lower())
+            options.append(anchor(contents_url(pub, snapshot, kind=kind), label))
+        if by_topic:
+            label = ('See the material' if by_topic == 1 else f'See all {by_topic} materials') + ' about ' + name
+            options.append(anchor(contents_url(pub, snapshot, topic=topic), label))
+        return ('<aside class="recovery"><h2>No ' + escape(kind_label(kind).lower()) + ' about ' +
+                escape(name) + ' in this edition</h2><p>The filter counts cover the whole publication. '
+                'Keep one filter to see these materials.</p><ul>' +
+                ''.join('<li>' + option + '</li>' for option in options) + '</ul></aside>')
+
+    async def case_choices(data, snapshot):
+        pub = data['publication']
+        if pub != 'AOM.Library':
+            return ''
+        cards = {row['id']: row for row in data['sections']}
+        choices = []
+        if any(row['kind'] == 'case' for row in cards.values()):
+            choices.append(anchor(contents_url(pub, snapshot, kind='case'), 'Read a worked example'))
+        sections = await section_index(set(cards) & {'OM.G05'}, pub, snapshot)
+        target = 'OM.G05:prepare-case-review'
+        if target in sections.get('OM.G05', {}):
+            choices.append(anchor(unit_url(target, pub, snapshot), 'Prepare a review of your own situation'))
+        if 'OM.G16' in cards:
+            choices.append(anchor(unit_url('OM.G16', pub, snapshot),
+                                  'Handle an application, claim or other administrative case'))
+        if len(choices) < 2:
+            return ''
+        return ('<details><summary>What does “case” mean here?</summary><ul>' +
+                ''.join('<li>' + choice + '</li>' for choice in choices) + '</ul></details>')
+
     def profile_entry(profiles, snapshot, *, linked=()):
         links = []
         for profile in profiles:
@@ -290,18 +329,18 @@ def create_app(store, *, public=None, ready_snapshot=None):
         return '<nav aria-label="Operating profiles"><ul>' + ''.join(links) + '</ul></nav>' if links else ''
 
     def filter_form(facets, snapshot, *, query='', kind='', topic='', detail_level='compact', limit=20):
-        def options(rows, selected, label):
+        def options(rows, selected, label, name):
             current = ('<option value="' + escape(selected, quote=True) + '" selected>' +
-                       escape(topic_name(selected)) + '</option>') if selected and all(
+                       escape(name(selected)) + '</option>') if selected and all(
                            row['value'] != selected for row in rows) else ''
             return '<option value="">' + label + '</option>' + current + ''.join(
                 '<option value="' + escape(row['value'], quote=True) + '"' +
                 (' selected' if row['value'] == selected else '') + '>' +
-                escape(topic_name(row['value'])) + ' (' + str(row['count']) + ')</option>' for row in rows)
+                escape(name(row['value'])) + ' (' + str(row['count']) + ')</option>' for row in rows)
         fields = ('<div class="facets"><label>Material type <select name="kind">' +
-                  options(facets.get('kinds', []), kind, 'All types') + '</select></label>'
+                  options(facets.get('kinds', []), kind, 'All types', kind_label) + '</select></label>'
                   '<label>Operating topic <select name="topic">' +
-                  options(facets.get('topics', []), topic, 'All topics') + '</select></label></div>'
+                  options(facets.get('topics', []), topic, 'All topics', topic_name) + '</select></label></div>'
                   '<details class="search-help"><summary>Search limits and filter counts</summary>'
                   '<p>Search runs with at most 512 characters and 32 terms. Filter counts cover the full publication.</p></details>')
         hidden = ('<input type="hidden" name="snapshot" value="' + escape(snapshot, quote=True) +
@@ -337,7 +376,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
                                          s['title'] + (' (' + s['id'] + ')' if len(exact_sections) > 1 else ''))
                                   for s in exact_sections)
         content = ('<article class="material-card" data-unit="' + escape(uid, quote=True) +
-                   '"><div class="id">' + escape(uid) + ' · ' + escape(topic_name(card['kind'])) +
+                   '"><div class="id">' + escape(uid) + ' · ' + escape(kind_label(card['kind'], plural=False)) +
                    '</div><h' + str(level) + '>' + heading + '</h' + str(level) + '>')
         if exact_sections:
             content += '<p>' + anchor(parent, 'Read the complete material · ' + card['title']) + '</p>'
@@ -478,7 +517,11 @@ def create_app(store, *, public=None, ready_snapshot=None):
                 url = unit_url(args['section'], args['publication'], snapshot)
             else:
                 continue
-            links.append('<li>' + anchor(url, row['label']) + '</li>')
+            if 'question' in row:
+                links.append('<li><a class="decision-link" href="' + escape(url, quote=True) + '">' +
+                             escape(row['question']) + ' <small>' + escape(row['label']) + '</small></a></li>')
+            else:
+                links.append('<li>' + anchor(url, row['label']) + '</li>')
         return '<ul>' + ''.join(links) + '</ul>' if links else ''
 
     def search_filter_context(data, snapshot):
@@ -486,14 +529,15 @@ def create_app(store, *, public=None, ready_snapshot=None):
         if not context:
             return ''
         return ('<aside class="recovery profile-context"><h2>About this profile filter</h2><p>' +
-                escape(context['notice']) + '</p>' + search_suggestions(context['suggestions'], snapshot) + '</aside>')
+                escape(context['notice']) + '</p>' +
+                search_suggestions([row for row in context['suggestions'] if 'total_matches' not in row], snapshot) + '</aside>')
 
     def search_recovery(data, snapshot):
         recovery = data.get('recovery')
         if not recovery:
             return ''
         content = '<aside class="recovery"><h2>Choose a next search step</h2><p>' + escape(recovery['notice']) + '</p>'
-        content += search_suggestions(recovery['suggestions'], snapshot)
+        content += search_suggestions([row for row in recovery['suggestions'] if 'total_matches' not in row], snapshot)
         for entry in recovery['entry_terms']:
             content += '<p>' + escape(entry['definition']) + ' <strong>Boundary:</strong> ' + escape(entry['boundary']) + '</p>'
         return content + '</aside>'
@@ -686,8 +730,12 @@ def create_app(store, *, public=None, ready_snapshot=None):
             return await page('Library response', '<p>Unknown catalogue filter.</p>', snapshot, 400)
         rows = [row for row in data['sections'] if (not kind or row['kind'] == kind) and (not topic or topic in row.get('topics', []))]
         content = ('<div class="kicker">' + escape(pub) + '</div><h1>Catalogue</h1>' +
-                   filter_form(facets, snapshot, kind=kind, topic=topic) +
-                   situation_navigation(data, snapshot) + profile_entry(data['profiles'], snapshot))
+                   filter_form(facets, snapshot, kind=kind, topic=topic))
+        if not rows and kind and topic:
+            content += empty_intersection(data['sections'], pub, snapshot, kind, topic)
+        if kind == 'case' or topic == 'case-transaction':
+            content += await case_choices(data, snapshot)
+        content += situation_navigation(data, snapshot) + profile_entry(data['profiles'], snapshot)
         if topic != requested_topic:
             content += '<p>The former ' + escape(topic_name(requested_topic)) + ' is covered by Manufacturing Operations.</p>'
         if topic in profiles:
@@ -698,8 +746,9 @@ def create_app(store, *, public=None, ready_snapshot=None):
             content += '<li>' + anchor(contents_url(pub, snapshot, topic=row['value'], **({'kind': kind} if kind else {})), topic_name(row['value']) + ' (' + str(row['count']) + ')') + '</li>'
         content += '</ul><p>Material types: ' + ' · '.join(
             anchor(contents_url(pub, snapshot, kind=row['value'], **({'topic': topic} if topic else {})),
-                   topic_name(row['value'])) for row in facets.get('kinds', [])) + '</p>'
-        content += ('</details><div class="section-heading"><h2>' + str(len(rows)) +
+                   kind_label(row['value'])) for row in facets.get('kinds', [])) + '</p></details>'
+        if rows or not (kind and topic):
+            content += ('<div class="section-heading"><h2>' + str(len(rows)) +
                     (' material' if len(rows) == 1 else ' materials') + (' · ' + escape(topic_name(topic)) if topic else '') +
                     '</h2>' + ('<span class="id">A–Z by title</span>' if len(rows) > 1 else '') + '</div>')
         ordered = [card_html(row, snapshot, level=3) for row in sorted(rows, key=lambda row: (row['title'].casefold(), row['id']))]
@@ -858,7 +907,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
         else:
             view = ReadingView(card, [], snapshot)
         title = sections.get(card['id'], {}).get(args['section'], {}).get('title', card['title'])
-        content += ('</aside><article class="reader-main"><div class="kicker">' + escape(card['kind']) +
+        content += ('</aside><article class="reader-main"><div class="kicker">' + escape(kind_label(card['kind'], plural=False)) +
                     (' · Selected section' if selected else '') + '</div><h1>' + escape(title) +
                     '</h1><p class="meta">')
         if selected:
@@ -948,6 +997,14 @@ def create_app(store, *, public=None, ready_snapshot=None):
         questions = search_work_questions(data, snapshot)
         empty = not rejected and data['total_matches'] == 0
         if empty:
+            retries = [row for key in ('filter_context', 'recovery')
+                       for row in data.get(key, {}).get('suggestions', []) if 'total_matches' in row]
+            if retries:
+                content += ('<aside class="recovery"><h2>Change filters</h2>'
+                            '<p>These counts use the same search words in this edition.</p>' +
+                            search_suggestions(retries, snapshot) + '</aside>')
+            elif data.get('recovery', {}).get('active_filters'):
+                content += '<p>Removing filters alone gives no matches. Try a shorter English question.</p>'
             content += questions
         content += filter_form(catalogue['data'].get('facets', {}), snapshot, query=args['query'],
                                kind=args.get('kind', ''), topic=args.get('topic', ''),
@@ -955,6 +1012,9 @@ def create_app(store, *, public=None, ready_snapshot=None):
         content += search_filter_context(data, snapshot)
         if not empty:
             content += questions
+        if not rejected and (args.get('kind') == 'case' or args.get('topic') == 'case-transaction'
+                             or args['query'].strip().lower() in ('case', 'case review')):
+            content += await case_choices(catalogue['data'], snapshot)
         content += situation_navigation(data, snapshot)
         content += search_question_directory(data, snapshot)
         exact_first = bool(data.get('results')) and 'request' in data['results'][0].get('matching_section', {})
@@ -972,7 +1032,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
             content += search_recovery(data, snapshot)
         if not rejected and not data['results']:
             content += ('<p>No materials matched these literal words and filters. This does not establish '
-                        'that a useful method is absent. Choose a shorter English query, clear filters '
+                        'that a useful method is absent. Choose a shorter English query '
                         'or follow an available operating question. Read the selected method before applying it.</p>')
         content += '<p>' + anchor(contents_url(publication, snapshot), 'Browse available topics and materials') + '</p>'
         if not data.get('filter_context'):

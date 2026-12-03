@@ -26,7 +26,7 @@ from .constraints import (IDENTIFIER, SECTION_IDENTIFIER, valid_topic, QUERY_LIM
                           TOKEN_LIMIT, QUERY_INPUT_LIMIT, query_limit_details)
 from .snapshot import PUBLIC_SCOPE, PUBLIC_SCOPES, read_unit, verify_index, verify_snapshot
 from .search import SectionLookup, make_snippet, search_phrase_query, search_terms
-from .discovery import (browse_questions, discovery_sources, profile_filter_context, profile_route, question_routes, recovery_needed, search_recovery,
+from .discovery import (browse_questions, discovery_sources, kind_label, profile_filter_context, profile_route, question_routes, recovery_needed, search_recovery,
                         situation_entries, software_subprofiles, SOFTWARE_OVERVIEW, software_decisions,
                         work_question_match, work_question_routes)
 from .store import active_snapshot, cursor_secret
@@ -795,7 +795,8 @@ class Library:
             result = {'publication': publication, 'detail_level': 'compact', 'sections': cards, 'profiles': profiles,
                       'facets': {'count_scope': 'publication',
                                  'topics': [{'value': value, 'count': count} for value, count in sorted(topics.items())],
-                                 'kinds': [{'value': value, 'count': count} for value, count in sorted(kinds.items())]}}
+                                 'kinds': [{'value': value, 'label': kind_label(value), 'count': count}
+                                           for value, count in sorted(kinds.items())]}}
             guide = units.get('OM.G04')
             if publication == 'AOM.Library' and guide and guide['publication'] == publication:
                 if entries := situation_entries(self._section_ids(directory, guide), snapshot):
@@ -855,7 +856,8 @@ class Library:
             if not terms:
                 if position:
                     _invalid("Invalid continuation position.")
-                return self._search_result(directory, handle, args, snapshot, [], None, 0)
+                return self._search_result(directory, handle, args, snapshot, [], None, 0,
+                                           counts={"all": 0, "kind": 0, "topic": 0})
             # Never interpret request text as FTS operators, SQL or paths.
             expression = " AND ".join('"' + term.replace('"', '""') + '"' for term in terms)
             select = ("SELECT u.id FROM search_index JOIN units AS u ON u.id = search_index.id "
@@ -881,6 +883,7 @@ class Library:
                     ranking_values.extend(expressions)
             ordering = " ORDER BY " + ", ".join(
                 [*ranking, "bm25(search_index, 0.0, 12.0, 1.0)", "u.id"])
+        unfiltered, parameters = select, tuple(values)
         if "kind" in args:
             select += " AND u.kind = ?"
             values.append(args["kind"])
@@ -888,6 +891,7 @@ class Library:
             select += " AND EXISTS (SELECT 1 FROM json_each(u.topics) WHERE value = ?)"
             values.append(args["topic"])
         limit = args.get("limit", 20)
+        counts = None
         connection = sqlite3.connect((directory / "index.sqlite").as_uri() + "?mode=ro", uri=True)
         try:
             connection.execute("PRAGMA query_only=ON")
@@ -901,6 +905,16 @@ class Library:
             if len(ids) > limit:
                 total_matches = len(prefix) + connection.execute(
                     "SELECT count(*) FROM (" + select + ")", values).fetchone()[0]
+            if total_matches == 0 and ("kind" in args or "topic" in args):
+                # Count possible exits without ranking or opening any extra material.
+                # IN merges exact section parents and word hits without double counting.
+                candidates = unfiltered + " UNION ALL SELECT value FROM json_each(?)"
+                all_count, by_kind, by_topic = connection.execute(
+                    "SELECT count(*), count(CASE WHEN kind = ? THEN 1 END), "
+                    "count(CASE WHEN EXISTS (SELECT 1 FROM json_each(topics) WHERE value = ?) THEN 1 END) "
+                    "FROM units WHERE id IN (" + candidates + ")",
+                    (args.get("kind"), args.get("topic"), *parameters, json.dumps(list(exact)))).fetchone()
+                counts = {"all": all_count, "kind": by_kind, "topic": by_topic}
         finally:
             connection.close()
         if position and not ids:
@@ -938,7 +952,7 @@ class Library:
                 result['matching_section'] = self._section_entry(section, text, unit, handle, snapshot)
             results.append(result)
         cursor = self._cursor("search", args, snapshot, position + limit) if len(ids) > limit else None
-        return self._search_result(directory, handle, args, snapshot, results, cursor, total_matches)
+        return self._search_result(directory, handle, args, snapshot, results, cursor, total_matches, counts)
 
     def _section_ids(self, directory, unit):
         return {row["id"] for row in parse_sections(self._text(directory, unit), unit["id"])}
@@ -954,7 +968,7 @@ class Library:
                     sections.update(self._section_ids(directory, unit))
         return sections
 
-    def _search_result(self, directory, handle, args, snapshot, results, cursor, total_matches):
+    def _search_result(self, directory, handle, args, snapshot, results, cursor, total_matches, counts=None):
         data = {"detail_level": args.get("detail_level", "compact"),
                 "results": results, "next_cursor": cursor, "total_matches": total_matches}
         query = args["query"]
@@ -980,8 +994,8 @@ class Library:
                     data["browse_questions"] = menu
             if needs_recovery:
                 data["recovery"] = search_recovery(args, snapshot, empty=not results,
-                                                   available_sections=sections)
-            context = profile_filter_context(args, snapshot, available_sections=sections)
+                                                   available_sections=sections, counts=counts)
+            context = profile_filter_context(args, snapshot, available_sections=sections, counts=counts)
             if context:
                 data["filter_context"] = context
         return data
