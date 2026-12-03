@@ -2,7 +2,7 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.7.1
+version: 0.8.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -70,8 +70,12 @@ Choose by the decision due now. For a customer delivery and a wider product inve
 **Software guides**
 
 - [What can we promise this customer?](software-project-organizations.md#OM.G13:commitment) Project & Program Delivery. Give the customer lead the current agreement, forecast and any change that needs approval.
+- [Did the customer change the requirement?](software-project-organizations.md#OM.G13:requirement-change) Trace the decision into the task.
 - [Should we invest in a change for this customer group?](software-product-organizations.md#OM.G14:product-investment) Product Management. Give the product owner options, expected effects and evidence still needed.
 - [Does this tool or practice help product teams do their work?](software-product-organizations.md#OM.G14:product-operations) Product Operations & Enablement. Show which decision or action changed for a team and its recipient.
+- [Can the assistant publish the customer update?](software-product-organizations.md#OM.G14:assistant-action) Check authority and delivery.
+- [Did we meet the sprint plan?](#OM.G09:sprint-scope) Compare original and revised scope.
+- [Do fewer bugs mean better quality?](#OM.G09:release-quality) Compare releases and user impact.
 - [What can the team start before a dependency is ready?](#OM.G09:portfolio-dependencies) Separate work that can start now from checks required before delivery.
 - [Did this release reach its intended users?](#OM.G09:identify-the-result) Name the version, audience, access and evidence of receipt or acceptance.
 - [Should we pause planned work for an incident or an operating signal?](#OM.G09:incident-priority) Start any required response now. Check which staffing decisions remain open.
@@ -122,13 +126,46 @@ When the roadmap, tracker and release record disagree, write down the disputed c
 
 Start with the decision and its recipient. A delivery manager looking up all issues tagged for a version can use a saved view. A release owner deciding whether an audience can use a change needs the release scope, the actual package and the evidence for that audience. If someone must coordinate an overall result as contributions change, name its boundary, who owns the next decision, what can change within the same item and how the recipient will accept it. An existing Version record can represent that work under the team's agreement. Use the [version grouping and release coordination example](../concepts/classify-work-for-a-decision.md#OM.G02:version-group-release-item-and-release-type).
 
-When a team asks how small its tickets should be, find the next decision the current description leaves open. A separately tracked part can earn its place through an independently checkable result, a handoff, a dependency or a learning decision. Steps one person can already coordinate may fit a checklist. Keep integration, outstanding questions and the original waiting time visible. Use the [boundary decision](../concepts/classify-work-for-a-decision.md#OM.G02:choose-work-item-boundaries) and [decomposition method](../concepts/classify-work-for-a-decision.md#OM.G02:decompose-work-for-the-next-decision) to work out what to keep together.
+When a team asks how small its tickets should be, find the next decision the current description leaves open. A separately tracked part can earn its place through an independently checkable result, a handoff, a dependency or a learning decision. A checklist may be enough for steps one person can already coordinate. Keep integration, outstanding questions and the original waiting time visible. Use the [boundary decision](../concepts/classify-work-for-a-decision.md#OM.G02:choose-work-item-boundaries) and [decomposition method](../concepts/classify-work-for-a-decision.md#OM.G02:decompose-work-for-the-next-decision) to work out what to keep together.
 
 When the recipient asks for a number such as “releases delivered”, use [P02, Qualify the Evidence](../patterns/OM.P02-qualify-the-evidence.md). Read the full method and use it to name the subject, counted event, audience, interval and evidence for the number going into the report. If the audience or completion rule is undecided, show how the answer changes with the rule and give the report owner the decision to settle. For example, an installation log can establish a successful run while an access check is still needed to count that site as served.
 
 For a progress report, say what travels through the chosen boundary and which entry and exit events count. Track a work item through coordination, an identified package through checks, and a usable release through availability to its audience. One release item may cover two candidate packages and three test runs. An audience availability claim requires its own observation. Read [flow units](../concepts/operations-concepts-and-distinctions.md#OM.G07:flow-unit-work-item-and-work-product) and [release candidates](../concepts/operations-concepts-and-distinctions.md#OM.G07:software-configuration-and-release-candidate) for identity and evidence. After a split, use the [forecasting and counting guidance](../concepts/classify-work-for-a-decision.md#OM.G02:forecast-and-count-after-decomposition) before carrying a historical service level expectation into the new population.
 
 A report about one release can often be settled from its scope, package and audience records. If several teams will reuse a common delivery measure, establish when each team's event qualifies for that measure. A supplier's `Done` and a customer's `Accepted` may represent different events for the same delivery. Follow the [cross-system mapping route](using-ai-operations-manager.md#OM.G05:when-to-use-fpf-tools) when the report owner needs a reusable rule. For a missing confirmation on this release, ask for the relevant receiving record.
+
+<a id="OM.G09:sprint-scope"></a>
+## Did we meet the sprint plan?
+
+Match accepted items to the original plan and each agreed revision at the same cutoff. Check the Sprint Goal separately.
+
+**Constructed example.** The team selected eight items, A–H. By Friday's review the recipient had accepted A–F and two urgent items, X and Y. G and H are still open. The delivery lead needs a progress report. Count each item once, using the same acceptance rule throughout.
+
+| Evidence of replanning | What the lead can report on Friday |
+| --- | --- |
+| No revision recorded | Six of the original eight accepted (75%). Two urgent items also accepted. Which plan now governs G and H is open. |
+| The team agreed to add X and Y and keep A–H | Eight of ten accepted (80%) under the expanded plan. G and H remain in scope. |
+| The team agreed to replace G and H with X and Y | Eight of eight accepted (100%) under the revised plan. G and H left this sprint. Check who still needs them and when. |
+
+All three reports retain 6/8 for the original selection. Call that share **commitment reliability** only if it measures a commitment under the team's rule. Replanning a forecast leaves any customer promise in force until the authorized parties change it. Suppose the Sprint Goal was to let a dispatcher reschedule a pickup. Check whether the dispatcher could do so by Friday. Even 100% of a revised list leaves that question open if H contained the only way to reschedule.
+
+If the dashboard calls a ratio **focus factor**, ask for its numerator, denominator, unit and period. For example, 60 hours spent on planned work out of 80 available hours measures allocation (75%). The same percentage of accepted items above answers a different question. [Reconcile the forecast and promise](../patterns/OM.P06-reconcile-scope-forecast-and-promise.md) if a delivery is at risk. [Account for displacement](../patterns/OM.P07-admit-an-expedite-and-account-for-displacement.md) if the urgent work changed another recipient's outlook.
+
+<a id="OM.G09:release-quality"></a>
+## Do fewer bugs mean better quality?
+
+Check whether the releases cover comparable work and observation periods. Show total defects, defects per unit of scope and the share first found after release.
+
+**Constructed example.** The QA lead counts each confirmed defect once, against the change that introduced it. Both releases use the same rule for what counts as a shipped change. The count includes defects in those changes first found during testing or in the first 14 days of user access. Here **bug leakage** means the share of those defects first found after release.
+
+| Release | Shipped changes | Defects found | Defects per change | First found after release |
+| --- | ---: | ---: | ---: | ---: |
+| Earlier | 12 | 24 | 24/12 = 2 | 6/24 = 25% |
+| Later | 6 | 18 | 18/6 = 3 | 9/18 = 50% |
+
+**Note to the QA lead.** Total defects fell from 24 to 18, while defects per change rose from 2 to 3 and the share first found after release doubled. Before changing the release checks, compare change size and risk, severity, affected users and detection effort. If several later defects affected the same user action, inspect whether a representative check would have caught them. A serious incident can require an immediate response under the existing rule.
+
+**Change one condition.** If the later figures cover only two days of user access, label them provisional. Compare both releases through day two if records allow, or return at day 14. Keep the confirmed incidents visible. [Qualify the evidence](../patterns/OM.P02-qualify-the-evidence.md) and [interpret the signal](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md) before attributing a change to the team or process.
 
 <a id="OM.G09:check-action-and-agreement"></a>
 ## What can start, and what has been agreed?

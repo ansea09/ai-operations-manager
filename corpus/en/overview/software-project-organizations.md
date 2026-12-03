@@ -2,12 +2,12 @@
 id: OM.G13
 kind: guide
 title: "Project Organizations: Project & Program Delivery"
-version: 0.1.0
+version: 0.2.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-02
+updated: 2026-12-03
 editorial_status: published
 distribution: public
 topics:
@@ -52,6 +52,27 @@ Separate the condition for starting each operation from the condition for custom
 
 Give the recipient what they can use now. With a signed date, identify the existing obligation, the first dependency at risk, a feasible recovery and the date or scope change that would require consent. Until the parties change the agreement, preserve the original promise in the account. With an open request, give the bounded forecast, its assumptions and the decision still due.
 
+<a id="OM.G13:requirement-change"></a>
+## When does a request at a demo change the agreed scope?
+
+**Constructed example.** A depot manager wants yesterday’s dispatch report. Use requirements traceability to find the agreed behaviour, the work that implements it and the check the customer will use. These entries can share one record.
+
+| Record | Entry for the dispatch report |
+| --- | --- |
+| Customer brief | Each morning the depot manager reconciles yesterday’s dispatches with the carrier’s list. |
+| Agreed specification, R4 revision 1 | The manager selects a day and manually exports the depot’s report as a CSV file. Acceptance is due Friday. The manager checks that the file lists each dispatch ID for that depot and local calendar day exactly once, with no others. |
+| Team task T12 | Add the export action. Test with dispatches from two depots across midnight. Give the manager the candidate build and sample records for the acceptance check. |
+
+The team’s Definition of Done requires code review and passing automated tests. T12 can meet those conditions while the manager’s acceptance check is still pending.
+
+**Demo note, Tuesday.** “Could you email it to me every morning?” Record this as proposal C5 against R4. Hand T12 to the team with the existing scope and acceptance check. Tell the manager, “Friday’s acceptance check covers manual export. For the proposed email, what time would you need it and who should receive it?”
+
+**Change one condition.** Suppose both parties’ authorised representatives sign C5 on Wednesday with a mailbox and a daily cutoff. Keep revision 1 and record the signed change.
+
+> C5 approved Wednesday. R4 revision 2 retains manual export and adds daily email. The manager also checks that yesterday’s CSV arrives in the agreed depot mailbox by 08:00 depot time without a manual export and contains the same dispatch IDs. Acceptance is still due Friday.
+
+Link T12 and the new email task to revision 2. Check whether the team can build, review and test the change before Friday’s scheduled send. If the depot mailbox will only be available the following Monday, tell the manager, “Acceptance of both functions is due Friday. Can you make the mailbox available before Friday’s send? Otherwise, we propose checking the manual export on Friday and agreeing a later date for email.” Take that proposal to the authorised representatives. Friday’s obligation stands until they agree a change.
+
 <a id="OM.G13:protect-the-window"></a>
 ## Expedite this delivery or keep the specialist's window?
 
@@ -69,4 +90,4 @@ Record the choice or recommendation, who may act on it, the supporting condition
 <a id="OM.G13:attribution"></a>
 ## Attribution and source scope
 
-An English application guide for AI Operations Manager, © Anna Lubenchenko, CC BY 4.0. The supplier slot and integration examples are constructed. [PSDA.9](https://fpf.tools/PSDA.9) informs the check for a decision that timely information could change. The linked AOM patterns supply the delivery, resource and commercial comparisons. [Sources for the software decision subprofiles](../../bibliography.md#OM.G08:software-decision-subprofiles)
+An English application guide for AI Operations Manager, © Anna Lubenchenko, CC BY 4.0. The examples are constructed. [PSDA.9](https://fpf.tools/PSDA.9) informs the check for a decision that timely information could change. The linked AOM patterns supply the delivery, resource and commercial comparisons. [Sources for the software decision subprofiles](../../bibliography.md#OM.G08:software-decision-subprofiles)

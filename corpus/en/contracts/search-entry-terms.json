@@ -1,6 +1,6 @@
 {
   "schema_version": "aom-search-entry-terms-v1",
-  "dictionary_version": "1.14.0",
+  "dictionary_version": "1.15.0",
   "definition": "An entry term is a reader's wording that can lead to an authored operating question. It is a discovery aid, not a synonym assertion, diagnosis, or instruction to apply a method.",
   "maintenance_rule": "An editor adds or changes an entry only with an observed wording problem, an available authored source section, an ordinary example, a boundary example, and a regression check. Keep the list small; review terminology with changes to its source sections. Do not add private case text.",
   "matching_rule": "Match complete case-insensitive word sequences in the original query. Show at most two matching entries and two short English queries per entry. Working questions use the listed English word forms. A question matches an explicit phrase or one clue from each group in a rule, in any order. A single ambiguous symptom is insufficient. Exclusions apply to the whole question. Never change the submitted query automatically.",
@@ -147,6 +147,46 @@
       "phrases": ["case review", "review a case with", "case discussion with"],
       "exclude": ["administrative case review", "case review status", "case review queue", "legal case review"],
       "clues": [],
+      "choices": []
+    },
+    {
+      "section": "OM.G13:requirement-change",
+      "standalone": true,
+      "question": "When does a request at a demo change the agreed scope?",
+      "check": "Use requirements traceability to find the agreed behaviour, the work that implements it and the check the customer will use.",
+      "phrases": ["requirements traceability", "did the customer change the requirement"],
+      "exclude": [],
+      "clues": [[["demo", "meeting notes", "customer request"], ["scope", "requirement", "requirements", "specification"], ["change", "agreed", "approved", "proposed"]]],
+      "choices": []
+    },
+    {
+      "section": "OM.G09:sprint-scope",
+      "standalone": true,
+      "question": "Did we meet the sprint plan?",
+      "check": "Match accepted items to the original plan and each agreed revision at the same cutoff. Check the Sprint Goal separately.",
+      "phrases": ["commitment reliability", "focus factor", "did we meet the sprint plan"],
+      "exclude": [],
+      "clues": [[["sprint"], ["urgent", "unplanned", "added", "replaced", "scope change", "replanned"]]],
+      "choices": []
+    },
+    {
+      "section": "OM.G09:release-quality",
+      "standalone": true,
+      "question": "Do fewer bugs mean better quality?",
+      "check": "Check whether the releases cover comparable work and observation periods. Show total defects, defects per unit of scope and the share first found after release.",
+      "phrases": ["bug leakage", "defect leakage", "escaped defects"],
+      "exclude": [],
+      "clues": [[["bugs", "defects"], ["fewer", "fell", "down", "decreased"], ["quality", "release", "production"]]],
+      "choices": []
+    },
+    {
+      "section": "OM.G14:assistant-action",
+      "standalone": true,
+      "question": "Can the assistant publish the weekly customer update?",
+      "check": "A connected client may have a publishing tool. Check what the team has authorised it to do.",
+      "phrases": [],
+      "exclude": [],
+      "clues": [[["assistant", "agent", "AI"], ["draft", "post", "publish", "send", "retry"], ["status", "update", "message", "report"]]],
       "choices": []
     },
     {

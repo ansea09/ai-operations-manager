@@ -2,12 +2,12 @@
 id: OM.G14
 kind: guide
 title: "Product Organizations: Product Management & Product Operations"
-version: 0.1.1
+version: 0.2.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-02
+updated: 2026-12-03
 editorial_status: published
 distribution: public
 topics:
@@ -82,6 +82,21 @@ Suppose four comparable requests completed this path in the four weeks before th
 Check one unfamiliar request that requires a different decision while preserving the AI tools, references and access ordinary PMs will have. Observe what the PM recognises and does before any coaching prompt and what engineering can decide. If only coached participants succeed, budget qualified coaching for a supported rollout or adjust the learning task and check again. If the same missing context recurs across experienced users, repair the tool or access and recheck that part. Compare cohorts by starting capability, work mix, support and observation period. Recheck after an interval if the decision depends on retained use.
 
 Return a recommendation to the rollout decision holder. They could extend to teams with comparable conditions when engineering receives a usable result and support fits the actual budget, narrow the rollout to a supported group, repair the failing step, or stop further investment. Record what would reverse that choice and when it can be reviewed. Trace any claimed financial benefit to an attainable use of released capacity, an avoidable payment or a supported transaction. For a product-wide service or release question, the [general Software Operations guide](software-operations.md#OM.G09:choose-the-method) remains available. [Test a Practice Change](../patterns/OM.P10-test-a-practice-change-and-decide-what-to-keep.md) · [Verify Practice Adoption](../patterns/OM.P17-establish-and-verify-practice-adoption.md)
+
+<a id="OM.G14:assistant-action"></a>
+## Can the assistant publish the weekly customer update?
+
+The public AOM MCP server is a read-only methods library. Keep customer records out of library queries. In the team's approved workspace, use only data cleared for the assistant and include only facts cleared for the intended audience. A connected client may have a publishing tool. Check what the team has authorised it to do.
+
+**Constructed example.** The account lead asks for a draft. An old specification lists all sites for the first rollout. Both parties signed a decision replacing that scope with two pilot sites. This week's meeting notes suggest Friday, but no launch date has been agreed. The test report confirms that the export passed the pilot checks.
+
+Give the lead the decision and test references for review. Keep them separate from the customer message. Leave the draft unsent.
+
+> The export passed the pilot checks. The first rollout covers the two pilot sites. We haven’t agreed a launch date yet.
+
+**Changed condition.** The account lead has authority to approve publication and asks the assistant to post this exact text once in the customer's project channel. If the text and destination match the approval, publish through the authorised client. Otherwise, leave the draft unsent and return the discrepancy to the lead.
+
+Confirm the text appeared in the approved channel and give the lead the message link. If the request times out, check the publication record using the original request reference. Retry only if the record confirms no post and the delegation permits a retry. If the outcome remains unknown, stop and give the lead the reference for follow-up. [Check whether an authorised action took effect](case-transaction-operations.md#OM.G16:execution-and-settlement).
 
 <a id="OM.G14:attribution"></a>
 ## Attribution and source scope

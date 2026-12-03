@@ -67,14 +67,14 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_publication_labels_and_application_status(self):
         async with self.session() as (client, init):
             self.assertNotRegex(init.instructions.lower(), r"\b(?:draft|preview)\b")
-            self.assertEqual('0.27.0', init.server_info.version)
+            self.assertEqual('0.28.0', init.server_info.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
             self.assertEqual({'available_units': 53, 'required_units': 53}, status['completeness'])
             self.assertNotIn('validation', status)
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
             self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
-                              'version': '0.27.0', 'language': 'en'}], pubs)
+                              'version': '0.28.0', 'language': 'en'}], pubs)
             tools = await client.list_tools()
             for tool in tools.tools:
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
@@ -309,6 +309,8 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertLess(len(overview['data']['text']), 3000)
             self.assertEqual({
                 'OM.G13:commitment', 'OM.G14:product-investment', 'OM.G14:product-operations',
+                'OM.G13:requirement-change', 'OM.G09:sprint-scope',
+                'OM.G09:release-quality', 'OM.G14:assistant-action',
                 'OM.G09:portfolio-dependencies', 'OM.G09:identify-the-result',
                 'OM.G09:incident-priority', 'OM.G09:buffers',
                 'OM.P19', 'OM.P05', 'OM.P12'}, {e['request']['arguments']['section'] for e in entries})

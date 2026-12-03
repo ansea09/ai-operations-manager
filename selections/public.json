@@ -35,14 +35,14 @@
       "id": "AOM.Library",
       "language": "en",
       "title": "AI Operations Manager",
-      "version": "0.27.0"
+      "version": "0.28.0"
     }
   ],
   "scope": "authored_public_library_v1",
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.27.0-result-and-acceptance"
+      "revision": "aom-0.28.0-software-decision-cases"
     }
   ],
   "unavailable_entries": [],
@@ -584,7 +584,7 @@
       "path": "corpus/bibliography.md"
     },
     {
-      "expected_body_sha256": "c73c6607561793081a5b718fb0b864e4e1b0d5e61e922253120b3927e25b536d",
+      "expected_body_sha256": "b731760f175145970dcab124a7147aad0cfd81dd71a9971cdb9734b6e57cc69e",
       "metadata": {
         "applicability": "A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.\nThe case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.",
         "author": "Anna Lubenchenko",
@@ -655,7 +655,7 @@
           "software-operations",
           "library-use"
         ],
-        "unit_version": "0.7.1",
+        "unit_version": "0.8.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-operations.md"
@@ -904,7 +904,7 @@
       "path": "corpus/en/overview/maintenance-field-service-operations.md"
     },
     {
-      "expected_body_sha256": "4a48b2ed2db0cd861ee2ca12b1491287acb94b0013e69b18b4bb9212e8f4b8cd",
+      "expected_body_sha256": "6e7808165af9cfd18c357d37b14d65483ec87f0e32215ac3e0f281d61b742945",
       "metadata": {
         "applicability": "A customer, sponsor or receiving service needs a defined software result under proposed or agreed conditions.\nSeveral commitments compete for the same qualified person, supplier or acceptance window.",
         "author": "Anna Lubenchenko",
@@ -947,13 +947,13 @@
           "commitments-forecasting",
           "service-portfolio"
         ],
-        "unit_version": "0.1.0",
+        "unit_version": "0.2.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-project-organizations.md"
     },
     {
-      "expected_body_sha256": "26617b0576f4455a63f2c7ca6861a289b7481db643826dcbf57eb57b02dfb33e",
+      "expected_body_sha256": "61bc9c153302e61704f46775c50cac2e0a15f6e89c9b5ca600631beb009b6b3b",
       "metadata": {
         "applicability": "A product decision concerns adoption, customer terms or continuing service across a product's life.\nProduct teams use internal tools, coaching or common practices, and someone must decide whether to support, change or extend them.",
         "author": "Anna Lubenchenko",
@@ -996,7 +996,7 @@
           "practice-capability",
           "service-portfolio"
         ],
-        "unit_version": "0.1.1",
+        "unit_version": "0.2.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-product-organizations.md"

@@ -20,7 +20,7 @@ from scripts.check_engineering_contracts import validate, schema_support
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTION = ROOT / "selections/public.json"
-REVISION = "aom-0.27.0-result-and-acceptance"
+REVISION = "aom-0.28.0-software-decision-cases"
 SPEC = importlib.util.spec_from_file_location("prepare_public_selection_for_tests", ROOT / "scripts/prepare_public_selection.py")
 PREPARE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PREPARE)
@@ -87,6 +87,28 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                     self.assertEqual("ok", response["status"])
                     self.assertEqual(self.snapshot, response["snapshot"])
                     self.assertEqual(entry.get("section", entry.get("unit")), response["data"]["section"])
+
+    def test_software_question_wording_opens_the_worked_case(self):
+        for query, section in [
+            ("requirements traceability", "OM.G13:requirement-change"),
+            ("commitment reliability", "OM.G09:sprint-scope"),
+            ("focus factor", "OM.G09:sprint-scope"),
+            ("bug leakage", "OM.G09:release-quality"),
+            ("Can the assistant send a customer update?", "OM.G14:assistant-action"),
+        ]:
+            with self.subTest(query=query):
+                page = self.call("search", query=query, expected_snapshot=self.snapshot)["data"]
+                route, = page["question_routes"]
+                self.assertEqual(section, route["section"])
+                read = self.library.call(route["request"])
+                self.assertEqual(self.snapshot, read["snapshot"])
+                self.assertTrue(read["data"]["complete"])
+                self.assertEqual(section, read["data"]["section"])
+                self.assertIn("Constructed example.", read["data"]["text"])
+        for term in ("reliability", "focus", "leakage", "assistant", "customer update"):
+            with self.subTest(term=term):
+                page = self.call("search", query=term, expected_snapshot=self.snapshot)["data"]
+                self.assertFalse(page.get("question_routes"))
 
     def test_startup_scenario_links_open_their_own_sections_in_order(self):
         guide = "OM.G05"
@@ -298,7 +320,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
     def test_current_source_revision_and_metadata_mapping_are_explicit(self):
         self.assertEqual([{"id": "AOM.Library", "revision": REVISION}], self.selection["source_revisions"])
         self.assertEqual([{"id": "AOM.Library", "title": "AI Operations Manager",
-                           "version": "0.27.0", "language": "en"}], self.selection["publications"])
+                           "version": "0.28.0", "language": "en"}], self.selection["publications"])
         for unit in self.selection["units"]:
             with self.subTest(id=unit["metadata"]["id"]):
                 self.assertTrue(unit["path"].startswith("corpus/en/") or (unit["metadata"]["id"] == "OM.G08" and unit["path"] == "corpus/bibliography.md"))
