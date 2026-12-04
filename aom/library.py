@@ -152,6 +152,9 @@ class _SnapshotHandle:
         self.index_signature = index_signature
         self.invalid_index_signature = invalid_index_signature
         self.index_lock = threading.Lock()
+        self.catalogue_lock = threading.Lock()
+        self.catalogue_signature = None
+        self.catalogue_cache = None
         self.ready_body_signatures = {}
         self.units = {u["id"]: u for u in manifest["units"]}
         self.entries = {entry["id"]: entry for entry in manifest["content_identity"]["admitted_entries"]}
@@ -459,10 +462,20 @@ class Library:
         unit = handle.units.get('OM.G08')
         if unit is None:
             return None
-        text = self._text(directory, unit)
-        sections = {s['id']: s for s in parse_sections(text, unit['id'])}
-        return {'unit': unit, 'text': text, 'sections': sections,
-                'locator': source_locator(unit, snapshot, origin=self.public_origin)}
+        path = directory / unit['content_path']
+        with handle.catalogue_lock:
+            signature = _file_signature(path)
+            if handle.catalogue_cache is not None and handle.catalogue_signature == signature:
+                return handle.catalogue_cache
+            text = self._text(directory, unit)
+            if _file_signature(path) != signature:
+                raise AOMError('unavailable', 'Source catalogue changed during verification.')
+            sections = {s['id']: s for s in parse_sections(text, unit['id'])}
+            cached = {'unit': unit, 'text': text, 'sections': sections,
+                      'locator': source_locator(unit, snapshot, origin=self.public_origin)}
+            handle.catalogue_signature = signature
+            handle.catalogue_cache = cached
+            return cached
 
     def _card(self, unit, handle, snapshot, catalogue=None):
         metadata = handle.entries[unit['id']]['metadata']
@@ -727,7 +740,6 @@ class Library:
             return self._page(handle.ordered_publications, "publications", tool, args, snapshot, position)
         if tool == "get_table_of_contents" and args["publication"] not in publications:
             raise AOMError("not_found", "Publication not found.")
-        catalogue = self._catalogue(directory, handle, snapshot)
         if tool == "get_table_of_contents":
             publication = args['publication']
             if 'routes' in args:
@@ -754,6 +766,7 @@ class Library:
                 if unit['publication'] != publication:
                     raise AOMError('not_found', 'Unit not found in the publication.')
                 text = self._text(directory, unit)
+                catalogue = self._catalogue(directory, handle, snapshot)
                 result = {'publication': publication, 'detail_level': 'full',
                         'unit': self._card(unit, handle, snapshot, catalogue),
                         'sections': [self._section_entry(section, text, unit, handle, snapshot)
@@ -802,11 +815,14 @@ class Library:
             if publication == 'AOM.Library' and guide and guide['publication'] == publication:
                 if entries := situation_entries(self._section_ids(directory, guide), snapshot):
                     result['situation_entries'] = entries
+            catalogue = self._catalogue(directory, handle, snapshot)
             if catalogue:
                 result['source_catalogue'] = catalogue['locator']
             return result
         if tool == "search":
             self._checked_index(directory, handle)
+            catalogue = (self._catalogue(directory, handle, snapshot)
+                         if args.get('detail_level', 'compact') == 'full' else None)
             return self._search(directory, units, args, snapshot, position, handle, catalogue)
         # All reading operations have returned above. Backlinks also accept a
         # declared unavailable target so readers can find its incoming links.

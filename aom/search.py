@@ -11,6 +11,7 @@ import unicodedata
 
 SNIPPET_LIMIT = 240
 _WORDS = re.compile(r"[^\W_]+")
+_NON_ASCII_WORD = re.compile(r"[^\x00-\x7f\W_]")
 _FRONT_MATTER = re.compile(r"\A\ufeff?[ \t]*---[ \t]*\r?\n.*?^[ \t]*---[ \t]*(?:\r?\n|\Z)", re.M | re.S)
 
 
@@ -34,6 +35,8 @@ def search_phrase_query(terms):
 
 def _fold(word):
     # Used only to locate an excerpt, never to broaden the SQL result set.
+    if word.isascii():
+        return word.lower()
     return "".join(c for c in unicodedata.normalize("NFD", word.casefold())
                    if not unicodedata.combining(c))
 
@@ -92,13 +95,33 @@ def make_snippet(text, terms):
     Only a selected result's already verified canonical body is inspected.
     """
     wanted = {_fold(t) for t in terms}
+    ascii_pattern = (
+        re.compile(r"(?<![^\W_])(?:" + "|".join(re.escape(w) for w in sorted(wanted, key=len, reverse=True)) + r")(?![^\W_])", re.ASCII | re.IGNORECASE)
+        if wanted and all(w.isascii() for w in wanted)
+        else None
+    )
     best, best_hits, best_score = "", [], (-1, False)
     for paragraph, preferred in _paragraphs(text):
-        hits = [(match.start(), match.end(), _fold(match[0]))
-                for match in _WORDS.finditer(paragraph) if _fold(match[0]) in wanted]
-        score = (len({hit[2] for hit in hits}), preferred)
+        if not wanted:
+            hits = []
+            score = (0, preferred)
+        elif ascii_pattern is not None and not _NON_ASCII_WORD.search(paragraph):
+            hits = [(match.start(), match.end(), match[0].lower())
+                    for match in ascii_pattern.finditer(paragraph)]
+            score = (len({hit[2] for hit in hits}), preferred)
+        else:
+            hits = []
+            seen = set()
+            for match in _WORDS.finditer(paragraph):
+                folded = _fold(match[0])
+                if folded in wanted:
+                    hits.append((match.start(), match.end(), folded))
+                    seen.add(folded)
+            score = (len(seen), preferred)
         if score > best_score:
             best, best_hits, best_score = paragraph, hits, score
+            if not wanted and preferred:
+                break
     if len(best) <= SNIPPET_LIMIT:
         return best
     # Leave room for both ellipses and retain context before the first match.
