@@ -18,6 +18,7 @@ import re
 import sqlite3
 import stat
 import threading
+import weakref
 
 from . import __version__
 from .admission import serving_policy
@@ -158,6 +159,7 @@ class _SnapshotHandle:
         self.catalogue_cache = None
         self.ready_body_signatures = {}
         self.units = {u["id"]: u for u in manifest["units"]}
+        self.titles = frozenset(u["title"].casefold() for u in self.units.values())
         self.entries = {entry["id"]: entry for entry in manifest["content_identity"]["admitted_entries"]}
         self.unavailable = {u["id"]: u for u in manifest["content_identity"].get("unavailable_entries", [])}
         self.publications = {p["id"]: p for p in manifest["publications"]}
@@ -168,6 +170,19 @@ class _SnapshotHandle:
                 {key: unit[key] for key in ("id", "title", "kind")})
 
 
+def _situation_query(args, handle):
+    """First-page questions can request suggestions. Exact lookups and paging cannot."""
+    query = args.get("query")
+    if args.get("cursor") or not isinstance(query, str):
+        return False
+    name = query.strip()
+    if not name or re.fullmatch(r"OM\.\S+", name, re.I):
+        return False
+    if handle is None:
+        return True  # No verified metadata to recognize an exact title yet.
+    return not (name in handle.units or name.casefold() in handle.titles or handle.lookup.matches(name))
+
+
 class Library:
     """Resolve active identity once per call; retain at most two validated handles.
 
@@ -176,7 +191,7 @@ class Library:
     handle even if promotion or cache eviction occurs meanwhile.
     """
 
-    def __init__(self, store: Path, *, required_scope=None, worker_limit=None, public_origin=None):
+    def __init__(self, store: Path, *, required_scope=None, worker_limit=None, public_origin=None, pattern_limit=None):
         self.store = Path(store)
         self.required_scope = required_scope
         if public_origin is not None:
@@ -186,6 +201,10 @@ class Library:
         self.public_origin = public_origin.rstrip("/") if public_origin is not None else None
         if worker_limit is not None and (type(worker_limit) is not int or not 1 <= worker_limit <= 128):
             raise AOMError('invalid_argument', 'Invalid library worker limit.')
+        if pattern_limit is not None and (type(pattern_limit) is not int or not 1 <= pattern_limit <= 128):
+            raise AOMError('invalid_argument', 'Invalid pattern search limit.')
+        self._pattern_slots = threading.BoundedSemaphore(pattern_limit) if pattern_limit is not None else None
+        self._discovery_handle = None
         self._worker_slots = threading.BoundedSemaphore(worker_limit) if worker_limit is not None else None
         self._readiness_slot = threading.Lock() if worker_limit is not None else None
         self._handles = OrderedDict()
@@ -243,6 +262,11 @@ class Library:
                     raise AOMError("unavailable", "Search index changed during validation.")
                 handle.index_signature = signature
                 handle.invalid_index_signature = None
+
+    def is_situation_search(self, args):
+        """Classify HTTP admission without disk access or blocking the event loop."""
+        ref = self._discovery_handle
+        return _situation_query(args, ref() if ref is not None else None)
 
     def call(self, request: dict) -> dict:
         if type(request) is not dict or type(request.get("tool")) is not str or request["tool"] not in TOOLS:
@@ -347,6 +371,9 @@ class Library:
                 raise AOMError('unavailable', 'The active edition is not admitted to this service.')
             admitted = True
             policy = serving_policy(self.store, snapshot)
+            if self._pattern_slots is not None:
+                # A hint for admission only. Never serve from it or extend the handle cache.
+                self._discovery_handle = weakref.ref(handle) if policy['serve'] and policy['discover'] else None
             if not policy["serve"] or (not policy["discover"] and tool in {
                     "list_publications", "get_table_of_contents", "search", "backlinks"}):
                 raise AOMError("unavailable", "The requested library operation is unavailable under the current disposition.")
@@ -822,10 +849,18 @@ class Library:
                 result['source_catalogue'] = catalogue['locator']
             return result
         if tool == "search":
-            self._checked_index(directory, handle)
-            catalogue = (self._catalogue(directory, handle, snapshot)
-                         if args.get('detail_level', 'compact') == 'full' else None)
-            return self._search(directory, units, args, snapshot, position, handle, catalogue)
+            # Recheck the admitted edition. A cancelled request can still have a live worker.
+            slots = self._pattern_slots if _situation_query(args, handle) else None
+            if slots is not None and not slots.acquire(blocking=False):
+                raise AOMError("unavailable", "Pattern search is busy. Retry later or look up an exact ID or title.")
+            try:
+                self._checked_index(directory, handle)
+                catalogue = (self._catalogue(directory, handle, snapshot)
+                             if args.get('detail_level', 'compact') == 'full' else None)
+                return self._search(directory, units, args, snapshot, position, handle, catalogue)
+            finally:
+                if slots is not None:
+                    slots.release()
         # All reading operations have returned above. Backlinks also accept a
         # declared unavailable target so readers can find its incoming links.
         uid = args["id"]
@@ -1047,12 +1082,9 @@ class Library:
                 data["filter_context"] = context
         # Keep the literal result set and cursor completely independent. Do not
         # reinterpret even a filtered-out exact address or title as a situation.
-        name = query.strip()
         if (first_lookup and args.get("kind") in (None, "pattern")
                 and "AOM.Library" in handle.publications
-                and not re.fullmatch(r"OM\.\S+", name, re.I)
-                and not handle.lookup.matches(name)
-                and not any(u["title"].casefold() == name.casefold() for u in handle.units.values())):
+                and _situation_query(args, handle)):
             suggestions = pattern_suggestions(query, snapshot, handle.entries, topic=args.get("topic"))
             if suggestions and (suggestions["status"] != "no_match" or not results or show_directory):
                 data["pattern_suggestions"] = suggestions

@@ -17,6 +17,7 @@ BODY_LIMIT = 65536
 URI_LIMIT = 8192
 HEADER_LIMIT = 16384
 MAX_PUBLIC_ORIGINS = 8
+STATIC_ASSET_PATHS = frozenset({'/assets/library.css', '/assets/mark.svg', '/assets/connect.js'})
 
 
 def _validate_origin(origin):
@@ -45,11 +46,15 @@ class PublicHosting:
     origin: str
     rate_per_second: float = 20.0
     burst: int = 60
-    max_concurrent: int = 8
+    max_concurrent: int = 24
     receive_timeout: float = 10.0
     additional_origins: tuple[str, ...] = ()
     health_rate_per_second: float = 1.0
     health_burst: int = 2
+    max_pattern_searches: int = 16
+    asset_rate_per_second: float = 60.0
+    asset_burst: int = 120
+    max_asset_concurrent: int = 16
 
     def __post_init__(self):
         try:
@@ -62,14 +67,15 @@ class PublicHosting:
             if len(origins) > MAX_PUBLIC_ORIGINS:
                 raise ValueError()
             object.__setattr__(self, 'additional_origins', origins[1:])
-            for value in (self.rate_per_second, self.health_rate_per_second, self.receive_timeout):
+            for value in (self.rate_per_second, self.health_rate_per_second, self.asset_rate_per_second, self.receive_timeout):
                 if type(value) not in {int, float} or not math.isfinite(value) or value <= 0:
                     raise ValueError()
-            for value in (self.burst, self.health_burst):
+            for value in (self.burst, self.health_burst, self.asset_burst):
                 if type(value) is not int or not 1 <= value <= 10000:
                     raise ValueError()
-            if type(self.max_concurrent) is not int or not 1 <= self.max_concurrent <= 128:
-                raise ValueError()
+            for value in (self.max_concurrent, self.max_pattern_searches, self.max_asset_concurrent):
+                if type(value) is not int or not 1 <= value <= 128:
+                    raise ValueError()
         except (ValueError, TypeError, AttributeError):
             raise AOMError('invalid_argument', 'Public hosting requires at most eight exact HTTPS origins and positive bounded limits.') from None
 
@@ -129,10 +135,11 @@ class PublicBoundary:
         self.settings = settings
         self.readers = _RequestQuota(TokenBucket(settings.rate_per_second, settings.burst), settings.max_concurrent)
         self.readiness = _RequestQuota(TokenBucket(settings.health_rate_per_second, settings.health_burst), 1)
+        self.assets = _RequestQuota(TokenBucket(settings.asset_rate_per_second, settings.asset_burst), settings.max_asset_concurrent)
 
     @property
     def active(self):
-        return self.readers.active + self.readiness.active
+        return self.readers.active + self.readiness.active + self.assets.active
 
     async def __call__(self, scope, receive, send):
         if scope['type'] != 'http':
@@ -174,7 +181,8 @@ class PublicBoundary:
             await reject('Request exceeds the public limit.', 413)
             return
         is_health = scope['path'] == '/healthz' and scope['method'] in ('GET', 'HEAD')
-        quota = self.readiness if is_health else self.readers
+        is_asset = scope['path'] in STATIC_ASSET_PATHS and scope['method'] in ('GET', 'HEAD')
+        quota = self.readiness if is_health else self.assets if is_asset else self.readers
         if quota.active >= quota.max_concurrent:
             await reject('The public service is busy. Retry later.', 503, True)
             return

@@ -13,7 +13,7 @@ from . import __version__, release_policy
 from .web import (ASSETS, BOOK, CATALOG, MARK_IMAGE, SCENARIOS, about_library, connect_url, edition_page,
                   first_question, home_introduction, icon, layout, search_box)
 from .archives import archived_source
-from .common import AOMError
+from .common import AOMError, sha256_bytes
 from .constraints import valid_identifier
 from .discovery import kind_label, profile_route, question_routes
 from .editorial import EDITORIAL_GUIDANCE
@@ -177,7 +177,6 @@ def create_app(store, *, public=None, ready_snapshot=None):
     from starlette.requests import Request
     from starlette.responses import HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
     from starlette.routing import Route
-    from starlette.staticfiles import StaticFiles
     from starlette.middleware.trustedhost import TrustedHostMiddleware
     import anyio
     from .snapshot import PUBLIC_SCOPE
@@ -187,6 +186,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
         raise AOMError('invalid_argument', 'Unsupported public hosting configuration.')
     library = Library(Path(store), required_scope=PUBLIC_SCOPE if public is not None else None,
                       worker_limit=public.max_concurrent if public is not None else None,
+                      pattern_limit=public.max_pattern_searches if public is not None else None,
                       public_origin=public.origin if public is not None else None)
     health_threads = anyio.CapacityLimiter(1) if public is not None else None
     managed_origins = ('https://operationsmanagement.tools', 'https://ai-operations-manager-e6nn.onrender.com')
@@ -249,17 +249,36 @@ def create_app(store, *, public=None, ready_snapshot=None):
             headers['X-AOM-Snapshot'] = snapshot
         return HTMLResponse(body, status_code=status, headers=headers)
 
-    static_assets = StaticFiles(directory=ASSETS)
+    asset_types = {
+        'library.css': 'text/css; charset=utf-8',
+        'mark.svg': 'image/svg+xml',
+        'connect.js': 'application/javascript; charset=utf-8',
+    }
+    in_memory_assets = {}
+    for asset_name, media_type in asset_types.items():
+        raw_bytes = (ASSETS / asset_name).read_bytes()
+        etag = '"' + sha256_bytes(raw_bytes)[:32] + '"'
+        in_memory_assets[asset_name] = (raw_bytes, media_type, etag)
 
     async def asset(request):
-        name = request.path_params['name']
-        if name not in {'library.css', 'mark.svg', 'connect.js'}:
+        entry = in_memory_assets.get(request.path_params['name'])
+        if entry is None:
             return Response(status_code=404)
-        response = await static_assets.get_response(name, request.scope)
-        response.headers.update({
-            'Cache-Control': 'public, no-cache', 'X-Content-Type-Options': 'nosniff',
-            'Referrer-Policy': 'no-referrer', 'Content-Security-Policy': "default-src 'none'"})
-        return response
+        raw_bytes, media_type, etag = entry
+        headers = {
+            'Cache-Control': 'public, no-cache',
+            'ETag': etag,
+            'X-Content-Type-Options': 'nosniff',
+            'Referrer-Policy': 'no-referrer',
+            'Content-Security-Policy': "default-src 'none'",
+        }
+        inm = request.headers.get('if-none-match', '')
+        if inm == '*' or any(tag.strip().removeprefix('W/') == etag for tag in inm.split(',')):
+            return Response(status_code=304, headers=headers)
+        if request.method == 'HEAD':
+            headers['Content-Length'] = str(len(raw_bytes))
+            return Response(b'', media_type=media_type, headers=headers)
+        return Response(raw_bytes, media_type=media_type, headers=headers)
 
     async def invoke(tool, args):
         return await anyio.to_thread.run_sync(library.call, {'tool': tool, 'arguments': args})
@@ -1016,10 +1035,24 @@ def create_app(store, *, public=None, ready_snapshot=None):
                     'recovery' in result['error'])
         if result['status'] != 'ok' and not rejected: return await error(result)
         snapshot = result['snapshot']
-        publications = await invoke('list_publications', {'expected_snapshot': snapshot})
+        def _search_chrome():
+            pubs = library.call({'tool': 'list_publications', 'arguments': {'expected_snapshot': snapshot}})
+            if pubs['status'] != 'ok':
+                return pubs, None, None, None
+            pub_id = next((row['id'] for row in pubs['data']['publications'] if row['id'] == 'AOM.Library'),
+                          pubs['data']['publications'][0]['id'])
+            toc = library.call({'tool': 'get_table_of_contents', 'arguments': {'publication': pub_id, 'expected_snapshot': snapshot}})
+            if toc['status'] != 'ok':
+                return pubs, pub_id, toc, None
+            status_res = None
+            if official:
+                try:
+                    status_res = library.call({'tool': 'get_corpus_status', 'arguments': {}})
+                except Exception:
+                    status_res = {}
+            return pubs, pub_id, toc, status_res
+        publications, publication, catalogue, search_corpus_status = await anyio.to_thread.run_sync(_search_chrome)
         if publications['status'] != 'ok': return await error(publications)
-        publication = next((row['id'] for row in publications['data']['publications'] if row['id'] == 'AOM.Library'), publications['data']['publications'][0]['id'])
-        catalogue = await invoke('get_table_of_contents', {'publication': publication, 'expected_snapshot': snapshot})
         if catalogue['status'] != 'ok': return await error(catalogue)
         data = result['error'] if rejected else result['data']
         suggestion = data.get('pattern_suggestions', {})
@@ -1102,7 +1135,8 @@ def create_app(store, *, public=None, ready_snapshot=None):
             parameters.update({name: args[name] for name in ('kind', 'topic') if name in args})
             content += anchor('/search?' + urlencode(parameters), 'Next page')
         return await page('Search', content, snapshot, status=400 if rejected else 200, search_form='',
-                    catalogue=contents_url(publication, snapshot), section='catalogue')
+                    catalogue=contents_url(publication, snapshot), section='catalogue',
+                    corpus_status=search_corpus_status)
 
     async def connect(request):
         selected = request.query_params.getlist('scenario')
@@ -1311,7 +1345,9 @@ def create_app(store, *, public=None, ready_snapshot=None):
     app.state.library = library
 
     class LocalBoundary:
-        def __init__(self, inner): self.inner = inner
+        def __init__(self, inner):
+            self.inner = inner
+            self.pattern_searches = 0
         async def __call__(self, scope, receive, send):
             if scope['type'] == 'http':
                 path, method = scope['path'], scope['method']
@@ -1357,7 +1393,11 @@ def create_app(store, *, public=None, ready_snapshot=None):
                     parts.append(message.get('body', b''))
                     if not message.get('more_body', False): break
                 body = b''.join(parts)
-                if scope.get('path') == '/mcp' and scope.get('method') == 'POST':
+                search_args = None
+                if path == '/search' and method in ('GET', 'HEAD') and public is not None:
+                    params = Request(scope).query_params
+                    search_args = {'query': params.get('q'), 'cursor': params.get('cursor')}
+                if path == '/mcp' and method == 'POST':
                     # Validate the SDK envelope before its parser can log raw
                     # Pydantic failures or reflect private arguments in errors.
                     import mcp.types as types
@@ -1370,7 +1410,9 @@ def create_app(store, *, public=None, ready_snapshot=None):
                                 correlation = candidate
                         envelope = types.jsonrpc_message_adapter.validate_python(value, by_name=False)
                         if isinstance(envelope, types.JSONRPCRequest):
-                            types.client_request_adapter.validate_python(value, by_name=False)
+                            call = types.client_request_adapter.validate_python(value, by_name=False)
+                            if isinstance(call, types.CallToolRequest) and call.params.name == 'search':
+                                search_args = call.params.arguments
                         elif isinstance(envelope, types.JSONRPCNotification):
                             types.client_notification_adapter.validate_python(value, by_name=False)
                         else:
@@ -1386,7 +1428,22 @@ def create_app(store, *, public=None, ready_snapshot=None):
                         first = False
                         return {'type': 'http.request', 'body': b''.join(parts), 'more_body': False}
                     return await receive()
-                await self.inner(scope, replay, send)
+                # The shared ingress bounds body reception. Claim a search place only
+                # after route normalization and envelope validation, before any worker.
+                pattern = public is not None and search_args is not None and library.is_situation_search(search_args)
+                if pattern:
+                    if self.pattern_searches >= public.max_pattern_searches:
+                        await PlainTextResponse(
+                            'Pattern search is busy. Retry in one second or look up an exact ID or title.',
+                            status_code=503, headers={'Retry-After': '1', 'Cache-Control': 'no-store'}
+                        )(scope, receive, send)
+                        return
+                    self.pattern_searches += 1
+                try:
+                    await self.inner(scope, replay, send)
+                finally:
+                    if pattern:
+                        self.pattern_searches -= 1
             else:
                 await self.inner(scope, receive, send)
     hosts = list(public.hostnames) if public else ['localhost', '127.0.0.1', '[::1]']
@@ -1410,7 +1467,7 @@ def run_http(store, port=8080, *, public_origin=None, additional_origins=(), bin
     public = PublicHosting(public_origin, additional_origins=additional_origins) if public_origin is not None else None
     uvicorn.run(create_app(store, public=public, ready_snapshot=ready_snapshot), host=bind, port=port, access_log=False,
                 log_level='warning', proxy_headers=False, server_header=False, workers=1,
-                limit_concurrency=32 if public else None, timeout_keep_alive=5,
+                limit_concurrency=48 if public else None, timeout_keep_alive=5,
                 h11_max_incomplete_event_size=16384)
 
 
