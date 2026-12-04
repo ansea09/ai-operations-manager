@@ -79,22 +79,19 @@ class EditorialGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(1, initialized.instructions.count(EDITORIAL_GUIDANCE))
             self.assertLess(initialized.instructions.index(BOOTSTRAP),
                             initialized.instructions.index(EDITORIAL_GUIDANCE))
-            # A larger fixture budget exercises the complete-startup branch even
-            # when the published guide grows beyond the normal startup budget.
-            with patch('aom.library.BATCH_BYTES', 131072):
-                for arguments in ({}, {'include_guide': False}, {'include_guide': True}, {}):
-                    with self.subTest(arguments=arguments):
-                        expected = self.app.state.library.call({
-                            'tool': 'get_corpus_status', 'arguments': arguments})
-                        self.assertEqual('ok', expected['status'])
-                        if arguments.get('include_guide'):
-                            self.assertTrue(expected['data']['startup']['complete'])
-                        response = await client.call_tool('get_corpus_status', arguments)
-                        self.assert_delivery(response, expected, editorial=True)
+            for arguments in ({}, {'include_guide': False}, {'include_guide': True}, {}):
+                with self.subTest(arguments=arguments):
+                    expected = self.app.state.library.call({
+                        'tool': 'get_corpus_status', 'arguments': arguments})
+                    self.assertEqual('ok', expected['status'])
+                    if arguments.get('include_guide'):
+                        self.assertTrue(expected['data']['startup']['complete'])
+                    response = await client.call_tool('get_corpus_status', arguments)
+                    self.assert_delivery(response, expected, editorial=True)
 
     async def test_partial_startup_preserves_hint_continuation_and_canonical_text(self):
         async with self.session() as (client, _):
-            with patch('aom.library.BATCH_BYTES', 8192):
+            with patch('aom.library.STARTUP_BATCH_BYTES', 8192):
                 request = {'tool': 'get_corpus_status', 'arguments': {'include_guide': True}}
                 expected = self.app.state.library.call(request)
                 response = await client.call_tool(request['tool'], request['arguments'])

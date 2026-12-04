@@ -44,6 +44,7 @@ READ_LIMIT = 1_000_000
 CURSOR_LIMIT = 4096
 HANDLE_LIMIT = 2
 BATCH_BYTES = 32768
+STARTUP_BATCH_BYTES = 65536
 MAX_BATCH_BYTES = 131072
 # Change this value when result ordering, filtering, or continuation semantics
 # change. Content identity alone cannot bind a cursor to serving-code behavior.
@@ -727,7 +728,8 @@ class Library:
                     "completeness": {"available_units": len(units),
                                      "required_units": len(units) + len(identity.get("unavailable_entries", []))}}
             if args.get('include_guide'):
-                selected = {'publication': 'AOM.Library', 'units': ['OM.G05'], 'expected_snapshot': snapshot}
+                selected = {'publication': 'AOM.Library', 'units': ['OM.G05'], 'expected_snapshot': snapshot,
+                            'max_bytes': STARTUP_BATCH_BYTES}
                 wrap = lambda data: {'tool': tool, 'status': 'ok', 'snapshot': snapshot,
                                      'data': {**result, 'startup': data}}
                 result['startup'] = self._batch_read(selected, snapshot, directory, handle, [0, 0], wrap=wrap)

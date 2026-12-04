@@ -14,7 +14,7 @@ The server offers five related changes. Choose the one that fits the next retrie
 
 ## First use and reuse
 
-Call status with `{"include_guide": true}` when G05 is not already read and available in the current context. A successful response has the normal status information plus `data.startup`, which has the same shape as `read_materials.data` and contains only G05. It uses the response's top-level snapshot. The status-and-guide application JSON is bounded to 32,768 bytes; follow `data.startup.next_request` if the guide does not fit. The continuation is an ordinary `read_materials` call pinned to the same snapshot.
+Call status with `{"include_guide": true}` when G05 is not already read and available in the current context. A successful response has the normal status information plus `data.startup`, which has the same shape as `read_materials.data` and contains only G05. It uses the response's top-level snapshot. The status-and-guide application JSON is bounded to 65,536 bytes; follow `data.startup.next_request` if the guide does not fit. The continuation is an ordinary `read_materials` call pinned to the same snapshot.
 
 Status can succeed when a local edition lacks G05. Inspect the startup item's `status` and `error`; report the unavailable guide and use the available catalogue. Success of the outer status call does not establish that the guide was read. Startup never loads G09 or the rest of the library automatically. For software work, read the relevant section directly or open `OM.G09:software-subprofiles` with compact detail at the same snapshot. Follow the selected request and read any method you apply in full.
 
@@ -27,8 +27,9 @@ Clients using the previous startup sequence can continue to call status and then
 MCP initialization and successful status responses additionally carry a separate
 [editorial guidance](editorial-guidance.md) block. It is not part of the bounded
 application JSON and is not repeated on ordinary reads or searches. Include this
-block and transport framing when measuring actual MCP bytes; the 32,768-byte
-application budget does not bound the complete MCP response.
+block and transport framing when measuring actual MCP bytes; the application
+byte budget (65,536 bytes for startup, 32,768 bytes by default for `read_materials`)
+does not bound the complete MCP response.
 
 
 This is a request shape for two known candidate methods, not a recommendation to apply both:
