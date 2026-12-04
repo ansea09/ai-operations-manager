@@ -246,6 +246,23 @@ class LibraryRuntimeTests(unittest.TestCase):
             self.assertEqual("ok", self.call("search", query="queue", detail_level="full")["status"])
             self.assertEqual(1, spy.call_count)
 
+    def test_backlinks_uses_index_and_falls_back_when_index_missing(self):
+        from unittest.mock import patch
+        expected = self.call("backlinks", id=self.pattern["id"], expected_snapshot=self.snapshot)
+        self.assertEqual("ok", expected["status"])
+        with patch.object(self.library, "_text", wraps=self.library._text) as spy:
+            indexed = self.call("backlinks", id=self.pattern["id"], expected_snapshot=self.snapshot)
+            self.assertEqual(expected, indexed)
+            self.assertEqual(0, spy.call_count)
+        index = self.store / "snapshots" / self.snapshot / "index.sqlite"
+        original = index.read_bytes()
+        try:
+            index.unlink()
+            fallback = self.call("backlinks", id=self.pattern["id"], expected_snapshot=self.snapshot)
+            self.assertEqual(expected, fallback)
+        finally:
+            index.write_bytes(original)
+
 
 if __name__ == "__main__":
     unittest.main()

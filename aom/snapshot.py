@@ -13,7 +13,7 @@ import sqlite3
 from urllib.parse import quote
 from .common import AOMError, canonical_bytes, sha256_bytes
 from .constraints import valid_identifier, valid_receiving_result, valid_topic
-from .navigation import parse_sections
+from .navigation import parse_sections, prose_start
 from .diagnostic import INDEX_RULES, LEGACY_INDEX_RULES, search_text, validate_routes
 
 SELECTION_VERSION = "aom-i1-selection-v1"
@@ -337,6 +337,29 @@ def read_unit(snapshot_dir: Path, unit: dict) -> str:
     return _as_unavailable(_read_unit, snapshot_dir, unit)
 
 
+def literal_mention_rows(units, bodies, unavailable_ids=()):
+    """Compute sorted (target, source, excerpt) rows for prose mentions outside YAML."""
+    targets = sorted({u["id"] for u in units} | set(unavailable_ids))
+    if not targets:
+        return []
+    combined = re.compile(
+        r"(?<![A-Za-z0-9._-])(?:" + "|".join(re.escape(t) for t in sorted(targets, key=len, reverse=True)) + r")(?![A-Za-z0-9._-])"
+    )
+    rows = []
+    for source in sorted(units, key=lambda u: u["id"]):
+        sid = source["id"]
+        text = bodies[sid]
+        seen = set()
+        for found in combined.finditer(text, prose_start(text)):
+            target = found.group(0)
+            if target == sid or target in seen:
+                continue
+            seen.add(target)
+            rows.append((target, sid, text[max(0, found.start() - 50):found.end() + 80]))
+    rows.sort()
+    return rows
+
+
 def _verify_index(folder, manifest, bodies=None):
     folder = Path(folder)
     index = _relative_file(folder, "index.sqlite")
@@ -358,6 +381,16 @@ def _verify_index(folder, manifest, bodies=None):
                     for u, entry in zip(units, identity['admitted_entries'])]
         if fts != expected:
             _fail("FTS rows disagree with canonical content.", "unavailable")
+        has_mentions = connection.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='literal_mentions'"
+        ).fetchone() is not None
+        if has_mentions:
+            mentions = connection.execute(
+                "SELECT target,source,excerpt FROM literal_mentions ORDER BY target,source"
+            ).fetchall()
+            unavailable_ids = [e["id"] for e in identity.get("unavailable_entries", [])]
+            if mentions != literal_mention_rows(units, bodies, unavailable_ids):
+                _fail("Literal mention rows disagree with canonical content.", "unavailable")
 
 
 def verify_index(snapshot_dir: Path, manifest: dict) -> None:

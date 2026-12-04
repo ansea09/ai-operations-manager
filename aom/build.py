@@ -15,18 +15,26 @@ from .common import AOMError, canonical_bytes, sha256_bytes
 from .profiles import selection_identity
 from .diagnostic import search_text
 from .snapshot import (SELECTION_VERSION, SNAPSHOT_VERSION, SUPPORTED_ENVELOPES,
-                       RELATION_KINDS, verify_snapshot, _fail, _json, _relative_file,
-                       _unit, _row)
+                       RELATION_KINDS, literal_mention_rows, verify_snapshot, _fail, _json,
+                       _relative_file, _unit, _row)
 
 def _index(path, units, bodies, identity):
     with closing(sqlite3.connect(path)) as connection, connection:
         connection.execute("CREATE TABLE units (id TEXT PRIMARY KEY, kind TEXT, title TEXT, publication TEXT, unit_version TEXT, topics TEXT, citation TEXT, relations TEXT, content_path TEXT, text_sha256 TEXT, text TEXT)")
         connection.execute("CREATE VIRTUAL TABLE search_index USING fts5(id UNINDEXED, title, text, tokenize='unicode61')")
+        connection.execute("CREATE TABLE literal_mentions (target TEXT NOT NULL, source TEXT NOT NULL, excerpt TEXT NOT NULL, PRIMARY KEY (target, source))")
+        decoded = {}
         for unit, entry in zip(units, identity["admitted_entries"]):
             body = bodies[unit["id"]].decode("utf-8")
+            decoded[unit["id"]] = body
             connection.execute("INSERT INTO units VALUES (?,?,?,?,?,?,?,?,?,?,?)", _row(unit, body))
             indexed = search_text(body, unit['id'], identity['index_rules_version'], entry['metadata'])
             connection.execute("INSERT INTO search_index (id,title,text) VALUES (?,?,?)", (unit["id"], unit["title"], indexed))
+        unavailable_ids = [e["id"] for e in identity.get("unavailable_entries", [])]
+        connection.executemany(
+            "INSERT INTO literal_mentions (target,source,excerpt) VALUES (?,?,?)",
+            literal_mention_rows(units, decoded, unavailable_ids),
+        )
         connection.execute("INSERT INTO search_index(search_index) VALUES ('integrity-check')")
     # Closing commits and leaves no WAL/journal in the candidate package.
 
