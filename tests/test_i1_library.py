@@ -228,6 +228,24 @@ class LibraryRuntimeTests(unittest.TestCase):
         self.assertEqual("unavailable", response["snapshot"])
         self.assertFalse(missing.exists())
 
+    def test_make_snippet_preserves_ascii_and_unicode_folding(self):
+        from aom.search import make_snippet
+        ascii_punct = "First — with ’smart’ quotes.\n\nTarget throughput limit here."
+        self.assertEqual("Target throughput limit here.", make_snippet(ascii_punct, ["throughput"]))
+        unicode_text = "Intro paragraph.\n\nCombining cafe\u0301 and Stra\u00dfe match."
+        self.assertEqual("Combining cafe\u0301 and Stra\u00dfe match.", make_snippet(unicode_text, ["cafe", "strasse"]))
+        preferred = "First prose.\n\n## Use This When\n\nPreferred applicability paragraph."
+        self.assertEqual("Preferred applicability paragraph.", make_snippet(preferred, []))
+
+    def test_catalogue_is_lazy_for_compact_search_and_backlinks(self):
+        from unittest.mock import patch
+        with patch.object(self.library, "_catalogue", wraps=self.library._catalogue) as spy:
+            self.assertEqual("ok", self.call("search", query="queue", detail_level="compact")["status"])
+            self.assertEqual("ok", self.call("backlinks", id=self.pattern["id"], expected_snapshot=self.snapshot)["status"])
+            self.assertEqual(0, spy.call_count)
+            self.assertEqual("ok", self.call("search", query="queue", detail_level="full")["status"])
+            self.assertEqual(1, spy.call_count)
+
 
 if __name__ == "__main__":
     unittest.main()
