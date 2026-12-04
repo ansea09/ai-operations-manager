@@ -26,7 +26,7 @@ DESCRIPTIONS = {
                           'to receive OM.G05 at that snapshot; finish any startup.next_request. Omit the argument for status only.'),
     'list_publications': 'List publications available for discovery in this edition.',
     'get_table_of_contents': 'Discover compact cards, publication-wide subject and type counts and separate domain profiles. For Software Operations, overview opens a short menu with pinned decision_entries. Subprofiles show a decision question, guide title and pinned read of the full guide. Type case means a worked example. G05 helps prepare a case review. G16 covers administrative cases. Publication contents may offer data.situation_entries for a reader to choose an observation or proposed change and open its pinned section. Supply unit for full metadata. route="OM.G04" returns diagnostic questions; a returned route ID gives conditions and optional reading requests. routes batches 1–8 unique anchored route IDs with individual outcomes, bounded to 128 KiB; split an oversized request. unit, route and routes are mutually exclusive. Keep expected_snapshot. Omitted details are not absent sources or relations; route conditions are not case findings.',
-    'search': 'Use query (not q) for an ID, section heading or English literal AND search. Open matching_section.request for an exact hit. Compare parent titles and other_matching_sections for repeated headings. data.total_matches counts materials. For a situation in English or Russian, inspect data.pattern_suggestions separately. When status is clarify, ask its question if unanswered. Check each candidate’s when and follow its pinned request. Even beside hits, inspect data.question_routes for the decision, check and conditional choices. Check method_fit.when and method_fit.work_product. Read the complete method before use. In data or error, situation_entries and browse_questions offer optional pinned reads. Limits are 512 characters and 32 terms for execution, 4096 for intake. See error.details and error.recovery on rejection, data.recovery after no matches and data.filter_context for profile filters. Counted retries keep the query. Choose one explicitly. Type case means worked example. Use detail_level="full" for metadata.',
+    'search': 'Use query (not q) for an ID, heading or English search (stemmed AND with quorum fallback). Open matching_section.request for an exact hit; compare other_matching_sections for repeated headings. data.total_matches counts materials. For an English or Russian situation, inspect data.situation_suggestions separately: when status is clarify, ask its question if unanswered; check each candidate’s kind and when, and open its pinned request. Also inspect data.question_routes, method_fit.when and method_fit.work_product, and read the complete material before use. situation_entries and browse_questions offer optional pinned reads. Limits: 512 chars, 32 terms (4096 intake). See error.recovery on rejection, data.recovery after no matches, and data.filter_context for profile filters. Type case means worked example. Use detail_level="full" for metadata.',
     'read_pattern': 'Read a pattern by pattern_id at expected_snapshot. For a known case, model, guide or tradeoff, follow the read_section call in error.next_request. Use detail_level="compact" for canonical text with compact metadata and a metadata_request; default full preserves detailed metadata. Omit limit and offset for the full body; otherwise assemble portions using next_offset. Use read_materials for several selected complete units.',
     'read_section': 'Read publication and section at expected_snapshot; optional through selects an inclusive range within one unit. Use detail_level="compact" for canonical text with compact metadata; default full preserves detailed metadata. Omit limit and offset for all selected text; otherwise assemble portions using next_offset. A complete section is not a complete unit. Use read_materials for selected complete units.',
     'read_materials': 'Read 1–16 unique full unit IDs in one publication at expected_snapshot. detail_level defaults to compact; full adds detailed metadata without changing canonical text. max_bytes bounds application JSON (4096–131072; default 32768). Inspect each item status, assemble text portions, and follow the exact next_request until complete. Keep snapshot, units, level and budget unchanged with cursor. Read only needed units; complete delivery is not proof of reading or application.',
@@ -498,14 +498,14 @@ def create_app(store, *, public=None, ready_snapshot=None):
         return ('<nav class="question-routes" aria-label="Operating questions"><p>' +
                 ' · '.join(links) + '</p></nav>') if links else ''
 
-    def pattern_choices(data):
-        suggestions = data.get('pattern_suggestions')
+    def situation_choices(data):
+        suggestions = data.get('situation_suggestions')
         if not suggestions:
             return ''
         ru = suggestions['language'] == 'ru'
-        heading = 'Паттерны по ситуации' if ru else 'Patterns by situation'
-        parts = ['<section class="question-routes" aria-labelledby="pattern-choices" lang="' +
-                 ('ru' if ru else 'en') + '"><h2 id="pattern-choices">' + heading + '</h2>']
+        heading = 'Материалы по ситуации' if ru else 'Materials by situation'
+        parts = ['<section class="question-routes" aria-labelledby="situation-choices" lang="' +
+                 ('ru' if ru else 'en') + '"><h2 id="situation-choices">' + heading + '</h2>']
         if message := suggestions.get('message'):
             parts.append('<p>' + escape(message) + '</p>')
         if question := suggestions.get('question'):
@@ -515,14 +515,15 @@ def create_app(store, *, public=None, ready_snapshot=None):
                           if ru else 'Add your answer to the situation in the search box.')
                 parts.append('<p>' + prompt + '</p>')
         if suggestions['candidates']:
-            intro = ('Сверьте условия применения с вашей ситуацией. Названия и условия приведены на языке оригинала.'
-                     if ru else 'Check the conditions below before choosing a pattern.')
+            intro = ('Сверьте тип материала и условия применения с вашей ситуацией. Названия и условия приведены на языке оригинала.'
+                     if ru else 'Check each material type and condition below before choosing.')
             parts.append('<p>' + intro + '</p><ul lang="en">')
             for item in suggestions['candidates']:
                 target = item['request']['arguments']
                 url = unit_url(target['section'], target['publication'], target['expected_snapshot'])
+                badge = '<span class="kind-label">' + escape(kind_label(item['kind'])) + '</span> '
                 link = anchor(url, item['title'] + ' (' + item['unit'] + ')')
-                parts.append('<li class="material-card">' + link + '<p>' + escape(item['when']) + '</p></li>')
+                parts.append('<li class="material-card">' + badge + link + '<p>' + escape(item['when']) + '</p></li>')
             parts.append('</ul>')
         return ''.join(parts) + '</section>'
 
@@ -1055,7 +1056,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
         if publications['status'] != 'ok': return await error(publications)
         if catalogue['status'] != 'ok': return await error(catalogue)
         data = result['error'] if rejected else result['data']
-        suggestion = data.get('pattern_suggestions', {})
+        suggestion = data.get('situation_suggestions', {})
         ru = suggestion.get('language') == 'ru'
         selected = suggestion.get('status') in ('suggested', 'clarify')
         if rejected:
@@ -1076,7 +1077,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
                 summary = f'{count} matching {noun} for these words and filters.'
             else:
                 summary = 'No material matched all the search words and filters.'
-            content = heading + pattern_choices(data)
+            content = heading + situation_choices(data)
             content += ('<p lang="ru">' if ru else '<p>') + summary + '</p>'
         questions = search_work_questions(data, snapshot)
         if suggestion and questions:

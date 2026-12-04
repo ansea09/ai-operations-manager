@@ -1,9 +1,18 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "clarifications": [
     {
-      "units": ["OM.P01", "OM.P08"],
-      "phrases": ["что считать готовым", "что считать завершением", "когда считать работу выполненной", "what counts as done", "when is work done"],
+      "units": [
+        "OM.P01",
+        "OM.P08"
+      ],
+      "phrases": [
+        "что считать готовым",
+        "что считать завершением",
+        "когда считать работу выполненной",
+        "what counts as done",
+        "when is work done"
+      ],
       "question": {
         "ru": "Вы договариваетесь о результате до начала работы или проверяете, что уже принято после передачи?",
         "en": "Are you agreeing on the result before work starts or checking what was accepted after delivery?"
@@ -55,244 +64,1376 @@
       }
     }
   ],
-  "patterns": {
+  "units": {
+    "OM.C01": {
+      "kind": "case",
+      "fit_sha256": "b8a9a46332664e7b87016050f862817d7c8a6659c4382a12ce49dea1be79122b",
+      "en_terms": "worked example case study release recovery shared QA testing verification unattended build acceptance feasible sequence deterministic schedule resource windows",
+      "ru_terms": "пример разбор кейс восстановление релиза общее тестирование QA проверка сборка приемка допустимая последовательность расписание общие ресурсные окна"
+    },
+    "OM.C02": {
+      "kind": "case",
+      "fit_sha256": "6d596f93d5ad2a54d0c397351c67fe3f98876b623b9d94a5dcab838edde14807",
+      "en_terms": "worked example case study reconstruct flow from event ledger completed duration shortcut cutoff cancellation return splitting population counts reported output",
+      "ru_terms": "пример разбор кейс восстановить поток журнал событий лог статусов завершенные задачи срез отмена возврат дробление искажение подсчета выпуска"
+    },
+    "OM.C03": {
+      "kind": "case",
+      "fit_sha256": "1622c7f870fc1a3ea0b3633215e5691028473c75a8087ea0c98c04247709fa36",
+      "en_terms": "worked example case study portfolio build run protected capacity launch new customer group onboarding continuing demand scarce specialist advance payment funds",
+      "ru_terms": "пример разбор кейс портфель build run защита мощности запуск новой группы клиентов онбординг постоянная поддержка дефицитный специалист аванс бюджет"
+    },
+    "OM.G01": {
+      "kind": "guide",
+      "fit_sha256": "808de41f51de1648db4a93ee90d08d0bcd5c99f0e8a19029e83c2ab39be3313a",
+      "en_terms": "connect team work to recipient use unclear customer result delivery creation use routes operating diagnosis before change",
+      "ru_terms": "связать работу команды с пользой для получателя непонятный результат для клиента цепочка создания доставки использования диагностика до изменений"
+    },
+    "OM.G02": {
+      "kind": "guide",
+      "fit_sha256": "34d2a8c98438fbc1eaaad5db94cf61147ae850990b918c4921b30b892df30403",
+      "en_terms": "classify work for decision work item boundaries mixed intake routing release scope forecasting new tracker fields completion counts",
+      "ru_terms": "классификация работ классифицировать входящие типы задач границы единицы работы work item маршрутизация поля трекера выбор решения"
+    },
+    "OM.G03": {
+      "kind": "guide",
+      "fit_sha256": "ece9fc0efe8a3c3dd991f58f2e40282eadbca80d5bdf2b12914254eb00ac3390",
+      "en_terms": "read flow charts cumulative flow diagram CFD cycle time aging throughput scatter chart test explanation delay population selection observation procedure",
+      "ru_terms": "читать графики потока кумулятивная диаграмма CFD время цикла старение задач пропускная способность диаграмма проверить гипотезу объяснение задержки"
+    },
+    "OM.G04": {
+      "kind": "guide",
+      "fit_sha256": "fc9e6c2f86ef144507c75a5c46c0e986f5bbc3959d82411d117e54519c4f4fe9",
+      "en_terms": "compose patterns receiving results working questions select continuation describe problem before remedy operating diagnosis entry points",
+      "ru_terms": "композиция паттернов рабочие вопросы выбрать следующий шаг описать проблему до решения цепочка методов диагностика операций"
+    },
+    "OM.G05": {
+      "kind": "guide",
+      "fit_sha256": "37545f4b537100fc74813419d5d899c2a10a97b03c79f3078ca932cf984ef974",
+      "en_terms": "using AI operations manager MCP library startup guide discovery complete reading search recovery method limits",
+      "ru_terms": "инструкция по использованию библиотеки AI Operations Manager MCP стартовый гайд правила чтения поиска восстановления"
+    },
+    "OM.G06": {
+      "kind": "guide",
+      "fit_sha256": "70d104b4c23311e9c706b76b2e3d6ea9b325d01f37c696bfd81dc28819787a4c",
+      "en_terms": "operations management purpose architecture overview library models methods tradeoffs cases operating results resources commitments improvement",
+      "ru_terms": "назначение и архитектура операционного менеджмента обзор библиотеки модели методы компромиссы кейсы целостная система управления"
+    },
+    "OM.G07": {
+      "kind": "guide",
+      "fit_sha256": "09493342b8aa881ecb8165ae70e186baf8b8050e9c190e4b1665a99db3dcde1e",
+      "en_terms": "operations concepts distinctions glossary terms work request work item performed work buffer reserve protected availability release candidate software configuration",
+      "ru_terms": "операционные понятия и различения словарь терминов запрос единица работы выполненная работа буфер резерв защищенная мощность релизная конфигурация"
+    },
+    "OM.G08": {
+      "kind": "guide",
+      "fit_sha256": "eb6f830ac7f805c48a25de12e7c9aa0c3faa5d07ea71665a0dff5651cf87a8c5",
+      "en_terms": "public sources attribution bibliography source identifier author edition citation reuse scope",
+      "ru_terms": "публичные источники атрибуция библиография ссылки на авторов первоисточники цитирование редакция"
+    },
+    "OM.G09": {
+      "kind": "guide",
+      "fit_sha256": "87aac244e8944bfb39dbde53d88bb786385c4af43bf30e195997a8be39e78bad",
+      "en_terms": "software operations IT delivery release management product engineering CTO architect rollout exposure continuing IT service incident priority",
+      "ru_terms": "операции в разработке ПО ИТ доставка релизный менеджмент программные команды эксплуатация сервис инциденты архитектура развертывание"
+    },
+    "OM.G10": {
+      "kind": "guide",
+      "fit_sha256": "668d06f94c40f9a4e12b274e6039258c2d235142c4794f0bddda476481be1d1b",
+      "en_terms": "manufacturing operations production planner factory shop floor batch release material quality equipment labour output deadline",
+      "ru_terms": "производственные операции управление производством цех цеховой поток завод планирование выпуска партии сырье станки оборудование брак отгрузка"
+    },
+    "OM.G11": {
+      "kind": "guide",
+      "fit_sha256": "1500f96304f9d4172a145efecacc46f9fe78f737997976ff3cd674d967a62225",
+      "en_terms": "marketplace fulfillment pickup networks logistics warehouse distribution sortation parcel delivery sellers merchants reverse logistics returns",
+      "ru_terms": "фулфилмент маркетплейса логистика склад сортировочный центр пункты выдачи заказов ПВЗ доставка посылок продавцы возвратная логистика"
+    },
+    "OM.G12": {
+      "kind": "guide",
+      "fit_sha256": "993e43c2c66d3bb23f4d4f28415d335cfef8a2a28dbbf391f766e56abd02366e",
+      "en_terms": "maintenance field service operations physical asset restoration technician visit spares tools depot preventive corrective repair outage",
+      "ru_terms": "техническое обслуживание техобслуживание выездной сервис ремонт оборудования физические активы визит техника запчасти простой восстановление"
+    },
+    "OM.G13": {
+      "kind": "guide",
+      "fit_sha256": "c0eceeec0cd7b8b381c82338cb87976d20544199209f45b7cf75557c81932732",
+      "en_terms": "project organizations program delivery fixed commitment sponsor customer deadline milestone shared specialists acceptance window",
+      "ru_terms": "проектные организации управление проектами и программами фиксированные обязательства сроки заказчик вехи спонсор согласование изменений"
+    },
+    "OM.G14": {
+      "kind": "guide",
+      "fit_sha256": "c41e15da078ff8afc5a97765ed39b406a26b183624a179f2f546944a7a5fcac7",
+      "en_terms": "product organizations product management product operations roadmap investment customer adoption lifecycle internal tools enablement coaching",
+      "ru_terms": "продуктовые организации продуктовый менеджмент продуктовые операции дорожная карта инвестиции в продукт внедрение у клиентов внутренние инструменты"
+    },
+    "OM.G15": {
+      "kind": "guide",
+      "fit_sha256": "659cc494b146e5eaf4bf3749e2dc3ac4bf6f3ea7ad368e3055c96687e5f33337",
+      "en_terms": "scheduled walk-in service operations appointments booking attendance late arrivals cancellations repeat visits clinic salon front desk queue",
+      "ru_terms": "прием по записи и живая очередь обслуживание без записи бронирование слотов опоздания отмены повторные визиты клиника расписание клиентов"
+    },
+    "OM.G16": {
+      "kind": "guide",
+      "fit_sha256": "035741ea70efbed135a00fd342ed21a660ff4cbe72f696b06a76cc2b629c4ef8",
+      "en_terms": "case transaction operations administrative case access request expense reimbursement customer record correction claim authorization execution ticket closure",
+      "ru_terms": "обработка административных дел и транзакций обращение заявка на доступ компенсация расходов исправление данных претензия согласование решение исполнение"
+    },
+    "OM.M01": {
+      "kind": "model",
+      "fit_sha256": "21a61f834c5e25f378e4a0d9eeccf75a135e8cd64586705c861e8f39920236cd",
+      "en_terms": "incomplete preparation rework load missing decision start of job review production slot work returns for correction",
+      "ru_terms": "неполная подготовка и нагрузка переделок возврат работы на доработку незакрытое решение на входе перегрузка проверки и производства"
+    },
+    "OM.M02": {
+      "kind": "model",
+      "fit_sha256": "72f3221e960e815d9543bd713b8d51e22e555ab789ec164c0120b395598bb1ed",
+      "en_terms": "readiness variability queueing orders wait while busy capacity preparation release elapsed time waiting queue growth",
+      "ru_terms": "готовность вариабельность и очереди почему заказы ждут при высокой загрузке рост очереди время ожидания пропускная способность"
+    },
+    "OM.M03": {
+      "kind": "model",
+      "fit_sha256": "4df5d58572d4255952d0717fc6bfe5024a96ea323f36bd0fa27d927c0192f34c",
+      "en_terms": "shared capacity active work waiting competing demands qualified provision occupation reserved availability WIP future demand capacity deficit",
+      "ru_terms": "общая мощность активная работа и ожидание конкуренция за общих специалистов занятость резерв доступность незавершенка WIP дефицит мощности"
+    },
+    "OM.M04": {
+      "kind": "model",
+      "fit_sha256": "5594a77307d2ad586ea6e8b823add1383a4b54b09e6d81bff322732894dd4e7c",
+      "en_terms": "missing scope false forecast confidence tracked tasks untracked work delivery launch acceptance date overestimate certainty",
+      "ru_terms": "неполный объем требований и ложная уверенность в прогнозе неучтенные работы скрытый объем срок поставки иллюзия точности прогноза",
+      "exclude": [
+        "weather forecast",
+        "прогноз* погод*"
+      ]
+    },
+    "OM.M05": {
+      "kind": "model",
+      "fit_sha256": "c6f3432b314f831d03282a613f7d3d8e560bc9442ccfb7789d3121142cf6c95e",
+      "en_terms": "records acceptance metric distortion closed ticket local activity counting units splitting rule reporting procedure workflow change",
+      "ru_terms": "записи приемка и искажение метрик закрытый тикет не равен приемке изменение правил подсчета дробление задач искаженная статистика"
+    },
+    "OM.M06": {
+      "kind": "model",
+      "fit_sha256": "f4bb502197cebc5de04c8c4437610b5e208d07a13f48720af2647d2c4b35980b",
+      "en_terms": "expedites displacement commitment churn urgent job consumes committed window displaced work customers lose slots promises change repeatedly",
+      "ru_terms": "срочные заказы вытеснение и пересмотр обязательств внеочередная задача сдвигает других клиентов потеря слотов постоянный срыв обещаний",
+      "exclude": [
+        "not urgent",
+        "no rush",
+        "не срочн*"
+      ]
+    },
+    "OM.M07": {
+      "kind": "model",
+      "fit_sha256": "a084ddf4c1d291850e51449dd70cc9b9a9178559b35a97f97ee05e6eb403232a",
+      "en_terms": "service commitments external work manual fallbacks partner dependency settlement manual exception provider reports success",
+      "ru_terms": "сервисные обязательства внешние подрядчики и ручные обходные пути зависимость от партнера клиента ручная обработка исключений расчеты"
+    },
+    "OM.M08": {
+      "kind": "model",
+      "fit_sha256": "43bd9a59f11fd5b68cb485c8600071b7288202d2c18d05b73a99d4da6e3d0806",
+      "en_terms": "local automation displaced burden automated step faster tool shifted work review exceptions upkeep downstream receiving burden",
+      "ru_terms": "локальная автоматизация и перенос нагрузки автоматизировали один шаг переложили работу на соседний отдел рост проверок исключений поддержки"
+    },
+    "OM.M09": {
+      "kind": "model",
+      "fit_sha256": "b215c4776b0bfd33663a37d1f417b199e8c9b31ba80913ac22ce99e5fdd4b877",
+      "en_terms": "method to use drift mismatch supplied way of working actual use procedure adapted transformed by recipients workaround",
+      "ru_terms": "дрейф метода при использовании расхождение между регламентом и реальной практикой обходные пути адаптация инструкции людьми"
+    },
+    "OM.M10": {
+      "kind": "model",
+      "fit_sha256": "738ec25ae14b4d083215a6d221b031153a4a34e0c123bf975b967144fbbd1493",
+      "en_terms": "configuration churn revalidation loops repeated integration verification candidate configuration unstable inputs defects retesting",
+      "ru_terms": "текучесть конфигурации и циклы повторной проверки постоянные правки сборки перепроверка интеграция нестабильные вводные дефекты"
+    },
+    "OM.M11": {
+      "kind": "model",
+      "fit_sha256": "b862dfd65dc65dd2d2ffa351d0e303ad555e250d73457acbdf25b201e2b5349d",
+      "en_terms": "scarce expertise deferred capability work small set of qualified people pairing refactoring learning tooling practice support postponed",
+      "ru_terms": "дефицит экспертов и отложенное развитие возможностей ключевые специалисты перегружены рефакторинг обучение инструменты постоянно откладываются"
+    },
+    "OM.M12": {
+      "kind": "model",
+      "fit_sha256": "978c769b40effc584393def8f45ed6161bfc9a4c788dfa37ac7185e8ee94d876",
+      "en_terms": "reactive adjustment amplify process variation tampering overreaction priorities assignments quotas settings ordinary variation noise signal",
+      "ru_terms": "реактивные корректировки усиливают разброс процесса дергание приоритетов ручные вмешательства раскачивают систему шум и реальное изменение"
+    },
+    "OM.M13": {
+      "kind": "model",
+      "fit_sha256": "b5bc64d43335fa60b7a1cecd6532f4e4cd39cf6ca0878f9d7a2549d42130e3bb",
+      "en_terms": "targets distort work reporting KPI gaming performance demand quota reward metric improves while recipient result degrades",
+      "ru_terms": "цели и KPI искажают работу и отчетность плановые показатели подгонка цифр манипуляция метриками ухудшение реального результата"
+    },
     "OM.P01": {
+      "kind": "pattern",
       "fit_sha256": "d6fe4b2d985eba5561e4f863b1dfaa83fcd1e0350a244c7a9e70774693469ac2",
-      "focus": {"en": "agree what the recipient will accept", "ru": "согласовать, какой результат примет заказчик"},
+      "en_terms": "frame accepted result agree deliverable criteria before work starts recipient acceptance conditions",
+      "ru_terms": "согласовать принимаемый результат критерии готовности приемки с заказчиком до начала работы",
+      "focus": {
+        "en": "agree what the recipient will accept",
+        "ru": "согласовать, какой результат примет заказчик"
+      },
       "rules": [
         [
-          ["before we start", "before starting", "before committing", "before work", "up front", "до начала", "до запуска", "заранее", "перед началом", "перед запуском"],
-          ["accept*", "what counts as done", "recipient", "deliverable", "expected result", "примет", "приемк*", "результат*", "принят*", "что считать готовым", "критери* готовност*"]
+          [
+            "before we start",
+            "before starting",
+            "before committing",
+            "before work",
+            "up front",
+            "до начала",
+            "до запуска",
+            "заранее",
+            "перед началом",
+            "перед запуском"
+          ],
+          [
+            "accept*",
+            "what counts as done",
+            "recipient",
+            "deliverable",
+            "expected result",
+            "примет",
+            "приемк*",
+            "результат*",
+            "принят*",
+            "что считать готовым",
+            "критери* готовност*"
+          ]
         ]
       ]
     },
     "OM.P02": {
+      "kind": "pattern",
       "fit_sha256": "83dfb6bf6cbb1d9304787345928e16c8bf8b3a29210b8dc0fc9ecadba1a1b517",
-      "focus": {"en": "check which records support the decision", "ru": "сверить данные перед решением"},
+      "en_terms": "qualify evidence conflicting reports inconsistent metrics data records trust measurement decision basis",
+      "ru_terms": "проверить достоверность данных расхождение цифр в отчетах противоречивые показатели метрики чему верить",
+      "focus": {
+        "en": "check which records support the decision",
+        "ru": "сверить данные перед решением"
+      },
       "rules": [
         [
-          ["report*", "record*", "measurement*", "metric*", "count", "counts", "отчет*", "показател*", "измерен*", "данные", "запис*"],
-          ["disagree*", "different counts", "conflict*", "inconsistent", "can we trust", "which to trust", "do not agree", "don t agree", "different figures", "разн*", "противореч*", "расход*", "не сход*", "верить", "доверять", "считали иначе"]
+          [
+            "report*",
+            "record*",
+            "measurement*",
+            "metric*",
+            "count",
+            "counts",
+            "отчет*",
+            "показател*",
+            "измерен*",
+            "данные",
+            "запис*"
+          ],
+          [
+            "disagree*",
+            "different counts",
+            "conflict*",
+            "inconsistent",
+            "can we trust",
+            "which to trust",
+            "do not agree",
+            "don t agree",
+            "different figures",
+            "разн*",
+            "противореч*",
+            "расход*",
+            "не сход*",
+            "верить",
+            "доверять",
+            "считали иначе"
+          ]
         ],
         [
-          ["counting", "считать", "подсчета"],
-          ["improved", "improvement", "улучш*"],
-          ["changed", "different", "измен*", "поменял*"]
+          [
+            "counting",
+            "считать",
+            "подсчета"
+          ],
+          [
+            "improved",
+            "improvement",
+            "улучш*"
+          ],
+          [
+            "changed",
+            "different",
+            "измен*",
+            "поменял*"
+          ]
         ]
       ]
     },
     "OM.P03": {
+      "kind": "pattern",
       "fit_sha256": "1507dbfc71809d63ea6b72d66cd9c0729a55ac93fc5f04087bc0b0df8ee098b9",
-      "focus": {"en": "identify what causes the delay", "ru": "выяснить причину задержки"},
+      "en_terms": "discriminate operating constraint bottleneck cause of delay late shipments waiting queue diagnosis",
+      "ru_terms": "выявить операционное ограничение узкое место причина задержек опоздание поставок и отгрузок",
+      "focus": {
+        "en": "identify what causes the delay",
+        "ru": "выяснить причину задержки"
+      },
       "rules": [
         [
-          ["orders", "queue*", "shipment*", "delivery", "requests", "заказ*", "поставк*", "очеред*", "заявк*", "отгруз*"],
-          ["late", "delay*", "stuck", "slow", "behind schedule", "задерж*", "опаздыва*", "просроч*", "встали", "тормоз*", "не успева*", "срыва* сроки"],
-          ["why", "reason*", "cause*", "because", "waiting for", "bottleneck", "почему", "из за", "причин*", "что мешает", "узкое место", "нехватк*"]
+          [
+            "orders",
+            "queue*",
+            "shipment*",
+            "delivery",
+            "requests",
+            "заказ*",
+            "поставк*",
+            "очеред*",
+            "заявк*",
+            "отгруз*"
+          ],
+          [
+            "late",
+            "delay*",
+            "stuck",
+            "slow",
+            "behind schedule",
+            "задерж*",
+            "опаздыва*",
+            "просроч*",
+            "встали",
+            "тормоз*",
+            "не успева*",
+            "срыва* сроки"
+          ],
+          [
+            "why",
+            "reason*",
+            "cause*",
+            "because",
+            "waiting for",
+            "bottleneck",
+            "почему",
+            "из за",
+            "причин*",
+            "что мешает",
+            "узкое место",
+            "нехватк*"
+          ]
         ],
         [
-          ["bottleneck", "constraint", "узкое место", "ограничение потока"],
-          ["identify", "locate", "find", "determine", "test", "найти", "определить", "выявить", "проверить"]
+          [
+            "bottleneck",
+            "constraint",
+            "узкое место",
+            "ограничение потока"
+          ],
+          [
+            "identify",
+            "locate",
+            "find",
+            "determine",
+            "test",
+            "найти",
+            "определить",
+            "выявить",
+            "проверить"
+          ]
         ]
       ]
     },
     "OM.P04": {
+      "kind": "pattern",
       "fit_sha256": "1cb1774098fb0dab4134b752b7cff20b8b97a119ffd01962fa35dd4755168182",
-      "focus": {"en": "check whether work can start", "ru": "проверить готовность к запуску"},
+      "en_terms": "prepare admit work proportionately readiness check missing inputs approvals specification before starting",
+      "ru_terms": "проверить готовность к запуску полнота исходных данных согласований спецификации до взятия в работу",
+      "focus": {
+        "en": "check whether work can start",
+        "ru": "проверить готовность к запуску"
+      },
       "rules": [
         [
-          ["start", "begin", "ready", "admit", "release", "начать", "начинать", "запуск*", "запуст*", "приступ*", "взять в работу"],
-          ["input*", "approvals", "specification*", "missing detail*", "readiness", "входн*", "исходн* данн*", "документ*", "не все данные", "не хватает данных", "нет данных", "согласован*", "готовност*"]
+          [
+            "start",
+            "begin",
+            "ready",
+            "admit",
+            "release",
+            "начать",
+            "начинать",
+            "запуск*",
+            "запуст*",
+            "приступ*",
+            "взять в работу"
+          ],
+          [
+            "input*",
+            "approvals",
+            "specification*",
+            "missing detail*",
+            "readiness",
+            "входн*",
+            "исходн* данн*",
+            "документ*",
+            "не все данные",
+            "не хватает данных",
+            "нет данных",
+            "согласован*",
+            "готовност*"
+          ]
         ],
         [
-          ["ready", "readiness", "готов*"],
-          ["start work", "start the job", "start the task", "к запуску", "начинать работу", "начать работу"]
+          [
+            "ready",
+            "readiness",
+            "готов*"
+          ],
+          [
+            "start work",
+            "start the job",
+            "start the task",
+            "к запуску",
+            "начинать работу",
+            "начать работу"
+          ]
         ]
       ]
     },
     "OM.P05": {
+      "kind": "pattern",
       "fit_sha256": "252fdc7bca9161c1c70fcd376527e11e493984f215aab2ca3bb087b4df764f22",
-      "focus": {"en": "choose how much work to release", "ru": "определить, сколько работы запускать"},
+      "en_terms": "protect shared capacity control release WIP limit queues shared equipment reserve time unplanned incidents",
+      "ru_terms": "защитить общую мощность управлять запуском работы ограничение WIP очереди общий стенд резерв под инциденты",
+      "focus": {
+        "en": "choose how much work to release",
+        "ru": "определить, сколько работы запускать"
+      },
       "rules": [
         [
-          ["queues", "shared capacity", "shared resource*", "test bench", "equipment", "shared machine", "очеред*", "общ* ресурс*", "станок", "станк*", "один стенд", "общ* стенд", "оборудован*", "мощност*"],
-          ["release", "rework", "new jobs", "accept more", "start more", "wip", "запуск*", "запуст*", "переделк*", "доработк*", "сколько брать", "принимать заказы"]
+          [
+            "queues",
+            "shared capacity",
+            "shared resource*",
+            "test bench",
+            "equipment",
+            "shared machine",
+            "очеред*",
+            "общ* ресурс*",
+            "станок",
+            "станк*",
+            "один стенд",
+            "общ* стенд",
+            "оборудован*",
+            "мощност*"
+          ],
+          [
+            "release",
+            "rework",
+            "new jobs",
+            "accept more",
+            "start more",
+            "wip",
+            "запуск*",
+            "запуст*",
+            "переделк*",
+            "доработк*",
+            "сколько брать",
+            "принимать заказы"
+          ]
         ],
         [
-          ["capacity", "hours", "time", "время", "времени", "часов", "мощност*"],
-          ["reserve", "set aside", "keep free", "зарезерв*", "оставить", "закладыв*", "резерв*"],
-          ["incidents", "outages", "unplanned work", "support", "инцидент*", "сбо*", "внепланов*", "поддержк*"]
+          [
+            "capacity",
+            "hours",
+            "time",
+            "время",
+            "времени",
+            "часов",
+            "мощност*"
+          ],
+          [
+            "reserve",
+            "set aside",
+            "keep free",
+            "зарезерв*",
+            "оставить",
+            "закладыв*",
+            "резерв*"
+          ],
+          [
+            "incidents",
+            "outages",
+            "unplanned work",
+            "support",
+            "инцидент*",
+            "сбо*",
+            "внепланов*",
+            "поддержк*"
+          ]
         ]
       ]
     },
     "OM.P06": {
+      "kind": "pattern",
       "fit_sha256": "ad1431be688d09d5ade6fdca11da49e52fb07efda03d1588b788927bb6d2222b",
-      "focus": {"en": "reassess a delivery promise", "ru": "уточнить, какой срок можно обещать"},
-      "exclude": ["weather forecast", "прогноз* погод*"],
+      "en_terms": "reconcile scope forecast promise reliable delivery date deadline remaining work dependencies",
+      "ru_terms": "согласовать объем прогноз и обещанный срок поставки реалистичная дата завершения",
+      "focus": {
+        "en": "reassess a delivery promise",
+        "ru": "уточнить, какой срок можно обещать"
+      },
       "rules": [
         [
-          ["promise*", "promis*", "commit", "guarantee", "обеща*", "пообещ*", "гарантиров*"],
-          ["deadline*", "date", "delivery", "forecast", "finish", "friday", "срок*", "дату", "дата", "поставк*", "пятниц*", "прогноз*"]
+          [
+            "promise*",
+            "promis*",
+            "commit",
+            "guarantee",
+            "обеща*",
+            "пообещ*",
+            "гарантиров*"
+          ],
+          [
+            "deadline*",
+            "date",
+            "delivery",
+            "forecast",
+            "finish",
+            "friday",
+            "срок*",
+            "дату",
+            "дата",
+            "поставк*",
+            "пятниц*",
+            "прогноз*"
+          ]
         ],
         [
-          ["scope", "remaining work", "dependencies", "объем*", "зависимост*", "требован*"],
-          ["revise the forecast", "recalculate", "due date", "new deadline", "пересчитать", "переносить срок", "успеем", "успеть", "пересмотр* срок*"]
+          [
+            "scope",
+            "remaining work",
+            "dependencies",
+            "объем*",
+            "зависимост*",
+            "требован*"
+          ],
+          [
+            "revise the forecast",
+            "recalculate",
+            "due date",
+            "new deadline",
+            "пересчитать",
+            "переносить срок",
+            "успеем",
+            "успеть",
+            "пересмотр* срок*"
+          ]
         ]
+      ],
+      "exclude": [
+        "weather forecast",
+        "прогноз* погод*"
       ]
     },
     "OM.P07": {
+      "kind": "pattern",
       "fit_sha256": "7fbb4b5f32df7b8a5ab97576b65902bdfd19553708a0e8809086397ff33c34c1",
-      "focus": {"en": "decide what an urgent job would displace", "ru": "решить, какую работу сдвинет срочный заказ"},
-      "exclude": ["not urgent", "no rush", "не срочн*"],
+      "en_terms": "admit expedite account displacement urgent rush order skip queue postpone bump other commitments",
+      "ru_terms": "допустить срочный заказ вне очереди оценить вытеснение кого придется сдвинуть или отложить",
+      "focus": {
+        "en": "decide what an urgent job would displace",
+        "ru": "решить, какую работу сдвинет срочный заказ"
+      },
       "rules": [
         [
-          ["urgent", "rush", "expedite", "emergency", "срочн*", "ускор*", "внеочередн*"],
-          ["displace*", "skip the queue", "move ahead", "bump", "jump the queue", "ahead", "push back", "postpone", "which orders", "delay other", "what slips", "вперед", "без очереди", "вне очереди", "сдвин*", "вытесн*", "перенес*", "перенос*", "отлож*", "приостанов*", "прерва*", "за счет кого"]
+          [
+            "urgent",
+            "rush",
+            "expedite",
+            "emergency",
+            "срочн*",
+            "ускор*",
+            "внеочередн*"
+          ],
+          [
+            "displace*",
+            "skip the queue",
+            "move ahead",
+            "bump",
+            "jump the queue",
+            "ahead",
+            "push back",
+            "postpone",
+            "which orders",
+            "delay other",
+            "what slips",
+            "вперед",
+            "без очереди",
+            "вне очереди",
+            "сдвин*",
+            "вытесн*",
+            "перенес*",
+            "перенос*",
+            "отлож*",
+            "приостанов*",
+            "прерва*",
+            "за счет кого"
+          ]
         ],
         [
-          ["expedite", "rush order", "вне очереди"],
-          ["order*", "request*", "promis*", "commitment*", "заказ*", "заявк*", "обязательств*", "обещан*"]
+          [
+            "expedite",
+            "rush order",
+            "вне очереди"
+          ],
+          [
+            "order*",
+            "request*",
+            "promis*",
+            "commitment*",
+            "заказ*",
+            "заявк*",
+            "обязательств*",
+            "обещан*"
+          ]
         ]
+      ],
+      "exclude": [
+        "not urgent",
+        "no rush",
+        "не срочн*"
       ]
     },
     "OM.P08": {
+      "kind": "pattern",
       "fit_sha256": "29cd7182d35928ea33a7e13073c2b4aa2c6ce5a16c189232d160560e4d16336a",
-      "focus": {"en": "check which obligations can be closed", "ru": "проверить, какие обязательства можно закрыть"},
+      "en_terms": "verify acceptance closure partial delivery signed off close obligations remaining open items",
+      "ru_terms": "проверить приемку и закрытие обязательств частичная поставка подписанный акт что можно закрыть",
+      "focus": {
+        "en": "check which obligations can be closed",
+        "ru": "проверить, какие обязательства можно закрыть"
+      },
       "rules": [
         [
-          ["accept*", "delivered", "signed off", "marked done", "signed", "принял*", "принят*", "приемк*", "подписа*", "сдали", "передали результат"],
-          ["close", "closure", "still open", "remains open", "which version", "partial", "only part", "закры*", "считать выполн*", "закрыва*", "осталось открытым", "какую версию", "только часть"]
+          [
+            "accept*",
+            "delivered",
+            "signed off",
+            "marked done",
+            "signed",
+            "принял*",
+            "принят*",
+            "приемк*",
+            "подписа*",
+            "сдали",
+            "передали результат"
+          ],
+          [
+            "close",
+            "closure",
+            "still open",
+            "remains open",
+            "which version",
+            "partial",
+            "only part",
+            "закры*",
+            "считать выполн*",
+            "закрыва*",
+            "осталось открытым",
+            "какую версию",
+            "только часть"
+          ]
         ]
       ]
     },
     "OM.P09": {
+      "kind": "pattern",
       "fit_sha256": "6cf6bf2c1535fb5607bf64d8d5b46443b5354875290ccfeb3f3e7b63d012b22e",
-      "focus": {"en": "compare ways to fulfil the order", "ru": "сравнить варианты исполнения заказа"},
+      "en_terms": "compare service fallback options partial delivery defer alternative supplier outsource",
+      "ru_terms": "сравнить варианты исполнения заказа частичная поставка перенос другой поставщик аутсорсинг",
+      "focus": {
+        "en": "compare ways to fulfil the order",
+        "ru": "сравнить варианты исполнения заказа"
+      },
       "rules": [
         [
-          ["delivery", "service", "supplier", "provider", "order", "поставка", "поставк*", "поставщик*", "исполнител*", "заказ*"],
-          ["partial", "fallback", "defer", "deliver later", "alternative provider", "another supplier", "outsourc*", "частичн*", "частями", "по частям", "друг* поставщик*", "друг* исполнител*", "перенос*", "отложить"],
-          ["compare", "instead", "or", "choice", "choose", "which", "сравн*", "вместо", "или", "выбр*", "выбор", "вариант*"]
+          [
+            "delivery",
+            "service",
+            "supplier",
+            "provider",
+            "order",
+            "поставка",
+            "поставк*",
+            "поставщик*",
+            "исполнител*",
+            "заказ*"
+          ],
+          [
+            "partial",
+            "fallback",
+            "defer",
+            "deliver later",
+            "alternative provider",
+            "another supplier",
+            "outsourc*",
+            "частичн*",
+            "частями",
+            "по частям",
+            "друг* поставщик*",
+            "друг* исполнител*",
+            "перенос*",
+            "отложить"
+          ],
+          [
+            "compare",
+            "instead",
+            "or",
+            "choice",
+            "choose",
+            "which",
+            "сравн*",
+            "вместо",
+            "или",
+            "выбр*",
+            "выбор",
+            "вариант*"
+          ]
         ]
       ]
     },
     "OM.P10": {
+      "kind": "pattern",
       "fit_sha256": "d18e9920ee2d1dca83a995f35a51a08eb9191f65babc59db212f4d941dfcd29b",
-      "focus": {"en": "decide whether to keep a change", "ru": "решить, сохранять ли изменение"},
+      "en_terms": "test practice change decide what to keep pilot trial experiment evaluate effect retain revert",
+      "ru_terms": "проверить изменение практики пилот эксперимент оценить эффект оставить или откатить новый порядок",
+      "focus": {
+        "en": "decide whether to keep a change",
+        "ru": "решить, сохранять ли изменение"
+      },
       "rules": [
         [
-          ["pilot", "trial", "experiment", "new practice", "new procedure", "пилот*", "эксперимент*", "пробн*", "новый порядок", "новый график"],
-          ["keep", "stay", "retain", "roll out", "worked", "improved", "revert", "effect*", "остав*", "сохран*", "продолж*", "распростран*", "эффект*", "помог*", "отказаться", "возвращаться"]
+          [
+            "pilot",
+            "trial",
+            "experiment",
+            "new practice",
+            "new procedure",
+            "пилот*",
+            "эксперимент*",
+            "пробн*",
+            "новый порядок",
+            "новый график"
+          ],
+          [
+            "keep",
+            "stay",
+            "retain",
+            "roll out",
+            "worked",
+            "improved",
+            "revert",
+            "effect*",
+            "остав*",
+            "сохран*",
+            "продолж*",
+            "распростран*",
+            "эффект*",
+            "помог*",
+            "отказаться",
+            "возвращаться"
+          ]
         ]
       ]
     },
     "OM.P11": {
+      "kind": "pattern",
       "fit_sha256": "2c3a79a91e0da69239c35c60a2a89208d45713fadfd3d585422ba686c342f457",
-      "focus": {"en": "check which work was counted", "ru": "проверить, где учтена выполненная работа"},
+      "en_terms": "discover account invisible work untracked effort unlogged hours support calls missing from timesheet",
+      "ru_terms": "выявить и учесть невидимую работу неучтенные задачи часы звонки поддержки не попавшие в отчет и табель",
+      "focus": {
+        "en": "check which work was counted",
+        "ru": "проверить, где учтена выполненная работа"
+      },
       "rules": [
         [
-          ["work*", "effort", "hours", "time", "fixes", "calls", "support", "tasks", "работ*", "отработ*", "исправлен*", "доработк*", "звонк*", "поддержк*", "час*", "задач*", "время", "времени", "нагрузк*", "трудозатрат*", "тикет*", "переработк*"],
-          ["missing from", "missing effort", "missing hours", "unrecorded", "untracked", "unaccounted", "not counted", "not logged", "left out", "not in the plan", "never logged", "not recorded", "unlogged", "don t appear", "doesn t show", "not in the report", "нет в плане", "нет в отчете", "нет в трекере", "не учитыва*", "не учт*", "не учли", "не запис*", "не отраж*", "не попал*", "не вошл*", "не видно", "незаметн*", "неучтен*", "isn t recorded", "isn t counted", "not included in", "нет в табеле", "не попада*", "не внес*", "не включил*"]
+          [
+            "work*",
+            "effort",
+            "hours",
+            "time",
+            "fixes",
+            "calls",
+            "support",
+            "tasks",
+            "работ*",
+            "отработ*",
+            "исправлен*",
+            "доработк*",
+            "звонк*",
+            "поддержк*",
+            "час*",
+            "задач*",
+            "время",
+            "времени",
+            "нагрузк*",
+            "трудозатрат*",
+            "тикет*",
+            "переработк*"
+          ],
+          [
+            "missing from",
+            "missing effort",
+            "missing hours",
+            "unrecorded",
+            "untracked",
+            "unaccounted",
+            "not counted",
+            "not logged",
+            "left out",
+            "not in the plan",
+            "never logged",
+            "not recorded",
+            "unlogged",
+            "don t appear",
+            "doesn t show",
+            "not in the report",
+            "нет в плане",
+            "нет в отчете",
+            "нет в трекере",
+            "не учитыва*",
+            "не учт*",
+            "не учли",
+            "не запис*",
+            "не отраж*",
+            "не попал*",
+            "не вошл*",
+            "не видно",
+            "незаметн*",
+            "неучтен*",
+            "isn t recorded",
+            "isn t counted",
+            "not included in",
+            "нет в табеле",
+            "не попада*",
+            "не внес*",
+            "не включил*"
+          ]
         ],
         [
-          ["план*", "отчет*", "трекер*", "учет*", "табел*"],
-          ["нет", "пусто", "потерял*", "пропущ*"],
-          ["работ*", "звонк*", "исправлен*", "выполн* задач*", "делал*", "час*", "трудозатрат*", "поддержк*"]
+          [
+            "план*",
+            "отчет*",
+            "трекер*",
+            "учет*",
+            "табел*"
+          ],
+          [
+            "нет",
+            "пусто",
+            "потерял*",
+            "пропущ*"
+          ],
+          [
+            "работ*",
+            "звонк*",
+            "исправлен*",
+            "выполн* задач*",
+            "делал*",
+            "час*",
+            "трудозатрат*",
+            "поддержк*"
+          ]
         ],
         [
-          ["report", "plan", "tracker", "timesheet"],
-          ["missing", "don t show", "does not show", "isn t there", "left off", "left out", "absent"],
-          ["effort", "calls", "fixes", "completed", "work", "time", "hours"]
+          [
+            "report",
+            "plan",
+            "tracker",
+            "timesheet"
+          ],
+          [
+            "missing",
+            "don t show",
+            "does not show",
+            "isn t there",
+            "left off",
+            "left out",
+            "absent"
+          ],
+          [
+            "effort",
+            "calls",
+            "fixes",
+            "completed",
+            "work",
+            "time",
+            "hours"
+          ]
         ]
+      ],
+      "exclude": [
+        "уже вошл*",
+        "уже учт*",
+        "already logged",
+        "already included"
       ]
     },
     "OM.P12": {
+      "kind": "pattern",
       "fit_sha256": "cdf7f25c9a4ad605032ad53f2c6306d2fde89c5edffe5397298c2b89aa274ab3",
-      "focus": {"en": "establish who took over the work", "ru": "выяснить, кто принял работу"},
+      "en_terms": "reconcile handoffs recover orphaned work ticket passed on unclear owner nobody accepted confirmation",
+      "ru_terms": "разобрать передачи и вернуть потерянные задачи передали заявку непонятно кто принял нет ответственного",
+      "focus": {
+        "en": "establish who took over the work",
+        "ru": "выяснить, кто принял работу"
+      },
       "rules": [
         [
-          ["handed off", "handoff", "request", "ticket", "approval", "work", "result", "order", "заявк*", "согласован*", "работ*", "заказ*", "задач*", "документ*", "отчет*", "результат*", "task", "job", "task*", "report*", "договор*", "обращен*"],
-          ["nobody", "no one", "who owns", "who accepted", "unclear who", "not accepted", "no owner", "no confirmation", "without an owner", "unclaimed", "неясно кто", "непонятно кто", "кто отвеч*", "кто принял", "кто теперь отвечает", "кто вед*", "никто", "не принят*", "не подтверд*", "не принял*", "без ответственного", "who took over", "who should", "no assignee", "кто возьмет", "не знаем кто", "нет подтверждения", "без владельца", "кто должен"],
-          ["handed off", "passed on", "handoff", "sent", "forward*", "submitted", "transfer*", "next", "accepted", "owner", "unclaimed", "переда*", "отправ*", "пересла*", "направил*", "кто принял", "принят*", "не принял*", "дальше", "согласован*", "подтвержден*", "ответственн*", "кто теперь отвечает", "передач*"]
+          [
+            "handed off",
+            "handoff",
+            "request",
+            "ticket",
+            "approval",
+            "work",
+            "result",
+            "order",
+            "заявк*",
+            "согласован*",
+            "работ*",
+            "заказ*",
+            "задач*",
+            "документ*",
+            "отчет*",
+            "результат*",
+            "task",
+            "job",
+            "task*",
+            "report*",
+            "договор*",
+            "обращен*"
+          ],
+          [
+            "nobody",
+            "no one",
+            "who owns",
+            "who accepted",
+            "unclear who",
+            "not accepted",
+            "no owner",
+            "no confirmation",
+            "without an owner",
+            "unclaimed",
+            "неясно кто",
+            "непонятно кто",
+            "кто отвеч*",
+            "кто принял",
+            "кто теперь отвечает",
+            "кто вед*",
+            "никто",
+            "не принят*",
+            "не подтверд*",
+            "не принял*",
+            "без ответственного",
+            "who took over",
+            "who should",
+            "no assignee",
+            "кто возьмет",
+            "не знаем кто",
+            "нет подтверждения",
+            "без владельца",
+            "кто должен"
+          ],
+          [
+            "handed off",
+            "passed on",
+            "handoff",
+            "sent",
+            "forward*",
+            "submitted",
+            "transfer*",
+            "next",
+            "accepted",
+            "owner",
+            "unclaimed",
+            "переда*",
+            "отправ*",
+            "пересла*",
+            "направил*",
+            "кто принял",
+            "принят*",
+            "не принял*",
+            "дальше",
+            "согласован*",
+            "подтвержден*",
+            "ответственн*",
+            "кто теперь отвечает",
+            "передач*"
+          ]
         ],
         [
-          ["next step", "next action", "следующий шаг", "продолжение работы"],
-          ["who owns", "no owner", "no one", "unclaimed", "кто отвеч*", "нет ответственного", "никто не взял"]
+          [
+            "next step",
+            "next action",
+            "следующий шаг",
+            "продолжение работы"
+          ],
+          [
+            "who owns",
+            "no owner",
+            "no one",
+            "unclaimed",
+            "кто отвеч*",
+            "нет ответственного",
+            "никто не взял"
+          ]
         ]
+      ],
+      "exclude": [
+        "приняли в очеред*",
+        "согласованный срок"
       ]
     },
     "OM.P13": {
+      "kind": "pattern",
       "fit_sha256": "981bd68d81efcde59f6ca867a11311b383174db0a90f47a340d5bf89bbe93789",
-      "focus": {"en": "check what justifies the request", "ru": "проверить основание запроса"},
+      "en_terms": "ground qualify work request underlying problem justification proposed feature dashboard needed",
+      "ru_terms": "проверить основание запроса зачем новая функция экран отчет какую проблему решает кому нужно",
+      "focus": {
+        "en": "check what justifies the request",
+        "ru": "проверить основание запроса"
+      },
       "rules": [
         [
-          ["requested", "request", "dashboard", "new feature", "proposed tool", "просит", "просят", "запрос*", "новый экран", "нов* отчет*", "нов* функц*"],
-          ["why we need", "why do we need", "what problem", "which problem", "a problem worth", "worth solving", "needed", "underlying problem", "purpose", "who needs", "зачем", "какую проблему", "есть ли проблема", "для чего", "кому это нужно", "нужен ли", "основан*", "обоснов*"]
+          [
+            "requested",
+            "request",
+            "dashboard",
+            "new feature",
+            "proposed tool",
+            "просит",
+            "просят",
+            "запрос*",
+            "новый экран",
+            "нов* отчет*",
+            "нов* функц*"
+          ],
+          [
+            "why we need",
+            "why do we need",
+            "what problem",
+            "which problem",
+            "a problem worth",
+            "worth solving",
+            "needed",
+            "underlying problem",
+            "purpose",
+            "who needs",
+            "зачем",
+            "какую проблему",
+            "есть ли проблема",
+            "для чего",
+            "кому это нужно",
+            "нужен ли",
+            "основан*",
+            "обоснов*"
+          ]
         ]
       ]
     },
     "OM.P14": {
+      "kind": "pattern",
       "fit_sha256": "a279e1b108b7da01aecc47409fddff6d298451e28c22bc25dbd464ce958bb7ee",
-      "focus": {"en": "choose the next method", "ru": "выбрать способ работы"},
+      "en_terms": "select method prepare next step choose approach operating task work request",
+      "ru_terms": "выбрать подходящий метод и следующий шаг способ работы для операционной задачи",
+      "focus": {
+        "en": "choose the next method",
+        "ru": "выбрать способ работы"
+      },
       "rules": [
         [
-          ["method", "approach", "метод*", "способ работы", "подход к работе"],
-          ["choose", "select", "best", "next step", "use first", "choice", "выб*", "подобр*", "первым", "подойдет", "начать с"],
-          ["work", "team", "task*", "request*", "need", "operate", "operating", "delivery", "process", "результат*", "команд*", "работ*", "задач*", "запрос*", "потребност*", "заказ*", "процесс*"]
+          [
+            "method",
+            "approach",
+            "метод*",
+            "способ работы",
+            "подход к работе"
+          ],
+          [
+            "choose",
+            "select",
+            "best",
+            "next step",
+            "use first",
+            "choice",
+            "выб*",
+            "подобр*",
+            "первым",
+            "подойдет",
+            "начать с"
+          ],
+          [
+            "work",
+            "team",
+            "task*",
+            "request*",
+            "need",
+            "operate",
+            "operating",
+            "delivery",
+            "process",
+            "результат*",
+            "команд*",
+            "работ*",
+            "задач*",
+            "запрос*",
+            "потребност*",
+            "заказ*",
+            "процесс*"
+          ]
         ]
       ]
     },
     "OM.P15": {
+      "kind": "pattern",
       "fit_sha256": "1ef99b6a1f2abecd58f463593d4eeef253513f0c29c8ad1296b0b37d61b9cd8c",
-      "focus": {"en": "reconstruct the path to the customer result", "ru": "восстановить путь до результата для клиента"},
+      "en_terms": "reconstruct operating arrangement map process end to end across departments customer delivery path",
+      "ru_terms": "восстановить операционное устройство проследить сквозной путь заявки через отделы до результата клиенту",
+      "focus": {
+        "en": "reconstruct the path to the customer result",
+        "ru": "восстановить путь до результата для клиента"
+      },
       "rules": [
         [
-          ["team*", "department*", "task*", "request*", "отдел*", "команд*", "задач*", "заявк*"],
-          ["map", "reconstruct", "trace", "end to end", "восстанов*", "прослед*", "весь путь", "связать"],
-          ["process", "customer", "result", "delivery", "процесс*", "клиент*", "получател*", "результат*"]
+          [
+            "team*",
+            "department*",
+            "task*",
+            "request*",
+            "отдел*",
+            "команд*",
+            "задач*",
+            "заявк*"
+          ],
+          [
+            "map",
+            "reconstruct",
+            "trace",
+            "end to end",
+            "восстанов*",
+            "прослед*",
+            "весь путь",
+            "связать"
+          ],
+          [
+            "process",
+            "customer",
+            "result",
+            "delivery",
+            "процесс*",
+            "клиент*",
+            "получател*",
+            "результат*"
+          ]
         ]
       ]
     },
     "OM.P16": {
+      "kind": "pattern",
       "fit_sha256": "1eff37354c853b9ec54366c74f580733cab5ad65b25fd713de1af03dd78029e2",
-      "focus": {"en": "find out how the delivered result is used", "ru": "узнать, как используют готовый результат"},
+      "en_terms": "trace work product actual use who reads uses report deliverable decisions after handover",
+      "ru_terms": "проследить фактическое использование результата кто читает и использует отчет дашборд после сдачи",
+      "focus": {
+        "en": "find out how the delivered result is used",
+        "ru": "узнать, как используют готовый результат"
+      },
       "rules": [
         [
-          ["report*", "dashboard", "deliverable", "work product", "отчет*", "реестр", "дашборд*", "инструкци*", "результат работы"],
-          ["who uses", "who actually uses", "who reads", "anyone use*", "how people use", "actually used", "rework", "use it", "used to decide", "как использу*", "кто польз*", "пользует*", "пользуются", "кто чита*", "кто использу*", "использует ли", "переделыва*", "для каких решений", "какие решения"]
+          [
+            "report*",
+            "dashboard",
+            "deliverable",
+            "work product",
+            "отчет*",
+            "реестр",
+            "дашборд*",
+            "инструкци*",
+            "результат работы"
+          ],
+          [
+            "who uses",
+            "who actually uses",
+            "who reads",
+            "anyone use*",
+            "how people use",
+            "actually used",
+            "rework",
+            "use it",
+            "used to decide",
+            "как использу*",
+            "кто польз*",
+            "пользует*",
+            "пользуются",
+            "кто чита*",
+            "кто использу*",
+            "использует ли",
+            "переделыва*",
+            "для каких решений",
+            "какие решения"
+          ]
         ]
       ]
     },
     "OM.P17": {
+      "kind": "pattern",
       "fit_sha256": "2e388b8bc2847af5395567d3b2e63a4128dd30dbef0dcf20cf6c3810505c87c6",
-      "focus": {"en": "check whether people use the practice", "ru": "проверить, прижилась ли практика"},
+      "en_terms": "establish verify practice adoption training rollout new procedure employees actually follow in shifts",
+      "ru_terms": "проверить приживаемость практики после обучения внедрения соблюдают ли сотрудники новый регламент в работе",
+      "focus": {
+        "en": "check whether people use the practice",
+        "ru": "проверить, прижилась ли практика"
+      },
       "rules": [
         [
-          ["training", "rollout", "new procedure", "new practice", "обучени*", "внедрени*", "нов* процедур*", "нов* практик*", "нов* регламент*"],
-          ["actually use", "adopt*", "on their shifts", "in practice", "still use", "using it", "follow*", "действительно использу*", "пользуются", "применя*", "соблюда*", "работают по", "выполня*", "прижил*", "на практике"]
+          [
+            "training",
+            "rollout",
+            "new procedure",
+            "new practice",
+            "обучени*",
+            "внедрени*",
+            "нов* процедур*",
+            "нов* практик*",
+            "нов* регламент*"
+          ],
+          [
+            "actually use",
+            "adopt*",
+            "on their shifts",
+            "in practice",
+            "still use",
+            "using it",
+            "follow*",
+            "действительно использу*",
+            "пользуются",
+            "применя*",
+            "соблюда*",
+            "работают по",
+            "выполня*",
+            "прижил*",
+            "на практике"
+          ]
         ]
       ]
     },
     "OM.P18": {
+      "kind": "pattern",
       "fit_sha256": "5913e3dfc9e53f20bed8c9e76841ecae53eaf5e105ae89a9708767a801ac0223",
-      "focus": {"en": "decide how to respond to a signal", "ru": "выбрать действие по сигналу"},
+      "en_terms": "interpret operating signals choose response incident alert threshold pause resume stop process",
+      "ru_terms": "интерпретировать операционные сигналы инцидент сбой порог выбрать реакцию остановить или возобновить работу",
+      "focus": {
+        "en": "decide how to respond to a signal",
+        "ru": "выбрать действие по сигналу"
+      },
       "rules": [
         [
-          ["incident*", "alert*", "threshold", "limit", "signal", "outage", "indicator", "инцидент*", "порог*", "предел*", "сбой", "сигнал*", "показател*", "отклонени*"],
-          ["restart*", "pause", "resume", "stop work", "stop the process", "interrupt", "respond", "response", "приостанов*", "возобнов*", "перезапус*", "останов*", "прерва*", "реагиров*"]
+          [
+            "incident*",
+            "alert*",
+            "threshold",
+            "limit",
+            "signal",
+            "outage",
+            "indicator",
+            "инцидент*",
+            "порог*",
+            "предел*",
+            "сбой",
+            "сигнал*",
+            "показател*",
+            "отклонени*"
+          ],
+          [
+            "restart*",
+            "pause",
+            "resume",
+            "stop work",
+            "stop the process",
+            "interrupt",
+            "respond",
+            "response",
+            "приостанов*",
+            "возобнов*",
+            "перезапус*",
+            "останов*",
+            "прерва*",
+            "реагиров*"
+          ]
         ]
       ]
     },
     "OM.P19": {
+      "kind": "pattern",
       "fit_sha256": "6db4e32c5f4c2999baeec6833316eea3579ade5af4320cd4f34a6e704851d3b0",
-      "focus": {"en": "compare new starts with existing commitments", "ru": "оценить, совместим ли запуск с прежними обязательствами"},
+      "en_terms": "reconcile portfolio starts buffers operating commitments add new project same booked specialists",
+      "ru_terms": "согласовать запуск нового проекта в портфеле с прежними обязательствами и занятыми ключевыми специалистами",
+      "focus": {
+        "en": "compare new starts with existing commitments",
+        "ru": "оценить, совместим ли запуск с прежними обязательствами"
+      },
       "rules": [
         [
-          ["project*", "initiative*", "portfolio", "проект*", "инициатив*", "портфел*"],
-          ["start*", "take on", "new", "launch", "another", "add", "запус*", "нача*", "взять", "добав*", "новы*"],
-          ["commitment*", "same specialists", "already booked", "shared team", "fully booked", "engineers are booked", "current work", "competing", "обязательств*", "одни и те же", "тех же", "занят*", "общ* команд*", "текущ* работ*"]
+          [
+            "project*",
+            "initiative*",
+            "portfolio",
+            "проект*",
+            "инициатив*",
+            "портфел*"
+          ],
+          [
+            "start*",
+            "take on",
+            "new",
+            "launch",
+            "another",
+            "add",
+            "запус*",
+            "нача*",
+            "взять",
+            "добав*",
+            "новы*"
+          ],
+          [
+            "commitment*",
+            "same specialists",
+            "already booked",
+            "shared team",
+            "fully booked",
+            "engineers are booked",
+            "current work",
+            "competing",
+            "обязательств*",
+            "одни и те же",
+            "тех же",
+            "занят*",
+            "общ* команд*",
+            "текущ* работ*"
+          ]
         ]
       ]
+    },
+    "OM.T01": {
+      "kind": "tradeoff",
+      "fit_sha256": "7d10e84581092c9bc12e1d3ed442597653eb83b5b271a56f3d638960b4644ad9",
+      "en_terms": "tradeoff deliver now or invest in future capability refactoring learning tooling vs shipping features scarce specialists",
+      "ru_terms": "компромисс поставлять сейчас или инвестировать в будущее развитие возможностей рефакторинг обучение инструменты против текущих фич"
+    },
+    "OM.T02": {
+      "kind": "tradeoff",
+      "fit_sha256": "f771d62cbf211c124e2410aa35548724a863b2b72f83d2e60aca912f89910a2c",
+      "en_terms": "tradeoff local autonomy or shared oversight decentralized team freedom vs centralized governance specialist review",
+      "ru_terms": "компромисс локальная автономия команд или общий контроль и надзор самостоятельность против централизованного согласования"
     }
   }
 }

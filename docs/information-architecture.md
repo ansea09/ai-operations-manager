@@ -86,19 +86,19 @@ The catalogue offers operating profiles as separate starting points. Subject and
 
 An edition-pinned web citation whose snapshot is no longer active keeps its edition warning. Where the current public library permits discovery and reading, the reader offers an explicit link to the current material and preserves the selected section or range when available.
 
-## Choosing a pattern by situation
+## Choosing a material by situation
 
-On the first page of a free search, the website and MCP can offer up to three distinct patterns. For example, a question about completed work omitted from a report can lead to OM.P11. If work was handed over and responsibility is unclear, OM.P12 may be appropriate. A request described only as stuck needs a question about acceptance and timing before either a delay or missing responsibility can be inferred.
+On the first page of a free search, the website and MCP can offer up to three distinct materials across any admitted kind (`pattern`, `model`, `guide`, `case`, `tradeoff`). For example, a question about completed work omitted from a report can lead to OM.P11. If work was handed over and responsibility is unclear, OM.P12 may be appropriate. A request described only as stuck needs a question about acceptance and timing before either a delay or missing responsibility can be inferred.
 
-In MCP, `data.pattern_suggestions` is separate from `results`, `total_matches`, `next_cursor` and the existing navigation aids. Read its `status` as follows.
+In MCP, `data.situation_suggestions` is separate from `results`, `total_matches`, `next_cursor` and the existing navigation aids. Each candidate carries an explicit `kind`, `unit`, `title`, `when`, optional `work_product` and pinned `request` (`read_section`). Read its `status` as follows.
 
-- `suggested` offers one candidate. Check its `when` against the case and open its pinned `request`.
-- `clarify` supplies a `question` and up to three candidates. If the answer is already known, use it. There can be zero candidates when the facts are insufficient.
+- `suggested` offers one to three ranked candidates. Check each candidate's `kind` and `when` against the case and open its pinned `request`.
+- `clarify` supplies a curated `question` for a real diagnostic fork, with zero to three candidates. If the answer is already known, use it.
 - `no_match` says that the wording and filters did not establish a candidate. A general directory entry is still available for manual exploration where supported.
 
-Exact material IDs, titles, section references, continuation pages, and searches restricted to another material type bypass the selector. Literal hit counts and order are unchanged. A short literal search with matches may omit the block. The selector does not change the submitted query or imply a diagnosis.
+Exact material IDs, titles, section references and continuation pages bypass the selector. Material-type (`kind`) and topic filters restrict eligible candidates. Literal hit counts and order are unchanged. A short literal search with matches may omit the block. The selector does not change the submitted query or imply a diagnosis.
 
-The [situation vocabulary](../corpus/en/contracts/pattern-situations.json) contains English and Russian clues and short prompts. Each rule needs a match in every group. A trailing asterisk in a vocabulary word accepts different endings. More specific rules come first. Working questions, directory entries and literal hits are independent navigation aids. None of them by itself qualifies a pattern for this block. The language of the prompts follows the query. Every pattern title and application condition comes directly from the admitted English metadata, even for a Russian query.
+The [situation vocabulary](../corpus/en/contracts/pattern-situations.json) contains English and Russian situation terms, curated rules and short prompts for all admitted units, pre-indexed into `index.sqlite` with `fit_sha256` verification against canonical metadata. Working questions, directory entries and literal hits are independent navigation aids. None of them by itself qualifies a material for this block. The language of the prompts follows the query. Every material title and application condition comes directly from the admitted English metadata, even for a Russian query.
 
 The matcher returns ordered IDs and an optional clarification. The shared response code resolves IDs within the filtered edition and supplies their source text and pinned read requests. No model or external translation service runs during search. Before reusing a rule after a pattern changes, review its clues against the title, intended use, applicability and receiving result. The digest of those four fields binds the rule to the reviewed meaning. Tests cover every published pattern, ambiguous questions, exclusions and direct reads through both interfaces.
 

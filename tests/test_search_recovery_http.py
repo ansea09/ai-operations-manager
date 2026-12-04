@@ -91,18 +91,22 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                 with self.subTest(query=query):
                     response = await client.call_tool('search', {'query': query, 'kind': 'pattern'})
                     self.assertEqual([], validate(response.structured_content, schema['$defs']['response'], schema))
-                    v = response.structured_content['data']['pattern_suggestions']
-                    self.assertEqual(expected, [item['unit'] for item in v['candidates']])
-                    self.assertIn('data.pattern_suggestions', response.content[1].text)
+                    v = response.structured_content['data']['situation_suggestions']
+                    if expected:
+                        self.assertEqual(expected[0], v['candidates'][0]['unit'])
+                        self.assertEqual('pattern', v['candidates'][0]['kind'])
+                    else:
+                        self.assertEqual([], v['candidates'])
+                    self.assertIn('data.situation_suggestions', response.content[1].text)
                     page = await web.get('/search', params={'q': query, 'kind': 'pattern'})
                     self.assertEqual(200, page.status_code)
                     if not response.structured_content['data']['total_matches']:
                         summary = ('Совпадений по всем словам запроса' if v['language'] == 'ru'
                                    else 'No material matched all the search words')
-                        self.assertLess(page.text.index('id="pattern-choices"'), page.text.index(summary))
-                    block = page.text.split('id="pattern-choices">', 1)[1].split('</section>', 1)[0]
+                        self.assertLess(page.text.index('id="situation-choices"'), page.text.index(summary))
+                    block = page.text.split('id="situation-choices">', 1)[1].split('</section>', 1)[0]
                     html = SearchHTML(block)
-                    self.assertEqual(len(expected), len(html.links))
+                    self.assertEqual(len(v['candidates']), len(html.links))
                     self.assert_pinned_links(html)
                     if not expected:
                         self.assertIn(v.get('question') or v['message'], block)

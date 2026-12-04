@@ -1158,7 +1158,7 @@
                     "$ref": "#/$defs/work_question_route"
                   }
                 },
-                "pattern_suggestions": {"$ref": "#/$defs/pattern_suggestions"},
+                "situation_suggestions": {"$ref": "#/$defs/situation_suggestions"},
                 "situation_entries": {
                   "$ref": "#/$defs/reader_choice_menu"
                 },
@@ -3081,18 +3081,20 @@
       "additionalProperties": false,
       "description": "Full diagnostic route views in request order with explicit item errors; the entire application JSON response has a 131072-byte UTF-8 ceiling using json.dumps(..., ensure_ascii=False) and default separators."
     },
-    "pattern_candidate": {
+    "situation_candidate": {
       "type": "object",
       "properties": {
         "unit": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["model", "pattern", "guide", "tradeoff", "case"]},
         "title": {"type": "string", "minLength": 1},
         "when": {"type": "string", "minLength": 1},
+        "work_product": {"type": "string", "minLength": 1},
         "request": {"$ref": "#/$defs/recovery_read_request"}
       },
-      "required": ["unit", "title", "when", "request"],
+      "required": ["unit", "kind", "title", "when", "request"],
       "additionalProperties": false
     },
-    "pattern_suggestions": {
+    "situation_suggestions": {
       "type": "object",
       "properties": {
         "language": {"enum": ["en", "ru"]},
@@ -3101,14 +3103,14 @@
         "message": {"type": "string", "minLength": 1},
         "candidates": {
           "type": "array", "maxItems": 3, "uniqueItems": true,
-          "items": {"$ref": "#/$defs/pattern_candidate"}
+          "items": {"$ref": "#/$defs/situation_candidate"}
         }
       },
       "required": ["language", "status", "candidates"],
       "additionalProperties": false,
       "oneOf": [
         {
-          "properties": {"status": {"const": "suggested"}, "candidates": {"minItems": 1, "maxItems": 1}},
+          "properties": {"status": {"const": "suggested"}, "candidates": {"minItems": 1, "maxItems": 3}},
           "not": {"anyOf": [{"required": ["question"]}, {"required": ["message"]}]}
         },
         {

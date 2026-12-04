@@ -14,6 +14,7 @@ import tempfile
 from .common import AOMError, canonical_bytes, sha256_bytes
 from .profiles import selection_identity
 from .diagnostic import search_text
+from .situations import situation_index_rows
 from .snapshot import (SELECTION_VERSION, SNAPSHOT_VERSION, SUPPORTED_ENVELOPES,
                        RELATION_KINDS, literal_mention_rows, verify_snapshot, _fail, _json,
                        _relative_file, _unit, _row)
@@ -21,8 +22,10 @@ from .snapshot import (SELECTION_VERSION, SNAPSHOT_VERSION, SUPPORTED_ENVELOPES,
 def _index(path, units, bodies, identity):
     with closing(sqlite3.connect(path)) as connection, connection:
         connection.execute("CREATE TABLE units (id TEXT PRIMARY KEY, kind TEXT, title TEXT, publication TEXT, unit_version TEXT, topics TEXT, citation TEXT, relations TEXT, content_path TEXT, text_sha256 TEXT, text TEXT)")
-        connection.execute("CREATE VIRTUAL TABLE search_index USING fts5(id UNINDEXED, title, text, tokenize='unicode61')")
+        connection.execute("CREATE VIRTUAL TABLE search_index USING fts5(id UNINDEXED, title, text, tokenize='porter unicode61')")
         connection.execute("CREATE TABLE literal_mentions (target TEXT NOT NULL, source TEXT NOT NULL, excerpt TEXT NOT NULL, PRIMARY KEY (target, source))")
+        connection.execute("CREATE TABLE situation_cards (id TEXT PRIMARY KEY, kind TEXT NOT NULL, fit_sha256 TEXT NOT NULL, vocab_sha256 TEXT NOT NULL)")
+        connection.execute("CREATE VIRTUAL TABLE situation_index USING fts5(id UNINDEXED, en_text, ru_text, tokenize='porter unicode61')")
         decoded = {}
         for unit, entry in zip(units, identity["admitted_entries"]):
             body = bodies[unit["id"]].decode("utf-8")
@@ -35,7 +38,12 @@ def _index(path, units, bodies, identity):
             "INSERT INTO literal_mentions (target,source,excerpt) VALUES (?,?,?)",
             literal_mention_rows(units, decoded, unavailable_ids),
         )
+        card_rows, sit_fts_rows = situation_index_rows(units, identity["admitted_entries"])
+        if card_rows:
+            connection.executemany("INSERT INTO situation_cards (id,kind,fit_sha256,vocab_sha256) VALUES (?,?,?,?)", card_rows)
+            connection.executemany("INSERT INTO situation_index (id,en_text,ru_text) VALUES (?,?,?)", sit_fts_rows)
         connection.execute("INSERT INTO search_index(search_index) VALUES ('integrity-check')")
+        connection.execute("INSERT INTO situation_index(situation_index) VALUES ('integrity-check')")
     # Closing commits and leaves no WAL/journal in the candidate package.
 
 

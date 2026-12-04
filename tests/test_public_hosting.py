@@ -133,8 +133,9 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                     result = await client.call_tool('search', {'query': 'Работу передали, непонятно кто принял.'})
                     self.assertFalse(result.is_error)
                     self.assertEqual(self.public, result.structured_content['snapshot'])
-                    choice, = result.structured_content['data']['pattern_suggestions']['candidates']
+                    choice = result.structured_content['data']['situation_suggestions']['candidates'][0]
                     self.assertEqual('OM.P12', choice['unit'])
+                    self.assertEqual('pattern', choice['kind'])
                     request = choice['request']
                     reply = await client.call_tool(request['tool'], request['arguments'])
                     self.assertEqual(self.public, reply.structured_content['snapshot'])
@@ -834,7 +835,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                     for query in ('OM.P08', 'Verify Acceptance and Closure'):
                         result = data(await mcp('search', {'query': query}))
                         self.assertEqual('OM.P08', result['results'][0]['id'])
-                        self.assertNotIn('pattern_suggestions', result)
+                        self.assertNotIn('situation_suggestions', result)
                     self.assertEqual(200, (await web.get('/search', params={'q': 'OM.P08'})).status_code)
                     self.assertTrue(data(await mcp('search', {'query': 'work', 'limit': 1, 'cursor': cursor}))['results'])
                     for i in range(8):
@@ -848,7 +849,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                     results = await asyncio.gather(*jobs)
             self.assertEqual(200, results[0].status_code)
             for result in results[1:16]:
-                self.assertEqual('OM.P12', data(result)['pattern_suggestions']['candidates'][0]['unit'])
+                self.assertEqual('OM.P12', data(result)['situation_suggestions']['candidates'][0]['unit'])
             text = (self.store / 'snapshots' / self.public / 'content/OM.G09.md').read_bytes()
             for result in results[16:]:
                 material = data(result)
@@ -856,7 +857,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(text, material['text'].encode())
             self.assertEqual({'search': 16, 'read_section': 8}, counts)
             self.assertEqual(0, app.active)
-            self.assertEqual('OM.P12', data(await mcp('search', {'query': question}))['pattern_suggestions']['candidates'][0]['unit'])
+            self.assertEqual('OM.P12', data(await mcp('search', {'query': question}))['situation_suggestions']['candidates'][0]['unit'])
 
     async def test_cancelled_pattern_worker_keeps_capacity_until_it_exits(self):
         app = create_app(self.store, public=PublicHosting(self.settings.origin, max_pattern_searches=1))
