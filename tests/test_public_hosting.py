@@ -79,7 +79,8 @@ class HostingSettingsTests(unittest.TestCase):
     def test_limits_cannot_be_nonfinite_unbounded_or_boolean(self):
         for kwargs in ({'rate_per_second': float('inf')}, {'rate_per_second': True},
                        {'health_rate_per_second': 0}, {'health_burst': True},
-                       {'receive_timeout': 0}, {'burst': 0}, {'max_concurrent': 129}):
+                       {'receive_timeout': 0}, {'burst': 0}, {'max_concurrent': 129},
+                       {'max_pattern_searches': 0}, {'max_pattern_searches': 129}, {'max_pattern_searches': True}):
             with self.subTest(kwargs=kwargs), self.assertRaises(AOMError):
                 PublicHosting('https://library.example', **kwargs)
 
@@ -771,6 +772,131 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(200,(await web.get('/healthz')).status_code)
         self.assertEqual(0,app.active)
 
+    async def test_pattern_search_leaves_eight_places_for_reading_and_exact_lookups(self):
+        alias = 'https://alias.example'
+        settings = PublicHosting(self.settings.origin, additional_origins=(alias,))
+        self.assertEqual((24, 16), (settings.max_concurrent, settings.max_pattern_searches))
+        app = create_app(self.store, public=settings, ready_snapshot=self.public)
+        library = app.state.library
+        question = 'Работу передали, непонятно кто принял.'
+        read_args = {'publication': 'AOM.Library', 'section': 'OM.G09'}
+        original = library._dispatch
+        ready = {key: threading.Event() for key in ('search', 'read_section')}
+        resume = threading.Event()
+        lock = threading.Lock()
+        counts = {'search': 0, 'read_section': 0}
+
+        def hold(tool, args, *rest):
+            if ((tool == 'search' and args['query'] == question) or
+                    (tool == 'read_section' and args['section'] == 'OM.G09')):
+                with lock:
+                    counts[tool] += 1
+                    if counts[tool] == {'search': 16, 'read_section': 8}[tool]:
+                        ready[tool].set()
+                if not resume.wait(15):
+                    raise TimeoutError('The test did not release the group.')
+            return original(tool, args, *rest)
+
+        async with app.router.lifespan_context(app), self.web(app) as web:
+            async def mcp(name, args, url='/mcp'):
+                return await web.post(url, headers={'Accept': 'application/json, text/event-stream',
+                                                    'MCP-Protocol-Version': '2025-11-25'},
+                    json={'jsonrpc': '2.0', 'id': 1, 'method': 'tools/call', 'params': {
+                        'name': name, 'arguments': dict(args, expected_snapshot=self.public)}})
+
+            def data(response):
+                self.assertEqual(200, response.status_code)
+                body = response.json()['result']['structuredContent']
+                self.assertEqual(('ok', self.public), (body['status'], body['snapshot']))
+                return body['data']
+
+            first_page = data(await mcp('search', {'query': 'work', 'limit': 1}))
+            cursor = first_page['next_cursor']
+            self.assertTrue(cursor)
+            jobs = []
+            with patch.object(library, '_dispatch', side_effect=hold):
+                try:
+                    # A browser search and all HTTP aliases use the same limit.
+                    jobs.append(asyncio.create_task(web.get('/search', params={'q': question})))
+                    for i in range(15):
+                        jobs.append(asyncio.create_task(mcp('search', {'query': question},
+                                                            ('/', '/mcp/', alias + '/mcp')[i % 3])))
+                    self.assertTrue(await asyncio.to_thread(ready['search'].wait, 5))
+                    for url in ('/', '/mcp', alias + '/mcp/'):
+                        response = await mcp('search', {'query': 'PRIVATE_EXTRA_QUESTION', 'kind': 'pattern'}, url)
+                        self.assertEqual(503, response.status_code)
+                        self.assertEqual('1', response.headers['Retry-After'])
+                        self.assertEqual('no-store', response.headers['Cache-Control'])
+                        self.assertIn('Pattern search is busy', response.text)
+                        self.assertNotIn('PRIVATE_EXTRA_QUESTION', response.text)
+                    response = await web.get(alias + '/search', params={'q': question})
+                    self.assertEqual(503, response.status_code)
+                    for query in ('OM.P08', 'Verify Acceptance and Closure'):
+                        result = data(await mcp('search', {'query': query}))
+                        self.assertEqual('OM.P08', result['results'][0]['id'])
+                        self.assertNotIn('pattern_suggestions', result)
+                    self.assertEqual(200, (await web.get('/search', params={'q': 'OM.P08'})).status_code)
+                    self.assertTrue(data(await mcp('search', {'query': 'work', 'limit': 1, 'cursor': cursor}))['results'])
+                    for i in range(8):
+                        jobs.append(asyncio.create_task(mcp('read_section', read_args)))
+                    self.assertTrue(await asyncio.to_thread(ready['read_section'].wait, 5))
+                    self.assertEqual(24, app.active)
+                    self.assertEqual(503, (await web.get('/status')).status_code)
+                    self.assertEqual({'ready': True}, (await web.get(alias + '/healthz')).json())
+                finally:
+                    resume.set()
+                    results = await asyncio.gather(*jobs)
+            self.assertEqual(200, results[0].status_code)
+            for result in results[1:16]:
+                self.assertEqual('OM.P12', data(result)['pattern_suggestions']['candidates'][0]['unit'])
+            text = (self.store / 'snapshots' / self.public / 'content/OM.G09.md').read_bytes()
+            for result in results[16:]:
+                material = data(result)
+                self.assertTrue(material['complete'])
+                self.assertEqual(text, material['text'].encode())
+            self.assertEqual({'search': 16, 'read_section': 8}, counts)
+            self.assertEqual(0, app.active)
+            self.assertEqual('OM.P12', data(await mcp('search', {'query': question}))['pattern_suggestions']['candidates'][0]['unit'])
+
+    async def test_cancelled_pattern_worker_keeps_capacity_until_it_exits(self):
+        app = create_app(self.store, public=PublicHosting(self.settings.origin, max_pattern_searches=1))
+        library = app.state.library
+        entered, release, finished = threading.Event(), threading.Event(), threading.Event()
+        original_search, original_call = library._search, library.call
+        query = 'A different situation'
+
+        def search(directory, units, args, *rest):
+            if args['query'] == query:
+                entered.set()
+                if not release.wait(10):
+                    raise TimeoutError('The test did not release the worker.')
+                raise AOMError('unavailable', 'Test failure.')
+            return original_search(directory, units, args, *rest)
+
+        def track(request):
+            try:
+                return original_call(request)
+            finally:
+                if request['arguments'].get('query') == query:
+                    finished.set()
+
+        with patch.object(library, '_search', side_effect=search), patch.object(library, 'call', side_effect=track):
+            async with self.web(app) as web:
+                task = asyncio.create_task(web.get('/search', params={'q': query}))
+                try:
+                    self.assertTrue(await asyncio.to_thread(entered.wait, 3))
+                    task.cancel()
+                    with self.assertRaises(asyncio.CancelledError):
+                        await task
+                    self.assertEqual(0, app.active)
+                    busy = await web.get('/search', params={'q': 'Another situation'})
+                    self.assertEqual(503, busy.status_code)
+                    self.assertEqual(200, (await web.get('/search', params={'q': 'OM.P08'})).status_code)
+                finally:
+                    release.set()
+                    self.assertTrue(await asyncio.to_thread(finished.wait, 3))
+                self.assertEqual(200, (await web.get('/search', params={'q': 'Another situation'})).status_code)
+
     async def test_concurrency_rejects_without_queuing_and_releases_slot(self):
         entered=asyncio.Event(); release=asyncio.Event()
         async def inner(scope,receive,send):
@@ -837,6 +963,27 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(503,response.status_code); self.assertNotIn(marker,response.text)
         self.assertNotIn(marker,str(captured.output)); self.assertTrue(all(r.exc_info is None for r in captured.records))
 
+    async def test_static_assets_use_separate_in_memory_quota_without_starving_readers(self):
+        settings = PublicHosting(self.settings.origin, rate_per_second=1.0, burst=1, max_concurrent=1)
+        app = create_app(self.store, public=settings)
+        async with self.web(app) as web:
+            first = await web.get('/status')
+            self.assertEqual(200, first.status_code)
+            self.assertEqual(429, (await web.get('/status')).status_code)
+            css = await web.get('/assets/library.css')
+            self.assertEqual(200, css.status_code)
+            self.assertIn('#043f61', css.text)
+            self.assertIn('etag', css.headers)
+            head = await web.head('/assets/library.css')
+            self.assertEqual(200, head.status_code)
+            self.assertEqual(b'', head.content)
+            self.assertEqual(str(len(css.content)), head.headers.get('content-length'))
+            cached = await web.get('/assets/library.css', headers={'If-None-Match': css.headers['etag']})
+            self.assertEqual(304, cached.status_code)
+            self.assertEqual(429, (await web.get('/assets/unknown')).status_code)
+            bad_host = await web.get('/assets/library.css', headers={'Host': 'evil.example'})
+            self.assertEqual(400, bad_host.status_code)
+
     async def test_non_loopback_bind_requires_explicit_public_profile(self):
         with self.assertRaises(AOMError):run_http(self.store,bind='0.0.0.0')
         with self.assertRaises(AOMError):run_http(self.store,additional_origins=('https://alias.example',))
@@ -844,7 +991,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             run_http(self.store,public_origin=self.settings.origin,additional_origins=('https://alias.example',),bind='0.0.0.0')
         kwargs=runner.call_args.kwargs
         self.assertEqual('0.0.0.0',kwargs['host']); self.assertFalse(kwargs['access_log'])
-        self.assertFalse(kwargs['proxy_headers']); self.assertEqual(32,kwargs['limit_concurrency'])
+        self.assertFalse(kwargs['proxy_headers']); self.assertEqual(48,kwargs['limit_concurrency'])
         app = runner.call_args.args[0]
         self.assertEqual((self.settings.origin, 'https://alias.example'), app.settings.origins)
 
