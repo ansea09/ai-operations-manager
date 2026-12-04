@@ -378,10 +378,11 @@ class EfficientReadingTests(unittest.TestCase):
         data = self.ok(response)
         self.valid(request, response)
         self.assertEqual(plain, {key: value for key, value in data.items() if key != 'startup'})
-        self.assertLessEqual(response_bytes(response), 32768)
+        self.assertLessEqual(response_bytes(response), 65536)
         startup = data['startup']
         self.assertEqual('AOM.Library', startup['publication'])
         self.assertEqual('compact', startup['detail_level'])
+        self.assertEqual(65536, startup['max_bytes'])
         self.assertTrue(startup['complete'])
         self.assertIsNone(startup['next_request'])
         self.assertEqual(['OM.G05'], [item['id'] for item in startup['items']])
@@ -396,8 +397,9 @@ class EfficientReadingTests(unittest.TestCase):
         newer = self.build()
         activate(self.store, newer, self.snapshot)
         response = self.call('get_corpus_status', include_guide=True)
-        self.assertLessEqual(response_bytes(response), 32768)
+        self.assertLessEqual(response_bytes(response), 65536)
         data = self.ok(response)['startup']
+        self.assertEqual(65536, data['max_bytes'])
         self.assertFalse(data['complete'])
         pieces, requests = [], set()
         for _ in range(32):
@@ -415,8 +417,9 @@ class EfficientReadingTests(unittest.TestCase):
             self.assertNotIn(serialized, requests)
             requests.add(serialized)
             self.assertEqual(newer, request['arguments']['expected_snapshot'])
+            self.assertEqual(65536, request['arguments']['max_bytes'])
             response = self.library.call(request)
-            self.assertLessEqual(response_bytes(response), 32768)
+            self.assertLessEqual(response_bytes(response), 65536)
             self.valid(request, response)
             data = self.ok(response)
         else:
@@ -480,28 +483,46 @@ class PublicEfficientReadingTests(unittest.IsolatedAsyncioTestCase):
         activate(cls.store, cls.snapshot, None)
         cls.library = Library(cls.store, public_origin='https://efficient.example')
 
-    def test_public_startup_contains_canonical_guide_or_executable_continuation(self):
+    def test_public_startup_delivers_canonical_guide_in_single_call(self):
         response = self.library.call({'tool': 'get_corpus_status', 'arguments': {'include_guide': True}})
         self.assertEqual('ok', response['status'], response)
-        self.assertLessEqual(response_bytes(response), 32768)
+        self.assertLessEqual(response_bytes(response), 65536)
         startup = response['data']['startup']
+        self.assertEqual(65536, startup['max_bytes'])
+        self.assertTrue(startup['complete'])
+        self.assertIsNone(startup['next_request'])
         self.assertEqual(['OM.G05'], [item['id'] for item in startup['items']])
         guide = startup['items'][0]['data']
-        pieces = [guide['text']]
-        for _ in range(32):
-            if startup['complete']:
-                break
-            request = startup['next_request']
-            self.assertEqual(self.snapshot, request['arguments']['expected_snapshot'])
-            response = self.library.call(request)
+        full = self.library.call({'tool': 'read_section', 'arguments': {
+            'publication': 'AOM.Library', 'section': 'OM.G05', 'expected_snapshot': self.snapshot}})['data']
+        self.assertEqual(full['text'], guide['text'])
+        self.assertEqual(full['selection_sha256'], guide['selection_sha256'])
+
+    def test_public_startup_continuation_works_under_smaller_budget(self):
+        with patch('aom.library.STARTUP_BATCH_BYTES', 8192):
+            response = self.library.call({'tool': 'get_corpus_status', 'arguments': {'include_guide': True}})
             self.assertEqual('ok', response['status'], response)
-            self.assertLessEqual(response_bytes(response), 32768)
-            startup = response['data']
-            next_piece = startup['items'][0]['data']
-            self.assertEqual(sum(map(len, pieces)), next_piece['offset'])
-            pieces.append(next_piece['text'])
-        else:
-            self.fail('Public startup guide continuation failed to finish')
+            self.assertLessEqual(response_bytes(response), 8192)
+            startup = response['data']['startup']
+            self.assertFalse(startup['complete'])
+            self.assertEqual(['OM.G05'], [item['id'] for item in startup['items']])
+            guide = startup['items'][0]['data']
+            pieces = [guide['text']]
+            for _ in range(32):
+                if startup['complete']:
+                    break
+                request = startup['next_request']
+                self.assertEqual(self.snapshot, request['arguments']['expected_snapshot'])
+                self.assertEqual(8192, request['arguments']['max_bytes'])
+                response = self.library.call(request)
+                self.assertEqual('ok', response['status'], response)
+                self.assertLessEqual(response_bytes(response), 8192)
+                startup = response['data']
+                next_piece = startup['items'][0]['data']
+                self.assertEqual(sum(map(len, pieces)), next_piece['offset'])
+                pieces.append(next_piece['text'])
+            else:
+                self.fail('Public startup guide continuation failed to finish')
         full = self.library.call({'tool': 'read_section', 'arguments': {
             'publication': 'AOM.Library', 'section': 'OM.G05', 'expected_snapshot': self.snapshot}})['data']
         self.assertEqual(full['text'], ''.join(pieces))
@@ -575,11 +596,11 @@ class PublicEfficientReadingTests(unittest.IsolatedAsyncioTestCase):
                         started = await client.call_tool('get_corpus_status', {'include_guide': True})
                         self.assertFalse(started.is_error)
                         self.assertEqual(started.structured_content, json.loads(started.content[0].text))
-                        self.assertLessEqual(len(started.content[0].text.encode('utf-8')), 32768)
+                        self.assertLessEqual(len(started.content[0].text.encode('utf-8')), 65536)
                         startup = started.structured_content['data']['startup']
-                        if startup['complete'] and all(item['status'] == 'ok' for item in startup['items']):
-                            self.assertEqual(2, len(started.content))
-                            self.assertEqual(EDITORIAL_GUIDANCE, started.content[1].text)
+                        self.assertTrue(startup['complete'])
+                        self.assertEqual(2, len(started.content))
+                        self.assertEqual(EDITORIAL_GUIDANCE, started.content[1].text)
                         arguments = {'publication': 'AOM.Library', 'units': ['OM.G05'],
                                      'expected_snapshot': self.snapshot, 'max_bytes': 32768}
                         result = await client.call_tool('read_materials', arguments)

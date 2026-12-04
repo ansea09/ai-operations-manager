@@ -195,10 +195,10 @@
       "sha256": "ef19b312942ad7be79ca366f130e0b31fdd05192e43a8bfb6ff6a230483dcea8"
     },
     {
-      "bytes": 61435,
+      "bytes": 61525,
       "license": "MIT",
       "path": "aom/library.py",
-      "sha256": "174be1289ca825723b9e95dc2dcf6823e545beb170e973800030a4c9cd5b5b48"
+      "sha256": "d9ef0ad00128370c301bfd3e209413de0c5110e38667ddba7670a677b0e4ae08"
     },
     {
       "bytes": 7612,
@@ -683,8 +683,8 @@
     {
       "path": "docs/efficient-reading.md",
       "license": "CC-BY-4.0",
-      "bytes": 10728,
-      "sha256": "e90da050747aa1040420e6cfb66c41cb4c3b6df6b91964f0943f0982925aadf7"
+      "bytes": 10794,
+      "sha256": "58d17990833bf1a0ae22a01b92e65f5423681b4cb78626ab0712ad0c1689696c"
     },
     {
       "bytes": 43920,
@@ -840,7 +840,7 @@
       "bytes": 89487,
       "license": "MIT",
       "path": "schemas/application-contract.schema.json",
-      "sha256": "d373eb26fbb2388f85b31c7d20faf78fb629694d3275ff4b441c4734d523c15c"
+      "sha256": "53933575cc503fe20bc3edded43f00cb2713404f3ba0a85b1bd9a158c5ce6bb5"
     },
     {
       "bytes": 6196,
@@ -1029,16 +1029,16 @@
       "sha256": "11c11eb22d1b85b1fd868ec46725e9ccf729b90947aae06f48d0357ce1dc7d25"
     },
     {
-      "bytes": 12015,
+      "bytes": 11768,
       "license": "MIT",
       "path": "tests/test_editorial_guidance.py",
-      "sha256": "ad9555f07932ce09f9bfcdb4617c2aeebe347853b99fc372b7ce30fb95ffda18"
+      "sha256": "a9249a6818a23c7ccdf01b538d8f3034a6efd7eafaca7c987792d26cc5dac9a1"
     },
     {
       "path": "tests/test_efficient_reading.py",
       "license": "MIT",
-      "bytes": 34726,
-      "sha256": "e6430793df83fef11ef7f75fd9edf8d00ee92477cf7e02c2b306f0714bb38bf1"
+      "bytes": 36040,
+      "sha256": "507e33d0d8532c66a17a9a5817468b493be66d91a507331da90276a4c0ca7d92"
     },
     {
       "bytes": 9581,
@@ -1209,5 +1209,5 @@
       "sha256": "ce2a80c26fec2ec15d626668d6c5a8d92bdef3271c17c9751292f42eacdebac0"
     }
   ],
-  "content_id": "223cf809559e2c76733ee321bd1f4b255494c5516d16d2457225eff1821846b9"
+  "content_id": "e2d9597066df23a34305f40b14313ebb222bb77293a3f71e6215b14d208fa649"
 }
