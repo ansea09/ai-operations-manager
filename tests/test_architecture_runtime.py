@@ -1,5 +1,6 @@
 """Runtime work bounds and immutable-handle regressions, using actual snapshots."""
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from copy import deepcopy
 import json
 import os
@@ -8,6 +9,7 @@ import shutil
 import sqlite3
 import tempfile
 import threading
+import unicodedata
 import unittest
 from unittest.mock import patch
 
@@ -248,6 +250,125 @@ class ArchitectureRuntimeTests(unittest.TestCase):
             self.ok(self.read())
         self.assertEqual(1, verification.call_count)
         self.assertEqual(2, len(self.library._handles))
+
+
+class PublicRuntimeBudgetTests(unittest.TestCase):
+    """Hot-path read budgets and literal_mentions parity on the public corpus."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.temporary = tempfile.TemporaryDirectory()
+        cls.root = Path(cls.temporary.name)
+        cls.store = cls.root / "public-store"
+        cls.manifest = build(ROOT, ROOT / "selections/public.json", cls.store)
+        cls.snapshot = cls.manifest["snapshot"]
+        cls.directory = cls.store / "snapshots" / cls.snapshot
+        activate(cls.store, cls.snapshot, None)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.temporary.cleanup()
+
+    def _call(self, library, tool, **args):
+        response = library.call({"tool": tool, "arguments": args})
+        self.assertEqual("ok", response["status"], response)
+        return response
+
+    def test_public_compact_search_skips_catalogue_and_reads_only_returned_units(self):
+        library = Library(self.store)
+        self._call(library, "get_corpus_status")
+        original = Path.read_bytes
+
+        def observe_reads(fn):
+            reads = []
+            def tracked(path):
+                reads.append(path)
+                return original(path)
+            with patch.object(Path, "read_bytes", tracked):
+                result = fn()
+            content_reads = [p.stem for p in reads if p.parent.name == "content"]
+            return result, reads, content_reads
+
+        with patch.object(library, "_catalogue", wraps=library._catalogue) as catalogue_spy:
+            page, all_reads, content_reads = observe_reads(
+                lambda: self._call(library, "search", query="throughput", limit=2, detail_level="compact")["data"]
+            )
+        result_ids = [item["id"] for item in page["results"]]
+        self.assertEqual(2, len(result_ids))
+        self.assertNotIn("OM.G08", result_ids)
+        self.assertEqual(0, catalogue_spy.call_count)
+        self.assertEqual(result_ids, content_reads)
+        self.assertFalse(any(p.name == "index.sqlite" for p in all_reads))
+
+        def warm_sequence():
+            self._call(library, "get_corpus_status")
+            self._call(library, "read_pattern", pattern_id="OM.P05", expected_snapshot=self.snapshot)
+            self._call(library, "read_pattern", pattern_id="OM.P05", expected_snapshot=self.snapshot, limit=7)
+            return self._call(library, "search", query="throughput", limit=2, detail_level="compact")["data"]
+
+        _, _, first_reads = observe_reads(warm_sequence)
+        self.assertEqual(1, first_reads.count("OM.G08"))
+        self.assertEqual(5, len(first_reads))
+
+        repeat_page, _, repeat_reads = observe_reads(warm_sequence)
+        repeat_ids = [item["id"] for item in repeat_page["results"]]
+        self.assertEqual(0, repeat_reads.count("OM.G08"))
+        self.assertEqual(["OM.P05", "OM.P05"] + repeat_ids, repeat_reads)
+
+        with patch("aom.search.unicodedata.normalize", wraps=unicodedata.normalize) as norm_spy:
+            broad_page, _, broad_reads = observe_reads(
+                lambda: self._call(library, "search", query="throughput", limit=20, detail_level="compact")["data"]
+            )
+        broad_ids = [item["id"] for item in broad_page["results"]]
+        self.assertGreaterEqual(len(broad_ids), 2)
+        self.assertEqual(broad_ids, broad_reads)
+        self.assertLess(norm_spy.call_count, 500)
+
+    def test_public_backlinks_literal_mentions_zero_markdown_reads_and_exact_parity(self):
+        index = self.directory / "index.sqlite"
+        with closing(sqlite3.connect(index.as_uri() + "?mode=ro", uri=True)) as connection:
+            mention_count = connection.execute("SELECT COUNT(*) FROM literal_mentions").fetchone()[0]
+        self.assertGreater(mention_count, 0)
+
+        library = Library(self.store)
+        self._call(library, "get_corpus_status")
+        unit_ids = sorted(unit["id"] for unit in self.manifest["units"])
+        self.assertGreaterEqual(len(unit_ids), 50)
+
+        original = Path.read_bytes
+        indexed_responses = {}
+        reads = []
+
+        def tracked(path):
+            reads.append(path)
+            return original(path)
+
+        with patch.object(Path, "read_bytes", tracked):
+            for uid in unit_ids:
+                indexed_responses[uid] = self._call(library, "backlinks", id=uid, expected_snapshot=self.snapshot)
+
+        content_reads = [p.stem for p in reads if p.parent.name == "content"]
+        self.assertEqual([], content_reads)
+
+        held = self.root / "inactive-index.sqlite"
+        index.rename(held)
+        try:
+            for uid in unit_ids:
+                fallback = self._call(library, "backlinks", id=uid, expected_snapshot=self.snapshot)
+                self.assertEqual(indexed_responses[uid], fallback, f"Mismatch for backlinks({uid})")
+        finally:
+            held.rename(index)
+
+        restored_reads = []
+        def tracked_restored(path):
+            restored_reads.append(path)
+            return original(path)
+
+        self._call(library, "backlinks", id="OM.P05", expected_snapshot=self.snapshot)
+        with patch.object(Path, "read_bytes", tracked_restored):
+            restored = self._call(library, "backlinks", id="OM.P05", expected_snapshot=self.snapshot)
+        self.assertEqual(indexed_responses["OM.P05"], restored)
+        self.assertEqual([], [p.stem for p in restored_reads if p.parent.name == "content"])
 
 
 if __name__ == "__main__":
