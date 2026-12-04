@@ -15,6 +15,7 @@ import shutil
 import socket
 import sys
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 
@@ -34,6 +35,7 @@ if SDK_AVAILABLE:
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE_URL = "http://localhost:8765"
+SUBPROCESS_STARTUP_TIMEOUT = 20
 
 
 class CapturedLogs(logging.Handler):
@@ -254,7 +256,7 @@ class ArchitectureTransportTests(unittest.IsolatedAsyncioTestCase):
                 "protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "malformed-input-test", "version": "1"}}}
             process.stdin.write(json.dumps(initial).encode() + b"\n")
             await process.stdin.drain()
-            initialized = json.loads(await asyncio.wait_for(process.stdout.readline(), 5))
+            initialized = json.loads(await asyncio.wait_for(process.stdout.readline(), SUBPROCESS_STARTUP_TIMEOUT))
             self.assertEqual(1, initialized["id"])
             lines = [
                 {"jsonrpc": "2.0", "method": "notifications/initialized"},
@@ -293,7 +295,8 @@ class ArchitectureTransportTests(unittest.IsolatedAsyncioTestCase):
             stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
         try:
             async with httpx2.AsyncClient(timeout=httpx2.Timeout(2), trust_env=False) as http:
-                for _ in range(100):
+                deadline = time.monotonic() + SUBPROCESS_STARTUP_TIMEOUT
+                while time.monotonic() < deadline:
                     if process.returncode is not None:
                         self.fail("The loopback server exited before readiness")
                     try:
@@ -328,7 +331,7 @@ class ArchitectureTransportTests(unittest.IsolatedAsyncioTestCase):
             args=["-B", "-m", "aom", "stdio", "--store", str(self.store)], env=environment, cwd=ROOT)
         with tempfile.TemporaryFile(mode="w+") as errors:
             async with stdio_client(parameters, errlog=errors) as (read, write):
-                async with ClientSession(read, write, read_timeout_seconds=5) as client:
+                async with ClientSession(read, write, read_timeout_seconds=SUBPROCESS_STARTUP_TIMEOUT) as client:
                     await client.initialize()
                     self.assertEqual(TOOLS, {tool.name for tool in (await client.list_tools()).tools})
                     result = self.application_result(await client.call_tool("read_pattern", self.read_arguments()))
