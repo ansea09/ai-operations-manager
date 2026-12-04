@@ -832,21 +832,49 @@ class Library:
             raise AOMError("not_found", "Unit not found.")
         # Literal mentions exclude YAML metadata; authored relations have their
         # own kind and must not be duplicated solely by frontmatter targets.
+        indexed_mentions = self._indexed_literal_mentions(directory, handle, uid)
         links = []
-        mention = re.compile(r"(?<![A-Za-z0-9._-])" + re.escape(uid) + r"(?![A-Za-z0-9._-])")
+        mention = None if indexed_mentions is not None else re.compile(
+            r"(?<![A-Za-z0-9._-])" + re.escape(uid) + r"(?![A-Za-z0-9._-])"
+        )
         for source in sorted(units.values(), key=lambda u: u["id"]):
             links.extend(dict(link, citation=self._citation(source, handle, snapshot))
                          for link in source["relations"] if link["target"] == uid)
             if source["id"] == uid:
                 continue
-            text = self._text(directory, source)
-            found = mention.search(text, prose_start(text))
-            if found:
-                links.append({"source": source["id"], "target": uid,
-                              "citation": self._citation(source, handle, snapshot),
-                              "kind": "literal_mention", "excerpt": text[max(0, found.start()-50):found.end()+80]})
+            if indexed_mentions is not None:
+                excerpt = indexed_mentions.get(source["id"])
+                if excerpt is not None:
+                    links.append({"source": source["id"], "target": uid,
+                                  "citation": self._citation(source, handle, snapshot),
+                                  "kind": "literal_mention", "excerpt": excerpt})
+            else:
+                text = self._text(directory, source)
+                found = mention.search(text, prose_start(text))
+                if found:
+                    links.append({"source": source["id"], "target": uid,
+                                  "citation": self._citation(source, handle, snapshot),
+                                  "kind": "literal_mention", "excerpt": text[max(0, found.start()-50):found.end()+80]})
         outgoing = [dict(link, citation=self._citation(unit, handle, snapshot)) for link in unit['relations']] if unit else []
         return {"id": uid, "links": links, 'outgoing': outgoing}
+
+    def _indexed_literal_mentions(self, directory, handle, uid):
+        """Read precomputed mentions when the verified index provides them; else fall back to canonical files."""
+        try:
+            self._checked_index(directory, handle)
+        except AOMError:
+            return None
+        connection = sqlite3.connect((directory / "index.sqlite").as_uri() + "?mode=ro", uri=True)
+        try:
+            connection.execute("PRAGMA query_only=ON")
+            rows = connection.execute(
+                "SELECT source, excerpt FROM literal_mentions WHERE target = ?", (uid,)
+            ).fetchall()
+            return dict(rows)
+        except sqlite3.OperationalError:
+            return None
+        finally:
+            connection.close()
 
     def _search(self, directory, units, args, snapshot, position, handle, catalogue):
         query = args["query"]
