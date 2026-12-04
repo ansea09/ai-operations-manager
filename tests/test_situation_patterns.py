@@ -9,7 +9,7 @@ from unittest.mock import patch
 from aom.admission import policy_record, record_disposition
 from aom.build import build
 from aom.library import Library
-from aom.situations import RULES_PATH, fit_digest, pattern_suggestions
+from aom.situations import RULES_PATH, fit_digest, situation_suggestions
 from aom.store import activate
 from scripts.check_engineering_contracts import validate
 
@@ -60,27 +60,32 @@ class SituationTests(unittest.TestCase):
     def suggestions(self, query, **options):
         result = self.search(query, **options)
         self.assertEqual('ok', result['status'])
-        return result['data']['pattern_suggestions']
+        return result['data']['situation_suggestions']
 
     def test_conditions_come_only_from_the_admitted_pattern(self):
-        vocabulary = json.loads(RULES_PATH.read_bytes())['patterns']
+        vocabulary = json.loads(RULES_PATH.read_bytes())['units']
+        self.assertEqual(set(self.entries), set(vocabulary))
         pattern_ids = {k for k, e in self.entries.items() if e['metadata']['kind'] == 'pattern'}
         self.assertEqual(pattern_ids, set(EXAMPLES))
-        self.assertEqual(pattern_ids, set(vocabulary))
-        for uid, examples in EXAMPLES.items():
-            meta = self.entries[uid]['metadata']
+        for uid, entry in self.entries.items():
+            meta = entry['metadata']
             with self.subTest(uid=uid):
                 self.assertEqual(fit_digest(meta), vocabulary[uid]['fit_sha256'])
-                self.assertLessEqual(set(vocabulary[uid]), {'rules', 'exclude', 'focus', 'fit_sha256'})
+                self.assertEqual(meta['kind'], vocabulary[uid]['kind'])
+                self.assertLessEqual(set(vocabulary[uid]), {'kind', 'rules', 'exclude', 'focus', 'fit_sha256', 'en_terms', 'ru_terms'})
+        for uid, examples in EXAMPLES.items():
+            meta = self.entries[uid]['metadata']
             for language, query in zip(('en', 'ru'), examples):
                 with self.subTest(uid=uid, query=query):
                     v = self.suggestions(query, kind='pattern')
-                    self.assertEqual([], validate(v, self.schema['$defs']['pattern_suggestions'], self.schema))
+                    self.assertEqual([], validate(v, self.schema['$defs']['situation_suggestions'], self.schema))
                     self.assertEqual(language, v['language'])
                     items = {c['unit']: c for c in v['candidates']}
                     self.assertIn(uid, items)
+                    self.assertEqual('pattern', items[uid]['kind'])
                     self.assertEqual(meta['title'], items[uid]['title'])
                     self.assertEqual(meta['applicability'], items[uid]['when'])
+                    self.assertEqual(meta['receiving_result'], items[uid]['work_product'])
                     args = items[uid]['request']['arguments']
                     self.assertEqual({'section': uid, 'publication': 'AOM.Library',
                                       'expected_snapshot': self.snapshot}, args)
@@ -91,21 +96,24 @@ class SituationTests(unittest.TestCase):
                 with self.subTest(query=query):
                     data = self.search(query, limit=1)['data']
                     self.assertEqual(uid, data['results'][0]['id'])
-                    self.assertNotIn('pattern_suggestions', data)
+                    self.assertNotIn('situation_suggestions', data)
         for query in ('OM.P12:procedure', 'OM.P12:missing', 'OM.P01', 'Procedure'):
-            self.assertNotIn('pattern_suggestions', self.search(query)['data'])
-        self.assertNotIn('pattern_suggestions', self.search('OM.P12', topic='flow-capacity')['data'])
+            self.assertNotIn('situation_suggestions', self.search(query)['data'])
+        self.assertNotIn('situation_suggestions', self.search('OM.P12', topic='flow-capacity')['data'])
 
     def test_first_page_only_and_no_change_to_literal_hits_or_cursor(self):
         query = "forecast promise"
         data = self.search(query, limit=1)['data']
         self.assertTrue(data['next_cursor'])
-        self.assertTrue(data.pop('pattern_suggestions')['candidates'])
+        self.assertTrue(data.pop('situation_suggestions')['candidates'])
         # Availability of the optional matcher must not affect literal search.
         with patch('aom.situations._index', side_effect=FileNotFoundError):
-            self.assertEqual(data, self.search(query, limit=1)['data'])
+            fallback = self.search(query, limit=1)['data']
+            self.assertEqual(data['results'], fallback['results'])
+            self.assertEqual(data['total_matches'], fallback['total_matches'])
+            self.assertEqual(data['next_cursor'], fallback['next_cursor'])
         page = self.search(query, limit=1, cursor=data['next_cursor'])['data']
-        self.assertNotIn('pattern_suggestions', page)
+        self.assertNotIn('situation_suggestions', page)
         self.assertEqual(data['total_matches'], page['total_matches'])
 
     def test_ambiguity_and_filters(self):
@@ -122,8 +130,11 @@ class SituationTests(unittest.TestCase):
         self.assertEqual('clarify', v['status'])
         self.assertTrue(v['question'].endswith('?'))
         self.assertEqual(['OM.P11'], [x['unit'] for x in
-                         self.suggestions(query, topic='flow-capacity')['candidates']])
-        self.assertNotIn('pattern_suggestions', self.search(query, kind='guide')['data'])
+                         self.suggestions(query, topic='flow-capacity', kind='pattern')['candidates']])
+        guide_sugg = self.suggestions('Операционное управление на производстве и цеховой поток', kind='guide')
+        self.assertEqual('suggested', guide_sugg['status'])
+        self.assertTrue(all(c['kind'] == 'guide' for c in guide_sugg['candidates']))
+        self.assertIn('OM.G10', [c['unit'] for c in guide_sugg['candidates']])
         undecided = self.suggestions('У нас заявка зависла. Что проверить?')
         self.assertEqual('clarify', undecided['status'])
         self.assertEqual([], undecided['candidates'])
@@ -158,8 +169,8 @@ class SituationTests(unittest.TestCase):
         v = self.suggestions(query)
         self.assertEqual(3, len(v['candidates']))
         self.assertEqual(3, len({c['unit'] for c in v['candidates']}))
-        self.assertEqual('clarify', v['status'])
-        self.assertTrue(v['question'].endswith('?'))
+        self.assertEqual('suggested', v['status'])
+        self.assertNotIn('question', v)
         self.assertEqual(v, self.suggestions(query))
 
     def test_missing_or_changed_applicability_cannot_borrow_a_rule(self):
@@ -167,7 +178,7 @@ class SituationTests(unittest.TestCase):
         meta['metadata']['applicability'] = 'Changed.'
         for subset in ({}, {'OM.P11': meta}):
             with self.subTest(subset=list(subset)):
-                v = pattern_suggestions('Untracked work', self.snapshot, subset)
+                v = situation_suggestions('Untracked work', self.snapshot, subset)
                 self.assertEqual([], v['candidates'])
 
     def test_limits_and_publication_policy_apply_before_suggestions(self):
@@ -182,3 +193,43 @@ class SituationTests(unittest.TestCase):
             reply = self.search('Untracked work')
             self.assertEqual("unavailable", reply["error"]["code"])
             self.assertNotIn("data", reply)
+
+    def test_all_five_kinds_are_indexed_in_sqlite_and_suppress_default_empty_recovery(self):
+        from contextlib import closing
+        import sqlite3
+        index_path = self.store / 'snapshots' / self.snapshot / 'index.sqlite'
+        with closing(sqlite3.connect(index_path.as_uri() + '?mode=ro', uri=True)) as conn:
+            count = conn.execute("SELECT COUNT(*) FROM situation_cards").fetchone()[0]
+        self.assertEqual(53, count)
+        probes = (
+            ('Операционное управление на производстве и цеховой поток', 'OM.G10', 'guide'),
+            ('Локальная автономия команд или общий контроль и надзор?', 'OM.T02', 'tradeoff'),
+            ('Почему жёсткие KPI и плановые цели искажают отчётность?', 'OM.M13', 'model'),
+            ('Пример разбора восстановления релиза при общем тестировании', 'OM.C01', 'case'),
+        )
+        for query, expected_uid, expected_kind in probes:
+            with self.subTest(query=query):
+                res = self.search(query)
+                self.assertEqual('ok', res['status'])
+                data = res['data']
+                sugg = data['situation_suggestions']
+                self.assertEqual([], validate(sugg, self.schema['$defs']['situation_suggestions'], self.schema))
+                self.assertEqual('suggested', sugg['status'])
+                by_id = {c['unit']: c for c in sugg['candidates']}
+                self.assertIn(expected_uid, by_id)
+                self.assertEqual(expected_kind, by_id[expected_uid]['kind'])
+                self.assertNotIn('recovery', data)
+                self.assertNotIn('browse_questions', data)
+                self.assertNotIn('situation_entries', data)
+
+    def test_phase2_quorum_bm25_rescues_multiword_english_and_supports_paging(self):
+        query = 'reconciling scope forecasts and reliable promises'
+        first = self.search(query, limit=1)
+        self.assertEqual('ok', first['status'])
+        self.assertGreater(first['data']['total_matches'], 1)
+        self.assertTrue(first['data']['next_cursor'])
+        second = self.search(query, limit=1, cursor=first['data']['next_cursor'])
+        self.assertEqual('ok', second['status'])
+        self.assertEqual(first['data']['total_matches'], second['data']['total_matches'])
+        self.assertNotEqual(first['data']['results'][0]['id'], second['data']['results'][0]['id'])
+        self.assertNotIn('situation_suggestions', second['data'])

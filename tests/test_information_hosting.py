@@ -717,9 +717,6 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
         async with self.web() as web:
             result = await web.get('/search', params={'q': query, 'snapshot': self.snapshot})
             page = self.html(result)
-            self.assertFalse(page.card_ids)
-            self.assertLess(result.text.index('No material matched all the search words'),
-                            result.text.index('A working question to consider'))
             question = 'Has the receiving person or queue accepted responsibility for this version of the work?'
             target = page.href_for(question)
             self.assertEqual('/unit/' + decision, urlsplit(target).path)

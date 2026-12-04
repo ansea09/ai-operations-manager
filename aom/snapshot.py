@@ -15,6 +15,7 @@ from .common import AOMError, canonical_bytes, sha256_bytes
 from .constraints import valid_identifier, valid_receiving_result, valid_topic
 from .navigation import parse_sections, prose_start
 from .diagnostic import INDEX_RULES, LEGACY_INDEX_RULES, search_text, validate_routes
+from .situations import fit_digest
 
 SELECTION_VERSION = "aom-i1-selection-v1"
 SNAPSHOT_VERSION = "aom-i1-snapshot-v1"
@@ -391,6 +392,21 @@ def _verify_index(folder, manifest, bodies=None):
             unavailable_ids = [e["id"] for e in identity.get("unavailable_entries", [])]
             if mentions != literal_mention_rows(units, bodies, unavailable_ids):
                 _fail("Literal mention rows disagree with canonical content.", "unavailable")
+        has_situations = connection.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='situation_cards'"
+        ).fetchone() is not None
+        if has_situations:
+            entry_by_id = {e["id"]: e for e in identity["admitted_entries"]}
+            card_rows = connection.execute(
+                "SELECT id,kind,fit_sha256 FROM situation_cards ORDER BY id"
+            ).fetchall()
+            fts_ids = [r[0] for r in connection.execute("SELECT id FROM situation_index ORDER BY id").fetchall()]
+            if [r[0] for r in card_rows] != fts_ids:
+                _fail("Situation index rows disagree with situation cards.", "unavailable")
+            for uid, kind, digest in card_rows:
+                entry = entry_by_id.get(uid)
+                if entry is None or entry["metadata"]["kind"] != kind or fit_digest(entry["metadata"]) != digest:
+                    _fail("Situation card disagrees with admitted canonical metadata.", "unavailable")
 
 
 def verify_index(snapshot_dir: Path, manifest: dict) -> None:

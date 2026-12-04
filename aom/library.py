@@ -26,8 +26,8 @@ from .common import AOMError, canonical_bytes, sha256_bytes
 from .constraints import (IDENTIFIER, SECTION_IDENTIFIER, valid_topic, QUERY_LIMIT,
                           TOKEN_LIMIT, QUERY_INPUT_LIMIT, query_limit_details)
 from .snapshot import PUBLIC_SCOPE, PUBLIC_SCOPES, read_unit, verify_index, verify_snapshot
-from .search import SectionLookup, make_snippet, search_phrase_query, search_terms
-from .situations import pattern_suggestions
+from .search import SectionLookup, make_snippet, quorum_terms, quorum_threshold, search_phrase_query, search_terms
+from .situations import situation_suggestions
 from .discovery import (browse_questions, discovery_sources, kind_label, profile_filter_context, profile_route, question_routes, recovery_needed, search_recovery,
                         situation_entries, software_subprofiles, SOFTWARE_OVERVIEW, software_decisions,
                         work_question_match, work_question_routes)
@@ -49,7 +49,7 @@ STARTUP_BATCH_BYTES = 65536
 MAX_BATCH_BYTES = 131072
 # Change this value when result ordering, filtering, or continuation semantics
 # change. Content identity alone cannot bind a cursor to serving-code behavior.
-CURSOR_RULES_VERSION = "aom-read-order-and-cursor-v5"
+CURSOR_RULES_VERSION = "aom-read-order-and-cursor-v6"
 PARAMETERS = {
     "get_corpus_status": ({"include_guide"}, set()),
     "list_publications": ({"cursor", "limit", "expected_snapshot"}, set()),
@@ -974,6 +974,40 @@ class Library:
             values.append(args["topic"])
         limit = args.get("limit", 20)
         counts = None
+        can_relax = (not addressed and query not in units and not prefix and bool(terms))
+        q_terms = quorum_terms(terms) if can_relax else []
+        min_hits = quorum_threshold(len(q_terms)) if q_terms else None
+
+        def _quorum_query():
+            or_expr = " OR ".join('"' + t.replace('"', '""') + '"' for t in q_terms)
+            hit_exprs = ['"' + t.replace('"', '""') + '"' for t in q_terms]
+            hit_sum = " + ".join(
+                "CASE WHEN search_index.rowid IN (SELECT rowid FROM search_index "
+                "WHERE search_index MATCH ?) THEN 1 ELSE 0 END" for _ in hit_exprs)
+            title_exprs = ['title : "' + t.replace('"', '""') + '"' for t in q_terms]
+            title_sum = " + ".join(
+                "CASE WHEN search_index.rowid IN (SELECT rowid FROM search_index "
+                "WHERE search_index MATCH ?) THEN 1 ELSE 0 END" for _ in title_exprs)
+            q_unfiltered = (
+                "SELECT u.id FROM search_index JOIN units AS u ON u.id = search_index.id "
+                "WHERE search_index MATCH ? AND (" + hit_sum + ") >= ?"
+            )
+            q_params = [or_expr, *hit_exprs, min_hits]
+            q_select = q_unfiltered
+            q_values = list(q_params)
+            if "kind" in args:
+                q_select += " AND u.kind = ?"
+                q_values.append(args["kind"])
+            if "topic" in args:
+                q_select += " AND EXISTS (SELECT 1 FROM json_each(u.topics) WHERE value = ?)"
+                q_values.append(args["topic"])
+            q_ordering = (
+                " ORDER BY (" + hit_sum + ") DESC, (" + title_sum + ") DESC, "
+                "bm25(search_index, 0.0, 12.0, 1.0), u.id"
+            )
+            q_rank_vals = [*hit_exprs, *title_exprs]
+            return q_unfiltered, tuple(q_params), q_select, q_values, q_ordering, q_rank_vals
+
         connection = sqlite3.connect((directory / "index.sqlite").as_uri() + "?mode=ro", uri=True)
         try:
             connection.execute("PRAGMA query_only=ON")
@@ -987,16 +1021,35 @@ class Library:
             if len(ids) > limit:
                 total_matches = len(prefix) + connection.execute(
                     "SELECT count(*) FROM (" + select + ")", values).fetchone()[0]
+            phase1_empty = (not ids) and (
+                position == 0 or connection.execute("SELECT 1 FROM (" + select + ") LIMIT 1", values).fetchone() is None
+            )
+            if phase1_empty and min_hits is not None:
+                # Phase 2: Stemmed Quorum BM25 only when Phase 1 Strict AND found 0 hits.
+                q_unfiltered, q_params, q_select, q_values, q_ordering, q_rank_vals = _quorum_query()
+                ids = [row[0] for row in connection.execute(
+                    q_select + q_ordering + " LIMIT ? OFFSET ?",
+                    (*q_values, *q_rank_vals, limit + 1, position))]
+                total_matches = position + len(ids)
+                if len(ids) > limit:
+                    total_matches = connection.execute(
+                        "SELECT count(*) FROM (" + q_select + ")", q_values).fetchone()[0]
             if total_matches == 0 and ("kind" in args or "topic" in args):
                 # Count possible exits without ranking or opening any extra material.
                 # IN merges exact section parents and word hits without double counting.
-                candidates = unfiltered + " UNION ALL SELECT value FROM json_each(?)"
-                all_count, by_kind, by_topic = connection.execute(
-                    "SELECT count(*), count(CASE WHEN kind = ? THEN 1 END), "
-                    "count(CASE WHEN EXISTS (SELECT 1 FROM json_each(topics) WHERE value = ?) THEN 1 END) "
-                    "FROM units WHERE id IN (" + candidates + ")",
-                    (args.get("kind"), args.get("topic"), *parameters, json.dumps(list(exact)))).fetchone()
-                counts = {"all": all_count, "kind": by_kind, "topic": by_topic}
+                def _count_exits(base_sql, base_params):
+                    candidates = base_sql + " UNION ALL SELECT value FROM json_each(?)"
+                    all_c, kind_c, topic_c = connection.execute(
+                        "SELECT count(*), count(CASE WHEN kind = ? THEN 1 END), "
+                        "count(CASE WHEN EXISTS (SELECT 1 FROM json_each(topics) WHERE value = ?) THEN 1 END) "
+                        "FROM units WHERE id IN (" + candidates + ")",
+                        (args.get("kind"), args.get("topic"), *base_params, json.dumps(list(exact)))).fetchone()
+                    return {"all": all_c, "kind": kind_c, "topic": topic_c}
+
+                counts = _count_exits(unfiltered, parameters)
+                if counts["all"] == 0 and min_hits is not None:
+                    q_unfiltered, q_params, *_ = _quorum_query()
+                    counts = _count_exits(q_unfiltered, q_params)
         finally:
             connection.close()
         if position and not ids:
@@ -1058,9 +1111,20 @@ class Library:
                     query.strip().casefold() == results[0]["title"].casefold())
         exact_heading = bool(results) and "request" in results[0].get("matching_section", {})
         first_lookup = not (known_item or exact_heading or args.get("cursor"))
+        # Compute bilingual situation suggestions first so matched suggestions can suppress default empty recovery.
+        suggestions = None
+        if first_lookup and "AOM.Library" in handle.publications and _situation_query(args, handle):
+            suggestions = situation_suggestions(
+                query, snapshot, handle.entries,
+                index_path=directory / "index.sqlite",
+                topic=args.get("topic"), kind=args.get("kind"),
+            )
+        situation_matched = bool(suggestions and suggestions["status"] in ("suggested", "clarify"))
         show_questions = first_lookup and work_question_match(query)
-        show_directory = first_lookup and (not results or "?" in query or len(query.split()) >= 4)
-        needs_recovery = not known_item and recovery_needed(query, empty=not results)
+        show_directory = first_lookup and (not situation_matched) and (not results or "?" in query or len(query.split()) >= 4)
+        has_entry_help = recovery_needed(query, empty=False)
+        has_filter_retries = bool((not results) and ("kind" in args or "topic" in args) and counts is not None and counts["all"] > 0)
+        needs_recovery = (not known_item) and (has_entry_help or has_filter_retries or ((not results) and (not situation_matched)))
         if show_questions or show_directory or needs_recovery or profile_route(args.get("topic")):
             sections = self._discovery_sections(directory, handle)
             if show_questions:
@@ -1068,7 +1132,7 @@ class Library:
                                             kind=args.get("kind"), topic=args.get("topic"))
                 if cards:
                     data["question_routes"] = cards
-            if first_lookup and not results and (entries := situation_entries(sections, snapshot)):
+            if first_lookup and not results and not situation_matched and (entries := situation_entries(sections, snapshot)):
                 data["situation_entries"] = entries
             if show_directory and "question_routes" not in data:
                 menu = browse_questions(sections, snapshot)
@@ -1080,12 +1144,7 @@ class Library:
             context = profile_filter_context(args, snapshot, available_sections=sections, counts=counts)
             if context:
                 data["filter_context"] = context
-        # Keep the literal result set and cursor completely independent. Do not
-        # reinterpret even a filtered-out exact address or title as a situation.
-        if (first_lookup and args.get("kind") in (None, "pattern")
-                and "AOM.Library" in handle.publications
-                and _situation_query(args, handle)):
-            suggestions = pattern_suggestions(query, snapshot, handle.entries, topic=args.get("topic"))
-            if suggestions and (suggestions["status"] != "no_match" or not results or show_directory):
-                data["pattern_suggestions"] = suggestions
+        # Keep the literal result set and cursor completely independent.
+        if suggestions and (suggestions["status"] != "no_match" or not results or show_directory):
+            data["situation_suggestions"] = suggestions
         return data

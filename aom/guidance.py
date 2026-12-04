@@ -71,15 +71,15 @@ def response_guidance(result):
             return PARTIAL_STARTUP
         if result.get('tool') == 'search':
             hints = []
-            suggestion = result['data'].get('pattern_suggestions', {})
+            suggestion = result['data'].get('situation_suggestions', {})
             if suggestion.get('status') == 'clarify':
-                hints.append('Use data.pattern_suggestions.question to distinguish the cases. '
+                hints.append('Use data.situation_suggestions.question to distinguish the cases. '
                              'Ask the reader only if the answer is still missing.')
             if suggestion.get('candidates'):
-                hints.append('Check data.pattern_suggestions.candidates against the situation. '
-                             'Read the applicable complete pattern via its pinned request before use.')
+                hints.append('Check data.situation_suggestions.candidates (including kind; case means worked example) against the situation. '
+                             'Read the applicable complete material via its pinned request before use.')
             if suggestion.get('status') == 'no_match':
-                hints.append('data.pattern_suggestions found no pattern for this wording and filters. '
+                hints.append('data.situation_suggestions found no material for this wording and filters. '
                              'Do not infer a recommendation from navigation aids or force an operating '
                              'method on an unrelated question.')
             if result['data'].get('filter_context'):

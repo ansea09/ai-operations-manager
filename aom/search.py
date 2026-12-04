@@ -6,6 +6,7 @@ canonical bytes, including front matter, independent of this presentation.
 from __future__ import annotations
 
 from itertools import combinations
+import math
 import re
 import unicodedata
 
@@ -13,11 +14,49 @@ SNIPPET_LIMIT = 240
 _WORDS = re.compile(r"[^\W_]+")
 _NON_ASCII_WORD = re.compile(r"[^\x00-\x7f\W_]")
 _FRONT_MATTER = re.compile(r"\A\ufeff?[ \t]*---[ \t]*\r?\n.*?^[ \t]*---[ \t]*(?:\r?\n|\Z)", re.M | re.S)
+QUORUM_STOPWORDS = frozenset({
+    "a", "an", "the", "and", "or", "of", "to", "in", "on", "for", "with", "by", "from", "at", "as",
+    "is", "are", "was", "were", "be", "been", "being", "it", "its", "this", "that", "these", "those",
+    "we", "our", "us", "you", "your", "they", "their", "them", "can", "could", "should", "would",
+    "will", "shall", "may", "might", "must", "do", "does", "did", "have", "has", "had", "how",
+    "what", "when", "where", "which", "who", "why", "if", "not", "no", "nor", "but", "into", "onto",
+    "over", "under", "about", "after", "before", "between", "across", "through", "during", "without",
+    "within", "than", "then", "so", "such", "more", "most", "some", "any", "all", "only", "own",
+    "same", "too", "very", "just", "also",
+})
 
 
 def search_terms(query):
     """Deduplicate exact literal terms; SQLite retains its own token semantics."""
     return list(dict.fromkeys(term.lower() for term in _WORDS.findall(query)))
+
+
+def quorum_terms(terms):
+    """Select meaningful ASCII terms for Phase-2 English FTS5 quorum relaxation."""
+    return [t for t in terms if t.isascii() and len(t) >= 2 and t not in QUORUM_STOPWORDS]
+
+
+def quorum_threshold(count):
+    """Require at least two distinct matched stems; never relax N < 3 into plain OR."""
+    if count < 3:
+        return None
+    return max(2, math.ceil(0.6 * count))
+
+
+def _rough_stem(word):
+    """Lightweight ASCII suffix stemmer used only to locate snippet paragraphs after Porter hits."""
+    if len(word) <= 3 or not word.isascii():
+        return word
+    for suffix in ("ings", "ing", "ations", "ation", "ments", "ment", "ities", "ity",
+                   "ies", "ied", "ers", "er", "es", "ed", "ly", "s"):
+        if word.endswith(suffix) and len(word) - len(suffix) >= 3:
+            stem = word[:-len(suffix)]
+            if suffix in ("ies", "ied"):
+                return stem + "y"
+            if len(stem) >= 4 and stem[-1] == stem[-2]:
+                return stem[:-1]
+            return stem
+    return word
 
 
 def search_phrase_query(terms):
@@ -122,6 +161,20 @@ def make_snippet(text, terms):
             best, best_hits, best_score = paragraph, hits, score
             if not wanted and preferred:
                 break
+    if wanted and best_score[0] == 0:
+        wanted_stems = {_rough_stem(w) for w in wanted if w.isascii() and len(w) >= 3}
+        if wanted_stems:
+            for paragraph, preferred in _paragraphs(text):
+                hits = []
+                seen = set()
+                for match in _WORDS.finditer(paragraph):
+                    stem = _rough_stem(match[0].lower())
+                    if stem in wanted_stems:
+                        hits.append((match.start(), match.end(), stem))
+                        seen.add(stem)
+                score = (len(seen), preferred)
+                if score > best_score:
+                    best, best_hits, best_score = paragraph, hits, score
     if len(best) <= SNIPPET_LIMIT:
         return best
     # Leave room for both ellipses and retain context before the first match.
