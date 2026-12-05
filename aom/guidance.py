@@ -17,7 +17,7 @@ BOOTSTRAP = (
     'OM.G13 for commitments, OM.G14 for investment or enablement, or both. '
     'OM.G10: manufacturing; OM.G11: fulfillment; OM.G12: maintenance and field service; '
     'OM.G15: appointments and walk-ins; OM.G16: administrative cases. '
-    'Other domains or missing profile: route="OM.G04". See data.situation_entries. '
+    'If another domain or profile is unavailable, route="OM.G04". See data.situation_entries. '
     'If this subset lacks the guide, use the catalogue. Pin read_materials to a snapshot. '
     'For a case note, return it populated with known case facts, gaps and checks. '
     'Use public terms, case evidence and authority.'
