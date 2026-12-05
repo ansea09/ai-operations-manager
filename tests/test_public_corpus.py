@@ -253,12 +253,12 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                     references.add(source['reference'])
         self.assertIn("source:AOM-PUBLIC-CORPUS", references)
         self.assertIn("source:FPF-OCE7-9d38fbf", references)
-        self.assertEqual(53, len(references))
+        self.assertEqual(56, len(references))
         # The other source IDs retain direct public URLs in admitted metadata.
         # Their authored IDs also remain individually addressable in the catalogue.
         authored = {ref for raw in self.original.values()
                     for ref in re.findall(r"^  - id: (.+)$", raw.decode('utf-8').split('---', 2)[1], re.M)}
-        self.assertEqual(72, len(authored))
+        self.assertEqual(79, len(authored))
         for reference in authored:
             self.assertEqual('ok', self.read('OM.G08:' + reference)['status'], reference)
 
@@ -335,8 +335,8 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                                  ids(topic=topic, kind='pattern'))
 
     def test_all_published_bodies_read_in_full_without_rewriting_frontmatter_or_status(self):
-        self.assertEqual(54, len(self.selection["units"]))
-        self.assertEqual(54, len(self.manifest["units"]))
+        self.assertEqual(55, len(self.selection["units"]))
+        self.assertEqual(55, len(self.manifest["units"]))
         self.assertEqual("authored_public_library_v1", self.manifest["content_identity"]["scope"])
         for unit in self.selection["units"]:
             meta = unit["metadata"]

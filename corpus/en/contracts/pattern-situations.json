@@ -1334,12 +1334,12 @@
     },
     "OM.P18": {
       "kind": "pattern",
-      "fit_sha256": "5913e3dfc9e53f20bed8c9e76841ecae53eaf5e105ae89a9708767a801ac0223",
-      "en_terms": "interpret operating signals choose response incident alert threshold pause resume stop process",
-      "ru_terms": "интерпретировать операционные сигналы инцидент сбой порог выбрать реакцию остановить или возобновить работу",
+      "fit_sha256": "e9184e36b6541e7636e47313c6603d898a8e69ce9a52b0031dd285e007a603fd",
+      "en_terms": "interpret operating signals choose response incident alert threshold pause resume stop process period review quarterly monthly performance regime change policy pin diverging tradeoff collider",
+      "ru_terms": "интерпретировать операционные сигналы инцидент сбой порог выбрать реакцию остановить или возобновить работу регулярный обзор итоги периода месяца квартала смена политики режима размен показателей коллайдер",
       "focus": {
-        "en": "decide how to respond to a signal",
-        "ru": "выбрать действие по сигналу"
+        "en": "interpret signals or periodic performance and choose a response",
+        "ru": "разобрать сигнал или итоги периода и выбрать соразмерное действие"
       },
       "rules": [
         [
@@ -1374,6 +1374,41 @@
             "останов*",
             "прерва*",
             "реагиров*"
+          ]
+        ],
+        [
+          [
+            "period review",
+            "periodic review",
+            "monthly review",
+            "quarterly review",
+            "period performance",
+            "regime change",
+            "policy change",
+            "policy pin",
+            "итоги периода",
+            "итог* месяц*",
+            "итог* квартал*",
+            "обзор* период*",
+            "смен* политик*",
+            "смен* режим*"
+          ],
+          [
+            "interpret",
+            "review",
+            "diverg*",
+            "trade off",
+            "tradeoff",
+            "worse",
+            "improved",
+            "respond",
+            "разобра*",
+            "оцени*",
+            "разнонаправлен*",
+            "размен*",
+            "ухудш*",
+            "улучш*",
+            "выбра* действи*"
           ]
         ]
       ]
@@ -1425,6 +1460,58 @@
             "занят*",
             "общ* команд*",
             "текущ* работ*"
+          ]
+        ]
+      ]
+    },
+    "OM.P20": {
+      "kind": "pattern",
+      "fit_sha256": "800c5dbf2e732ebe0a479675285fc8f89710a40f03ab218dbfe7ab701120c31b",
+      "en_terms": "choose operating indicators targets comparisons select metrics kpi okr sla slo dashboard measurement contract tethered indicator policy pin flow efficiency proxy gaming",
+      "ru_terms": "выбрать настроить систему метрик показатели кпи цели таргеты дашборд контракт измерения эффективность потока прокси искажение политика сравнение",
+      "focus": {
+        "en": "design or revise operating indicators, targets and measurement contracts",
+        "ru": "выбрать и настроить систему показателей, целей и контрактов измерения"
+      },
+      "rules": [
+        [
+          [
+            "metric*",
+            "indicator*",
+            "kpi*",
+            "okr*",
+            "sla",
+            "slo",
+            "dashboard*",
+            "scorecard*",
+            "target*",
+            "flow efficiency",
+            "метрик*",
+            "показател*",
+            "кпи",
+            "дашборд*",
+            "таргет*",
+            "эффективност* поток*"
+          ],
+          [
+            "choose",
+            "select",
+            "design",
+            "set up",
+            "setup",
+            "build",
+            "rebuild",
+            "define",
+            "audit",
+            "revise",
+            "выбра*",
+            "подобра*",
+            "настро*",
+            "выстро*",
+            "спроектир*",
+            "пересобра*",
+            "собра* систем*",
+            "зада* цел*"
           ]
         ]
       ]

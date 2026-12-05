@@ -2,9 +2,9 @@
 id: OM.P18
 kind: pattern
 title: Interpret Operating Signals and Choose a Response
-version: 0.2.8
+version: 0.2.9
 language: en
-updated: 2026-12-02
+updated: 2026-12-05
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -17,6 +17,7 @@ intended_use: Turn an interpretable observation into a supported operating concl
 receiving_result: "An assessment tells the decision maker what the signal establishes, which response the applicable rule permits, and what to check before restarting or reviewing the work."
 applicability:
   - A defect, target miss, monitoring signal, service loss or incident needs interpretation and a possible operating response.
+  - A team is running a calm periodic performance review without an incident, or needs to interpret diverging indicators after a policy or regime change.
   - A team may be treating process stability, output acceptance, restored service and prevention as one status.
 source_refs:
   - id: AOM-SEVEN-BOOKS-2026-11-26
@@ -25,6 +26,12 @@ source_refs:
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5814-L6055
   - id: AOM-OPERATING-GUIDES
     description: See the bibliography for the sources used to interpret operating signals. The examples supply their own local policies.
+  - id: FPF-OPS22-5ce4207
+    description: OPS.22; period performance, trade-offs and responses (see OM.G08).
+  - id: FPF-C18-5ce4207
+    description: C.18; policy-pin regime boundaries (see OM.G08).
+  - id: NEAVE-2014-CH11
+    description: Neave (2014), ch. 11; loss inside tolerance and stable unacceptable processes.
 relations:
   - type: tests_hypothesis
     target: OM.M12
@@ -62,6 +69,18 @@ relations:
     condition: "Observation meaning or coverage materially affects the conclusion."
     result: "Raw observation, source/time, proposed meaning and exact affected claim."
     reuse_or_stop: "Reuse sufficient evidence; missing start need not block accepted-output count."
+  - type: continues_with
+    target: OM.P10
+    note: Route a stable unsatisfactory process or policy trial to bounded evaluation.
+    condition: "Period review shows chronic requirement failure or needs a policy-change comparison."
+    result: "Qualified period baseline, policy pin, trade-offs and protected conditions."
+    reuse_or_stop: "Stop at the period disposition when current policy settles the response."
+  - type: continues_with
+    target: OM.P20
+    note: Route proxy drift or broken indicator roles back to indicator redesign.
+    condition: "Review exposes hidden recipient harm, unmeasured waiting or conflated roles."
+    result: "Indicator blind spot, affected decision and unmeasured protected quality."
+    reuse_or_stop: "Reuse an adequate indicator contract when only an operating response is needed."
 ---
 
 # OM.P18 — Interpret Operating Signals and Choose a Response
@@ -163,6 +182,18 @@ A full ready-work buffer can protect tomorrow's resource from starvation while a
 Trace a consequential warning through observation, communication, receipt where required, decision, action and receiving result. The actual response to bad news can affect whether future warnings arrive promptly; [OM.M13](../models/OM.M13-targets-distort-work-and-reporting.md) supplies a hypothesis to test. A dashboard, published openness policy or completed meeting does not establish trust, available help or prevention.
 
 This variant draws on TameFlow chapter 17, AAM chapters 9/12, WWIBD chapter 3, Kanban chapters 1–3 and Flow Metrics for Scrum Teams chapters 4/7. The [public bibliography](../../bibliography.md#seven-book-sources) identifies the editions, source contributions and numerical distinctions used here.
+
+<a id="OM.P18:variant-review-period-performance-and-regime-changes"></a>
+## Variant: Review Period Performance and Regime Changes
+
+Use this variant for a calm periodic review without an incident, or when metrics diverge after a policy/gate change—not as an incident response or `actual / target` variance.
+
+1. **Comparability (`OM.P02` + `PolicyPin`).** Check windows, cohorts, unfinished tail, work mix, `split/merge` unit changes and mid-period `PolicyPin` boundaries; split series at any pin rather than averaging regimes. On sharp cycle-time drops, check hidden overtime, skipped checks or deferred work.
+2. **Collider bias & inside-tolerance loss.** Never infer causes from an outcome-filtered slice (failures or closed items only). Even at `100%` binary SLA/gate compliance, check whether subgroups suffer avoidable loss inside tolerance (Neave, ch. 11).
+3. **Diverging trade-offs.** When a policy improves one quality while slowing another (e.g., a batch gate cuts defects while adding batch wait), weigh the paired move against recipient value and shared load (`OM.M08`).
+4. **Proportionate response.** Observe ordinary variation (`OM.M12`); fix records (`OM.P02`); adjust admission (`OM.P05`); route a **stable, chronically unsatisfactory process** or trial to redesign (`OM.P10`); revise promises (`OM.P06`); or rebuild distorting indicators ([OM.P20](OM.P20-choose-operating-indicators-targets-and-comparisons.md)).
+
+**Lowers when:** periods cross an unpinned rule/unit change, open work is dropped, or causes rest on failures alone. **Reopen if:** a new `PolicyPin` applies, hidden overtime/subgroup harm surfaces inside a green SLA, or load shifts to a shared stage.
 
 <a id="OM.P18:grounds"></a>
 ## Grounds and checks

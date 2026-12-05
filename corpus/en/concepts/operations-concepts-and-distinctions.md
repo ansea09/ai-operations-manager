@@ -2,7 +2,7 @@
 id: OM.G07
 kind: guide
 title: Operations Concepts and Distinctions
-version: 0.2.3
+version: 0.2.4
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -36,6 +36,9 @@ relations:
   - type: explains
     target: OM.P15
     note: Separates the subjects, resources, quantities and transitions used in a consequential operating account.
+  - type: explains
+    target: OM.P20
+    note: Separates indicator roles, lead-time clock boundaries, policy pins and homonymous measurement labels before setting targets.
 ---
 
 # Operations Concepts and Distinctions
@@ -155,7 +158,28 @@ Name what is protected, when a signal requires action, who may act and whether o
 
 A **forecast** is a supported statement about a future result under its data, model and assumptions. A **target** states a desired characteristic or outcome. A **commitment** establishes an obligation under the applicable agreement and authority. A revised forecast can require a commitment decision; it does not itself change the agreement.
 
-Keep count, date, calendar and confidence questions explicit. Preserve the actual holder's authority to promise, revise or decline. [P06](../patterns/OM.P06-reconcile-scope-forecast-and-promise.md) connects scope, forecast and promise; [M13](../models/OM.M13-targets-distort-work-and-reporting.md) examines how targets and responses can affect work and reporting.
+Keep count, date, calendar and confidence questions explicit. Preserve the actual holder's authority to promise, revise or decline. [P06](../patterns/OM.P06-reconcile-scope-forecast-and-promise.md) connects scope, forecast and promise; [P20](../patterns/OM.P20-choose-operating-indicators-targets-and-comparisons.md) separates all five roles of an operating number (orientation signal, forecast, target, commitment and release/safety gate) and records policy-pin boundaries; [M13](../models/OM.M13-targets-distort-work-and-reporting.md) examines how targets and responses can affect work and reporting.
+
+<a id="OM.G07:lead-time-and-elapsed-clock-boundaries"></a>
+## Lead time and elapsed clock boundaries
+
+The label **lead time** hides three different operating clocks that cannot substitute for one another:
+
+- **Customer or service lead time** measures elapsed time from a customer's request or order to delivery of the recipient-usable result, including intake, waiting, processing, handoffs and release.
+- **Change lead time** (in software delivery, often called DORA Lead Time for Changes) measures elapsed time from an engineered change entering version control (first commit) to running in production; built-in platform dashboards frequently truncate it to post-merge deployment time alone.
+- **Quoted or planning lead time** is a fixed commercial promise or ERP/scheduling parameter used to plan orders and promises, not an observed flow duration.
+
+By contrast, **cycle time** measures residence between declared internal start and finish boundaries. Always state the start event, end event, counted unit and clock resolution (`minutes/hours` versus `inclusive calendar days`) before comparing lead times across stages or teams. Continue with [P02](../patterns/OM.P02-qualify-the-evidence.md), [P20](../patterns/OM.P20-choose-operating-indicators-targets-and-comparisons.md) or [G09](../overview/software-operations.md).
+
+<a id="OM.G07:dora-homonyms-and-measurement-vs-compliance"></a>
+## DORA delivery metrics and EU DORA compliance
+
+The abbreviation **DORA** refers to two unrelated frameworks that require different operating methods:
+
+- **DORA delivery metrics** (*DevOps Research and Assessment*) are five software-delivery performance indicators—deployment frequency, change lead time, failed deployment recovery time, change fail rate and deployment rework rate—used as contextual flow and stability signals, not individual KPIs or universal maturity targets.
+- **EU DORA** (*Digital Operational Resilience Act*, Regulation (EU) 2022/2554) is a financial-sector regulatory regime governing ICT operational resilience, traceable change evidence and controlled emergency-change bypasses (where an urgent bypass defers evidence assembly within a closing window rather than skipping accountability).
+
+Establish which DORA the question concerns before selecting a method. Use [P20](../patterns/OM.P20-choose-operating-indicators-targets-and-comparisons.md) and [P02](../patterns/OM.P02-qualify-the-evidence.md) for indicator design and measurement qualification; use [P08](../patterns/OM.P08-verify-acceptance-and-closure.md) and [G09:release-decision](../overview/software-operations.md#OM.G09:release-decision) for regulated release evidence and emergency-change controls.
 
 <a id="OM.G07:readiness-admission-and-release"></a>
 ## Readiness, admission and release

@@ -2,9 +2,9 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.14.0
+version: 0.14.1
 language: en
-updated: 2026-12-03
+updated: 2026-12-05
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -45,6 +45,9 @@ relations:
   - type: explains
     target: OM.P18
     note: Different supported explanations of one aging signal can require different operations or no new work.
+  - type: explains
+    target: OM.P20
+    note: Routes indicator, target and dashboard design directly to a decision-bound measurement contract before periodic interpretation.
 ---
 
 # Compose Patterns through Receiving Results
@@ -65,7 +68,7 @@ Unsure where to start? Describe one occasion in your own words. What happened, a
 
 Ask the person to reframe what matters in their own words before choosing a remedy. Here, ask “Which difficulty should the sentence capture for your shift, and how would you put it in your words? Was it when the lead heard, when the order arrived, or something else?” Use the correction in the next version. If their account already states the affected work and the gap clearly, use it. A problem statement can be the whole requested result.
 
-**Before choosing a method, ask about the scale of possible improvement.** Ask the user directly in your first reply, even if they have proposed a fix. “If this difficulty eased, what could improve for the recipient, by roughly how much and over what period?” Use their language and a unit that matters to them, such as orders received on time. If their facts already support a bound, give its basis and ask what part of that opportunity they could realistically reach. Wait for their answer before recommending a method. A qualitative answer or one material obligation can be enough. If they say the scale is unknown, identify one observation that could narrow it.
+**Before choosing a method, ask about the scale of possible improvement.** This applies when the task chooses an intervention, process or rule change, capacity reallocation, trial or investment. Ask the user directly in your first reply, even if they have proposed a fix. “If this difficulty eased, what could improve for the recipient, by roughly how much and over what period?” Use their language and a unit that matters to them, such as orders received on time. If their facts already support a bound, give its basis and ask what part of that opportunity they could realistically reach. Wait for their answer before recommending a method. A qualitative answer or one material obligation can be enough. If they say the scale is unknown, identify one observation that could narrow it. Do not require this stop-question when the user is not asking to change the operation—such as reconstructing how an arrangement currently works ([OM.P15](../patterns/OM.P15-reconstruct-the-operating-arrangement.md)), qualifying data or flow records ([OM.P02](../patterns/OM.P02-qualify-the-evidence.md)), selecting or checking a metric or reporting system ([OM.P20](../patterns/OM.P20-choose-operating-indicators-targets-and-comparisons.md), [OM.P18](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md)), or verifying handoff responsibility and acceptance ([OM.P12](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md), [OM.P08](../patterns/OM.P08-verify-acceptance-and-closure.md)); for descriptive or orientation accounts, state clear reopen conditions instead.
 
 Suppose 12 of 60 orders missed their promise last month. Those 12 receipts had room to improve. Only four had a recorded warning before the last rerouting opportunity. Acting on those warnings could have helped at most four of the 12. Whether another route was feasible for any of the four is still open. To estimate what a dashboard would add, compare it with how the shift already receives warnings and account for the work it would take to respond.
 
@@ -98,7 +101,7 @@ Before recommending another check, say how its possible findings would change a 
 
 **Ask the user directly about the scale of the possible improvement in your first reply.** For a shift lead who needs time to reroute an order, ask “Compared with today, how many more orders a week do you think the team could deliver on time with an earlier warning?” Adapt the question to the person, the outcome and a meaningful period. A rough range or an important consequence for one recipient can be enough. If the user already gave an estimate, use it to ask how much of the improvement this change could plausibly deliver.
 
-Make the question the next step. Wait for their answer before selecting a method, outlining a trial or recommending an implementation. If the answer is already in the request, use it now.
+Make the question the next step. Wait for their answer before selecting a method, outlining a trial or recommending an implementation. If the answer is already in the request, use it now. Do not apply this stop-question when the user is asking to design, select or check a system of operating indicators or reporting contracts ([OM.P20](../patterns/OM.P20-choose-operating-indicators-targets-and-comparisons.md)), reconstruct how a current arrangement works ([OM.P15](../patterns/OM.P15-reconstruct-the-operating-arrangement.md)), qualify records ([OM.P02](../patterns/OM.P02-qualify-the-evidence.md)) or verify acceptance ([OM.P08](../patterns/OM.P08-verify-acceptance-and-closure.md)); for descriptive or orientation accounts, state clear reopen conditions instead.
 
 **Show what the answer changes.** Restate the difficulty, who experiences it and what improvement is within reach. In a constructed example the shift lead says every warning came in time, but no alternative vehicle was available on three trips last week. Investigate whether a vehicle could have been available on those trips. If a vehicle was available but the warning came too late, trace when a usable warning could have reached the lead. Either answer changes what to examine before investing in a dashboard.
 
@@ -136,7 +139,8 @@ Begin with the result the user needs and the consequential fact that remains ope
 | A delivered method or tool does not support its intended use (`practice-capability`) | What happens when the recipient actually uses this version under current conditions? | P16 follows a use episode; P17 establishes the necessary practice and support account | M09 and M10 supply possible explanations for drift or repeat checking. A delivery record alone cannot select the remedy. |
 | Improvement or training competes with delivery (`practice-capability`) | Which feasible alternative preserves current obligations while changing future provision? | T01 and M11 frame the choice; P09 compares the operating consequences | Count transition and recurring support. Use [OM.M08](../models/OM.M08-local-automation-and-displaced-burden.md) if automation saves time in one role and may add work elsewhere. Reuse adequate capability evidence; a claim of saved hours does not establish avoided cash payments. |
 | Several locally feasible starts threaten service or later commitments (`service-portfolio`) | Where do the cases claim the same qualified windows, reserve or future operating provision? | P19 returns a cross-case comparison with protected commitments and the decision still required | Stay with P05 when a local arrangement settles the whole question. Use [OM.M07](../models/OM.M07-service-commitments-external-work-and-manual-fallbacks.md) if a provider delay puts a service promise at risk and someone proposes a manual fallback. A new release may replace old support rather than add net demand. |
-| A dashboard signal, target or worsening metric prompts intervention (`service-portfolio`) | What does the quantity mean, which explanation is supported and what response rule applies? | G03 and P02 recover the signal's basis; P18 selects a supported response | M05, M12 or M13 can change the explanation. Correct a recording error when that settles the issue; keep necessary immediate protection available. |
+| A team needs to choose, rebuild or audit operating metrics, KPIs, targets or a dashboard (`service-portfolio`) | Which decisions and recipient outcomes must each indicator serve, under what contract, role and paired protections? | [OM.P20](../patterns/OM.P20-choose-operating-indicators-targets-and-comparisons.md) returns a decision-bound indicator contract and policy pin | Qualify historical baselines with P02; interpret period results and regime trade-offs with P18; test proposed practice changes with P10. Keep targets separate from forecasts, promises and individual rankings (M13). |
+| A dashboard signal, target miss, routine period review or regime change needs interpretation (`service-portfolio`) | What does the quantity mean across the active regime, which explanation is supported and what response rule applies? | G03 and P02 recover the signal's basis; P18 selects a supported response or periodic disposition | M05, M12 or M13 can change the explanation. Send a stable but unsatisfactory process or policy trial to P10, and proxy drift or broken indicator roles back to P20; keep necessary immediate protection available. |
 
 For evidence, workload or result terms used in several rows, consult the corresponding G07 entry and return to the selected full method. Topics are navigation facets, so a unit can belong to more than one. They do not define a compulsory order, a diagnosis or permission to act.
 

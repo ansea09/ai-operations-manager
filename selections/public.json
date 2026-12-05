@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "f09f6b45ba3b68cda7eb58b6401a95b125f44e1050ef0bbe9f81e5131f599c28"
+      "sha256": "a827ef4d1cfa1467b2baafed8d454b576a73b76684259c30409fe1d0dd42f62b"
     }
   ],
   "publications": [
@@ -345,7 +345,7 @@
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
     },
     {
-      "expected_body_sha256": "725088b3b8cb30372a6d2dce0081612386f13994e29dfe1155188cc259ecbad3",
+      "expected_body_sha256": "f1cfa1f80d2756d991f80805429a6a5506d5d909d61902ac539c981c2050a6e1",
       "metadata": {
         "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.\nSomeone needs to describe a problem before choosing a remedy or deciding what to investigate.\nA reader describes a delivery delay, displaced commitment or repeat contact and needs to distinguish possible explanations.\nA reader needs English software search entry points for a work request, build failure or QA handoff.",
         "author": "Anna Lubenchenko",
@@ -372,6 +372,11 @@
             "note": "Different supported explanations of one aging signal can require different operations or no new work.",
             "relation_type": "explains",
             "target": "OM.P18"
+          },
+          {
+            "note": "Routes indicator, target and dashboard design directly to a decision-bound measurement contract before periodic interpretation.",
+            "relation_type": "explains",
+            "target": "OM.P20"
           }
         ],
         "source_refs": [
@@ -392,13 +397,13 @@
           "practice-capability",
           "service-portfolio"
         ],
-        "unit_version": "0.14.0",
+        "unit_version": "0.14.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
     },
     {
-      "expected_body_sha256": "25d65c81bbbbcee6052210815499f094374e2d3a7c0baf78beecd43e8c446964",
+      "expected_body_sha256": "8f0f6efe0020c59c5446eb24ac7031895f1e5b72ae50a09ca8aa92edeb757a47",
       "metadata": {
         "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
         "author": "Anna Lubenchenko",
@@ -461,7 +466,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.21.1",
+        "unit_version": "0.21.2",
         "validation_refs": []
       },
       "path": "corpus/en/overview/using-ai-operations-manager.md"
@@ -515,7 +520,7 @@
       "path": "corpus/en/overview/operations-management-purpose-and-architecture.md"
     },
     {
-      "expected_body_sha256": "c23161f5650c2d8b0371b42e481ad7b12fb0212582da1207e7a8492da5b3091c",
+      "expected_body_sha256": "44aa9fc9b16739befcd884538b3b805d2666ab969da211df9aadc26164fb22dc",
       "metadata": {
         "applicability": "Similar labels conceal different subjects, quantities, events or obligations in an operating question.\nA reader needs a concept entry and its canonical AOM continuation without guessing a pattern title.",
         "author": "Anna Lubenchenko",
@@ -537,6 +542,11 @@
             "note": "Separates the subjects, resources, quantities and transitions used in a consequential operating account.",
             "relation_type": "explains",
             "target": "OM.P15"
+          },
+          {
+            "note": "Separates indicator roles, lead-time clock boundaries, policy pins and homonymous measurement labels before setting targets.",
+            "relation_type": "explains",
+            "target": "OM.P20"
           }
         ],
         "source_refs": [
@@ -551,13 +561,13 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.2.3",
+        "unit_version": "0.2.4",
         "validation_refs": []
       },
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "f09f6b45ba3b68cda7eb58b6401a95b125f44e1050ef0bbe9f81e5131f599c28",
+      "expected_body_sha256": "a827ef4d1cfa1467b2baafed8d454b576a73b76684259c30409fe1d0dd42f62b",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -588,7 +598,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.17.0",
+        "unit_version": "0.17.1",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"
@@ -2743,9 +2753,9 @@
       "path": "corpus/en/patterns/OM.P17-establish-and-verify-practice-adoption.md"
     },
     {
-      "expected_body_sha256": "e83d8d4ba716f0577f05dcf3e7e28e286ca98604950f1417245fc8457de861e4",
+      "expected_body_sha256": "7c0e3d75721f6be90afec36be46fcfdee3c1acc85271ab008d9e17a767a3be87",
       "metadata": {
-        "applicability": "A defect, target miss, monitoring signal, service loss or incident needs interpretation and a possible operating response.\nA team may be treating process stability, output acceptance, restored service and prevention as one status.",
+        "applicability": "A defect, target miss, monitoring signal, service loss or incident needs interpretation and a possible operating response.\nA team is running a calm periodic performance review without an incident, or needs to interpret diverging indicators after a policy or regime change.\nA team may be treating process stability, output acceptance, restored service and prevention as one status.",
         "author": "Anna Lubenchenko",
         "distribution": "public",
         "editorial_status": "published",
@@ -2806,19 +2816,38 @@
             "result": "Raw observation, source/time, proposed meaning and exact affected claim.",
             "reuse_or_stop": "Reuse sufficient evidence; missing start need not block accepted-output count.",
             "target": "OM.P02"
+          },
+          {
+            "condition": "Period review shows chronic requirement failure or needs a policy-change comparison.",
+            "note": "Route a stable unsatisfactory process or policy trial to bounded evaluation.",
+            "relation_type": "continues_with",
+            "result": "Qualified period baseline, policy pin, trade-offs and protected conditions.",
+            "reuse_or_stop": "Stop at the period disposition when current policy settles the response.",
+            "target": "OM.P10"
+          },
+          {
+            "condition": "Review exposes hidden recipient harm, unmeasured waiting or conflated roles.",
+            "note": "Route proxy drift or broken indicator roles back to indicator redesign.",
+            "relation_type": "continues_with",
+            "result": "Indicator blind spot, affected decision and unmeasured protected quality.",
+            "reuse_or_stop": "Reuse an adequate indicator contract when only an operating response is needed.",
+            "target": "OM.P20"
           }
         ],
         "source_refs": [
           "source:AOM-SEVEN-BOOKS-2026-11-26",
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5814-L6055",
-          "source:AOM-OPERATING-GUIDES"
+          "source:AOM-OPERATING-GUIDES",
+          "source:FPF-OPS22-5ce4207",
+          "source:FPF-C18-5ce4207",
+          "source:NEAVE-2014-CH11"
         ],
         "title": "Interpret Operating Signals and Choose a Response",
         "topics": [
           "service-portfolio",
           "flow-capacity"
         ],
-        "unit_version": "0.2.8",
+        "unit_version": "0.2.9",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md"
@@ -2893,6 +2922,79 @@
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md"
+    },
+    {
+      "expected_body_sha256": "f3198453970bb23bfe072bac6b07932bbb20cb11dfdfb770edfb29520c25beeb",
+      "metadata": {
+        "applicability": "An operating owner or team needs to choose, rebuild or audit a set of operating metrics, KPIs, OKRs, SLAs or dashboards for a service, line or pilot.\nExisting measures reward local scores while harming recipient outcomes, hiding waiting across handoffs or confusing targets with forecasts and commitments.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "published",
+        "id": "OM.P20",
+        "intended_use": "Design or revise a decision-bound set of operating indicators, measurement contracts, comparison baselines and target roles without turning proxies or generic benchmarks into distorting mandates.",
+        "kind": "pattern",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "receiving_result": "An indicator contract names the decision and recipient each measure serves, its reproducible definition and clock, its role (signal, forecast, target, commitment or gate), paired protections against proxy distortion and the policy-pin conditions that reopen comparison.",
+        "relations": [
+          {
+            "note": "Check whether a proposed target, ranking or score-based incentive will distort work selection or reporting rather than improve service.",
+            "relation_type": "tests_hypothesis",
+            "target": "OM.M13"
+          },
+          {
+            "note": "Prevent indicator definitions that confuse status labels, missing coverage or shifted boundaries with actual recipient outcomes.",
+            "relation_type": "tests_hypothesis",
+            "target": "OM.M05"
+          },
+          {
+            "condition": "The proposed indicator depends on existing records whose coverage, timestamps, definitions or exclusions are unverified.",
+            "note": "Qualify actual historical records and event logs against the chosen measurement contract before publishing a baseline or chart.",
+            "relation_type": "continues_with",
+            "result": "Named decision, measurand, counted unit, clock, boundary events and required coverage.",
+            "reuse_or_stop": "Reuse already qualified records when they match the exact unit, clock and boundary; stop if no historical baseline is needed yet.",
+            "target": "OM.P02"
+          },
+          {
+            "condition": "Observed period results, alerts or post-change trade-offs now require interpretation and a supported response.",
+            "note": "Use the agreed indicator contract, roles and policy-pin baseline to interpret periodic performance, signals or regime trade-offs.",
+            "relation_type": "continues_with",
+            "result": "Indicator contract, declared roles, paired counter-measures, comparison basis and active policy pin.",
+            "reuse_or_stop": "Stop after delivering the indicator contract when no current period review or response decision is requested.",
+            "target": "OM.P18"
+          },
+          {
+            "condition": "A stable but unsatisfactory outcome or a proposed workflow change requires a bounded comparison under protected conditions.",
+            "note": "Evaluate whether a proposed practice or policy change actually moves the protected recipient outcome rather than only a local proxy.",
+            "relation_type": "continues_with",
+            "result": "Principal recipient outcome, paired counter-measures, policy-pin boundary and practically meaningful difference.",
+            "reuse_or_stop": "Stop at indicator design when no intervention or practice trial is being evaluated.",
+            "target": "OM.P10"
+          }
+        ],
+        "source_refs": [
+          "https://github.com/ailev/FPF/blob/5ce420715e5c6924280ce3c53374995af9261af1/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4863-L5065",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5066-L5274",
+          "https://github.com/ailev/FPF/blob/5ce420715e5c6924280ce3c53374995af9261af1/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6596-L6752",
+          "https://github.com/ailev/FPF/blob/5ce420715e5c6924280ce3c53374995af9261af1/FPF-Spec.md?plain=1#L112608-L112819",
+          "https://github.com/ailev/FPF/blob/5ce420715e5c6924280ce3c53374995af9261af1/FPF-Spec.md?plain=1#L61367-L61742",
+          "https://github.com/ailev/FPF/blob/5ce420715e5c6924280ce3c53374995af9261af1/FPF-Spec.md?plain=1#L63845-L64192",
+          "source:NEAVE-2014-CH11",
+          "source:HOPE-FRASER-2003-CH1",
+          "source:BOGSNES-2016-CH4",
+          "source:AOM-SEVEN-BOOKS-2026-11-26"
+        ],
+        "title": "Choose Operating Indicators, Targets and Comparisons",
+        "topics": [
+          "service-portfolio",
+          "flow-capacity",
+          "commitments-forecasting"
+        ],
+        "unit_version": "0.1.0",
+        "validation_refs": []
+      },
+      "path": "corpus/en/patterns/OM.P20-choose-operating-indicators-targets-and-comparisons.md"
     },
     {
       "expected_body_sha256": "6b5c88ddcb7f8ed41d9bfabec73284555d58e3f67484ad6c82c7e12817d2bd7f",

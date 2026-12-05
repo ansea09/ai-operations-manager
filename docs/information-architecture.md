@@ -18,7 +18,7 @@ To check selection, give fresh clients the same proposed integration twice, vary
 
 ## One publication, several ways to enter
 
-`AOM.Library` remains the publication. Its 54 readable materials comprise 19 patterns, 13 causal models, 17 guides, three cases and two trade-off accounts. Existing unit IDs continue to identify the same contributions.
+`AOM.Library` remains the publication. Its 55 readable materials comprise 20 patterns, 13 causal models, 17 guides, three cases and two trade-off accounts. Existing unit IDs continue to identify the same contributions.
 
 | Entry | Contribution |
 | --- | --- |

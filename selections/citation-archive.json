@@ -218,6 +218,65 @@
         "OM.P04": "fc8509753ba3cdff917913da25fbf5deb438ac78194db4b1254d25ca1122ed4f"
       }
     },
+    "72e9172da5199fe13f0d3c6b3a6994a7139505b34578cd9137c7351e7ad90b1d": {
+      "commit": "6e0e9665040cd00fc9eab214a3c9664f47278364",
+      "units": {
+        "OM.C01": "71003b532878cc4fb8cf9be74d2f492d29498b70e9be1ce11114190d7e44b20c",
+        "OM.C02": "cfe75964b2eadc794242f9f9357e4f54e97115eb6985621834617add7587f77d",
+        "OM.C03": "1bc72cf118d36cad65cbe192c81d778d3cc20f3396b265b42a3ae3d27bd730bd",
+        "OM.G01": "5b3243943e1484c6707ff63cec3655cde407e55455cdc710e6a1f8afbc859b34",
+        "OM.G02": "b729961495a9f9bedbcda57fe94edb83bb91bc91d586e65bb21008617952b1d3",
+        "OM.G03": "4aba2b39af3dec4b932b876561acff7a0e66fc5f9fc0e7cc7155ec1772428969",
+        "OM.G04": "4938655791f10c8a9bde45a7dff08d3c904dc4b7cc1b996165ff881589193af2",
+        "OM.G05": "b71088f3606113275617cef77c1db7868f266f65ce2b3aadbbc635b645f98648",
+        "OM.G06": "64ab2cd4df9c1875f3455a6937598dc8b174a8906cfd083375e956783ae40f5b",
+        "OM.G07": "75baf362b1b1a3ff124aad9a4731295f08b2f1695f728e16afba61789a0d9364",
+        "OM.G08": "a313497e0c2199da79aa189718cd75abc4489c4d93aa70625b19cc4819d15168",
+        "OM.G09": "3e030d2563cd08a3f999e4a633c30f712b054412ec1d5ba7046bcda812f08d60",
+        "OM.G10": "7c439c2fc33f76d8aa6d569aa13a0254180c579dbcc5c4124d50d106c7ebb83b",
+        "OM.G11": "af6d8ffbd5dce791c3ade3e7f3714fa59edb2f0f1f078053249a5fbc9ed421df",
+        "OM.G12": "ecb18c9795c44579b9684d28115b4153b32af981ddfa3dd74f28281fcc39ac90",
+        "OM.G13": "924f7b858549a94180af3967970d5eb027c4dcdfee01b54fab965de414d1e8f6",
+        "OM.G14": "68f52d7944d886064677061360941b25631eb7234ff26e549c5be7fdcca688e4",
+        "OM.G15": "cb7245607f4767839f451ec2915bcef38ab1df765bff737d749f3ed2df28f972",
+        "OM.G16": "ed6782a79fbc29a3ce659198802d21b9ee35c920c7c33b19f62b2f416682ea8d",
+        "OM.G17": "30f754d8a9a3bb9992c1286cbbede48742513cc65ef0a8b88a2a8fb13e00df7e",
+        "OM.M01": "65c10bf19d4d664478c7de1117b02f6b979323f3142266261e3da57ebf477127",
+        "OM.M02": "3429ea0487614813524edd5d6effd250f64319f4a3538f33bc4bc13d62d0de7e",
+        "OM.M03": "c4ac2176a8f9b2a1ec4853f7e87f6a98ef724bdef984faed00f5ed3b4b3f47ba",
+        "OM.M04": "26f765f9ed057dd5c768d6e095c47bb5b575e87869b70a8b108c94aee9995e3a",
+        "OM.M05": "a44ad67caa7f01eba002d5b80f5bb72b76b551eaef54ce1425ae6f71f6c8d1bf",
+        "OM.M06": "d36c39ef63cb7294f001385b90e61be3263aa2ed1c808c6ddb7974876a3086f3",
+        "OM.M07": "3625e62fa612478d851a4fa3fbe24ad2335b15ed15d5edbdaba02f5d375fa2f6",
+        "OM.M08": "53e61f6180326d6b9d0b2da9209982348d68c8389b7244b8a5ea00b645a223cd",
+        "OM.M09": "ad769713d661078624375b48791262286e96fc05b54668978a6418eedfe82065",
+        "OM.M10": "96e405782e4ba184122fece3a22987b019c2c028c593df9ec64dc6654431382f",
+        "OM.M11": "d214ee806638dc43f6e431802b1f1afade384398ae055b5d98540db682aa04d2",
+        "OM.M12": "656d3802df2c478316e65f7263166b7d961aeee27ec6afafb31734f85c40a6df",
+        "OM.M13": "1eb694ad4a19c25294c847c73b1c292c225e6ba50e202e32925021a3950c8df3",
+        "OM.P01": "91208f450aa99b172931cd294202f50e988bd2365f11a6aca39a1dd3b86eb33b",
+        "OM.P02": "9e174b97d50815e210e90b8ad9d71e28dff7f36d7b277ef905f2100acbc809f5",
+        "OM.P03": "2a79090b7f93dbf691e813355959bc4e64d6efadbef604a31d9673b1eb89697c",
+        "OM.P04": "142330795ca536a44e5ed276a300a7ec6947b502cd2b438ec88a018a6562d50f",
+        "OM.P05": "ffc69da4f2189fd095ab3f0818870101625ae232c1d29a194eccdf2297ca56de",
+        "OM.P06": "bbb0602bb40a8197d14daff5387ab2c37548b269d68821c2a57b4674555ab835",
+        "OM.P07": "813dfacf6e1c2656375872b822a103087b295eb603bfbb6161849c75e7eb6321",
+        "OM.P08": "5574d1920d6ec9d10a246f98457051083b895800683cad6247aca098735a2e6e",
+        "OM.P09": "a9d43d08ee95ca61699d643891716f660c99b769347fa1e36b14a0f22a14efe3",
+        "OM.P10": "6436343c257e6853e265a5b652ee2d14c64d350b151f2e2b4c7ad004cc114474",
+        "OM.P11": "817be5348a79a59df5c109c4ae9856c7cd61bccb1e6f7092282536b91926487e",
+        "OM.P12": "b333336eeb87e8383e5156d8a984a597423ee54f0ce9c2345e59b69d0942db36",
+        "OM.P13": "636c21c18a45c0a258df7e21b9ad427df26fdb9a083589fc1da99ac2387c80cd",
+        "OM.P14": "e07298a8799cdb2e2e3d252c91193ea05569380632ab4f3cbfeab0200658dde0",
+        "OM.P15": "4e47c7bee77983b07cd66325368eb4094ee36132d5e62f1b003a89017e0e5ec4",
+        "OM.P16": "6f734083c8bebbf55a0a4bee877dd5bd34fdd75d5ef5ad002d5f9fa944d53d6a",
+        "OM.P17": "0aeea6a226e8339fb844bea2f23ea25efb009d3950068eba6db13dbcdc47b566",
+        "OM.P18": "f0b80ded4f4f77a3838da115f4327df5e865c71cb348085bf4aa60b069991936",
+        "OM.P19": "facb5c117e911e8ffb8d74fdd9036a538efae8b924c19cc4895419fd88486fd7",
+        "OM.T01": "64e045e7a989b191fc1280aade2710826314fc7a32959e5d6d995566d84091c8",
+        "OM.T02": "30fd7c64b281746f2109a12e1a8d0fe086b87ca9133e103a9bd9ebeadeeca7aa"
+      }
+    },
     "74cf7f5cdb005eac7c7a42723ee8e1ddec3efa4771f429adfe749f341caa36f2": {
       "commit": "e2a8b26118a6dd112e19ee9f1cb1dd5075f6bab9",
       "units": {
@@ -2141,6 +2200,110 @@
       },
       "sha256": "0c7a2a0a894051e1a3a1e00343c70ad786d9fda1e5e1242ac610fe3b995c6ed8"
     },
+    "3e030d2563cd08a3f999e4a633c30f712b054412ec1d5ba7046bcda812f08d60": {
+      "kind": "guide",
+      "path": "corpus/en/overview/software-operations.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.G09:architecture-transition": [
+          123,
+          140
+        ],
+        "OM.G09:attribution": [
+          467,
+          472
+        ],
+        "OM.G09:buffers": [
+          360,
+          418
+        ],
+        "OM.G09:check-action-and-agreement": [
+          293,
+          318
+        ],
+        "OM.G09:check-counter-meaning": [
+          438,
+          459
+        ],
+        "OM.G09:choose-the-method": [
+          419,
+          437
+        ],
+        "OM.G09:choose-what-to-track": [
+          243,
+          255
+        ],
+        "OM.G09:commercial-basis": [
+          110,
+          122
+        ],
+        "OM.G09:compare-teams": [
+          171,
+          181
+        ],
+        "OM.G09:critical-chain-software": [
+          412,
+          418
+        ],
+        "OM.G09:handoff-within-scope": [
+          324,
+          334
+        ],
+        "OM.G09:help-or-replan": [
+          403,
+          411
+        ],
+        "OM.G09:identify-the-result": [
+          182,
+          200
+        ],
+        "OM.G09:incident-priority": [
+          335,
+          359
+        ],
+        "OM.G09:portfolio-capacity-and-value": [
+          319,
+          323
+        ],
+        "OM.G09:portfolio-dependencies": [
+          304,
+          318
+        ],
+        "OM.G09:release-decision": [
+          141,
+          159
+        ],
+        "OM.G09:release-quality": [
+          273,
+          292
+        ],
+        "OM.G09:software-subprofiles": [
+          75,
+          109
+        ],
+        "OM.G09:sprint-scope": [
+          256,
+          272
+        ],
+        "OM.G09:team-decision-rights": [
+          201,
+          242
+        ],
+        "OM.G09:technical-debt": [
+          160,
+          170
+        ],
+        "OM.G09:two-level-release": [
+          391,
+          402
+        ],
+        "OM.G09:use-the-evidence-and-stop": [
+          460,
+          466
+        ]
+      },
+      "sha256": "455814ee10eb7ef29eaab0e91c66e3112ca03e59316525f2da32041effe2b8d6"
+    },
     "3e0a1656d4cd3d70f740ffac88affa9ecb53ad1834ec4a19118b79f7fa9b5ea5": {
       "kind": "guide",
       "path": "corpus/en/overview/using-ai-operations-manager.md",
@@ -2713,6 +2876,58 @@
       },
       "sha256": "8dc167f8f0f3ddd004108b17b30131681112f114fb8b47830412ef76cfd9dbc7"
     },
+    "4e47c7bee77983b07cd66325368eb4094ee36132d5e62f1b003a89017e0e5ec4": {
+      "kind": "pattern",
+      "path": "corpus/en/patterns/OM.P15-reconstruct-the-operating-arrangement.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.P15:a-sufficient-definition-of-workflow": [
+          117,
+          127
+        ],
+        "OM.P15:attribution": [
+          142,
+          145
+        ],
+        "OM.P15:constructed-example-two-stations-use-one-specialist": [
+          93,
+          103
+        ],
+        "OM.P15:grounds": [
+          135,
+          141
+        ],
+        "OM.P15:inputs": [
+          65,
+          74
+        ],
+        "OM.P15:mechanism": [
+          58,
+          64
+        ],
+        "OM.P15:procedure": [
+          75,
+          85
+        ],
+        "OM.P15:result": [
+          86,
+          92
+        ],
+        "OM.P15:trade-offs-and-recheck": [
+          128,
+          134
+        ],
+        "OM.P15:turn-the-account-into-a-checkable-operating-answer": [
+          104,
+          116
+        ],
+        "OM.P15:use": [
+          51,
+          57
+        ]
+      },
+      "sha256": "698e3b334cab5530bf83cacf1414c8efd180f8c7f4867892f01a754d1eeeb05f"
+    },
     "4f1ece4af59f2f00c85ef8d2ad28601828c7141a9b1a41ecd30b332eec3e81cc": {
       "kind": "guide",
       "path": "corpus/en/overview/using-ai-operations-manager.md",
@@ -3096,6 +3311,34 @@
         ]
       },
       "sha256": "f2384f0109c3f5485ab443de0d76c27cec2bbd32fb0c4328e38f0c0daaf8ebaa"
+    },
+    "5574d1920d6ec9d10a246f98457051083b895800683cad6247aca098735a2e6e": {
+      "kind": "pattern",
+      "path": "corpus/en/patterns/OM.P08-verify-acceptance-and-closure.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.P08:disposition": [
+          47,
+          51
+        ],
+        "OM.P08:example": [
+          72,
+          80
+        ],
+        "OM.P08:handoff": [
+          81,
+          84
+        ],
+        "OM.P08:outcomes": [
+          61,
+          71
+        ],
+        "OM.P08:procedure": [
+          52,
+          60
+        ]
+      },
+      "sha256": "18f8aec0f1e75567dfdac89b6cb525c636755728b903386a1617ce6dd894ba31"
     },
     "5b3243943e1484c6707ff63cec3655cde407e55455cdc710e6a1f8afbc859b34": {
       "kind": "guide",
@@ -4164,6 +4407,98 @@
         ]
       },
       "sha256": "1bfbdad3e2cbabebb9843dd11a2a1b6afb981c1ff53aaf6a3f6f437801346e8e"
+    },
+    "75baf362b1b1a3ff124aad9a4731295f08b2f1695f728e16afba61789a0d9364": {
+      "kind": "guide",
+      "path": "corpus/en/concepts/operations-concepts-and-distinctions.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.G07:attribution": [
+          202,
+          205
+        ],
+        "OM.G07:buffer-reserve-and-protected-availability": [
+          131,
+          152
+        ],
+        "OM.G07:capacity-and-qualified-provision": [
+          89,
+          95
+        ],
+        "OM.G07:flow-unit-work-item-and-work-product": [
+          66,
+          72
+        ],
+        "OM.G07:forecast-target-and-commitment": [
+          153,
+          159
+        ],
+        "OM.G07:handoff-responsibility-and-result-acceptance": [
+          167,
+          173
+        ],
+        "OM.G07:invisible-work-and-orphaned-work": [
+          174,
+          180
+        ],
+        "OM.G07:load-remaining-demand-and-future-workload": [
+          96,
+          102
+        ],
+        "OM.G07:method-model-and-example": [
+          82,
+          88
+        ],
+        "OM.G07:observation-explanation-and-operating-effect": [
+          188,
+          194
+        ],
+        "OM.G07:occupation-waiting-duration-and-age": [
+          110,
+          116
+        ],
+        "OM.G07:operating-constraint-and-bottleneck-candidate": [
+          124,
+          130
+        ],
+        "OM.G07:operating-result-and-receiving-use": [
+          45,
+          51
+        ],
+        "OM.G07:practice-adoption-and-usable-capability": [
+          181,
+          187
+        ],
+        "OM.G07:readiness-admission-and-release": [
+          160,
+          166
+        ],
+        "OM.G07:software-configuration-and-release-candidate": [
+          73,
+          81
+        ],
+        "OM.G07:throughput-and-accepted-output": [
+          117,
+          123
+        ],
+        "OM.G07:trade-off-and-decision-horizon": [
+          195,
+          201
+        ],
+        "OM.G07:work-in-progress-and-queue": [
+          103,
+          109
+        ],
+        "OM.G07:work-product-and-acceptance-basis": [
+          59,
+          65
+        ],
+        "OM.G07:work-request-work-item-and-performed-work": [
+          52,
+          58
+        ]
+      },
+      "sha256": "c23161f5650c2d8b0371b42e481ad7b12fb0212582da1207e7a8492da5b3091c"
     },
     "782b7cbab81552fd3f38f3637e71b435999b2f0aad5e96fd3f350553e32f4a27": {
       "kind": "guide",
@@ -5833,6 +6168,58 @@
       },
       "sha256": "28a11cde19ec8e5f6e84ffc0dd7ad8444779250bbaa20ff958212ac85394bb5a"
     },
+    "9e174b97d50815e210e90b8ad9d71e28dff7f36d7b277ef905f2100acbc809f5": {
+      "kind": "pattern",
+      "path": "corpus/en/patterns/OM.P02-qualify-the-evidence.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.P02:aggregate-and-select-the-useful-view": [
+          116,
+          126
+        ],
+        "OM.P02:attribution": [
+          159,
+          162
+        ],
+        "OM.P02:burden-stopping-and-reopening": [
+          145,
+          151
+        ],
+        "OM.P02:choose-the-population-and-preserve-its-meaning": [
+          81,
+          89
+        ],
+        "OM.P02:construct-intervals-and-counts-under-one-clock": [
+          90,
+          115
+        ],
+        "OM.P02:constructed-examples-and-counterexamples": [
+          136,
+          144
+        ],
+        "OM.P02:establish-the-claim-before-collecting-more-records": [
+          58,
+          64
+        ],
+        "OM.P02:grounds": [
+          152,
+          158
+        ],
+        "OM.P02:procedure": [
+          65,
+          75
+        ],
+        "OM.P02:result": [
+          127,
+          135
+        ],
+        "OM.P02:variant-reconstruct-flow-metrics-from-events": [
+          76,
+          126
+        ]
+      },
+      "sha256": "887b3b914ef7b5fcf6af9353aa6a46f7abff0b61f72b356865bdedd32d19b413"
+    },
     "9f3e1a5aad5431a0ffb1c152ff03b73fb1da5abd9b8e9fa9b3dd93e9752e2078": {
       "kind": "guide",
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md",
@@ -6792,6 +7179,54 @@
         ]
       },
       "sha256": "59a1583dc30464c8f585015dedcd78c603cdf22835b314ee7c32c70f799d0aa8"
+    },
+    "b71088f3606113275617cef77c1db7868f266f65ce2b3aadbbc635b645f98648": {
+      "kind": "guide",
+      "path": "corpus/en/overview/using-ai-operations-manager.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.G05:answer-in-progress": [
+          86,
+          92
+        ],
+        "OM.G05:apply-the-method-within-its-conditions": [
+          162,
+          176
+        ],
+        "OM.G05:ask-the-author": [
+          100,
+          108
+        ],
+        "OM.G05:choose-a-scenario": [
+          59,
+          69
+        ],
+        "OM.G05:choose-a-supported-continuation": [
+          126,
+          150
+        ],
+        "OM.G05:choose-the-operating-profile": [
+          109,
+          125
+        ],
+        "OM.G05:plan-work": [
+          70,
+          85
+        ],
+        "OM.G05:prepare-case-review": [
+          93,
+          99
+        ],
+        "OM.G05:retrieve-the-method-actually-needed": [
+          151,
+          161
+        ],
+        "OM.G05:return-the-receiving-result": [
+          177,
+          192
+        ]
+      },
+      "sha256": "25d65c81bbbbcee6052210815499f094374e2d3a7c0baf78beecd43e8c446964"
     },
     "b729961495a9f9bedbcda57fe94edb83bb91bc91d586e65bb21008617952b1d3": {
       "kind": "guide",
