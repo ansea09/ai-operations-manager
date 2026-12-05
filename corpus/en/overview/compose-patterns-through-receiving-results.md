@@ -69,7 +69,7 @@ Ask the person to reframe what matters in their own words before choosing a reme
 
 Suppose 12 of 60 orders missed their promise last month. Those 12 receipts had room to improve. Only four had a recorded warning before the last rerouting opportunity. Acting on those warnings could have helped at most four of the 12. Whether another route was feasible for any of the four is still open. To estimate what a dashboard would add, compare it with how the shift already receives warnings and account for the work it would take to respond.
 
-When the inquiry is open, volunteer one specific next step even if the person only described events. For one of the four orders, compare the warning time, the routes actually available and the promised receipt time. If the user needs a record, put the known events in a timeline and identify the dispatch entry that could fill the gap. For help framing the problem with FPF Tools, follow the [connection and method guidance](using-ai-operations-manager.md#OM.G05:when-to-use-fpf-tools).
+When the inquiry is open, volunteer one specific next step even if the person only described events. For one of the four orders, compare the warning time, the routes actually available and the promised receipt time. If the user needs a record, put the known events in a timeline and identify the dispatch entry that could fill the gap. For help framing the problem with FPF Tools, follow the [connection and method guidance](mcp-retrieval-and-fpf-reference.md#OM.G17:when-to-use-fpf-tools).
 
 - The intended result or the person who needs it is still unclear. Read [OM.P13](../patterns/OM.P13-ground-and-qualify-a-work-request.md). A problem statement naming the affected work and the result needed.
 - The affected work is clear but accounts disagree about what happened. Read [OM.P02](../patterns/OM.P02-qualify-the-evidence.md). A comparison of the accounts and the observation that could settle the difference.
@@ -140,7 +140,7 @@ Begin with the result the user needs and the consequential fact that remains ope
 
 For evidence, workload or result terms used in several rows, consult the corresponding G07 entry and return to the selected full method. Topics are navigation facets, so a unit can belong to more than one. They do not define a compulsory order, a diagnosis or permission to act.
 
-For one delayed handoff, follow the existing transfer and recover its next operation. If the recipient instead needs a common rule for the next hundred handoffs across independently managed queues, the work product changes. A cross-system mapping needs a permitted use and exceptions. A proposed change to the handoff procedure needs conditions under which the teams would keep it. Choose the applicable [source and method for the new decision](using-ai-operations-manager.md#OM.G05:when-to-use-fpf-tools).
+For one delayed handoff, follow the existing transfer and recover its next operation. If the recipient instead needs a common rule for the next hundred handoffs across independently managed queues, the work product changes. A cross-system mapping needs a permitted use and exceptions. A proposed change to the handoff procedure needs conditions under which the teams would keep it. Choose the applicable [source and method for the new decision](mcp-retrieval-and-fpf-reference.md#OM.G17:when-to-use-fpf-tools).
 
 <a id="OM.G04:problem-late-orders"></a>
 ### Why are orders late when everyone is busy?

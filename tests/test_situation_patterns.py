@@ -200,7 +200,7 @@ class SituationTests(unittest.TestCase):
         index_path = self.store / 'snapshots' / self.snapshot / 'index.sqlite'
         with closing(sqlite3.connect(index_path.as_uri() + '?mode=ro', uri=True)) as conn:
             count = conn.execute("SELECT COUNT(*) FROM situation_cards").fetchone()[0]
-        self.assertEqual(53, count)
+        self.assertEqual(54, count)
         probes = (
             ('Операционное управление на производстве и цеховой поток', 'OM.G10', 'guide'),
             ('Локальная автономия команд или общий контроль и надзор?', 'OM.T02', 'tradeoff'),

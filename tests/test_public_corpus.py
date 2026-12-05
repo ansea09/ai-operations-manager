@@ -333,8 +333,8 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                                  ids(topic=topic, kind='pattern'))
 
     def test_all_published_bodies_read_in_full_without_rewriting_frontmatter_or_status(self):
-        self.assertEqual(53, len(self.selection["units"]))
-        self.assertEqual(53, len(self.manifest["units"]))
+        self.assertEqual(54, len(self.selection["units"]))
+        self.assertEqual(54, len(self.manifest["units"]))
         self.assertEqual("authored_public_library_v1", self.manifest["content_identity"]["scope"])
         for unit in self.selection["units"]:
             meta = unit["metadata"]

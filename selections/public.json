@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "0b65caea16d163ceb03713d8ba6269290af28aca662726f260128602032dbc73"
+      "sha256": "f09f6b45ba3b68cda7eb58b6401a95b125f44e1050ef0bbe9f81e5131f599c28"
     }
   ],
   "publications": [
@@ -345,7 +345,7 @@
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
     },
     {
-      "expected_body_sha256": "a978f7673734ac3c5d9cd6d18869326eb6c2e43f79e33b4fd9b211f76e4baf8a",
+      "expected_body_sha256": "725088b3b8cb30372a6d2dce0081612386f13994e29dfe1155188cc259ecbad3",
       "metadata": {
         "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.\nSomeone needs to describe a problem before choosing a remedy or deciding what to investigate.\nA reader describes a delivery delay, displaced commitment or repeat contact and needs to distinguish possible explanations.\nA reader needs English software search entry points for a work request, build failure or QA handoff.",
         "author": "Anna Lubenchenko",
@@ -398,7 +398,7 @@
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
     },
     {
-      "expected_body_sha256": "920a1fb1c956094a7eba700dccabdf62bd39c6d6d37d487d64735db1c0d1d5c7",
+      "expected_body_sha256": "c32f593a1e6b962ffa4f4b6a69f446c2047cd108aa79b0b422270907f27ebf27",
       "metadata": {
         "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
         "author": "Anna Lubenchenko",
@@ -445,6 +445,11 @@
             "note": "Routes software delivery and IT service decisions to their domain profile before general discovery.",
             "relation_type": "explains",
             "target": "OM.G09"
+          },
+          {
+            "note": "Detailed MCP retrieval, search recovery and FPF routing.",
+            "relation_type": "explains",
+            "target": "OM.G17"
           }
         ],
         "source_refs": [
@@ -456,7 +461,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.20.0",
+        "unit_version": "0.21.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/using-ai-operations-manager.md"
@@ -552,7 +557,7 @@
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "0b65caea16d163ceb03713d8ba6269290af28aca662726f260128602032dbc73",
+      "expected_body_sha256": "f09f6b45ba3b68cda7eb58b6401a95b125f44e1050ef0bbe9f81e5131f599c28",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -589,7 +594,7 @@
       "path": "corpus/bibliography.md"
     },
     {
-      "expected_body_sha256": "c1aaac2cc0624a0e1e8cbe95d31f26303faec77d203ea258853ddc19aedb8974",
+      "expected_body_sha256": "a0f6576cbdd51a9abd3367de8f4259612ebe62cb2100e24309cbbc1ae52934c1",
       "metadata": {
         "applicability": "A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.\nAn IT architect is assessing compatibility during a transition, a Release Manager is deciding whether to expand exposure, or a CTO is deciding when to invest.\nThe case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.",
         "author": "Anna Lubenchenko",
@@ -1193,6 +1198,50 @@
         "validation_refs": []
       },
       "path": "corpus/en/overview/case-transaction-operations.md"
+    },
+    {
+      "expected_body_sha256": "1bfbdad3e2cbabebb9843dd11a2a1b6afb981c1ff53aaf6a3f6f437801346e8e",
+      "metadata": {
+        "applicability": "An assistant or client needs detailed rules for MCP startup continuations, catalogue navigation, section ranges or bounded read_materials bundles.\nA literal search returns zero hits, triggers a profile filter notice or reaches execution limits and needs bounded recovery.\nProblem framing, unit counting, cross-system mapping, capacity-cost decisions or practice redesign requires consulting FPF Tools.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "published",
+        "id": "OM.G17",
+        "intended_use": "Supply connected MCP startup, catalogue and section navigation, bounded batch reading, search recovery and FPF Tools routing instructions when an assistant needs retrieval mechanics or external FPF consultation.",
+        "kind": "guide",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Supplies detailed MCP startup, navigation, bounded batch reading, search recovery and FPF Tools routing referenced from the usage guide.",
+            "relation_type": "explains",
+            "target": "OM.G05"
+          },
+          {
+            "note": "Explains how to use G04 diagnostic routes, situation entries, working-question routes and empty-search recovery on the connected server.",
+            "relation_type": "explains",
+            "target": "OM.G04"
+          },
+          {
+            "note": "Explains how to resolve source:<ID> references and pinned FPF route editions in OM.G08.",
+            "relation_type": "explains",
+            "target": "OM.G08"
+          }
+        ],
+        "source_refs": [
+          "source:FPF-OPERATING-DIAGNOSIS-9d38fbf",
+          "https://github.com/ansea09/ai-operations-manager/blob/2bbbd804a4d722656b0a5149eb6681248c3e9989/skills/operations-manager/SKILL.md",
+          "source:AOM-FPF-METHOD-ROUTES-2026-12-01"
+        ],
+        "title": "MCP Retrieval, Recovery and FPF Reference",
+        "topics": [
+          "library-use"
+        ],
+        "unit_version": "0.1.0",
+        "validation_refs": []
+      },
+      "path": "corpus/en/overview/mcp-retrieval-and-fpf-reference.md"
     },
     {
       "expected_body_sha256": "c0a2c51b191f20c5df77ad3be1df01b20e992877dbbc822b4efb832adcdb0bc5",

@@ -18,7 +18,7 @@ To check selection, give fresh clients the same proposed integration twice, vary
 
 ## One publication, several ways to enter
 
-`AOM.Library` remains the publication. Its 53 readable materials comprise 19 patterns, 13 causal models, 16 guides, three cases and two trade-off accounts. Existing unit IDs continue to identify the same contributions.
+`AOM.Library` remains the publication. Its 54 readable materials comprise 19 patterns, 13 causal models, 17 guides, three cases and two trade-off accounts. Existing unit IDs continue to identify the same contributions.
 
 | Entry | Contribution |
 | --- | --- |
@@ -30,7 +30,8 @@ To check selection, give fresh clients the same proposed integration twice, vary
 | [OM.G12: Maintenance & Field Service Operations](../corpus/en/overview/maintenance-field-service-operations.md) | Connects the physical asset's required function to a feasible diagnosis, visit, intervention and verification of restoration. |
 | [OM.G07: Operations Concepts and Distinctions](../corpus/en/concepts/operations-concepts-and-distinctions.md) | Locates definitions and distinctions whose interpretation can change an operating decision. |
 | [OM.G08: Public Sources and Attribution](../corpus/bibliography.md) | Resolves source identifiers to their public bibliographic or attribution entries. |
-| [OM.G05: Using AI Operations Manager](../corpus/en/overview/using-ai-operations-manager.md) | Explains edition selection, discovery, complete reading, search recovery and method use through MCP. |
+| [OM.G05: Using AI Operations Manager](../corpus/en/overview/using-ai-operations-manager.md) | Explains usage scenarios, operating profiles, framing, method conditions and receiving results. |
+| [OM.G17: MCP Retrieval, Recovery and FPF Reference](../corpus/en/overview/mcp-retrieval-and-fpf-reference.md) | Supplies detailed MCP startup, catalogue and section navigation, bounded batch reading, search recovery and FPF Tools routing. |
 
 A topic is independent of a material's kind. The authored topic vocabulary is `work-requests`, `flow-capacity`, `commitments-forecasting`, `handoffs-acceptance`, `practice-capability`, `service-portfolio`, `library-use`, `software-operations`, `manufacturing-operations`, `marketplace-fulfillment` and `maintenance-field-service`. Each domain topic locates its guide. Follow its links to full methods across topics. A unit can contribute to several topics. The catalogue reports the values and counts available in the selected edition, so clients can discover filters without guessing them.
 

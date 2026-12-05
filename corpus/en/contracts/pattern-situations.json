@@ -179,6 +179,12 @@
       "en_terms": "case transaction operations administrative case access request expense reimbursement customer record correction claim authorization execution ticket closure",
       "ru_terms": "обработка административных дел и транзакций обращение заявка на доступ компенсация расходов исправление данных претензия согласование решение исполнение"
     },
+    "OM.G17": {
+      "kind": "guide",
+      "fit_sha256": "6fc4b0b712a7c83854f31fea1186f2e675706f4d207f9e24d61216ec90242ab2",
+      "en_terms": "MCP retrieval search recovery FPF Tools reference startup continuation compact metadata read_materials batch cursor snapshot mismatch query limit",
+      "ru_terms": "справочник MCP поиск восстановление пустого поиска FPF Tools стартовое чтение курсор пакетное чтение компактный режим лимит снапшот"
+    },
     "OM.M01": {
       "kind": "model",
       "fit_sha256": "21a61f834c5e25f378e4a0d9eeccf75a135e8cd64586705c861e8f39920236cd",
