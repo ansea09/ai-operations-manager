@@ -50,17 +50,18 @@ def check(client, server, expected):
     def call(name, arguments):
         value = client.call('mcpServer/tool/call', {'threadId': thread['id'], 'server': server,
                                                   'tool': name, 'arguments': arguments})
-        body = value.get('structuredContent')
+        body = None
+        for item in value.get('content', []):
+            if item.get('type') == 'text':
+                try:
+                    candidate = json.loads(item['text'])
+                except ValueError:
+                    continue
+                if isinstance(candidate, dict) and candidate.get('tool') == name:
+                    body = candidate
+                    break
         if body is None:
-            for item in value.get('content', []):
-                if item.get('type') == 'text':
-                    try:
-                        candidate = json.loads(item['text'])
-                    except ValueError:
-                        continue
-                    if isinstance(candidate, dict) and candidate.get('tool') == name:
-                        body = candidate
-                        break
+            body = value.get('structuredContent')
         if value.get('isError') or not body or body.get('status') != 'ok' or body.get('tool') != name:
             raise ValueError('AOM returned an unsuccessful ' + name)
         return body

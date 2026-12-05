@@ -46,8 +46,8 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     def args(self):
         return dict(publication='AOM.Library', section='OM.G05', expected_snapshot=self.snapshot)
     def data(self, response):
-        self.assertEqual(response.structured_content, json.loads(response.content[0].text))
-        return response.structured_content
+        self.assertIsNone(response.structured_content)
+        return json.loads(response.content[0].text)
     async def test_http_bootstrap_complete_read_without_skills(self):
         async with self.session() as (client,init):
             self.assertIn('OM.G05', init.instructions)

@@ -104,11 +104,11 @@ class ArchitectureTransportTests(unittest.IsolatedAsyncioTestCase):
             "publication": self.pattern["publication"], "snapshot": snapshot or self.snapshot})
 
     def application_result(self, response, expected_status="ok"):
-        result = response.structured_content
+        self.assertIsNone(response.structured_content)
+        result = json.loads(response.content[0].text)
         self.assertIsInstance(result, dict, response)
         self.assertEqual(expected_status, result["status"], result)
         self.assertEqual(expected_status != "ok", response.is_error)
-        self.assertEqual(result, json.loads(response.content[0].text))
         return result
 
     async def test_http_sdk_discovers_eight_read_only_tools_and_reads_canonical_text(self):

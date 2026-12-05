@@ -33,12 +33,10 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-          ref: ${{ (github.event_name == 'schedule' || inputs.periodic) && '402417d63c9230b020bbb45e26d3e8311f7ba6c9' || github.sha }}
+          ref: ${{ github.sha }}
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
-          # Match the frozen client revision for the continuous time series.
-          python-version: ${{ env.PERIODIC == 'true' && '3.13.5' || '' }}
-          python-version-file: ${{ env.PERIODIC != 'true' && '.python-version' || '' }}
+          python-version-file: '.python-version'
           cache: pip
           cache-dependency-path: requirements-serving.lock
       - name: Install the pinned reader environment

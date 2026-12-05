@@ -588,16 +588,17 @@ class PublicEfficientReadingTests(unittest.IsolatedAsyncioTestCase):
                                     self.assertEqual('array', schema['properties']['units']['type'])
                         status = await client.call_tool('get_corpus_status', {})
                         self.assertFalse(status.is_error)
-                        self.assertEqual(status.structured_content, json.loads(status.content[0].text))
+                        self.assertIsNone(status.structured_content)
+                        json.loads(status.content[0].text)
                         retrieval = [item.text for item in status.content[1:]
                                      if item.text != EDITORIAL_GUIDANCE]
                         self.assertLess(sum(map(len, retrieval)), 1200)
                         self.assertEqual(EDITORIAL_GUIDANCE, status.content[-1].text)
                         started = await client.call_tool('get_corpus_status', {'include_guide': True})
                         self.assertFalse(started.is_error)
-                        self.assertEqual(started.structured_content, json.loads(started.content[0].text))
+                        self.assertIsNone(started.structured_content)
                         self.assertLessEqual(len(started.content[0].text.encode('utf-8')), 65536)
-                        startup = started.structured_content['data']['startup']
+                        startup = json.loads(started.content[0].text)['data']['startup']
                         self.assertTrue(startup['complete'])
                         self.assertEqual(2, len(started.content))
                         self.assertEqual(EDITORIAL_GUIDANCE, started.content[1].text)
@@ -605,10 +606,11 @@ class PublicEfficientReadingTests(unittest.IsolatedAsyncioTestCase):
                                      'expected_snapshot': self.snapshot, 'max_bytes': 32768}
                         result = await client.call_tool('read_materials', arguments)
                         self.assertFalse(result.is_error)
-                        self.assertEqual(result.structured_content, json.loads(result.content[0].text))
+                        self.assertIsNone(result.structured_content)
                         self.assertLessEqual(len(result.content[0].text.encode('utf-8')), 32768)
-                        self.assertEqual('compact', result.structured_content['data']['detail_level'])
-                        self.assertEqual('OM.G05', result.structured_content['data']['items'][0]['id'])
+                        result_body = json.loads(result.content[0].text)
+                        self.assertEqual('compact', result_body['data']['detail_level'])
+                        self.assertEqual('OM.G05', result_body['data']['items'][0]['id'])
 
 
 if __name__ == '__main__':

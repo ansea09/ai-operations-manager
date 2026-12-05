@@ -177,15 +177,19 @@ class ContactTests(unittest.IsolatedAsyncioTestCase):
                             self.assertEqual(8, len(tools))
                             self.assertTrue(all(tool.annotations.read_only_hint for tool in tools))
                             status = await client.call_tool('get_corpus_status', {})
-                            self.assertEqual('ok', status.structured_content['status'])
-                            self.assertNotIn('/feedback', json.dumps(status.structured_content))
+                            self.assertIsNone(status.structured_content)
+                            status_body = json.loads(status.content[0].text)
+                            self.assertEqual('ok', status_body['status'])
+                            self.assertNotIn('/feedback', status.content[0].text)
                             self.assertTrue(any(ORIGIN + '/feedback' in item.text and MAILBOX in item.text
                                                 for item in status.content[1:]))
                             guide = await client.call_tool('read_section', {
                                 'publication': 'AOM.Library', 'section': 'OM.G05', 'expected_snapshot': snapshot})
-                            self.assertEqual('ok', guide.structured_content['status'])
-                            self.assertTrue(guide.structured_content['data']['complete'])
-                            self.assertIn('OM.G05:ask-the-author', guide.structured_content['data']['text'])
+                            self.assertIsNone(guide.structured_content)
+                            guide_body = json.loads(guide.content[0].text)
+                            self.assertEqual('ok', guide_body['status'])
+                            self.assertTrue(guide_body['data']['complete'])
+                            self.assertIn('OM.G05:ask-the-author', guide_body['data']['text'])
                     for path in ('/', '/about', '/unit/OM.P14'):
                         params = {'publication': 'AOM.Library', 'snapshot': snapshot} if path.startswith('/unit/') else {}
                         response = await web.get(path, params=params)

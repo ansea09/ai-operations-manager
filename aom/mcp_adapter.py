@@ -112,7 +112,7 @@ def make_mcp(library, *, public=False, contact_guidance=''):
         if name == 'get_corpus_status' and result['status'] == 'ok':
             content.append(types.TextContent(type='text', text=EDITORIAL_GUIDANCE,
                 annotations=types.Annotations(audience=['assistant'])))
-        return types.CallToolResult(content=content, structured_content=result, is_error=result['status'] != 'ok')
+        return types.CallToolResult(content=content, is_error=result['status'] != 'ok')
 
     async def bounded_errors(ctx, call_next):
         # SDK 2 includes the unknown method name in error.data. Keep protocol

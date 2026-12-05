@@ -297,12 +297,15 @@ class RouteHTTPTests(unittest.IsolatedAsyncioTestCase):
                             self.assertIn('route', definition.input_schema['properties'])
                             args = {'publication': 'AOM.Library', 'route': 'OM.G04', 'expected_snapshot': snapshot}
                             directory = await client.call_tool('get_table_of_contents', args)
-                            self.assertEqual(directory.structured_content, json.loads(directory.content[0].text))
-                            self.assertEqual(5, len(directory.structured_content['data']['routes']))
-                            request = directory.structured_content['data']['routes'][0]['detail_request']
+                            self.assertIsNone(directory.structured_content)
+                            directory_body = json.loads(directory.content[0].text)
+                            self.assertEqual(5, len(directory_body['data']['routes']))
+                            request = directory_body['data']['routes'][0]['detail_request']
                             full = await client.call_tool(request['tool'], request['arguments'])
-                            validate({'request': request, 'response': full.structured_content})
-                            self.assertEqual(snapshot, full.structured_content['data']['route']['citation']['snapshot'])
+                            self.assertIsNone(full.structured_content)
+                            full_body = json.loads(full.content[0].text)
+                            validate({'request': request, 'response': full_body})
+                            self.assertEqual(snapshot, full_body['data']['route']['citation']['snapshot'])
 
 
 if __name__ == '__main__':

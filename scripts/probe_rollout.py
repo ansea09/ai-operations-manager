@@ -327,6 +327,16 @@ async def setup_operation(client, context, name, trace):
     return ok
 
 
+def tool_payload(result):
+    for block in getattr(result, 'content', None) or ():
+        if getattr(block, 'type', None) == 'text' and isinstance(getattr(block, 'text', None), str):
+            return json.loads(block.text)
+    structured = getattr(result, 'structured_content', None)
+    if structured is not None:
+        return structured
+    return getattr(result, 'structuredContent', None)
+
+
 async def operation(client, context, tool, args, trace):
     began = time.monotonic()
     mark = trace.mark()
@@ -341,7 +351,7 @@ async def operation(client, context, tool, args, trace):
         fields['retryable'] = transient_failure(exc)
     else:
         try:
-            value = result.structured_content
+            value = tool_payload(result)
             if value['tool'] != tool:
                 raise ValueError()
             reported = value['snapshot']
