@@ -253,12 +253,12 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                     references.add(source['reference'])
         self.assertIn("source:AOM-PUBLIC-CORPUS", references)
         self.assertIn("source:FPF-OCE7-9d38fbf", references)
-        self.assertEqual(56, len(references))
+        self.assertEqual(59, len(references))
         # The other source IDs retain direct public URLs in admitted metadata.
         # Their authored IDs also remain individually addressable in the catalogue.
         authored = {ref for raw in self.original.values()
                     for ref in re.findall(r"^  - id: (.+)$", raw.decode('utf-8').split('---', 2)[1], re.M)}
-        self.assertEqual(79, len(authored))
+        self.assertEqual(82, len(authored))
         for reference in authored:
             self.assertEqual('ok', self.read('OM.G08:' + reference)['status'], reference)
 
@@ -335,8 +335,8 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                                  ids(topic=topic, kind='pattern'))
 
     def test_all_published_bodies_read_in_full_without_rewriting_frontmatter_or_status(self):
-        self.assertEqual(55, len(self.selection["units"]))
-        self.assertEqual(55, len(self.manifest["units"]))
+        self.assertEqual(57, len(self.selection["units"]))
+        self.assertEqual(57, len(self.manifest["units"]))
         self.assertEqual("authored_public_library_v1", self.manifest["content_identity"]["scope"])
         for unit in self.selection["units"]:
             meta = unit["metadata"]
@@ -354,6 +354,22 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                 self.assertEqual(("published", "public", []),
                                  (meta["editorial_status"], meta["distribution"], meta["validation_refs"]))
         self.assertNotIn("validation", self.call("get_corpus_status")["data"])
+
+    def test_dora_subprofile_and_case_preserve_homonym_scrum_and_batch_rules(self):
+        g18 = self.read("OM.G18")["data"]["text"]
+        body = g18.split("---\n", 2)[2].lstrip()
+        first_para = body.split("\n\n", 2)[1]
+        self.assertIn("DevOps Research and Assessment", first_para)
+        self.assertIn("2022/2554", first_para)
+        for marker in ("Deployment Frequency (`DF`)", "Change Lead Time (`CLT`)",
+                       "Failed Deployment Recovery Time (`FDRT`)", "Change Fail Rate (`CFR`)",
+                       "Deployment Rework Rate (`DRR`)", "Flaky test rate",
+                       "Only when a team explicitly works under Scrum",
+                       "never assert that `PBI` is the unit of flow"):
+            self.assertIn(marker, g18)
+        c04 = self.read("OM.C04")["data"]["text"]
+        self.assertIn("55/2 115/2 85 110 3/5 2/5 45", c04)
+        self.assertIn("Handheld Scanner v2", c04)
 
     def test_published_materials_omit_editorial_review_labels(self):
         # Include source notes in frontmatter as well as the reader's prose.

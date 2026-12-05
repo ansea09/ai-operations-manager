@@ -2,14 +2,14 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.17.1
+version: 0.17.2
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
-updated: 2026-12-05
+updated: 2026-12-06
 topics:
   - library-use
 intended_use: Resolve an AOM source identifier to its author, edition, contribution and public source locator while preserving attribution and the source's scope.
@@ -98,7 +98,7 @@ Daniel Vacanti, Prateek Singh and Colleen Johnson, *The Kanban Pocket Guide: Wha
 
 **Edition and sections:** 19 August 2022; chapters 1–4, 6 and 8; Appendix A
 
-**Contribution used in AOM:** P15 uses a sufficient Definition of Workflow, including boundaries, transition rules and relevant policies. P04/P14 use bounded feedback opportunities; P18 uses aging work. P02/M05 use explicit measurement boundaries. No universal WIP limit, state count, cadence or service expectation is inferred.
+**Contribution used in AOM:** P15 uses a sufficient Definition of Workflow, including boundaries, transition rules and relevant policies. P04/P14 use bounded feedback opportunities; P18 uses aging work. P02/M05 use explicit measurement boundaries. G18 retains the general rule that outside Scrum, the flow unit is the discrete work item defined in the workflow's Definition of Workflow rather than a Scrum Product Backlog Item. No universal WIP limit, state count, cadence or service expectation is inferred.
 
 <a id="OM.G08:Vacanti-Seele-FlowMetrics-2022"></a>
 ### Flow Metrics for Scrum Teams
@@ -107,7 +107,7 @@ Daniel Vacanti and Will Seele, *Flow Metrics for Scrum Teams*.
 
 **Edition and sections:** Leanpub edition, 10 August 2022; chapters 1–2, 4–10, especially chapter 5, *Sprint Planning, Part I*, and chapter 7, *The Daily Scrum*
 
-**Contribution used in AOM:** P02/M05/G03 use measurement definitions, aging and retrospective chart interpretation. P04/P14 use slicing for earlier usable feedback while preserving mandatory outcomes and review cost. P06 qualifies forecast predicates and age checkpoints; P15 uses workflow records. EPUB sections are identified by chapter, without invented printed-page numbers.
+**Contribution used in AOM:** P02/M05/G03 use measurement definitions, aging and retrospective chart interpretation. P04/P14 use slicing for earlier usable feedback while preserving mandatory outcomes and review cost. P06 qualifies forecast predicates and age checkpoints; P15 uses workflow records. G18 applies Product Backlog Items as the team flow unit, a Definition of Workflow wider than team DoD, and Monte Carlo sprint forecasts exclusively when a team explicitly operates under Scrum. EPUB sections are identified by chapter, without invented printed-page numbers.
 
 
 The source contributions above retain several important limits. Reducing internal WIP can move waiting upstream without increasing accepted output or reducing a recipient's original wait. Work-item counts do not establish resource demand. More simulation draws do not repair unsuitable observations or a bad forecasting model. Buffer colors, fixed percentages, minimum sample counts, equal-size items and one-item-per-developer rules are not universal AOM requirements.
@@ -338,6 +338,7 @@ The [AOM MCP and FPF reference guide](en/overview/mcp-retrieval-and-fpf-referenc
 | What correspondence can two sources support for this use? | [Pinned SIE.4 passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Engineering%20DPF%20Suite/SEMANTIC-INTEGRATION-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L848-L995) | [SIE.4 in FPF Tools](https://fpf.tools/SIE.4) |
 | How does the use of capacity relate to its cost? | [Pinned MA.2 passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/MANAGEMENT-ACCOUNTING-PRINCIPLES-FRAMEWORK.md?plain=1#L483-L598) | [MA.2 in FPF Tools](https://fpf.tools/MA.2) |
 | What grounds a decision to retain or change a way of operating? | [Pinned OPS.16 passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5277-L5566) | [OPS.16 in FPF Tools](https://fpf.tools/OPS.16) |
+| How should a multi-system production or release line separate product runtime, creator pipeline, acting performers and artifact promotion? | Consulted at snapshot `20261205T220251Z-4ee795ab02ac87f5`, commit `36dfaa5ca9a938db2e62bcd6253bc5d1f2426264` ([SYSE.1](https://github.com/ailev/FPF/blob/36dfaa5ca9a938db2e62bcd6253bc5d1f2426264/DPFs/Engineering%20DPF%20Suite/SYSTEMS-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L863-L1169), [A.7](https://github.com/ailev/FPF/blob/36dfaa5ca9a938db2e62bcd6253bc5d1f2426264/FPF-Spec.md?plain=1#L26517-L26883), [SYSE.32](https://github.com/ailev/FPF/blob/36dfaa5ca9a938db2e62bcd6253bc5d1f2426264/DPFs/Engineering%20DPF%20Suite/SYSTEMS-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L13823-L13976), [SYSE.41](https://github.com/ailev/FPF/blob/36dfaa5ca9a938db2e62bcd6253bc5d1f2426264/DPFs/Engineering%20DPF%20Suite/SYSTEMS-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L15342-L15508)) and [C.18](#OM.G08:FPF-C18-5ce4207). | [SYSE.1](https://fpf.tools/SYSE.1) · [A.7](https://fpf.tools/A.7) · [SYSE.32](https://fpf.tools/SYSE.32) · [SYSE.41](https://fpf.tools/SYSE.41) · [C.18](https://fpf.tools/C.18) |
 
 To audit an existing AOM claim, follow the specific unit's source reference. For example, G02/G07 identify the [edition used for work units](#OM.G08:FPF-OPS-WORK-UNITS-9d38fbf), while P10 identifies an [earlier edition for practice-change trials](#OM.G08:FPF-OPS16-423f9d3). To apply a companion method today, use the current-method link and record the edition returned for that reading. A newer edition can be compared with the earlier one when the conclusion depends on a change.
 
@@ -408,7 +409,7 @@ In G02, G07 and G09, Anna Lubenchenko develops decision rules for grouping, coor
 <a id="OM.G08:teaching-cases"></a>
 ## Teaching cases
 
-C01, C02 and C03 are constructed teaching cases. Their quantities, actors, calendars, receiving rules and changed conditions are supplied assumptions.
+C01, C02, C03 and C04 are constructed teaching cases. Their quantities, actors, calendars, receiving rules and changed conditions are supplied assumptions.
 
 <a id="OM.G08:software-decision-subprofiles"></a>
 ## Sources for project delivery, product decisions and enablement
@@ -758,3 +759,24 @@ Anatoly Levenchuk, FPF Library, CC BY 4.0, source commit `5ce420715e5c6924280ce3
 ### C.18 — policy-pin regime boundaries
 
 Anatoly Levenchuk, FPF Library, CC BY 4.0, source commit `5ce420715e5c6924280ce3c53374995af9261af1`. [C.18, retained passage](https://github.com/ailev/FPF/blob/5ce420715e5c6924280ce3c53374995af9261af1/FPF-Spec.md?plain=1#L63845-L64192). Supplies pinning regime boundaries so period comparisons do not splice incompatible rules or granularity in P20 and P18.
+
+<a id="OM.G08:DORA-GUIDES-2024-2025"></a>
+### DORA software delivery metrics and capabilities (2024–2025)
+
+DORA (*DevOps Research and Assessment*), public guides consulted December 2026: [DORA software delivery metrics](https://dora.dev/guides/dora-metrics/), [Continuous integration](https://dora.dev/capabilities/continuous-integration/), [Test automation](https://dora.dev/capabilities/test-automation/) and [Deployment automation](https://dora.dev/capabilities/deployment-automation/).
+
+**Contribution used in AOM:** G18 and constructed case C04 use the 2024–2025 five-metric structure grouping Throughput (`Deployment Frequency`, `Change Lead Time` / *Lead Time for Changes*, and `Failed Deployment Recovery Time`, moved out of stability into throughput) and Instability (`Change Fail Rate` plus the fifth metric `Deployment Rework Rate`), alongside Trunk-Based Development and CI/CD capability signals. Survey performance clusters (`Elite`, `High`, `Medium`, `Low`) are retained strictly as descriptive slices of cross-industry survey cohorts, never as universal maturity targets or individual engineer KPIs. Platform defaults, attribution windows, zero-deployment days and recipient availability require local qualification; all AOM pipeline examples and numbers are independently constructed.
+
+<a id="OM.G08:EU-DORA-2022-2554"></a>
+### Regulation (EU) 2022/2554 — Digital Operational Resilience Act
+
+European Union, [*Regulation (EU) 2022/2554 of the European Parliament and of the Council of 14 December 2022 on digital operational resilience for the financial sector*](https://eur-lex.europa.eu/eli/reg/2022/2554/oj).
+
+**Contribution used in AOM:** G07 and G18 cite this regulation solely to disambiguate the homonym `DORA` in IT and financial services: regulated ICT change-evidence chains and controlled emergency-change procedures (where an urgent bypass defers evidence completion within a bounded closing window rather than skipping accountability) are routed to P08 and `G09:release-decision`, separately from software delivery performance telemetry. AOM provides no legal or regulatory compliance opinion.
+
+<a id="OM.G08:FPF-SOFTWARE-DELIVERY-TELEMETRY-36dfaa5"></a>
+### Systems engineering and multi-system release telemetry
+
+Anatoly Levenchuk, *FPF Library*, CC BY 4.0, read in full through MCP FPF Tools at snapshot `20261205T220251Z-4ee795ab02ac87f5`, source commit `36dfaa5ca9a938db2e62bcd6253bc5d1f2426264` ([source licensing notice](https://github.com/ailev/FPF/blob/36dfaa5ca9a938db2e62bcd6253bc5d1f2426264/LICENSING.md)).
+
+G17, G18 and C04 adapt five distinctions into software telemetry guidance and constructed pipeline examples: [SYSE.1](https://github.com/ailev/FPF/blob/36dfaa5ca9a938db2e62bcd6253bc5d1f2426264/DPFs/Engineering%20DPF%20Suite/SYSTEMS-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L863-L1169) ([current](https://fpf.tools/SYSE.1)) separates the product system-of-interest (`SoI`), the creator/release system and a continuous runtime policy gate; [SYSE.31](https://github.com/ailev/FPF/blob/36dfaa5ca9a938db2e62bcd6253bc5d1f2426264/DPFs/Engineering%20DPF%20Suite/SYSTEMS-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L13653-L13822) ([current](https://fpf.tools/SYSE.31)) connects continuous-integration feedback to current mainline combinations and distinguishes product defects from fixture or environment interference; [SYSE.32](https://github.com/ailev/FPF/blob/36dfaa5ca9a938db2e62bcd6253bc5d1f2426264/DPFs/Engineering%20DPF%20Suite/SYSTEMS-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L13823-L13976) ([current](https://fpf.tools/SYSE.32)) separates promoting a verified immutable artifact from rebuilding source per environment; [SYSE.41](https://github.com/ailev/FPF/blob/36dfaa5ca9a938db2e62bcd6253bc5d1f2426264/DPFs/Engineering%20DPF%20Suite/SYSTEMS-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L15342-L15508) ([current](https://fpf.tools/SYSE.41)) distinguishes controller job status from observed target runtime state and bounded deployment testing; and [A.7](https://github.com/ailev/FPF/blob/36dfaa5ca9a938db2e62bcd6253bc5d1f2426264/FPF-Spec.md?plain=1#L26517-L26883) ([current](https://fpf.tools/A.7)) separates the physical acting system and dated work occurrence from scripts and method descriptions.

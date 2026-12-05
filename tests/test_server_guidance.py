@@ -70,7 +70,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('0.28.0', init.server_info.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
-            self.assertEqual({'available_units': 55, 'required_units': 55}, status['completeness'])
+            self.assertEqual({'available_units': 57, 'required_units': 57}, status['completeness'])
             self.assertNotIn('validation', status)
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
             self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
@@ -80,7 +80,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
             contents = self.data(await client.call_tool('get_table_of_contents', {
                 'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}))['data']['sections']
-            self.assertEqual(55, len(contents))
+            self.assertEqual(57, len(contents))
             for unit in contents:
                 result = self.data(await client.call_tool('read_section', {
                     'publication': 'AOM.Library', 'section': unit['id'],
@@ -312,7 +312,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertLess(len(overview['data']['text']), 3000)
             self.assertEqual({
                 'OM.G13:commitment', 'OM.G14:product-investment', 'OM.G14:product-operations',
-                'OM.G13:requirement-change', 'OM.G09:choose-what-to-track', 'OM.G09:sprint-scope',
+                'OM.G13:requirement-change', 'OM.G18', 'OM.G09:choose-what-to-track', 'OM.G09:sprint-scope',
                 'OM.G09:release-quality', 'OM.G14:assistant-action',
                 'OM.G13:replan-delivery', 'OM.G13:programme-milestone',
                 'OM.G09:architecture-transition', 'OM.G09:release-decision',

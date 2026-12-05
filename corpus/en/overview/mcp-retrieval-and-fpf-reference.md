@@ -2,9 +2,9 @@
 id: OM.G17
 kind: guide
 title: MCP Retrieval, Recovery and FPF Reference
-version: 0.1.1
+version: 0.1.2
 language: en
-updated: 2026-12-05
+updated: 2026-12-06
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -23,7 +23,9 @@ source_refs:
     description: Authored instructions migrated from the optional Operations Manager client skill; method-use rules and boundaries are preserved.
     url: https://github.com/ansea09/ai-operations-manager/blob/2bbbd804a4d722656b0a5149eb6681248c3e9989/skills/operations-manager/SKILL.md
   - id: AOM-FPF-METHOD-ROUTES-2026-12-01
-    description: Authored routes to four optional FPF methods, their checked editions and current reading addresses for a specific receiving decision.
+    description: Authored routes to optional FPF methods, their checked editions and current reading addresses for a specific receiving decision.
+  - id: FPF-SOFTWARE-DELIVERY-TELEMETRY-36dfaa5
+    description: Systems-engineering and clarity-lattice escalation routes for multi-system production and release lines (SYSE.1, A.7, SYSE.32, SYSE.41).
 relations:
   - type: explains
     target: OM.G05
@@ -122,6 +124,7 @@ FPF Tools is an optional second MCP connection in the user's assistant. Start wi
 | Define a reusable mapping across independently governed systems. | Use [SIE.4](https://fpf.tools/SIE.4) to establish whether one team's completion event can stand for another team's acceptance event **for the specified report**. Give the analyst the event on each side, the intended use and direction, the evidence or conditions under which the mapping holds, and how to handle exceptions or an unresolved match. |
 | Carry an operating finding into a decision owned by another discipline. | When finance needs to know whether released testing hours reduce expense, use [MA.2](https://fpf.tools/MA.2) to distinguish capacity made available, its next feasible use and a change in paid provision. Give the financial decision owner the comparison and the payment terms or purchasing decision still needed to support a savings claim. Use AOM alone for an ordinary scheduling question settled by the available windows. |
 | Design and evaluate a change to a recurring way of working. | For a team deciding whether a revised handoff rule should become standard across shifts, use [OPS.16](https://fpf.tools/OPS.16) to compare the existing and proposed rules, the conditions and extent of a trial, the observations that would distinguish improvement from shifted burden, and who can retain, revise or stop the change. One handoff can be recovered with P12. P10 supplies an AOM method for a bounded practice trial. |
+| Engineer a multi-system production or release line beyond single-flow diagnosis. | When a software or service question crosses several coupled systems—such as a running product, its release pipeline and an external publication monitor—use [SYSE.1](https://fpf.tools/SYSE.1) to keep the product system-of-interest (SoI), the creator/release system and any continuous fail-closed runtime policy gate distinct; [A.7](https://fpf.tools/A.7) to separate the physical acting system and dated work occurrence from a script or method description; [SYSE.32](https://fpf.tools/SYSE.32) (with [SYSE.41](https://fpf.tools/SYSE.41)) to distinguish promoting a verified immutable artifact from rebuilding source on another target runtime; and [C.18](https://fpf.tools/C.18) to separate exploratory trial branches (`Explore`) from delivery `WIP` (`Exploit`) while preserving per-niche client usability without averaging into one score. |
 
 **If the FPF tools are available in this session**, use the applicable source directly for the requested work. Get the FPF library's own snapshot and read the selected full method with its `read_pattern` tool before applying it. Pin connected FPF reads to that snapshot and keep the AOM snapshot for AOM calls. For a historical claim, match the returned source revision to the one recorded in G08. If they differ, follow the pinned edition for the historical comparison. Cite the edition or passage you actually read and explain the difference it made to the user's result. Send only a public method ID or general search terms to the external service. Keep ticket keys, messages, names and business records in the client.
 

@@ -140,8 +140,9 @@ class SearchGuidanceHelperTests(unittest.TestCase):
         self.assertIn("status", entries["completion-evidence"]["boundary"])
         self.assertIn("completed child tasks alone do not establish", entries["completion-evidence"]["boundary"])
         self.assertIn("not an acceptance event", entries["completion-evidence"]["boundary"])
-        self.assertLessEqual(len(entries), 13)
+        self.assertLessEqual(len(entries), 14)
         self.assertIn("operating-arrangement", entries)
+        self.assertIn("dora-and-service-telemetry", entries)
         self.assertIn("batch-and-flow-metrics", entries)
         self.assertTrue(all(len(entry["queries"]) <= 2 for entry in entries.values()))
 

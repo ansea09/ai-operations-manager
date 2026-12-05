@@ -978,6 +978,66 @@
         "OM.T02": "30fd7c64b281746f2109a12e1a8d0fe086b87ca9133e103a9bd9ebeadeeca7aa"
       }
     },
+    "f075bcca02252b13ed0988bf0ad34d7aedf0cf3149375eebe0c5191f7d4d8848": {
+      "commit": "056b469cc76af137f70245486ae42830198e1a6d",
+      "units": {
+        "OM.C01": "71003b532878cc4fb8cf9be74d2f492d29498b70e9be1ce11114190d7e44b20c",
+        "OM.C02": "cfe75964b2eadc794242f9f9357e4f54e97115eb6985621834617add7587f77d",
+        "OM.C03": "1bc72cf118d36cad65cbe192c81d778d3cc20f3396b265b42a3ae3d27bd730bd",
+        "OM.G01": "5b3243943e1484c6707ff63cec3655cde407e55455cdc710e6a1f8afbc859b34",
+        "OM.G02": "b729961495a9f9bedbcda57fe94edb83bb91bc91d586e65bb21008617952b1d3",
+        "OM.G03": "4aba2b39af3dec4b932b876561acff7a0e66fc5f9fc0e7cc7155ec1772428969",
+        "OM.G04": "01d4889a64a7c70776f3872fd4cd71b9f87bd6d00c0eceb747d3dbd2c9f89cd1",
+        "OM.G05": "523cddec13a34946da36cd764c381f9258da2a5dca6ff375ebfe6ba84c4d0346",
+        "OM.G06": "64ab2cd4df9c1875f3455a6937598dc8b174a8906cfd083375e956783ae40f5b",
+        "OM.G07": "7337b007b0d6f673e37f8dd2a60c0691ae7f291eacc8f96d411a24ecff84a0ae",
+        "OM.G08": "394ed55477a559f489f7ba31b749a4712f22e907cf906d4a384d6733b8280ed8",
+        "OM.G09": "3e030d2563cd08a3f999e4a633c30f712b054412ec1d5ba7046bcda812f08d60",
+        "OM.G10": "7c439c2fc33f76d8aa6d569aa13a0254180c579dbcc5c4124d50d106c7ebb83b",
+        "OM.G11": "af6d8ffbd5dce791c3ade3e7f3714fa59edb2f0f1f078053249a5fbc9ed421df",
+        "OM.G12": "ecb18c9795c44579b9684d28115b4153b32af981ddfa3dd74f28281fcc39ac90",
+        "OM.G13": "924f7b858549a94180af3967970d5eb027c4dcdfee01b54fab965de414d1e8f6",
+        "OM.G14": "68f52d7944d886064677061360941b25631eb7234ff26e549c5be7fdcca688e4",
+        "OM.G15": "cb7245607f4767839f451ec2915bcef38ab1df765bff737d749f3ed2df28f972",
+        "OM.G16": "ed6782a79fbc29a3ce659198802d21b9ee35c920c7c33b19f62b2f416682ea8d",
+        "OM.G17": "30f754d8a9a3bb9992c1286cbbede48742513cc65ef0a8b88a2a8fb13e00df7e",
+        "OM.M01": "65c10bf19d4d664478c7de1117b02f6b979323f3142266261e3da57ebf477127",
+        "OM.M02": "3429ea0487614813524edd5d6effd250f64319f4a3538f33bc4bc13d62d0de7e",
+        "OM.M03": "c4ac2176a8f9b2a1ec4853f7e87f6a98ef724bdef984faed00f5ed3b4b3f47ba",
+        "OM.M04": "26f765f9ed057dd5c768d6e095c47bb5b575e87869b70a8b108c94aee9995e3a",
+        "OM.M05": "a44ad67caa7f01eba002d5b80f5bb72b76b551eaef54ce1425ae6f71f6c8d1bf",
+        "OM.M06": "d36c39ef63cb7294f001385b90e61be3263aa2ed1c808c6ddb7974876a3086f3",
+        "OM.M07": "3625e62fa612478d851a4fa3fbe24ad2335b15ed15d5edbdaba02f5d375fa2f6",
+        "OM.M08": "53e61f6180326d6b9d0b2da9209982348d68c8389b7244b8a5ea00b645a223cd",
+        "OM.M09": "ad769713d661078624375b48791262286e96fc05b54668978a6418eedfe82065",
+        "OM.M10": "96e405782e4ba184122fece3a22987b019c2c028c593df9ec64dc6654431382f",
+        "OM.M11": "d214ee806638dc43f6e431802b1f1afade384398ae055b5d98540db682aa04d2",
+        "OM.M12": "656d3802df2c478316e65f7263166b7d961aeee27ec6afafb31734f85c40a6df",
+        "OM.M13": "1eb694ad4a19c25294c847c73b1c292c225e6ba50e202e32925021a3950c8df3",
+        "OM.P01": "91208f450aa99b172931cd294202f50e988bd2365f11a6aca39a1dd3b86eb33b",
+        "OM.P02": "9e174b97d50815e210e90b8ad9d71e28dff7f36d7b277ef905f2100acbc809f5",
+        "OM.P03": "2a79090b7f93dbf691e813355959bc4e64d6efadbef604a31d9673b1eb89697c",
+        "OM.P04": "142330795ca536a44e5ed276a300a7ec6947b502cd2b438ec88a018a6562d50f",
+        "OM.P05": "ffc69da4f2189fd095ab3f0818870101625ae232c1d29a194eccdf2297ca56de",
+        "OM.P06": "bbb0602bb40a8197d14daff5387ab2c37548b269d68821c2a57b4674555ab835",
+        "OM.P07": "813dfacf6e1c2656375872b822a103087b295eb603bfbb6161849c75e7eb6321",
+        "OM.P08": "5574d1920d6ec9d10a246f98457051083b895800683cad6247aca098735a2e6e",
+        "OM.P09": "a9d43d08ee95ca61699d643891716f660c99b769347fa1e36b14a0f22a14efe3",
+        "OM.P10": "6436343c257e6853e265a5b652ee2d14c64d350b151f2e2b4c7ad004cc114474",
+        "OM.P11": "817be5348a79a59df5c109c4ae9856c7cd61bccb1e6f7092282536b91926487e",
+        "OM.P12": "b333336eeb87e8383e5156d8a984a597423ee54f0ce9c2345e59b69d0942db36",
+        "OM.P13": "636c21c18a45c0a258df7e21b9ad427df26fdb9a083589fc1da99ac2387c80cd",
+        "OM.P14": "e07298a8799cdb2e2e3d252c91193ea05569380632ab4f3cbfeab0200658dde0",
+        "OM.P15": "4e47c7bee77983b07cd66325368eb4094ee36132d5e62f1b003a89017e0e5ec4",
+        "OM.P16": "6f734083c8bebbf55a0a4bee877dd5bd34fdd75d5ef5ad002d5f9fa944d53d6a",
+        "OM.P17": "0aeea6a226e8339fb844bea2f23ea25efb009d3950068eba6db13dbcdc47b566",
+        "OM.P18": "1a7225ef32e7227dcef81ad9ffdeeda34c0eae25057be555ba9ffb5572ed8d49",
+        "OM.P19": "facb5c117e911e8ffb8d74fdd9036a538efae8b924c19cc4895419fd88486fd7",
+        "OM.P20": "56265a00256c916d6da90fa4e87c1bff629116ed588d13c844dd48dd5193afed",
+        "OM.T01": "64e045e7a989b191fc1280aade2710826314fc7a32959e5d6d995566d84091c8",
+        "OM.T02": "30fd7c64b281746f2109a12e1a8d0fe086b87ca9133e103a9bd9ebeadeeca7aa"
+      }
+    },
     "f09c6c9c24b277f2c27e07d2d6063aece5fd9e700f789a80a2ed5411e6168438": {
       "commit": "f4f89451b7fb15f0b433dc2eef16095a9f9546e5",
       "units": {
@@ -1040,6 +1100,142 @@
   },
   "format": "aom-public-citation-archive-v1",
   "sources": {
+    "01d4889a64a7c70776f3872fd4cd71b9f87bd6d00c0eceb747d3dbd2c9f89cd1": {
+      "kind": "guide",
+      "path": "corpus/en/overview/compose-patterns-through-receiving-results.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.G04:approval-wait": [
+          217,
+          232
+        ],
+        "OM.G04:attribution": [
+          437,
+          440
+        ],
+        "OM.G04:constructed-branching-example": [
+          409,
+          424
+        ],
+        "OM.G04:contacts-after-closure": [
+          180,
+          192
+        ],
+        "OM.G04:contrast-assess-waiting": [
+          349,
+          355
+        ],
+        "OM.G04:contrast-check-completion": [
+          340,
+          348
+        ],
+        "OM.G04:contrast-ground-request": [
+          319,
+          325
+        ],
+        "OM.G04:contrast-prepare-next-step": [
+          326,
+          332
+        ],
+        "OM.G04:contrast-reconcile-handoff": [
+          333,
+          339
+        ],
+        "OM.G04:delivery-promise": [
+          193,
+          200
+        ],
+        "OM.G04:diagnostic-assess-waiting": [
+          302,
+          318
+        ],
+        "OM.G04:diagnostic-check-completion": [
+          287,
+          301
+        ],
+        "OM.G04:diagnostic-ground-request": [
+          242,
+          256
+        ],
+        "OM.G04:diagnostic-prepare-next-step": [
+          257,
+          271
+        ],
+        "OM.G04:diagnostic-reconcile-handoff": [
+          272,
+          286
+        ],
+        "OM.G04:diagnostic-routes": [
+          233,
+          241
+        ],
+        "OM.G04:frame-the-problem": [
+          62,
+          89
+        ],
+        "OM.G04:give-each-operational-connection-a-receiving-meaning": [
+          379,
+          387
+        ],
+        "OM.G04:grounds": [
+          432,
+          436
+        ],
+        "OM.G04:operating-questions": [
+          114,
+          232
+        ],
+        "OM.G04:problem-expedite-displacement": [
+          161,
+          172
+        ],
+        "OM.G04:problem-late-orders": [
+          149,
+          160
+        ],
+        "OM.G04:problem-repeat-contact": [
+          173,
+          192
+        ],
+        "OM.G04:read-the-relation-in-its-declared-direction": [
+          388,
+          408
+        ],
+        "OM.G04:release-waits": [
+          374,
+          378
+        ],
+        "OM.G04:request-purpose": [
+          209,
+          216
+        ],
+        "OM.G04:review-a-composed-method-from-the-recipient-s-position": [
+          425,
+          431
+        ],
+        "OM.G04:software-search-entry-points": [
+          356,
+          378
+        ],
+        "OM.G04:start-observation": [
+          57,
+          96
+        ],
+        "OM.G04:start-proposed-change": [
+          97,
+          113
+        ],
+        "OM.G04:unaccounted-work": [
+          201,
+          208
+        ],
+        "OM.G04:unexplained-outcome": [
+          90,
+          96
+        ]
+      },
+      "sha256": "f1cfa1f80d2756d991f80805429a6a5506d5d909d61902ac539c981c2050a6e1"
+    },
     "043f2da539472ee37988c6f1315cc9c426ed049250eb49517632529720698e2c": {
       "kind": "pattern",
       "path": "corpus/en/patterns/OM.P14-select-a-method-and-prepare-the-next-step.md",
@@ -1551,6 +1747,62 @@
         ]
       },
       "sha256": "bd8a4b0dc6c0b17a468c981362332c57ebb289eb311b676e31ea37c813a3cc5e"
+    },
+    "1a7225ef32e7227dcef81ad9ffdeeda34c0eae25057be555ba9ffb5572ed8d49": {
+      "kind": "pattern",
+      "path": "corpus/en/patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.P18:alternatives-stopping-and-recheck": [
+          151,
+          159
+        ],
+        "OM.P18:attribution": [
+          205,
+          208
+        ],
+        "OM.P18:constructed-example-service-loss-and-restart": [
+          138,
+          150
+        ],
+        "OM.P18:distinguish-reserve-signals-and-information-failures": [
+          177,
+          185
+        ],
+        "OM.P18:grounds": [
+          198,
+          204
+        ],
+        "OM.P18:inputs": [
+          97,
+          103
+        ],
+        "OM.P18:match-the-evidence-to-the-response": [
+          116,
+          128
+        ],
+        "OM.P18:procedure": [
+          104,
+          115
+        ],
+        "OM.P18:result": [
+          129,
+          137
+        ],
+        "OM.P18:use": [
+          90,
+          96
+        ],
+        "OM.P18:variant-review-aging-work-and-choose-the-next-intervention": [
+          160,
+          176
+        ],
+        "OM.P18:variant-review-period-performance-and-regime-changes": [
+          186,
+          197
+        ]
+      },
+      "sha256": "7c0e3d75721f6be90afec36be46fcfdee3c1acc85271ab008d9e17a767a3be87"
     },
     "1bc72cf118d36cad65cbe192c81d778d3cc20f3396b265b42a3ae3d27bd730bd": {
       "kind": "case",
@@ -2199,6 +2451,390 @@
         ]
       },
       "sha256": "0c7a2a0a894051e1a3a1e00343c70ad786d9fda1e5e1242ac610fe3b995c6ed8"
+    },
+    "394ed55477a559f489f7ba31b749a4712f22e907cf906d4a384d6733b8280ed8": {
+      "kind": "guide",
+      "path": "corpus/bibliography.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.G08:AOM-CLIENT-SKILL-0.1.0": [
+          455,
+          461
+        ],
+        "OM.G08:AOM-CONTENT-ARCHITECTURE-2026-11-30": [
+          462,
+          466
+        ],
+        "OM.G08:AOM-DECISION-DPF-0.6-SERVICE": [
+          597,
+          605
+        ],
+        "OM.G08:AOM-FINANCE-DPF-0.3-SERVICE": [
+          615,
+          623
+        ],
+        "OM.G08:AOM-FPF-METHOD-ROUTES-2026-12-01": [
+          328,
+          343
+        ],
+        "OM.G08:AOM-MARKETING-DPF-0.3-SERVICE": [
+          606,
+          614
+        ],
+        "OM.G08:AOM-MONETIZATION-DPF-0.6-SERVICE": [
+          624,
+          632
+        ],
+        "OM.G08:AOM-OPERATING-GUIDES": [
+          467,
+          471
+        ],
+        "OM.G08:AOM-PUBLIC-CORPUS": [
+          472,
+          478
+        ],
+        "OM.G08:AOM-SEVEN-BOOKS-2026-11-26": [
+          479,
+          483
+        ],
+        "OM.G08:AOM-WORK-ITEM-BOUNDARIES-2026-12-01": [
+          403,
+          407
+        ],
+        "OM.G08:ATLASSIAN-JIRA-VERSIONS-2026-11-30": [
+          396,
+          402
+        ],
+        "OM.G08:BOGSNES-2016-CH4": [
+          307,
+          316
+        ],
+        "OM.G08:CIO-TAMEFLOW-2014": [
+          65,
+          75
+        ],
+        "OM.G08:DECISION-QUALITY-FRAME": [
+          356,
+          360
+        ],
+        "OM.G08:FPF-A3.2.DE-423f9d3": [
+          484,
+          490
+        ],
+        "OM.G08:FPF-C16-5ce4207": [
+          752,
+          756
+        ],
+        "OM.G08:FPF-C18-5ce4207": [
+          757,
+          760
+        ],
+        "OM.G08:FPF-C28-423f9d3": [
+          491,
+          497
+        ],
+        "OM.G08:FPF-CASE-COMMITMENTS-9d38fbf": [
+          697,
+          703
+        ],
+        "OM.G08:FPF-E13-5ce4207": [
+          747,
+          751
+        ],
+        "OM.G08:FPF-ECO-SERVICE-9d38fbf": [
+          679,
+          689
+        ],
+        "OM.G08:FPF-FIN2-9d38fbf": [
+          668,
+          678
+        ],
+        "OM.G08:FPF-MA8-9d38fbf": [
+          436,
+          440
+        ],
+        "OM.G08:FPF-MNT-9d38fbf": [
+          366,
+          374
+        ],
+        "OM.G08:FPF-OCE7-9d38fbf": [
+          344,
+          348
+        ],
+        "OM.G08:FPF-OPERATING-DIAGNOSIS-9d38fbf": [
+          349,
+          355
+        ],
+        "OM.G08:FPF-OPS-15-1-6888fbea": [
+          498,
+          504
+        ],
+        "OM.G08:FPF-OPS-MAINTENANCE-9d38fbf": [
+          375,
+          381
+        ],
+        "OM.G08:FPF-OPS-MARKETPLACE-9d38fbf": [
+          690,
+          696
+        ],
+        "OM.G08:FPF-OPS-SCHEDULED-SERVICE-9d38fbf": [
+          589,
+          596
+        ],
+        "OM.G08:FPF-OPS-WORK-UNITS-9d38fbf": [
+          387,
+          395
+        ],
+        "OM.G08:FPF-OPS102-423f9d3": [
+          505,
+          511
+        ],
+        "OM.G08:FPF-OPS11.1-423f9d3": [
+          512,
+          518
+        ],
+        "OM.G08:FPF-OPS13-423f9d3": [
+          519,
+          525
+        ],
+        "OM.G08:FPF-OPS14-423f9d3": [
+          526,
+          532
+        ],
+        "OM.G08:FPF-OPS15-5ce4207": [
+          732,
+          736
+        ],
+        "OM.G08:FPF-OPS15.1-423f9d3": [
+          533,
+          539
+        ],
+        "OM.G08:FPF-OPS16-423f9d3": [
+          540,
+          546
+        ],
+        "OM.G08:FPF-OPS18-423f9d3": [
+          547,
+          553
+        ],
+        "OM.G08:FPF-OPS19-423f9d3": [
+          554,
+          560
+        ],
+        "OM.G08:FPF-OPS20-423f9d3": [
+          561,
+          567
+        ],
+        "OM.G08:FPF-OPS21-5ce4207": [
+          737,
+          741
+        ],
+        "OM.G08:FPF-OPS22-5ce4207": [
+          742,
+          746
+        ],
+        "OM.G08:FPF-OPS7-423f9d3": [
+          568,
+          574
+        ],
+        "OM.G08:FPF-OPS8-9d38fbf": [
+          382,
+          386
+        ],
+        "OM.G08:FPF-OPS9-423f9d3": [
+          575,
+          581
+        ],
+        "OM.G08:FPF-PSDA9-9d38fbf": [
+          431,
+          435
+        ],
+        "OM.G08:FPF-PUR-d325a051": [
+          582,
+          588
+        ],
+        "OM.G08:FPF-SERVICE-CHOICE-9d38fbf": [
+          657,
+          667
+        ],
+        "OM.G08:FPF-SOFTWARE-TRANSITION-9d38fbf": [
+          422,
+          430
+        ],
+        "OM.G08:GROMOV-TOLOLAEVA-OBLIGATIONS-2025": [
+          633,
+          645
+        ],
+        "OM.G08:HERNAN-ROBINS-WHAT-IF": [
+          361,
+          365
+        ],
+        "OM.G08:HOPE-FRASER-2003-CH1": [
+          298,
+          306
+        ],
+        "OM.G08:HOPP-LOVEJOY-HOSPITAL-2013": [
+          211,
+          219
+        ],
+        "OM.G08:HUERTA-DE-SOTO-AUSTRIAN-I-2024": [
+          704,
+          710
+        ],
+        "OM.G08:HUERTA-DE-SOTO-AUSTRIAN-II-2024": [
+          711,
+          717
+        ],
+        "OM.G08:ILYAKHOV-TEKST-PO-POLOCHKAM-2022": [
+          725,
+          731
+        ],
+        "OM.G08:ILYAKHOV-YASNO-PONYATNO-2021": [
+          718,
+          724
+        ],
+        "OM.G08:Marketplace-Operator-Documentation": [
+          244,
+          248
+        ],
+        "OM.G08:NEAVE-2014-CH11": [
+          280,
+          288
+        ],
+        "OM.G08:NEAVE-2014-CH4": [
+          271,
+          279
+        ],
+        "OM.G08:NIST-SEMATECH-6.3.2": [
+          289,
+          297
+        ],
+        "OM.G08:Operations-Science-Applied-2026": [
+          220,
+          238
+        ],
+        "OM.G08:PHILLIPS-PRICING-2021": [
+          646,
+          656
+        ],
+        "OM.G08:Pound-Bell-Spearman-2014": [
+          176,
+          184
+        ],
+        "OM.G08:Roser-Pull-2021": [
+          167,
+          175
+        ],
+        "OM.G08:SOURCE-SOFTWARE-OPERATIONS-PROFILE": [
+          446,
+          454
+        ],
+        "OM.G08:TAMEFLOW-PATTERNS-2016-02-18": [
+          54,
+          64
+        ],
+        "OM.G08:TENDON-MUELLER-HYPER-PRODUCTIVE-2015": [
+          122,
+          129
+        ],
+        "OM.G08:TENDON-STANDING-ON-BITS-2022": [
+          130,
+          166
+        ],
+        "OM.G08:TENDON-TAMEFLOW-2022": [
+          43,
+          53
+        ],
+        "OM.G08:Vacanti-ActionableAgile-2015": [
+          76,
+          84
+        ],
+        "OM.G08:Vacanti-Seele-FlowMetrics-2022": [
+          103,
+          116
+        ],
+        "OM.G08:Vacanti-WhenWillItBeDone-2018": [
+          85,
+          93
+        ],
+        "OM.G08:Warehouse-Distribution-Science-2019": [
+          239,
+          243
+        ],
+        "OM.G08:ZABELLE-BUILT-TO-FAIL-2024": [
+          198,
+          210
+        ],
+        "OM.G08:bits-age": [
+          147,
+          151
+        ],
+        "OM.G08:bits-constraint": [
+          142,
+          146
+        ],
+        "OM.G08:bits-critical-chain": [
+          157,
+          161
+        ],
+        "OM.G08:bits-dependencies": [
+          152,
+          156
+        ],
+        "OM.G08:bits-escalation": [
+          162,
+          166
+        ],
+        "OM.G08:bits-release": [
+          137,
+          141
+        ],
+        "OM.G08:factory-physics-2008": [
+          185,
+          197
+        ],
+        "OM.G08:flow-resource-and-economic-sources": [
+          117,
+          267
+        ],
+        "OM.G08:fpf-and-operations-management-principles": [
+          317,
+          407
+        ],
+        "OM.G08:kanban-pocket-guide-2022": [
+          94,
+          102
+        ],
+        "OM.G08:seven-book-sources": [
+          38,
+          116
+        ],
+        "OM.G08:software-decision-subprofiles": [
+          413,
+          440
+        ],
+        "OM.G08:source-identifiers-and-exact-editions": [
+          441,
+          760
+        ],
+        "OM.G08:teaching-cases": [
+          408,
+          412
+        ],
+        "OM.G08:throughput-accounting-2007": [
+          258,
+          267
+        ],
+        "OM.G08:throughput-economics-2019": [
+          249,
+          257
+        ],
+        "OM.G08:variation-targets-and-reporting": [
+          268,
+          316
+        ]
+      },
+      "sha256": "a827ef4d1cfa1467b2baafed8d454b576a73b76684259c30409fe1d0dd42f62b"
     },
     "3e030d2563cd08a3f999e4a633c30f712b054412ec1d5ba7046bcda812f08d60": {
       "kind": "guide",
@@ -3008,6 +3644,54 @@
       },
       "sha256": "ee65f10254abe72904d3044f5cabfdeecc9aefa379837b7d3fb2d82563297a25"
     },
+    "523cddec13a34946da36cd764c381f9258da2a5dca6ff375ebfe6ba84c4d0346": {
+      "kind": "guide",
+      "path": "corpus/en/overview/using-ai-operations-manager.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.G05:answer-in-progress": [
+          86,
+          92
+        ],
+        "OM.G05:apply-the-method-within-its-conditions": [
+          162,
+          176
+        ],
+        "OM.G05:ask-the-author": [
+          100,
+          108
+        ],
+        "OM.G05:choose-a-scenario": [
+          59,
+          69
+        ],
+        "OM.G05:choose-a-supported-continuation": [
+          126,
+          150
+        ],
+        "OM.G05:choose-the-operating-profile": [
+          109,
+          125
+        ],
+        "OM.G05:plan-work": [
+          70,
+          85
+        ],
+        "OM.G05:prepare-case-review": [
+          93,
+          99
+        ],
+        "OM.G05:retrieve-the-method-actually-needed": [
+          151,
+          161
+        ],
+        "OM.G05:return-the-receiving-result": [
+          177,
+          192
+        ]
+      },
+      "sha256": "8f0f6efe0020c59c5446eb24ac7031895f1e5b72ae50a09ca8aa92edeb757a47"
+    },
     "526d731efb98a6e200af38a4cf47ef832072958b2ad1834f1da9c5f2fd788fe0": {
       "kind": "guide",
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md",
@@ -3339,6 +4023,50 @@
         ]
       },
       "sha256": "18f8aec0f1e75567dfdac89b6cb525c636755728b903386a1617ce6dd894ba31"
+    },
+    "56265a00256c916d6da90fa4e87c1bff629116ed588d13c844dd48dd5193afed": {
+      "kind": "pattern",
+      "path": "corpus/en/patterns/OM.P20-choose-operating-indicators-targets-and-comparisons.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.P20:attribution": [
+          164,
+          167
+        ],
+        "OM.P20:constructed-example": [
+          135,
+          148
+        ],
+        "OM.P20:grounds": [
+          157,
+          163
+        ],
+        "OM.P20:inputs": [
+          87,
+          93
+        ],
+        "OM.P20:procedure": [
+          94,
+          114
+        ],
+        "OM.P20:result": [
+          126,
+          134
+        ],
+        "OM.P20:roles-table": [
+          115,
+          125
+        ],
+        "OM.P20:stopping-and-reopen": [
+          149,
+          156
+        ],
+        "OM.P20:use": [
+          80,
+          86
+        ]
+      },
+      "sha256": "f3198453970bb23bfe072bac6b07932bbb20cb11dfdfb770edfb29520c25beeb"
     },
     "5b3243943e1484c6707ff63cec3655cde407e55455cdc710e6a1f8afbc859b34": {
       "kind": "guide",
@@ -4379,6 +5107,106 @@
         ]
       },
       "sha256": "34ea0ed816983004a627d176adce3e2b968886eddf2f191c07cd24a222e6842d"
+    },
+    "7337b007b0d6f673e37f8dd2a60c0691ae7f291eacc8f96d411a24ecff84a0ae": {
+      "kind": "guide",
+      "path": "corpus/en/concepts/operations-concepts-and-distinctions.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.G07:attribution": [
+          226,
+          229
+        ],
+        "OM.G07:buffer-reserve-and-protected-availability": [
+          134,
+          155
+        ],
+        "OM.G07:capacity-and-qualified-provision": [
+          92,
+          98
+        ],
+        "OM.G07:dora-homonyms-and-measurement-vs-compliance": [
+          174,
+          183
+        ],
+        "OM.G07:flow-unit-work-item-and-work-product": [
+          69,
+          75
+        ],
+        "OM.G07:forecast-target-and-commitment": [
+          156,
+          162
+        ],
+        "OM.G07:handoff-responsibility-and-result-acceptance": [
+          191,
+          197
+        ],
+        "OM.G07:invisible-work-and-orphaned-work": [
+          198,
+          204
+        ],
+        "OM.G07:lead-time-and-elapsed-clock-boundaries": [
+          163,
+          173
+        ],
+        "OM.G07:load-remaining-demand-and-future-workload": [
+          99,
+          105
+        ],
+        "OM.G07:method-model-and-example": [
+          85,
+          91
+        ],
+        "OM.G07:observation-explanation-and-operating-effect": [
+          212,
+          218
+        ],
+        "OM.G07:occupation-waiting-duration-and-age": [
+          113,
+          119
+        ],
+        "OM.G07:operating-constraint-and-bottleneck-candidate": [
+          127,
+          133
+        ],
+        "OM.G07:operating-result-and-receiving-use": [
+          48,
+          54
+        ],
+        "OM.G07:practice-adoption-and-usable-capability": [
+          205,
+          211
+        ],
+        "OM.G07:readiness-admission-and-release": [
+          184,
+          190
+        ],
+        "OM.G07:software-configuration-and-release-candidate": [
+          76,
+          84
+        ],
+        "OM.G07:throughput-and-accepted-output": [
+          120,
+          126
+        ],
+        "OM.G07:trade-off-and-decision-horizon": [
+          219,
+          225
+        ],
+        "OM.G07:work-in-progress-and-queue": [
+          106,
+          112
+        ],
+        "OM.G07:work-product-and-acceptance-basis": [
+          62,
+          68
+        ],
+        "OM.G07:work-request-work-item-and-performed-work": [
+          55,
+          61
+        ]
+      },
+      "sha256": "44aa9fc9b16739befcd884538b3b805d2666ab969da211df9aadc26164fb22dc"
     },
     "74206a57d9b9ba661c2a9279af93ee046ba591dbb7265659a85a345558b210f1": {
       "kind": "guide",

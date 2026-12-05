@@ -201,12 +201,14 @@ class SituationTests(unittest.TestCase):
         index_path = self.store / 'snapshots' / self.snapshot / 'index.sqlite'
         with closing(sqlite3.connect(index_path.as_uri() + '?mode=ro', uri=True)) as conn:
             count = conn.execute("SELECT COUNT(*) FROM situation_cards").fetchone()[0]
-        self.assertEqual(55, count)
+        self.assertEqual(57, count)
         probes = (
             ('Операционное управление на производстве и цеховой поток', 'OM.G10', 'guide'),
             ('Локальная автономия команд или общий контроль и надзор?', 'OM.T02', 'tradeoff'),
             ('Почему жёсткие KPI и плановые цели искажают отчётность?', 'OM.M13', 'model'),
             ('Пример разбора восстановления релиза при общем тестировании', 'OM.C01', 'case'),
+            ('Телеметрия конвейера поставки ПО и сигналов сервиса', 'OM.G18', 'guide'),
+            ('Сквозной разбор сигналов потока и пакетной выкладки ПО', 'OM.C04', 'case'),
         )
         for query, expected_uid, expected_kind in probes:
             with self.subTest(query=query):
@@ -247,6 +249,11 @@ class SituationTests(unittest.TestCase):
             ('как выбрать систему метрик и целей для команды', {}, {'OM.P20'}),
             ('quarterly period review after a policy change with diverging metrics', {}, {'OM.P18'}),
             ('разобрать итоги квартала и разнонаправленные показатели после смены политики', {}, {'OM.P18'}),
+            ('DORA deployment frequency change lead time CFR DRR telemetry', {}, {'OM.G18', 'OM.C04', 'OM.P20'}),
+            ('настроить DORA метрики поставки и время восстановления FDRT', {}, {'OM.G18', 'OM.P20'}),
+            ('EU DORA Regulation 2022/2554 emergency hotfix change evidence', {}, {'OM.G18', 'OM.G07', 'OM.P08'}),
+            ('Scrum PBI versus Kanban work item SLE and flaky test rate', {}, {'OM.G18'}),
+            ('метрики ИИ-разработки размер PR и сдвиг очереди ревью', {}, {'OM.G18', 'OM.M08'}),
         )
         for query, opts, expected_any in cases:
             with self.subTest(query=query, opts=opts):

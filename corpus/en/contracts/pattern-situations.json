@@ -83,6 +83,12 @@
       "en_terms": "worked example case study portfolio build run protected capacity launch new customer group onboarding continuing demand scarce specialist advance payment funds",
       "ru_terms": "пример разбор кейс портфель build run защита мощности запуск новой группы клиентов онбординг постоянная поддержка дефицитный специалист аванс бюджет"
     },
+    "OM.C04": {
+      "kind": "case",
+      "fit_sha256": "1e7c016ae0f7349d16e4f7e5640cf3c93e3a5677ed43ddf146ffbf195d01ec74",
+      "en_terms": "worked example case study software pipeline DORA flow metrics batched deployment truncated lead time merged_at zero deploy days Ready for Release On Hold CFR DRR FDRT AI coding client niche payload truncation",
+      "ru_terms": "пример разбор кейс софтверный конвейер метрики DORA и потока пакетный деплой обрезка lead time нулевые дни Ready for Release On Hold CFR DRR FDRT ИИ разработка обрезка ответа у клиентов"
+    },
     "OM.G01": {
       "kind": "guide",
       "fit_sha256": "808de41f51de1648db4a93ee90d08d0bcd5c99f0e8a19029e83c2ab39be3313a",
@@ -184,6 +190,12 @@
       "fit_sha256": "6fc4b0b712a7c83854f31fea1186f2e675706f4d207f9e24d61216ec90242ab2",
       "en_terms": "MCP retrieval search recovery FPF Tools reference startup continuation compact metadata read_materials batch cursor snapshot mismatch query limit",
       "ru_terms": "справочник MCP поиск восстановление пустого поиска FPF Tools стартовое чтение курсор пакетное чтение компактный режим лимит снапшот"
+    },
+    "OM.G18": {
+      "kind": "guide",
+      "fit_sha256": "b3ef4fe78d7ebd65075b91c4ed80d4c83a15e70fde234085caa1184230b2cb18",
+      "en_terms": "software delivery service telemetry DORA metrics EU DORA Regulation 2022 2554 deployment frequency DF change lead time CLT failed deployment recovery time FDRT MTTR change fail rate CFR deployment rework rate DRR trunk based development flaky test rate Scrum PBI Kanban DoW SLE flow efficiency velocity distribution load GitLab Jira tracker traps AI accelerated pipeline Explore Exploit",
+      "ru_terms": "телеметрия поставки ПО и сервиса метрики DORA регламент ЕС 2022 2554 частота релизов деплоев время поставки изменений CLT время восстановления FDRT MTTR доля отказов CFR доля переделок DRR trunk based нестабильные тесты Scrum PBI Kanban единица потока SLE эффективность скорость распределение нагрузка потока ловушки трекеров GitLab Jira ИИ агентная поставка"
     },
     "OM.M01": {
       "kind": "model",
