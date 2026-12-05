@@ -533,5 +533,115 @@ class SituationEditionTests(unittest.TestCase):
             self.assertEqual("snapshot_mismatch", library.call(followup)["error"]["code"])
 
 
+class SearchPublicationFilterTests(unittest.TestCase):
+    def test_public_search_accepts_publication_and_rejects_unknown_publication(self):
+        schema = json.loads((ROOT / "schemas/application-contract.schema.json").read_text())
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Path(tmp) / "store"
+            snapshot = build(ROOT, Path("selections/public.json"), store)["snapshot"]
+            activate(store, snapshot, None)
+            library = Library(store)
+
+            for args in (
+                {"query": "handoff", "publication": "AOM.Library"},
+                {"query": "OM.P12", "publication": "AOM.Library"},
+                {"query": "QA", "publication": "AOM.Library", "kind": "pattern", "topic": "software-operations"},
+                {"query": "zebrawidget948152", "publication": "AOM.Library"},
+            ):
+                with self.subTest(args=args):
+                    request = {"tool": "search", "arguments": {"expected_snapshot": snapshot, **args}}
+                    response = library.call(request)
+                    self.assertEqual("ok", response["status"], response)
+                    self.assertEqual([], validate(request, schema["$defs"]["request"], schema))
+                    self.assertEqual([], validate(response, schema["$defs"]["response"], schema))
+                    for item in response["data"]["results"]:
+                        self.assertEqual("AOM.Library", item["citation"]["publication"])
+                    for block in (response["data"].get("recovery"), response["data"].get("filter_context")):
+                        if not block:
+                            continue
+                        for suggestion in block.get("suggestions", []):
+                            followup = suggestion["request"]
+                            self.assertEqual([], validate(followup, schema["$defs"]["request"], schema))
+                            if followup["tool"] == "search":
+                                self.assertEqual("AOM.Library", followup["arguments"].get("publication"))
+
+            missing = library.call({"tool": "search", "arguments": {
+                "query": "handoff", "publication": "UNKNOWN.PUB", "expected_snapshot": snapshot}})
+            self.assertEqual("error", missing["status"])
+            self.assertEqual("not_found", missing["error"]["code"])
+
+    def test_multi_publication_search_scopes_results_cursors_and_aom_discovery(self):
+        schema = json.loads((ROOT / "schemas/application-contract.schema.json").read_text())
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, store = root / "source", root / "store"
+            (source / "corpus/en").mkdir(parents=True)
+            plan = json.loads((ROOT / "examples/i1/s1/selection.json").read_text())
+            plan.update(scope="authored_internal_v1", format_version=AUTHORED_SELECTION_VERSION, unavailable_entries=[])
+            plan["publications"] = [
+                {"id": "AOM.Library", "title": "AOM", "version": "0.0.0-test", "language": "en"},
+                {"id": "FIX.SUPPLEMENT", "title": "Supplement", "version": "0.0.0-test", "language": "en"},
+            ]
+            guide = deepcopy(next(row for row in plan["units"] if row["metadata"]["kind"] == "guide"))
+            guide["metadata"].update(id="OM.G04", publication="AOM.Library", topics=["operations"])
+            guide["path"] = "corpus/en/OM.G04.md"
+            supp_one = deepcopy(next(row for row in plan["units"] if row["metadata"]["kind"] == "pattern"))
+            supp_one["metadata"].update(id="SUP.P01", publication="FIX.SUPPLEMENT", title="Supplement First",
+                                        topics=["operations"], relations=[])
+            supp_one["path"] = "corpus/en/SUP.P01.md"
+            supp_two = deepcopy(supp_one)
+            supp_two["metadata"].update(id="SUP.P02", title="Supplement Second")
+            supp_two["path"] = "corpus/en/SUP.P02.md"
+            plan["units"] = [guide, supp_one, supp_two]
+            (source / "selection.json").write_text(json.dumps(plan))
+            (source / guide["path"]).write_text('# Guide\n<a id="OM.G04:start-observation"></a>\n## Shared token\nshared-token-marker\n')
+            (source / supp_one["path"]).write_text("# Supplement First\nshared-token-marker\n")
+            (source / supp_two["path"]).write_text("# Supplement Second\nshared-token-marker\n")
+
+            snapshot = build(source, Path("selection.json"), store)["snapshot"]
+            activate(store, snapshot, None)
+            library = Library(store)
+
+            both = library.call({"tool": "search", "arguments": {"query": "shared-token-marker", "expected_snapshot": snapshot}})
+            self.assertEqual(["OM.G04", "SUP.P01", "SUP.P02"], sorted(r["id"] for r in both["data"]["results"]))
+
+            supp_page = library.call({"tool": "search", "arguments": {
+                "query": "shared-token-marker", "publication": "FIX.SUPPLEMENT", "limit": 1, "expected_snapshot": snapshot}})
+            self.assertEqual("ok", supp_page["status"])
+            self.assertEqual([], validate(supp_page, schema["$defs"]["response"], schema))
+            self.assertEqual(2, supp_page["data"]["total_matches"])
+            self.assertEqual(["FIX.SUPPLEMENT"], [r["citation"]["publication"] for r in supp_page["data"]["results"]])
+            cursor = supp_page["data"]["next_cursor"]
+            self.assertIsNotNone(cursor)
+
+            next_page = library.call({"tool": "search", "arguments": {
+                "query": "shared-token-marker", "publication": "FIX.SUPPLEMENT", "limit": 1,
+                "cursor": cursor, "expected_snapshot": snapshot}})
+            self.assertEqual("ok", next_page["status"])
+            self.assertEqual(["SUP.P01", "SUP.P02"],
+                             sorted(supp_page["data"]["results"][0]["id"] for supp_page in (supp_page, next_page)))
+
+            for bad_args in (
+                {"query": "shared-token-marker", "limit": 1, "cursor": cursor, "expected_snapshot": snapshot},
+                {"query": "shared-token-marker", "publication": "AOM.Library", "limit": 1,
+                 "cursor": cursor, "expected_snapshot": snapshot},
+            ):
+                mismatch = library.call({"tool": "search", "arguments": bad_args})
+                self.assertEqual("invalid_argument", mismatch["error"]["code"])
+
+            cross_id = library.call({"tool": "search", "arguments": {
+                "query": "OM.G04", "publication": "FIX.SUPPLEMENT", "expected_snapshot": snapshot}})
+            self.assertEqual("ok", cross_id["status"])
+            self.assertEqual([], cross_id["data"]["results"])
+            self.assertNotIn("situation_entries", cross_id["data"])
+            self.assertNotIn("situation_suggestions", cross_id["data"])
+
+            rejected = library.call({"tool": "search", "arguments": {
+                "query": "context " * 35, "publication": "FIX.SUPPLEMENT", "expected_snapshot": snapshot}})
+            self.assertEqual("invalid_argument", rejected["error"]["code"])
+            self.assertNotIn("situation_entries", rejected["error"])
+            self.assertNotIn("browse_questions", rejected["error"])
+
+
 if __name__ == "__main__":
     unittest.main()

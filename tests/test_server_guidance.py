@@ -252,7 +252,9 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             for role in ('Project Manager', 'Delivery Manager', 'Operations Manager'):
                 self.assertIn(role, profile['text'])
             # A user needs to know who owns the next operation after a handoff.
-            route = next(link for link in profile['unit']['relations'] if link['target'] == 'OM.P12')
+            meta_request = profile['metadata_request']
+            profile_meta = self.data(await client.call_tool(meta_request['tool'], meta_request['arguments']))['data']
+            route = next(link for link in profile_meta['unit']['relations'] if link['target'] == 'OM.P12')
             self.assertIn(route['target'], profile['text'].split('---', 2)[-1])
             handoff = self.data(await client.call_tool('read_pattern', {
                 'pattern_id': route['target'], 'expected_snapshot': snapshot}))['data']

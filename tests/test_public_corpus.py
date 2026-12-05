@@ -241,7 +241,9 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
             for field in ('id', 'title', 'kind', 'publication', 'unit_version', 'intended_use', 'applicability', 'topics'):
                 self.assertEqual(summary[field], card[field])
             self.assertEqual(summary['source_path'], card['citation']['source_path'])
-            self.assertEqual(card, self.read(card['id'])['data']['unit'])
+            self.assertEqual(summary, self.read(card['id'])['data']['unit'])
+            self.assertEqual(card, self.call('read_section', publication='AOM.Library', section=card['id'],
+                                             expected_snapshot=self.snapshot, detail_level='full')['data']['unit'])
             for source in card['resolved_sources']:
                 if source['reference'].startswith('source:'):
                     self.assertEqual('catalogue', source['kind'], source)

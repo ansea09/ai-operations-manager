@@ -622,6 +622,10 @@
                   "pattern": "^[\\s\\S]{1,4096}(?![\\s\\S])",
                   "description": "Literal AND search executes at most 512 characters and 32 Unicode alphanumeric term occurrences (underscore separates terms). Inputs up to 4096 characters receive actionable recovery when over these execution limits; longer inputs are rejected without echo."
                 },
+                "publication": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                },
                 "kind": {
                   "enum": [
                     "model",
@@ -697,7 +701,7 @@
                     "compact",
                     "full"
                   ],
-                  "description": "Omitted means full for backward compatibility. Compact preserves text, citations, offsets and reading context while replacing expanded unit metadata with its compact summary and an explicit metadata_request."
+                  "description": "Omitted means compact. Compact preserves text, citations, offsets and reading context while replacing expanded unit metadata with its compact summary and an explicit metadata_request. Pass full for expanded unit metadata."
                 }
               },
               "required": [
@@ -1756,6 +1760,10 @@
               "type": "string",
               "minLength": 1
             },
+            "publication": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+            },
             "limit": {
               "type": "integer",
               "minimum": 1
@@ -1897,6 +1905,10 @@
             "query": {
               "type": "string",
               "minLength": 1
+            },
+            "publication": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             },
             "entry_id": {
               "type": "string",

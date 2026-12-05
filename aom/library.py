@@ -49,13 +49,13 @@ STARTUP_BATCH_BYTES = 65536
 MAX_BATCH_BYTES = 131072
 # Change this value when result ordering, filtering, or continuation semantics
 # change. Content identity alone cannot bind a cursor to serving-code behavior.
-CURSOR_RULES_VERSION = "aom-read-order-and-cursor-v6"
+CURSOR_RULES_VERSION = "aom-read-order-and-cursor-v7"
 PARAMETERS = {
     "get_corpus_status": ({"include_guide"}, set()),
     "list_publications": ({"cursor", "limit", "expected_snapshot"}, set()),
     "get_table_of_contents": ({"publication", "expected_snapshot", "unit", "route", "routes"},
                               {"publication", "expected_snapshot"}),
-    "search": ({"query", "kind", "topic", "limit", "cursor", "expected_snapshot", "detail_level"},
+    "search": ({"query", "publication", "kind", "topic", "limit", "cursor", "expected_snapshot", "detail_level"},
                {"query"}),
     "read_pattern": ({"pattern_id", "expected_snapshot", "offset", "limit", "detail_level"},
                      {"pattern_id", "expected_snapshot"}),
@@ -381,8 +381,10 @@ class Library:
             if args.get("expected_snapshot", snapshot) != snapshot:
                 raise AOMError("snapshot_mismatch", "The requested snapshot is not active.")
             position = self._position(tool, args, snapshot)
+            if tool == "search" and "publication" in args and args["publication"] not in handle.publications:
+                raise AOMError("not_found", "Publication not found.")
             if tool == "search" and (details := query_limit_details(args["query"])):
-                sections = self._discovery_sections(directory, handle)
+                sections = self._discovery_sections(directory, handle, publication=args.get("publication"))
                 error = {"code": "invalid_argument",
                          "message": "Search was not executed. Use at most 512 characters and 32 terms; choose an offered shorter query or a question route.",
                          "details": details,
@@ -426,7 +428,8 @@ class Library:
         parameters = ({'publication': args['publication'], 'units': args['units'],
                        'detail_level': args.get('detail_level', 'compact'),
                        'max_bytes': args.get('max_bytes', BATCH_BYTES)} if tool == 'read_materials' else {
-            "query": args.get("query"), "kind": args.get("kind"), "topic": args.get("topic"),
+            "query": args.get("query"), "publication": args.get("publication"),
+            "kind": args.get("kind"), "topic": args.get("topic"),
             "detail_level": args.get("detail_level", "compact") if tool == "search" else None})
         request_hash = sha256_bytes(canonical_bytes(parameters))
         rules = 'aom-read-materials-v1' if tool == 'read_materials' else CURSOR_RULES_VERSION
@@ -590,13 +593,8 @@ class Library:
                 methods.append({'id': uid, 'availability': 'unavailable'})
                 continue
             metadata = handle.entries[uid]['metadata']
-            arguments = {'expected_snapshot': snapshot}
-            if target['kind'] == 'pattern':
-                arguments['pattern_id'] = uid
-                tool = 'read_pattern'
-            else:
-                arguments.update(publication=publication, section=uid)
-                tool = 'read_section'
+            arguments = {'publication': publication, 'section': uid, 'expected_snapshot': snapshot}
+            tool = 'read_section'
             methods.append({'id': uid, 'availability': 'available',
                             'intended_use': metadata['intended_use'],
                             'applicability': metadata['applicability'],
@@ -718,7 +716,7 @@ class Library:
                 next_request={'tool': 'read_section', 'arguments': read_args})
         if tool == 'read_section' and unit['publication'] != args['publication']:
             raise AOMError('not_found', 'Unit not found in this publication.')
-        compact = args.get('detail_level', 'full') == 'compact'
+        compact = args.get('detail_level', 'compact') == 'compact'
         catalogue = None if compact else self._catalogue(directory, handle, snapshot)
         original = self._text(directory, unit)
         text, span = select_text(original, uid, selected, args.get('through'))
@@ -915,6 +913,7 @@ class Library:
 
     def _search(self, directory, units, args, snapshot, position, handle, catalogue):
         query = args["query"]
+        publication = args.get("publication")
         values = []
         # Canonical term order also avoids floating-point BM25 summation
         # differences when the same literal AND request is reordered.
@@ -922,18 +921,22 @@ class Library:
         ranking_values = []
         lookup = handle.lookup
         exact = {} if query in units else lookup.matches(query.strip())
+        exact_in_scope = [uid for uid in exact if publication is None or units[uid]["publication"] == publication]
         parent, sep, _ = query.strip().partition(':')
         addressed = sep and parent in units and SECTION_IDENTIFIER.fullmatch(query.strip())
-        prefix = sorted(uid for uid in exact
+        prefix = sorted(uid for uid in exact_in_scope
                         if ("kind" not in args or units[uid]["kind"] == args["kind"])
                         and ("topic" not in args or args["topic"] in units[uid]["topics"]))
         if addressed or (exact and not terms):
             # A complete section address never falls through to scattered word hits.
             select, ordering = "SELECT u.id FROM units AS u WHERE 0", ""
         elif query in units:
-            select = "SELECT u.id FROM units AS u WHERE u.id = ?"
-            values.append(query)
-            ordering = " ORDER BY u.id"
+            if publication is None or units[query]["publication"] == publication:
+                select = "SELECT u.id FROM units AS u WHERE u.id = ?"
+                values.append(query)
+                ordering = " ORDER BY u.id"
+            else:
+                select, ordering = "SELECT u.id FROM units AS u WHERE 0", ""
         else:
             if not terms:
                 if position:
@@ -945,6 +948,9 @@ class Library:
             select = ("SELECT u.id FROM search_index JOIN units AS u ON u.id = search_index.id "
                       "WHERE search_index MATCH ?")
             values.append(expression)
+            if publication is not None:
+                select += " AND u.publication = ?"
+                values.append(publication)
             if prefix:
                 select += " AND u.id NOT IN (SELECT value FROM json_each(?))"
                 values.append(json.dumps(prefix))
@@ -993,6 +999,9 @@ class Library:
                 "WHERE search_index MATCH ? AND (" + hit_sum + ") >= ?"
             )
             q_params = [or_expr, *hit_exprs, min_hits]
+            if publication is not None:
+                q_unfiltered += " AND u.publication = ?"
+                q_params.append(publication)
             q_select = q_unfiltered
             q_values = list(q_params)
             if "kind" in args:
@@ -1043,7 +1052,7 @@ class Library:
                         "SELECT count(*), count(CASE WHEN kind = ? THEN 1 END), "
                         "count(CASE WHEN EXISTS (SELECT 1 FROM json_each(topics) WHERE value = ?) THEN 1 END) "
                         "FROM units WHERE id IN (" + candidates + ")",
-                        (args.get("kind"), args.get("topic"), *base_params, json.dumps(list(exact)))).fetchone()
+                        (args.get("kind"), args.get("topic"), *base_params, json.dumps(exact_in_scope))).fetchone()
                     return {"all": all_c, "kind": kind_c, "topic": topic_c}
 
                 counts = _count_exits(unfiltered, parameters)
@@ -1092,8 +1101,10 @@ class Library:
     def _section_ids(self, directory, unit):
         return {row["id"] for row in parse_sections(self._text(directory, unit), unit["id"])}
 
-    def _discovery_sections(self, directory, handle):
+    def _discovery_sections(self, directory, handle, *, publication=None):
         # Verify authored route availability in this admitted immutable edition.
+        if publication is not None and publication != "AOM.Library":
+            return set()
         sections = set()
         for uid, needs_sections in discovery_sources().items():
             unit = handle.units.get(uid)
@@ -1107,13 +1118,15 @@ class Library:
         data = {"detail_level": args.get("detail_level", "compact"),
                 "results": results, "next_cursor": cursor, "total_matches": total_matches}
         query = args["query"]
+        publication = args.get("publication")
+        in_aom_library = (publication is None or publication == "AOM.Library") and "AOM.Library" in handle.publications
         known_item = bool(results) and (query in handle.units or query.strip() in handle.lookup.addresses or
                     query.strip().casefold() == results[0]["title"].casefold())
         exact_heading = bool(results) and "request" in results[0].get("matching_section", {})
         first_lookup = not (known_item or exact_heading or args.get("cursor"))
         # Compute bilingual situation suggestions first so matched suggestions can suppress default empty recovery.
         suggestions = None
-        if first_lookup and "AOM.Library" in handle.publications and _situation_query(args, handle):
+        if first_lookup and in_aom_library and _situation_query(args, handle):
             suggestions = situation_suggestions(
                 query, snapshot, handle.entries,
                 index_path=directory / "index.sqlite",
@@ -1126,7 +1139,7 @@ class Library:
         has_filter_retries = bool((not results) and ("kind" in args or "topic" in args) and counts is not None and counts["all"] > 0)
         needs_recovery = (not known_item) and (has_entry_help or has_filter_retries or ((not results) and (not situation_matched)))
         if show_questions or show_directory or needs_recovery or profile_route(args.get("topic")):
-            sections = self._discovery_sections(directory, handle)
+            sections = self._discovery_sections(directory, handle, publication=publication)
             if show_questions:
                 cards = work_question_routes(query, sections, snapshot, units=handle.units,
                                             kind=args.get("kind"), topic=args.get("topic"))

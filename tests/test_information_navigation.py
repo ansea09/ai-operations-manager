@@ -233,7 +233,10 @@ class PublicSourceNavigationTests(unittest.TestCase):
         manifest = build(self.root, Path('selection.json'), store)
         activate(store, manifest['snapshot'], None)
         library = Library(store, required_scope=PUBLIC_SCOPE, public_origin='https://library.example')
-        read = library.call({'tool':'read_section','arguments':{'publication':'AOM.Library','section':'OM.G01','expected_snapshot':manifest['snapshot']}})
+        compact_read = library.call({'tool':'read_section','arguments':{'publication':'AOM.Library','section':'OM.G01','expected_snapshot':manifest['snapshot']}})
+        self.assertEqual('ok', compact_read['status'], compact_read)
+        self.assertIn('metadata_request', compact_read['data'])
+        read = library.call({'tool':'read_section','arguments':{'publication':'AOM.Library','section':'OM.G01','expected_snapshot':manifest['snapshot'],'detail_level':'full'}})
         self.assertEqual('ok', read['status'], read)
         card = read['data']['unit']
         self.assertEqual('OM.G08', card['source_catalogue']['section'])

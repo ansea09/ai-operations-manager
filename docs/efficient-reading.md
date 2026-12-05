@@ -20,7 +20,7 @@ Status can succeed when a local edition lacks G05. Inspect the startup item's `s
 
 When a complete guide reading remains available and the edition is unchanged, reuse it. If only a fresh status check is needed, call `get_corpus_status` with `{}`; its existing payload is preserved. Retrieve the guide again after an edition change or loss of reading context. A saved response, a remembered title or another agent's claim of reading does not make the source text available to the current reasoning.
 
-Clients using the previous startup sequence can continue to call status and then `read_section` for G05. Set `detail_level: "compact"` for ordinary reading, and omit `limit` and `offset` for all selected text. `read_pattern` and `read_section` keep `full` as the default, preserving the previous detailed metadata shape.
+Clients using the previous startup sequence can continue to call status and then `read_section` for G05. `read_pattern` and `read_section` default to `detail_level: "compact"` (preserving canonical text with compact metadata and a `metadata_request`); pass `detail_level: "full"` when detailed unit metadata is needed, and omit `limit` and `offset` for all selected text.
 
 ## Read a selected bundle
 

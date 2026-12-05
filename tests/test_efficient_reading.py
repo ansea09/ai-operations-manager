@@ -211,17 +211,18 @@ class EfficientReadingTests(unittest.TestCase):
                          [item['error']['code'] for item in data['items'] if item['status'] == 'error'])
         self.assertTrue(all('data' not in item for item in data['items'] if item['status'] == 'error'))
 
-    def test_single_reads_keep_legacy_full_default_and_offer_exact_compact_body(self):
+    def test_single_reads_default_to_compact_and_offer_exact_full_metadata(self):
         cases = [('read_pattern', {'pattern_id': 'FIX.P01'}),
                  ('read_section', {'publication': 'FIX.LIBRARY', 'section': 'FIX.P01'})]
         for tool, args in cases:
             with self.subTest(tool=tool):
                 args['expected_snapshot'] = self.snapshot
-                legacy = self.ok(self.call(tool, **args))
+                default_response = self.call(tool, **args)
+                default = self.ok(default_response)
                 full = self.ok(self.call(tool, **args, detail_level='full'))
                 compact_response = self.call(tool, **args, detail_level='compact')
                 compact = self.ok(compact_response)
-                self.assertEqual(legacy, full)
+                self.assertEqual(compact, default)
                 for key in ('text', 'citation', 'selection_sha256', 'content_sha256',
                             'offset', 'next_offset', 'source_range', 'complete'):
                     self.assertEqual(full[key], compact[key], key)
@@ -236,6 +237,7 @@ class EfficientReadingTests(unittest.TestCase):
                     'publication': 'FIX.LIBRARY', 'unit': 'FIX.P01', 'expected_snapshot': self.snapshot}},
                     metadata_request)
                 self.assertEqual(full['unit'], self.ok(self.library.call(metadata_request))['unit'])
+                self.valid({'tool': tool, 'arguments': args}, default_response)
                 self.valid({'tool': tool, 'arguments': {**args, 'detail_level': 'compact'}}, compact_response)
 
     def test_invalid_batch_bounds_addresses_and_types_are_rejected(self):

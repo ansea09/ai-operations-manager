@@ -158,6 +158,7 @@ class RouteSnapshotTests(unittest.TestCase):
         self.assertIn(self.new, route['citation']['url'])
         method = route['method_basis'][0]
         self.assertEqual('available', method['availability'])
+        self.assertEqual('read_section', method['read_request']['tool'])
         self.assertEqual('Synthetic technical verification only.', method['applicability'])
         for request in [route['example_request'], route['read_request'], method['read_request']]:
             self.assertEqual(self.new, request['arguments']['expected_snapshot'])
