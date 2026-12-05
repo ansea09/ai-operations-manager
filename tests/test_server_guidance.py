@@ -309,7 +309,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertLess(len(overview['data']['text']), 3000)
             self.assertEqual({
                 'OM.G13:commitment', 'OM.G14:product-investment', 'OM.G14:product-operations',
-                'OM.G13:requirement-change', 'OM.G09:sprint-scope',
+                'OM.G13:requirement-change', 'OM.G09:choose-what-to-track', 'OM.G09:sprint-scope',
                 'OM.G09:release-quality', 'OM.G14:assistant-action',
                 'OM.G13:replan-delivery', 'OM.G13:programme-milestone',
                 'OM.G09:architecture-transition', 'OM.G09:release-decision',
@@ -409,8 +409,16 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
         async with self.session() as (client, _):
             args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}
             entry = 'OM.G09:choose-what-to-track'
-            guide = self.data(await client.call_tool('read_section', {**args, 'section': entry}))['data']
+            catalogue = self.data(await client.call_tool('get_table_of_contents', args))
+            profile = next(p for p in catalogue['data']['profiles'] if p['id'] == 'software-operations')
+            overview = self.data(await client.call_tool(profile['overview']['tool'], profile['overview']['arguments']))
+            decision = next(item for item in overview['data']['decision_entries']
+                            if item['request']['arguments']['section'] == entry)
+            guide = self.data(await client.call_tool(decision['request']['tool'], decision['request']['arguments']))['data']
             self.assertTrue(guide['complete'])
+            method_table = self.data(await client.call_tool('read_section', {
+                **args, 'section': 'OM.G09:choose-the-method'}))['data']
+            self.assertIn('#' + entry + ')', method_table['text'])
             self.assertIn('../patterns/OM.P02-qualify-the-evidence.md', guide['text'])
             evidence = self.data(await client.call_tool('read_pattern', {
                 'pattern_id': 'OM.P02', 'expected_snapshot': self.snapshot}))['data']

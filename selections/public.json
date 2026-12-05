@@ -594,7 +594,7 @@
       "path": "corpus/bibliography.md"
     },
     {
-      "expected_body_sha256": "a0f6576cbdd51a9abd3367de8f4259612ebe62cb2100e24309cbbc1ae52934c1",
+      "expected_body_sha256": "8dc167f8f0f3ddd004108b17b30131681112f114fb8b47830412ef76cfd9dbc7",
       "metadata": {
         "applicability": "A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.\nAn IT architect is assessing compatibility during a transition, a Release Manager is deciding whether to expand exposure, or a CTO is deciding when to invest.\nThe case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.",
         "author": "Anna Lubenchenko",
@@ -673,7 +673,7 @@
           "software-operations",
           "library-use"
         ],
-        "unit_version": "0.9.0",
+        "unit_version": "0.9.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-operations.md"
