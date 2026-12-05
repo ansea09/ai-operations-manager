@@ -2,12 +2,12 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.9.0
+version: 0.9.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-03
+updated: 2026-12-05
 editorial_status: published
 distribution: public
 topics:
@@ -79,32 +79,33 @@ Separate delivery and investment decisions. Count shared work once.
 
 **Software guides**
 
-- [What can we promise this customer?](software-project-organizations.md#OM.G13:commitment) Separate the agreement, forecast and changes needing approval.
+- [What can we promise this customer?](software-project-organizations.md#OM.G13:commitment) Separate agreement, forecast and changes needing approval.
 - [Did the customer change the requirement?](software-project-organizations.md#OM.G13:requirement-change) Trace changes.
 - [Should we invest in a change for this customer group?](software-product-organizations.md#OM.G14:product-investment) Compare options and missing evidence.
-- [Does this tool or practice help product teams do their work?](software-product-organizations.md#OM.G14:product-operations) Can the next team act?
-- [Can the assistant publish the customer update?](software-product-organizations.md#OM.G14:assistant-action) Check publishing authority and delivery.
+- [Does this tool or practice help product teams?](software-product-organizations.md#OM.G14:product-operations) Can the next team act?
+- [Can the assistant publish the customer update?](software-product-organizations.md#OM.G14:assistant-action) Check authority and delivery.
+- [What should the team track, split or count?](#OM.G09:choose-what-to-track) Separate work items, release candidates and counts.
 - [Did we meet the sprint plan?](#OM.G09:sprint-scope) Compare original and revised scope.
 - [Do fewer bugs mean better quality?](#OM.G09:release-quality) Check user impact.
 - [What can the team start before a dependency is ready?](#OM.G09:portfolio-dependencies) Separate start and delivery.
 - [Why does every release wait for the manager?](#OM.G09:team-decision-rights) Check access, authority and coordination.
 - [Did this release reach its intended users?](#OM.G09:identify-the-result) Check version, audience, access and acceptance.
-- [Should we pause planned work for an incident or an operating signal?](#OM.G09:incident-priority) Start required response now.
+- [Pause planned work for an incident or operating signal?](#OM.G09:incident-priority) Start required response now.
 - [How much capacity should we reserve for incidents?](#OM.G09:buffers) Check overlapping calls and qualified cover.
 - [What changed our forecast?](software-project-organizations.md#OM.G13:replan-delivery) Reassess the promised date.
 - [Which milestone is at risk?](software-project-organizations.md#OM.G13:programme-milestone) Trace the delay.
 - [Can versions coexist?](#OM.G09:architecture-transition) Check recovery with the architect.
-- [Can we release this build?](#OM.G09:release-decision) Check conditions for release or expansion.
-- [Address technical debt now?](#OM.G09:technical-debt) Show the CTO the delivery and support costs.
+- [Can we release this build?](#OM.G09:release-decision) Check release or expansion conditions.
+- [Address technical debt now?](#OM.G09:technical-debt) Show CTO delivery and support costs.
 - [Can PMO compare team times?](#OM.G09:compare-teams) Match start and completion events.
 
 **Shared AOM methods**
 
-- [Can we start another project with the people already committed?](../patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md) Show displaced work and who can agree to a change.
-- [Can recovery and planned work share the same people?](../patterns/OM.P05-protect-shared-capacity-and-control-release.md) Show feasible windows and protected service.
-- [Did anyone accept the handoff?](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md) Check responsibility and when the next action is due.
+- [Can we start another project with the people already committed?](../patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md) Show displaced work and who can agree.
+- [Can recovery and planned work share the same people?](../patterns/OM.P05-protect-shared-capacity-and-control-release.md) Show feasible windows and service cover.
+- [Did anyone accept the handoff?](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md) Check responsibility and due action.
 
-Read each method you apply in full. [Other questions](#OM.G09:choose-the-method)
+Read applied methods in full. [Other questions](#OM.G09:choose-the-method)
 
 <a id="OM.G09:commercial-basis"></a>
 ## What, if anything, does this integration entitle the customer or supplier to receive?
@@ -423,6 +424,7 @@ If the unresolved choice concerns the request's grounds, next action, receiving 
 | What the manager needs to decide | What to check and what to return |
 | --- | --- |
 | **[What problem are we solving, and what can start?](compose-patterns-through-receiving-results.md#OM.G04:request-purpose)** | When the receiving decision or intended behaviour is unclear, use [P13](../patterns/OM.P13-ground-and-qualify-a-work-request.md) to obtain the clarification that changes the work. With the purpose established, [P14](../patterns/OM.P14-select-a-method-and-prepare-the-next-step.md) prepares a method, inputs, next action, work product and recipient. Use [P04](../patterns/OM.P04-prepare-and-admit-work-proportionately.md) if permission and readiness to start remain open. |
+| **[What should the team track, split or count?](#OM.G09:choose-what-to-track)** | Distinguish a version grouping, a coordinated release work item, a software configuration or release candidate and a counted delivery event. Use [G02](../concepts/classify-work-for-a-decision.md#OM.G02:version-group-release-item-and-release-type) for boundaries and splitting, [G07](../concepts/operations-concepts-and-distinctions.md#OM.G07:software-configuration-and-release-candidate) for flow units and release candidates, and [P02](../patterns/OM.P02-qualify-the-evidence.md) for delivery counts. |
 | **[Can we promise this release or admit another project?](compose-patterns-through-receiving-results.md#OM.G04:delivery-promise)** | Identify remaining work, the shared reviewer or environment, protected support time and the actual calendar. Distinguish selection for the plan, admission to a staffed slot and observed start. [P05](../patterns/OM.P05-protect-shared-capacity-and-control-release.md) compares feasible sequences and identifies what a new start would displace. [P06](../patterns/OM.P06-reconcile-scope-forecast-and-promise.md) returns a forecast with its scope and assumptions to the person who can make or revise the promise. Use [P19](../patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md) when several initiatives draw on the same service or recovery provision. |
 | **What is delaying delivery?** | Reconstruct one request through its actual operations and waiting periods. [P03](../patterns/OM.P03-discriminate-the-operating-constraint.md) tests competing explanations. If the clue is a chart or status count, use [P02](../patterns/OM.P02-qualify-the-evidence.md) to check the unit, entry and exit events, and clock before using it to change staffing or admission. Compare an open item's age with [time from the same start to the current checkpoint](../concepts/read-flow-charts-and-test-the-explanation.md#OM.G03:age-at-checkpoints). If a blocker went beyond the team, [trace the decision back to resumed work](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md#OM.P12:escalation-return). |
 | **Why does a displayed count move in the wrong direction?** | Use the [counter check](#OM.G09:check-counter-meaning) to compare the named quantity and the work remaining against the same events. Include the distinguishing step in the investigation prepared with [P14](../patterns/OM.P14-select-a-method-and-prepare-the-next-step.md). |
