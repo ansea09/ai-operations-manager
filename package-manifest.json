@@ -477,10 +477,10 @@
       "sha256": "5b479bdb3b3f0f3dd061a7a11379755975c4ee080c338a88c534a7dd4981b907"
     },
     {
-      "bytes": 25630,
+      "bytes": 25813,
       "license": "CC-BY-4.0",
       "path": "corpus/en/overview/mcp-retrieval-and-fpf-reference.md",
-      "sha256": "1bfbdad3e2cbabebb9843dd11a2a1b6afb981c1ff53aaf6a3f6f437801346e8e"
+      "sha256": "bb3e4be9170c18c14df050a789ade1f0baf1b80a68cef236494ba3d484316185"
     },
     {
       "bytes": 13559,
@@ -958,15 +958,15 @@
     },
     {
       "path": "selections/citation-archive.json",
-      "bytes": 251345,
-      "sha256": "092adfda963b73f3c90eb57bbe8fe723043f794f6f50dbde2791e76a4b239713",
+      "bytes": 258363,
+      "sha256": "79e0c51ce591dd927c35f39163cd5dd738310c283ea87f575a487ea091026f48",
       "license": "MIT"
     },
     {
       "bytes": 157679,
       "license": "MIT",
       "path": "selections/public.json",
-      "sha256": "c3b6690a9331c385c8f3f01a1bb99772817f2f4ae687ff0c4732b5da51b50f96"
+      "sha256": "86152b0fd62499a25a2fc0203ec4d57e62fa4b9b2ac7f12abb52f2b5515596a4"
     },
     {
       "path": "selections/withdrawn-source-digests.json",
@@ -1227,5 +1227,5 @@
       "sha256": "ce2a80c26fec2ec15d626668d6c5a8d92bdef3271c17c9751292f42eacdebac0"
     }
   ],
-  "content_id": "8b0849acb4fc0f6d3ab39db55fa3c81b436d6c46033e9733cf25207a485c52dc"
+  "content_id": "885d787705dea6a52c92e1f7ea858766dfe4e4aa124a8a9d231d55ffab3b28da"
 }

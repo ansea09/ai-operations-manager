@@ -1200,7 +1200,7 @@
       "path": "corpus/en/overview/case-transaction-operations.md"
     },
     {
-      "expected_body_sha256": "1bfbdad3e2cbabebb9843dd11a2a1b6afb981c1ff53aaf6a3f6f437801346e8e",
+      "expected_body_sha256": "bb3e4be9170c18c14df050a789ade1f0baf1b80a68cef236494ba3d484316185",
       "metadata": {
         "applicability": "An assistant or client needs detailed rules for MCP startup continuations, catalogue navigation, section ranges or bounded read_materials bundles.\nA literal search returns zero hits, triggers a profile filter notice or reaches execution limits and needs bounded recovery.\nProblem framing, unit counting, cross-system mapping, capacity-cost decisions or practice redesign requires consulting FPF Tools.",
         "author": "Anna Lubenchenko",
@@ -1238,7 +1238,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.1.0",
+        "unit_version": "0.1.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/mcp-retrieval-and-fpf-reference.md"
