@@ -2,14 +2,14 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.17.0
+version: 0.17.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
-updated: 2026-12-03
+updated: 2026-12-05
 topics:
   - library-use
 intended_use: Resolve an AOM source identifier to its author, edition, contribution and public source locator while preserving attribution and the source's scope.
@@ -276,6 +276,15 @@ Henry R. Neave, *Organization as a System*.
 **Edition and sections:** Russian edition, Alpina Publisher, 2014; ISBN 978-5-9614-3317-3; chapter 4, pp. 144–146 and 149–152
 
 **Contribution used in AOM:** M12 distinguishes disturbance introduced by reactive adjustment, required immediate responses, and process limits versus requirements. Its analytical doubling of variance holds only under the supplied additive, independent, immediate-response assumptions. A well-designed controller or a correction of a real fault can instead reduce variation.
+
+<a id="OM.G08:NEAVE-2014-CH11"></a>
+### Organization as a System — loss within tolerance
+
+Henry R. Neave, *Organization as a System*.
+
+**Edition and sections:** Russian edition, Alpina Publisher, 2014; ISBN 978-5-9614-3317-3; chapter 11
+
+**Contribution used in AOM:** P20 and P18 apply the distinction that meeting a binary specification or SLA threshold does not establish the absence of avoidable loss for recipients or downstream operations, and that a stable process with chronically unsatisfactory output requires system redesign rather than reactive adjustment.
 
 <a id="OM.G08:NIST-SEMATECH-6.3.2"></a>
 ### NIST/SEMATECH e-Handbook of Statistical Methods
@@ -719,3 +728,33 @@ The authored case application supplies sufficient context for the actual recipie
 Maxim Ilyakhov, *Текст по полочкам. Краткое пособие по деловой переписке*, electronic edition, 2022. G16 uses selected complete textual sections at physical PDF pages 13–16, 42–46 and 128–130 in the supplied 155-page edition. These concern separately actionable requests, context for the reader and a task's result, timing, inputs and receiving use.
 
 The case application retains identity across correspondence, makes independent actions discernible and prepares a practical next step. It does not impose a separate case per message, mandatory acknowledgment, a universal right to decline or authority created by wording. Examples are newly authored.
+
+<a id="OM.G08:FPF-OPS15-5ce4207"></a>
+### OPS.15 — decision-specific operating accounts
+
+Anatoly Levenchuk, FPF Library, CC BY 4.0, source commit `5ce420715e5c6924280ce3c53374995af9261af1`. [OPS.15, retained passage](https://github.com/ailev/FPF/blob/5ce420715e5c6924280ce3c53374995af9261af1/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4863-L5065). Supplies decision-specific indicator framing tied to actual readers, receiving questions and stopping boundaries in P20.
+
+<a id="OM.G08:FPF-OPS21-5ce4207"></a>
+### OPS.21 — operating aims, targets and comparisons
+
+Anatoly Levenchuk, FPF Library, CC BY 4.0, source commit `5ce420715e5c6924280ce3c53374995af9261af1`. [OPS.21, retained passage](https://github.com/ailev/FPF/blob/5ce420715e5c6924280ce3c53374995af9261af1/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6596-L6752). Supplies choosing comparison bases and separating target uses before fixing numbers in P20.
+
+<a id="OM.G08:FPF-OPS22-5ce4207"></a>
+### OPS.22 — interpreting period performance and choosing responses
+
+Anatoly Levenchuk, FPF Library, CC BY 4.0, source commit `5ce420715e5c6924280ce3c53374995af9261af1`. [OPS.22, retained passage](https://github.com/ailev/FPF/blob/5ce420715e5c6924280ce3c53374995af9261af1/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6753-L6911). Supplies periodic performance interpretation, examining conditions and trade-offs, and choosing proportionate operating responses in P18.
+
+<a id="OM.G08:FPF-E13-5ce4207"></a>
+### E.13 — pragmatic utility and proxy-to-value alignment
+
+Anatoly Levenchuk, FPF Library, CC BY 4.0, source commit `5ce420715e5c6924280ce3c53374995af9261af1`. [E.13, retained passage](https://github.com/ailev/FPF/blob/5ce420715e5c6924280ce3c53374995af9261af1/FPF-Spec.md?plain=1#L112608-L112819). Supplies naming recipient value before proxies, typing proxy uses and checking what got worse in P20.
+
+<a id="OM.G08:FPF-C16-5ce4207"></a>
+### C.16 — measurement and metrics characterization
+
+Anatoly Levenchuk, FPF Library, CC BY 4.0, source commit `5ce420715e5c6924280ce3c53374995af9261af1`. [C.16, retained passage](https://github.com/ailev/FPF/blob/5ce420715e5c6924280ce3c53374995af9261af1/FPF-Spec.md?plain=1#L61367-L61742). Supplies fixing measurand, subject, scale resolution, unit and time stance before interpreting operating numbers in P20.
+
+<a id="OM.G08:FPF-C18-5ce4207"></a>
+### C.18 — policy-pin regime boundaries
+
+Anatoly Levenchuk, FPF Library, CC BY 4.0, source commit `5ce420715e5c6924280ce3c53374995af9261af1`. [C.18, retained passage](https://github.com/ailev/FPF/blob/5ce420715e5c6924280ce3c53374995af9261af1/FPF-Spec.md?plain=1#L63845-L64192). Supplies pinning regime boundaries so period comparisons do not splice incompatible rules or granularity in P20 and P18.

@@ -117,8 +117,103 @@
         "target": "OM.P19"
       },
       "direction": "source_result_to_target_input"
+    },
+    {
+      "source": "OM.P20",
+      "target": "OM.P02",
+      "trigger": "The proposed indicator depends on existing records whose coverage, timestamps, definitions or exclusions are unverified.",
+      "source_result": "Named decision, measurand, counted unit, clock, boundary events and required coverage.",
+      "target_input": "Claim, source records and attainable discriminating evidence.",
+      "preserved_conditions": "Declared subject, clock resolution, unfinished-work rules and zero-versus-unknown distinction.",
+      "remaining_question": "What do the actual historical records establish under this measurement contract?",
+      "receiver_use": "The analyst returns a qualified baseline or exact evidence gap.",
+      "stop_or_reuse": "Reuse already qualified records when they match the exact unit, clock and boundary; stop if no historical baseline is needed yet.",
+      "counterexample": "A clean indicator specification does not establish that historical tracker exports actually captured the declared boundary.",
+      "new_burden": "Count only the extraction, reconciliation and verification work actually required by this continuation.",
+      "metadata_edge": {
+        "source": "OM.P20",
+        "type": "continues_with",
+        "target": "OM.P02"
+      },
+      "direction": "source_result_to_target_input"
+    },
+    {
+      "source": "OM.P20",
+      "target": "OM.P18",
+      "trigger": "Observed period results, alerts or post-change trade-offs now require interpretation and a supported response.",
+      "source_result": "Indicator contract, declared roles, paired counter-measures, comparison basis and active policy pin.",
+      "target_input": "Qualified period observations, active regime boundaries and governing response policy.",
+      "preserved_conditions": "Distinct indicator roles, paired protections, policy-pin split and independent obligations.",
+      "remaining_question": "What do the period signals establish and which response is proportionate?",
+      "receiver_use": "The operating owner chooses observation, repair, redesign or commitment revision.",
+      "stop_or_reuse": "Stop after delivering the indicator contract when no current period review or response decision is requested.",
+      "counterexample": "Choosing a metric contract does not itself evaluate the current period or authorize an intervention.",
+      "new_burden": "Count only the review and follow-up work actually required by this continuation.",
+      "metadata_edge": {
+        "source": "OM.P20",
+        "type": "continues_with",
+        "target": "OM.P18"
+      },
+      "direction": "source_result_to_target_input"
+    },
+    {
+      "source": "OM.P20",
+      "target": "OM.P10",
+      "trigger": "A stable but unsatisfactory outcome or a proposed workflow change requires a bounded comparison under protected conditions.",
+      "source_result": "Principal recipient outcome, paired counter-measures, policy-pin boundary and practically meaningful difference.",
+      "target_input": "Candidate practice change, comparison unit, principal result and protection rules.",
+      "preserved_conditions": "Recipient-value anchor, paired counter-measures, shared-resource accounting and active commitments.",
+      "remaining_question": "Does the proposed practice change improve the protected recipient outcome without unacceptable side effects?",
+      "receiver_use": "The decision holder decides whether to retain, revise, narrow or stop the change.",
+      "stop_or_reuse": "Stop at indicator design when no intervention or practice trial is being evaluated.",
+      "counterexample": "Defining a target or dashboard does not establish that a proposed workflow change will achieve it.",
+      "new_burden": "Count only the trial, support and verification burden actually required by this continuation.",
+      "metadata_edge": {
+        "source": "OM.P20",
+        "type": "continues_with",
+        "target": "OM.P10"
+      },
+      "direction": "source_result_to_target_input"
+    },
+    {
+      "source": "OM.P18",
+      "target": "OM.P10",
+      "trigger": "The period review shows chronic inability to meet requirements or needs a bounded comparison of a policy or method change.",
+      "source_result": "Qualified period baseline, policy-pin boundary, diverging trade-offs and protected conditions.",
+      "target_input": "Named candidate change, current evidence, comparison rules and protections.",
+      "preserved_conditions": "Independent protections, active commitments and comparability across the policy pin.",
+      "remaining_question": "Which practice or system change should be tested, retained, narrowed or stopped?",
+      "receiver_use": "The operating owner obtains a bounded change decision instead of reactive tinkering.",
+      "stop_or_reuse": "Stop at the period disposition when existing policy and current evidence already settle the response.",
+      "counterexample": "A single period fluctuation inside ordinary variation does not justify launching a practice-change trial.",
+      "new_burden": "Count only the preparation, trial and review work actually required by this continuation.",
+      "metadata_edge": {
+        "source": "OM.P18",
+        "type": "continues_with",
+        "target": "OM.P10"
+      },
+      "direction": "source_result_to_target_input"
+    },
+    {
+      "source": "OM.P18",
+      "target": "OM.P20",
+      "trigger": "The review reveals that current indicators hide recipient harm, omit handoff waiting or conflate targets with forecasts or gates.",
+      "source_result": "Observed indicator blind spot, affected decision and protected quality left unmeasured.",
+      "target_input": "Operating decisions, recipients, mandatory protections and available event sources.",
+      "preserved_conditions": "Observed recipient harm, historical baseline records and active obligations.",
+      "remaining_question": "Which indicator contract, roles and counter-measures will support the actual decision without proxy distortion?",
+      "receiver_use": "The operating owner replaces distorting metrics with a tethered contract and policy pin.",
+      "stop_or_reuse": "Reuse an adequate indicator contract when the review only requires an operating response.",
+      "counterexample": "An unfavorable period result under a valid indicator is not by itself a reason to change the metric.",
+      "new_burden": "Count only the indicator redesign and baseline-pinning work actually required by this continuation.",
+      "metadata_edge": {
+        "source": "OM.P18",
+        "type": "continues_with",
+        "target": "OM.P20"
+      },
+      "direction": "source_result_to_target_input"
     }
   ],
-  "version": "0.1.2",
+  "version": "0.1.3",
   "relation_dictionary": "relation-types.json"
 }

@@ -37,6 +37,7 @@ EXAMPLES = {
     'OM.P17': ('Do they follow the new procedure?', 'Сотрудники соблюдают новый регламент после обучения?'),
     'OM.P18': ('When should we restart after the alert?', 'Когда возобновлять работу после сигнала?'),
     'OM.P19': ('Can we add a project with the same specialists?', 'Можно запустить проект с учётом прежних обязательств?'),
+    'OM.P20': ('How should we choose operating metrics and targets for our service?', 'Как выбрать и настроить систему показателей и целей для сервиса?'),
 }
 
 
@@ -200,7 +201,7 @@ class SituationTests(unittest.TestCase):
         index_path = self.store / 'snapshots' / self.snapshot / 'index.sqlite'
         with closing(sqlite3.connect(index_path.as_uri() + '?mode=ro', uri=True)) as conn:
             count = conn.execute("SELECT COUNT(*) FROM situation_cards").fetchone()[0]
-        self.assertEqual(54, count)
+        self.assertEqual(55, count)
         probes = (
             ('Операционное управление на производстве и цеховой поток', 'OM.G10', 'guide'),
             ('Локальная автономия команд или общий контроль и надзор?', 'OM.T02', 'tradeoff'),
@@ -242,6 +243,10 @@ class SituationTests(unittest.TestCase):
             ('batch size lead time', {}, {'OM.P05', 'OM.P02'}),
             ('cache reuse checks', {}, {'OM.M10'}),
             ('software release workflow', {'topic': 'software-operations'}, {'OM.G09', 'OM.P15'}),
+            ('choose operating metrics and KPIs without gaming', {}, {'OM.P20'}),
+            ('как выбрать систему метрик и целей для команды', {}, {'OM.P20'}),
+            ('quarterly period review after a policy change with diverging metrics', {}, {'OM.P18'}),
+            ('разобрать итоги квартала и разнонаправленные показатели после смены политики', {}, {'OM.P18'}),
         )
         for query, opts, expected_any in cases:
             with self.subTest(query=query, opts=opts):
