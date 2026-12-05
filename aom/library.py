@@ -49,7 +49,16 @@ STARTUP_BATCH_BYTES = 65536
 MAX_BATCH_BYTES = 131072
 # Change this value when result ordering, filtering, or continuation semantics
 # change. Content identity alone cannot bind a cursor to serving-code behavior.
-CURSOR_RULES_VERSION = "aom-read-order-and-cursor-v7"
+CURSOR_RULES_VERSION = "aom-read-order-and-cursor-v8"
+_BIBLIOGRAPHIC_TERMS = frozenset({
+    "bibliography", "author", "authors", "edition", "editions",
+    "license", "licensing", "attribution", "source", "sources", "citation", "citations",
+})
+
+
+def _is_bibliographic_query(query, terms):
+    lowered = query.casefold()
+    return "om.g08" in lowered or "source:" in lowered or bool(set(terms) & _BIBLIOGRAPHIC_TERMS)
 PARAMETERS = {
     "get_corpus_status": ({"include_guide"}, set()),
     "list_publications": ({"cursor", "limit", "expected_snapshot"}, set()),
@@ -969,8 +978,10 @@ class Library:
                         "WHERE search_index MATCH ?) THEN 1 ELSE 0 END" for _ in expressions)
                     ranking.append("(" + coverage + ") DESC")
                     ranking_values.extend(expressions)
+            bibliographic = _is_bibliographic_query(query, terms)
+            bib_order = [] if bibliographic else ["CASE WHEN u.id = 'OM.G08' THEN 1 ELSE 0 END ASC"]
             ordering = " ORDER BY " + ", ".join(
-                [*ranking, "bm25(search_index, 0.0, 12.0, 1.0)", "u.id"])
+                [*bib_order, *ranking, "bm25(search_index, 0.0, 12.0, 1.0)", "u.id"])
         unfiltered, parameters = select, tuple(values)
         if "kind" in args:
             select += " AND u.kind = ?"
@@ -1010,8 +1021,9 @@ class Library:
             if "topic" in args:
                 q_select += " AND EXISTS (SELECT 1 FROM json_each(u.topics) WHERE value = ?)"
                 q_values.append(args["topic"])
+            q_bib_prefix = "" if _is_bibliographic_query(query, terms) else "CASE WHEN u.id = 'OM.G08' THEN 1 ELSE 0 END ASC, "
             q_ordering = (
-                " ORDER BY (" + hit_sum + ") DESC, (" + title_sum + ") DESC, "
+                " ORDER BY " + q_bib_prefix + "(" + hit_sum + ") DESC, (" + title_sum + ") DESC, "
                 "bm25(search_index, 0.0, 12.0, 1.0), u.id"
             )
             q_rank_vals = [*hit_exprs, *title_exprs]
@@ -1033,8 +1045,14 @@ class Library:
             phase1_empty = (not ids) and (
                 position == 0 or connection.execute("SELECT 1 FROM (" + select + ") LIMIT 1", values).fetchone() is None
             )
-            if phase1_empty and min_hits is not None:
-                # Phase 2: Stemmed Quorum BM25 only when Phase 1 Strict AND found 0 hits.
+            phase1_only_bib = (
+                (not phase1_empty)
+                and can_relax
+                and (not _is_bibliographic_query(query, terms))
+                and connection.execute("SELECT 1 FROM (" + select + ") WHERE id != 'OM.G08' LIMIT 1", values).fetchone() is None
+            )
+            if (phase1_empty or phase1_only_bib) and min_hits is not None:
+                # Phase 2: Stemmed Quorum BM25 when Phase 1 Strict AND found 0 substantive hits.
                 q_unfiltered, q_params, q_select, q_values, q_ordering, q_rank_vals = _quorum_query()
                 ids = [row[0] for row in connection.execute(
                     q_select + q_ordering + " LIMIT ? OFFSET ?",

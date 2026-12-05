@@ -3111,6 +3111,7 @@
       "properties": {
         "language": {"enum": ["en", "ru"]},
         "status": {"enum": ["suggested", "clarify", "no_match"]},
+        "matched_across_library": {"type": "boolean"},
         "question": {"type": "string", "minLength": 1},
         "message": {"type": "string", "minLength": 1},
         "candidates": {
