@@ -200,9 +200,8 @@ def served_identity(origin):
                 async with ClientSession(incoming, outgoing) as client:
                     server = (await client.initialize()).server_info
                     reply = await client.call_tool('get_corpus_status', {})
-                    value = reply.structured_content
-                    if value is None:
-                        value = json.loads(reply.content[0].text, object_pairs_hook=_unique)
+                    value = (json.loads(reply.content[0].text, object_pairs_hook=_unique)
+                             if getattr(reply, 'content', None) else reply.structured_content)
                     if (reply.is_error or server.name != 'AI Operations Manager' or value.get('status') != 'ok'
                             or value.get('tool') != 'get_corpus_status'
                             or not DIGEST.fullmatch(value.get('snapshot', ''))

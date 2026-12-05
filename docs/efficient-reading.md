@@ -53,7 +53,7 @@ The application response retains its normal `tool`, `status` and `snapshot` enve
 
 `detail_level` defaults to `compact`. Both compact and full detail return canonical text; full detail adds the detailed unit metadata. In compact mode, each reading includes a `metadata_request` for the full selected-unit card at the same snapshot. Execute it when the source records, authored relation conditions or section inventory are needed. Their omission from compact metadata does not mean they are absent.
 
-`max_bytes` defaults to 32,768 and accepts 4,096–131,072. It bounds the entire serialized application response in UTF-8, including errors, metadata and the continuation request. A small budget can require more calls. MCP carries the application JSON as both a text content block and structured content for compatibility, with transport overhead around them; the MCP response can therefore exceed the application byte limit. The byte limit is not a token budget.
+`max_bytes` defaults to 32,768 and accepts 4,096–131,072. It bounds the entire serialized application response in UTF-8, including errors, metadata and the continuation request. A small budget can require more calls. MCP carries the application JSON in the primary text content block, with any retrieval hint, editorial guidance and transport framing around it; the MCP response can therefore exceed the application byte limit. The byte limit is not a token budget.
 
 ## Finish portions before using a method
 
@@ -71,7 +71,7 @@ Each entry in `data.routes` carries `id`, `status` and either `data` with the se
 
 ## Compatibility, costs and verification
 
-All eight tools are read-only. The new `read_materials` operation is application-level grouping: each MCP call still invokes one tool through the standard request envelope. It does not require JSON-RPC batch support. The adapter retains both the JSON text content and matching structured content so existing clients can read the same application result. The MCP specification describes [tool result compatibility](https://modelcontextprotocol.io/specification/2026-07-28/server/tools); [the 2025-06-18 changelog](https://modelcontextprotocol.io/specification/2025-06-18/changelog) records removal of protocol-level JSON-RPC batching.
+All eight tools are read-only. The new `read_materials` operation is application-level grouping: each MCP call still invokes one tool through the standard request envelope. It does not require JSON-RPC batch support. Because the tools declare no `outputSchema`, the adapter returns the application JSON once in the primary text content block without duplicating it in `structuredContent`. The MCP specification describes [tool result compatibility](https://modelcontextprotocol.io/specification/2026-07-28/server/tools); [the 2025-06-18 changelog](https://modelcontextprotocol.io/specification/2025-06-18/changelog) records removal of protocol-level JSON-RPC batching.
 
 Normal library operations use no model inference and require no model API key. Hosting, bandwidth and the client's model are separate costs. The changes avoid specific repeated payloads or round trips, but measured savings depend on which materials are needed, their size, the chosen byte budget and the client's handling of tool results. No percentage, latency improvement or model-cost reduction is established by the interface alone.
 

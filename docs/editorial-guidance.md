@@ -23,12 +23,12 @@ successful `get_corpus_status` response. Both ordinary status calls and
 continuation of the canonical guide. Status delivery is the fallback for clients
 that do not expose initialization instructions to their model.
 
-The extra block follows the existing application JSON and any retrieval hint.
+The extra block follows the existing application JSON text block and any retrieval hint.
 Its `audience: ["assistant"]` annotation describes its intended recipient. The
-application's `structuredContent`, tool input schemas, canonical text and content
+application JSON payload, tool input schemas, canonical text and content
 hashes retain their meaning. The recommendations are not repeated on every
 search or read, or copied into tool descriptions. A client that keeps only
-structured results and ignores initialization will not receive them in its
+the primary payload or discards secondary text blocks and ignores initialization will not receive them in its
 model context; this implementation cannot compel a host application to use them.
 
 The recommendations apply to the current AOM-assisted work. They ask for direct,

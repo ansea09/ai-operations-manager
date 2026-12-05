@@ -119,6 +119,10 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                         await client.initialize()
                         yield client
 
+    def payload(self, response):
+        self.assertIsNone(response.structured_content)
+        return json.loads(response.content[0].text)
+
     async def test_discover_and_initialize_open_the_same_source(self):
         async with self.app.router.lifespan_context(self.app), self.web() as http:
             reads = []
@@ -132,15 +136,17 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                     self.assertTrue(all(tool.annotations.read_only_hint for tool in tools.tools))
                     result = await client.call_tool('search', {'query': 'Работу передали, непонятно кто принял.'})
                     self.assertFalse(result.is_error)
-                    self.assertEqual(self.public, result.structured_content['snapshot'])
-                    choice = result.structured_content['data']['situation_suggestions']['candidates'][0]
+                    body = self.payload(result)
+                    self.assertEqual(self.public, body['snapshot'])
+                    choice = body['data']['situation_suggestions']['candidates'][0]
                     self.assertEqual('OM.P12', choice['unit'])
                     self.assertEqual('pattern', choice['kind'])
                     request = choice['request']
                     reply = await client.call_tool(request['tool'], request['arguments'])
-                    self.assertEqual(self.public, reply.structured_content['snapshot'])
-                    self.assertTrue(reply.structured_content['data']['complete'])
-                    reads.append(reply.structured_content['data']['text'])
+                    reply_body = self.payload(reply)
+                    self.assertEqual(self.public, reply_body['snapshot'])
+                    self.assertTrue(reply_body['data']['complete'])
+                    reads.append(reply_body['data']['text'])
             self.assertEqual(reads[0], reads[1])
 
     async def test_public_client_reads_exact_body_without_authentication(self):
@@ -148,7 +154,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
         unit = next(x for x in selection['units'] if x['metadata']['id']=='OM.P12')
         async with self.session() as client:
             tools = await client.list_tools(); self.assertEqual(8, len(tools.tools))
-            result = (await client.call_tool('read_pattern', {'pattern_id':'OM.P12','expected_snapshot':self.public})).structured_content
+            result = self.payload(await client.call_tool('read_pattern', {'pattern_id':'OM.P12','expected_snapshot':self.public}))
             self.assertEqual('ok', result['status']); self.assertTrue(result['data']['complete'])
             self.assertEqual((ROOT/unit['path']).read_bytes(), result['data']['text'].encode())
         async with self.web() as web:
@@ -210,9 +216,9 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                             async with ClientSession(read, write) as client:
                                 initialized = await client.initialize()
                                 self.assertEqual('0.28.0', initialized.server_info.version)
-                                status = (await client.call_tool('get_corpus_status', {})).structured_content
+                                status = self.payload(await client.call_tool('get_corpus_status', {}))
                                 self.assertEqual('ok', status['status']); self.assertEqual(self.public, status['snapshot'])
-                                result = (await client.call_tool('read_pattern', {'pattern_id': 'OM.P12', 'expected_snapshot': self.public})).structured_content
+                                result = self.payload(await client.call_tool('read_pattern', {'pattern_id': 'OM.P12', 'expected_snapshot': self.public}))
                                 self.assertTrue(result['data']['complete'])
 
     async def test_mcp_endpoint_probes_on_both_paths(self):
@@ -268,7 +274,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                                 self.assertEqual(initialized.server_info.version, entry['data']['version'])
                                 server_icon, = initialized.server_info.icons
                                 self.assertEqual(settings.origin + '/assets/mark.svg', server_icon.src)
-                                result = (await client.call_tool('get_corpus_status', {})).structured_content
+                                result = self.payload(await client.call_tool('get_corpus_status', {}))
                                 self.assertEqual('ok', result['status'])
                                 self.assertEqual(self.public, result['snapshot'])
 
@@ -302,7 +308,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                 async with streamable_http_client(self.settings.origin + '/mcp/', http_client=http) as (read, write):
                     async with ClientSession(read, write) as client:
                         await client.initialize()
-                        result = (await client.call_tool('get_corpus_status', {})).structured_content
+                        result = self.payload(await client.call_tool('get_corpus_status', {}))
                         self.assertEqual('ok', result['status'])
                         self.assertEqual(self.public, result['snapshot'])
 
@@ -453,8 +459,8 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn('Open the current edition', page.text)
                 reply = await client.call_tool('read_section', args)
                 self.assertTrue(reply.is_error)
-                self.assertEqual('snapshot_mismatch', reply.structured_content['error']['code'])
-                self.assertEqual(reply.structured_content, json.loads(reply.content[0].text))
+                self.assertIsNone(reply.structured_content)
+                self.assertEqual('snapshot_mismatch', json.loads(reply.content[0].text)['error']['code'])
                 self.assertIn(target, reply.content[1].text)
                 self.assertIn(digest, reply.content[1].text)
                 pattern = await client.call_tool('read_pattern', {'pattern_id': 'OM.P02', 'expected_snapshot': old})
@@ -607,7 +613,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                     async with streamable_http_client(origin+'/mcp', http_client=http) as (read, write):
                         async with ClientSession(read, write) as client:
                             await client.initialize()
-                            self.assertEqual('ok', (await client.call_tool('get_corpus_status', {})).structured_content['status'])
+                            self.assertEqual('ok', self.payload(await client.call_tool('get_corpus_status', {}))['status'])
                     for authority in ('library.example', 'library.example:443', 'alias.example', 'alias.example:443',
                                       'library.example:9443', 'alias.example:8443'):
                         with self.subTest(authority=authority):
@@ -617,7 +623,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
     async def test_internal_promotion_blocks_all_public_reading_routes_and_tools(self):
         async with self.session() as client:
             activate(self.store, self.internal, self.public)
-            result = (await client.call_tool('get_corpus_status', {})).structured_content
+            result = self.payload(await client.call_tool('get_corpus_status', {}))
             self.assertEqual('unavailable', result['error']['code']); self.assertEqual('unavailable', result['snapshot'])
             self.assertNotIn('FIX.', json.dumps(result))
             async with self.web() as web:
@@ -627,7 +633,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                         response = await web.get(path); self.assertEqual(503, response.status_code)
                         self.assertNotIn(self.internal, response.text)
             activate(self.store, self.public, self.internal, rollback=True)
-            result = (await client.call_tool('get_corpus_status', {})).structured_content
+            result = self.payload(await client.call_tool('get_corpus_status', {}))
             self.assertEqual('ok', result['status'])
 
     async def test_admission_and_read_use_one_resolved_snapshot(self):
@@ -807,7 +813,9 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
 
             def data(response):
                 self.assertEqual(200, response.status_code)
-                body = response.json()['result']['structuredContent']
+                rpc_result = response.json()['result']
+                self.assertNotIn('structuredContent', rpc_result)
+                body = json.loads(rpc_result['content'][0]['text'])
                 self.assertEqual(('ok', self.public), (body['status'], body['snapshot']))
                 return body['data']
 
@@ -943,7 +951,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
         record_disposition(self.store,self.public,'available',reason=marker,
                            decision_ref=marker,expected_revision=0)
         async with self.session() as client:
-            result=(await client.call_tool('get_corpus_status',{})).structured_content
+            result=self.payload(await client.call_tool('get_corpus_status',{}))
             self.assertEqual('ok',result['status']); self.assertNotIn(marker,json.dumps(result))
             self.assertNotIn('decision_ref',json.dumps(result))
 

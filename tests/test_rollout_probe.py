@@ -57,7 +57,7 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
              'content_sha256': 'bad' if bad_digest else hashlib.sha256(text.encode()).hexdigest()})
         content = {'tool': name, 'status': 'ok', 'snapshot': 'a' * 64, 'data': data}
         return {'jsonrpc': '2.0', 'id': value['id'], 'result': {
-            'content': [{'type': 'text', 'text': json.dumps(content)}], 'structuredContent': content}}
+            'content': [{'type': 'text', 'text': json.dumps(content)}]}}
 
     async def fixture_probe(self, *, failures=1, mode='operational', bad_digest=False,
                             slow=False, sample_timeout=2):
@@ -392,6 +392,15 @@ class ProbeTests(unittest.IsolatedAsyncioTestCase):
                           (httpx2.PoolTimeout, 'pool'), (httpx2.WriteTimeout, 'write'), (TimeoutError, 'operation')):
             self.assertEqual({'reason': 'timeout', 'timeout_kind': kind},
                              probe.failure(ExceptionGroup('private', [cls('private')])) )
+
+    def test_tool_payload_reads_text_content_and_falls_back_to_structured_content(self):
+        payload = {'tool': 'get_corpus_status', 'status': 'ok', 'snapshot': 'a' * 64, 'data': {}}
+        text_only = SimpleNamespace(content=[SimpleNamespace(type='text', text=json.dumps(payload))],
+                                    structured_content=None)
+        self.assertEqual(payload, probe.tool_payload(text_only))
+        legacy_only = SimpleNamespace(content=[], structured_content=payload)
+        self.assertEqual(payload, probe.tool_payload(legacy_only))
+        self.assertIsNone(probe.tool_payload(SimpleNamespace(content=[], structured_content=None)))
 
 
 if __name__ == '__main__':

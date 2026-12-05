@@ -54,7 +54,7 @@ class EditorialGuidanceTests(unittest.IsolatedAsyncioTestCase):
                         yield client, initialized
 
     def assert_delivery(self, response, expected, *, editorial):
-        self.assertEqual(expected, response.structured_content)
+        self.assertIsNone(response.structured_content)
         self.assertEqual(expected, json.loads(response.content[0].text))
         self.assertEqual(expected['status'] != 'ok', response.is_error)
         texts = [json.dumps(expected, ensure_ascii=False)]
@@ -64,7 +64,7 @@ class EditorialGuidanceTests(unittest.IsolatedAsyncioTestCase):
         if editorial:
             texts.append(EDITORIAL_GUIDANCE)
         self.assertEqual(texts, [block.text for block in response.content])
-        self.assertNotIn(MARKER, json.dumps(response.structured_content))
+        self.assertNotIn(MARKER, response.content[0].text)
         for block in response.content:
             self.assertEqual('text', block.type)
             if block.text == EDITORIAL_GUIDANCE:
@@ -97,7 +97,7 @@ class EditorialGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 response = await client.call_tool(request['tool'], request['arguments'])
                 self.assert_delivery(response, expected, editorial=True)
                 self.assertIn(PARTIAL_STARTUP, response.content[1].text)
-                startup = response.structured_content['data']['startup']
+                startup = json.loads(response.content[0].text)['data']['startup']
                 self.assertFalse(startup['complete'])
                 pieces = [startup['items'][0]['data']['text']]
                 for _ in range(32):
@@ -109,7 +109,7 @@ class EditorialGuidanceTests(unittest.IsolatedAsyncioTestCase):
                     expected = self.app.state.library.call(request)
                     response = await client.call_tool(request['tool'], request['arguments'])
                     self.assert_delivery(response, expected, editorial=False)
-                    startup = response.structured_content['data']
+                    startup = json.loads(response.content[0].text)['data']
                     part = startup['items'][0]['data']
                     self.assertEqual(sum(map(len, pieces)), part['offset'])
                     pieces.append(part['text'])
