@@ -2,11 +2,14 @@
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from copy import deepcopy
+import importlib.util
 import json
 import os
 from pathlib import Path
 import shutil
 import sqlite3
+import subprocess
+import sys
 import tempfile
 import threading
 import unicodedata
@@ -369,6 +372,61 @@ class PublicRuntimeBudgetTests(unittest.TestCase):
             restored = self._call(library, "backlinks", id="OM.P05", expected_snapshot=self.snapshot)
         self.assertEqual(indexed_responses["OM.P05"], restored)
         self.assertEqual([], [p.stem for p in restored_reads if p.parent.name == "content"])
+
+
+class ServerDecompositionTests(unittest.TestCase):
+    """Verify MCP adapter isolation from web routes and Markdown rendering (ARR-06)."""
+
+    def _run_python(self, code):
+        env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+        return subprocess.run(
+            [sys.executable, "-B", "-c", code],
+            cwd=ROOT,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+
+    def test_mcp_adapter_and_server_import_without_web_or_markdown_dependencies(self):
+        probe = (
+            "import json, sys\n"
+            "import aom.mcp_adapter, aom.server\n"
+            "forbidden = ['markdown_it', 'aom.reading', 'aom.web_routes', 'starlette', 'uvicorn']\n"
+            "loaded = [name for name in forbidden if name in sys.modules]\n"
+            "reexports = {\n"
+            "    'make_mcp': aom.server.make_mcp is aom.mcp_adapter.make_mcp,\n"
+            "    'run_stdio': aom.server.run_stdio is aom.mcp_adapter.run_stdio,\n"
+            "    'DESCRIPTIONS': aom.server.DESCRIPTIONS is aom.mcp_adapter.DESCRIPTIONS,\n"
+            "}\n"
+            "print(json.dumps({'loaded': loaded, 'reexports': reexports}))\n"
+        )
+        process = self._run_python(probe)
+        self.assertEqual(0, process.returncode, process.stderr)
+        payload = json.loads(process.stdout)
+        self.assertEqual([], payload["loaded"])
+        self.assertEqual({"make_mcp": True, "run_stdio": True, "DESCRIPTIONS": True}, payload["reexports"])
+
+    @unittest.skipUnless(importlib.util.find_spec("mcp") is not None, "MCP SDK not installed in this Python")
+    def test_make_mcp_runs_when_markdown_it_and_reading_are_blocked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Path(tmp) / "store"
+            manifest = build(ROOT / "examples/i1/s1", ROOT / "examples/i1/s1/selection.json", store)
+            activate(store, manifest["snapshot"], None)
+            probe = (
+                "import sys\n"
+                "from pathlib import Path\n"
+                "sys.modules['markdown_it'] = None\n"
+                "sys.modules['aom.reading'] = None\n"
+                "sys.modules['aom.web_routes'] = None\n"
+                "from aom.library import Library\n"
+                "from aom.mcp_adapter import make_mcp\n"
+                f"server = make_mcp(Library(Path({str(store)!r})))\n"
+                "assert server.name == 'AI Operations Manager'\n"
+                "assert 'aom.server' not in sys.modules\n"
+            )
+            process = self._run_python(probe)
+            self.assertEqual(0, process.returncode, process.stderr)
 
 
 if __name__ == "__main__":
