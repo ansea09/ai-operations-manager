@@ -2,12 +2,12 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.9.2
+version: 0.9.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-05
+updated: 2026-12-06
 editorial_status: published
 distribution: public
 topics:
@@ -66,6 +66,9 @@ relations:
   - type: explains
     target: OM.P05
     note: Selects and checks deadline margin, eligible prepared work and usable qualified capacity for software delivery and continuing service.
+  - type: explains
+    target: OM.G18
+    note: Routes delivery telemetry, DORA metrics, tracker clock qualification and AI-pipeline flow questions to the dedicated software subprofile.
 ---
 
 # Software Operations
@@ -79,30 +82,31 @@ Separate delivery and investment decisions. Count shared work once.
 
 **Software guides**
 
-- [What can we promise this customer?](software-project-organizations.md#OM.G13:commitment) Separate agreement, forecast and changes needing approval.
+- [What can we promise this customer?](software-project-organizations.md#OM.G13:commitment) Separate agreement, forecast and approval.
 - [Did the customer change the requirement?](software-project-organizations.md#OM.G13:requirement-change) Trace changes.
-- [Should we invest in a change for this customer group?](software-product-organizations.md#OM.G14:product-investment) Compare options and missing evidence.
+- [Should we invest in a change for this customer group?](software-product-organizations.md#OM.G14:product-investment) Compare options and evidence.
 - [Does this tool or practice help product teams?](software-product-organizations.md#OM.G14:product-operations) Can the next team act?
 - [Can the assistant publish the customer update?](software-product-organizations.md#OM.G14:assistant-action) Check authority and delivery.
-- [What should the team track, split or count?](#OM.G09:choose-what-to-track) Separate work items, release candidates and counts.
+- [How should we use flow and DORA metrics?](software-delivery-telemetry.md) Check DORA, flow and pipeline signals.
+- [What should the team track, split or count?](#OM.G09:choose-what-to-track) Separate items, candidates and counts.
 - [Did we meet the sprint plan?](#OM.G09:sprint-scope) Compare original and revised scope.
 - [Do fewer bugs mean better quality?](#OM.G09:release-quality) Check user impact.
-- [What can the team start before a dependency is ready?](#OM.G09:portfolio-dependencies) Separate start and delivery.
+- [What can start before a dependency is ready?](#OM.G09:portfolio-dependencies) Separate start and delivery.
 - [Why does every release wait for the manager?](#OM.G09:team-decision-rights) Check access, authority and coordination.
-- [Did this release reach its intended users?](#OM.G09:identify-the-result) Check version, audience, access and acceptance.
-- [Pause planned work for an incident or operating signal?](#OM.G09:incident-priority) Start required response now.
+- [Did this release reach its intended users?](#OM.G09:identify-the-result) Check version, audience and acceptance.
+- [Pause work for an incident or signal?](#OM.G09:incident-priority) Start required response now.
 - [How much capacity should we reserve for incidents?](#OM.G09:buffers) Check overlapping calls and qualified cover.
 - [What changed our forecast?](software-project-organizations.md#OM.G13:replan-delivery) Reassess the promised date.
 - [Which milestone is at risk?](software-project-organizations.md#OM.G13:programme-milestone) Trace the delay.
 - [Can versions coexist?](#OM.G09:architecture-transition) Check recovery with the architect.
-- [Can we release this build?](#OM.G09:release-decision) Check release or expansion conditions.
+- [Can we release this build?](#OM.G09:release-decision) Check release conditions.
 - [Address technical debt now?](#OM.G09:technical-debt) Show CTO delivery and support costs.
 - [Can PMO compare team times?](#OM.G09:compare-teams) Match start and completion events.
 
 **Shared AOM methods**
 
-- [Can we start another project with the people already committed?](../patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md) Show displaced work and who can agree.
-- [Can recovery and planned work share the same people?](../patterns/OM.P05-protect-shared-capacity-and-control-release.md) Show feasible windows and service cover.
+- [Can we start another project with committed people?](../patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md) Show displaced work and authority.
+- [Can recovery and planned work share people?](../patterns/OM.P05-protect-shared-capacity-and-control-release.md) Show feasible windows and cover.
 - [Did anyone accept the handoff?](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md) Check responsibility and due action.
 
 Read applied methods in full. [Other questions](#OM.G09:choose-the-method)
@@ -268,7 +272,7 @@ Match accepted items to the original plan and each agreed revision at the same c
 
 All three reports retain 6/8 for the original selection. Call that share **commitment reliability** only if it measures a commitment under the team's rule. Replanning a forecast leaves any customer promise in force until the authorized parties change it. Suppose the Sprint Goal was to let a dispatcher reschedule a pickup. Check whether the dispatcher could do so by Friday. Even 100% of a revised list leaves that question open if H contained the only way to reschedule.
 
-If the dashboard calls a ratio **focus factor**, ask for its numerator, denominator, unit and period. For example, 60 hours spent on planned work out of 80 available hours measures allocation (75%). The same percentage of accepted items above answers a different question. [Reconcile the forecast and promise](../patterns/OM.P06-reconcile-scope-forecast-and-promise.md) if a delivery is at risk. [Account for displacement](../patterns/OM.P07-admit-an-expedite-and-account-for-displacement.md) if the urgent work changed another recipient's outlook.
+If the dashboard calls a ratio **focus factor**, ask for its numerator, denominator, unit and period. For example, 60 hours spent on planned work out of 80 available hours measures allocation (75%). The same percentage of accepted items above answers a different question. [Reconcile the forecast and promise](../patterns/OM.P06-reconcile-scope-forecast-and-promise.md) if a delivery is at risk. [Account for displacement](../patterns/OM.P07-admit-an-expedite-and-account-for-displacement.md) if the urgent work changed another recipient's outlook. When a team explicitly uses Scrum and wants flow metrics or probabilistic sprint forecasts—or needs to choose a flow unit outside Scrum without assuming Product Backlog Items—use [Software Delivery & Service Telemetry](software-delivery-telemetry.md#OM.G18:flow-units-scrum-boundary-and-batching).
 
 <a id="OM.G09:release-quality"></a>
 ## Do fewer bugs mean better quality?
