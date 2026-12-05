@@ -113,7 +113,7 @@ def binding_mismatch(binding, request):
             binding.get(field) != normalized.get(field)
             for field in ('publication', 'units', 'detail_level', 'max_bytes'))
     return binding['tool'] != request['tool'] or any(
-        binding.get(field) != args.get(field) for field in ('query', 'kind', 'topic'))
+        binding.get(field) != args.get(field) for field in ('query', 'publication', 'kind', 'topic'))
 
 
 def check_bundle(schema, bundle, relation_types):
@@ -174,6 +174,8 @@ def check_bundle(schema, bundle, relation_types):
             expected_error = 'unavailable'
         elif tool in ('get_table_of_contents', 'read_section', 'read_materials') and args['publication'] not in publications:
             expected_error = 'not_found'
+        elif tool == 'search' and 'publication' in args and args['publication'] not in publications:
+            expected_error = 'not_found'
         elif tool in ('read_pattern', 'read_section', 'backlinks'):
             uid = args.get('pattern_id', args.get('section', args.get('id')))
             if uid not in units:
@@ -221,6 +223,8 @@ def check_bundle(schema, bundle, relation_types):
         elif tool == 'search':
             # This is a fixed synthetic oracle, not a production search algorithm.
             expected_ids = sorted(units) if args['query'] == 'synthetic' else []
+            if args.get('publication'):
+                expected_ids = [i for i in expected_ids if units[i]['publication'] == args['publication']]
             if args.get('kind'):
                 expected_ids = [i for i in expected_ids if units[i]['kind'] == args['kind']]
             if args.get('topic'):

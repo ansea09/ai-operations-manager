@@ -303,10 +303,16 @@ class PublicRuntimeBudgetTests(unittest.TestCase):
         self.assertEqual(result_ids, content_reads)
         self.assertFalse(any(p.name == "index.sqlite" for p in all_reads))
 
+        _, _, default_reads = observe_reads(
+            lambda: self._call(library, "read_pattern", pattern_id="OM.P05", expected_snapshot=self.snapshot)
+        )
+        self.assertEqual(0, default_reads.count("OM.G08"))
+        self.assertEqual(["OM.P05"], default_reads)
+
         def warm_sequence():
             self._call(library, "get_corpus_status")
-            self._call(library, "read_pattern", pattern_id="OM.P05", expected_snapshot=self.snapshot)
-            self._call(library, "read_pattern", pattern_id="OM.P05", expected_snapshot=self.snapshot, limit=7)
+            self._call(library, "read_pattern", pattern_id="OM.P05", expected_snapshot=self.snapshot, detail_level="full")
+            self._call(library, "read_pattern", pattern_id="OM.P05", expected_snapshot=self.snapshot, limit=7, detail_level="full")
             return self._call(library, "search", query="throughput", limit=2, detail_level="compact")["data"]
 
         _, _, first_reads = observe_reads(warm_sequence)

@@ -274,6 +274,8 @@ def search_recovery(args, snapshot, *, empty, available_sections, rejected=False
     suggestions = []
     base = {"expected_snapshot": snapshot, "detail_level": args.get("detail_level", "compact"),
             "limit": args.get("limit", 20)}
+    if "publication" in args:
+        base["publication"] = args["publication"]
     if empty and filters and not rejected:
         retry = {**base, "query": query}
         if counts is not None and len(filters) == 2:

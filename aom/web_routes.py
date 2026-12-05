@@ -689,10 +689,10 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                 return result
             snapshot = result['snapshot']
             if 'publication' in args:
-                return await invoke('read_section', {**args, 'expected_snapshot': snapshot})
+                return await invoke('read_section', {**args, 'expected_snapshot': snapshot, 'detail_level': 'full'})
             for publication in result['data']['publications']:
                 read = await invoke('read_section', {**args, 'publication': publication['id'],
-                                                     'expected_snapshot': snapshot})
+                                                     'expected_snapshot': snapshot, 'detail_level': 'full'})
                 if read['status'] == 'ok' or read['error']['code'] != 'not_found':
                     return read
             cursor = result['data']['next_cursor']
@@ -712,7 +712,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                                       status=400)
                 args[name] = values[0]
         if 'snapshot' in query and 'publication' in query:
-            result = await invoke('read_section', args)
+            result = await invoke('read_section', {**args, 'detail_level': 'full'})
             if result['status'] == 'error' and result['error']['code'] == 'snapshot_mismatch':
                 return await stale_unit(args, result)
             return await render_unit(request, args, result, discovery=False)
@@ -740,7 +740,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             # Discovery may be withdrawn while known material remains readable.
             # Recheck the read so full withdrawal or an edition change cannot be
             # hidden by treating an unavailable catalogue as optional navigation.
-            result = await invoke('read_section', args)
+            result = await invoke('read_section', {**args, 'detail_level': 'full'})
             if result['status'] != 'ok': return await error(result)
             data, snapshot = result['data'], result['snapshot']
             card = data['unit']
