@@ -7,6 +7,7 @@ import re
 import sqlite3
 
 from .common import canonical_bytes, sha256_bytes
+from .discovery import profile_route
 
 
 RULES_PATH = Path(__file__).resolve().parents[1] / "corpus/en/contracts/pattern-situations.json"
@@ -64,7 +65,12 @@ def _ru_stem(word):
         return w
     for suffix in _RU_SUFFIXES:
         if w.endswith(suffix) and len(w) - len(suffix) >= 4:
-            return w[:-len(suffix)]
+            w = w[:-len(suffix)]
+            break
+    if w.endswith("енн") and len(w) - 3 >= 4:
+        return w[:-3]
+    if w.endswith("н") and len(w) - 1 >= 5:
+        return w[:-1]
     return w
 
 
@@ -246,11 +252,13 @@ def _select_candidates(query, language, eligible, index_path=None):
 
     rule_ids = sorted(rule_matches, key=lambda uid: (-rule_matches[uid], uid))
 
-    # Curated competing fork when multiple pattern rules match the exact fork pair.
+    # Curated competing fork when multiple pattern rules include an exact fork pair.
     if len(rule_ids) > 1:
+        top_rule_set = set(rule_ids[:MAX_CANDIDATES])
         for item in clarifications:
-            if set(rule_ids[:MAX_CANDIDATES]) == set(item["units"]):
-                return rule_ids[:MAX_CANDIDATES], item["question"][language]
+            if set(item["units"]).issubset(top_rule_set):
+                pair = [uid for uid in rule_ids if uid in item["units"]][:MAX_CANDIDATES]
+                return pair, item["question"][language]
 
     en_tokens, ru_tokens = _query_tokens(query)
     bm25_ids = _bm25_candidates(en_tokens, ru_tokens, eligible, usable, vocab_sha256, cards, index_path=index_path)
@@ -269,11 +277,12 @@ def _select_candidates(query, language, eligible, index_path=None):
 def situation_suggestions(query, snapshot, entries, *, index_path=None, topic=None, kind=None):
     """Project bilingual situation suggestions from the same admitted edition as the literal search."""
     language = "ru" if _RU.search(query) else "en"
+    across_library = topic is not None and profile_route(topic) is not None
     eligible = {
         uid: e["metadata"] for uid, e in entries.items()
         if e["metadata"]["publication"] == "AOM.Library"
         and (kind is None or e["metadata"]["kind"] == kind)
-        and (topic is None or topic in e["metadata"]["topics"])
+        and (topic is None or across_library or topic in e["metadata"]["topics"])
     }
     try:
         ids, question = _select_candidates(query, language, eligible, index_path=index_path)
@@ -283,6 +292,8 @@ def situation_suggestions(query, snapshot, entries, *, index_path=None, topic=No
         return None
 
     result = {"language": language, "candidates": []}
+    if across_library:
+        result["matched_across_library"] = True
     for uid in list(dict.fromkeys(i for i in ids if i in eligible))[:MAX_CANDIDATES]:
         meta = eligible[uid]
         candidate = {

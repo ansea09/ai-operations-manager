@@ -233,3 +233,40 @@ class SituationTests(unittest.TestCase):
         self.assertEqual(first['data']['total_matches'], second['data']['total_matches'])
         self.assertNotEqual(first['data']['results'][0]['id'], second['data']['results'][0]['id'])
         self.assertNotIn('situation_suggestions', second['data'])
+
+    def test_operational_release_flow_queries_surface_target_methods_without_bibliography_first(self):
+        cases = (
+            ('производственная линия релизов', {}, {'OM.P15'}),
+            ('release pipeline', {}, {'OM.P15'}),
+            ('production line release', {}, {'OM.P15', 'OM.G09'}),
+            ('batch size lead time', {}, {'OM.P05', 'OM.P02'}),
+            ('cache reuse checks', {}, {'OM.M10'}),
+            ('software release workflow', {'topic': 'software-operations'}, {'OM.G09', 'OM.P15'}),
+        )
+        for query, opts, expected_any in cases:
+            with self.subTest(query=query, opts=opts):
+                res = self.search(query, **opts)
+                self.assertEqual('ok', res['status'])
+                data = res['data']
+                result_ids = [r['id'] for r in data['results'][:3]]
+                if result_ids:
+                    self.assertNotEqual('OM.G08', result_ids[0])
+                sugg = data['situation_suggestions']
+                self.assertEqual([], validate(sugg, self.schema['$defs']['situation_suggestions'], self.schema))
+                self.assertEqual('suggested', sugg['status'])
+                sugg_ids = [c['unit'] for c in sugg['candidates'][:3]]
+                if opts.get('topic') == 'software-operations':
+                    self.assertTrue(sugg.get('matched_across_library'))
+                    self.assertIn('OM.P15', sugg_ids)
+                    self.assertEqual(['OM.G09'], [r['id'] for r in data['results']])
+                else:
+                    self.assertNotIn('matched_across_library', sugg)
+                self.assertTrue(set(result_ids + sugg_ids) & expected_any)
+
+    def test_ru_stem_aligns_noun_and_adjective_stems(self):
+        from aom.situations import _ru_stem
+        self.assertEqual('релиз', _ru_stem('релизов'))
+        self.assertEqual('релиз', _ru_stem('релизный'))
+        self.assertEqual('производств', _ru_stem('производство'))
+        self.assertEqual('производств', _ru_stem('производственная'))
+        self.assertEqual('обмен', _ru_stem('обмен'))
