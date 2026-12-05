@@ -433,7 +433,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertFalse(empty.card_ids)
             self.assertIn('No worked examples about library use in this edition', response.text)
             for label, filters, count in [
-                ('See all 3 worked examples', {'kind': ['case']}, 3),
+                ('See all 4 worked examples', {'kind': ['case']}, 4),
                 ('See all 7 materials about library use', {'topic': ['library-use']}, 7),
             ]:
                 link = empty.href_for(label)

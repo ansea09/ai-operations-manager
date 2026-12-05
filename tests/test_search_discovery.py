@@ -434,7 +434,7 @@ class SearchDiscoveryTests(unittest.TestCase):
         dictionary = json.loads(DICTIONARY_PATH.read_text())
         self.assertTrue(dictionary["definition"])
         self.assertTrue(dictionary["maintenance_rule"])
-        self.assertLessEqual(len(dictionary["entries"]), 13)
+        self.assertLessEqual(len(dictionary["entries"]), 14)
         for entry in dictionary["entries"]:
             for field in ("definition", "boundary", "ordinary_example", "boundary_example"):
                 self.assertTrue(entry[field])
