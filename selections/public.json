@@ -2386,7 +2386,7 @@
       "path": "corpus/en/patterns/OM.P10-test-a-practice-change-and-decide-what-to-keep.md"
     },
     {
-      "expected_body_sha256": "f1b14e16224cde623b22810e8f75ceaec51beca61cba970c5462da9b133fa228",
+      "expected_body_sha256": "61b333ce5144047074dddb8625d1d6972626b47c1a560ab3740147aafbe8421a",
       "metadata": {
         "applicability": "A plan, tracker or outcome report omits work that may affect the receiving decision.\nThe practitioner can inspect relevant work evidence and clarify its meaning with participants.",
         "author": "Anna Lubenchenko",
@@ -2435,13 +2435,13 @@
           "flow-capacity",
           "work-requests"
         ],
-        "unit_version": "0.3.8",
+        "unit_version": "0.3.9",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P11-discover-and-account-for-invisible-work.md"
     },
     {
-      "expected_body_sha256": "c24978bb09ce4cd74cd6ff6cbef937f63590442b4e21df3ae5c4e779893bc402",
+      "expected_body_sha256": "59a1583dc30464c8f585015dedcd78c603cdf22835b314ee7c32c70f799d0aa8",
       "metadata": {
         "applicability": "A request, completed contribution or expected acceptance has no reliable account of its next responsible step.\nThe practitioner can inspect the applicable handoff rule and evidence from the sending and receiving sides.",
         "author": "Anna Lubenchenko",
@@ -2481,13 +2481,13 @@
         "topics": [
           "handoffs-acceptance"
         ],
-        "unit_version": "0.4.4",
+        "unit_version": "0.4.5",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md"
     },
     {
-      "expected_body_sha256": "1fd00e30d1590b71df0b258c517e1f7de783ebee0dae81407111095684b19154",
+      "expected_body_sha256": "cceae4ccccacb4c5f8729d7641d58a992ae5e9e4a0c0ae7c888aae59daab274d",
       "metadata": {
         "applicability": "A request's purpose, evidence, intended change or consequential unknowns are unclear or contested.\nThe practitioner needs to distinguish a sound inquiry from a premature implementation request.",
         "author": "Anna Lubenchenko",
@@ -2524,13 +2524,13 @@
         "topics": [
           "work-requests"
         ],
-        "unit_version": "0.5.0",
+        "unit_version": "0.5.1",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P13-ground-and-qualify-a-work-request.md"
     },
     {
-      "expected_body_sha256": "28a11cde19ec8e5f6e84ffc0dd7ad8444779250bbaa20ff958212ac85394bb5a",
+      "expected_body_sha256": "34a5fc3dab041b76669356ae104a81d1410f979f9e961984706f5de54b46ad3c",
       "metadata": {
         "applicability": "A sufficiently grounded request leaves the method or actionable next step unresolved.\nSeveral approaches, an existing result or a conditional continuation may serve the current decision.",
         "author": "Anna Lubenchenko",
@@ -2580,7 +2580,7 @@
           "work-requests",
           "practice-capability"
         ],
-        "unit_version": "0.6.0",
+        "unit_version": "0.6.1",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P14-select-a-method-and-prepare-the-next-step.md"

@@ -2,9 +2,9 @@
 id: OM.P12
 kind: pattern
 title: Reconcile Handoffs and Recover Orphaned Work
-version: 0.4.4
+version: 0.4.5
 language: en
-updated: 2026-12-03
+updated: 2026-12-05
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -158,7 +158,7 @@ Stop when the necessary continuation has an adequate supported disposition and t
 <a id="OM.P12:grounds"></a>
 ## Checks and grounds
 
-The evaluation specification includes P12-A through P12-D: confirmed unclaimed review, supported acceptance outside the tracker, owned deferral/rejection/cancellation, and a versioned result with unresolved acceptance. Cross-cutting checks preserve branch identity, avoid duplicate replay and retain the original waiting origin.
+Representative boundary cases for this method distinguish a confirmed unclaimed review, supported acceptance recorded outside the tracker, an owned deferral, rejection or cancellation, and a versioned result with unresolved acceptance. Across these cases, preserve branch identity, avoid duplicate replay and retain the original waiting origin.
 
 The distinction between an event, its record, its participation in several cases and the scope of a completion claim reuses OPS.15.1 by Anatoly Levenchuk, FPF Library, read through MCP FPF Tools at snapshot `20261119T202929Z-3964e08513d7fa2d`, source commit `6888fbeafda36109c23755ae3bf8869c82d9cfc0`. Anna Lubenchenko wrote the handoff procedure and event vocabulary for AI Operations Manager. Use the receiving team’s own policy to determine who can accept the handoff. Examples are constructed. Source licensing is recorded in the [pinned FPF licensing notice](https://github.com/ailev/FPF/blob/6888fbeafda36109c23755ae3bf8869c82d9cfc0/LICENSING.md).
 

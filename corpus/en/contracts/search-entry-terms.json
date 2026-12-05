@@ -1,6 +1,6 @@
 {
   "schema_version": "aom-search-entry-terms-v1",
-  "dictionary_version": "1.16.0",
+  "dictionary_version": "1.17.0",
   "definition": "An entry term is a reader's wording that can lead to an authored operating question. It is a discovery aid, not a synonym assertion, diagnosis, or instruction to apply a method.",
   "maintenance_rule": "An editor adds or changes an entry only with an observed wording problem, an available authored source section, an ordinary example, a boundary example, and a regression check. Keep the list small; review terminology with changes to its source sections. Do not add private case text.",
   "matching_rule": "Match complete case-insensitive word sequences in the original query. Show at most two matching entries and two short English queries per entry. Working questions use the listed English word forms. A question matches an explicit phrase or one clue from each group in a rule, in any order. A single ambiguous symptom is insufficient. Exclusions apply to the whole question. Never change the submitted query automatically.",
@@ -605,6 +605,50 @@
       "source_sections": ["OM.G04:software-search-entry-points", "OM.G09:choose-the-method"],
       "ordinary_example": "A completed test result does not identify the next required action or its receiver.",
       "boundary_example": "A quality signal needs interpretation before anyone chooses an intervention."
+    },
+    {
+      "id": "operating-arrangement",
+      "input_terms": [
+        "production line",
+        "release pipeline",
+        "end-to-end workflow",
+        "end to end workflow",
+        "process map",
+        "value stream",
+        "производственная линия",
+        "производственной линии",
+        "конвейер",
+        "конвейер релизов",
+        "как устроен выпуск",
+        "схема процесса"
+      ],
+      "definition": "Reconstruct the end-to-end sequence of operations, shared resources, joins and acceptance conditions that carry work to its recipient.",
+      "boundary": "A process diagram or pipeline name alone does not establish actual bottlenecks, shared resource contention or acceptance rules; trace concrete episodes and records.",
+      "queries": ["operating arrangement", "release decision"],
+      "source_sections": ["OM.P15", "OM.G09:choose-the-method"],
+      "ordinary_example": "A team wants to map its release pipeline from pull request to verified production availability, including shared checks and approval gates.",
+      "boundary_example": "A single handoff is already known to be unclaimed; reconcile that transfer directly instead of redrawing the entire delivery line."
+    },
+    {
+      "id": "batch-and-flow-metrics",
+      "input_terms": [
+        "batch size",
+        "transfer batch",
+        "flow metrics",
+        "check reuse",
+        "cached checks",
+        "размер партии",
+        "передаточная партия",
+        "метрики потока",
+        "время цикла",
+        "кэш проверок"
+      ],
+      "definition": "Distinguish how work is batched and protected from how elapsed time, throughput and reusable check results are measured.",
+      "boundary": "A smaller batch or cached check does not by itself establish faster end-to-end delivery or a constraint buffer; qualify the counted unit, clock and invalidated checks.",
+      "queries": ["flow metrics", "buffer protection"],
+      "source_sections": ["OM.P02", "OM.P05", "OM.M10"],
+      "ordinary_example": "Multiple pull requests wait for one release train and the team wants to know why end-to-end median lead time exceeds the sum of stage medians.",
+      "boundary_example": "A single promised delivery date is at risk for a known customer order; reconcile the forecast and promise directly."
     }
   ]
 }
