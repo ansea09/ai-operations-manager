@@ -105,10 +105,10 @@
       "sha256": "16a1fe74f0cd32a940464ea8051709f21a8b542c5aa6c2ed9dc45801d111f6c0"
     },
     {
-      "bytes": 6568,
+      "bytes": 6611,
       "license": "MIT",
       "path": "aom/__main__.py",
-      "sha256": "ac638be79ce1bd29e0f4c13fc6a450d716ec426ddc34f0eb3e71288d51456792"
+      "sha256": "693ff0e4fe77c154ab1aa57be8f4c1c374a60abcec0c7d19f2b54521b8cb22fc"
     },
     {
       "bytes": 5768,
@@ -201,6 +201,12 @@
       "sha256": "5f5a117851c2217fd8bf8d40ee56c3e5e6f380d0fce81220de353dc5ed4b66f9"
     },
     {
+      "bytes": 10681,
+      "license": "MIT",
+      "path": "aom/mcp_adapter.py",
+      "sha256": "632019f775f6869d3f589509d33c4d5ee9ca06299ebbca9b86e993c80eca9903"
+    },
+    {
       "bytes": 7612,
       "license": "MIT",
       "path": "aom/navigation.py",
@@ -225,10 +231,10 @@
       "sha256": "97c92afc9c27d8a8ecfa16f7a08ccfa454efef122279f53d2e8fc741ce520f16"
     },
     {
-      "bytes": 25468,
+      "bytes": 25547,
       "license": "MIT",
       "path": "aom/release.py",
-      "sha256": "fe8b43c52a255fb51c1aeb14ad54c589559ea415278db2bb00339567190e2011"
+      "sha256": "d3815756314bb19b88eac5f37a4164132a90805d8a5c955c6e8ac413ac647bfb"
     },
     {
       "bytes": 14092,
@@ -243,10 +249,10 @@
       "sha256": "45f0becd36a812df6b5a44d1055c2420a62120616f9cbec958756f309574163f"
     },
     {
-      "bytes": 100078,
+      "bytes": 12586,
       "license": "MIT",
       "path": "aom/server.py",
-      "sha256": "a1eb4713bb0e583600a6d715cddb2608a562629b8a55fe808bfdcc7fbd7941e3"
+      "sha256": "ad1e102f4b75edc27726c2a84c064e3c6894034214281cafe860c6c31f3b4d51"
     },
     {
       "path": "aom/situations.py",
@@ -271,6 +277,12 @@
       "bytes": 17318,
       "sha256": "684ed564b2f5704c96de215c2c7e083af39bb1a5644e2b17bbc452dd23826bc9",
       "license": "MIT"
+    },
+    {
+      "bytes": 78029,
+      "license": "MIT",
+      "path": "aom/web_routes.py",
+      "sha256": "0b6909baefef9d0d53aae2c21830ebb3ab00118c6a2e69a545552143535fa424"
     },
     {
       "bytes": 70775,
@@ -981,10 +993,10 @@
       "sha256": "9e6b6d730f00b826a2c79cb7ba303f85971cf83938287880f860c5afbe7c0af1"
     },
     {
-      "bytes": 18866,
+      "bytes": 21562,
       "license": "MIT",
       "path": "tests/test_architecture_runtime.py",
-      "sha256": "2315c665a67047087f97aea5d37de5461b3ecdcb219419f275288568a3487e42"
+      "sha256": "a4380a8740ce8239537853828c74c3a9e00788e78240cabe7a2390dc6afbdcde"
     },
     {
       "bytes": 11621,
@@ -1215,5 +1227,5 @@
       "sha256": "ce2a80c26fec2ec15d626668d6c5a8d92bdef3271c17c9751292f42eacdebac0"
     }
   ],
-  "content_id": "b8eee3f4d05b0644869626d086a1544295d080ae4ac9b002dd727189b5e98b62"
+  "content_id": "34216a9dc207814a1f25098f262e40303f72d14ac59edaefa19495ee283905af"
 }

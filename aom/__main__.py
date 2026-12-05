@@ -81,11 +81,13 @@ def main(argv=None):
             result = restore_release(args.bundle, args.destination, args.policy_store)
         elif args.command in {"serve", "stdio"}:
             try:
-                from .server import run_http, run_stdio
-                if args.command == "serve": run_http(args.store, args.port, public_origin=args.public_origin,
-                                                      additional_origins=args.additional_origin, bind=args.bind)
+                if args.command == "serve":
+                    from .server import run_http
+                    run_http(args.store, args.port, public_origin=args.public_origin,
+                             additional_origins=args.additional_origin, bind=args.bind)
                 else:
                     import asyncio
+                    from .mcp_adapter import run_stdio
                     asyncio.run(run_stdio(args.store))
             except ImportError as exc:
                 raise AOMError("unavailable", "Install the pinned serving dependencies before starting an adapter.") from exc
