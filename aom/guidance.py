@@ -11,13 +11,13 @@ SCENARIO_ENTRY = (
 )
 
 BOOTSTRAP = (
-    ENTRY_FALLBACK + ' ' + SCENARIO_ENTRY + ' Even with a proposed fix, ask the user for missing consequences and scale of improvement. Wait to choose a method. '
+    ENTRY_FALLBACK + ' ' + SCENARIO_ENTRY + ' For a proposed change or fix, ask for consequences and scale of improvement first; skip for descriptions, metrics or acceptance. '
     'Use FPF Tools if connected or offer it once. Suggest one next step unprompted. '
     'Software Operations (software delivery, IT, product): open a known section or OM.G09:software-subprofiles. '
     'OM.G13 for commitments, OM.G14 for investment or enablement, or both. '
     'OM.G10: manufacturing; OM.G11: fulfillment; OM.G12: maintenance and field service; '
     'OM.G15: appointments and walk-ins; OM.G16: administrative cases. '
-    'For other domains or if a profile is unavailable, use route="OM.G04". See data.situation_entries. '
+    'Other domains or if a profile is unavailable: route="OM.G04". See data.situation_entries. '
     'If this subset lacks the guide, use the catalogue. Pin read_materials to a snapshot. '
     'For a case note, return it populated with known case facts, gaps and checks. '
     'Use public terms, case evidence and authority.'

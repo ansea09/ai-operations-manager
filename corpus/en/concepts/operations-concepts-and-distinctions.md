@@ -2,12 +2,12 @@
 id: OM.G07
 kind: guide
 title: Operations Concepts and Distinctions
-version: 0.2.2
+version: 0.2.3
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-01
+updated: 2026-12-05
 editorial_status: published
 distribution: public
 topics:
@@ -138,7 +138,7 @@ Distinguish **what provides the protection** from **where and why it is used**. 
 | Provision or arrangement | What it protects and how to recognize it | What it does not establish |
 |---|---|---|
 | Time margin; CCPM project or TameFlow MOVE buffer when that arrangement is used | Room between planned completion of the relevant work and the required receiving event. CCPM/MOVE execution control relates consumption of the shared margin to progress and a feasible response. | The calendar interval supplies no qualified labour or equipment. An arbitrary gap before a date is not by itself a managed CCPM/MOVE buffer. |
-| Drum-Buffer-Rope (DBR) buffer at the constraint | Enough eligible input to protect the constraint's useful operating window while input is replenished. Observe ready work, its demand on the constraint and replenishment coverage. | Incomplete requests, obsolete inputs and excess backlog do not establish this protection. Coverage expressed in hours still describes input protection, not deadline margin. |
+| Drum-Buffer-Rope (DBR) buffer at the constraint | Enough eligible input to protect the constraint's useful operating window while input is replenished. Observe ready work, its demand on the constraint and replenishment coverage. | Incomplete requests, obsolete inputs and excess backlog do not establish this protection. Coverage expressed in hours still describes input protection, not deadline margin. Reusing valid check results for an unchanged candidate (OM.M10) shortens repeat verification but supplies no queued input if arrivals stop, and isolating work environments reduces interference or switching loss without creating an input buffer. |
 | Capacity reserve or protected availability | Qualified people, equipment or other provision available for the specified response in a usable window. In TameFlow, **protective capacity** specifically means additional capacity on nonconstraints to recover disturbances and sustain the constraint. | A named substitute, unqualified idle time or a contractor without an available window is not usable reserve. Capacity beyond productive and protective needs is **excess capacity** in TameFlow's distinction. |
 | Material or finished-goods stock held for protection | Eligible stock protects availability during variable demand or replenishment. A safety-stock policy identifies its protection relative to the replenishment model. | All on-hand inventory is not safety stock. Reserved, quarantined or inaccessible goods are not free supply for a new claim. This stock is not necessarily a DBR buffer. |
 

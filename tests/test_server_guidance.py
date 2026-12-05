@@ -121,7 +121,8 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_proposed_change_asks_the_user_about_improvement_before_method_selection(self):
         async with self.session() as (client, initialized):
-            self.assertIn('Even with a proposed fix, ask the user', initialized.instructions)
+            self.assertIn('For a proposed change or fix, ask for consequences and scale of improvement first', initialized.instructions)
+            self.assertIn('skip for descriptions, metrics or acceptance', initialized.instructions)
             args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}
             catalogue = self.data(await client.call_tool('get_table_of_contents', args))['data']
             choices = catalogue['situation_entries']['choices']

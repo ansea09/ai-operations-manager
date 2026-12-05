@@ -2,7 +2,7 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.9.1
+version: 0.9.2
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -153,6 +153,8 @@ Match each required check to the build, configuration, environment and audience 
 
 If the first reliable signal can arrive only after an irreversible effect, a stop command alone cannot protect users. Obtain an earlier check or a limited exposure that the owner can actually contain. After release, [verify reach and acceptance](#OM.G09:identify-the-result) separately.
 
+In automated or assistant-supported release lines, keep three roles distinct: the automated script or check (which evaluates a specified rule), the operator or assistant executing the step, and the authority entitled to grant an override or accept residual risk. Running a script or passing an override flag does not itself establish authority to waive a mandatory condition.
+
 [What needs rechecking](../models/OM.M10-configuration-churn-and-revalidation-loops.md) · [Compatibility during transition](#OM.G09:architecture-transition) · [Engineering and control architecture sources](../../bibliography.md#OM.G08:FPF-SOFTWARE-TRANSITION-9d38fbf)
 
 <a id="OM.G09:technical-debt"></a>
@@ -173,7 +175,7 @@ Check what starts and ends each clock before combining the records.
 
 **Constructed example.** PMO is asked which team delivers sooner. Both report the same number of items over a month. One stops its clock at code merge and the other at customer acceptance. Report the two intervals by name. A ranking by delivery time is unsupported.
 
-**Changed condition.** Both teams can now identify acceptance events. Match each event to the same kind of deliverable and a comparable start. Retain open items at the cutoff, cancellations, returns and differences in work mix. If only a subset can be compared, name that subset, the omitted population and the decision the comparison can inform. Missing timestamps stay unknown. Give PMO the mapping and a worked record it can reproduce.
+**Changed condition.** Both teams can now identify acceptance events. Match each event to the same kind of deliverable and a comparable start. Retain open items at the cutoff, cancellations, returns and differences in work mix. If only a subset can be compared, name that subset, the omitted population and the decision the comparison can inform. Missing timestamps stay unknown. When changes ship in batches, separate batch-holding wait from deployment time, do not add stage medians across different counting units, and split series where mandatory release gates changed. Give PMO the mapping and a worked record it can reproduce.
 
 [Qualify the evidence](../patterns/OM.P02-qualify-the-evidence.md) · [Check for metric distortion](../models/OM.M05-records-acceptance-and-metric-distortion.md) · [Assess a practice change](software-product-organizations.md#OM.G14:product-operations)
 
@@ -194,7 +196,7 @@ A status note for the delivery lead with the version, audience and time each sou
 
 For a project or initiative, establish the promised behaviour, intended users, required parts and applicable scope version. Then follow the links that matter for the decision. A work item coordinates a portion of work. A tracker record describes it. A build identifies a configuration. A deployment puts that configuration in an environment. Availability establishes who can actually use the behaviour under specified conditions. Acceptance applies the agreed criteria to a particular result. An expected business effect needs its own observation period and evidence.
 
-When the roadmap, tracker and release record disagree, write down the disputed claim, the source identifier on each side, what the link means and the version or time it covers. The same release label can group several work items. One test run can support two deliveries. Count an execution once when measuring resource use, and evaluate its relevance separately for each delivery. For each claim, identify the record that can establish it. A release entry can establish which issues were linked to the version at that time. Reconcile those links with the intended scope. The deployment log supplies environment and build, and an enablement record can establish audience. An unknown mapping stays open. If a component, audience or scope changes, return the affected forecast or acceptance decision to its owner and retain the evidence whose conditions still hold.
+When the roadmap, tracker and release record disagree, write down the disputed claim, the source identifier on each side, what the link means and the version or time it covers. The same release label can group several work items. One test run can support two deliveries. Count an execution once when measuring resource use, and evaluate its relevance separately for each delivery. For each claim, identify the record that can establish it. A release entry can establish which issues were linked to the version at that time. Reconcile those links with the intended scope. The deployment log supplies environment and build, and an enablement record can establish audience. An unknown mapping stays open. If a component, audience or scope changes, return the affected forecast or acceptance decision to its owner and retain the evidence whose conditions still hold. Do not assume that identically named fields across tools (`version`, `revision`, `live`, `released`, `approved`) refer to the same subject or event; check what each system's field actually identifies before combining records. For a reusable cross-system mapping rule, follow [OM.G17:when-to-use-fpf-tools](mcp-retrieval-and-fpf-reference.md#OM.G17:when-to-use-fpf-tools).
 
 <a id="OM.G09:team-decision-rights"></a>
 ## How should teams divide the work and decide who can release a change?
@@ -375,7 +377,7 @@ A release date, a ready backlog and an on-call rota do not describe the same pro
 | Protection | Software application | Decision it supports |
 |---|---|---|
 | **Time margin; CCPM/MOVE buffer when managed under that arrangement** | Margin between planned completion of the required release work and the agreed availability or acceptance event. The remaining route includes verification, deployment and any receiving window. | Whether current progress and margin leave a feasible recovery before the promised event, or require an authorised change of scope or promise. A gap on a calendar alone does not establish a CCPM/MOVE control policy. |
-| **Prepared-work buffer; DBR when protecting the identified constraint** | Current builds, test inputs, access and instructions sufficient for the next useful operation at a constrained test facility or specialist. An investigation can be ready for diagnosis before its solution is known. | Whether useful eligible work will reach the constrained window in time, and which preparation must finish next. A queue of tickets missing necessary inputs is not this buffer. |
+| **Prepared-work buffer; DBR when protecting the identified constraint** | Current builds, test inputs, access and instructions sufficient for the next useful operation at a constrained test facility or specialist. An investigation can be ready for diagnosis before its solution is known. | Whether useful eligible work will reach the constrained window in time, and which preparation must finish next. A queue of tickets missing necessary inputs is not this buffer. Likewise, reusing cached check results for an unchanged build shortens repeat verification (OM.M10) without feeding the constraint during an arrival pause, and isolated workspaces or branches reduce interference rather than holding a prepared-work buffer. |
 | **Qualified capacity reserve** | A developer, operations specialist, reviewer or test environment available in the required window for correction or recovery, with access and necessary support. | Whether the response can actually be performed alongside continuing service and other promises. The same specialist-hour cannot independently cover several simultaneous incidents or releases. |
 
 The capacity reserve may protect planned delivery from interruptions or protect incident response itself. State which. TameFlow's narrower **protective capacity** concerns additional capacity on nonconstraints that can recover disturbances and keep the constraint supplied. Its **excess capacity** is what remains beyond productive and protective needs; an idle interval alone does not establish excess. A named contractor or a rota entry supplies no reserve unless the person is qualified, reachable and available soon enough, with any displaced obligation accounted for.

@@ -2,9 +2,9 @@
 id: OM.P08
 kind: pattern
 title: Verify Acceptance and Closure
-version: 0.1.0
+version: 0.1.1
 language: en
-updated: 2026-12-03
+updated: 2026-12-05
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -55,7 +55,7 @@ Match each required condition to the delivered version and the evidence covering
 1. Recover the agreed output, recipients, scope, window, mandatory checks, accepting authority and closure rule. If the terms are unclear, seek the agreement that applied. [OM.P01](OM.P01-frame-the-accepted-result.md) can help frame a clarification for the parties. New criteria require their agreement before they can govern an earlier delivery.
 2. Identify the actual candidate and what reached each recipient. Pair each required condition with a dated observation or decision record. Check the build, configuration, site or batch covered. Record whether a check ran, what it found and what it left unexamined.
 3. For a changed version, retain evidence for unchanged parts where the rule permits it. Recheck affected dependencies. If two records conflict, identify which source can settle the disputed part. Use [OM.P02](OM.P02-qualify-the-evidence.md) for that evidence question or [OM.M10](../models/OM.M10-configuration-churn-and-revalidation-loops.md) for repeated changes of configuration.
-4. Locate the authorized decision, including a standing rule if it suffices. Record any waiver, its scope, authority and expiry. Silence counts only when an applicable rule explicitly gives it that meaning and all its conditions hold.
+4. Locate the authorized decision, including a standing rule if it suffices. Record any waiver, its scope, authority and expiry. Silence counts only when an applicable rule explicitly gives it that meaning and all its conditions hold. Distinguish self-verification by the same performer or agent from independent acceptance: a self-check can confirm that a step ran, but it does not substitute for an independent reviewer or clean run where the rule in force requires one.
 5. State what can close, what remains owed and who receives the next request. Prepare a closure note for the person authorized to decide. Writing the note does not change a ticket, accept someone else’s work or grant a waiver.
 
 <a id="OM.P08:outcomes"></a>
