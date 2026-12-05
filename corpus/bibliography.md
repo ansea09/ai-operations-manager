@@ -319,7 +319,7 @@ P11/P12 retain their separately pinned OPS.15.1 edition at `6888fbeafda36109c237
 <a id="OM.G08:AOM-FPF-METHOD-ROUTES-2026-12-01"></a>
 ### Editions and links for optional FPF methods
 
-The [AOM usage guide](en/overview/using-ai-operations-manager.md#OM.G05:when-to-use-fpf-tools) connects these questions to publications by Anatoly Levenchuk in the FPF Library. The questions, examples and recommendations in the AOM guides are adaptations. The source passages listed below were consulted for these routes at FPF snapshot `20261126T210836Z-2911a9cddef818df`, source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`. The original FPF texts carry [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Source licensing notice](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/LICENSING.md).
+The [AOM MCP and FPF reference guide](en/overview/mcp-retrieval-and-fpf-reference.md#OM.G17:when-to-use-fpf-tools) connects these questions to publications by Anatoly Levenchuk in the FPF Library. The questions, examples and recommendations in the AOM guides are adaptations. The source passages listed below were consulted for these routes at FPF snapshot `20261126T210836Z-2911a9cddef818df`, source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`. The original FPF texts carry [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Source licensing notice](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/LICENSING.md).
 
 | Question | Edition consulted for the G05 route | Current FPF method |
 | --- | --- | --- |

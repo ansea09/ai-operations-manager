@@ -434,7 +434,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('No worked examples about library use in this edition', response.text)
             for label, filters, count in [
                 ('See all 3 worked examples', {'kind': ['case']}, 3),
-                ('See all 6 materials about library use', {'topic': ['library-use']}, 6),
+                ('See all 7 materials about library use', {'topic': ['library-use']}, 7),
             ]:
                 link = empty.href_for(label)
                 self.assertEqual({'snapshot': [self.snapshot], **filters}, parse_qs(urlsplit(link).query))

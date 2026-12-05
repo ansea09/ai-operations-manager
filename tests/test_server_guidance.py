@@ -70,7 +70,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('0.28.0', init.server_info.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
-            self.assertEqual({'available_units': 53, 'required_units': 53}, status['completeness'])
+            self.assertEqual({'available_units': 54, 'required_units': 54}, status['completeness'])
             self.assertNotIn('validation', status)
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
             self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
@@ -80,7 +80,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
             contents = self.data(await client.call_tool('get_table_of_contents', {
                 'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}))['data']['sections']
-            self.assertEqual(53, len(contents))
+            self.assertEqual(54, len(contents))
             for unit in contents:
                 result = self.data(await client.call_tool('read_section', {
                     'publication': 'AOM.Library', 'section': unit['id'],
@@ -166,7 +166,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_optional_fpf_routes_are_readable_from_a_standalone_client(self):
         async with self.session() as (client, _):
             args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}
-            route = 'OM.G05:when-to-use-fpf-tools'
+            route = 'OM.G17:when-to-use-fpf-tools'
             sources = 'OM.G08:AOM-FPF-METHOD-ROUTES-2026-12-01'
 
             async def read(section):
