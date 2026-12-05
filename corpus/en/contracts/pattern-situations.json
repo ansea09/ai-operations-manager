@@ -251,8 +251,8 @@
     "OM.M10": {
       "kind": "model",
       "fit_sha256": "738ec25ae14b4d083215a6d221b031153a4a34e0c123bf975b967144fbbd1493",
-      "en_terms": "configuration churn revalidation loops repeated integration verification candidate configuration unstable inputs defects retesting",
-      "ru_terms": "текучесть конфигурации и циклы повторной проверки постоянные правки сборки перепроверка интеграция нестабильные вводные дефекты"
+      "en_terms": "configuration churn revalidation loops repeated integration verification candidate configuration unstable inputs defects retesting cache cached checks check reuse retest regression rerun smoke check",
+      "ru_terms": "текучесть конфигурации и циклы повторной проверки постоянные правки сборки перепроверка интеграция нестабильные вводные дефекты кэш проверок проверка переиспользование проверок повторный прогон регрессия"
     },
     "OM.M11": {
       "kind": "model",
@@ -314,8 +314,8 @@
     "OM.P02": {
       "kind": "pattern",
       "fit_sha256": "83dfb6bf6cbb1d9304787345928e16c8bf8b3a29210b8dc0fc9ecadba1a1b517",
-      "en_terms": "qualify evidence conflicting reports inconsistent metrics data records trust measurement decision basis",
-      "ru_terms": "проверить достоверность данных расхождение цифр в отчетах противоречивые показатели метрики чему верить",
+      "en_terms": "qualify evidence conflicting reports inconsistent metrics data records trust measurement decision basis lead time cycle time throughput median percentile flow metrics event log",
+      "ru_terms": "проверить достоверность данных расхождение цифр в отчетах противоречивые показатели метрики чему верить время выполнения время цикла пропускная способность медиана перцентиль метрики потока журнал событий",
       "focus": {
         "en": "check which records support the decision",
         "ru": "сверить данные перед решением"
@@ -507,8 +507,8 @@
     "OM.P05": {
       "kind": "pattern",
       "fit_sha256": "252fdc7bca9161c1c70fcd376527e11e493984f215aab2ca3bb087b4df764f22",
-      "en_terms": "protect shared capacity control release WIP limit queues shared equipment reserve time unplanned incidents",
-      "ru_terms": "защитить общую мощность управлять запуском работы ограничение WIP очереди общий стенд резерв под инциденты",
+      "en_terms": "protect shared capacity control release WIP limit queues shared equipment reserve time unplanned incidents batch size transfer batch release cadence drum buffer rope bottleneck buffer throttling",
+      "ru_terms": "защитить общую мощность управлять запуском работы ограничение WIP очереди общий стенд резерв под инциденты размер партии партия передаточная партия буфер узкого места такт запуска ограничение потока",
       "focus": {
         "en": "choose how much work to release",
         "ru": "определить, сколько работы запускать"
@@ -712,8 +712,8 @@
     "OM.P08": {
       "kind": "pattern",
       "fit_sha256": "29cd7182d35928ea33a7e13073c2b4aa2c6ce5a16c189232d160560e4d16336a",
-      "en_terms": "verify acceptance closure partial delivery signed off close obligations remaining open items",
-      "ru_terms": "проверить приемку и закрытие обязательств частичная поставка подписанный акт что можно закрыть",
+      "en_terms": "verify acceptance closure partial delivery signed off close obligations remaining open items definition of done sign-off gate passed release closure",
+      "ru_terms": "проверить приемку и закрытие обязательств частичная поставка подписанный акт что можно закрыть критерий готовности приемка релиза закрытие задачи гейт пройден",
       "focus": {
         "en": "check which obligations can be closed",
         "ru": "проверить, какие обязательства можно закрыть"
@@ -1203,8 +1203,8 @@
     "OM.P15": {
       "kind": "pattern",
       "fit_sha256": "1ef99b6a1f2abecd58f463593d4eeef253513f0c29c8ad1296b0b37d61b9cd8c",
-      "en_terms": "reconstruct operating arrangement map process end to end across departments customer delivery path",
-      "ru_terms": "восстановить операционное устройство проследить сквозной путь заявки через отделы до результата клиенту",
+      "en_terms": "reconstruct operating arrangement map process end to end across departments customer delivery path workflow pipeline production line release flow value stream process map",
+      "ru_terms": "восстановить операционное устройство проследить сквозной путь заявки через отделы до результата клиенту производственная производство линия релиз релизов конвейер пайплайн цепочка выпуска маршрут потока схема процесса",
       "focus": {
         "en": "reconstruct the path to the customer result",
         "ru": "восстановить путь до результата для клиента"

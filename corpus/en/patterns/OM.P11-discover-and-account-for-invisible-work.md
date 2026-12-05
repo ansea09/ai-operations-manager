@@ -2,9 +2,9 @@
 id: OM.P11
 kind: pattern
 title: Discover and Account for Invisible Work
-version: 0.3.8
+version: 0.3.9
 language: en
-updated: 2026-12-02
+updated: 2026-12-05
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -140,7 +140,7 @@ Reopen when the work mix, estimate boundary, resource arrangement or tool-suppor
 <a id="OM.P11:grounds"></a>
 ## Checks and grounds
 
-The evaluation specification includes P11-A through P11-D: necessary tooling, work already included, necessary but unstarted work, and an activity trace insufficient to establish effort. Check that each case changes the conclusion as its conditions change.
+Representative boundary cases for this method distinguish necessary enabling tooling, work already covered in an existing account, necessary work not yet started, and an activity trace insufficient to establish actual effort. Each condition changes the supported conclusion.
 
 The event/record, shared-occurrence and observation-boundary distinctions reuse OPS.15.1 by Anatoly Levenchuk, FPF Library, read through MCP FPF Tools at snapshot `20261119T202929Z-3964e08513d7fa2d`, source commit `6888fbeafda36109c23755ae3bf8869c82d9cfc0`. Anna Lubenchenko wrote the discovery and reconciliation procedure for AI Operations Manager. Source licensing is recorded in the [pinned FPF licensing notice](https://github.com/ailev/FPF/blob/6888fbeafda36109c23755ae3bf8869c82d9cfc0/LICENSING.md).
 
