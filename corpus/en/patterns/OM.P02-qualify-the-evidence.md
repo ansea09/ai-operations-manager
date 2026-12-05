@@ -2,9 +2,9 @@
 id: OM.P02
 kind: pattern
 title: Qualify the Evidence
-version: 0.1.6
+version: 0.1.7
 language: en
-updated: 2026-12-02
+updated: 2026-12-05
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -121,6 +121,8 @@ Construct a throughput series over the declared calendar. Assign zero only when 
 A cumulative entry/exit view can reconstruct WIP under the balance above. A multi-stage cumulative flow diagram needs a consistent route, transition meaning and treatment of returns. Repeated crossings are visits, not automatically new cases. If a changing workflow cannot support the chosen cumulative construction, report the relevant event or population series under its actual meaning rather than repairing the picture by deleting events. [OM.G03](../concepts/read-flow-charts-and-test-the-explanation.md) develops interpretation only when the chart helps the question.
 
 For a common fixed population over an empty-to-empty interval, its population-time area equals the sum of all departed episodes' residence times. With departures present, mean population equals departure rate multiplied by their mean residence. The rate is accepted-output throughput only if every departure is a qualifying acceptance. On an arbitrary cut window, completed residence times generally omit initially present or unfinished exposure; do not force the completed-only shortcut to equal the window average. Zero departures give no completed mean, rather than a mean of zero. [OM.C02](../cases/OM.C02-reconstructing-a-flow-from-events.md) works this calculation and its changed conditions.
+
+When several work items or pull requests are grouped into one batched release, keep batch-holding wait visible: record the clock from both the earliest and the latest included item separately from the duration of deploying the batch itself. Do not add stage medians (P50) across consecutive segments (`P50(A) + P50(B)` does not equal `P50(A + B)`), especially when the counted unit changes from individual items to releases. If a mandatory gate, review or smoke check was added or changed mid-period, split the historical series at that rule change instead of combining two operating regimes into one summary.
 
 <a id="OM.P02:result"></a>
 ## Return and ordinary short path

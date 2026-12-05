@@ -398,7 +398,7 @@
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
     },
     {
-      "expected_body_sha256": "c32f593a1e6b962ffa4f4b6a69f446c2047cd108aa79b0b422270907f27ebf27",
+      "expected_body_sha256": "6b364c25d61b44477213724570e25f6f84b4a17de7ab7d73a20f8149209ae66c",
       "metadata": {
         "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
         "author": "Anna Lubenchenko",
@@ -461,7 +461,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.21.0",
+        "unit_version": "0.21.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/using-ai-operations-manager.md"
@@ -515,7 +515,7 @@
       "path": "corpus/en/overview/operations-management-purpose-and-architecture.md"
     },
     {
-      "expected_body_sha256": "f673c0433c213f3db1b0ba1a303436ebe76afe0de5f1e61fbe16e02354ff12fc",
+      "expected_body_sha256": "c23161f5650c2d8b0371b42e481ad7b12fb0212582da1207e7a8492da5b3091c",
       "metadata": {
         "applicability": "Similar labels conceal different subjects, quantities, events or obligations in an operating question.\nA reader needs a concept entry and its canonical AOM continuation without guessing a pattern title.",
         "author": "Anna Lubenchenko",
@@ -551,7 +551,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.2.2",
+        "unit_version": "0.2.3",
         "validation_refs": []
       },
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
@@ -594,7 +594,7 @@
       "path": "corpus/bibliography.md"
     },
     {
-      "expected_body_sha256": "8dc167f8f0f3ddd004108b17b30131681112f114fb8b47830412ef76cfd9dbc7",
+      "expected_body_sha256": "455814ee10eb7ef29eaab0e91c66e3112ca03e59316525f2da32041effe2b8d6",
       "metadata": {
         "applicability": "A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.\nAn IT architect is assessing compatibility during a transition, a Release Manager is deciding whether to expand exposure, or a CTO is deciding when to invest.\nThe case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.",
         "author": "Anna Lubenchenko",
@@ -673,7 +673,7 @@
           "software-operations",
           "library-use"
         ],
-        "unit_version": "0.9.1",
+        "unit_version": "0.9.2",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-operations.md"
@@ -1862,7 +1862,7 @@
       "path": "corpus/en/patterns/OM.P01-frame-the-accepted-result.md"
     },
     {
-      "expected_body_sha256": "d8cec4fb9473edbd6243d2a69529b403ecaffcc401973d1eb599673bf92c6fbd",
+      "expected_body_sha256": "887b3b914ef7b5fcf6af9353aa6a46f7abff0b61f72b356865bdedd32d19b413",
       "metadata": {
         "applicability": "An operating decision depends on records whose meaning, coverage, timing or applicability is uncertain.\nTwo measurements disagree, or an apparently improved metric may reflect changed counting rather than changed service.",
         "author": "Anna Lubenchenko",
@@ -1914,7 +1914,7 @@
           "flow-capacity",
           "commitments-forecasting"
         ],
-        "unit_version": "0.1.6",
+        "unit_version": "0.1.7",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P02-qualify-the-evidence.md"
@@ -2227,7 +2227,7 @@
       "path": "corpus/en/patterns/OM.P07-admit-an-expedite-and-account-for-displacement.md"
     },
     {
-      "expected_body_sha256": "fe4d5f0c3e6db0930c8f6f61046c0767fd3362ae0e3ef587dc012303232825eb",
+      "expected_body_sha256": "18f8aec0f1e75567dfdac89b6cb525c636755728b903386a1617ce6dd894ba31",
       "metadata": {
         "applicability": "A result is reported complete and someone needs to know which version and scope are accepted or still open.",
         "author": "Anna Lubenchenko",
@@ -2275,7 +2275,7 @@
         "topics": [
           "handoffs-acceptance"
         ],
-        "unit_version": "0.1.0",
+        "unit_version": "0.1.1",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P08-verify-acceptance-and-closure.md"
@@ -2586,7 +2586,7 @@
       "path": "corpus/en/patterns/OM.P14-select-a-method-and-prepare-the-next-step.md"
     },
     {
-      "expected_body_sha256": "cd39fd1c874b2f4823e27206232d55744a2d59de0bbdc650039249724e953832",
+      "expected_body_sha256": "698e3b334cab5530bf83cacf1414c8efd180f8c7f4867892f01a754d1eeeb05f",
       "metadata": {
         "applicability": "A team can describe its tasks but cannot connect them to a recipient's usable result or continuing service.\nAccounts, diagrams, tracker records or actual episodes disagree about a consequential route, resource or completion condition.",
         "author": "Anna Lubenchenko",
@@ -2634,7 +2634,7 @@
           "handoffs-acceptance",
           "service-portfolio"
         ],
-        "unit_version": "0.3.9",
+        "unit_version": "0.3.10",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P15-reconstruct-the-operating-arrangement.md"

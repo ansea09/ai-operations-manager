@@ -11,7 +11,7 @@ SCENARIO_ENTRY = (
 )
 
 BOOTSTRAP = (
-    ENTRY_FALLBACK + ' ' + SCENARIO_ENTRY + ' Even with a proposed fix, ask the user for missing consequences and scale of improvement. Wait to choose a method. '
+    ENTRY_FALLBACK + ' ' + SCENARIO_ENTRY + ' When choosing an intervention, change or investment (even with a proposed fix), ask for missing consequences and scale of improvement before picking a method; proceed directly for descriptions, evidence/metric qualification, reporting design, or handoff/acceptance checks. '
     'Use FPF Tools if connected or offer it once. Suggest one next step unprompted. '
     'Software Operations (software delivery, IT, product): open a known section or OM.G09:software-subprofiles. '
     'OM.G13 for commitments, OM.G14 for investment or enablement, or both. '
