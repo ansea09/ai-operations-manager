@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "a827ef4d1cfa1467b2baafed8d454b576a73b76684259c30409fe1d0dd42f62b"
+      "sha256": "9692175b3dfc43b09d06bd0a767a69083edd4d1187dfdf6713e6afe544367215"
     }
   ],
   "publications": [
@@ -195,6 +195,63 @@
         "validation_refs": []
       },
       "path": "corpus/en/cases/OM.C03-portfolio-starts-and-operating-load.md"
+    },
+    {
+      "expected_body_sha256": "5231e1c46185fcbf043f19467147169518098196fe9b191ff2154a7f2bf1d1c8",
+      "metadata": {
+        "applicability": "A software team sees faster coding and zero transport deployment failures after adding an AI assistant and a batch verification gate, while end-to-end lead time grows and a client niche reports broken responses.\nBuilt-in platform DORA charts, tracker Ready-for-Release statuses and batched deployments produce conflicting claims about delivery speed and stability.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "published",
+        "id": "OM.C04",
+        "intended_use": "Follow a constructed software pipeline ledger through AI-assisted coding, a new pre-deploy verification gate, tracker hold zones and a niche client truncation defect, reconciling flow and five-metric DORA signals step by step.",
+        "kind": "case",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Applies the five-metric DORA model, clock-boundary qualification, batching math and client-niche checks to one constructed software pipeline.",
+            "relation_type": "illustrates",
+            "target": "OM.G18"
+          },
+          {
+            "note": "Replaces vanity commit counts and truncated platform charts with a decision-bound indicator contract, minute/hour clocks and a PolicyPin.",
+            "relation_type": "illustrates",
+            "target": "OM.P20"
+          },
+          {
+            "note": "Reconstructs full Change Lead Time from first branch commit, separates batch-holding wait, accounts for zero-deploy days and keeps Ready-for-Release items in open flow.",
+            "relation_type": "illustrates",
+            "target": "OM.P02"
+          },
+          {
+            "note": "Interprets the post-gate trade-off between eliminated transport failures and longer batch wait alongside avoidable loss in a constrained client niche.",
+            "relation_type": "illustrates",
+            "target": "OM.P18"
+          },
+          {
+            "note": "Single-concurrency deployment serialization protects release verification without turning cached checks into a DBR prepared-work buffer.",
+            "relation_type": "shows_boundary",
+            "target": "OM.P05"
+          }
+        ],
+        "source_refs": [
+          "source:DORA-GUIDES-2024-2025",
+          "source:FPF-SOFTWARE-DELIVERY-TELEMETRY-36dfaa5",
+          "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5066-L5274",
+          "source:AOM-SEVEN-BOOKS-2026-11-26"
+        ],
+        "title": "Reconciling Flow and DORA Signals in a Batched Software Pipeline",
+        "topics": [
+          "flow-capacity",
+          "service-portfolio",
+          "handoffs-acceptance"
+        ],
+        "unit_version": "0.1.0",
+        "validation_refs": []
+      },
+      "path": "corpus/en/cases/OM.C04-reconciling-flow-and-dora-signals.md"
     },
     {
       "expected_body_sha256": "b70750c28568c255a6227608b4a595e126357fce2b05a88821287b3b43bbea52",
@@ -567,7 +624,7 @@
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "a827ef4d1cfa1467b2baafed8d454b576a73b76684259c30409fe1d0dd42f62b",
+      "expected_body_sha256": "9692175b3dfc43b09d06bd0a767a69083edd4d1187dfdf6713e6afe544367215",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -598,13 +655,13 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.17.1",
+        "unit_version": "0.17.2",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"
     },
     {
-      "expected_body_sha256": "455814ee10eb7ef29eaab0e91c66e3112ca03e59316525f2da32041effe2b8d6",
+      "expected_body_sha256": "c919bae415c11d7802fb22cdf509ab9863d311ff32db6bc11c7548b431affe20",
       "metadata": {
         "applicability": "A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.\nAn IT architect is assessing compatibility during a transition, a Release Manager is deciding whether to expand exposure, or a CTO is deciding when to invest.\nThe case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.",
         "author": "Anna Lubenchenko",
@@ -666,6 +723,11 @@
             "note": "Selects and checks deadline margin, eligible prepared work and usable qualified capacity for software delivery and continuing service.",
             "relation_type": "explains",
             "target": "OM.P05"
+          },
+          {
+            "note": "Routes delivery telemetry, DORA metrics, tracker clock qualification and AI-pipeline flow questions to the dedicated software subprofile.",
+            "relation_type": "explains",
+            "target": "OM.G18"
           }
         ],
         "source_refs": [
@@ -683,7 +745,7 @@
           "software-operations",
           "library-use"
         ],
-        "unit_version": "0.9.2",
+        "unit_version": "0.9.3",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-operations.md"
@@ -1210,7 +1272,7 @@
       "path": "corpus/en/overview/case-transaction-operations.md"
     },
     {
-      "expected_body_sha256": "bb3e4be9170c18c14df050a789ade1f0baf1b80a68cef236494ba3d484316185",
+      "expected_body_sha256": "520e9e09a85235b7986d0870d9dbad0cd324900555391d6f4a905980631a8df2",
       "metadata": {
         "applicability": "An assistant or client needs detailed rules for MCP startup continuations, catalogue navigation, section ranges or bounded read_materials bundles.\nA literal search returns zero hits, triggers a profile filter notice or reaches execution limits and needs bounded recovery.\nProblem framing, unit counting, cross-system mapping, capacity-cost decisions or practice redesign requires consulting FPF Tools.",
         "author": "Anna Lubenchenko",
@@ -1242,16 +1304,80 @@
         "source_refs": [
           "source:FPF-OPERATING-DIAGNOSIS-9d38fbf",
           "https://github.com/ansea09/ai-operations-manager/blob/2bbbd804a4d722656b0a5149eb6681248c3e9989/skills/operations-manager/SKILL.md",
-          "source:AOM-FPF-METHOD-ROUTES-2026-12-01"
+          "source:AOM-FPF-METHOD-ROUTES-2026-12-01",
+          "source:FPF-SOFTWARE-DELIVERY-TELEMETRY-36dfaa5"
         ],
         "title": "MCP Retrieval, Recovery and FPF Reference",
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.1.1",
+        "unit_version": "0.1.2",
         "validation_refs": []
       },
       "path": "corpus/en/overview/mcp-retrieval-and-fpf-reference.md"
+    },
+    {
+      "expected_body_sha256": "f5298073c9c06bd81db595cbfceadf8368a6b18500ce1b247c9a81203bda314a",
+      "metadata": {
+        "applicability": "An engineering, delivery or platform lead is selecting, auditing or interpreting DORA delivery metrics, flow metrics or pipeline signals for a software team or service.\nBuilt-in Git/CI/tracker dashboards, Scrum vs Kanban counting rules or AI-assisted coding speed distort reported lead times, failure rates or recipient usability.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "published",
+        "id": "OM.G18",
+        "intended_use": "Choose, qualify and interpret DORA delivery metrics, software flow signals, tracker records and AI-accelerated pipeline telemetry without confusing survey tiers, compliance mandates or platform shortcuts with recipient outcomes.",
+        "kind": "guide",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "relations": [
+          {
+            "note": "Applies decision-bound indicator contracts, roles and policy pins to software delivery, DORA and pipeline telemetry.",
+            "relation_type": "explains",
+            "target": "OM.P20"
+          },
+          {
+            "note": "Interprets diverging throughput and instability signals, batching trade-offs and regime changes across software release periods.",
+            "relation_type": "explains",
+            "target": "OM.P18"
+          },
+          {
+            "note": "Qualifies truncated Git/CI clocks, tracker state compression, unmatched deployments and batched release medians before acting on charts.",
+            "relation_type": "explains",
+            "target": "OM.P02"
+          },
+          {
+            "note": "Separates DORA delivery telemetry from regulated ICT change-evidence gates and emergency bypass closure.",
+            "relation_type": "explains",
+            "target": "OM.P08"
+          },
+          {
+            "note": "Explains how AI-accelerated coding shifts queues downstream into contract alignment, large-diff review, shared verification and batch release windows.",
+            "relation_type": "uses_model",
+            "target": "OM.M08"
+          },
+          {
+            "note": "Prevents turning descriptive DORA survey clusters, velocity or flow efficiency into distorting team mandates or individual engineer rankings.",
+            "relation_type": "uses_model",
+            "target": "OM.M13"
+          }
+        ],
+        "source_refs": [
+          "source:DORA-GUIDES-2024-2025",
+          "source:EU-DORA-2022-2554",
+          "source:FPF-SOFTWARE-DELIVERY-TELEMETRY-36dfaa5",
+          "source:SOURCE-SOFTWARE-OPERATIONS-PROFILE",
+          "source:AOM-SEVEN-BOOKS-2026-11-26"
+        ],
+        "title": "Software Delivery & Service Telemetry: Flow, DORA and Pipeline Signals",
+        "topics": [
+          "flow-capacity",
+          "service-portfolio",
+          "practice-capability"
+        ],
+        "unit_version": "0.1.0",
+        "validation_refs": []
+      },
+      "path": "corpus/en/overview/software-delivery-telemetry.md"
     },
     {
       "expected_body_sha256": "c0a2c51b191f20c5df77ad3be1df01b20e992877dbbc822b4efb832adcdb0bc5",
