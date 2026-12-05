@@ -16,12 +16,15 @@ relevant complete methods under OM.G05.
 
 ## Delivery and scope
 
-The versioned text lives in [`aom/editorial.py`](../aom/editorial.py). The server
-adds it to MCP initialization instructions and as a separate text block on each
-successful `get_corpus_status` response. Both ordinary status calls and
-`include_guide=true` receive it. The latter also requires the client to finish any
-continuation of the canonical guide. Status delivery is the fallback for clients
-that do not expose initialization instructions to their model.
+The versioned text lives in [`aom/editorial.py`](../aom/editorial.py). To keep
+MCP initialization instructions within a 4 KiB client budget without truncation,
+the server places a brief editorial summary (`EDITORIAL_GUIDANCE_BRIEF`) in
+`initialize.instructions` and delivers the full `EDITORIAL_GUIDANCE` as a
+separate text block on each successful `get_corpus_status` response. Both
+ordinary status calls and `include_guide=true` receive the full block. The
+latter also requires the client to finish any continuation of the canonical
+guide. Status delivery also covers clients that do not expose initialization
+instructions to their model.
 
 The extra block follows the existing application JSON text block and any retrieval hint.
 Its `audience: ["assistant"]` annotation describes its intended recipient. The

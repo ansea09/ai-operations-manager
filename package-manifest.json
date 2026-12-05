@@ -171,10 +171,10 @@
       "sha256": "b66c3ebe143beaaaec077fe23eb073f8ae87c3f57f2ffef7315b788210f30c98"
     },
     {
-      "bytes": 4797,
+      "bytes": 5863,
       "license": "MIT",
       "path": "aom/editorial.py",
-      "sha256": "acc8e2d7d1910f5b7b9458ba6bc430a0012723aa12ab31cd904328409863af78"
+      "sha256": "84ef3a76d43e91cc3983fe85e9e58a1cc5969165087be4c2f22895a614063ea0"
     },
     {
       "path": "aom/feedback_routes.py",
@@ -201,10 +201,10 @@
       "sha256": "5f5a117851c2217fd8bf8d40ee56c3e5e6f380d0fce81220de353dc5ed4b66f9"
     },
     {
-      "bytes": 10654,
+      "bytes": 10728,
       "license": "MIT",
       "path": "aom/mcp_adapter.py",
-      "sha256": "32af9e82726e00cd8b6675cdda40defc5a79205bc2945e299204c12c5367275d"
+      "sha256": "66f0e778f02b7d95ffca13a061a96e6d9be97d8cabe09904f397c448bc9ee91b"
     },
     {
       "bytes": 7612,
@@ -693,10 +693,10 @@
       "license": "CC-BY-4.0"
     },
     {
-      "bytes": 19254,
+      "bytes": 19434,
       "license": "CC-BY-4.0",
       "path": "docs/editorial-guidance.md",
-      "sha256": "bdce2391d9374beab1cb57b423ac41eedfcb2fdfc708e0a8c3ccee43501c2b1b"
+      "sha256": "e06fa296849aae6b7665f5063818a3e2e1a919f3b4e2a40772c18fa1344e2dab"
     },
     {
       "path": "docs/efficient-reading.md",
@@ -1047,10 +1047,10 @@
       "sha256": "11c11eb22d1b85b1fd868ec46725e9ccf729b90947aae06f48d0357ce1dc7d25"
     },
     {
-      "bytes": 11762,
+      "bytes": 13597,
       "license": "MIT",
       "path": "tests/test_editorial_guidance.py",
-      "sha256": "b7eacbd5b7c5a6d7574a9e5051a6979be1190ad2218746935b6c216f5fad0ec1"
+      "sha256": "c70e70491572a9b9ca572bd532ed2b88db52829b886b17fde10553561b3fa178"
     },
     {
       "path": "tests/test_efficient_reading.py",
@@ -1227,5 +1227,5 @@
       "sha256": "ce2a80c26fec2ec15d626668d6c5a8d92bdef3271c17c9751292f42eacdebac0"
     }
   ],
-  "content_id": "18ae53b7528c3fe79934972a7ad3e8047c5158841c621af90aebe4cbb89e680e"
+  "content_id": "7a8d2e8007f365c99885dcd7399e1af07cacd6acc851bce169355854b4b1c66c"
 }

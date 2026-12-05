@@ -4,10 +4,12 @@ from pathlib import Path
 
 from . import __version__
 from .archives import archived_source
-from .editorial import EDITORIAL_GUIDANCE
+from .editorial import EDITORIAL_GUIDANCE, EDITORIAL_GUIDANCE_BRIEF
 from .guidance import BOOTSTRAP, ENTRY_FALLBACK, SCENARIO_ENTRY, response_guidance
 from .library import Library
 from .web import icon
+
+MAX_INITIALIZE_INSTRUCTIONS_BYTES = 4096
 
 DESCRIPTIONS = {
     'get_corpus_status': ('Set include_guide=true to receive OM.G05 at that snapshot; finish any startup.next_request. '
@@ -130,7 +132,7 @@ def make_mcp(library, *, public=False, contact_guidance=''):
                     icons=[types.Icon(**icon(library.public_origin))],
                     instructions='Use for operational decisions, including what to tell a recipient, whether work is complete, and what to verify before acting. ' + mode + ' No installed skill is required. ' + BOOTSTRAP
                     + (' ' + contact_guidance if contact_guidance else '')
-                    + '\n\n' + EDITORIAL_GUIDANCE,
+                    + '\n\n' + EDITORIAL_GUIDANCE_BRIEF,
                     on_list_tools=list_tools, on_call_tool=call_tool)
     server.middleware.append(bounded_errors)
     return server

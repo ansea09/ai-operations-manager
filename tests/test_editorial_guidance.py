@@ -9,13 +9,15 @@ import unittest
 from unittest.mock import patch
 
 from aom.build import build
-from aom.editorial import EDITORIAL_GUIDANCE
+from aom.editorial import EDITORIAL_GUIDANCE, EDITORIAL_GUIDANCE_BRIEF
 from aom.guidance import BOOTSTRAP, PARTIAL_STARTUP, response_guidance
 from aom.library import Library
+from aom.mcp_adapter import MAX_INITIALIZE_INSTRUCTIONS_BYTES
 from aom.store import activate
 
 ROOT = Path(__file__).resolve().parents[1]
 MARKER = 'AOM editorial guidance v2.2.3 (not source text):'
+BRIEF_MARKER = 'AOM editorial guidance v2.2.3 (brief; full text in get_corpus_status, not source text):'
 SDK = importlib.util.find_spec('mcp') is not None and importlib.util.find_spec('httpx2') is not None
 if SDK:
     import httpx2
@@ -23,7 +25,7 @@ if SDK:
     from mcp.client.stdio import stdio_client
     from mcp.client.streamable_http import streamable_http_client
     from aom.hosting import PublicHosting
-    from aom.server import create_app
+    from aom.server import MANAGED_ORIGINS, create_app
 
 
 @unittest.skipUnless(SDK, 'Install serving dependencies for actual MCP transport checks.')
@@ -73,12 +75,17 @@ class EditorialGuidanceTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_initialize_and_each_successful_status_deliver_separate_guidance(self):
         self.assertTrue(EDITORIAL_GUIDANCE.startswith(MARKER))
+        self.assertTrue(EDITORIAL_GUIDANCE_BRIEF.startswith(BRIEF_MARKER))
         self.assertNotIn(MARKER, BOOTSTRAP)
+        self.assertNotIn(BRIEF_MARKER, BOOTSTRAP)
         async with self.session() as (client, initialized):
             self.assertIn(BOOTSTRAP, initialized.instructions)
-            self.assertEqual(1, initialized.instructions.count(EDITORIAL_GUIDANCE))
+            self.assertEqual(1, initialized.instructions.count(EDITORIAL_GUIDANCE_BRIEF))
+            self.assertNotIn(EDITORIAL_GUIDANCE, initialized.instructions)
             self.assertLess(initialized.instructions.index(BOOTSTRAP),
-                            initialized.instructions.index(EDITORIAL_GUIDANCE))
+                            initialized.instructions.index(EDITORIAL_GUIDANCE_BRIEF))
+            self.assertLessEqual(len(initialized.instructions.encode('utf-8')),
+                                 MAX_INITIALIZE_INSTRUCTIONS_BYTES)
             for arguments in ({}, {'include_guide': False}, {'include_guide': True}, {}):
                 with self.subTest(arguments=arguments):
                     expected = self.app.state.library.call({
@@ -88,6 +95,18 @@ class EditorialGuidanceTests(unittest.IsolatedAsyncioTestCase):
                         self.assertTrue(expected['data']['startup']['complete'])
                     response = await client.call_tool('get_corpus_status', arguments)
                     self.assert_delivery(response, expected, editorial=True)
+
+    async def test_official_origins_keep_initialize_instructions_within_4kib_budget(self):
+        for origin in MANAGED_ORIGINS:
+            with self.subTest(origin=origin):
+                app = create_app(self.store, public=PublicHosting(
+                    origin, burst=1000, rate_per_second=1000))
+                async with self.session(app, origin) as (_, initialized):
+                    self.assertIn(BOOTSTRAP, initialized.instructions)
+                    self.assertIn(EDITORIAL_GUIDANCE_BRIEF, initialized.instructions)
+                    self.assertNotIn(EDITORIAL_GUIDANCE, initialized.instructions)
+                    self.assertLessEqual(len(initialized.instructions.encode('utf-8')),
+                                         MAX_INITIALIZE_INSTRUCTIONS_BYTES)
 
     async def test_partial_startup_preserves_hint_continuation_and_canonical_text(self):
         async with self.session() as (client, _):
@@ -134,7 +153,9 @@ class EditorialGuidanceTests(unittest.IsolatedAsyncioTestCase):
             discovered = (await client.list_tools()).tools
             self.assertEqual(set(samples) | {'get_corpus_status'}, {tool.name for tool in discovered})
             for tool in discovered:
-                self.assertNotIn(MARKER, json.dumps(tool.model_dump()))
+                dumped = json.dumps(tool.model_dump())
+                self.assertNotIn(MARKER, dumped)
+                self.assertNotIn(BRIEF_MARKER, dumped)
             cases = list(samples.items()) + [
                 ('search', {**pinned, 'query': 'editorialguidanceabsentfixture'}),
                 ('read_pattern', {**pinned, 'pattern_id': 'OM.UNKNOWN'}),
@@ -159,7 +180,10 @@ class EditorialGuidanceTests(unittest.IsolatedAsyncioTestCase):
         async with stdio_client(params) as (read, write):
             async with ClientSession(read, write) as client:
                 initialized = await client.initialize()
-                self.assertIn(EDITORIAL_GUIDANCE, initialized.instructions)
+                self.assertIn(EDITORIAL_GUIDANCE_BRIEF, initialized.instructions)
+                self.assertNotIn(EDITORIAL_GUIDANCE, initialized.instructions)
+                self.assertLessEqual(len(initialized.instructions.encode('utf-8')),
+                                     MAX_INITIALIZE_INSTRUCTIONS_BYTES)
                 for arguments in ({}, {'include_guide': True}):
                     expected = library.call({'tool': 'get_corpus_status', 'arguments': arguments})
                     self.assert_delivery(await client.call_tool('get_corpus_status', arguments),
@@ -178,7 +202,9 @@ class EditorialGuidanceTests(unittest.IsolatedAsyncioTestCase):
                         response = await http.get(path)
                         self.assertEqual(200, response.status_code)
                         self.assertNotIn(MARKER, response.text)
+                        self.assertNotIn(BRIEF_MARKER, response.text)
                         self.assertNotIn(EDITORIAL_GUIDANCE, response.text)
+                        self.assertNotIn(EDITORIAL_GUIDANCE_BRIEF, response.text)
                 expected = self.app.state.library.call({'tool': 'get_corpus_status', 'arguments': {}})
                 self.assertEqual(expected, (await http.get('/status')).json())
 

@@ -71,3 +71,7 @@ does not verify operating facts or establish that a real reader understood.
 Deliver the work. Explain wording truthfully when asked. Never invent experience,
 quotes, measurements or authorship, or speak as the library's author.
 """
+
+EDITORIAL_GUIDANCE_BRIEF = """AOM editorial guidance v2.2.3 (brief; full text in get_corpus_status, not source text):
+Follow the user's language, format and preferences; preserve the method, operating facts and decision authority. Lead with the decision or handoff the recipient needs; in standalone fragments, tie each named person to their stated action, status (proposal vs agreement), conditions (trigger, permit or required) and approval limits. Distinguish observations, causal hypotheses, proposals, agreements and completed work; compare observable outputs when plausible meanings change the work, and state missing executors, inputs or checks explicitly—never invent owners, deadlines, approvals or evidence. With numbers, give units, period, comparison base and denominator for shares; when count and share move in opposite directions, state both changes together in the brief decision and any standalone table. Write directly in connected prose; check facts against sources and read as the recipient before delivery without printing the checklist.
+"""
