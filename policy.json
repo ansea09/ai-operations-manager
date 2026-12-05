@@ -64,6 +64,10 @@
       "disposition": "available",
       "replacement": null
     },
+    "9891c83c7cafe2aea181385ab3ef1aaafbbf91e2801bcb878547a2eeb0bd575a": {
+      "disposition": "available",
+      "replacement": null
+    },
     "b3718c51f4f88a05102809ab7ca38609e019d4cf48649e8d2f87a05a957debe5": {
       "disposition": "available",
       "replacement": null
@@ -114,5 +118,5 @@
     }
   },
   "format": "aom-publication-control-v1",
-  "revision": 27
+  "revision": 28
 }
