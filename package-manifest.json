@@ -993,10 +993,10 @@
       "license": "MIT"
     },
     {
-      "bytes": 1719,
+      "bytes": 2579,
       "license": "CC-BY-4.0",
       "path": "skills/operations-manager/SKILL.md",
-      "sha256": "e8422ae0a722b1c971473cda6451b55669b7972e52ae1758336dd57635cb47ab"
+      "sha256": "8c0e66f8fccf0dfffab69f54726f3273622cb4ed36cbb72434fcac21a7d0b35a"
     },
     {
       "bytes": 3719,
@@ -1245,5 +1245,5 @@
       "sha256": "ce2a80c26fec2ec15d626668d6c5a8d92bdef3271c17c9751292f42eacdebac0"
     }
   ],
-  "content_id": "6987a40f9c91a1db17cfb127ece53e5c0c061b3953275e4b37f1f102297c596b"
+  "content_id": "323772952264e68dc0455f6e745fa8ddc36cb90504ed8c489482b9d130aa37f5"
 }
