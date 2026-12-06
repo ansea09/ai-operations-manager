@@ -279,10 +279,10 @@
       "license": "MIT"
     },
     {
-      "bytes": 88274,
+      "bytes": 88089,
       "license": "MIT",
       "path": "aom/web_routes.py",
-      "sha256": "a035850681ae8d6c192311e13f3a25ef6ee292b7c6f4b20829c57b406ba2239e"
+      "sha256": "2453e1cf55f34d5d7fb1d6ece07d25205e733da453a8461abd0cdc38ec2a17f6"
     },
     {
       "bytes": 70775,
@@ -1113,10 +1113,10 @@
       "sha256": "ad5b66186271c79cb8d38ce35910b5828e7fcaf22606f52655b2f8a48e3da67f"
     },
     {
-      "bytes": 56557,
+      "bytes": 56536,
       "license": "MIT",
       "path": "tests/test_information_hosting.py",
-      "sha256": "56c86d0e3252571deafebf3080c439925ef7eaba68952fe63ead001ccb70b49d"
+      "sha256": "b6a1c1e1577316075a557cd1f0078af36060a38567f3563a49d7a31903a78816"
     },
     {
       "bytes": 13920,
@@ -1245,5 +1245,5 @@
       "sha256": "ce2a80c26fec2ec15d626668d6c5a8d92bdef3271c17c9751292f42eacdebac0"
     }
   ],
-  "content_id": "202f8eef9a1c29fa04366bf9389ce4864087a77b037f985bfa189f5e5782d2f2"
+  "content_id": "6987a40f9c91a1db17cfb127ece53e5c0c061b3953275e4b37f1f102297c596b"
 }

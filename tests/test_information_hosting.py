@@ -864,7 +864,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             portal = self.html(await web.get('/software-operations', params={'snapshot': self.snapshot}))
             connect = await web.get('/connect')
             self.assertIn('include_guide: true', connect.text)
-            self.assertIn('/unit/OM.G04?publication=AOM.Library&amp;snapshot=' + self.snapshot, connect.text)
+            self.assertIn('compose-patterns-through-receiving-results.md', connect.text)
             self.assertIn('/unit/OM.G17?publication=AOM.Library&amp;snapshot=' + self.snapshot, connect.text)
 
             for uid in subprofile_ids:

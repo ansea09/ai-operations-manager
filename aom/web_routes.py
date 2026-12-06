@@ -1128,9 +1128,6 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                       if 'OM.G05' in available else '')
         example_link = (anchor(unit_url('OM.C02', 'AOM.Library', snapshot), 'See the worked example')
                         if 'OM.C02' in available else '')
-        g04_link = (anchor(unit_url('OM.G04', 'AOM.Library', snapshot), 'published G04 guide')
-                    if 'OM.G04' in available
-                    else '<a href="https://github.com/ansea09/ai-operations-manager/blob/main/corpus/en/overview/compose-patterns-through-receiving-results.md">published G04 guide</a>')
         g17_note = (' For MCP search recovery, stemmed quorum matching and FPF Tools routing, read ' +
                     anchor(unit_url('OM.G17', 'AOM.Library', snapshot), 'MCP Retrieval, Search Recovery & FPF Reference') +
                     ' (<code>OM.G17</code>).' if 'OM.G17' in available else '')
@@ -1197,7 +1194,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             'If a local edition lacks the applicable profile, use the available general route.</p>'
             '<p>Optional English client skill: <a href="https://github.com/ansea09/ai-operations-manager/blob/main/skills/operations-manager/SKILL.md">Operations Manager</a>. '
             'The optional skill points to the same server guide. Server updates do not replace installed skill files; refresh the client connection if tool descriptions are cached. '
-            'For operating-question routes, read the ' + g04_link + '; a local subset may not include it.' + g17_note + '</p>'
+            'For operating-question routes, read the <a href="https://github.com/ansea09/ai-operations-manager/blob/main/corpus/en/overview/compose-patterns-through-receiving-results.md">published G04 guide</a>; a local subset may not include it.' + g17_note + '</p>'
             '<h2 id="fpf-tools">Using FPF Tools alongside AOM</h2>'
             '<p>AI Operations Manager works on its own. To help you put an operating problem into words, compare '
             'a method with its source or apply a method from another discipline, you can '
