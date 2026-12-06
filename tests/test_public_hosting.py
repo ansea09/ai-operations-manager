@@ -215,7 +215,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                         async with streamable_http_client(origin+'/mcp', http_client=http) as (read, write):
                             async with ClientSession(read, write) as client:
                                 initialized = await client.initialize()
-                                self.assertEqual('0.28.0', initialized.server_info.version)
+                                self.assertEqual('0.30.0', initialized.server_info.version)
                                 status = self.payload(await client.call_tool('get_corpus_status', {}))
                                 self.assertEqual('ok', status['status']); self.assertEqual(self.public, status['snapshot'])
                                 result = self.payload(await client.call_tool('read_pattern', {'pattern_id': 'OM.P12', 'expected_snapshot': self.public}))

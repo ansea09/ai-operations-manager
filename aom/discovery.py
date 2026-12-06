@@ -147,11 +147,28 @@ def kind_label(kind, *, plural=True):
     return singular + ("s" if plural else "")
 
 
-def software_subprofiles(units, snapshot):
+_FALLBACK_SOFTWARE_SUBPROFILES = (
+    ('OM.G13', 'What can we promise this customer?'),
+    ('OM.G14', 'Should we invest in a change for this customer group?'),
+    ('OM.G18', 'How should we use flow and DORA metrics?'),
+)
+
+
+def software_subprofiles(units, snapshot, decisions=None):
     """Offer only software decision guides readable in this publication and edition."""
+    if decisions is not None:
+        candidates, seen = [], set()
+        for entry in decisions:
+            if entry.get('kind') != 'guide':
+                continue
+            uid = entry['request']['arguments']['section'].split(':', 1)[0]
+            if uid != 'OM.G09' and uid not in seen:
+                seen.add(uid)
+                candidates.append((uid, entry['label']))
+    else:
+        candidates = _FALLBACK_SOFTWARE_SUBPROFILES
     choices = []
-    for uid, question in (('OM.G13', 'What can we promise this customer?'),
-                          ('OM.G14', 'Should we invest in a change for this customer group?')):
+    for uid, question in candidates:
         unit = units.get(uid)
         if unit and unit['publication'] == 'AOM.Library' and unit['kind'] == 'guide':
             choices.append({'question': question, 'label': unit['title'], 'request': _read_section(uid, snapshot)})

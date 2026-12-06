@@ -14,7 +14,7 @@ BOOTSTRAP = (
     ENTRY_FALLBACK + ' ' + SCENARIO_ENTRY + ' For a proposed change or fix, ask for consequences and scale of improvement first; skip for descriptions, metrics or acceptance. '
     'Use FPF Tools if connected or offer it once. Suggest one next step unprompted. '
     'Software Operations (software delivery, IT, product): open a known section or OM.G09:software-subprofiles. '
-    'OM.G13 for commitments, OM.G14 for investment or enablement, or both. '
+    'OM.G13: commitments; OM.G14: investment/enablement; OM.G18: flow/DORA. '
     'OM.G10: manufacturing; OM.G11: fulfillment; OM.G12: maintenance and field service; '
     'OM.G15: appointments and walk-ins; OM.G16: administrative cases. '
     'Other domains or if a profile is unavailable: route="OM.G04". See data.situation_entries. '

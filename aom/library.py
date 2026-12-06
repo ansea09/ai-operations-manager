@@ -835,12 +835,16 @@ class Library:
                         profile = {'id': topic, 'title': unit['title'],
                                    'request': {'tool': 'read_section', 'arguments': {
                                        'publication': publication, 'section': uid, 'expected_snapshot': snapshot}}}
-                        if uid == 'OM.G09' and (subprofiles := software_subprofiles(units, snapshot)):
-                            profile['subprofiles'] = subprofiles
-                        if uid == 'OM.G09' and SOFTWARE_OVERVIEW in handle.lookup.addresses:
-                            profile['overview'] = {'tool': 'read_section', 'arguments': {
-                                'publication': publication, 'section': SOFTWARE_OVERVIEW,
-                                'detail_level': 'compact', 'expected_snapshot': snapshot}}
+                        if uid == 'OM.G09':
+                            decisions = None
+                            if SOFTWARE_OVERVIEW in handle.lookup.addresses:
+                                overview_text, _ = select_text(self._text(directory, unit), 'OM.G09', SOFTWARE_OVERVIEW)
+                                decisions = software_decisions(overview_text, handle.entries, handle.lookup.addresses, snapshot)
+                                profile['overview'] = {'tool': 'read_section', 'arguments': {
+                                    'publication': publication, 'section': SOFTWARE_OVERVIEW,
+                                    'detail_level': 'compact', 'expected_snapshot': snapshot}}
+                            if subprofiles := software_subprofiles(units, snapshot, decisions=decisions):
+                                profile['subprofiles'] = subprofiles
                         profiles.append(profile)
             result = {'publication': publication, 'detail_level': 'compact', 'sections': cards, 'profiles': profiles,
                       'facets': {'count_scope': 'publication',
@@ -939,7 +943,9 @@ class Library:
         if addressed or (exact and not terms):
             # A complete section address never falls through to scattered word hits.
             select, ordering = "SELECT u.id FROM units AS u WHERE 0", ""
+            match_mode = "exact"
         elif query in units:
+            match_mode = "exact"
             if publication is None or units[query]["publication"] == publication:
                 select = "SELECT u.id FROM units AS u WHERE u.id = ?"
                 values.append(query)
@@ -951,7 +957,8 @@ class Library:
                 if position:
                     _invalid("Invalid continuation position.")
                 return self._search_result(directory, handle, args, snapshot, [], None, 0,
-                                           counts={"all": 0, "kind": 0, "topic": 0})
+                                           counts={"all": 0, "kind": 0, "topic": 0}, match_mode="strict_and")
+            match_mode = "strict_and"
             # Never interpret request text as FTS operators, SQL or paths.
             expression = " AND ".join('"' + term.replace('"', '""') + '"' for term in terms)
             select = ("SELECT u.id FROM search_index JOIN units AS u ON u.id = search_index.id "
@@ -1061,6 +1068,10 @@ class Library:
                 if len(ids) > limit:
                     total_matches = connection.execute(
                         "SELECT count(*) FROM (" + q_select + ")", q_values).fetchone()[0]
+                if total_matches > 0:
+                    match_mode = "stemmed_quorum"
+            elif prefix and total_matches == len(prefix):
+                match_mode = "exact"
             if total_matches == 0 and ("kind" in args or "topic" in args):
                 # Count possible exits without ranking or opening any extra material.
                 # IN merges exact section parents and word hits without double counting.
@@ -1114,7 +1125,8 @@ class Library:
                 result['matching_section'] = self._section_entry(section, text, unit, handle, snapshot)
             results.append(result)
         cursor = self._cursor("search", args, snapshot, position + limit) if len(ids) > limit else None
-        return self._search_result(directory, handle, args, snapshot, results, cursor, total_matches, counts)
+        return self._search_result(directory, handle, args, snapshot, results, cursor, total_matches, counts,
+                                   match_mode=match_mode)
 
     def _section_ids(self, directory, unit):
         return {row["id"] for row in parse_sections(self._text(directory, unit), unit["id"])}
@@ -1132,8 +1144,9 @@ class Library:
                     sections.update(self._section_ids(directory, unit))
         return sections
 
-    def _search_result(self, directory, handle, args, snapshot, results, cursor, total_matches, counts=None):
-        data = {"detail_level": args.get("detail_level", "compact"),
+    def _search_result(self, directory, handle, args, snapshot, results, cursor, total_matches, counts=None, *,
+                       match_mode="strict_and"):
+        data = {"detail_level": args.get("detail_level", "compact"), "match_mode": match_mode,
                 "results": results, "next_cursor": cursor, "total_matches": total_matches}
         query = args["query"]
         publication = args.get("publication")

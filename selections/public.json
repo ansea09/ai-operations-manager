@@ -35,14 +35,14 @@
       "id": "AOM.Library",
       "language": "en",
       "title": "AI Operations Manager",
-      "version": "0.28.0"
+      "version": "0.30.0"
     }
   ],
   "scope": "authored_public_library_v1",
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.28.0-software-operations"
+      "revision": "aom-0.30.0-web-mcp-parity"
     }
   ],
   "unavailable_entries": [],
@@ -460,7 +460,7 @@
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
     },
     {
-      "expected_body_sha256": "8f0f6efe0020c59c5446eb24ac7031895f1e5b72ae50a09ca8aa92edeb757a47",
+      "expected_body_sha256": "914eb0f16e434759725bf313c42069e843abbaecfc4dc1c948168a1b8d55a88a",
       "metadata": {
         "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
         "author": "Anna Lubenchenko",
@@ -523,7 +523,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.21.2",
+        "unit_version": "0.21.3",
         "validation_refs": []
       },
       "path": "corpus/en/overview/using-ai-operations-manager.md"
@@ -1272,7 +1272,7 @@
       "path": "corpus/en/overview/case-transaction-operations.md"
     },
     {
-      "expected_body_sha256": "520e9e09a85235b7986d0870d9dbad0cd324900555391d6f4a905980631a8df2",
+      "expected_body_sha256": "e7d576287ac0e2d6ea1514ec61a7a3ea7b6f83205a316f7717b7d266824119fa",
       "metadata": {
         "applicability": "An assistant or client needs detailed rules for MCP startup continuations, catalogue navigation, section ranges or bounded read_materials bundles.\nA literal search returns zero hits, triggers a profile filter notice or reaches execution limits and needs bounded recovery.\nProblem framing, unit counting, cross-system mapping, capacity-cost decisions or practice redesign requires consulting FPF Tools.",
         "author": "Anna Lubenchenko",
@@ -1311,7 +1311,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.1.2",
+        "unit_version": "0.1.3",
         "validation_refs": []
       },
       "path": "corpus/en/overview/mcp-retrieval-and-fpf-reference.md"
