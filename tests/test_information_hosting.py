@@ -170,7 +170,8 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual([self.snapshot], parse_qs(urlsplit(guide).query)['snapshot'])
             self.assertEqual(self.source('OM.G09'), ''.join(self.html(await web.get(guide)).canonical))
             for uid, question in [('OM.G13', 'What can we promise this customer?'),
-                                  ('OM.G14', 'Should we invest in a change for this customer group?')]:
+                                  ('OM.G14', 'Should we invest in a change for this customer group?'),
+                                  ('OM.G18', 'How should we use flow and DORA metrics?')]:
                 title = self.units[uid]['metadata']['title']
                 self.assertIn(question, self.source('OM.G09'))
                 url = profile.href_for(question + ' ' + title)
@@ -827,6 +828,16 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                 card['resolved_sources'] = [{'reference': marker, 'kind': 'external', 'url': 'javascript:alert(1)'}]
                 for relation in card['relations']:
                     relation['note'] = marker
+            elif request['tool'] == 'get_table_of_contents' and 'unit' in request['arguments'] and result['status'] == 'ok':
+                for route in result['data'].get('diagnostic_routes', ()):
+                    route['question_answered'] = marker
+                    route['result_and_use'] = marker
+            elif request['tool'] == 'backlinks' and result['status'] == 'ok':
+                for link in result['data'].get('links', ()):
+                    if 'note' in link:
+                        link['note'] = marker
+                    if 'excerpt' in link:
+                        link['excerpt'] = marker
             return result
         with patch.object(self.app.state.library, 'call', side_effect=injected):
             async with self.web() as web:
@@ -836,6 +847,80 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn('href="javascript:', response.text)
         self.assertIn('&lt;svg', response.text)
         self.assertIn("default-src 'none'", response.headers['Content-Security-Policy'])
+
+    async def test_web_and_mcp_share_software_subprofiles_backlinks_diagnostics_and_search_parity(self):
+        library = self.app.state.library
+        toc = library.call({'tool': 'get_table_of_contents',
+                            'arguments': {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}})['data']
+        software = next(p for p in toc['profiles'] if p['id'] == 'software-operations')
+        subprofile_ids = [row['request']['arguments']['section'] for row in software['subprofiles']]
+        self.assertEqual(['OM.G13', 'OM.G14', 'OM.G18'], subprofile_ids)
+
+        async with self.web() as web:
+            home = await web.get('/')
+            self.assertNotIn('name="snapshot"', home.text)
+
+            catalogue = self.html(await web.get('/publication/AOM.Library', params={'snapshot': self.snapshot}))
+            portal = self.html(await web.get('/software-operations', params={'snapshot': self.snapshot}))
+            connect = await web.get('/connect')
+            self.assertIn('include_guide: true', connect.text)
+            self.assertIn('compose-patterns-through-receiving-results.md', connect.text)
+            self.assertIn('/unit/OM.G17?publication=AOM.Library&amp;snapshot=' + self.snapshot, connect.text)
+
+            for uid in subprofile_ids:
+                self.assertTrue(any(urlsplit(link).path == '/unit/' + uid for link in catalogue.links), uid)
+                self.assertTrue(any(urlsplit(link).path == '/unit/' + uid for link in portal.links), uid)
+                self.assertIn('/unit/' + uid + '?publication=AOM.Library&amp;snapshot=' + self.snapshot, connect.text)
+                unit_page = await web.get('/unit/' + uid, params=self.params())
+                self.assertEqual(200, unit_page.status_code)
+                breadcrumb = unit_page.text.split('<nav class="breadcrumb"', 1)[1].split('</nav>', 1)[0]
+                self.assertIn('Software Operations', breadcrumb)
+
+            p20 = await web.get('/unit/OM.P20', params=self.params())
+            self.assertEqual(200, p20.status_code)
+            self.assertIn('Incoming connections', p20.text)
+            self.assertIn('OM.G18', p20.text)
+
+            p13 = await web.get('/unit/OM.P13', params=self.params())
+            self.assertEqual(200, p13.status_code)
+            self.assertIn('Diagnostic questions using this method', p13.text)
+            self.assertIn('OM.G04:diagnostic-', p13.text)
+
+            quorum_query = 'software delivery dora metrics glorpnonexistent'
+            mcp_quorum = library.call({'tool': 'search',
+                                       'arguments': {'query': quorum_query, 'expected_snapshot': self.snapshot}})['data']
+            self.assertEqual('stemmed_quorum', mcp_quorum['match_mode'])
+            self.assertGreater(mcp_quorum['total_matches'], 0)
+            web_quorum = await web.get('/search', params={'q': quorum_query, 'publication': 'AOM.Library',
+                                                          'snapshot': self.snapshot})
+            self.assertEqual(200, web_quorum.status_code)
+            self.assertIn('by stemmed word quorum', web_quorum.text)
+            self.assertIn('name="publication" value="AOM.Library"', web_quorum.text)
+
+            across = await web.get('/search', params={
+                'q': 'Работу передали, но непонятно кто принял.',
+                'topic': 'software-operations',
+                'snapshot': self.snapshot,
+            })
+            self.assertEqual(200, across.status_code)
+            self.assertIn('подобраны по всей библиотеке', across.text)
+
+            stale = '0' * 64
+            stale_cat = await web.get('/publication/AOM.Library', params={'snapshot': stale, 'kind': 'guide'})
+            self.assertEqual(409, stale_cat.status_code)
+            cat_view = ReaderHTML()
+            cat_view.feed(stale_cat.text)
+            cat_retry = cat_view.href_for('Open the current catalogue')
+            self.assertEqual([self.snapshot], parse_qs(urlsplit(cat_retry).query)['snapshot'])
+            self.assertEqual(['guide'], parse_qs(urlsplit(cat_retry).query)['kind'])
+
+            stale_search = await web.get('/search', params={'q': 'work', 'snapshot': stale, 'publication': 'AOM.Library'})
+            self.assertEqual(409, stale_search.status_code)
+            search_view = ReaderHTML()
+            search_view.feed(stale_search.text)
+            search_retry = search_view.href_for('Run this search in the current edition')
+            self.assertEqual([self.snapshot], parse_qs(urlsplit(search_retry).query)['snapshot'])
+            self.assertEqual(['AOM.Library'], parse_qs(urlsplit(search_retry).query)['publication'])
 
 
 if __name__ == '__main__':

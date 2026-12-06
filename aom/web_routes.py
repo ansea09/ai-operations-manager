@@ -165,7 +165,8 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                 links.append('<li>' + entry + search_suggestions(profile.get('subprofiles', ()), snapshot) + '</li>')
         return '<nav aria-label="Operating profiles"><ul>' + ''.join(links) + '</ul></nav>' if links else ''
 
-    def filter_form(facets, snapshot, *, query='', kind='', topic='', detail_level='compact', limit=20):
+    def filter_form(facets, snapshot, *, query='', kind='', topic='', publication='', detail_level='compact',
+                    limit=20, include_snapshot=True):
         def options(rows, selected, label, name):
             current = ('<option value="' + escape(selected, quote=True) + '" selected>' +
                        escape(name(selected)) + '</option>') if selected and all(
@@ -180,9 +181,13 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                   options(facets.get('topics', []), topic, 'All topics', topic_name) + '</select></label></div>'
                   '<details class="search-help"><summary>Search limits and filter counts</summary>'
                   '<p>Search runs with at most 512 characters and 32 terms. Filter counts cover the full publication.</p></details>')
-        hidden = ('<input type="hidden" name="snapshot" value="' + escape(snapshot, quote=True) +
-                  '"><input type="hidden" name="detail_level" value="' + escape(detail_level, quote=True) +
-                  '"><input type="hidden" name="limit" value="' + escape(str(limit), quote=True) + '">')
+        hidden = ''
+        if include_snapshot:
+            hidden += '<input type="hidden" name="snapshot" value="' + escape(snapshot, quote=True) + '">'
+        if publication:
+            hidden += '<input type="hidden" name="publication" value="' + escape(publication, quote=True) + '">'
+        hidden += ('<input type="hidden" name="detail_level" value="' + escape(detail_level, quote=True) +
+                   '"><input type="hidden" name="limit" value="' + escape(str(limit), quote=True) + '">')
         return search_box(query, fields=fields, hidden=hidden)
 
     def topic_links(card, snapshot):
@@ -252,6 +257,57 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             content += '</dd>'
         return content + '</dl>'
 
+    def diagnostic_routes_html(rows, publication, snapshot):
+        if not rows:
+            return ''
+        items = []
+        for row in rows:
+            items.append('<dt>' + anchor(unit_url(row['id'], publication, snapshot), row['question_answered']) +
+                         ' <code>' + escape(row['id']) + '</code></dt><dd>' + escape(row['result_and_use']) + '</dd>')
+        return ('<h2>Diagnostic questions using this method</h2>'
+                '<p>Check the discriminating question before selecting this method.</p><dl>' +
+                ''.join(items) + '</dl>')
+
+    def incoming_backlinks_html(links, snapshot, cards):
+        authored = [row for row in links if row.get('kind') == 'authored']
+        authored_sources = {row['source'] for row in authored}
+        mentions = [row for row in links if row.get('kind') == 'literal_mention' and row['source'] not in authored_sources]
+        if not authored and not mentions:
+            return ''
+        names = {'requires_result': 'Requires this result in', 'continues_with': 'Reached as a continuation from',
+                 'offers_alternative': 'Offered as an alternative in', 'explains': 'Explained in',
+                 'illustrates': 'Illustrated in', 'shows_boundary': 'Boundary shown in',
+                 'tests_hypothesis': 'Hypothesis tested in', 'uses_model': 'Used as a model in'}
+        content = ''
+        if authored:
+            content += '<h2>Incoming connections</h2><p>Materials in this edition that build on, explain or illustrate this material.</p><dl>'
+            for row in authored:
+                src_id = row['source']
+                pub = row['citation']['publication']
+                source_card = cards.get(src_id)
+                label = material_label(source_card) if source_card else src_id
+                content += ('<dt>' + escape(names.get(row['relation_type'], row['relation_type'])) + ' ' +
+                            anchor(unit_url(src_id, pub, snapshot), label) + '</dt><dd>' + escape(row['note']))
+                for key, field_label in [('condition', 'When'), ('result', 'Needed result'), ('reuse_or_stop', 'Reuse or stop')]:
+                    if row.get(key):
+                        content += '<p><strong>' + field_label + ':</strong> ' + escape(row[key]) + '</p>'
+                content += '</dd>'
+            content += '</dl>'
+        if mentions:
+            noun = 'material' if len(mentions) == 1 else 'materials'
+            summary = (f'Also referenced in {len(mentions)} {noun}'
+                       if authored else f'Referenced in {len(mentions)} {noun}')
+            items = []
+            for row in mentions:
+                src_id = row['source']
+                pub = row['citation']['publication']
+                source_card = cards.get(src_id)
+                label = material_label(source_card) if source_card else src_id
+                items.append('<li>' + anchor(unit_url(src_id, pub, snapshot), label) +
+                             '<p>' + escape(row['excerpt']) + '</p></li>')
+            content += '<details><summary>' + summary + '</summary><ul>' + ''.join(items) + '</ul></details>'
+        return content
+
     def sources(card, snapshot, sections):
         rows = card.get('resolved_sources', [])
         content = '<h2>Sources and attribution</h2><ul>'
@@ -317,6 +373,10 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                           if ru else 'Add your answer to the situation in the search box.')
                 parts.append('<p>' + prompt + '</p>')
         if suggestions['candidates']:
+            if suggestions.get('matched_across_library'):
+                notice = ('Профильный фильтр указывает на обзорное руководство; материалы ниже подобраны по всей библиотеке.'
+                          if ru else 'The profile filter locates its overview guide; these candidates were matched across the whole library.')
+                parts.append('<p>' + notice + '</p>')
             intro = ('Сверьте тип материала и условия применения с вашей ситуацией. Названия и условия приведены на языке оригинала.'
                      if ru else 'Check each material type and condition below before choosing.')
             parts.append('<p>' + intro + '</p><ul lang="en">')
@@ -378,7 +438,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             args = row['request']['arguments']
             if row['request']['tool'] == 'search':
                 url = '/search?' + urlencode({'q': args['query'], 'snapshot': snapshot,
-                                              **{k: args[k] for k in ('kind', 'topic', 'detail_level', 'limit') if k in args}})
+                                              **{k: args[k] for k in ('publication', 'kind', 'topic', 'detail_level', 'limit') if k in args}})
             elif row['request']['tool'] == 'read_section':
                 url = unit_url(args['section'], args['publication'], snapshot)
             else:
@@ -531,7 +591,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                    'Pick one occasion. What happened, and what did it change for the person who needed the result? '
                    'You can also start with a change someone has proposed.</p>'
                    + situation_navigation(catalogue['data'], snapshot) + '</div>'
-                   + (BOOK if 'OM.G04' in cards else '') + '</div>' + filter_form(facets, snapshot) +
+                   + (BOOK if 'OM.G04' in cards else '') + '</div>' + filter_form(facets, snapshot, include_snapshot=False) +
                    '<a class="intro-card" href="/introduction"><strong>What is AI Operations Manager?</strong>'
                    '<span>Learn what the library is for and how to use it on this website or with your AI assistant.</span></a>'
                    '<section class="home-section"><div class="section-heading"><h2>Start with your work</h2>' +
@@ -578,8 +638,27 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
 
     async def contents(request: Request):
         pub = request.path_params['publication']
-        result = await invoke('get_table_of_contents', {'publication': pub, 'expected_snapshot': request.query_params.get('snapshot', '')})
-        if result['status'] != 'ok': return await error(result)
+        requested_snapshot = request.query_params.get('snapshot', '')
+        result = await invoke('get_table_of_contents', {'publication': pub, 'expected_snapshot': requested_snapshot})
+        if result['status'] != 'ok':
+            if result['error']['code'] == 'snapshot_mismatch':
+                current_snapshot = result['snapshot']
+                current = await invoke('get_table_of_contents', {'publication': pub, 'expected_snapshot': current_snapshot})
+                if current['status'] == 'ok':
+                    current_facets = current['data'].get('facets', {})
+                    valid_kinds = {row['value'] for row in current_facets.get('kinds', ())}
+                    valid_topics = ({row['value'] for row in current_facets.get('topics', ())}
+                                    | {p['id'] for p in current['data'].get('profiles', ())})
+                    retry_filters = {}
+                    if request.query_params.get('kind') in valid_kinds:
+                        retry_filters['kind'] = request.query_params['kind']
+                    if request.query_params.get('topic') in valid_topics:
+                        retry_filters['topic'] = request.query_params['topic']
+                    content = ('<h1>Edition changed</h1><p>This catalogue link refers to snapshot <code>' +
+                               escape(requested_snapshot) + '</code>.</p><p>' +
+                               anchor(contents_url(pub, current_snapshot, **retry_filters), 'Open the current catalogue') + '</p>')
+                    return await page('Edition changed', content, current_snapshot, status=409)
+            return await error(result)
         snapshot = result['snapshot']
         data = result['data']
         kind, topic = request.query_params.get('kind', ''), request.query_params.get('topic', '')
@@ -750,17 +829,22 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         breadcrumb = anchor('/', 'Library')
         if catalogue_url:
             breadcrumb += ' / ' + anchor(catalogue_url, 'Browse the catalogue')
-            if card['id'] in ('OM.G09', 'OM.G13', 'OM.G14'):
-                for profile in catalogue['data']['profiles']:
-                    if profile['id'] == 'software-operations' and profile.get('overview'):
+            for profile in catalogue['data']['profiles']:
+                if profile['id'] == 'software-operations' and profile.get('overview'):
+                    software_ids = {'OM.G09', *(sub['request']['arguments']['section'].split(':', 1)[0]
+                                                for sub in profile.get('subprofiles', ()))}
+                    if card['id'] in software_ids:
                         breadcrumb += ' / ' + anchor(profile_url(profile, snapshot), 'Software Operations')
         content = ('<nav class="breadcrumb" aria-label="Reading location">' + breadcrumb + ' / ' +
                    escape(card['id']) + '</nav><div class="reader"><aside class="local-nav" aria-label="Material navigation">')
         if selected:
             content += '<span class="id">' + escape(card['title']) + '</span>' + anchor(whole_url, 'Read the complete material')
         cards, sections = {}, {}
-        routes = ''
+        routes, diag_html, incoming_html = '', '', ''
         if navigation_available:
+            backlinks_res = await invoke('backlinks', {'id': card['id'], 'expected_snapshot': snapshot})
+            if backlinks_res['status'] != 'ok' and backlinks_res['error']['code'] == 'snapshot_mismatch':
+                return await error(backlinks_res)
             cards = {row['id']: row for row in catalogue['data']['sections']}
             sections[card['id']] = {row['id']: row for row in toc['data']['sections']}
             view = ReadingView(card, catalogue['data']['sections'], snapshot, sections)
@@ -768,6 +852,10 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             sections = await section_index(requested, args['publication'], snapshot, sections)
             view.sections = sections
             routes = question_links(cards, sections, args['publication'], snapshot)
+            if card['id'] != 'OM.G04':
+                diag_html = diagnostic_routes_html(toc['data'].get('diagnostic_routes', ()), args['publication'], snapshot)
+            if backlinks_res['status'] == 'ok':
+                incoming_html = incoming_backlinks_html(backlinks_res['data'].get('links', ()), snapshot, cards)
             content += section_navigation(toc['data']['sections'], args['publication'], snapshot)
         else:
             view = ReadingView(card, [], snapshot)
@@ -811,7 +899,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                 content += '<p>' + anchor('/feedback', feedback.contact_label) + '</p>'
         content += links
         content += '<details><summary>View source — exact canonical Markdown</summary><pre id="canonical-text">' + escape(data['text']) + '</pre></details>'
-        content += routes + relationships(card, snapshot, cards) + sources(card, snapshot, sections)
+        content += routes + diag_html + relationships(card, snapshot, cards) + incoming_html + sources(card, snapshot, sections)
         content += '<p class="meta">Content SHA-256: <code>' + escape(data['content_sha256']) + '</code></p></article></div>'
         return await page(title, content, snapshot, catalogue=catalogue_url, scenario=scenario,
                     search_form=filter_form(catalogue['data'].get('facets', {}), snapshot) if navigation_available else '')
@@ -827,7 +915,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             except ValueError:
                 args['limit'] = None
         if 'cursor' in request.query_params: args['cursor'] = request.query_params['cursor']
-        for name in ('kind', 'topic'):
+        for name in ('publication', 'kind', 'topic'):
             if request.query_params.get(name):
                 args[name] = request.query_params[name]
         if request.query_params.get('snapshot'):
@@ -836,14 +924,33 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         rejected = (result['status'] == 'error' and
                     result['error'].get('details', {}).get('reason') == 'query_limit_exceeded' and
                     'recovery' in result['error'])
-        if result['status'] != 'ok' and not rejected: return await error(result)
+        if result['status'] != 'ok' and not rejected:
+            if result['error']['code'] == 'snapshot_mismatch' and args.get('query'):
+                current_snapshot = result['snapshot']
+                pubs = await invoke('list_publications', {'expected_snapshot': current_snapshot})
+                if pubs['status'] == 'ok':
+                    retry_params = {'q': args['query'], 'snapshot': current_snapshot}
+                    for name in ('publication', 'kind', 'topic'):
+                        if name in args:
+                            retry_params[name] = args[name]
+                    if args.get('detail_level') in ('compact', 'full'):
+                        retry_params['detail_level'] = args['detail_level']
+                    if isinstance(args.get('limit'), int) and 1 <= args['limit'] <= 1000:
+                        retry_params['limit'] = args['limit']
+                    content = ('<h1>Edition changed</h1><p>This search link refers to snapshot <code>' +
+                               escape(args.get('expected_snapshot', '')) + '</code>.</p><p>' +
+                               anchor('/search?' + urlencode(retry_params), 'Run this search in the current edition') + '</p>')
+                    return await page('Edition changed', content, current_snapshot, status=409, search_form='')
+            return await error(result)
         snapshot = result['snapshot']
         def _search_chrome():
             pubs = library.call({'tool': 'list_publications', 'arguments': {'expected_snapshot': snapshot}})
             if pubs['status'] != 'ok':
                 return pubs, None, None, None
-            pub_id = next((row['id'] for row in pubs['data']['publications'] if row['id'] == 'AOM.Library'),
-                          pubs['data']['publications'][0]['id'])
+            pub_ids = {row['id'] for row in pubs['data']['publications']}
+            pub_id = (args['publication'] if args.get('publication') in pub_ids
+                      else next((row['id'] for row in pubs['data']['publications'] if row['id'] == 'AOM.Library'),
+                                pubs['data']['publications'][0]['id']))
             toc = library.call({'tool': 'get_table_of_contents', 'arguments': {'publication': pub_id, 'expected_snapshot': snapshot}})
             if toc['status'] != 'ok':
                 return pubs, pub_id, toc, None
@@ -870,10 +977,18 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                        ' terms. Choose a shorter query or one of the available routes below.</p>')
         else:
             count = data['total_matches']
+            match_mode = data.get('match_mode', 'strict_and')
             heading = '<h1 lang="ru">Результаты поиска</h1>' if ru else '<h1>Search results</h1>'
             if ru:
-                summary = (f'По всем словам запроса с учётом фильтров найдено материалов — {count}.'
-                           if count else 'Совпадений по всем словам запроса с учётом фильтров нет.')
+                if count and match_mode == 'stemmed_quorum':
+                    summary = f'По частичному совпадению основ слов с учётом фильтров найдено материалов — {count} (точных совпадений всех слов нет).'
+                elif count:
+                    summary = f'По всем словам запроса с учётом фильтров найдено материалов — {count}.'
+                else:
+                    summary = 'Совпадений по всем словам запроса с учётом фильтров нет.'
+            elif count and match_mode == 'stemmed_quorum':
+                noun = 'material' if count == 1 else 'materials'
+                summary = f'{count} matching {noun} by stemmed word quorum for these filters (no material matched every search word).'
             elif count:
                 noun = 'material' if count == 1 else 'materials'
                 summary = f'{count} matching {noun} for these words and filters.'
@@ -897,6 +1012,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             content += questions
         content += filter_form(catalogue['data'].get('facets', {}), snapshot, query=args['query'],
                                kind=args.get('kind', ''), topic=args.get('topic', ''),
+                               publication=args.get('publication', ''),
                                detail_level=args['detail_level'], limit=args['limit'])
         content += search_filter_context(data, snapshot)
         if not empty:
@@ -935,7 +1051,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         if cursor:
             parameters = {'q': args['query'], 'cursor': cursor, 'snapshot': snapshot,
                           'detail_level': args['detail_level'], 'limit': args['limit']}
-            parameters.update({name: args[name] for name in ('kind', 'topic') if name in args})
+            parameters.update({name: args[name] for name in ('publication', 'kind', 'topic') if name in args})
             content += anchor('/search?' + urlencode(parameters), 'Next page')
         return await page('Search', content, snapshot, status=400 if rejected else 200, search_form='',
                     catalogue=contents_url(publication, snapshot), section='catalogue',
@@ -955,7 +1071,8 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             f'Connect to AI Operations Manager at {origin}/mcp using Streamable HTTP without credentials. '
             'Use the existing connector if there is one. If the client needs a site address to '
             f'discover the MCP endpoint, use {origin}/.\n\n'
-            'Call get_corpus_status with no arguments. Show the status, snapshot and unit counts from the tool response.\n\n'
+            'Call get_corpus_status with no arguments. Show the status, snapshot and unit counts from the tool response. '
+            'For your first working question, call get_corpus_status with include_guide: true to read OM.G05.\n\n'
             'If discovery, connection or the tool call times out, use this same environment to send '
             f'an HTTP GET to {health_urls}. For each URL, report the HTTP status or exact network error '
             'and the time with time zone. If the environment blocks a request, report the restriction.'
@@ -964,7 +1081,8 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             f'Use the AI Operations Manager connector for {origin}/mcp. If it is unavailable in this chat, '
             'show me how to add or enable it using this server address and No sign-in.\n\n'
             'Once connected, call get_corpus_status with no arguments. Show the status, snapshot, '
-            'and available and required unit counts from the tool response.\n\n'
+            'and available and required unit counts from the tool response. '
+            'For your first working question, call get_corpus_status with include_guide: true to read OM.G05.\n\n'
             'If I report a timeout during setup or the tool call times out, include the exact error. '
             f'If you can open URLs in this chat, check {health_urls}. '
             'For each URL, report the HTTP status, response or error you can see, and the time with time zone if available. '
@@ -1010,6 +1128,19 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                       if 'OM.G05' in available else '')
         example_link = (anchor(unit_url('OM.C02', 'AOM.Library', snapshot), 'See the worked example')
                         if 'OM.C02' in available else '')
+        g17_note = (' For MCP search recovery, stemmed quorum matching and FPF Tools routing, read ' +
+                    anchor(unit_url('OM.G17', 'AOM.Library', snapshot), 'MCP Retrieval, Search Recovery & FPF Reference') +
+                    ' (<code>OM.G17</code>).' if 'OM.G17' in available else '')
+        software_profile = (next((p for p in catalogue['data'].get('profiles', ()) if p['id'] == 'software-operations'), None)
+                            if catalogue['status'] == 'ok' else None)
+        subprofile_links = []
+        for sub in (software_profile or {}).get('subprofiles', ()):
+            sub_args = sub['request']['arguments']
+            sub_id = sub_args['section']
+            subprofile_links.append(anchor(unit_url(sub_id, sub_args['publication'], snapshot), sub['label']) +
+                                    ' (<code>' + escape(sub_id) + '</code>)')
+        subprofile_note = (' Available Software Operations subprofiles in this edition: ' +
+                           ', '.join(subprofile_links) + '.' if subprofile_links else '')
         guide = await section_index(available & {'OM.G05'}, 'AOM.Library', snapshot)
         choices = [key for key in SCENARIOS if 'OM.G05:' + key in guide.get('OM.G05', {})]
         if selected and selected[0] not in choices:
@@ -1045,9 +1176,11 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             'The server supplies instructions; whether the client loads and follows them must be checked in that client.</p>'
             '<p>For software delivery, IT service or decisions about a software product and how its teams work, open the relevant Software Operations section or the short decision overview '
             '(<code>OM.G09:software-subprofiles</code>) after the usage guide. Use compact detail at the same snapshot. '
-            'For project commitments or acceptance, open the available Project Organizations subprofile. For product '
-            'investment or Product Operations, open Product Organizations. Use both when separate decisions are due; '
-            'a shared software service question can stay in the main profile. '
+            'For project commitments or acceptance, open Project Organizations (<code>OM.G13</code>). For product '
+            'investment or Product Operations, open Product Organizations (<code>OM.G14</code>). '
+            'For software flow, DORA delivery metrics or pipeline signals, open Software Delivery &amp; Service Telemetry (<code>OM.G18</code>). '
+            'Use multiple subprofiles when separate decisions are due; a shared software service question can stay in the main profile.' +
+            subprofile_note + ' '
             'For production or line-side supply, read Manufacturing Operations (<code>OM.G10</code>). '
             'For a marketplace or logistics provider handling seller shipments, distribution centers, pickup points '
             'and returns, read Marketplace Fulfillment and Pickup Networks (<code>OM.G11</code>). '
@@ -1061,7 +1194,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             'If a local edition lacks the applicable profile, use the available general route.</p>'
             '<p>Optional English client skill: <a href="https://github.com/ansea09/ai-operations-manager/blob/main/skills/operations-manager/SKILL.md">Operations Manager</a>. '
             'The optional skill points to the same server guide. Server updates do not replace installed skill files; refresh the client connection if tool descriptions are cached. '
-            'For operating-question routes, read the <a href="https://github.com/ansea09/ai-operations-manager/blob/main/corpus/en/overview/compose-patterns-through-receiving-results.md">published G04 guide</a>; a local subset may not include it.</p>'
+            'For operating-question routes, read the <a href="https://github.com/ansea09/ai-operations-manager/blob/main/corpus/en/overview/compose-patterns-through-receiving-results.md">published G04 guide</a>; a local subset may not include it.' + g17_note + '</p>'
             '<h2 id="fpf-tools">Using FPF Tools alongside AOM</h2>'
             '<p>AI Operations Manager works on its own. To help you put an operating problem into words, compare '
             'a method with its source or apply a method from another discipline, you can '

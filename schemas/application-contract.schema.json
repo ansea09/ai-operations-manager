@@ -1146,6 +1146,13 @@
                     "full"
                   ]
                 },
+                "match_mode": {
+                  "enum": [
+                    "exact",
+                    "strict_and",
+                    "stemmed_quorum"
+                  ]
+                },
                 "recovery": {
                   "$ref": "#/$defs/search_recovery"
                 },

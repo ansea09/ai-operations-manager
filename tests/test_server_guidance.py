@@ -67,14 +67,14 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_publication_labels_and_application_status(self):
         async with self.session() as (client, init):
             self.assertNotRegex(init.instructions.lower(), r"\b(?:draft|preview)\b")
-            self.assertEqual('0.28.0', init.server_info.version)
+            self.assertEqual('0.30.0', init.server_info.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
             self.assertEqual({'available_units': 57, 'required_units': 57}, status['completeness'])
             self.assertNotIn('validation', status)
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
             self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
-                              'version': '0.28.0', 'language': 'en'}], pubs)
+                              'version': '0.30.0', 'language': 'en'}], pubs)
             tools = await client.list_tools()
             for tool in tools.tools:
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
@@ -272,14 +272,15 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(len(profiles), 6)
             software = profiles.pop('software-operations')
             self.assertEqual(['What can we promise this customer?',
-                              'Should we invest in a change for this customer group?'],
+                              'Should we invest in a change for this customer group?',
+                              'How should we use flow and DORA metrics?'],
                              [row['question'] for row in software['subprofiles']])
             kinds = response['data']['facets']['kinds']
             self.assertEqual('Worked examples', next(row['label'] for row in kinds if row['value'] == 'case'))
             self.assertEqual('OM.G09', software['request']['arguments']['section'])
             self.assertFalse(any('subprofiles' in row for row in profiles.values()))
-            self.assertEqual(['OM.G13', 'OM.G14'], [row['request']['arguments']['section']
-                                                   for row in software['subprofiles']])
+            self.assertEqual(['OM.G13', 'OM.G14', 'OM.G18'], [row['request']['arguments']['section']
+                                                              for row in software['subprofiles']])
             for choice in software['subprofiles']:
                 request = choice['request']
                 uid = request['arguments']['section']
@@ -306,7 +307,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             entries = overview['data']['decision_entries']
             questions = {e['request']['arguments']['section']: e['label'] for e in entries}
             for subprofile, entry in zip(profile['subprofiles'],
-                                         ['OM.G13:commitment', 'OM.G14:product-investment'], strict=True):
+                                         ['OM.G13:commitment', 'OM.G14:product-investment', 'OM.G18'], strict=True):
                 self.assertEqual(subprofile['question'], questions[entry])
                 self.assertEqual(subprofile['request']['arguments']['section'], entry.split(':')[0])
             self.assertLess(len(overview['data']['text']), 3000)
@@ -392,8 +393,9 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             args = {'publication': 'AOM.Library', 'expected_snapshot': snapshot}
             catalogue = self.data(await client.call_tool('get_table_of_contents', args))['data']
             software = next(row for row in catalogue['profiles'] if row['id'] == 'software-operations')
-            project, = software['subprofiles']
+            project, telemetry = software['subprofiles']
             self.assertEqual({**args, 'section': 'OM.G13'}, project['request']['arguments'])
+            self.assertEqual({**args, 'section': 'OM.G18'}, telemetry['request']['arguments'])
             missing = self.data(await client.call_tool('read_section', {**args, 'section': 'OM.G14'}))
             self.assertEqual('unavailable', missing['error']['code'])
         async with httpx2.AsyncClient(transport=httpx2.ASGITransport(app=self.app), base_url=self.origin) as web:
@@ -405,6 +407,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn('/unit/OM.G14?', page.text)
             section = await web.get(overview)
             self.assertIn('/unit/OM.G13?', section.text)
+            self.assertIn('/unit/OM.G18?', section.text)
             self.assertIn('/unit/OM.G13:commitment?', section.text)
             self.assertNotIn('/unit/OM.G14', section.text)
 

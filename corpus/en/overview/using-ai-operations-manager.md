@@ -2,9 +2,9 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.21.2
+version: 0.21.3
 language: en
-updated: 2026-12-05
+updated: 2026-12-06
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -111,7 +111,7 @@ The user chooses what to send, opens their own mail app, reviews the address, me
 
 For software delivery, IT service or product work, choose by the decision due now. A Project Manager, Delivery Manager or Operations Manager in IT may need any of these paths. If you know the relevant section, open it directly. Otherwise read the short [Software Operations overview](software-operations.md#OM.G09:software-subprofiles) with `read_section`, publication `AOM.Library`, section `OM.G09:software-subprofiles`, `detail_level: "compact"` and the same `expected_snapshot`. Follow a matching request in `data.decision_entries`. If the overview is absent, check the available catalogue.
 
-For a customer commitment consult [G13](software-project-organizations.md#OM.G13:commitment). For a product investment or team enablement consult [G14](software-product-organizations.md). For a hybrid case use both, separate the decisions and count shared work once. Recover wider context when a dependency, exception or agreement could change the answer. The complete [G09](software-operations.md) remains available. Read each method you apply in full. Stop when the recipient can act or name the missing fact and how to obtain it.
+For a customer commitment consult [G13](software-project-organizations.md#OM.G13:commitment). For a product investment or team enablement consult [G14](software-product-organizations.md). For software delivery telemetry, flow metrics or DORA signals consult [G18](software-delivery-telemetry.md). For a hybrid case combine the relevant subprofiles, separate the decisions and count shared work once. Recover wider context when a dependency, exception or agreement could change the answer. The complete [G09](software-operations.md) remains available. Read each method you apply in full. Stop when the recipient can act or name the missing fact and how to obtain it.
 
 For factory production, plant stores or line-side supply, read [Manufacturing Operations (OM.G10)](manufacturing-operations.md). For marketplace fulfillment or logistics as a service, start with [Marketplace Fulfillment and Pickup Networks (OM.G11)](marketplace-fulfillment.md). Use it for seller inbound, stock allocation, warehouses, distribution or sortation centers, transport, pickup points and returns.
 

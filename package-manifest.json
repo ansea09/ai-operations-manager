@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "package_version": "0.28.0",
+  "package_version": "0.30.0",
   "files": [
     {
       "path": ".github/ISSUE_TEMPLATE/config.yml",
@@ -54,7 +54,7 @@
       "bytes": 18496,
       "license": "MIT",
       "path": "DEPENDENCIES.json",
-      "sha256": "7ede9f78d92a06fcdf9b29bb6da22925611800ccd58010c7eacbfc36ea756ab7"
+      "sha256": "7025290a5b7605cbd3d07fc6a91f76f9c76421ac9eb5923f5adb0e061ce4c73f"
     },
     {
       "bytes": 838,
@@ -90,7 +90,7 @@
       "bytes": 32344,
       "license": "CC-BY-4.0",
       "path": "README.md",
-      "sha256": "b7369fedf42f99e26e4e1e4c4fab1eeea2a898bedcf124979449cb1955cdbed2"
+      "sha256": "2d8939425f89092a84a7e656312b0f87b40b0c4229935ee3698ab05dbcf6f6d8"
     },
     {
       "bytes": 5405,
@@ -102,7 +102,7 @@
       "bytes": 107,
       "license": "MIT",
       "path": "aom/__init__.py",
-      "sha256": "16a1fe74f0cd32a940464ea8051709f21a8b542c5aa6c2ed9dc45801d111f6c0"
+      "sha256": "8f81cbb0f930bb9ac668dd37a7d8b08f05b430807892e24b0cab6a28b1309738"
     },
     {
       "bytes": 6611,
@@ -165,10 +165,10 @@
       "license": "MIT"
     },
     {
-      "bytes": 15679,
+      "bytes": 16232,
       "license": "MIT",
       "path": "aom/discovery.py",
-      "sha256": "d4274b962f596234e2367db946ae2e09586a7583ca71b82924f576929a9bf382"
+      "sha256": "b5e0123e83772668337d234bb6a5a456063b0e1183d77996b54abce12399c91d"
     },
     {
       "bytes": 5863,
@@ -183,10 +183,10 @@
       "license": "MIT"
     },
     {
-      "bytes": 7009,
+      "bytes": 7010,
       "license": "MIT",
       "path": "aom/guidance.py",
-      "sha256": "5ddca3512a347b7f8e85374b70695b1da8bf6ee3bd3660261e1431f2c2bc5e8e"
+      "sha256": "f62822feeaf1d267008cec639baabead3e2d2062420e1357c4ae6f4299348f6e"
     },
     {
       "bytes": 9763,
@@ -195,10 +195,10 @@
       "sha256": "f3a7cd6fecc881cfee40c3dbb0f552b911fcf055eda5b67f7158e934f689144f"
     },
     {
-      "bytes": 68950,
+      "bytes": 69739,
       "license": "MIT",
       "path": "aom/library.py",
-      "sha256": "7d529bb8ee0124107124f21509cdb6814a103bfa89b0f749f3364dcec9fa4212"
+      "sha256": "72cca8fac2d0f252af517875161be7bdafbbade88c67d699e4eb789b2f3ba368"
     },
     {
       "bytes": 10853,
@@ -279,10 +279,10 @@
       "license": "MIT"
     },
     {
-      "bytes": 78133,
+      "bytes": 88089,
       "license": "MIT",
       "path": "aom/web_routes.py",
-      "sha256": "c1e261e15cefb2ed86407b8f55cc38fcf12913744882b41873ad9e938ca42445"
+      "sha256": "2453e1cf55f34d5d7fb1d6ece07d25205e733da453a8461abd0cdc38ec2a17f6"
     },
     {
       "bytes": 70775,
@@ -483,10 +483,10 @@
       "sha256": "5b479bdb3b3f0f3dd061a7a11379755975c4ee080c338a88c534a7dd4981b907"
     },
     {
-      "bytes": 26939,
+      "bytes": 27056,
       "license": "CC-BY-4.0",
       "path": "corpus/en/overview/mcp-retrieval-and-fpf-reference.md",
-      "sha256": "520e9e09a85235b7986d0870d9dbad0cd324900555391d6f4a905980631a8df2"
+      "sha256": "e7d576287ac0e2d6ea1514ec61a7a3ea7b6f83205a316f7717b7d266824119fa"
     },
     {
       "bytes": 13559,
@@ -525,10 +525,10 @@
       "license": "CC-BY-4.0"
     },
     {
-      "bytes": 29463,
+      "bytes": 29596,
       "license": "CC-BY-4.0",
       "path": "corpus/en/overview/using-ai-operations-manager.md",
-      "sha256": "8f0f6efe0020c59c5446eb24ac7031895f1e5b72ae50a09ca8aa92edeb757a47"
+      "sha256": "914eb0f16e434759725bf313c42069e843abbaecfc4dc1c948168a1b8d55a88a"
     },
     {
       "path": "corpus/en/patterns/OM.P01-frame-the-accepted-result.md",
@@ -873,10 +873,10 @@
       "sha256": "af85d30671080fd74244ce486b43244a9d25ff1964b8b3724f7666fd7dc6ff23"
     },
     {
-      "bytes": 90165,
+      "bytes": 90364,
       "license": "MIT",
       "path": "schemas/application-contract.schema.json",
-      "sha256": "61c540799d62ebeea0c7b819a0044db3099c399a232ee1c6a67cc345351daff1"
+      "sha256": "5a501dccb3ad07dade335466cd740742b4e76f12abd14f37d2dfc7572dea9a67"
     },
     {
       "bytes": 6196,
@@ -945,10 +945,10 @@
       "sha256": "2d4260edb942d8f2c12933b0271d1137f9adb0361f6cf77269bc996dabe4e2c4"
     },
     {
-      "bytes": 6298,
+      "bytes": 6329,
       "license": "MIT",
       "path": "scripts/prepare_public_selection.py",
-      "sha256": "3eb1ffedeba3d54fdb955672b165e837634f139bdcffc745775c75f52b4d5cae"
+      "sha256": "5180c291c5632801cc2bf576f6be6a026befeb09cc75214c0ab9c0e133521816"
     },
     {
       "bytes": 27428,
@@ -976,15 +976,15 @@
     },
     {
       "path": "selections/citation-archive.json",
-      "bytes": 310077,
-      "sha256": "45b8265b80708a059eb55fecd11d4599ad89f3405757a9f386a87297a805d8b1",
+      "bytes": 328438,
+      "sha256": "34f22535ad4a725d80031b85b8254ad4c47776e9bc3dac4ed76df77fbea0261a",
       "license": "MIT"
     },
     {
-      "bytes": 171396,
+      "bytes": 171391,
       "license": "MIT",
       "path": "selections/public.json",
-      "sha256": "8406c74bd4472494be3f58cefae658c6d532399fd771463c736e1c092f38ce21"
+      "sha256": "fa25abdfd33d6dbb5e5258cbdb40c9e20c28dc2ee8b6976a213d2e309bf15d51"
     },
     {
       "path": "selections/withdrawn-source-digests.json",
@@ -1113,10 +1113,10 @@
       "sha256": "ad5b66186271c79cb8d38ce35910b5828e7fcaf22606f52655b2f8a48e3da67f"
     },
     {
-      "bytes": 51100,
+      "bytes": 56536,
       "license": "MIT",
       "path": "tests/test_information_hosting.py",
-      "sha256": "03cf2a985e5fcd4ce24295aa78d29131e3543f17eee3089c3e92ebb877e38072"
+      "sha256": "b6a1c1e1577316075a557cd1f0078af36060a38567f3563a49d7a31903a78816"
     },
     {
       "bytes": 13920,
@@ -1137,16 +1137,16 @@
       "license": "MIT"
     },
     {
-      "bytes": 32753,
+      "bytes": 32748,
       "license": "MIT",
       "path": "tests/test_public_corpus.py",
-      "sha256": "b7181ae513aed9ce3ace6bd3cc83c03c279430c45e25e36b0002e3f8dee0eb5c"
+      "sha256": "08f7ff2da6532d2ce6e64bbaace7b3ca43229e8752e40a75a663ddb633d0c7f2"
     },
     {
       "bytes": 65852,
       "license": "MIT",
       "path": "tests/test_public_hosting.py",
-      "sha256": "f8441f6195fbd12e4fdcddeca3604602e0a05a66b6451a408b16b6477a7b7658"
+      "sha256": "242fef18eb1959cbed6da269a75352a6d4d6ecdaff39f7653927eb178667e22a"
     },
     {
       "bytes": 8765,
@@ -1227,10 +1227,10 @@
       "license": "MIT"
     },
     {
-      "bytes": 48777,
+      "bytes": 49044,
       "license": "MIT",
       "path": "tests/test_server_guidance.py",
-      "sha256": "ce7350dc209bbbdb3170f08e3cc1cb57412980b2cbcd3b6cc76d3707fca2f9bd"
+      "sha256": "54f164726e9aa7aa409048bf606151167804a775a88ec624e346e281322d78a0"
     },
     {
       "path": "tests/test_situation_patterns.py",
@@ -1245,5 +1245,5 @@
       "sha256": "ce2a80c26fec2ec15d626668d6c5a8d92bdef3271c17c9751292f42eacdebac0"
     }
   ],
-  "content_id": "a60e2f9715432cfe45c7b6e6a946ac5fddd4e46d93898bda398aea94c174b591"
+  "content_id": "6987a40f9c91a1db17cfb127ece53e5c0c061b3953275e4b37f1f102297c596b"
 }
