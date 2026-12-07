@@ -30,7 +30,7 @@ BINARY_ASSET_RE = re.compile(r'^aom/assets/[a-z0-9][a-z0-9._-]*\.(?:png|webp)\Z'
 PNG_SIGNATURE = b'\x89PNG\r\n\x1a\n'
 FORBIDDEN_PNG_CHUNKS = frozenset({b'tEXt', b'iTXt', b'zTXt', b'eXIf'})
 FORBIDDEN_WEBP_CHUNKS = frozenset({b'EXIF', b'XMP ', b'XMP\x00'})
-WEBP_IMAGE_CHUNKS = frozenset({b'VP8 ', b'VP8L', b'VP8X'})
+WEBP_IMAGE_CHUNKS = frozenset({b'VP8 ', b'VP8L'})
 LICENSES = {'MIT', 'CC-BY-4.0', 'LicenseRef-License-Text', 'LicenseRef-Scoped-Notice'}
 REQUIRED = {'LICENSE', 'LICENSING.md', 'THIRD_PARTY_NOTICES.md', 'README.md',
             'LICENSES/MIT.txt', 'LICENSES/CC-BY-4.0.txt',
@@ -189,6 +189,7 @@ def safe_binary_asset(raw, name):
             reject('Invalid PNG signature in ' + name)
         pos = 8
         chunks = []
+        idat_bytes = 0
         while pos < len(raw):
             if pos + 12 > len(raw):
                 reject('Truncated PNG chunk in ' + name)
@@ -202,11 +203,13 @@ def safe_binary_asset(raw, name):
                 reject('Invalid PNG chunk CRC in ' + name)
             if ctype in FORBIDDEN_PNG_CHUNKS:
                 reject(f'Forbidden PNG metadata chunk {ctype.decode("ascii", "replace")} in {name}')
+            if ctype == b'IDAT':
+                idat_bytes += length
             chunks.append(ctype)
             pos = end
             if ctype == b'IEND':
                 break
-        if not chunks or chunks[0] != b'IHDR' or chunks[-1] != b'IEND' or pos != len(raw):
+        if not chunks or chunks[0] != b'IHDR' or chunks[-1] != b'IEND' or idat_bytes <= 0 or pos != len(raw):
             reject('Malformed PNG chunk structure in ' + name)
     elif name.endswith('.webp'):
         if len(raw) < 20 or raw[:4] != b'RIFF' or raw[8:12] != b'WEBP':

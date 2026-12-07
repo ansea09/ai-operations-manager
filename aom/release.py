@@ -31,6 +31,11 @@ MODULES = frozenset({'__init__', '__main__', 'common', 'constraints', 'profiles'
                      'hosting', 'discovery', 'reading', 'diagnostic', 'web', 'feedback_routes', 'archives'})
 # Include newer optional helpers without rejecting valid older archives.
 REQUIRED_MODULES = MODULES - {'policy_document', 'release_policy', 'server', 'mcp_adapter', 'web_routes', 'search', 'situations', 'scenarios', 'guidance', 'editorial', 'navigation', 'hosting', 'discovery', 'reading', 'diagnostic', 'web', 'feedback_routes', 'archives'}
+REQUIRED_WEB_RESOURCES = (
+    'aom/assets/library.css',
+    'aom/assets/mark.svg',
+    'aom/assets/connect.js',
+)
 MODULE_RESOURCES = {'discovery': ('corpus/en/contracts/search-entry-terms.json',),
                     'situations': ('corpus/en/contracts/pattern-situations.json',),
                     'scenarios': ('corpus/en/contracts/onboarding-scenarios.json',),
@@ -241,7 +246,18 @@ def _check_runtime_dependencies(files):
                 dependency = f'app/aom/{node.module.split(".")[0]}.py'
                 if dependency not in files:
                     _fail('Archived runtime is missing a local module dependency.')
-        if any('app/' + resource not in files for resource in MODULE_RESOURCES.get(name, ())):
+        if name == 'web':
+            web_sources = (
+                files.get('app/aom/web.py', b'')
+                + files.get('app/aom/web_routes.py', b'')
+                + files.get('app/aom/assets/library.css', b'')
+            )
+            for resource in MODULE_RESOURCES['web']:
+                if 'app/' + resource in files:
+                    continue
+                if resource in REQUIRED_WEB_RESOURCES or Path(resource).name.encode('ascii') in web_sources:
+                    _fail('Archived runtime is missing a serving resource.')
+        elif any('app/' + resource not in files for resource in MODULE_RESOURCES.get(name, ())):
             _fail('Archived runtime is missing a serving resource.')
 
 

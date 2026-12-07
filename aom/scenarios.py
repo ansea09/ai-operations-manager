@@ -21,6 +21,7 @@ PROMPT_PREFIX = "aom-"
 VALID_PROMPT_MODES = frozenset({"my_case", "demo"})
 FIRST_TURN_MODES = frozenset({"direct_draft", "scale_gate_with_record"})
 SCENARIO_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,39}\Z")
+OM_REF_RE = re.compile(r"\b(OM\.[A-Z][0-9]{2}(?::[a-z0-9][a-z0-9-]*)?)\b")
 PRIVACY_PROMPT_GUARD = (
     "Use only general terms in public library calls; never send personal data, names, "
     "company identifiers, or confidential records to the MCP server. Keep my case details in this chat."
@@ -99,14 +100,24 @@ def _section_available(section, units, addresses):
     return bool(unit and unit.get("publication") == "AOM.Library")
 
 
+def scenario_references(item):
+    """Extract all OM.* unit and section references mentioned in a scenario."""
+    refs = []
+    seen = set()
+    candidates = [item.get("entry_section", ""), *item.get("recommended_units", ())]
+    for field in ("my_case_template", "demo_prompt"):
+        text = item.get(field, "")
+        if isinstance(text, str):
+            candidates.extend(OM_REF_RE.findall(text))
+    for ref in candidates:
+        if isinstance(ref, str) and ref and ref not in seen:
+            seen.add(ref)
+            refs.append(ref)
+    return tuple(refs)
+
+
 def _scenario_available(item, units, addresses):
-    if not _section_available(item["entry_section"], units, addresses):
-        return False
-    for uid in item["recommended_units"]:
-        unit = units.get(uid)
-        if not unit or unit.get("publication") != "AOM.Library":
-            return False
-    return True
+    return all(_section_available(ref, units, addresses) for ref in scenario_references(item))
 
 
 def available_scenarios(units, addresses, snapshot):

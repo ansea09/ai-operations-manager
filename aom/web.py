@@ -344,7 +344,7 @@ def first_question(key, choices, example_link, *, mcp_url=PUBLIC_MCP_URL, offici
         prompt_id = item.get('prompt_name', 'aom-' + item['id'])
         prompt_badge = (
             f'<p class="meta">MCP Prompt: <code>{escape(prompt_id)}</code> '
-            '(supports <code>mode="my_case"</code> or <code>mode="demo"</code> — zero text sent to server).</p>'
+            '(accepts only <code>mode="my_case"</code> or <code>mode="demo"</code>; other arguments are rejected without logging or echoing).</p>'
         )
     elif key and key in SCENARIOS:
         scenario = SCENARIOS[key]

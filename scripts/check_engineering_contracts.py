@@ -427,7 +427,21 @@ def check_onboarding_scenarios(root):
     if not isinstance(aliases, dict):
         errors.append('onboarding-scenarios.json: aliases must be an object')
         aliases = {}
-    group_ids = {g.get('id') for g in groups if isinstance(g, dict) and isinstance(g.get('id'), str)}
+    group_ids = set()
+    for group in groups:
+        if not isinstance(group, dict):
+            errors.append('onboarding-scenarios.json: group entry must be an object')
+            continue
+        gid = group.get('id')
+        if not isinstance(gid, str) or not gid.strip():
+            errors.append('onboarding-scenarios.json: group missing non-empty id')
+            continue
+        if group.get('kind') not in {'core', 'role'}:
+            errors.append(f'group {gid!r}: invalid kind {group.get("kind")!r}')
+        for field in ('slug', 'label'):
+            if not isinstance(group.get(field), str) or not group[field].strip():
+                errors.append(f'group {gid!r}: missing non-empty {field}')
+        group_ids.add(gid)
 
     selection_path = root / 'selections/public.json'
     selection = json.loads(selection_path.read_text(encoding='utf-8'))
@@ -436,10 +450,11 @@ def check_onboarding_scenarios(root):
         for entry in selection.get('units', [])
         if entry.get('metadata', {}).get('publication') == 'AOM.Library'
     }
-    if str(root) not in sys.path:
-        sys.path.insert(0, str(root))
+    checker_root = str(Path(__file__).resolve().parents[1])
+    if checker_root not in sys.path:
+        sys.path.insert(0, checker_root)
     from aom.navigation import parse_sections
-    from aom.scenarios import FIRST_TURN_MODES, PRIVACY_PROMPT_GUARD, SCENARIO_ID_RE
+    from aom.scenarios import FIRST_TURN_MODES, PRIVACY_PROMPT_GUARD, SCENARIO_ID_RE, scenario_references
 
     parsed_sections = {}
     unit_bytes = {}
@@ -451,6 +466,15 @@ def check_onboarding_scenarios(root):
             text = raw.decode('utf-8')
             parsed_sections[uid] = {sec['id'] for sec in parse_sections(text, uid)}
         return unit_bytes[uid], parsed_sections[uid]
+
+    def check_ref(sid, ref, label):
+        parent_uid, sep, _ = ref.partition(':')
+        if parent_uid not in units:
+            errors.append(f'{sid}: {label} parent {parent_uid!r} is not in selections/public.json')
+            return
+        _, sec_ids = get_unit_data(parent_uid)
+        if sep and ref not in sec_ids:
+            errors.append(f'{sid}: {label} {ref!r} does not exist in {parent_uid}')
 
     seen_ids = set()
     for item in scenarios:
@@ -465,8 +489,13 @@ def check_onboarding_scenarios(root):
             errors.append(f'onboarding-scenarios.json: duplicate scenario id {sid}')
             continue
         seen_ids.add(sid)
+        if item.get('kind') not in {'core', 'role'}:
+            errors.append(f'{sid}: invalid kind {item.get("kind")!r}')
         if item.get('group') not in group_ids:
             errors.append(f'{sid}: unknown group {item.get("group")!r}')
+        for field in ('title', 'summary', 'action_label'):
+            if not isinstance(item.get(field), str) or not item[field].strip():
+                errors.append(f'{sid}: missing non-empty {field}')
         if item.get('first_turn_mode') not in FIRST_TURN_MODES:
             errors.append(f'{sid}: unsupported first_turn_mode {item.get("first_turn_mode")!r}')
         max_bytes = item.get('recommended_max_bytes')
@@ -476,13 +505,7 @@ def check_onboarding_scenarios(root):
         if not isinstance(entry_section, str) or not entry_section:
             errors.append(f'{sid}: missing entry_section')
         else:
-            parent_uid, sep, _ = entry_section.partition(':')
-            if parent_uid not in units:
-                errors.append(f'{sid}: entry_section parent {parent_uid!r} is not in selections/public.json')
-            else:
-                _, sec_ids = get_unit_data(parent_uid)
-                if sep and entry_section not in sec_ids:
-                    errors.append(f'{sid}: entry_section {entry_section!r} does not exist in {parent_uid}')
+            check_ref(sid, entry_section, 'entry_section')
         rec_units = item.get('recommended_units', [])
         if not isinstance(rec_units, list) or not rec_units:
             errors.append(f'{sid}: recommended_units must be a non-empty list')
@@ -502,6 +525,9 @@ def check_onboarding_scenarios(root):
         demo = item.get('demo_prompt', '')
         if not isinstance(demo, str) or not demo.strip():
             errors.append(f'{sid}: demo_prompt must be non-empty')
+        for ref in scenario_references(item):
+            if ref != entry_section and ref not in rec_units:
+                check_ref(sid, ref, 'prompt reference')
     for alias, target in aliases.items():
         if not isinstance(alias, str) or SCENARIO_ID_RE.fullmatch(alias) is None:
             errors.append(f'onboarding-scenarios.json: invalid alias {alias!r}')

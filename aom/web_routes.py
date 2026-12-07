@@ -913,9 +913,13 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                 and 'through' not in args):
             key = args['section'].partition(':')[2]
             if key in SCENARIOS:
-                scenario = key
-                content += ('<p class="actions"><a class="button" href="' + connect_url(key) + '">' +
-                            escape(SCENARIOS[key].action) + '</a></p>')
+                scenarios_catalog = await load_scenarios_catalog(snapshot)
+                admitted_ids = {item['id'] for item in scenarios_catalog['scenarios']} if scenarios_catalog else set()
+                aliases = scenarios_catalog.get('aliases', {}) if scenarios_catalog else {}
+                if aliases.get(key, key) in admitted_ids:
+                    scenario = key
+                    content += ('<p class="actions"><a class="button" href="' + connect_url(key) + '">' +
+                                escape(SCENARIOS[key].action) + '</a></p>')
         rendered, links = view.render(data['text'], page_heading=title)
         content += rendered
         if selected:
@@ -1258,13 +1262,18 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             'arguments are matched in memory only against the public methods index without application logging or '
             'persistence, and the service makes no model calls.</p>'
             '<p><strong>Zero-Text MCP Prompts:</strong> MCP prompt endpoints (<code>prompts/list</code> and '
-            '<code>prompts/get</code>) accept only a closed mode selector (<code>mode = "my_case" | "demo"</code>) '
-            'and reject any other parameter keys or free-text values. Your situation text is never transmitted '
-            'to the server when loading a prompt template; you add your case details locally inside your own chat.</p>'
-            '<h2>What you send and external hosting</h2>'
+            '<code>prompts/get</code>) do not request or accept user situation text. Calling <code>prompts/get</code> '
+            'accepts only the closed mode selector (<code>mode = "my_case" | "demo"</code>) and immediately rejects '
+            'any other argument keys or values without logging, storing, or echoing them. You add your case details '
+            'locally inside your own chat.</p>'
+            '<h2>What you send and external providers</h2>'
             '<p>Browser searches put the query in the URL, and MCP clients send tool arguments to this instance. '
             'Use general terms only and keep personal data, names, company identifiers, and confidential records '
             'in your own environment and local chat.</p>'
+            '<p>When you open website HTML pages in a browser, the stylesheet loads the web fonts '
+            '<em>Source Serif 4</em>, <em>Atkinson Hyperlegible Next</em>, and <em>IBM Plex Mono</em> from '
+            'Google Fonts (<code>fonts.googleapis.com</code> and <code>fonts.gstatic.com</code>) without cookies '
+            'from AOM. MCP client requests to <code>/mcp</code> do not load fonts or contact Google Fonts.</p>'
             '<p>Your MCP client, LLM provider, and the hosting or reverse-proxy operator of this instance have '
             'their own data practices. Ask the operator of this instance about hosting, log retention, and contact '
             'channels.</p>')

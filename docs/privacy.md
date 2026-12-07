@@ -7,7 +7,7 @@
 
 <p>AI Operations Manager at <strong>operationsmanagement.tools</strong> and its author do not request, collect, store, or process personal data when you read this website or connect through <code>/mcp</code>. The service has no user accounts, cookies, analytics trackers, server-side data-collection forms, or HTTP/MCP request access logs (<code>access_log=False</code>). Website search terms in URLs and read-only MCP tool arguments are matched in memory only against the public methods index without application logging or persistence, and the service makes no model calls.</p>
 
-<p><strong>Zero-Text MCP Prompts:</strong> MCP prompt endpoints (<code>prompts/list</code> and <code>prompts/get</code>) accept only a closed mode selector (<code>mode = "my_case" | "demo"</code>) and reject any other parameter keys or free-text values. Your situation text is never transmitted to the server when loading a prompt template; you add your case details locally inside your own chat.</p>
+<p><strong>Zero-Text MCP Prompts:</strong> MCP prompt endpoints (<code>prompts/list</code> and <code>prompts/get</code>) do not request or accept user situation text. Calling <code>prompts/get</code> accepts only the closed mode selector (<code>mode = "my_case" | "demo"</code>) and immediately rejects any other argument keys or values without logging, storing, or echoing them. You add your case details locally inside your own chat.</p>
 
 <p>Use general terms only in website URLs and MCP tool calls. Keep personal data, employee or customer names, company identifiers, incident details, credentials, and confidential records in your own environment and local chat.</p>
 
@@ -22,6 +22,8 @@
 <h2>Hosting and logs</h2>
 
 <p>Render hosts the public library in the United States. Its network and TLS infrastructure handles connections to both addresses and can process connection metadata, including client IP addresses, outside the AOM application. Published material and indexes are loaded from a release bundle. The library keeps no feedback conversations. Render describes its own processing in its <a href="https://render.com/privacy">privacy policy</a> and its <a href="https://render.com/docs/logging">logging documentation</a>. Other installations have their own operators and hosting arrangements.</p>
+
+<p>When you open website HTML pages in a browser, the stylesheet loads the web fonts <em>Source Serif 4</em>, <em>Atkinson Hyperlegible Next</em>, and <em>IBM Plex Mono</em> from Google Fonts (<code>fonts.googleapis.com</code> and <code>fonts.gstatic.com</code>) without cookies from AOM; your browser’s font requests are subject to Google’s own network handling. MCP client requests to <code>/mcp</code> do not load web fonts or contact Google Fonts.</p>
 
 <h2>Contact the operator</h2>
 

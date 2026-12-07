@@ -42,7 +42,7 @@
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.30.0-web-mcp-parity"
+      "revision": "aom-0.31.0-scenarios-mcp-visual-privacy"
     }
   ],
   "unavailable_entries": [],

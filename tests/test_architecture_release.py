@@ -312,6 +312,33 @@ class LocalReleaseTests(unittest.TestCase):
                 self.pack(configuration=settings)
         self.assertFalse(self.bundle.exists())
 
+    def test_legacy_three_asset_0300_bundle_verifies_and_restores(self):
+        # Simulate a pre-0.31.0 archive whose web modules only reference the original 3 assets.
+        self.pack()
+        record = self.record()
+        extra_assets = [
+            'app/' + r for r in MODULE_RESOURCES['web']
+            if r not in ('aom/assets/library.css', 'aom/assets/mark.svg', 'aom/assets/connect.js')
+        ]
+        for rel in extra_assets:
+            (self.bundle / rel).unlink()
+            record['identity']['files'].pop(rel, None)
+        # Replace archived web/web_routes/library.css with minimal 0.30.0-like stubs referencing only the 3 assets.
+        for rel, body in (
+            ('app/aom/web.py', b'ASSETS = ("library.css", "mark.svg", "connect.js")\n'),
+            ('app/aom/web_routes.py', b'ASSET_TYPES = ("library.css", "mark.svg", "connect.js")\n'),
+            ('app/aom/assets/library.css', b':root { --brand-mark-url: url("/assets/mark.svg"); }\n'),
+        ):
+            (self.bundle / rel).write_bytes(body)
+            record['identity']['files'][rel] = sha256_bytes(body)
+        app_hashes = {k: v for k, v in record['identity']['files'].items() if k.startswith('app/')}
+        record['identity']['code_identity'] = sha256_bytes(canonical_bytes(app_hashes))
+        self.change_record(record)
+        self.assertEqual(self.snapshot, verify_release(self.bundle)['identity']['snapshot'])
+        restored = restore_release(self.bundle, self.destination, self.store)
+        self.assertEqual('restored', restored['status'])
+        self.assertEqual(self.snapshot, restored['active_snapshot'])
+
 
 if __name__ == '__main__':
     unittest.main()

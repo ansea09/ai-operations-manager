@@ -202,6 +202,36 @@ class ScenariosAndMCPPromptsTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(200, (await web.get('/connect?scenario=plan-day')).status_code)
                 self.assertEqual(200, (await web.get('/connect?scenario=plan-work')).status_code)
                 self.assertEqual(404, (await web.get('/connect?scenario=pm-1')).status_code)
+                # Contextual link on OM.G05:answer-in-progress is hidden when answer-in-progress is not admitted.
+                unavailable_sec = await web.get(
+                    '/unit/OM.G05:answer-in-progress?publication=AOM.Library&snapshot=' + sub_built['snapshot']
+                )
+                self.assertEqual(200, unavailable_sec.status_code)
+                self.assertNotIn('/connect?scenario=answer-in-progress', unavailable_sec.text)
+                self.assertIn('href="/connect">Connect MCP</a>', unavailable_sec.text)
+
+            # Prompt-body reference check: pops-3 mentions OM.G09:identify-the-result even though OM.G09 is not in recommended_units.
+            pops_src = Path(tmp) / 'pops_src'
+            shutil.copytree(ROOT, pops_src, ignore=shutil.ignore_patterns('.git', '__pycache__'))
+            pops_store = Path(tmp) / 'pops_store'
+            pops_sel = dict(full_sel)
+            kept_pops = {'OM.G14', 'OM.P08', 'OM.C03'}
+            pops_sel['units'] = [u for u in full_sel['units'] if u['metadata']['id'] in kept_pops]
+            pops_sel['unavailable_entries'] = [
+                {
+                    'id': u['metadata']['id'],
+                    'kind': u['metadata']['kind'],
+                    'status': 'unavailable',
+                    'reason': 'omitted in test subset',
+                }
+                for u in full_sel['units']
+                if u['metadata']['id'] not in kept_pops
+            ]
+            (pops_src / 'selections/pops_subset.json').write_text(json.dumps(pops_sel), encoding='utf-8')
+            pops_built = build(pops_src, Path('selections/pops_subset.json'), pops_store)
+            activate(pops_store, pops_built['snapshot'], None)
+            pops_lib = Library(pops_store)
+            self.assertNotIn('aom-pops-3', [p['name'] for p in pops_lib.list_prompts()['prompts']])
 
     async def test_zero_js_showcases_csp_assets_and_privacy_parity(self):
         app = create_app(self.store, public=PublicHosting('https://operationsmanagement.tools', burst=1000, rate_per_second=1000))
@@ -253,6 +283,9 @@ class ScenariosAndMCPPromptsTests(unittest.IsolatedAsyncioTestCase):
             priv = await web.get('/privacy')
             self.assertEqual(200, priv.status_code)
             self.assertIn('Zero-Text MCP Prompts', priv.text)
+            self.assertIn('do not request or accept user situation text', priv.text)
+            self.assertIn('fonts.googleapis.com', priv.text)
+            self.assertIn('fonts.gstatic.com', priv.text)
 
             fb = await web.get('/feedback')
             self.assertEqual(200, fb.status_code)
@@ -266,6 +299,9 @@ class ScenariosAndMCPPromptsTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(200, priv_sh.status_code)
             self.assertIn('<h2>No personal data processing</h2>', priv_sh.text)
             self.assertIn('Zero-Text MCP Prompts', priv_sh.text)
+            self.assertIn('do not request or accept user situation text', priv_sh.text)
+            self.assertIn('fonts.googleapis.com', priv_sh.text)
+            self.assertIn('fonts.gstatic.com', priv_sh.text)
 
 
 class BinaryAssetGateTests(unittest.TestCase):
@@ -288,6 +324,16 @@ class BinaryAssetGateTests(unittest.TestCase):
             PKG_CHECK.safe_binary_asset(b'\x89PNG\r\n\x1a\n' + b'0' * (256 * 1024), 'aom/assets/huge.png')
         with self.assertRaisesRegex(ValueError, 'Invalid PNG signature'):
             PKG_CHECK.safe_binary_asset(b'not-a-png-file-at-all-123456', 'aom/assets/fake.png')
+        # PNG without IDAT payload must fail
+        ihdr = _png_chunk(b'IHDR', struct.pack('>IIBBBBB', 1, 1, 8, 2, 0, 0, 0))
+        iend = _png_chunk(b'IEND', b'')
+        with self.assertRaisesRegex(ValueError, 'Malformed PNG'):
+            PKG_CHECK.safe_binary_asset(b'\x89PNG\r\n\x1a\n' + ihdr + iend, 'aom/assets/no-idat.png')
+        # WebP with only VP8X header and no VP8 /VP8L image chunk must fail
+        vp8x = b'VP8X' + struct.pack('<I', 10) + b'\x00' * 10
+        vp8x_only = b'RIFF' + struct.pack('<I', 4 + len(vp8x)) + b'WEBP' + vp8x
+        with self.assertRaisesRegex(ValueError, 'Malformed WebP'):
+            PKG_CHECK.safe_binary_asset(vp8x_only, 'aom/assets/vp8x-only.webp')
         self.assertFalse(PKG_CHECK.is_binary_asset('docs/image.png'))
         self.assertTrue(PKG_CHECK.is_binary_asset('aom/assets/favicon-light-32.png'))
 
@@ -324,5 +370,10 @@ class RolloutProbePromptsUnitTests(unittest.IsolatedAsyncioTestCase):
         bad_client = SimpleNamespace(
             list_prompts=lambda: asyncio.sleep(0, result=SimpleNamespace(prompts=[SimpleNamespace(name='other-prompt')])),
         )
+        empty_client = SimpleNamespace(
+            list_prompts=lambda: asyncio.sleep(0, result=SimpleNamespace(prompts=[])),
+        )
         self.assertTrue(await PROBE.setup_operation(good_client, context, 'prompts/list', trace))
+        self.assertTrue(await PROBE.setup_operation(empty_client, context, 'prompts/list', trace, require_prompts=False))
+        self.assertFalse(await PROBE.setup_operation(empty_client, context, 'prompts/list', trace, require_prompts=True))
         self.assertFalse(await PROBE.setup_operation(bad_client, context, 'prompts/list', trace))
