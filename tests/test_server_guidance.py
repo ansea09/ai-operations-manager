@@ -141,6 +141,55 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                     self.assertIn('?', passage[ask:wait])
                     self.assertLess(wait, passage.index('Show what the answer changes'))
 
+    async def test_guide_and_bootstrap_require_target_reads_before_first_turn_reply(self):
+        async with self.session() as (client, initialized):
+            status = await client.call_tool('get_corpus_status', {})
+            retrieval_hint = status.content[1].text
+            self.assertLess(len(retrieval_hint), 1200)
+            self.assertLessEqual(len(initialized.instructions.encode('utf-8')), 3300)
+            for surface in (initialized.instructions, retrieval_hint):
+                self.assertNotIn('Turn 1: build from chat facts', surface)
+                self.assertIn('OM.G05 is a router only', surface)
+                self.assertLess(surface.index('OM.G05 is a router only'),
+                                surface.index('return it populated with known case facts'))
+                for required_ref in ('OM.P14', 'OM.P03', 'OM.G04:start-proposed-change',
+                                     'OM.G09:release-decision', 'OM.G07',
+                                     'get_table_of_contents(unit="OM.G09")',
+                                     'route="OM.G04"', 'See data.situation_entries.'):
+                    with self.subTest(required_ref=required_ref):
+                        self.assertIn(required_ref, surface)
+
+            args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}
+            full_guide = self.data(await client.call_tool('read_section', {**args, 'section': 'OM.G05'}))['data']['text']
+            lead_in = full_guide.split('<a id="OM.G05:choose-a-scenario"></a>', 1)[0]
+            self.assertIn('navigation router only', lead_in)
+            self.assertIn('never answer an operating question from `OM.G05` alone', lead_in)
+            self.assertIn('read_materials', lead_in)
+            self.assertIn('read_pattern', lead_in)
+            self.assertIn('read_section', lead_in)
+
+            plan_work = self.data(await client.call_tool('read_section', {
+                **args, 'section': 'OM.G05:plan-work'}))['data']['text']
+            self.assertIn('first read the complete method `OM.P14`', plan_work)
+            self.assertIn('without stopping to ask about connecting a calendar or task tracker', plan_work)
+
+            profile_section = self.data(await client.call_tool('read_section', {
+                **args, 'section': 'OM.G05:choose-the-operating-profile'}))['data']['text']
+            self.assertIn('unit: "OM.G09"', profile_section)
+            self.assertIn('OM.G09:release-decision', profile_section)
+            self.assertIn('OM.G07:software-configuration-and-release-candidate', profile_section)
+            self.assertIn('without asking a scale-of-improvement stop-question', profile_section)
+            g09_toc = self.data(await client.call_tool('get_table_of_contents', {
+                **args, 'unit': 'OM.G09'}))['data']
+            self.assertIn('OM.G09:release-decision', {item['id'] for item in g09_toc['sections']})
+
+            continuation = self.data(await client.call_tool('read_section', {
+                **args, 'section': 'OM.G05:choose-a-supported-continuation'}))['data']['text']
+            self.assertIn('must first read [Check a proposed change]', continuation)
+            self.assertIn('OM.G04:start-proposed-change', continuation)
+            self.assertIn('immediately read the complete method `OM.P03`', continuation)
+            self.assertIn('do not block its reading with a scale-of-improvement question', continuation)
+
     async def test_follow_the_unexplained_outcome_to_a_decision_about_checking(self):
         async with self.session() as (client, _):
             args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}

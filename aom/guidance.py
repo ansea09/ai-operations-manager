@@ -12,17 +12,16 @@ SCENARIO_ENTRY = (
 
 BOOTSTRAP = (
     ENTRY_FALLBACK + ' ' + SCENARIO_ENTRY
-    + ' Turn 1: build from chat facts (mark assumptions); '
-    'return it populated with known case facts, gaps and checks before 1 question. '
+    + ' OM.G05 is a router only: before Turn 1, read target sections/method at expected_snapshot '
+    '(plan: OM.P14; bottleneck: OM.P03; change: OM.G04:start-proposed-change; '
+    'release: OM.G09:release-decision, OM.G07). '
+    'Software Operations (software delivery/IT/product): OM.G09:software-subprofiles or get_table_of_contents(unit="OM.G09") '
+    '(OM.G13, OM.G14, OM.G18). Profiles: OM.G10, OM.G11, OM.G12, OM.G15, OM.G16. '
+    'Other domains or if a profile is unavailable: route="OM.G04". See data.situation_entries. '
+    'If this subset lacks the guide, use TOC. Pin read_materials. '
     'For a proposed change or fix, ask for consequences and scale of improvement first; skip for descriptions, metrics or acceptance. '
-    'Use FPF Tools if connected or offer once. Suggest one next step unprompted. '
-    'Software Operations (software delivery, IT, product): open section or OM.G09:software-subprofiles. '
-    'OM.G13: commitments; OM.G14: investment/enablement; OM.G18: flow/DORA. '
-    'OM.G10: manufacturing; OM.G11: fulfillment; OM.G12: maintenance/field service; '
-    'OM.G15: appointments/walk-ins; OM.G16: admin cases. '
-    'Other domains or if a profile is unavailable: route="OM.G04". '
-    'If this subset lacks the guide, use catalogue. Pin read_materials to snapshot. '
-    'Use public terms, case evidence and authority.'
+    'Then return it populated with known case facts, gaps and checks; no calendar/tracker wait. '
+    'Offer FPF Tools once. Suggest one next step unprompted.'
 )
 
 PARTIAL_STARTUP = (
