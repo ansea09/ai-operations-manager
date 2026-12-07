@@ -408,6 +408,136 @@ def load(root):
             json.loads((root/'corpus/contracts/relation-types.json').read_text()))
 
 
+def check_onboarding_scenarios(root):
+    """Validate corpus/en/contracts/onboarding-scenarios.json against selections/public.json."""
+    errors = []
+    scenarios_path = root / 'corpus/en/contracts/onboarding-scenarios.json'
+    if not scenarios_path.is_file():
+        return ['onboarding-scenarios.json: missing contract file'], 0
+    doc = json.loads(scenarios_path.read_text(encoding='utf-8'))
+    if not isinstance(doc, dict) or doc.get('format_version') != 'aom-onboarding-scenarios-v1':
+        return ['onboarding-scenarios.json: unsupported format_version'], 0
+    scenarios = doc.get('scenarios', [])
+    groups = doc.get('groups', [])
+    aliases = doc.get('aliases', {})
+    if not isinstance(scenarios, list) or not scenarios:
+        return ['onboarding-scenarios.json: scenarios must be a non-empty list'], 0
+    if not isinstance(groups, list) or not groups:
+        errors.append('onboarding-scenarios.json: groups must be a non-empty list')
+    if not isinstance(aliases, dict):
+        errors.append('onboarding-scenarios.json: aliases must be an object')
+        aliases = {}
+    group_ids = set()
+    for group in groups:
+        if not isinstance(group, dict):
+            errors.append('onboarding-scenarios.json: group entry must be an object')
+            continue
+        gid = group.get('id')
+        if not isinstance(gid, str) or not gid.strip():
+            errors.append('onboarding-scenarios.json: group missing non-empty id')
+            continue
+        if group.get('kind') not in {'core', 'role'}:
+            errors.append(f'group {gid!r}: invalid kind {group.get("kind")!r}')
+        for field in ('slug', 'label'):
+            if not isinstance(group.get(field), str) or not group[field].strip():
+                errors.append(f'group {gid!r}: missing non-empty {field}')
+        group_ids.add(gid)
+
+    selection_path = root / 'selections/public.json'
+    selection = json.loads(selection_path.read_text(encoding='utf-8'))
+    units = {
+        (entry.get('id') or entry['metadata']['id']): entry
+        for entry in selection.get('units', [])
+        if entry.get('metadata', {}).get('publication') == 'AOM.Library'
+    }
+    checker_root = str(Path(__file__).resolve().parents[1])
+    if checker_root not in sys.path:
+        sys.path.insert(0, checker_root)
+    from aom.navigation import parse_sections
+    from aom.scenarios import FIRST_TURN_MODES, PRIVACY_PROMPT_GUARD, SCENARIO_ID_RE, scenario_references
+
+    parsed_sections = {}
+    unit_bytes = {}
+
+    def get_unit_data(uid):
+        if uid not in unit_bytes:
+            raw = (root / units[uid]['path']).read_bytes()
+            unit_bytes[uid] = len(raw)
+            text = raw.decode('utf-8')
+            parsed_sections[uid] = {sec['id'] for sec in parse_sections(text, uid)}
+        return unit_bytes[uid], parsed_sections[uid]
+
+    def check_ref(sid, ref, label):
+        parent_uid, sep, _ = ref.partition(':')
+        if parent_uid not in units:
+            errors.append(f'{sid}: {label} parent {parent_uid!r} is not in selections/public.json')
+            return
+        _, sec_ids = get_unit_data(parent_uid)
+        if sep and ref not in sec_ids:
+            errors.append(f'{sid}: {label} {ref!r} does not exist in {parent_uid}')
+
+    seen_ids = set()
+    for item in scenarios:
+        if not isinstance(item, dict):
+            errors.append('onboarding-scenarios.json: scenario entry must be an object')
+            continue
+        sid = item.get('id')
+        if not isinstance(sid, str) or SCENARIO_ID_RE.fullmatch(sid) is None:
+            errors.append(f'onboarding-scenarios.json: invalid scenario id {sid!r}')
+            continue
+        if sid in seen_ids:
+            errors.append(f'onboarding-scenarios.json: duplicate scenario id {sid}')
+            continue
+        seen_ids.add(sid)
+        if item.get('kind') not in {'core', 'role'}:
+            errors.append(f'{sid}: invalid kind {item.get("kind")!r}')
+        if item.get('group') not in group_ids:
+            errors.append(f'{sid}: unknown group {item.get("group")!r}')
+        for field in ('title', 'summary', 'action_label'):
+            if not isinstance(item.get(field), str) or not item[field].strip():
+                errors.append(f'{sid}: missing non-empty {field}')
+        if item.get('first_turn_mode') not in FIRST_TURN_MODES:
+            errors.append(f'{sid}: unsupported first_turn_mode {item.get("first_turn_mode")!r}')
+        max_bytes = item.get('recommended_max_bytes')
+        if type(max_bytes) is not int or not 4096 <= max_bytes <= 131072:
+            errors.append(f'{sid}: recommended_max_bytes out of bounds')
+        entry_section = item.get('entry_section', '')
+        if not isinstance(entry_section, str) or not entry_section:
+            errors.append(f'{sid}: missing entry_section')
+        else:
+            check_ref(sid, entry_section, 'entry_section')
+        rec_units = item.get('recommended_units', [])
+        if not isinstance(rec_units, list) or not rec_units:
+            errors.append(f'{sid}: recommended_units must be a non-empty list')
+        else:
+            total_rec_bytes = 0
+            for uid in rec_units:
+                if uid not in units:
+                    errors.append(f'{sid}: recommended unit {uid!r} is not in selections/public.json')
+                else:
+                    size, _ = get_unit_data(uid)
+                    total_rec_bytes += size
+            if type(max_bytes) is int and total_rec_bytes >= max_bytes:
+                errors.append(f'{sid}: recommended_units ({total_rec_bytes} B) exceed recommended_max_bytes ({max_bytes} B)')
+        template = item.get('my_case_template', '')
+        if not isinstance(template, str) or PRIVACY_PROMPT_GUARD not in template:
+            errors.append(f'{sid}: my_case_template is missing exact Privacy Note guard')
+        demo = item.get('demo_prompt', '')
+        if not isinstance(demo, str) or not demo.strip():
+            errors.append(f'{sid}: demo_prompt must be non-empty')
+        for ref in scenario_references(item):
+            if ref != entry_section and ref not in rec_units:
+                check_ref(sid, ref, 'prompt reference')
+    for alias, target in aliases.items():
+        if not isinstance(alias, str) or SCENARIO_ID_RE.fullmatch(alias) is None:
+            errors.append(f'onboarding-scenarios.json: invalid alias {alias!r}')
+        elif alias in seen_ids:
+            errors.append(f'onboarding-scenarios.json: alias {alias!r} collides with a canonical scenario id')
+        elif target not in seen_ids:
+            errors.append(f'onboarding-scenarios.json: alias {alias!r} points to unknown scenario {target!r}')
+    return errors, len(scenarios)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
@@ -415,11 +545,14 @@ def main():
     try:
         schema, bundle, relations = load(args.root)
         errors = check_bundle(schema, bundle, relations)
+        scenario_errors, scenario_count = check_onboarding_scenarios(args.root)
+        errors.extend(scenario_errors)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         print(f'Contract package could not be checked: {exc}', file=sys.stderr)
         return 1
     print(json.dumps({'scope':'synthetic application schemas and invariants only',
                       'operations':len(TOOLS),'exchanges':len(bundle['cases']),
+                      'scenarios':scenario_count,
                       'errors':errors,'server_conformance':'not_run'}, indent=2))
     return bool(errors)
 

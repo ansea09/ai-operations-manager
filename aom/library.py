@@ -31,6 +31,7 @@ from .situations import situation_suggestions
 from .discovery import (browse_questions, discovery_sources, kind_label, profile_filter_context, profile_route, question_routes, recovery_needed, search_recovery,
                         situation_entries, software_subprofiles, SOFTWARE_OVERVIEW, software_decisions,
                         work_question_match, work_question_routes)
+from .scenarios import available_scenarios, prompt_definitions, render_prompt
 from .store import active_snapshot, cursor_secret
 from .navigation import (parse_sections, select_text, source_range, citation,
                          source_locator, matching_section, external_url, prose_start)
@@ -276,6 +277,51 @@ class Library:
         """Classify HTTP admission without disk access or blocking the event loop."""
         ref = self._discovery_handle
         return _situation_query(args, ref() if ref is not None else None)
+
+    def _admitted_handle(self, *, require_discover=True, expected_snapshot=None):
+        snapshot, directory = active_snapshot(self.store)
+        handle = self._handle(snapshot, directory)
+        scope = handle.manifest['content_identity']['scope']
+        permitted_scopes = PUBLIC_SCOPES if self.required_scope == PUBLIC_SCOPE else {self.required_scope}
+        if self.required_scope is not None and scope not in permitted_scopes:
+            raise AOMError('unavailable', 'The active edition is not admitted to this service.')
+        policy = serving_policy(self.store, snapshot)
+        if not policy["serve"] or (require_discover and not policy["discover"]):
+            raise AOMError("unavailable", "The requested library operation is unavailable under the current disposition.")
+        if expected_snapshot is not None and expected_snapshot != snapshot:
+            raise AOMError("snapshot_mismatch", "The requested snapshot is not active.")
+        return snapshot, handle
+
+    def _run_in_worker_slot(self, fn):
+        if self._worker_slots is None:
+            return fn()
+        if not self._worker_slots.acquire(blocking=False):
+            raise AOMError('unavailable', 'The public library is busy. Retry later.')
+        try:
+            return fn()
+        finally:
+            self._worker_slots.release()
+
+    def list_scenarios(self, expected_snapshot=None) -> dict:
+        """Return admitted onboarding scenarios for the active snapshot from RAM."""
+        def _execute():
+            snapshot, handle = self._admitted_handle(require_discover=True, expected_snapshot=expected_snapshot)
+            return available_scenarios(handle.units, handle.lookup.addresses, snapshot)
+        return self._run_in_worker_slot(_execute)
+
+    def list_prompts(self) -> dict:
+        """Return admitted Zero-Text MCP Prompt definitions for the active snapshot from RAM."""
+        def _execute():
+            snapshot, handle = self._admitted_handle(require_discover=True)
+            return prompt_definitions(handle.units, handle.lookup.addresses, snapshot)
+        return self._run_in_worker_slot(_execute)
+
+    def get_prompt(self, name: str, arguments: dict | None = None) -> dict:
+        """Render a Zero-Text MCP Prompt pinned to the active snapshot from RAM."""
+        def _execute():
+            snapshot, handle = self._admitted_handle(require_discover=True)
+            return render_prompt(name, arguments, handle.units, handle.lookup.addresses, snapshot)
+        return self._run_in_worker_slot(_execute)
 
     def call(self, request: dict) -> dict:
         if type(request) is not dict or type(request.get("tool")) is not str or request["tool"] not in TOOLS:

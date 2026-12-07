@@ -162,7 +162,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             connection = await web.get('/connect'); self.assertIn('https://library.example/mcp', connection.text)
             self.assertIn('https://library.example/healthz', connection.text)
             self.assertNotIn('ai-operations-manager-e6nn.onrender.com/healthz', connection.text)
-            self.assertNotRegex((home.text + connection.text).lower(), r'\b(?:draft|preview)\b')
+            self.assertNotRegex((home.text + connection.text).lower(), r'\b(?:preview|draft\s+(?:edition|library|release|version|site))\b')
             self.assertIn('/skills/operations-manager/SKILL.md', connection.text)
             companion = connection.text.split('<h2 id="fpf-tools">', 1)[1].split('</p>', 1)[0]
             self.assertIn('works on its own', companion)
@@ -215,7 +215,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                         async with streamable_http_client(origin+'/mcp', http_client=http) as (read, write):
                             async with ClientSession(read, write) as client:
                                 initialized = await client.initialize()
-                                self.assertEqual('0.30.0', initialized.server_info.version)
+                                self.assertEqual('0.31.0', initialized.server_info.version)
                                 status = self.payload(await client.call_tool('get_corpus_status', {}))
                                 self.assertEqual('ok', status['status']); self.assertEqual(self.public, status['snapshot'])
                                 result = self.payload(await client.call_tool('read_pattern', {'pattern_id': 'OM.P12', 'expected_snapshot': self.public}))

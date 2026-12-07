@@ -1,0 +1,406 @@
+{
+  "format_version": "aom-onboarding-scenarios-v1",
+  "aliases": {
+    "plan-work": "plan-day",
+    "prepare-case-review": "prep-meeting"
+  },
+  "groups": [
+    {
+      "id": "core",
+      "kind": "core",
+      "slug": "core",
+      "label": "Core Scenarios"
+    },
+    {
+      "id": "IT PM",
+      "kind": "role",
+      "slug": "it-pm",
+      "label": "IT PM"
+    },
+    {
+      "id": "Delivery Lead",
+      "kind": "role",
+      "slug": "delivery-lead",
+      "label": "Delivery Lead"
+    },
+    {
+      "id": "TechLead",
+      "kind": "role",
+      "slug": "tech-lead",
+      "label": "TechLead"
+    },
+    {
+      "id": "Product Ops",
+      "kind": "role",
+      "slug": "product-ops",
+      "label": "Product Ops"
+    },
+    {
+      "id": "PMO",
+      "kind": "role",
+      "slug": "pmo",
+      "label": "PMO"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "diagnose-case",
+      "kind": "core",
+      "group": "core",
+      "title": "Investigate an operating problem or check a proposed change: facts, competing causes and one discriminating check",
+      "summary": "Separate observed events, recipient impact, and competing explanations from a proposed fix, and leave with a populated inquiry note and one decisive check.",
+      "action_label": "Investigate a case with my assistant",
+      "entry_section": "OM.G04:start-observation",
+      "recommended_units": [
+        "OM.P15",
+        "OM.P03"
+      ],
+      "recommended_max_bytes": 65536,
+      "first_turn_mode": "direct_draft",
+      "my_case_template": "Use AI Operations Manager. Read OM.G04:start-observation (or OM.G04:start-proposed-change if I am proposing a process or tool change) and read OM.P15 and OM.P03 as needed (read_materials max_bytes: 65536).\n\nMy case details:\n[Describe in 3-6 lines what happened, who is affected, any numbers or waits you observed, and what decision is open]\n\nIn your first reply, return a populated case note separating observed facts, recipient consequences, and competing explanations, plus one discriminating check. If my input proposes a process or rule change, populate the inquiry record first and ask about the scale of possible improvement before choosing an intervention. Leave my calendar and trackers unchanged. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+      "demo_prompt": "Use AI Operations Manager. Demo case (synthetic data):\nRead OM.G04:start-observation and OM.P03.\nOur service desk closed 42 tickets within target time last week, yet 11 customers reopened or escalated within 48 hours.\nTeam leads say agents need stricter closure checklists; agents say billing-adjustment tickets require a back-office action that happens after ticket closure.\nSeparate the observed facts, recipient impact, and competing explanations in a populated case note.\nGive one concrete check on recent tickets that distinguishes the two explanations before changing team rules. Leave my calendar and trackers unchanged."
+    },
+    {
+      "id": "plan-day",
+      "kind": "core",
+      "group": "core",
+      "title": "Plan your workday around commitments: first action, protected deliverable, usable window and what can wait",
+      "summary": "Turn 4-5 tasks and fixed meetings into a realistic workday plan in one turn, marking window assumptions without touching your calendar.",
+      "action_label": "Plan my workday",
+      "entry_section": "OM.G05:plan-work",
+      "recommended_units": [
+        "OM.P14"
+      ],
+      "recommended_max_bytes": 32768,
+      "first_turn_mode": "direct_draft",
+      "my_case_template": "Use AI Operations Manager. Follow OM.G05:plan-work and read OM.P14 (max_bytes: 32768) to plan my workday immediately from the facts below.\n\nMy workday inputs:\n[List 4-6 tasks with due dates or recipients, plus your fixed meetings or available work hours today]\n\nIn your first reply, give a usable day plan showing the first action, the protected deliverable to finish today, the usable window for each item, explicit window assumptions, and what can wait—without pausing to ask about calendar integrations. Leave my calendar and trackers unchanged. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+      "demo_prompt": "Use AI Operations Manager. Demo case (synthetic data):\nFollow OM.G05:plan-work and read OM.P14 (max_bytes: 32768).\nPlan one workday (09:00-18:00) with fixed meetings at 10:00-11:00, 13:30-14:30, and 16:00-16:30.\nTasks on my list: (1) send an agreed scope note to an enterprise customer before 15:00, (2) prepare input numbers a finance lead needs for tomorrow morning's review, (3) review a 900-line migration PR, (4) answer 9 internal status pings, and (5) reorganize next month's backlog.\nShow my first action, the protected deliverable, usable windows with explicit assumptions, what to defer, and what would trigger replanning.\nDo not block on calendar setup. Leave my calendar and trackers unchanged."
+    },
+    {
+      "id": "prep-meeting",
+      "kind": "core",
+      "group": "core",
+      "title": "Prepare a one-page meeting brief: known facts, competing explanations, discriminating check and actions by outcome",
+      "summary": "Walk into a status call, deadline negotiation, 1:1, or case review with a structured brief that compares accounts and leaves space for the participants' decision.",
+      "action_label": "Prepare a meeting brief",
+      "entry_section": "OM.G05:prepare-case-review",
+      "recommended_units": [
+        "OM.P06",
+        "OM.P12",
+        "OM.P01"
+      ],
+      "recommended_max_bytes": 65536,
+      "first_turn_mode": "direct_draft",
+      "my_case_template": "Use AI Operations Manager. Follow OM.G05:prepare-case-review and read the applicable method from OM.P06, OM.P12, or OM.P01 (read_materials max_bytes: 65536).\n\nMy meeting context:\n[Describe in 3-6 lines who is meeting, what decision is due, what facts are known, and where participants disagree]\n\nIn your first reply, write a one-page meeting brief with the decision to make, known facts vs assumptions, competing explanations, one check that distinguishes them, the action supported by each outcome, and an open slot to record what participants decide. Leave my calendar and trackers unchanged. Leave the message unsent. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+      "demo_prompt": "Use AI Operations Manager. Demo case (synthetic data):\nPrepare a one-page brief for a 30-minute delivery review between Product, Engineering, and QA.\nEight items finished coding last week, yet only two reached staging acceptance; Engineering reports items were handed over in the tracker, while QA says test environments lacked seed data and nobody confirmed intake.\nThe group must decide whether to promise Friday release for four remaining items or re-scope.\nSet out the decision, known facts, competing explanations, one check on a single item that distinguishes them, and the next action under each outcome.\nLeave space for participants to record their decision. Leave my calendar and trackers unchanged."
+    },
+    {
+      "id": "plan-sprint",
+      "kind": "core",
+      "group": "core",
+      "title": "Plan a realistic team sprint: scope that fits, review and duty constraints, deferred work and displaced commitments",
+      "summary": "Build a defensible 1-2 week team plan from a pasted backlog or export, accounting for review bottlenecks, support duty, and what moves if urgent work enters.",
+      "action_label": "Plan a team sprint",
+      "entry_section": "OM.G09:sprint-scope",
+      "recommended_units": [
+        "OM.P04",
+        "OM.P05"
+      ],
+      "recommended_max_bytes": 65536,
+      "first_turn_mode": "direct_draft",
+      "my_case_template": "Use AI Operations Manager. Read OM.G09:sprint-scope and read_materials [\"OM.P04\", \"OM.P05\"] with max_bytes: 65536.\n\nMy sprint inputs:\n[Paste candidate sprint items, team dates/capacity, on-call or support duty, external dependencies, and any fixed external promises]\n\nIn your first reply, produce a proposed sprint plan from these chat inputs showing what fits, what needs readiness preparation first, what to defer, and whose commitment moves if an unscheduled request takes shared review capacity—marking missing inputs as assumptions without offering to build a tracker connector. Leave my calendar and trackers unchanged. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+      "demo_prompt": "Use AI Operations Manager. Demo case (synthetic data):\nRead OM.G09:sprint-scope and read_materials [\"OM.P04\", \"OM.P05\"] (max_bytes: 65536).\nTwo-week sprint for a 5-engineer backend team: 1 engineer is on production support rotation, and our only payment-security reviewer has two 3-hour review windows already reserved for an agreed partner webhook due Day 8.\nCandidate items: (A) agreed partner webhook (ready), (B) new checkout retry flow (needs security review + partner sandbox credentials not yet received), (C) reporting query speedup (ready, no security review), (D) urgent sales export requested this morning (also needs security review).\nShow what to admit, what preparation can run without blocking, what to defer, and whose delivery shifts if item D takes a security review window.\nLeave my calendar and trackers unchanged."
+    },
+    {
+      "id": "answer-in-progress",
+      "kind": "core",
+      "group": "core",
+      "title": "Answer a question about work in progress",
+      "summary": "Prepare an honest status reply for an open customer or stakeholder request without turning closed-ticket averages into a false delivery promise.",
+      "action_label": "Prepare a reply with my assistant",
+      "entry_section": "OM.G05:answer-in-progress",
+      "recommended_units": [
+        "OM.P06",
+        "OM.C02"
+      ],
+      "recommended_max_bytes": 65536,
+      "first_turn_mode": "direct_draft",
+      "my_case_template": "Use AI Operations Manager. Follow OM.G05:answer-in-progress and read OM.P06 (and OM.C02 if comparing against historical averages; read_materials max_bytes: 65536).\n\nMy open item details:\n[State who is asking for a date, when the item arrived, what work or queue state is currently known, and any existing SLA or promise]\n\nIn your first reply, write a clear message I can send to the recipient right now without overpromising, keep any existing commitment distinct from a forecast, and give me the exact internal question or record to check before confirming a ready time. Leave my calendar and trackers unchanged. Leave the message unsent. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+      "demo_prompt": "Use AI Operations Manager. Demo case (synthetic data):\nFollow OM.G05:answer-in-progress and read OM.P06 and OM.C02 (max_bytes: 65536).\nA customer submitted an account-import request at 09:00; at 11:00 it is still open and unassigned in the tier-2 queue.\nOur weekly dashboard shows that the last ten completed import requests averaged 6 hours from arrival to completion, so an account coordinator wants to promise completion by 15:00 today.\nExplain why the 6-hour closed-item average cannot establish a 15:00 ready time for this open item, draft the reply we can honestly send at 11:00, and state the exact internal check needed before giving a confirmed time.\nLeave the message unsent."
+    },
+    {
+      "id": "pm-1",
+      "kind": "role",
+      "group": "IT PM",
+      "title": "Review an SOW, specification or project charter before sending: acceptance gaps, customer inputs and unpriced obligations",
+      "summary": "Audit a draft SOW, specification, or charter before customer sign-off to separate deployment from acceptance, pin down customer inputs, and close unpaid support tails.",
+      "action_label": "Review SOW or charter",
+      "entry_section": "OM.G13:commitment",
+      "recommended_units": [
+        "OM.P01",
+        "OM.M04",
+        "OM.P08",
+        "OM.P06"
+      ],
+      "recommended_max_bytes": 65536,
+      "first_turn_mode": "direct_draft",
+      "my_case_template": "Use AI Operations Manager. Read OM.G13:commitment and read_materials [\"OM.P01\", \"OM.M04\", \"OM.P08\", \"OM.P06\"] with max_bytes: 65536.\n\nMy draft SOW, specification, or charter excerpt:\n[Paste the scope clauses, milestone dates, assumptions, acceptance wording, and handover terms you plan to send]\n\nIn your first reply, identify where technical deployment is confused with customer acceptance, which customer inputs or site/access windows are unstated preconditions for the dates, where hidden scope or unpriced post-go-live support obligations appear, and draft three protective clauses ready to insert into the document. Leave my calendar and trackers unchanged. Leave the message unsent. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+      "demo_prompt": "Use AI Operations Manager. Demo case (synthetic data):\nRead OM.G13:commitment and read_materials [\"OM.P01\", \"OM.M04\", \"OM.P08\", \"OM.P06\"] (max_bytes: 65536).\nDraft SOW excerpt for a fixed-fee ERP connector: \"Milestone 2 (May 30): Deploy connector to Customer Production and complete user acceptance. Customer will provide API access and sample records. Includes hypercare stabilization after go-live until operations run smoothly.\"\nAudit this clause before we send it to procurement: pinpoint where deployment is conflated with acceptance, which customer input windows and test-data duties lack lead-time bounds, and where open-ended support liability sits.\nProvide three concrete replacement clauses ready to paste into the SOW.\nLeave the message unsent."
+    },
+    {
+      "id": "pm-2",
+      "kind": "role",
+      "group": "IT PM",
+      "title": "Verify a green vendor or team status report: separate activity counts from confirmed handoffs and readiness",
+      "summary": "Check a formally green progress update for proxy metrics, unconfirmed cross-team handoffs, and untested integration gates, with four verification questions for the status call.",
+      "action_label": "Verify status report",
+      "entry_section": "OM.P02",
+      "recommended_units": [
+        "OM.P02",
+        "OM.M05",
+        "OM.P12",
+        "OM.P08"
+      ],
+      "recommended_max_bytes": 81920,
+      "first_turn_mode": "direct_draft",
+      "my_case_template": "Use AI Operations Manager. Call read_materials [\"OM.P02\", \"OM.M05\", \"OM.P12\", \"OM.P08\"] with max_bytes: 81920.\n\nVendor or team status update:\n[Paste the weekly RAG status report, percentage-complete claims, ticket counts, and upcoming milestone date]\n\nIn your first reply, separate internal activity counts from verified recipient readiness and confirmed handoffs, flag where completion percentages or ticket closures can mask unaccepted integration work, and give four specific verification questions to ask on the next status call. Leave my calendar and trackers unchanged. Leave the message unsent. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+      "demo_prompt": "Use AI Operations Manager. Demo case (synthetic data):\nCall read_materials [\"OM.P02\", \"OM.M05\", \"OM.P12\", \"OM.P08\"] (max_bytes: 81920).\nVendor status update 12 business days before UAT cutover: \"Overall status: GREEN (85% complete). 34 of 40 development subtasks closed; remaining 6 subtasks are minor edge cases. API payloads pushed to shared repo Friday; end-to-end integration and security sign-off scheduled for final week.\"\nSeparate activity proxies from confirmed handoff receipt and UAT readiness.\nShow which critical integration and acceptance steps have zero verified evidence yet, and draft four crisp questions for today's vendor status call.\nLeave my calendar and trackers unchanged. Leave the message unsent."
+    },
+    {
+      "id": "pm-3",
+      "kind": "role",
+      "group": "IT PM",
+      "title": "Check whether a demo or mid-sprint request changes agreed scope: trace requirements, acceptance and needed CR approval",
+      "summary": "Compare a new stakeholder request from a demo against agreed acceptance criteria, protect the current milestone, and draft a Change Request reply with schedule impact.",
+      "action_label": "Check scope vs CR",
+      "entry_section": "OM.G13:requirement-change",
+      "recommended_units": [
+        "OM.P01",
+        "OM.P06"
+      ],
+      "recommended_max_bytes": 49152,
+      "first_turn_mode": "direct_draft",
+      "my_case_template": "Use AI Operations Manager. Read OM.G13:requirement-change and read_materials [\"OM.P01\", \"OM.P06\"] with max_bytes: 49152.\n\nAgreed specification vs new request:\n[Paste the agreed requirement/acceptance clause, the new request raised at the demo or in sprint, and the committed milestone date]\n\nIn your first reply, compare the new request against the agreed acceptance criteria, state what can close under the current milestone without delay, specify the inputs and schedule/cost conditions required to admit the request via a Change Request (CR), and write a ready-to-review customer reply. Leave my calendar and trackers unchanged. Leave the message unsent. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+      "demo_prompt": "Use AI Operations Manager. Demo case (synthetic data):\nRead OM.G13:requirement-change and read_materials [\"OM.P01\", \"OM.P06\"] (max_bytes: 49152).\nAgreed Milestone 3 spec (acceptance this Friday): \"Operations portal exports daily settlement exceptions as CSV on demand for finance analysts.\"\nAt Tuesday's sprint demo, the client sponsor says: \"Looks good—before Friday sign-off, also have it email scheduled PDF summaries every morning at 07:00 to regional managers with role-filtered totals.\"\nTrace the boundary between the agreed Friday acceptance criterion and the new capability, protect Friday's milestone sign-off, and draft a calm customer reply setting out the CR options, required recipient/SMTP inputs, and date impact.\nLeave the message unsent."
+    },
+    {
+      "id": "dm-1",
+      "kind": "role",
+      "group": "Delivery Lead",
+      "title": "Why faster AI coding hasn’t sped up releases: locate the shifted queue across review, verification and release windows",
+      "summary": "Trace why shorter coding time failed to move end-to-end lead time by mapping displaced review, QA, batching, and rework queues across your delivery pipeline.",
+      "action_label": "Locate the shifted queue",
+      "entry_section": "OM.G18:ai-accelerated-delivery",
+      "recommended_units": [
+        "OM.G18",
+        "OM.M08",
+        "OM.P03",
+        "OM.C04"
+      ],
+      "recommended_max_bytes": 81920,
+      "first_turn_mode": "scale_gate_with_record",
+      "my_case_template": "Use AI Operations Manager. Read OM.G18:ai-accelerated-delivery and read_materials [\"OM.G18\", \"OM.M08\", \"OM.P03\", \"OM.C04\"] with max_bytes: 81920.\n\nMy delivery pipeline numbers or PR export:\n[Paste stage timings across coding, PR diff size, code review wait, QA/staging wait, release batching, CFR, and post-release rework/DRR]\n\nIn your first reply, map where the constraint shifted downstream after faster coding, flag any clock-resolution or truncated lead-time traps in our metrics, and give one discriminating check on recent PRs/releases—ending with one question on the scale of delay or rework before proposing any batch-limit trial. Leave my calendar and trackers unchanged. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+      "demo_prompt": "Use AI Operations Manager. Demo case (synthetic data):\nRead OM.G18:ai-accelerated-delivery and read_materials [\"OM.G18\", \"OM.M08\", \"OM.P03\", \"OM.C04\"] (max_bytes: 81920).\nAfter rolling out AI coding assistants to 18 engineers, median coding time per ticket fell from 2.5 days to 5 hours, and PR count rose 60% (median diff grew from 220 to 780 lines).\nHowever, customer feature lead time stayed at 11-13 days: PRs wait 3.5 days for 3 senior reviewers, merged builds wait for Thursday release trains, CFR is 4%, and post-release hotfix/rework (DRR) climbed from 8% to 21%.\nMap the displaced burden across review, release batching, and rework, point out any measurement traps, and identify the decisive check—asking about target scale before designing a trial.\nLeave my calendar and trackers unchanged."
+    },
+    {
+      "id": "dm-2",
+      "kind": "role",
+      "group": "Delivery Lead",
+      "title": "Filter retrospective and postmortem action items: drop reactive extra controls and frame a bounded trial",
+      "summary": "Screen raw retro or postmortem proposals against variation-amplifying tampering and displaced review burden before framing any process change.",
+      "action_label": "Filter retro action items",
+      "entry_section": "OM.M12",
+      "recommended_units": [
+        "OM.M12",
+        "OM.M08",
+        "OM.P18",
+        "OM.P10"
+      ],
+      "recommended_max_bytes": 81920,
+      "first_turn_mode": "scale_gate_with_record",
+      "my_case_template": "Use AI Operations Manager. Call read_materials [\"OM.M12\", \"OM.M08\", \"OM.P18\"] with max_bytes: 81920 (keep OM.P10 on hold until we confirm scale).\n\nRetrospective or postmortem notes and proposed action items:\n[Paste the incident or sprint observations and the list of rules, approvals, or checklists proposed by participants]\n\nIn your first reply, populate an inquiry record that separates one-off noise from a regime shift, flags proposed controls that would amplify variation or overload shared reviewers, and preserves observed facts—then ask me directly about the frequency and scale of possible improvement and wait for my answer before selecting a method or designing a bounded trial. Leave my calendar and trackers unchanged. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+      "demo_prompt": "Use AI Operations Manager. Demo case (synthetic data):\nCall read_materials [\"OM.M12\", \"OM.M08\", \"OM.P18\"] (max_bytes: 81920).\nAfter one escaped configuration bug in last week's release (first such incident in 14 releases), our retrospective produced four proposed rules:\n(1) require two staff-engineer approvals on every PR, (2) add a 22-field pre-merge checklist in the tracker, (3) hold a mandatory daily release-readiness sync, and (4) alert the tech lead whenever a staging build fails.\nPopulate an inquiry record separating observed evidence from reactive tampering and displaced review queues, then ask one direct question about consequences and improvement scale before selecting or outlining any trial.\nLeave my calendar and trackers unchanged."
+    },
+    {
+      "id": "dm-3",
+      "kind": "role",
+      "group": "Delivery Lead",
+      "title": "Unblock cross-team handoffs (Product ↔ Platform / QA / Security): diagnose the wait and draft a handover agreement",
+      "summary": "Distinguish unready inputs, orphaned transfers without intake receipt, and shared-specialist contention across teams, and produce a neutral one-page handover agreement.",
+      "action_label": "Unblock cross-team handoff",
+      "entry_section": "OM.P12",
+      "recommended_units": [
+        "OM.P12",
+        "OM.M01",
+        "OM.M03",
+        "OM.T02"
+      ],
+      "recommended_max_bytes": 65536,
+      "first_turn_mode": "direct_draft",
+      "my_case_template": "Use AI Operations Manager. Call read_materials [\"OM.P12\", \"OM.M01\", \"OM.M03\", \"OM.T02\"] with max_bytes: 65536.\n\nStalled cross-team items and team accounts:\n[Paste 2-3 examples of tickets waiting between Product and Platform/QA/Security, including timestamps and each team's explanation]\n\nIn your first reply, separate incomplete upstream preparation, missing handoff receipt/ownership, and shared-specialist queueing for these items, specify one concrete record check to confirm which mechanism dominates, and draft a neutral one-page handover agreement (entry readiness, intake confirmation, service window, and escalation trigger). Leave my calendar and trackers unchanged. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+      "demo_prompt": "Use AI Operations Manager. Demo case (synthetic data):\nCall read_materials [\"OM.P12\", \"OM.M01\", \"OM.M03\", \"OM.T02\"] (max_bytes: 65536).\nThree product squads say Platform/Security review delays releases by 6-9 business days.\nExample tickets: Item 1 sat in 'Ready for Platform' for 5 days because nobody on Platform saw the status change; Item 2 was returned twice for missing IAM scope and traffic estimates; Item 3 waited 4 days behind an infrastructure incident handled by the same two platform engineers.\nSeparate the three waiting mechanisms across these items, state what to verify first, and draft a concise one-page Product ↔ Platform handover agreement.\nLeave my calendar and trackers unchanged."
+    },
+    {
+      "id": "tl-1",
+      "kind": "role",
+      "group": "TechLead",
+      "title": "Check a cutover and migration runbook: rollback safety, version coexistence and stop-release authority",
+      "summary": "Audit a release or schema/queue migration runbook for irreversible data steps, invalidated pre-cutover checks, mixed-version traffic safety, and explicit abort authority.",
+      "action_label": "Check cutover runbook",
+      "entry_section": "OM.G09:architecture-transition",
+      "recommended_units": [
+        "OM.M10",
+        "OM.P04"
+      ],
+      "recommended_max_bytes": 49152,
+      "first_turn_mode": "direct_draft",
+      "my_case_template": "Use AI Operations Manager. Call read_section OM.G09:architecture-transition through OM.G09:release-decision, and read_materials [\"OM.M10\", \"OM.P04\"] with max_bytes: 49152.\n\nMy cutover, schema/queue migration, or rollback runbook:\n[Paste the migration steps, version coexistence plan, rollback steps, verification checks, and maintenance window roles]\n\nIn your first reply, identify the exact point of data or message irreversibility if code is rolled back, check mixed-version compatibility during cutover, list which earlier test results are invalidated by production config or flag switches, and separate execution roles from the person authorized to abort the release window. Leave my calendar and trackers unchanged. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+      "demo_prompt": "Use AI Operations Manager. Demo case (synthetic data):\nCall read_section OM.G09:architecture-transition through OM.G09:release-decision, and read_materials [\"OM.M10\", \"OM.P04\"] (max_bytes: 49152).\nRunbook summary for orders-service v2 cutover (30-min window): (1) run DB migration adding NOT NULL column `tax_breakdown_json` and dropping legacy `tax_cents`, (2) deploy v2 pods across 4 nodes via rolling update while queue consumers stay active.\nNext steps in runbook: (3) flip production feature flag `NEW_TAX_ENGINE=true` (not enabled in staging load test), (4) rollback plan: `kubectl rollout undo` to v1 pods if error rate > 2%.\nAudit rollback safety on new/old DB rows and in-flight queue messages, flag checks invalidated by step 3, and specify stop-release decision authority gaps.\nLeave my calendar and trackers unchanged."
+    },
+    {
+      "id": "tl-2",
+      "kind": "role",
+      "group": "TechLead",
+      "title": "Make a decision-ready technical debt case: compare delivery delay, incident load and support cost of deferring vs fixing now",
+      "summary": "Build a single-period comparison of deferring refactoring, introducing a bounded adapter, or replacing a component—accounting for dual-maintenance load and displaced commitments.",
+      "action_label": "Build technical debt case",
+      "entry_section": "OM.G09:technical-debt",
+      "recommended_units": [
+        "OM.T01",
+        "OM.M11",
+        "OM.M08"
+      ],
+      "recommended_max_bytes": 49152,
+      "first_turn_mode": "scale_gate_with_record",
+      "my_case_template": "Use AI Operations Manager. Call read_section OM.G09:technical-debt and read_materials [\"OM.T01\", \"OM.M11\", \"OM.M08\"] with max_bytes: 49152.\n\nComponent friction, refactoring options, and competing product work:\n[Describe the bottleneck module, recurring delays or incident/support load, estimated effort to refactor vs wrap, scarce specialists involved, and competing roadmap commitments]\n\nIn your first reply, return a populated single-period comparison record (defer and ship features as-is vs bounded adapter/seam vs full replacement) showing dual-version maintenance cost, scarce-specialist contention, and which commitment moves—then ask one direct question about consequences and improvement scale over the target horizon and wait for my answer before recommending the investment option. Leave my calendar and trackers unchanged. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+      "demo_prompt": "Use AI Operations Manager. Demo case (synthetic data):\nCall read_section OM.G09:technical-debt and read_materials [\"OM.T01\", \"OM.M11\", \"OM.M08\"] (max_bytes: 49152).\nOur legacy notification worker couples template rendering with retry state; every new channel change adds ~4 days of regression testing and triggers 2-3 on-call paging alerts a week.\nFull replacement takes 3 engineer-weeks from our two senior platform engineers; a thin event-adapter seam around new channels takes 4 days but leaves both paths running; Product wants those same engineers on two Q2 enterprise integrations.\nPopulate a single-period comparison note across all three options (including dual-path upkeep and displaced commitments), then ask one direct question on improvement scale before recommending an investment path.\nLeave my calendar and trackers unchanged."
+    },
+    {
+      "id": "tl-3",
+      "kind": "role",
+      "group": "TechLead",
+      "title": "Untangle CI slowdowns and code-review queues (flaky checks, oversized PRs, manual gates): protect production without false holds",
+      "summary": "Qualify flaky CI failures without 'rerun-until-green' masking, separate code races from shared-fixture or runner faults, and strip manual approval gates that add wait without reducing risk.",
+      "action_label": "Untangle CI and review queues",
+      "entry_section": "OM.G09:release-quality",
+      "recommended_units": [
+        "OM.G18",
+        "OM.P02"
+      ],
+      "recommended_max_bytes": 65536,
+      "first_turn_mode": "direct_draft",
+      "my_case_template": "Use AI Operations Manager. Call read_section OM.G09:release-quality and read_materials [\"OM.G18\", \"OM.P02\"] with max_bytes: 65536.\n\nCI pipeline and code-review observations:\n[Describe CI duration, flaky failure rate, rerun habits, PR sizes/review wait times, and manual pre-release sign-off steps]\n\nIn your first reply, separate product concurrency defects, shared test-fixture interference, and runner/environment faults (without masking failures via rerun-until-green), distinguish review/gate checks that actually catch production regressions from gates that only add queue wait, and give a concrete evidence check to run on recent failed builds and blocked PRs. Leave my calendar and trackers unchanged. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+      "demo_prompt": "Use AI Operations Manager. Demo case (synthetic data):\nCall read_section OM.G09:release-quality and read_materials [\"OM.G18\", \"OM.P02\"] (max_bytes: 65536).\nMonorepo CI takes 48 minutes and fails on ~28% of runs; developers click 'rerun failed jobs' 2-3 times until green.\nMeanwhile PRs average 650 lines, wait 38 hours for codeowner review, and still require a manual QA-lead sign-off ticket even when automated contract suites pass—yet two production regressions still escaped last month.\nClassify the intermittent CI failures without rerun-until-green masking, separate protective checks from non-protective manual holds, and specify the exact build/PR log audit to run today.\nLeave my calendar and trackers unchanged."
+    },
+    {
+      "id": "pops-1",
+      "kind": "role",
+      "group": "Product Ops",
+      "title": "Cut process overhead: check which reports, tracker fields and recurring meetings no downstream decision uses",
+      "summary": "Trace recurring reports, mandatory ticket fields, and sync meetings into actual downstream decisions, surfacing hidden assembly hours before framing a 30-day removal trial.",
+      "action_label": "Audit process overhead",
+      "entry_section": "OM.G14:product-operations",
+      "recommended_units": [
+        "OM.P16",
+        "OM.P11",
+        "OM.G14"
+      ],
+      "recommended_max_bytes": 65536,
+      "first_turn_mode": "scale_gate_with_record",
+      "my_case_template": "Use AI Operations Manager. Call read_section OM.G14:product-operations and read_materials [\"OM.P16\", \"OM.P11\", \"OM.G14\"] with max_bytes: 65536.\n\nRecurring reports, mandatory tracker fields, and meetings under review:\n[List the weekly decks/digests, required Jira/Linear fields, and recurring sync meetings, plus who produces them and who receives them]\n\nIn your first reply, build a populated audit table tracing each artifact or meeting to the specific downstream decision that would fail without it and accounting for hidden preparation work—then ask one direct question about the estimated hours freed and recipient impact, waiting for my answer before designing a 30-day suspension trial. Leave my calendar and trackers unchanged. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+      "demo_prompt": "Use AI Operations Manager. Demo case (synthetic data):\nCall read_section OM.G14:product-operations and read_materials [\"OM.P16\", \"OM.P11\", \"OM.G14\"] (max_bytes: 65536).\nAcross 6 product squads, PMs spend ~7 hours/week on three recurring items: (1) a 14-slide Friday status deck emailed to leadership (rarely opened; leadership checks live revenue dashboard Monday).\nAdditional recurring items: (2) 9 mandatory intake fields on every bug ticket (4 fields are never queried in triage), and (3) a 60-minute weekly cross-squad dependency sync where 18 people listen to 1-on-1 updates.\nTrace each artifact to actual recipient decisions and hidden preparation load in a populated candidate table, then ask one direct scale question on hours saved and risk bounds before framing a 30-day removal trial.\nLeave my calendar and trackers unchanged."
+    },
+    {
+      "id": "pops-2",
+      "kind": "role",
+      "group": "Product Ops",
+      "title": "Triage urgent Sales and Support requests against the roadmap: separate entitlements, paid orders, renewal bets and workarounds",
+      "summary": "Sort a batch of urgent Sales and Support escalations into four operational buckets—contractual entitlement, paid custom order, unverified renewal bet, or repeatable workaround—with follow-up questions.",
+      "action_label": "Triage urgent requests",
+      "entry_section": "OM.G09:commercial-basis",
+      "recommended_units": [
+        "OM.G14",
+        "OM.P13",
+        "OM.P09"
+      ],
+      "recommended_max_bytes": 65536,
+      "first_turn_mode": "direct_draft",
+      "my_case_template": "Use AI Operations Manager. Call read_section OM.G09:commercial-basis and read_materials [\"OM.G14\", \"OM.P13\", \"OM.P09\"] with max_bytes: 65536.\n\nIncoming Sales and Support escalations:\n[Paste 4-10 raw requests from CRM, chat, or support tickets asking to interrupt the current roadmap or sprint]\n\nIn your first reply, sort every item into four explicit buckets—(1) existing contractual entitlement, (2) separate paid customer order, (3) unverified renewal/expansion hypothesis, or (4) recurring friction solvable via a supported workaround—and provide the exact qualifying questions for Sales or Support plus what roadmap commitment would be displaced. Leave my calendar and trackers unchanged. Leave the message unsent. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+      "demo_prompt": "Use AI Operations Manager. Demo case (synthetic data):\nCall read_section OM.G09:commercial-basis and read_materials [\"OM.G14\", \"OM.P13\", \"OM.P09\"] (max_bytes: 65536).\nTriage four Monday escalations demanding immediate sprint insertion: (1) Enterprise customer cites signed MSA Annex B requiring audit-log retention export by June 30; (2) Account exec says a mid-market prospect 'will definitely sign' if we add custom SSO role mapping this month.\nRemaining escalations: (3) Logistics client offers a paid SOW for a dedicated ERP webhook; (4) Support logs 19 repeat tickets/week when CSV imports fail silently on trailing spaces.\nClassify all four into contractual entitlement, paid order, unverified sales bet, or workaround/defect candidate, and list the exact verification questions for each requester.\nLeave my calendar and trackers unchanged. Leave the message unsent."
+    },
+    {
+      "id": "pops-3",
+      "kind": "role",
+      "group": "Product Ops",
+      "title": "Check product launch readiness beyond deploy: earlier customer cohorts, onboarding peak load and verified user availability",
+      "summary": "Verify launch readiness past technical deployment by checking continuing duties to existing customer cohorts, support/onboarding surge capacity, and recipient-verified availability.",
+      "action_label": "Check launch readiness",
+      "entry_section": "OM.G14:cohort-commitments",
+      "recommended_units": [
+        "OM.G14",
+        "OM.P08",
+        "OM.C03"
+      ],
+      "recommended_max_bytes": 65536,
+      "first_turn_mode": "direct_draft",
+      "my_case_template": "Use AI Operations Manager. Call read_section OM.G14:cohort-commitments and OM.G09:identify-the-result, and read_materials [\"OM.G14\", \"OM.P08\", \"OM.C03\"] with max_bytes: 65536.\n\nUpcoming product or pricing launch details:\n[Describe what is launching, which existing customer cohorts or legacy plans remain active, expected onboarding/support load, and how completion is currently defined]\n\nIn your first reply, deliver a launch readiness check covering: continuing obligations to earlier customer cohorts, onboarding and support peak load against ongoing service duties, and the observable proof that target users can actually obtain the result beyond production deploy. Leave my calendar and trackers unchanged. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+      "demo_prompt": "Use AI Operations Manager. Demo case (synthetic data):\nCall read_section OM.G14:cohort-commitments and OM.G09:identify-the-result, and read_materials [\"OM.G14\", \"OM.P08\", \"OM.C03\"] (max_bytes: 65536).\nNext Tuesday we launch self-serve v3 workspace billing and deprecate v2 tier plans for new signups.\nEngineering marks launch ready once v3 deploys behind the public signup route; however, 310 annual v2 customers have contract renewals staggered over 9 months, support has 3 specialists covering both live queue and manual v2-to-v3 migrations, and invoice tax validation depends on an async webhook.\nCheck cohort obligations, onboarding/migration peak load on support, and what verifies real user availability beyond deploy.\nLeave my calendar and trackers unchanged."
+    },
+    {
+      "id": "pmo-1",
+      "kind": "role",
+      "group": "PMO",
+      "title": "Stress-test quarterly KPIs and OKRs before rollout: expose gaming paths, pin indicator definitions and pair counter-metrics",
+      "summary": "Test proposed department KPIs and OKRs for rational Goodhart gaming paths before rollout, rewriting each target into a pinned indicator contract with a paired quality counter-metric.",
+      "action_label": "Stress-test KPIs and OKRs",
+      "entry_section": "OM.P20",
+      "recommended_units": [
+        "OM.P20",
+        "OM.M13",
+        "OM.M05",
+        "OM.G18"
+      ],
+      "recommended_max_bytes": 98304,
+      "first_turn_mode": "direct_draft",
+      "my_case_template": "Use AI Operations Manager. Call read_materials [\"OM.P20\", \"OM.M13\", \"OM.M05\", \"OM.G18\"] with max_bytes: 98304.\n\nProposed quarterly KPIs or OKRs:\n[Paste the draft KPI/OKR targets, formulas, reporting cadence, and any tied incentives or team rankings]\n\nIn your first reply, build a stress-test table showing how rational teams could legally hit each target without improving recipient outcomes, rewrite each metric as a decision-bound indicator contract (exact start/end event, clock, denominator, and decision owner), and pair each indicator with a protective counter-metric. Leave my calendar and trackers unchanged. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+      "demo_prompt": "Use AI Operations Manager. Demo case (synthetic data):\nCall read_materials [\"OM.P20\", \"OM.M13\", \"OM.M05\", \"OM.G18\"] (max_bytes: 98304).\nDraft Q3 Engineering & Delivery OKRs across 8 squads: (1) Increase story-point velocity by +25% quarter-over-quarter; (2) Keep sprint commitment predictability >= 90%; (3) Reduce Change Failure Rate (CFR) below 3%; (4) Require >= 75% of merged PRs to carry an AI-assisted tag.\nExpose the rational gaming paths for each of the four targets (ticket splitting, hiding blocked WIP, batching giant infrequent releases, cosmetic tagging).\nRewrite them into pinned indicator contracts with exact clocks, denominators, and paired counter-metrics.\nLeave my calendar and trackers unchanged."
+    },
+    {
+      "id": "pmo-2",
+      "kind": "role",
+      "group": "PMO",
+      "title": "Reconcile the quarterly portfolio (QBR): shared-specialist bottlenecks, ongoing service load and feasible starts",
+      "summary": "Check a quarterly initiative slate for hidden contention over shared architects, security, DBA, or test environments, uncounted Run load, and double-counted shared platform work.",
+      "action_label": "Reconcile QBR portfolio",
+      "entry_section": "OM.P19",
+      "recommended_units": [
+        "OM.P19",
+        "OM.M03",
+        "OM.P11",
+        "OM.C03"
+      ],
+      "recommended_max_bytes": 90112,
+      "first_turn_mode": "direct_draft",
+      "my_case_template": "Use AI Operations Manager. Call read_materials [\"OM.P19\", \"OM.M03\", \"OM.P11\", \"OM.C03\"] with max_bytes: 90112.\n\nQuarterly portfolio table and resource assumptions:\n[Paste the 5-10 proposed initiatives, target start/end dates, shared specialists or environments required, and ongoing Run/support obligations]\n\nIn your first reply, surface hidden contention over shared specialists and environments, account for ongoing service/post-release Run load and any double-counted shared work, and present decision-ready start-sequencing options for the QBR committee showing which commitment moves if all initiatives start simultaneously. Leave my calendar and trackers unchanged. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+      "demo_prompt": "Use AI Operations Manager. Demo case (synthetic data):\nCall read_materials [\"OM.P19\", \"OM.M03\", \"OM.P11\", \"OM.C03\"] (max_bytes: 90112).\nFive Q3 initiatives all propose starting Week 1 across 4 squads, assuming 100% Change availability:\n(1) Regulatory audit-trail release (contractual deadline Sept 30; needs DBA + Security Architect Weeks 2-4), (2) Self-serve billing launch (adds ~30% support/ops Run load in Month 2; needs DBA Week 3), (3) Mobile auth revamp (needs Security Architect Weeks 2-3), (4) Data-warehouse migration (needs DBA Weeks 1-5), (5) Partner API v2 (counts the same auth token service already counted in #3).\nMap shared-specialist collisions, uncounted Run load, and double-counted work, and draft staggered QBR start options.\nLeave my calendar and trackers unchanged."
+    },
+    {
+      "id": "pmo-3",
+      "kind": "role",
+      "group": "PMO",
+      "title": "Prepare a portfolio committee note on stalled initiatives and AI pilots: what to continue, bound as an option or stop",
+      "summary": "Separate active external commitments, bounded options with explicit review triggers, and initiatives whose premise failed—replacing sunk-cost inertia with a clean committee decision note.",
+      "action_label": "Prepare committee stop/bound note",
+      "entry_section": "OM.P10",
+      "recommended_units": [
+        "OM.P10",
+        "OM.P17",
+        "OM.T01"
+      ],
+      "recommended_max_bytes": 65536,
+      "first_turn_mode": "direct_draft",
+      "my_case_template": "Use AI Operations Manager. Call read_materials [\"OM.P10\", \"OM.P17\", \"OM.T01\"] with max_bytes: 65536.\n\nStalled initiatives or internal pilots under review:\n[List each initiative, elapsed time/spend, actual adoption or recipient use observed so far, scarce people tied up, and whether any external customer commitment depends on it]\n\nIn your first reply, prepare a diplomatic, evidence-based Steering Committee note grouping each initiative into: (1) active external commitment to finish, (2) bounded option with an explicit timebox and disconfirming stop trigger, or (3) orderly stop with reusable findings archived and named capacity freed—highlighting one decisive check on external obligations where unknown. Leave my calendar and trackers unchanged. Leave the message unsent. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+      "demo_prompt": "Use AI Operations Manager. Demo case (synthetic data):\nCall read_materials [\"OM.P10\", \"OM.P17\", \"OM.T01\"] (max_bytes: 65536).\nPrepare a Steering Committee decision note on three internal initiatives competing for 4 data/platform engineers: (A) Internal AI ticket-summary bot (6 months running, $90k spent; only 4 of 45 agents use it weekly because summaries omit billing codes; sponsor argues we already invested too much to stop).\nRemaining initiatives: (B) Automated contract-clause extractor (3-week spike; cut legal triage from 40 min to 12 min on 15 sample contracts, needs 2-week production accuracy check); (C) Customer SLA portal refresh (promised in two signed enterprise renewals due next month, currently short 1 platform engineer held by A).\nSeparate active commitments, bounded options with stop triggers, and sunk-cost stops freeing capacity.\nLeave my calendar and trackers unchanged. Leave the message unsent."
+    }
+  ]
+}

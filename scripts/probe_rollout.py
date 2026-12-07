@@ -27,7 +27,7 @@ from mcp.types import REQUEST_TIMEOUT
 GUIDE = 'OM.G05'
 HASH = re.compile(r'[a-f0-9]{64}')
 TOOLS = ('get_corpus_status', 'search', 'read_section')
-RPC_METHODS = ('initialize', 'notifications/initialized', 'tools/list', 'tools/call')
+RPC_METHODS = ('initialize', 'notifications/initialized', 'tools/list', 'prompts/list', 'tools/call')
 TLS_MESSAGES = {1: 'client_hello', 2: 'server_hello', 4: 'new_session_ticket',
                 8: 'encrypted_extensions', 11: 'certificate', 13: 'certificate_request',
                 15: 'certificate_verify', 20: 'finished', 24: 'key_update'}
@@ -306,13 +306,24 @@ def validated_fields(tool, data):
     raise ValueError('Invalid result')
 
 
-async def setup_operation(client, context, name, trace):
+async def setup_operation(client, context, name, trace, *, caps=None, require_prompts=False):
     began, mark = time.monotonic(), trace.mark()
     fields = {}
     ok = False
     try:
         if name == 'initialize':
-            await client.initialize()
+            init_result = await client.initialize()
+            if caps is not None:
+                capabilities = getattr(init_result, 'capabilities', None)
+                caps['prompts'] = getattr(capabilities, 'prompts', None) is not None
+        elif name == 'prompts/list':
+            result = await client.list_prompts()
+            names = [prompt.name for prompt in result.prompts]
+            if not all(isinstance(prompt_name, str) and prompt_name.startswith('aom-') for prompt_name in names):
+                raise ValueError('Prompt names must carry the aom- prefix.')
+            if require_prompts and not names:
+                raise ValueError('Required aom-* prompts are absent.')
+            fields['prompts'] = len(names)
         else:
             result = await client.list_tools()
             if not set(TOOLS) <= {tool.name for tool in result.tools}:
@@ -376,7 +387,7 @@ async def operation(client, context, tool, args, trace):
     return outcome, snapshot
 
 
-async def sample(url, number, timeout, *, connect_timeout=None, context_extra=None):
+async def sample(url, number, timeout, *, connect_timeout=None, context_extra=None, require_prompts=False):
     context = {'endpoint': url, 'sample': number, 'attempt': 1, **(context_extra or {})}
     began = time.monotonic()
     initialized = False
@@ -388,7 +399,8 @@ async def sample(url, number, timeout, *, connect_timeout=None, context_extra=No
                 event_hooks={'request': [trace.request], 'response': [trace.response]}) as http:
             async with streamable_http_client(url, http_client=http, terminate_on_close=False) as (read, write):
                 async with ClientSession(read, write, read_timeout_seconds=timeout) as client:
-                    if not await setup_operation(client, context, 'initialize', trace):
+                    caps = {}
+                    if not await setup_operation(client, context, 'initialize', trace, caps=caps):
                         for name in ('tools/list', *TOOLS):
                             emit(context, name, 'skipped', reason='initialization_failed')
                         return False
@@ -399,6 +411,11 @@ async def sample(url, number, timeout, *, connect_timeout=None, context_extra=No
                     if not await setup_operation(client, context, 'tools/list', trace):
                         for name in TOOLS:
                             emit(context, name, 'skipped', reason='discovery_failed')
+                        return False
+                    if (caps.get('prompts') or require_prompts) and not await setup_operation(
+                            client, context, 'prompts/list', trace, require_prompts=require_prompts):
+                        for name in TOOLS:
+                            emit(context, name, 'skipped', reason='prompts_discovery_failed')
                         return False
                     for attempt in (1, 2):
                         context['attempt'] = attempt
@@ -447,7 +464,8 @@ async def resilient_sample(url, number, args):
                 mark = len(records)
                 ok = await sample(url, number, args.timeout,
                                   connect_timeout=args.connect_timeout,
-                                  context_extra={**context, 'network_attempt': attempt})
+                                  context_extra={**context, 'network_attempt': attempt},
+                                  require_prompts=getattr(args, 'require_prompts', False))
                 if attempt == 1:
                     first_attempt_ok = ok
                 if ok:
@@ -526,6 +544,8 @@ def main(argv=None):
     parser.add_argument('--sample-timeout', type=float, default=30,
                         help='Total session budget including one retry and its delay (default 30s).')
     parser.add_argument('--retry-delay', type=float, default=1, help='Delay before the single operational retry (default 1s).')
+    parser.add_argument('--require-prompts', action='store_true',
+                        help='Require prompts/list to return at least one aom-* prompt.')
     args = parser.parse_args(argv)
     args.timeout = args.timeout if args.timeout is not None else 12 if args.mode == 'operational' else 7
     args.connect_timeout = args.connect_timeout if args.connect_timeout is not None else args.timeout

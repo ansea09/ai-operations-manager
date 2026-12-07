@@ -5,9 +5,7 @@
    Accessibility: WCAG AAA text contrast, low-vision friendly, responsive
    ========================================================================== */
 
-/* S-1: Google Fonts @import deferred until S-2 CSP style-src update.
 @import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&display=swap");
-*/
 
 /* --------------------------------------------------------------------------
    1. Design Tokens — Light Theme (Default)
@@ -43,7 +41,7 @@
   --strip-ink: #f7f4eb;     /* 14.1:1 on --strip-bg */
   --strip-border: transparent;
   --strip-mark-border: #4d74b8;
-  --brand-mark-url: url("/assets/mark.svg");
+  --brand-mark-url: url("/assets/mark-light.svg");
 
   /* Typography — Swiss Academic Reference + Low-Vision Optimization */
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
@@ -96,7 +94,7 @@
     --strip-ink: #f7f4eb;
     --strip-border: #4a6282;
     --strip-mark-border: #78aef7;
-    --brand-mark-url: url("/assets/mark.svg");
+    --brand-mark-url: url("/assets/mark-dark.svg");
 
     --book-border: #4a6282;
     --book-pages: repeating-linear-gradient(0deg, #253347 0 1px, #162235 1px 2px, #2d3e56 2px 4px);
@@ -979,7 +977,13 @@ code { overflow-wrap: anywhere; }
 #client-claude-code:checked ~ .tab-group label[for="client-claude-code"],
 #client-codex:checked ~ .tab-group label[for="client-codex"],
 #prompt-mode-my-case:checked ~ .tab-group label[for="prompt-mode-my-case"],
-#prompt-mode-demo:checked ~ .tab-group label[for="prompt-mode-demo"] {
+#prompt-mode-demo:checked ~ .tab-group label[for="prompt-mode-demo"],
+#role-core:checked ~ .tab-group label[for="role-core"],
+#role-it-pm:checked ~ .tab-group label[for="role-it-pm"],
+#role-delivery-lead:checked ~ .tab-group label[for="role-delivery-lead"],
+#role-tech-lead:checked ~ .tab-group label[for="role-tech-lead"],
+#role-product-ops:checked ~ .tab-group label[for="role-product-ops"],
+#role-pmo:checked ~ .tab-group label[for="role-pmo"] {
   background: var(--btn-bg);
   border-color: var(--btn-bg);
   color: var(--btn-ink);
@@ -995,7 +999,13 @@ code { overflow-wrap: anywhere; }
 #client-claude-code:focus-visible ~ .tab-group label[for="client-claude-code"],
 #client-codex:focus-visible ~ .tab-group label[for="client-codex"],
 #prompt-mode-my-case:focus-visible ~ .tab-group label[for="prompt-mode-my-case"],
-#prompt-mode-demo:focus-visible ~ .tab-group label[for="prompt-mode-demo"] {
+#prompt-mode-demo:focus-visible ~ .tab-group label[for="prompt-mode-demo"],
+#role-core:focus-visible ~ .tab-group label[for="role-core"],
+#role-it-pm:focus-visible ~ .tab-group label[for="role-it-pm"],
+#role-delivery-lead:focus-visible ~ .tab-group label[for="role-delivery-lead"],
+#role-tech-lead:focus-visible ~ .tab-group label[for="role-tech-lead"],
+#role-product-ops:focus-visible ~ .tab-group label[for="role-product-ops"],
+#role-pmo:focus-visible ~ .tab-group label[for="role-pmo"] {
   outline: 2px solid var(--tab);
   outline-offset: 2px;
 }
@@ -1008,7 +1018,13 @@ code { overflow-wrap: anywhere; }
   #client-claude-code:checked ~ .tab-group label[for="client-claude-code"],
   #client-codex:checked ~ .tab-group label[for="client-codex"],
   #prompt-mode-my-case:checked ~ .tab-group label[for="prompt-mode-my-case"],
-  #prompt-mode-demo:checked ~ .tab-group label[for="prompt-mode-demo"] {
+  #prompt-mode-demo:checked ~ .tab-group label[for="prompt-mode-demo"],
+  #role-core:checked ~ .tab-group label[for="role-core"],
+  #role-it-pm:checked ~ .tab-group label[for="role-it-pm"],
+  #role-delivery-lead:checked ~ .tab-group label[for="role-delivery-lead"],
+  #role-tech-lead:checked ~ .tab-group label[for="role-tech-lead"],
+  #role-product-ops:checked ~ .tab-group label[for="role-product-ops"],
+  #role-pmo:checked ~ .tab-group label[for="role-pmo"] {
     outline: 2px solid ButtonText;
     outline-offset: 2px;
     border-width: 2px;
@@ -1023,8 +1039,70 @@ code { overflow-wrap: anywhere; }
 #client-claude-code:checked ~ .tab-panel[data-client-panel="claude-code"],
 #client-codex:checked ~ .tab-panel[data-client-panel="codex"],
 #prompt-mode-my-case:checked ~ .prompt-panel[data-prompt-panel="my-case"],
-#prompt-mode-demo:checked ~ .prompt-panel[data-prompt-panel="demo"] {
+#prompt-mode-demo:checked ~ .prompt-panel[data-prompt-panel="demo"],
+#role-core:checked ~ .role-panel[data-role-panel="core"],
+#role-it-pm:checked ~ .role-panel[data-role-panel="it-pm"],
+#role-delivery-lead:checked ~ .role-panel[data-role-panel="delivery-lead"],
+#role-tech-lead:checked ~ .role-panel[data-role-panel="tech-lead"],
+#role-product-ops:checked ~ .role-panel[data-role-panel="product-ops"],
+#role-pmo:checked ~ .role-panel[data-role-panel="pmo"] {
   display: block;
+}
+
+.scenario-showcase {
+  margin-block: 2rem;
+}
+.role-tabs {
+  position: relative;
+  margin-top: 1rem;
+}
+.role-panel {
+  display: none;
+  min-width: 0;
+}
+.scenario-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+.scenario-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--navy);
+  border-radius: 4px;
+  padding: 1rem 1.15rem;
+  min-width: 0;
+}
+.scenario-card h3 {
+  margin: .35rem 0 .5rem;
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+.scenario-card p {
+  margin: 0 0 .85rem;
+  color: var(--ink);
+}
+.scenario-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .75rem;
+  font: 500 var(--text-label)/1.3 var(--mono);
+  color: var(--slate);
+}
+.scenario-card-actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+}
+.scenario-card-actions a.button {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -1061,7 +1139,7 @@ code { overflow-wrap: anywhere; }
 }
 
 @media (max-width: 42rem) {
-  .hero, .home-uses, .home-ways, .entries, .profiles, .contrast-grid {
+  .hero, .home-uses, .home-ways, .entries, .profiles, .contrast-grid, .scenario-cards {
     grid-template-columns: minmax(0, 1fr);
   }
   .hero { gap: 1.25rem; }

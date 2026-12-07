@@ -4,9 +4,11 @@ from pathlib import Path
 
 from . import __version__
 from .archives import archived_source
+from .common import AOMError
 from .editorial import EDITORIAL_GUIDANCE, EDITORIAL_GUIDANCE_BRIEF
 from .guidance import BOOTSTRAP, ENTRY_FALLBACK, SCENARIO_ENTRY, response_guidance
 from .library import Library
+from .scenarios import VALID_PROMPT_MODES
 from .web import icon
 
 MAX_INITIALIZE_INSTRUCTIONS_BYTES = 4096
@@ -90,6 +92,53 @@ def make_mcp(library, *, public=False, contact_guidance=''):
     async def list_tools(_ctx, _params):
         return types.ListToolsResult(tools=definitions)
 
+    async def list_prompts(_ctx, _params):
+        import anyio
+        try:
+            listing = await anyio.to_thread.run_sync(library.list_prompts)
+        except AOMError:
+            raise MCPError(types.INTERNAL_ERROR, 'The public library is unavailable.') from None
+        except Exception:
+            raise MCPError(types.INTERNAL_ERROR, 'The public library is unavailable.') from None
+        prompts = [
+            types.Prompt(
+                name=item['name'],
+                title=item['title'],
+                description=item['description'],
+                arguments=[types.PromptArgument(**arg) for arg in item['arguments']],
+            )
+            for item in listing['prompts']
+        ]
+        return types.ListPromptsResult(prompts=prompts)
+
+    async def get_prompt(_ctx, params):
+        import anyio
+        arguments = params.arguments
+        if arguments is not None:
+            if type(arguments) is not dict or set(arguments) - {'mode'}:
+                raise MCPError(types.INVALID_PARAMS, 'Invalid request parameters')
+            if 'mode' in arguments:
+                mode_value = arguments['mode']
+                if type(mode_value) is not str or mode_value not in VALID_PROMPT_MODES:
+                    raise MCPError(types.INVALID_PARAMS, 'Invalid request parameters')
+        try:
+            rendered = await anyio.to_thread.run_sync(library.get_prompt, params.name, arguments)
+        except AOMError as exc:
+            if exc.code in {'invalid_argument', 'not_found'}:
+                raise MCPError(types.INVALID_PARAMS, 'Invalid request parameters') from None
+            raise MCPError(types.INTERNAL_ERROR, 'The public library is unavailable.') from None
+        except Exception:
+            raise MCPError(types.INTERNAL_ERROR, 'The public library is unavailable.') from None
+        return types.GetPromptResult(
+            description=rendered['description'],
+            messages=[
+                types.PromptMessage(
+                    role='user',
+                    content=types.TextContent(type='text', text=rendered['text']),
+                )
+            ],
+        )
+
     async def call_tool(_ctx, params):
         # Library validation returns bounded diagnostics rather than reflecting
         # arbitrary caller input in SDK-generated validation errors.
@@ -133,7 +182,8 @@ def make_mcp(library, *, public=False, contact_guidance=''):
                     instructions='Use for operational decisions, including what to tell a recipient, whether work is complete, and what to verify before acting. ' + mode + ' No installed skill is required. ' + BOOTSTRAP
                     + (' ' + contact_guidance if contact_guidance else '')
                     + '\n\n' + EDITORIAL_GUIDANCE_BRIEF,
-                    on_list_tools=list_tools, on_call_tool=call_tool)
+                    on_list_tools=list_tools, on_call_tool=call_tool,
+                    on_list_prompts=list_prompts, on_get_prompt=get_prompt)
     server.middleware.append(bounded_errors)
     return server
 

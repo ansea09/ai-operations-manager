@@ -17,7 +17,20 @@ BODY_LIMIT = 65536
 URI_LIMIT = 8192
 HEADER_LIMIT = 16384
 MAX_PUBLIC_ORIGINS = 8
-STATIC_ASSET_PATHS = frozenset({'/assets/library.css', '/assets/mark.svg', '/assets/connect.js'})
+STATIC_ASSET_PATHS = frozenset({
+    '/assets/library.css',
+    '/assets/connect.js',
+    '/assets/mark.svg',
+    '/assets/mark-light.svg',
+    '/assets/mark-dark.svg',
+    '/assets/favicon-light-32.png',
+    '/assets/favicon-dark-32.png',
+    '/assets/apple-touch-icon.png',
+    '/assets/icon-512-light.png',
+    '/assets/icon-512-dark.png',
+    '/assets/handbook-mcp-light.webp',
+    '/assets/handbook-mcp-dark.webp',
+})
 
 
 def _validate_origin(origin):

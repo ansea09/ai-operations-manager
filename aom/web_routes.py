@@ -10,8 +10,9 @@ from .constraints import valid_identifier
 from .discovery import kind_label, profile_route, question_routes
 from .guidance import BOOTSTRAP
 from .reading import ReadingView, external_url, material_label, unit_url
-from .web import (ASSETS, BOOK, CATALOG, MARK_IMAGE, SCENARIOS, about_library, connect_url, edition_page,
-                  first_question, home_introduction, icon, layout, search_box)
+from .scenarios import known_scenario_keys
+from .web import (ASSETS, BOOK, CATALOG, HERO_MEDIA, MARK_IMAGE, SCENARIOS, about_library, connect_url, edition_page,
+                  first_question, home_introduction, icon, layout, privacy_note, scenario_showcase, search_box)
 
 
 def build_web_routes(library, *, public=None, official=False, managed_origins=(),
@@ -26,6 +27,12 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
 
     async def invoke(tool, args):
         return await anyio.to_thread.run_sync(library.call, {'tool': tool, 'arguments': args})
+
+    async def load_scenarios_catalog(expected_snapshot=None):
+        try:
+            return await anyio.to_thread.run_sync(library.list_scenarios, expected_snapshot)
+        except AOMError:
+            return None
 
     async def page(title, content, snapshot='unavailable', status=200, *, search_form=None,
                    section='', catalogue='/catalogue', version='', corpus_status=None, scenario=None):
@@ -44,7 +51,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         body = layout(title, content, visible_snapshot, public=public is not None, section=section,
                       catalogue=catalogue, search=search_form, version=version, official=official, edition_data=edition_data,
                       contact_label=feedback.contact_label if feedback.enabled else '', scenario=scenario)
-        policy = ("default-src 'none'; style-src 'self'; img-src 'self'; "
+        policy = ("default-src 'none'; style-src 'self' https://fonts.googleapis.com; img-src 'self' data:; "
                   "font-src https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
         if section == 'connect':
             policy += "; script-src 'self'"
@@ -56,8 +63,17 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
 
     asset_types = {
         'library.css': 'text/css; charset=utf-8',
-        'mark.svg': 'image/svg+xml',
         'connect.js': 'application/javascript; charset=utf-8',
+        'mark.svg': 'image/svg+xml',
+        'mark-light.svg': 'image/svg+xml',
+        'mark-dark.svg': 'image/svg+xml',
+        'favicon-light-32.png': 'image/png',
+        'favicon-dark-32.png': 'image/png',
+        'apple-touch-icon.png': 'image/png',
+        'icon-512-light.png': 'image/png',
+        'icon-512-dark.png': 'image/png',
+        'handbook-mcp-light.webp': 'image/webp',
+        'handbook-mcp-dark.webp': 'image/webp',
     }
     in_memory_assets = {}
     for asset_name, media_type in asset_types.items():
@@ -539,11 +555,20 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         if not data.get('decision_entries'):
             return RedirectResponse(source, status_code=303, headers={'Cache-Control': 'no-store'})
         catalogue = contents_url(publication, snapshot)
+        scenarios_catalog = await load_scenarios_catalog(snapshot)
         content = ('<nav aria-label="Reading location">' + anchor('/', 'Library') + ' / Software Operations</nav>'
                    '<h1>Software Operations</h1><h2>What do you need to decide?</h2>'
                    '<p>Choose a question about software delivery, a product or an IT service. '
                    'If a customer commitment and a wider product investment are both at stake, '
                    'prepare a separate recommendation for each owner. Count shared work once.</p>')
+        content += scenario_showcase(
+            scenarios_catalog,
+            include_core=False,
+            include_roles=True,
+            heading='Role-based scenarios for IT teams',
+            intro='Choose your role to open a ready prompt and MCP setup for your assistant.',
+        )
+        content += privacy_note(official=official)
         for kind, heading in [('guide', 'Software guides'), ('pattern', 'Shared AOM methods')]:
             entries = [entry for entry in data['decision_entries'] if entry['kind'] == kind]
             if entries:
@@ -571,13 +596,22 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         if catalogue['status'] != 'ok': return await error(catalogue)
         cards = {row['id']: row for row in catalogue['data']['sections']}
         url = contents_url(publication, snapshot)
+        scenarios_catalog = await load_scenarios_catalog(snapshot)
         if request.url.path == '/introduction':
             sections = await section_index(set(cards) & {'OM.G04', 'OM.G05'}, publication, snapshot)
             reading_urls = {sid: unit_url(sid, publication, snapshot)
                             for guide_sections in sections.values() for sid in guide_sections}
-            if 'OM.C02' in cards:
-                reading_urls['OM.C02'] = unit_url('OM.C02', publication, snapshot)
-            content = home_introduction(url, reading_urls, show_book='OM.G04' in cards)
+            for uid in ('OM.C02', 'OM.P12'):
+                if uid in cards:
+                    reading_urls[uid] = unit_url(uid, publication, snapshot)
+            content = home_introduction(
+                url,
+                reading_urls,
+                show_book='OM.G04' in cards,
+                mcp_url=site_origin(request) + '/mcp',
+                official=official,
+                scenarios_catalog=scenarios_catalog,
+            )
             return await page('What is AI Operations Manager?', content, snapshot, section='introduction',
                               catalogue=url, version=selected.get('version', ''), search_form='')
         routes = await section_index(set(cards) & {'OM.G04', 'OM.G09'}, publication, snapshot)
@@ -591,9 +625,11 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                    'Pick one occasion. What happened, and what did it change for the person who needed the result? '
                    'You can also start with a change someone has proposed.</p>'
                    + situation_navigation(catalogue['data'], snapshot) + '</div>'
-                   + (BOOK if 'OM.G04' in cards else '') + '</div>' + filter_form(facets, snapshot, include_snapshot=False) +
+                   + (HERO_MEDIA if 'OM.G04' in cards else '') + '</div>' + filter_form(facets, snapshot, include_snapshot=False) +
                    '<a class="intro-card" href="/introduction"><strong>What is AI Operations Manager?</strong>'
                    '<span>Learn what the library is for and how to use it on this website or with your AI assistant.</span></a>'
+                   + scenario_showcase(scenarios_catalog, include_core=True, include_roles=True)
+                   + privacy_note(official=official) +
                    '<section class="home-section"><div class="section-heading"><h2>Start with your work</h2>' +
                    anchor(url, f'All {len(cards)} materials') + '</div><div class="entries">')
         for uid, label, description in entries:
@@ -877,9 +913,13 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                 and 'through' not in args):
             key = args['section'].partition(':')[2]
             if key in SCENARIOS:
-                scenario = key
-                content += ('<p class="actions"><a class="button" href="' + connect_url(key) + '">' +
-                            escape(SCENARIOS[key].action) + '</a></p>')
+                scenarios_catalog = await load_scenarios_catalog(snapshot)
+                admitted_ids = {item['id'] for item in scenarios_catalog['scenarios']} if scenarios_catalog else set()
+                aliases = scenarios_catalog.get('aliases', {}) if scenarios_catalog else {}
+                if aliases.get(key, key) in admitted_ids:
+                    scenario = key
+                    content += ('<p class="actions"><a class="button" href="' + connect_url(key) + '">' +
+                                escape(SCENARIOS[key].action) + '</a></p>')
         rendered, links = view.render(data['text'], page_heading=title)
         content += rendered
         if selected:
@@ -1059,7 +1099,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
 
     async def connect(request):
         selected = request.query_params.getlist('scenario')
-        if selected and (len(selected) != 1 or selected[0] not in SCENARIOS):
+        if selected and (len(selected) != 1 or selected[0] not in known_scenario_keys()):
             return await page('Choose a task', '<h1>Choose a task</h1><p>This link does not select a single '
                               'available task. <a href="/connect">Open the connection guide</a>.</p>', status=400)
         result = await invoke('get_corpus_status', {})
@@ -1141,12 +1181,14 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                                     ' (<code>' + escape(sub_id) + '</code>)')
         subprofile_note = (' Available Software Operations subprofiles in this edition: ' +
                            ', '.join(subprofile_links) + '.' if subprofile_links else '')
-        guide = await section_index(available & {'OM.G05'}, 'AOM.Library', snapshot)
-        choices = [key for key in SCENARIOS if 'OM.G05:' + key in guide.get('OM.G05', {})]
-        if selected and selected[0] not in choices:
+        scenarios_catalog = await load_scenarios_catalog(snapshot)
+        choices = [item['id'] for item in scenarios_catalog['scenarios']] if scenarios_catalog else []
+        aliases = scenarios_catalog.get('aliases', {}) if scenarios_catalog else {}
+        resolved_selected = aliases.get(selected[0], selected[0]) if selected else None
+        if selected and resolved_selected not in choices:
             return await page('Task unavailable', '<h1>This task is unavailable in the current edition</h1>'
                               '<p><a href="/connect">Open the connection guide</a>.</p>', snapshot, status=404)
-        scenario = selected[0] if selected else next(iter(choices), None)
+        scenario = resolved_selected if selected else next(iter(choices), None)
         return await page('Connect to AI Operations Manager',
             '<section class="connect"><nav class="breadcrumb" aria-label="Connection location"><a href="/">Library</a> / Connect MCP</nav>'
             '<div class="kicker">Model Context Protocol</div><h1>Connect your MCP client</h1>'
@@ -1161,7 +1203,8 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             '<nav class="aux-links" aria-label="Client instructions">' + guide_link +
             '<a href="#codex">Connect from Codex</a>' + ('<a href="#claude">Connect from claude.ai</a>' if public else '') +
             '<a href="#first-question">Try a working question</a></nav>' +
-            first_question(scenario, choices, example_link) +
+            first_question(scenario, choices, example_link, mcp_url=origin + '/mcp', official=official,
+                           scenarios_catalog=scenarios_catalog) +
             '<h2 id="codex">Connect from Codex</h2>'
             '<p>Paste this prompt into the Codex chat where you want to use the library.</p>'
             '<pre>' + escape(codex_prompt) + '</pre>' + claude_guide +
@@ -1210,11 +1253,30 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         privacy_text = (Path(__file__).resolve().parents[1] / 'docs/privacy.md').read_text(encoding='utf-8')
     else:
         privacy_text = (
-            '<h1>Request privacy</h1><p>Browser searches put the query in the URL. MCP clients send tool arguments '
-            'to this instance. Use general terms and keep private records and secrets in your own environment.</p>'
-            '<p>The application processes requests in memory, disables access logs and keeps aggregate rate counters. '
-            'Your client and hosting provider have their own data practices. Ask the operator of this instance '
-            'about hosting, log retention and confidential contact.</p>')
+            '<h1>Request privacy</h1>'
+            '<h2>No personal data processing</h2>'
+            '<p>This AI Operations Manager application instance does not request, collect, store, or process '
+            'personal data when you read this website or connect through <code>/mcp</code>. The application has '
+            'no user accounts, cookies, analytics trackers, server-side data-collection forms, or HTTP/MCP request '
+            'access logs (<code>access_log=False</code>). Website search terms in URLs and read-only MCP tool '
+            'arguments are matched in memory only against the public methods index without application logging or '
+            'persistence, and the service makes no model calls.</p>'
+            '<p><strong>Zero-Text MCP Prompts:</strong> MCP prompt endpoints (<code>prompts/list</code> and '
+            '<code>prompts/get</code>) do not request or accept user situation text. Calling <code>prompts/get</code> '
+            'accepts only the closed mode selector (<code>mode = "my_case" | "demo"</code>) and immediately rejects '
+            'any other argument keys or values without logging, storing, or echoing them. You add your case details '
+            'locally inside your own chat.</p>'
+            '<h2>What you send and external providers</h2>'
+            '<p>Browser searches put the query in the URL, and MCP clients send tool arguments to this instance. '
+            'Use general terms only and keep personal data, names, company identifiers, and confidential records '
+            'in your own environment and local chat.</p>'
+            '<p>When you open website HTML pages in a browser, the stylesheet loads the web fonts '
+            '<em>Source Serif 4</em>, <em>Atkinson Hyperlegible Next</em>, and <em>IBM Plex Mono</em> from '
+            'Google Fonts (<code>fonts.googleapis.com</code> and <code>fonts.gstatic.com</code>) without cookies '
+            'from AOM. MCP client requests to <code>/mcp</code> do not load fonts or contact Google Fonts.</p>'
+            '<p>Your MCP client, LLM provider, and the hosting or reverse-proxy operator of this instance have '
+            'their own data practices. Ask the operator of this instance about hosting, log retention, and contact '
+            'channels.</p>')
 
     async def privacy(request):
         return await page('Request privacy', privacy_text, snapshot=None)
@@ -1232,7 +1294,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                           search_form='', section='feedback')
 
     async def about(request):
-        return await page('About, provenance & feedback', about_library(feedback.contact_label if feedback.enabled else ''), snapshot=None, search_form='')
+        return await page('About, provenance & feedback', about_library(feedback.contact_label if feedback.enabled else '', official=official), snapshot=None, search_form='')
 
     async def editions(request):
         result = await invoke('get_corpus_status', {})
