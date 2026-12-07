@@ -981,7 +981,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(429, (await web.get('/status')).status_code)
             css = await web.get('/assets/library.css')
             self.assertEqual(200, css.status_code)
-            self.assertIn('#043f61', css.text)
+            self.assertIn('#0e2444', css.text)
             self.assertIn('etag', css.headers)
             head = await web.head('/assets/library.css')
             self.assertEqual(200, head.status_code)

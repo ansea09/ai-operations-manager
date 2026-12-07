@@ -1,8 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="11" fill="#043f61"/>
-  <g transform="rotate(-8 32 32)" stroke="#f7f4eb" stroke-width="3" stroke-linejoin="round">
-    <path d="M18 17h26v34H18z" fill="#043f61"/>
-    <path d="M23 13h26v34H23z" fill="#043f61"/>
-  </g>
-  <path transform="rotate(-8 32 32)" d="M37 13h7v14l-3.5-3L37 27z" fill="#e2ac62"/>
+  <style>
+    .bg { fill: #f7f4eb; }
+    .cover { fill: #164aa0; }
+    .spine { fill: #0e2444; }
+    .plug { fill: #0e2444; }
+    .cord { stroke: #0e2444; }
+    .cut { fill: #164aa0; }
+    .tab { fill: #c85d32; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0f1724; }
+      .cover { fill: #194ea6; }
+      .spine { fill: #78aef7; }
+      .plug { fill: #ebe8df; }
+      .cord { stroke: #ebe8df; }
+      .cut { fill: #194ea6; }
+      .tab { fill: #e58860; }
+    }
+  </style>
+  <rect class="bg" fill="#f7f4eb" width="64" height="64" rx="12"/>
+  <!-- Three terracotta index tabs on the right -->
+  <rect class="tab" fill="#c85d32" x="49" y="16" width="5" height="9" rx="1.8"/>
+  <rect class="tab" fill="#c85d32" x="49" y="27.5" width="5" height="9" rx="1.8"/>
+  <rect class="tab" fill="#c85d32" x="49" y="39" width="5" height="9" rx="1.8"/>
+  <!-- Book cover -->
+  <path class="cover" fill="#164aa0" d="M20 10h27a2 2 0 0 1 2 2v40a2 2 0 0 1-2 2H20a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/>
+  <!-- Left spine band -->
+  <path class="spine" fill="#0e2444" d="M20 10h4v44h-4a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/>
+  <!-- Cutout channel across spine for cord contrast -->
+  <rect class="cut" fill="#164aa0" x="16" y="28.5" width="9" height="7"/>
+  <!-- Plug cord -->
+  <path class="cord" stroke="#0e2444" d="M7 46h2.5a3.5 3.5 0 0 0 3.5-3.5V35a3 3 0 0 1 3-3h10" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Plug body + prongs -->
+  <path class="plug" fill="#0e2444" d="M31 26h4v12h-4a6 6 0 0 1 0-12z"/>
+  <rect class="plug" fill="#0e2444" x="34.5" y="28" width="6.5" height="2.6" rx="1.3"/>
+  <rect class="plug" fill="#0e2444" x="34.5" y="33.4" width="6.5" height="2.6" rx="1.3"/>
 </svg>
