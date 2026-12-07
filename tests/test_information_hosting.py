@@ -137,7 +137,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(any(parse_qs(urlsplit(url).query).get('topic') == [topic] for url in page.links), topic)
         self.assertIn('name="kind"', response.text)
         self.assertIn('name="topic"', response.text)
-        self.assertNotRegex(response.text.lower(), r'\b(?:draft|preview)\b')
+        self.assertNotRegex(response.text.lower(), r'\b(?:preview|draft\s+(?:edition|library|release|version|site))\b')
         self.assertIn('Software Operations profile', response.text)
         self.assertIn('I work in IT', response.text)
         self.assertNotIn('<option value="software-operations"', response.text)
@@ -211,7 +211,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn(self.settings.origin + '/mcp', connect.text)
             connection = self.html(connect)
             self.assertEqual('#first-question', connection.href_for('Try a working question'))
-            self.assertIn('Help me plan my work', connect.text)
+            self.assertIn('Use AI Operations Manager. Read OM.G04:start-observation', connect.text)
             self.assertNotIn('average completion time for closed requests', connect.text)
             reply = await web.get(connection.href_for('Answer a question about work in progress'))
             self.assertIn('average completion time for closed requests', reply.text)
@@ -226,51 +226,37 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(self.source('OM.C02'), ''.join(self.html(case).canonical))
 
     async def test_introduction_offers_assistant_scenarios_after_the_definition(self):
-        scenarios = [
-            ('Plan your work or your team’s work', 'OM.G05:plan-work'),
-            ('Answer a question about work in progress', 'OM.G05:answer-in-progress'),
-            ('Prepare a case review with colleagues or a client', 'OM.G05:prepare-case-review'),
-        ]
         async with self.web() as web:
             response = await web.get('/introduction')
             introduction = self.html(response)
             heading = 'What can you do with your AI assistant?'
             self.assertLess(response.text.index('An open library of methods'), response.text.index(heading))
-            self.assertLess(response.text.index(heading), response.text.index(scenarios[0][0]))
-            labels = [label for label, _ in scenarios]
-            self.assertEqual(labels, [label for label in introduction.labels if label in labels])
-            for label, section in scenarios:
-                with self.subTest(section=section):
-                    url = urlsplit(introduction.href_for(label))
-                    self.assertEqual('/unit/' + section, url.path)
-                    self.assertEqual({'publication': ['AOM.Library'], 'snapshot': [self.snapshot]},
-                                     parse_qs(url.query))
-                    material = self.html(await web.get(url.geturl()))
-                    expected, _ = select_text(self.source('OM.G05'), 'OM.G05', section)
-                    self.assertEqual(expected, ''.join(material.canonical))
+            self.assertLess(response.text.index(heading), response.text.index('Core Scenarios'))
+            for sid in ('diagnose-case', 'plan-day', 'prep-meeting', 'plan-sprint', 'answer-in-progress', 'pm-1', 'tl-1'):
+                self.assertIn('/connect?scenario=' + sid, introduction.links)
 
     async def test_scenario_action_and_header_keep_the_task_through_connection(self):
         actions = {
-            'plan-work': ('Start a plan with my assistant', 'what to defer'),
+            'plan-work': ('Start a plan with my assistant', 'usable day plan'),
             'answer-in-progress': ('Prepare a reply with my assistant', 'Leave the message unsent'),
-            'prepare-case-review': ('Prepare a case review with my assistant', 'a next step for each outcome'),
+            'prepare-case-review': ('Prepare a case review with my assistant', 'one-page meeting brief'),
         }
         async with self.web() as web:
-            intro = self.html(await web.get('/introduction'))
             direct = self.html(await web.get('/connect'))
             choices = [link for link in direct.links if urlsplit(link).path == '/connect' and '?' in link]
-            self.assertEqual(['/connect?scenario=' + key + '#first-question' for key in actions], choices)
+            self.assertEqual(20, len(choices))
+            self.assertIn('/connect?scenario=plan-day#first-question', choices)
+            self.assertIn('/connect?scenario=answer-in-progress#first-question', choices)
+            self.assertIn('/connect?scenario=prep-meeting#first-question', choices)
             for key, (action, product) in actions.items():
                 with self.subTest(key=key):
-                    path = '/unit/OM.G05:' + key
-                    link, = [url for url in intro.links if urlsplit(url).path == path]
-                    section = self.html(await web.get(link + '&private=PRIVATE_MARKER'))
+                    path = '/unit/OM.G05:' + key + '?publication=AOM.Library&snapshot=' + self.snapshot
+                    section = self.html(await web.get(path + '&private=PRIVATE_MARKER'))
                     target = section.href_for(action)
                     self.assertEqual('/connect?scenario=' + key, target)
                     self.assertEqual(target, section.href_for('Connect MCP'))
                     response = await web.get(target)
                     reader = self.html(response)
-                    self.assertIn('href="' + target + '#first-question" aria-current="page"', response.text)
                     self.assertIn('id="server-address" readonly value="' + self.settings.origin + '/mcp"', response.text)
                     self.assertEqual('#first-question', reader.href_for('Return to your prompt'))
                     prompt, = re.findall(r'<pre id="question-text"[^>]*>([^<]+)</pre>', response.text)

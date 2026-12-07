@@ -19,7 +19,7 @@
     },
     {
       "path": "LICENSING.md",
-      "sha256": "a0ad0c7cab1b5a4abcce045a557faba75e4b7a71a5e7c793e26cbcdb2b898b7b"
+      "sha256": "c44b71bd1305a315e7a3b8dfce1a0a5c0b96940079619366e27ee573e3eebada"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -35,7 +35,7 @@
       "id": "AOM.Library",
       "language": "en",
       "title": "AI Operations Manager",
-      "version": "0.30.0"
+      "version": "0.31.0"
     }
   ],
   "scope": "authored_public_library_v1",

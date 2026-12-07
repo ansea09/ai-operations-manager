@@ -16,13 +16,21 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import stat
+import struct
 import tempfile
 from urllib.parse import unquote, urlsplit
+import zlib
 
 MANIFEST = 'package-manifest.json'
 MAX_FILE_BYTES = 8 * 1024 * 1024
+MAX_BINARY_ASSET_BYTES = 256 * 1024
 MAX_MANIFEST_BYTES = 2 * 1024 * 1024
 MAX_FILES = 2048
+BINARY_ASSET_RE = re.compile(r'^aom/assets/[a-z0-9][a-z0-9._-]*\.(?:png|webp)\Z')
+PNG_SIGNATURE = b'\x89PNG\r\n\x1a\n'
+FORBIDDEN_PNG_CHUNKS = frozenset({b'tEXt', b'iTXt', b'zTXt', b'eXIf'})
+FORBIDDEN_WEBP_CHUNKS = frozenset({b'EXIF', b'XMP ', b'XMP\x00'})
+WEBP_IMAGE_CHUNKS = frozenset({b'VP8 ', b'VP8L', b'VP8X'})
 LICENSES = {'MIT', 'CC-BY-4.0', 'LicenseRef-License-Text', 'LicenseRef-Scoped-Notice'}
 REQUIRED = {'LICENSE', 'LICENSING.md', 'THIRD_PARTY_NOTICES.md', 'README.md',
             'LICENSES/MIT.txt', 'LICENSES/CC-BY-4.0.txt',
@@ -167,6 +175,66 @@ def check_tree(root, names):
                + ', missing=' + repr(missing[:5]))
 
 
+def is_binary_asset(name):
+    return BINARY_ASSET_RE.fullmatch(name) is not None
+
+
+def safe_binary_asset(raw, name):
+    if len(raw) > MAX_BINARY_ASSET_BYTES:
+        reject(f'Binary asset exceeds 256 KiB limit: {name}')
+    if PRIVATE_MARKERS.search(raw.decode('latin-1')):
+        reject('Prohibited private marker or credential pattern in ' + name)
+    if name.endswith('.png'):
+        if len(raw) < 24 or raw[:8] != PNG_SIGNATURE:
+            reject('Invalid PNG signature in ' + name)
+        pos = 8
+        chunks = []
+        while pos < len(raw):
+            if pos + 12 > len(raw):
+                reject('Truncated PNG chunk in ' + name)
+            length, ctype = struct.unpack('>I4s', raw[pos:pos + 8])
+            end = pos + 12 + length
+            if end > len(raw):
+                reject('PNG chunk exceeds file bounds in ' + name)
+            expected_crc = struct.unpack('>I', raw[end - 4:end])[0]
+            actual_crc = zlib.crc32(raw[pos + 4:end - 4]) & 0xffffffff
+            if actual_crc != expected_crc:
+                reject('Invalid PNG chunk CRC in ' + name)
+            if ctype in FORBIDDEN_PNG_CHUNKS:
+                reject(f'Forbidden PNG metadata chunk {ctype.decode("ascii", "replace")} in {name}')
+            chunks.append(ctype)
+            pos = end
+            if ctype == b'IEND':
+                break
+        if not chunks or chunks[0] != b'IHDR' or chunks[-1] != b'IEND' or pos != len(raw):
+            reject('Malformed PNG chunk structure in ' + name)
+    elif name.endswith('.webp'):
+        if len(raw) < 20 or raw[:4] != b'RIFF' or raw[8:12] != b'WEBP':
+            reject('Invalid WebP RIFF signature in ' + name)
+        riff_size = struct.unpack('<I', raw[4:8])[0]
+        if riff_size != len(raw) - 8:
+            reject('Invalid WebP RIFF length in ' + name)
+        pos = 12
+        has_image = False
+        while pos < len(raw):
+            if pos + 8 > len(raw):
+                reject('Truncated WebP chunk in ' + name)
+            ctype = raw[pos:pos + 4]
+            length = struct.unpack('<I', raw[pos + 4:pos + 8])[0]
+            end = pos + 8 + length + (length % 2)
+            if end > len(raw):
+                reject('WebP chunk exceeds file bounds in ' + name)
+            if ctype in FORBIDDEN_WEBP_CHUNKS or ctype.startswith((b'EXIF', b'XMP')):
+                reject(f'Forbidden WebP metadata chunk {ctype.decode("ascii", "replace")} in {name}')
+            if ctype in WEBP_IMAGE_CHUNKS:
+                has_image = True
+            pos = end
+        if not has_image or pos != len(raw):
+            reject('Malformed WebP chunk structure in ' + name)
+    else:
+        reject('Unsupported binary asset extension: ' + name)
+
+
 def safe_text(raw, name):
     try:
         body = raw.decode('utf-8')
@@ -216,7 +284,10 @@ def check(root, *, refresh=False):
     rows = []
     for row in manifest['files']:
         raw = regular_file(root, row['path']).read_bytes()
-        safe_text(raw, row['path'])
+        if is_binary_asset(row['path']):
+            safe_binary_asset(raw, row['path'])
+        else:
+            safe_text(raw, row['path'])
         actual = {**row, 'sha256': digest(raw), 'bytes': len(raw)}
         if not refresh and actual != row:
             reject('Source file differs from its manifest record: ' + row['path'])

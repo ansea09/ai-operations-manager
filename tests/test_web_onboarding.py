@@ -37,15 +37,17 @@ class WebOnboardingTests(unittest.TestCase):
         self.assertEqual('/connect', connect_url(None))
         self.assertEqual('/connect', connect_url('unknown-scenario'))
 
-    def test_layout_includes_theme_color_meta_without_s2_external_links(self):
+    def test_layout_includes_theme_color_meta_and_s2_fonts_and_icons(self):
         html = layout('Title', '<p>Body</p>', 'a' * 64, public=True, section='home')
+        self.assertIn('<link rel="preconnect" href="https://fonts.googleapis.com">', html)
+        self.assertIn('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>', html)
         self.assertIn('<meta name="theme-color" content="#f7f4eb" media="(prefers-color-scheme: light)">', html)
         self.assertIn('<meta name="theme-color" content="#0f1724" media="(prefers-color-scheme: dark)">', html)
         self.assertIn('<link rel="icon" type="image/svg+xml" href="/assets/mark.svg">', html)
+        self.assertIn('<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-light-32.png" media="(prefers-color-scheme: light)">', html)
+        self.assertIn('<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-dark-32.png" media="(prefers-color-scheme: dark)">', html)
+        self.assertIn('<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">', html)
         self.assertIn('<link rel="stylesheet" href="/assets/library.css">', html)
-        self.assertNotIn('rel="preconnect"', html)
-        self.assertNotIn('.png', html)
-        self.assertNotIn('.webp', html)
         self.assertNotIn('connect.js', html)
 
         connect_html = layout('Connect', '<p>Body</p>', 'a' * 64, public=True, section='connect')
@@ -161,7 +163,7 @@ class WebOnboardingTests(unittest.TestCase):
         self.assertIn('class="privacy-note"', about)
         self.assertIn('No personal data processing', about)
 
-    def test_visual_assets_match_s1_csp_and_theme_contracts(self):
+    def test_visual_assets_match_s2_csp_and_theme_contracts(self):
         svg = (ASSETS / 'mark.svg').read_text(encoding='utf-8')
         self.assertIn('prefers-color-scheme: dark', svg)
         self.assertIn('#f7f4eb', svg)
@@ -175,6 +177,11 @@ class WebOnboardingTests(unittest.TestCase):
         self.assertIn('<path class="cord" stroke="#0e2444"', svg)
         self.assertIn('<path class="plug" fill="#0e2444"', svg)
 
+        for variant in ('mark-light.svg', 'mark-dark.svg'):
+            variant_svg = (ASSETS / variant).read_text(encoding='utf-8')
+            self.assertIn('fill="', variant_svg)
+            self.assertIn('stroke="', variant_svg)
+
         css = (ASSETS / 'library.css').read_text(encoding='utf-8')
         self.assertIn('prefers-color-scheme: dark', css)
         self.assertIn('forced-colors: active', css)
@@ -184,18 +191,17 @@ class WebOnboardingTests(unittest.TestCase):
         self.assertIn('#0e2444', css)
         self.assertIn('#164aa0', css)
         self.assertIn('#c85d32', css)
-        self.assertIn('.book-art', css)
+        self.assertIn('.theme-media', css)
         self.assertIn('.privacy-note', css)
         self.assertIn('.contrast-grid', css)
         self.assertIn('.site-foot a', css)
         self.assertIn('min-height: 44px;', css)
-        self.assertIn('url("/assets/mark.svg")', css)
-        self.assertNotIn('mark-light.svg', css)
-        self.assertNotIn('mark-dark.svg', css)
+        self.assertIn('url("/assets/mark-light.svg")', css)
+        self.assertIn('url("/assets/mark-dark.svg")', css)
         self.assertNotIn('.agent-strip a:hover, .server-card a:hover {\n  color: var(--tab);', css)
-        # No active external CSS @import in S-1 while style-src is 'self'.
+        # Active external Google Fonts @import enabled in S-2 alongside CSP style-src.
         uncommented = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
-        self.assertNotIn('@import', uncommented)
+        self.assertIn('@import url("https://fonts.googleapis.com/css2?', uncommented)
 
         js = (ASSETS / 'connect.js').read_text(encoding='utf-8')
         self.assertIn('data-copy-target', js)
@@ -247,8 +253,7 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             intro = await web.get('/introduction')
             self.assertEqual(200, intro.status_code)
             self.assertIn('href="/unit/OM.C02?publication=AOM.Library&amp;snapshot=' + self.snapshot + '"', intro.text)
-            self.assertIn('<code>OM.P12</code>', intro.text)
-            self.assertNotIn('href="/unit/OM.P12', intro.text)
+            self.assertIn('href="/unit/OM.P12?publication=AOM.Library&amp;snapshot=' + self.snapshot + '"', intro.text)
             self.assertIn('This AI Operations Manager instance does not request', intro.text)
 
         official = create_app(self.store, public=PublicHosting('https://operationsmanagement.tools'))

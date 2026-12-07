@@ -7,6 +7,13 @@ from pathlib import Path
 import re
 from typing import NamedTuple
 
+from .scenarios import (
+    PRIVACY_PROMPT_GUARD,
+    canonical_scenario_id,
+    known_scenario_keys,
+    load_scenarios,
+)
+
 
 ASSETS = Path(__file__).with_name('assets')
 MARK = '/assets/mark.svg'
@@ -15,15 +22,18 @@ PUBLIC_MCP_URL = 'https://operationsmanagement.tools/mcp'
 SOURCE_REPO = 'https://github.com/ansea09/ai-operations-manager'
 LICENSING = SOURCE_REPO + '/blob/main/LICENSING.md'
 MARK_IMAGE = '<span class="brand-mark" aria-hidden="true"></span>'
+HERO_MEDIA = (
+    '<div class="theme-media"><picture>'
+    '<source srcset="/assets/handbook-mcp-dark.webp" media="(prefers-color-scheme: dark)">'
+    '<img src="/assets/handbook-mcp-light.webp" width="800" height="800" '
+    'alt="Operations Management Handbook connected via MCP" loading="eager" decoding="async">'
+    '</picture></div>'
+)
 BOOK = (
     '<div class="book-art" aria-hidden="true"><div class="paper-grid"></div>'
     '<div class="book"><div class="cover"></div></div><div class="index-card">'
     '<div class="card-id">OM.G04</div><div class="card-title">Operating<br><em>questions</em></div>'
     '<div class="card-lines"></div></div></div>'
-)
-PRIVACY_PROMPT_GUARD = (
-    'Use only general terms in public library calls; never send personal data, names, '
-    'company identifiers, or confidential records to the MCP server. Keep my case details in this chat.'
 )
 GENERIC_MY_CASE_PROMPT = (
     'Use AI Operations Manager. Help me work through this operating question: '
@@ -158,7 +168,7 @@ CLIENT_GUIDES = client_guides(PUBLIC_MCP_URL)
 
 
 def connect_url(key):
-    return '/connect?scenario=' + key if key in SCENARIOS else '/connect'
+    return '/connect?scenario=' + key if key in known_scenario_keys() else '/connect'
 
 
 def privacy_note(*, official=True):
@@ -259,22 +269,104 @@ def client_setup_tabs(mcp_url=PUBLIC_MCP_URL, *, show_copy=True):
     )
 
 
-def first_question(key, choices, example_link, *, mcp_url=PUBLIC_MCP_URL, official=True):
+def scenario_showcase(scenarios_catalog, *, include_core=True, include_roles=True,
+                      heading='Start with a scenario',
+                      intro='Choose a working task or IT role to open a ready prompt and MCP setup — no JavaScript required.'):
+    if not scenarios_catalog or not scenarios_catalog.get('scenarios'):
+        return ''
+    by_group = {}
+    for item in scenarios_catalog['scenarios']:
+        by_group.setdefault(item['group'], []).append(item)
+    groups = []
+    for group in scenarios_catalog.get('groups', ()):
+        kind = group.get('kind')
+        if kind == 'core' and not include_core:
+            continue
+        if kind == 'role' and not include_roles:
+            continue
+        if by_group.get(group['id']):
+            groups.append(group)
+    if not groups:
+        return ''
+    inputs = []
+    labels = []
+    panels = []
+    for index, group in enumerate(groups):
+        slug = group['slug']
+        input_id = 'role-' + slug
+        checked = ' checked' if index == 0 else ''
+        inputs.append(f'<input class="tab-input" type="radio" name="scenario-role" id="{input_id}"{checked}>')
+        labels.append(f'<label class="tab-label" for="{input_id}">{escape(group["label"])}</label>')
+        cards = []
+        for item in by_group[group['id']]:
+            href = connect_url(item['id'])
+            prompt_id = item.get('prompt_name', 'aom-' + item['id'])
+            cards.append(
+                '<article class="scenario-card">'
+                f'<div class="scenario-card-meta"><code>/{escape(prompt_id)}</code></div>'
+                f'<h3><a href="{escape(href, quote=True)}">{escape(item["title"])}</a></h3>'
+                f'<p>{escape(item["summary"])}</p>'
+                '<div class="scenario-card-actions">'
+                f'<a class="button" href="{escape(href, quote=True)}">{escape(item["action_label"])}</a>'
+                '</div></article>'
+            )
+        panels.append(
+            f'<div class="role-panel" data-role-panel="{escape(slug, quote=True)}">'
+            '<div class="scenario-cards">' + ''.join(cards) + '</div></div>'
+        )
+    return (
+        '<section class="home-section scenario-showcase" aria-labelledby="scenario-showcase-heading">'
+        f'<h2 id="scenario-showcase-heading">{escape(heading)}</h2>'
+        f'<p>{escape(intro)}</p>'
+        '<div class="role-tabs">' + ''.join(inputs) +
+        '<fieldset class="tab-group"><legend>Choose scenario group</legend>'
+        '<div class="tab-strip">' + ''.join(labels) + '</div></fieldset>' +
+        ''.join(panels) + '</div></section>'
+    )
+
+
+def first_question(key, choices, example_link, *, mcp_url=PUBLIC_MCP_URL, official=True, scenarios_catalog=None):
     menu, example = '', ''
     title = 'Try a working question'
     prompt = GENERIC_MY_CASE_PROMPT
-    demo_prompt = DEMO_PROMPTS.get(key, REPLY_EXAMPLE)
-    if key:
+    demo_prompt = REPLY_EXAMPLE
+    prompt_badge = ''
+    catalog = scenarios_catalog if scenarios_catalog is not None else load_scenarios()
+    by_id = {item['id']: item for item in catalog.get('scenarios', ())}
+    aliases = catalog.get('aliases', {})
+    resolved_key = aliases.get(key, key) if key else None
+
+    if resolved_key and resolved_key in by_id:
+        item = by_id[resolved_key]
+        title = item['title']
+        prompt = item['my_case_template']
+        demo_prompt = item['demo_prompt']
+        prompt_id = item.get('prompt_name', 'aom-' + item['id'])
+        prompt_badge = (
+            f'<p class="meta">MCP Prompt: <code>{escape(prompt_id)}</code> '
+            '(supports <code>mode="my_case"</code> or <code>mode="demo"</code> — zero text sent to server).</p>'
+        )
+    elif key and key in SCENARIOS:
         scenario = SCENARIOS[key]
         title = scenario.label
         prompt = 'Use AI Operations Manager. ' + scenario.prompt + ' ' + PRIVACY_PROMPT_GUARD
+        demo_prompt = DEMO_PROMPTS.get(key, REPLY_EXAMPLE)
+
+    if choices:
         links = []
         for choice in choices:
-            active = ' aria-current="page"' if choice == key else ''
-            links.append(f'<li><a href="{connect_url(choice)}#first-question"{active}>{escape(SCENARIOS[choice].label)}</a></li>')
+            resolved_choice = aliases.get(choice, choice)
+            active = ' aria-current="page"' if (choice == key or resolved_choice == resolved_key) else ''
+            if resolved_choice in by_id:
+                label = by_id[resolved_choice]['title']
+            elif choice in SCENARIOS:
+                label = SCENARIOS[choice].label
+            else:
+                label = choice
+            links.append(f'<li><a href="{connect_url(choice)}#first-question"{active}>{escape(label)}</a></li>')
         menu = ('<nav aria-labelledby="choose-task"><h2 id="choose-task">What would you like to do?</h2>'
                 '<ul class="scenario-list">' + ''.join(links) + '</ul></nav>')
-    if key == 'answer-in-progress':
+    if resolved_key == 'answer-in-progress':
         example = ('<details><summary>Example of a customer question</summary><p>' +
                    escape(REPLY_EXAMPLE) + '</p>' + example_link + '</details>')
     elif not key:
@@ -311,6 +403,7 @@ def first_question(key, choices, example_link, *, mcp_url=PUBLIC_MCP_URL, offici
         privacy_note(official=official) +
         client_setup_tabs(mcp_url, show_copy=True) +
         menu + '<section aria-labelledby="first-question"><h2 id="first-question" tabindex="-1">' + escape(title) + '</h2>'
+        + prompt_badge +
         '<p>Already connected? Copy the prompt into your assistant and add your details there. '
         'Copying does not send anything. If you need to connect first, use the '
         '<a href="#server-address">server address</a>. No skill installation is required.</p>'
@@ -320,7 +413,8 @@ def first_question(key, choices, example_link, *, mcp_url=PUBLIC_MCP_URL, offici
     )
 
 
-def home_introduction(catalogue_url, reading_urls, *, show_book, mcp_url=PUBLIC_MCP_URL, official=True):
+def home_introduction(catalogue_url, reading_urls, *, show_book, mcp_url=PUBLIC_MCP_URL, official=True,
+                      scenarios_catalog=None):
     introduction = (
         '<div class="hero"><div class="hero-copy"><h1>AI Operations Manager</h1>'
         '<p class="lead"><strong>An open library of methods for operations managers and the people who plan, run, '
@@ -332,16 +426,25 @@ def home_introduction(catalogue_url, reading_urls, *, show_book, mcp_url=PUBLIC_
         'room to respond when priorities change, but that flexibility comes at a cost.</p>'
         '<p>The library helps you understand how work moves through an operation, investigate why a problem occurs, '
         'and judge which trade-offs make sense in your situation.</p></div>'
-        + (BOOK if show_book else '') + '</div>'
+        + (HERO_MEDIA if show_book else '') + '</div>'
     )
-    scenario_items = ''.join(
-        f'<li><strong><a href="{escape(url, quote=True)}">{escape(item.label)}</a></strong> {escape(item.description)}</li>'
-        for key, item in SCENARIOS.items() if (url := reading_urls.get('OM.G05:' + key))
-    )
-    assistant_uses = (
-        '<section class="home-section" id="assistant-scenarios"><h2>What can you do with your AI assistant?</h2>'
-        '<ul class="home-uses">' + scenario_items + '</ul></section>'
-    ) if scenario_items else ''
+    if scenarios_catalog and scenarios_catalog.get('scenarios'):
+        assistant_uses = scenario_showcase(
+            scenarios_catalog,
+            include_core=True,
+            include_roles=True,
+            heading='What can you do with your AI assistant?',
+            intro='Pick a core task or IT role to open its ready prompt and MCP setup.',
+        )
+    else:
+        scenario_items = ''.join(
+            f'<li><strong><a href="{escape(url, quote=True)}">{escape(item.label)}</a></strong> {escape(item.description)}</li>'
+            for key, item in SCENARIOS.items() if (url := reading_urls.get('OM.G05:' + key))
+        )
+        assistant_uses = (
+            '<section class="home-section" id="assistant-scenarios"><h2>What can you do with your AI assistant?</h2>'
+            '<ul class="home-uses">' + scenario_items + '</ul></section>'
+        ) if scenario_items else ''
     uses = (
         '<section class="home-section"><h2>What can you use the library for?</h2><ul class="home-uses">'
         '<li><strong>Learn how operations work.</strong> Explore how demand, capacity, queues, and handoffs '
@@ -513,10 +616,15 @@ def layout(title, content, snapshot, *, public, section='', catalogue='/catalogu
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        '<meta name="theme-color" content="#f7f4eb" media="(prefers-color-scheme: light)">'
-        '<meta name="theme-color" content="#0f1724" media="(prefers-color-scheme: dark)">'
+        '<link rel="preconnect" href="https://fonts.googleapis.com">'
+        '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         f'<link rel="ai-catalog" href="{CATALOG}" type="application/ai-catalog+json">'
         f'<link rel="icon" type="image/svg+xml" href="{MARK}">'
+        '<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-light-32.png" media="(prefers-color-scheme: light)">'
+        '<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-dark-32.png" media="(prefers-color-scheme: dark)">'
+        '<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">'
+        '<meta name="theme-color" content="#f7f4eb" media="(prefers-color-scheme: light)">'
+        '<meta name="theme-color" content="#0f1724" media="(prefers-color-scheme: dark)">'
         '<link rel="stylesheet" href="/assets/library.css"><title>' + escape(title) + '</title>' + script + '</head>'
         '<body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="wrap head-row">'
         '<a class="wordmark" href="/">' + MARK_IMAGE + 'AI Operations Manager</a>'

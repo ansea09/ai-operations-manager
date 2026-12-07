@@ -27,7 +27,7 @@ from mcp.types import REQUEST_TIMEOUT
 GUIDE = 'OM.G05'
 HASH = re.compile(r'[a-f0-9]{64}')
 TOOLS = ('get_corpus_status', 'search', 'read_section')
-RPC_METHODS = ('initialize', 'notifications/initialized', 'tools/list', 'tools/call')
+RPC_METHODS = ('initialize', 'notifications/initialized', 'tools/list', 'prompts/list', 'tools/call')
 TLS_MESSAGES = {1: 'client_hello', 2: 'server_hello', 4: 'new_session_ticket',
                 8: 'encrypted_extensions', 11: 'certificate', 13: 'certificate_request',
                 15: 'certificate_verify', 20: 'finished', 24: 'key_update'}
@@ -306,13 +306,22 @@ def validated_fields(tool, data):
     raise ValueError('Invalid result')
 
 
-async def setup_operation(client, context, name, trace):
+async def setup_operation(client, context, name, trace, *, caps=None):
     began, mark = time.monotonic(), trace.mark()
     fields = {}
     ok = False
     try:
         if name == 'initialize':
-            await client.initialize()
+            init_result = await client.initialize()
+            if caps is not None:
+                capabilities = getattr(init_result, 'capabilities', None)
+                caps['prompts'] = getattr(capabilities, 'prompts', None) is not None
+        elif name == 'prompts/list':
+            result = await client.list_prompts()
+            names = [prompt.name for prompt in result.prompts]
+            if not names or not all(isinstance(prompt_name, str) and prompt_name.startswith('aom-') for prompt_name in names):
+                raise ValueError('Required aom-* prompts are absent.')
+            fields['prompts'] = len(names)
         else:
             result = await client.list_tools()
             if not set(TOOLS) <= {tool.name for tool in result.tools}:
@@ -388,7 +397,8 @@ async def sample(url, number, timeout, *, connect_timeout=None, context_extra=No
                 event_hooks={'request': [trace.request], 'response': [trace.response]}) as http:
             async with streamable_http_client(url, http_client=http, terminate_on_close=False) as (read, write):
                 async with ClientSession(read, write, read_timeout_seconds=timeout) as client:
-                    if not await setup_operation(client, context, 'initialize', trace):
+                    caps = {}
+                    if not await setup_operation(client, context, 'initialize', trace, caps=caps):
                         for name in ('tools/list', *TOOLS):
                             emit(context, name, 'skipped', reason='initialization_failed')
                         return False
@@ -399,6 +409,10 @@ async def sample(url, number, timeout, *, connect_timeout=None, context_extra=No
                     if not await setup_operation(client, context, 'tools/list', trace):
                         for name in TOOLS:
                             emit(context, name, 'skipped', reason='discovery_failed')
+                        return False
+                    if caps.get('prompts') and not await setup_operation(client, context, 'prompts/list', trace):
+                        for name in TOOLS:
+                            emit(context, name, 'skipped', reason='prompts_discovery_failed')
                         return False
                     for attempt in (1, 2):
                         context['attempt'] = attempt

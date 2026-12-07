@@ -7,6 +7,8 @@
 
 <p>AI Operations Manager at <strong>operationsmanagement.tools</strong> and its author do not request, collect, store, or process personal data when you read this website or connect through <code>/mcp</code>. The service has no user accounts, cookies, analytics trackers, server-side data-collection forms, or HTTP/MCP request access logs (<code>access_log=False</code>). Website search terms in URLs and read-only MCP tool arguments are matched in memory only against the public methods index without application logging or persistence, and the service makes no model calls.</p>
 
+<p><strong>Zero-Text MCP Prompts:</strong> MCP prompt endpoints (<code>prompts/list</code> and <code>prompts/get</code>) accept only a closed mode selector (<code>mode = "my_case" | "demo"</code>) and reject any other parameter keys or free-text values. Your situation text is never transmitted to the server when loading a prompt template; you add your case details locally inside your own chat.</p>
+
 <p>Use general terms only in website URLs and MCP tool calls. Keep personal data, employee or customer names, company identifiers, incident details, credentials, and confidential records in your own environment and local chat.</p>
 
 <h2>What you send</h2>

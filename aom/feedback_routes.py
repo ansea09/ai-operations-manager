@@ -72,7 +72,13 @@ class FeedbackRoutes:
             return ('<article class="info-page"><h1>Contact the operator</h1>'
                     '<p>Ask the person who provided this installation how to get in touch.</p></article>')
         recipient = escape(self.recipient)
-        content = '<article class="info-page"><h1>' + self.contact_label + '</h1>'
+        content = (
+            '<article class="info-page"><h1>' + self.contact_label + '</h1>'
+            '<aside class="privacy-note" aria-label="No personal data processing">'
+            '<p class="privacy-note-title">Keep personal and confidential data out of feedback</p>'
+            '<p>This page has no server-side web forms. Do not send personal data, names, company identifiers, '
+            'or confidential records through public GitHub Issues or local email.</p></aside>'
+        )
         mention = ''
         github_hint = ''
         if material is not None:
@@ -87,7 +93,8 @@ class FeedbackRoutes:
             content += ('<section id="private"><h2>Ask a question by email for free</h2><p>Describe the decision you face, '
                         'anything you have already tried and one question you would like ' + recipient + ' to answer.' + reply_time + '</p>'
                         '<p>' + recipient + ' will see your message and your sending address. '
-                        'Your email providers handle the correspondence. Leave out names, company records and other identifying details.</p>'
+                        'Your email providers handle the correspondence. Do not send personal data, names, '
+                        'company identifiers, or confidential records in your email.</p>'
                         '<details><summary>Draft the email with your AI assistant</summary>'
                         '<p>In the chat where you worked on the case, ask:</p><blockquote>'
                         'Help me write to ' + recipient + ' about the decision we discussed. ' + mention + 'Suggest a subject and a short '
@@ -103,7 +110,8 @@ class FeedbackRoutes:
         if self.repo:
             base = 'https://github.com/' + self.repo + '/issues/new?template='
             content += ('<section id="public"><h2>Public questions and feedback on GitHub</h2>'
-                        '<p>Your profile, question and replies are public. Share only an example everyone may read. '
+                        '<p>Your profile, question and replies are public. Share only an example everyone may read, '
+                        'and never include personal data, names, company identifiers, or confidential records. '
                         'Return to the same issue for any replies.' + github_hint + '</p><p>' +
                         anchor(base + 'question.yml', 'Ask a public question') + ' · ' +
                         anchor(base + 'outcome.yml', 'Report a problem or share an outcome') + '</p></section>')

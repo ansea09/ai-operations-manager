@@ -26,14 +26,28 @@ from .snapshot import verify_snapshot, _json, PUBLIC_SCOPES
 FORMAT = 'aom-local-release-v1'
 RESTORE_FORMAT = 'aom-local-restoration-v1'
 MODULES = frozenset({'__init__', '__main__', 'common', 'constraints', 'profiles',
-                     'snapshot', 'build', 'library', 'navigation', 'search', 'situations', 'guidance', 'editorial',
+                     'snapshot', 'build', 'library', 'navigation', 'search', 'situations', 'scenarios', 'guidance', 'editorial',
                      'store', 'admission', 'policy_document', 'release_policy', 'release', 'server', 'mcp_adapter', 'web_routes',
                      'hosting', 'discovery', 'reading', 'diagnostic', 'web', 'feedback_routes', 'archives'})
 # Include newer optional helpers without rejecting valid older archives.
-REQUIRED_MODULES = MODULES - {'policy_document', 'release_policy', 'server', 'mcp_adapter', 'web_routes', 'search', 'situations', 'guidance', 'editorial', 'navigation', 'hosting', 'discovery', 'reading', 'diagnostic', 'web', 'feedback_routes', 'archives'}
+REQUIRED_MODULES = MODULES - {'policy_document', 'release_policy', 'server', 'mcp_adapter', 'web_routes', 'search', 'situations', 'scenarios', 'guidance', 'editorial', 'navigation', 'hosting', 'discovery', 'reading', 'diagnostic', 'web', 'feedback_routes', 'archives'}
 MODULE_RESOURCES = {'discovery': ('corpus/en/contracts/search-entry-terms.json',),
                     'situations': ('corpus/en/contracts/pattern-situations.json',),
-                    'web': ('aom/assets/library.css', 'aom/assets/mark.svg', 'aom/assets/connect.js')}
+                    'scenarios': ('corpus/en/contracts/onboarding-scenarios.json',),
+                    'web': (
+                        'aom/assets/library.css',
+                        'aom/assets/connect.js',
+                        'aom/assets/mark.svg',
+                        'aom/assets/mark-light.svg',
+                        'aom/assets/mark-dark.svg',
+                        'aom/assets/favicon-light-32.png',
+                        'aom/assets/favicon-dark-32.png',
+                        'aom/assets/apple-touch-icon.png',
+                        'aom/assets/icon-512-light.png',
+                        'aom/assets/icon-512-dark.png',
+                        'aom/assets/handbook-mcp-light.webp',
+                        'aom/assets/handbook-mcp-dark.webp',
+                    )}
 SCHEMA_PATH = 'app/schemas/application-contract.schema.json'
 LOCK_PATH = 'app/requirements-serving.lock'
 DEFAULT_CONFIGURATION = {'host': '127.0.0.1', 'port': 8080,

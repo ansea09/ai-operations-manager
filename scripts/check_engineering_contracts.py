@@ -408,6 +408,110 @@ def load(root):
             json.loads((root/'corpus/contracts/relation-types.json').read_text()))
 
 
+def check_onboarding_scenarios(root):
+    """Validate corpus/en/contracts/onboarding-scenarios.json against selections/public.json."""
+    errors = []
+    scenarios_path = root / 'corpus/en/contracts/onboarding-scenarios.json'
+    if not scenarios_path.is_file():
+        return ['onboarding-scenarios.json: missing contract file'], 0
+    doc = json.loads(scenarios_path.read_text(encoding='utf-8'))
+    if not isinstance(doc, dict) or doc.get('format_version') != 'aom-onboarding-scenarios-v1':
+        return ['onboarding-scenarios.json: unsupported format_version'], 0
+    scenarios = doc.get('scenarios', [])
+    groups = doc.get('groups', [])
+    aliases = doc.get('aliases', {})
+    if not isinstance(scenarios, list) or not scenarios:
+        return ['onboarding-scenarios.json: scenarios must be a non-empty list'], 0
+    if not isinstance(groups, list) or not groups:
+        errors.append('onboarding-scenarios.json: groups must be a non-empty list')
+    if not isinstance(aliases, dict):
+        errors.append('onboarding-scenarios.json: aliases must be an object')
+        aliases = {}
+    group_ids = {g.get('id') for g in groups if isinstance(g, dict) and isinstance(g.get('id'), str)}
+
+    selection_path = root / 'selections/public.json'
+    selection = json.loads(selection_path.read_text(encoding='utf-8'))
+    units = {
+        (entry.get('id') or entry['metadata']['id']): entry
+        for entry in selection.get('units', [])
+        if entry.get('metadata', {}).get('publication') == 'AOM.Library'
+    }
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+    from aom.navigation import parse_sections
+    from aom.scenarios import FIRST_TURN_MODES, PRIVACY_PROMPT_GUARD, SCENARIO_ID_RE
+
+    parsed_sections = {}
+    unit_bytes = {}
+
+    def get_unit_data(uid):
+        if uid not in unit_bytes:
+            raw = (root / units[uid]['path']).read_bytes()
+            unit_bytes[uid] = len(raw)
+            text = raw.decode('utf-8')
+            parsed_sections[uid] = {sec['id'] for sec in parse_sections(text, uid)}
+        return unit_bytes[uid], parsed_sections[uid]
+
+    seen_ids = set()
+    for item in scenarios:
+        if not isinstance(item, dict):
+            errors.append('onboarding-scenarios.json: scenario entry must be an object')
+            continue
+        sid = item.get('id')
+        if not isinstance(sid, str) or SCENARIO_ID_RE.fullmatch(sid) is None:
+            errors.append(f'onboarding-scenarios.json: invalid scenario id {sid!r}')
+            continue
+        if sid in seen_ids:
+            errors.append(f'onboarding-scenarios.json: duplicate scenario id {sid}')
+            continue
+        seen_ids.add(sid)
+        if item.get('group') not in group_ids:
+            errors.append(f'{sid}: unknown group {item.get("group")!r}')
+        if item.get('first_turn_mode') not in FIRST_TURN_MODES:
+            errors.append(f'{sid}: unsupported first_turn_mode {item.get("first_turn_mode")!r}')
+        max_bytes = item.get('recommended_max_bytes')
+        if type(max_bytes) is not int or not 4096 <= max_bytes <= 131072:
+            errors.append(f'{sid}: recommended_max_bytes out of bounds')
+        entry_section = item.get('entry_section', '')
+        if not isinstance(entry_section, str) or not entry_section:
+            errors.append(f'{sid}: missing entry_section')
+        else:
+            parent_uid, sep, _ = entry_section.partition(':')
+            if parent_uid not in units:
+                errors.append(f'{sid}: entry_section parent {parent_uid!r} is not in selections/public.json')
+            else:
+                _, sec_ids = get_unit_data(parent_uid)
+                if sep and entry_section not in sec_ids:
+                    errors.append(f'{sid}: entry_section {entry_section!r} does not exist in {parent_uid}')
+        rec_units = item.get('recommended_units', [])
+        if not isinstance(rec_units, list) or not rec_units:
+            errors.append(f'{sid}: recommended_units must be a non-empty list')
+        else:
+            total_rec_bytes = 0
+            for uid in rec_units:
+                if uid not in units:
+                    errors.append(f'{sid}: recommended unit {uid!r} is not in selections/public.json')
+                else:
+                    size, _ = get_unit_data(uid)
+                    total_rec_bytes += size
+            if type(max_bytes) is int and total_rec_bytes >= max_bytes:
+                errors.append(f'{sid}: recommended_units ({total_rec_bytes} B) exceed recommended_max_bytes ({max_bytes} B)')
+        template = item.get('my_case_template', '')
+        if not isinstance(template, str) or PRIVACY_PROMPT_GUARD not in template:
+            errors.append(f'{sid}: my_case_template is missing exact Privacy Note guard')
+        demo = item.get('demo_prompt', '')
+        if not isinstance(demo, str) or not demo.strip():
+            errors.append(f'{sid}: demo_prompt must be non-empty')
+    for alias, target in aliases.items():
+        if not isinstance(alias, str) or SCENARIO_ID_RE.fullmatch(alias) is None:
+            errors.append(f'onboarding-scenarios.json: invalid alias {alias!r}')
+        elif alias in seen_ids:
+            errors.append(f'onboarding-scenarios.json: alias {alias!r} collides with a canonical scenario id')
+        elif target not in seen_ids:
+            errors.append(f'onboarding-scenarios.json: alias {alias!r} points to unknown scenario {target!r}')
+    return errors, len(scenarios)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
@@ -415,11 +519,14 @@ def main():
     try:
         schema, bundle, relations = load(args.root)
         errors = check_bundle(schema, bundle, relations)
+        scenario_errors, scenario_count = check_onboarding_scenarios(args.root)
+        errors.extend(scenario_errors)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         print(f'Contract package could not be checked: {exc}', file=sys.stderr)
         return 1
     print(json.dumps({'scope':'synthetic application schemas and invariants only',
                       'operations':len(TOOLS),'exchanges':len(bundle['cases']),
+                      'scenarios':scenario_count,
                       'errors':errors,'server_conformance':'not_run'}, indent=2))
     return bool(errors)
 
