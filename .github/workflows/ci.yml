@@ -2,7 +2,7 @@ name: Source checks
 
 on:
   push:
-    branches: [main, 'codex/**']
+    branches: [main, 'agent/**', 'codex/**']
   pull_request:
 
 permissions:
@@ -64,7 +64,9 @@ jobs:
           from pathlib import Path
           directory = Path(os.environ['RUNNER_TEMP'])
           manifest = json.loads((directory / 'aom-build.json').read_text())
-          assert len(manifest['units']) == 57
+          expected_units = len(json.loads(Path('selections/public.json').read_text())['units'])
+          assert len(manifest['units']) > 0
+          assert len(manifest['units']) == expected_units
           assert manifest['content_identity']['scope'] == 'authored_public_library_v1'
           subprocess.run([sys.executable, '-B', '-m', 'aom', 'activate', '--store', str(directory / 'aom-store'),
                           '--snapshot', manifest['snapshot'], '--expected-current', 'none'], check=True)

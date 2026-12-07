@@ -21,10 +21,10 @@
       "license": "MIT"
     },
     {
-      "bytes": 4794,
+      "bytes": 4958,
       "license": "MIT",
       "path": ".github/workflows/ci.yml",
-      "sha256": "672f60e2ad2004208fbf34b35cbfabf42e8c2a0382156d17e1d52f6ec54e7223"
+      "sha256": "4938af1481a5a139e7cddbc29b2e338c7f64b678c6fcd4343897df580b8d0a74"
     },
     {
       "path": ".github/workflows/mcp-access-probe.yml",
@@ -43,6 +43,12 @@
       "bytes": 8,
       "sha256": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180",
       "license": "MIT"
+    },
+    {
+      "bytes": 1943,
+      "license": "CC-BY-4.0",
+      "path": "AGENTS.md",
+      "sha256": "4ed7adfdc1224051fc7fbbe1df30926088ea5ad5e29492c98d721def55854aca"
     },
     {
       "bytes": 4591,
@@ -1245,5 +1251,5 @@
       "sha256": "ce2a80c26fec2ec15d626668d6c5a8d92bdef3271c17c9751292f42eacdebac0"
     }
   ],
-  "content_id": "323772952264e68dc0455f6e745fa8ddc36cb90504ed8c489482b9d130aa37f5"
+  "content_id": "8ad48ca0cf6915f2e8064ce5a37f743c739839d8bafc896b6bfcb8cdccbbb463"
 }
