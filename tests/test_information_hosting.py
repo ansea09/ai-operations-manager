@@ -259,14 +259,14 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             intro = self.html(await web.get('/introduction'))
             direct = self.html(await web.get('/connect'))
             choices = [link for link in direct.links if urlsplit(link).path == '/connect' and '?' in link]
-            self.assertEqual(['/connect?scenario=' + key + '#first-question' for key in actions], choices)
+            self.assertEqual(['/connect?scenario=' + key for key in actions], choices)
             for key, (action, product) in actions.items():
                 with self.subTest(key=key):
                     path = '/unit/OM.G05:' + key
                     link, = [url for url in intro.links if urlsplit(url).path == path]
                     section = self.html(await web.get(link + '&private=PRIVATE_MARKER'))
                     target = section.href_for(action)
-                    self.assertEqual('/connect?scenario=' + key + '#first-question', target)
+                    self.assertEqual('/connect?scenario=' + key, target)
                     self.assertEqual(target, section.href_for('Connect MCP'))
                     response = await web.get(target)
                     reader = self.html(response)
@@ -392,7 +392,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('href="/assets/library.css"', home.text)
             self.assertEqual('no-referrer', home.headers['referrer-policy'])
             css = await web.get('/assets/library.css')
-            self.assertIn('#043f61', css.text)
+            self.assertIn('#0e2444', css.text)
             self.assertIn('no-cache', css.headers['cache-control'])
             cached = await web.get('/assets/library.css', headers={'If-None-Match': css.headers['etag']})
             self.assertEqual(304, cached.status_code)

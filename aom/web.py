@@ -9,6 +9,7 @@ from typing import NamedTuple
 ASSETS = Path(__file__).with_name('assets')
 MARK = '/assets/mark.svg'
 CATALOG = '/.well-known/ai-catalog.json'
+PUBLIC_MCP_URL = 'https://operationsmanagement.tools/mcp'
 SOURCE_REPO = 'https://github.com/ansea09/ai-operations-manager'
 LICENSING = SOURCE_REPO + '/blob/main/LICENSING.md'
 MARK_IMAGE = '<span class="brand-mark" aria-hidden="true"></span>'
@@ -17,6 +18,10 @@ BOOK = (
     '<div class="book"><div class="cover"></div></div><div class="index-card">'
     '<div class="card-id">OM.G04</div><div class="card-title">Operating<br><em>questions</em></div>'
     '<div class="card-lines"></div></div></div>'
+)
+PRIVACY_PROMPT_GUARD = (
+    'Use only general terms in public library calls; never send personal data, names, '
+    'company identifiers, or confidential records to the MCP server. Keep my case details in this chat.'
 )
 
 
@@ -64,19 +69,170 @@ REPLY_EXAMPLE = ('Use AI Operations Manager. Our report shows the average comple
                  'A customer wants to know when their open request will be ready. '
                  'What can I tell them now, and what should I check first?')
 
+DEMO_PROMPTS = {
+    'plan-work': (
+        'Use AI Operations Manager. Demo case (synthetic data): Plan one workday with two fixed review slots '
+        '(10:00-11:00 and 15:00-16:00) and five tasks: (1) finalize a client release note due today, '
+        '(2) triage 14 support escalations, (3) review a partner architecture proposal, (4) clean up next sprint '
+        'backlog, and (5) prepare a quarterly summary due next week. Show what fits today, what to defer, '
+        'the first action, and what could change the plan. Leave my calendar and trackers unchanged.'
+    ),
+    'answer-in-progress': REPLY_EXAMPLE,
+    'prepare-case-review': (
+        'Use AI Operations Manager. Demo case (synthetic data): Prepare a 1-page review brief for a cross-team '
+        'meeting. Work items sit for 4-6 days between engineering completion and QA sign-off. One lead blames '
+        'unclear tickets; another blames shared staging contention. Set out the known facts, competing '
+        'explanations, one check that distinguishes them, and the next step for each outcome.'
+    ),
+}
+
+CLIENT_GUIDES = (
+    (
+        'claude-web',
+        'claude.ai',
+        'Open Plugins -> Add -> Add custom connector. Name it AI Operations Manager, paste the server URL below, '
+        'choose No sign-in, and select Add.',
+        PUBLIC_MCP_URL,
+        'Copy URL',
+        'claude.ai server URL',
+    ),
+    (
+        'claude-desktop',
+        'Claude Desktop',
+        'Add the remote connector in Settings -> Connectors, or place this entry in claude_desktop_config.json:',
+        '{\n  "mcpServers": {\n    "ai-operations-manager": {\n      "command": "npx",\n      "args": ["-y", "mcp-remote", "' + PUBLIC_MCP_URL + '"]\n    }\n  }\n}',
+        'Copy config',
+        'Claude Desktop config',
+    ),
+    (
+        'chatgpt',
+        'ChatGPT',
+        'Enable Developer Mode in Settings -> Apps & Connectors, add a new MCP server with no authentication, '
+        'and paste this endpoint:',
+        PUBLIC_MCP_URL,
+        'Copy URL',
+        'ChatGPT server URL',
+    ),
+    (
+        'cursor',
+        'Cursor',
+        'Add the Streamable HTTP server to .cursor/mcp.json (project or user settings):',
+        '{\n  "mcpServers": {\n    "ai-operations-manager": {\n      "url": "' + PUBLIC_MCP_URL + '"\n    }\n  }\n}',
+        'Copy config',
+        'Cursor config',
+    ),
+    (
+        'claude-code',
+        'Claude Code CLI',
+        'Register the remote HTTP server from your terminal (no login required):',
+        'claude mcp add --transport http ai-operations-manager ' + PUBLIC_MCP_URL,
+        'Copy command',
+        'Claude Code command',
+    ),
+    (
+        'codex',
+        'Codex CLI',
+        'Add the public Streamable HTTP server from your terminal:',
+        'codex mcp add ai-operations-manager --url ' + PUBLIC_MCP_URL,
+        'Copy command',
+        'Codex CLI command',
+    ),
+)
+
 
 def connect_url(key):
-    return '/connect?scenario=' + key + '#first-question' if key in SCENARIOS else '/connect'
+    return '/connect?scenario=' + key if key in SCENARIOS else '/connect'
+
+
+def privacy_note():
+    return (
+        '<aside class="privacy-note" aria-label="No personal data processing">'
+        '<p class="privacy-note-title">No personal data processing</p>'
+        '<p><strong>operationsmanagement.tools</strong> and its author do not request, collect, store, or process '
+        'personal data. There are no accounts, cookies, analytics trackers, data-collection forms, or request access '
+        'logs (<code>access_log=False</code>). The read-only tools only read public methods in memory; keep personal '
+        'data, employee or customer names, company identifiers, and confidential records in your local chat. '
+        '<a href="/privacy">Read the privacy policy</a>.</p></aside>'
+    )
+
+
+def ai_contrast_block(reading_urls=None):
+    refs = []
+    if reading_urls:
+        if url := reading_urls.get('OM.C02'):
+            refs.append(f'<a href="{escape(url, quote=True)}">Worked example (OM.C02)</a>')
+        if url := reading_urls.get('OM.P12'):
+            refs.append(f'<a href="{escape(url, quote=True)}">Handoff check (OM.P12)</a>')
+    ref_line = (
+        '<p class="contrast-links">Grounded in inspectable methods: ' + ' · '.join(refs) + '.</p>'
+        if refs else
+        '<p class="contrast-links">Grounded in inspectable methods: <code>OM.C02</code> (open-request reply) '
+        'and <code>OM.P12</code> (handoff confirmation).</p>'
+    )
+    return (
+        '<section class="contrast-block" aria-labelledby="contrast-heading">'
+        '<h2 id="contrast-heading">Ordinary AI vs AI + AOM</h2>'
+        '<p>See the difference in eight seconds before connecting a client.</p>'
+        '<div class="contrast-grid">'
+        '<div class="contrast-card">'
+        '<h3>Ordinary AI alone</h3>'
+        '<ul>'
+        '<li>Quotes closed-ticket averages as an ETA for an open customer request without checking queue position.</li>'
+        '<li>Treats completed subtasks or green status updates as delivered work, missing stalled handoffs.</li>'
+        '<li>Suggests generic process fixes (more standups or extra approvals) without checking what causes the wait.</li>'
+        '</ul></div>'
+        '<div class="contrast-card contrast-card--after">'
+        '<h3>AI + AOM</h3>'
+        '<ul>'
+        '<li>Separates what you can honestly tell the customer now from what to check before promising a date (<code>OM.C02</code>).</li>'
+        '<li>Distinguishes work completed internally from confirmed handoff receipt by the next team (<code>OM.P12</code>).</li>'
+        '<li>Drafts a usable message or review brief while keeping your case facts inside your own chat.</li>'
+        '</ul></div></div>' + ref_line + '</section>'
+    )
+
+
+def client_setup_tabs(*, show_copy=True):
+    inputs = []
+    labels = []
+    panels = []
+    for index, (slug, name, instructions, snippet, button_text, copy_label) in enumerate(CLIENT_GUIDES):
+        checked = ' checked' if index == 0 else ''
+        input_id = 'client-' + slug
+        snippet_id = 'snippet-' + slug
+        status_id = 'status-' + slug
+        inputs.append(f'<input class="tab-input" type="radio" name="mcp-client" id="{input_id}"{checked}>')
+        labels.append(f'<label class="tab-label" for="{input_id}">{escape(name)}</label>')
+        copy_controls = (
+            f'<div class="copy-actions">'
+            f'<button class="button secondary" type="button" data-copy-target="{snippet_id}" '
+            f'data-copy-status="{status_id}" data-copy-label="{escape(copy_label, quote=True)}" hidden>'
+            f'{escape(button_text)}</button>'
+            f'<span id="{status_id}" class="copy-status" role="status"></span></div>'
+        ) if show_copy else ''
+        panels.append(
+            f'<div class="tab-panel" data-client-panel="{slug}">'
+            f'<p>{escape(instructions)}</p>'
+            f'<pre id="{snippet_id}" tabindex="-1">{escape(snippet)}</pre>'
+            + copy_controls + '</div>'
+        )
+    return (
+        '<section class="client-setup" aria-labelledby="client-setup-heading">'
+        '<h2 id="client-setup-heading">Quick setup by MCP client</h2>'
+        '<p>Pick your client to view its Streamable HTTP setup. No account or API key is required.</p>'
+        '<div class="client-tabs">' + ''.join(inputs) +
+        '<div class="tab-strip" role="tablist" aria-label="MCP client setup">' + ''.join(labels) + '</div>' +
+        ''.join(panels) + '</div></section>'
+    )
 
 
 def first_question(key, choices, example_link):
     menu, example = '', ''
     title, prompt = 'Try a working question', REPLY_EXAMPLE
+    demo_prompt = DEMO_PROMPTS.get(key, REPLY_EXAMPLE)
     if key:
         scenario = SCENARIOS[key]
         title = scenario.label
-        prompt = ('Use AI Operations Manager. ' + scenario.prompt +
-                  ' Use only general terms in public library calls. Keep my task details in this chat.')
+        prompt = 'Use AI Operations Manager. ' + scenario.prompt + ' ' + PRIVACY_PROMPT_GUARD
         links = []
         for choice in choices:
             active = ' aria-current="page"' if choice == key else ''
@@ -88,16 +244,43 @@ def first_question(key, choices, example_link):
                    escape(REPLY_EXAMPLE) + '</p>' + example_link + '</details>')
     elif not key:
         example = example_link
+    prompt_tabs = (
+        '<div class="prompt-tabs">'
+        '<input class="tab-input" type="radio" name="prompt-mode" id="prompt-mode-my-case" checked>'
+        '<input class="tab-input" type="radio" name="prompt-mode" id="prompt-mode-demo">'
+        '<div class="tab-strip" role="tablist" aria-label="Prompt mode">'
+        '<label class="tab-label" for="prompt-mode-my-case">My case template</label>'
+        '<label class="tab-label" for="prompt-mode-demo">60-second demo</label>'
+        '</div>'
+        '<div class="prompt-panel" data-prompt-panel="my-case">'
+        '<p>Paste this template into your assistant and add your own details locally in that chat.</p>'
+        '<pre id="question-text" tabindex="-1">' + escape(prompt) + '</pre>'
+        '<div class="copy-actions">'
+        '<button class="button" id="copy-question" type="button" data-copy-target="question-text" '
+        'data-copy-status="question-copy-status" data-copy-label="Prompt" hidden>Copy prompt</button>'
+        '<div id="question-copy-status" class="copy-status" role="status"></div></div>'
+        '<noscript><p>Select the prompt above and copy it.</p></noscript>'
+        '</div>'
+        '<div class="prompt-panel" data-prompt-panel="demo">'
+        '<p>Want to test AOM in 60 seconds without preparing your own case? Run this synthetic demo in your assistant.</p>'
+        '<pre id="demo-question-text" tabindex="-1">' + escape(demo_prompt) + '</pre>'
+        '<div class="copy-actions">'
+        '<button class="button" id="copy-demo-question" type="button" data-copy-target="demo-question-text" '
+        'data-copy-status="demo-copy-status" data-copy-label="Demo prompt" hidden>Copy demo prompt</button>'
+        '<div id="demo-copy-status" class="copy-status" role="status"></div></div>'
+        '<noscript><p>Select the demo prompt above and copy it.</p></noscript>'
+        '</div></div>'
+    )
     return (
+        privacy_note() +
+        client_setup_tabs(show_copy=True) +
         menu + '<section aria-labelledby="first-question"><h2 id="first-question" tabindex="-1">' + escape(title) + '</h2>'
         '<p>Already connected? Copy the prompt into your assistant and add your details there. '
         'Copying does not send anything. If you need to connect first, use the '
         '<a href="#server-address">server address</a>. No skill installation is required.</p>'
-        '<pre id="question-text" tabindex="-1">' + escape(prompt) + '</pre>'
-        '<button class="button" id="copy-question" type="button" hidden>Copy prompt</button>'
-        '<noscript><p>Select the prompt above and copy it.</p></noscript>'
-        '<div id="question-copy-status" class="copy-status" role="status"></div>' +
+        + prompt_tabs +
         example + ('<p><a href="#choose-task">Choose another task</a></p>' if len(choices) > 1 else '') + '</section>'
+        + ai_contrast_block()
     )
 
 
@@ -143,8 +326,12 @@ def home_introduction(catalogue_url, reading_urls, *, show_book):
         'Context Protocol (MCP), then ask your question in your own words. Your assistant can find and read '
         'a method, apply it to the facts you provide, and help you prepare something you can use — for example, '
         'a note setting out what you know and what still needs checking before a decision. '
-        '<a href="/connect">Connect your AI assistant</a></p></div></section>'
+        '<a href="/connect">Connect your AI assistant</a></p></div>'
+        + privacy_note()
+        + client_setup_tabs(show_copy=False)
+        + '</section>'
     )
+    contrast = ai_contrast_block(reading_urls)
     starts = (
         ('OM.G04:start-observation', 'Unsure where to start? Describe one problem in your own words. '
          'What happened, and what changed for the person involved?', 'Investigate an observed problem'),
@@ -160,7 +347,7 @@ def home_introduction(catalogue_url, reading_urls, *, show_book):
     )
     situation = ('<section class="home-section home-situation"><h2>Start with your situation</h2>' +
                  choices + '</section>') if choices else ''
-    return introduction + assistant_uses + uses + access + situation
+    return introduction + assistant_uses + uses + access + contrast + situation
 
 
 def icon(origin=None):
@@ -218,6 +405,7 @@ def about_library(contact_label=''):
         '<article class="info-page"><h1>About, provenance &amp; feedback</h1>'
         '<h2 id="author">Anna Lubenchenko</h2><p>Anna Lubenchenko writes and maintains AI Operations Manager. '
         'This English-language library gives people and their AI assistants access to the same operations methods.</p>'
+        + privacy_note() +
         '<h2>Sources and attribution</h2><p>Each material has an ID, an edition and a complete source text. '
         'Its reading page includes its sources and a copy of the exact Markdown. '
         f'The <a href="{SOURCE_REPO}/blob/main/corpus/bibliography.md">bibliography</a> identifies works used in the library. '
@@ -272,6 +460,8 @@ def layout(title, content, snapshot, *, public, section='', catalogue='/catalogu
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        '<meta name="theme-color" content="#f7f4eb" media="(prefers-color-scheme: light)">'
+        '<meta name="theme-color" content="#0f1724" media="(prefers-color-scheme: dark)">'
         f'<link rel="ai-catalog" href="{CATALOG}" type="application/ai-catalog+json">'
         f'<link rel="icon" type="image/svg+xml" href="{MARK}">'
         '<link rel="stylesheet" href="/assets/library.css"><title>' + escape(title) + '</title>' + script + '</head>'
