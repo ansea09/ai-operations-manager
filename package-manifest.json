@@ -364,8 +364,8 @@
     },
     {
       "path": "corpus/en/contracts/onboarding-scenarios.json",
-      "sha256": "32e3e53163d0e51db150e98f34ed3ef6d9f08f65354b82b62f89d907804cbe46",
-      "bytes": 48114,
+      "sha256": "0c26d23a382808df2206aaf47d852f0c4e1605642c53c34cbaa5b19a562f337e",
+      "bytes": 48369,
       "license": "MIT"
     },
     {
@@ -537,10 +537,10 @@
       "license": "CC-BY-4.0"
     },
     {
-      "bytes": 31059,
+      "bytes": 31124,
       "license": "CC-BY-4.0",
       "path": "corpus/en/overview/using-ai-operations-manager.md",
-      "sha256": "22ecbede630a62f190493bcae74b3b4eab05eeb2fc9fe0eb143d69ed31975383"
+      "sha256": "3129b24174af0a2d759f45e5eddd89158a63716f9dea68cd22d76da62b551fa6"
     },
     {
       "path": "corpus/en/patterns/OM.P01-frame-the-accepted-result.md",
@@ -996,7 +996,7 @@
       "bytes": 171391,
       "license": "MIT",
       "path": "selections/public.json",
-      "sha256": "2c3e69386159f16194c09e5870a211d49facf747b94dfbf68455c1b1793c4fa8"
+      "sha256": "1469c786f7c2262493e0a961d5c275526cfeb63fa75e9fb63acc0c75fae5cba2"
     },
     {
       "path": "selections/withdrawn-source-digests.json",
@@ -1263,5 +1263,5 @@
       "sha256": "ce2a80c26fec2ec15d626668d6c5a8d92bdef3271c17c9751292f42eacdebac0"
     }
   ],
-  "content_id": "c5aaf6fef3c2eb06903cc180fbf9b7e01ed8dec470976131ed830ea410497f26"
+  "content_id": "d5d022d84a4d69af08b6c4985834dfde335d19a4ca215a7aa197f1720528a32f"
 }

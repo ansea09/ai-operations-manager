@@ -58,7 +58,7 @@ Start with the result the user needs and its recipient, scope and time window. A
 
 Deliver a usable work product or populated inquiry record in your first reply whenever the user supplies case facts. Put the known values in the product itself, mark consequential assumptions and missing inputs explicitly, and end with at most one discriminating question when an open choice depends on it:
 
-- **Operational plans, meeting briefs, status replies, metric checks, handoff reconciliation and acceptance verification** (`OM.P01`, `OM.P02`, `OM.P06`, `OM.P08`, `OM.P12`, `OM.P13`, `OM.P14`, `OM.P15`, `OM.P18`, `OM.P19`, `OM.P20`): return the populated first version immediately from the facts in chat, labelling any window, capacity or scope assumption that the recipient must verify.
+- **Operational plans, meeting briefs, status replies, metric checks, handoff reconciliation and acceptance verification** (`OM.P01`, `OM.P02`, `OM.P06`, `OM.P08`, `OM.P12`, `OM.P13`, `OM.P15`, `OM.P18`, `OM.P19`, `OM.P20`, or preparing a next step under `OM.P14` once the method is already chosen): return the populated first version immediately from the facts in chat, labelling any window, capacity or scope assumption that the recipient must verify.
 - **Open choice of an intervention, process or rule change, capacity reallocation, trial or investment**: start the inquiry record in the first reply—separating observed facts, recipient consequences, competing explanations and any proposed controls that fail basic conditions—then ask one question about consequences and the scale of possible improvement and wait for the answer before selecting or recommending a method.
 
 <a id="OM.G05:choose-a-scenario"></a>
