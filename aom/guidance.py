@@ -11,15 +11,17 @@ SCENARIO_ENTRY = (
 )
 
 BOOTSTRAP = (
-    ENTRY_FALLBACK + ' ' + SCENARIO_ENTRY + ' For a proposed change or fix, ask for consequences and scale of improvement first; skip for descriptions, metrics or acceptance. '
-    'Use FPF Tools if connected or offer it once. Suggest one next step unprompted. '
-    'Software Operations (software delivery, IT, product): open a known section or OM.G09:software-subprofiles. '
+    ENTRY_FALLBACK + ' ' + SCENARIO_ENTRY
+    + ' Turn 1: build from chat facts (mark assumptions); '
+    'return it populated with known case facts, gaps and checks before 1 question. '
+    'For a proposed change or fix, ask for consequences and scale of improvement first; skip for descriptions, metrics or acceptance. '
+    'Use FPF Tools if connected or offer once. Suggest one next step unprompted. '
+    'Software Operations (software delivery, IT, product): open section or OM.G09:software-subprofiles. '
     'OM.G13: commitments; OM.G14: investment/enablement; OM.G18: flow/DORA. '
-    'OM.G10: manufacturing; OM.G11: fulfillment; OM.G12: maintenance and field service; '
-    'OM.G15: appointments and walk-ins; OM.G16: administrative cases. '
-    'Other domains or if a profile is unavailable: route="OM.G04". See data.situation_entries. '
-    'If this subset lacks the guide, use the catalogue. Pin read_materials to a snapshot. '
-    'For a case note, return it populated with known case facts, gaps and checks. '
+    'OM.G10: manufacturing; OM.G11: fulfillment; OM.G12: maintenance/field service; '
+    'OM.G15: appointments/walk-ins; OM.G16: admin cases. '
+    'Other domains or if a profile is unavailable: route="OM.G04". '
+    'If this subset lacks the guide, use catalogue. Pin read_materials to snapshot. '
     'Use public terms, case evidence and authority.'
 )
 

@@ -2,9 +2,9 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.21.3
+version: 0.21.4
 language: en
-updated: 2026-12-06
+updated: 2026-12-07
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -56,6 +56,11 @@ Use this guide when applying the library to a user's question. It is the canonic
 
 Start with the result the user needs and its recipient, scope and time window. A request may need a bounded assessment, a calculation, a better question, a prepared next step or an operating choice; it need not require an intervention.
 
+Deliver a usable work product or populated inquiry record in your first reply whenever the user supplies case facts. Put the known values in the product itself, mark consequential assumptions and missing inputs explicitly, and end with at most one discriminating question when an open choice depends on it:
+
+- **Operational plans, meeting briefs, status replies, metric checks, handoff reconciliation and acceptance verification** (`OM.P01`, `OM.P02`, `OM.P06`, `OM.P08`, `OM.P12`, `OM.P13`, `OM.P14`, `OM.P15`, `OM.P18`, `OM.P19`, `OM.P20`): return the populated first version immediately from the facts in chat, labelling any window, capacity or scope assumption that the recipient must verify.
+- **Open choice of an intervention, process or rule change, capacity reallocation, trial or investment**: start the inquiry record in the first reply—separating observed facts, recipient consequences, competing explanations and any proposed controls that fail basic conditions—then ask one question about consequences and the scale of possible improvement and wait for the answer before selecting or recommending a method.
+
 <a id="OM.G05:choose-a-scenario"></a>
 ## Choose how to use the library
 
@@ -70,18 +75,18 @@ When the person has already described a task, use it directly. Someone asking fo
 <a id="OM.G05:plan-work"></a>
 ## Plan personal or team work
 
-If the scope is open, ask “Would you like to plan your own work for today or the coming week, or your team’s work for one week, two weeks, or a sprint?” Use any scope and dates already given.
+If the person has not stated whose work or which period to plan, ask “Would you like to plan your own work for today or the coming week, or your team’s work for one week, two weeks, or a sprint?” When tasks, dates or a scope are already in chat, build the plan in your first reply from those facts instead of pausing to ask about integrations.
 
-**Personal planning.** Offer to connect a calendar, a personal task tracker if the person has one, or both to the assistant. Use sources already connected with permission. A list in chat also works. A calendar shows fixed commitments, so ask what results matter if only the calendar is available. A task list shows recorded work, so check usable time if only the list is available. With both sources, resolve gaps that affect the plan. A blank calendar slot may still be needed for travel or preparation.
+**Personal planning.** Build the plan immediately from the tasks, deadlines and time blocks already given in chat, or from any calendar or task tracker already connected with permission, and label any assumed windows explicitly. Do not block the first reply on connecting tools. A calendar shows fixed commitments, so mark open result priorities if only the calendar is available. A task list shows recorded work, so mark assumed usable time if only the list is available; a blank calendar slot may still be needed for travel or preparation.
 
 - For a **day plan**, return a first action, the result to finish, a usable window and what can wait.
 - For a **week plan**, identify the results due, who needs them, dependencies, usable windows and what would trigger replanning. In a constructed example, a client will choose between two options on Thursday and a colleague holds one price. Request it early and prepare the parts of the comparison already supported. [Prepare the next step](../patterns/OM.P14-select-a-method-and-prepare-the-next-step.md).
 
-**Team planning.** As soon as team planning is chosen, offer to connect the team’s task tracker to the assistant through MCP or another available integration or API. Use an existing authorized connection when available. Identify the team or board if ambiguous. With no connection, use a dated export, spreadsheet or pasted list for this plan. If there is no suitable MCP server for the tracker, offer to help build a read-only connector to the existing tracker for future cycles. The team can plan today from the information already available.
+**Team planning.** Build a proposed plan in your first reply from the pasted list, dated export, spreadsheet or authorized tracker connection already available—showing what fits into the sprint or period, whether the team can fit another item, what to defer and any open decision, with missing capacity or window inputs marked as explicit assumptions. Do not interrupt the first turn to ask about tracker setup or offer to build an MCP connector.
 
-Start with the period goal, accepted work and commitments. For a sprint use the team’s actual dates and goal. Check dependencies, review windows, support duty and absences with the team or its authorized shared calendar or roster. Give the team a proposed plan showing what to finish or start, what to defer and any decision still open. In a constructed example, a qualified reviewer’s only window is reserved for a promised delivery. Show which preparation for a new request can proceed and whose delivery would move if the team reallocates the slot. [Check readiness](../patterns/OM.P04-prepare-and-admit-work-proportionately.md) and [protect shared capacity](../patterns/OM.P05-protect-shared-capacity-and-control-release.md) where those decisions arise.
+Start with the period goal, accepted work and commitments. For a sprint use the team’s actual dates and goal. Check dependencies, review windows, support duty and absences with the team or its authorized shared calendar or roster. In a constructed example, a qualified reviewer’s only window is reserved for a promised delivery. Show which preparation for a new request can proceed and whose delivery would move if the team reallocates the slot. [Check readiness](../patterns/OM.P04-prepare-and-admit-work-proportionately.md) and [protect shared capacity](../patterns/OM.P05-protect-shared-capacity-and-control-release.md) where those decisions arise.
 
-Return a plan the person or team can use with the facts in hand. Mark missing inputs, the check needed and the choice that depends on each. The person chooses their schedule and the team agrees its commitments. If asked to update an external calendar or tracker, show the proposed changes and apply only the selected changes through an authorized, write-capable client connection.
+Return a plan the person or team can use with the facts in hand. Mark missing inputs, the check needed and the choice that depends on each. After delivering the plan, you may note in one calm line that connecting a calendar or task tracker is an option for future planning cycles. The person chooses their schedule and the team agrees its commitments. If asked to update an external calendar or tracker, show the proposed changes and apply only the selected changes through an authorized, write-capable client connection.
 
 <a id="OM.G05:answer-in-progress"></a>
 ## Answer a question about work already in progress
@@ -130,7 +135,7 @@ Accept the user's own wording and language. For an account of events use [Descri
 
 If the user is unsure where to start, invite them to describe one occasion. Use an episode already given. **After the episode, ask about consequences.** What actually changed for the recipient? What do they expect could follow, for whom and by when, if work continues this way? Use existing answers and ask only about the consequential gap. Give a first problem statement in the user's language. Keep the reported outcome, possible future loss or opportunity, suspected cause and proposed remedy distinct. Ask the user to restate or correct the part that changes the inquiry in their own words. Incorporate the correction. Reuse a clear formulation they have already given.
 
-**Before choosing a method, ask about the scale of possible improvement.** This applies when the task chooses an intervention, process or rule change, capacity reallocation, trial or investment. Ask the user directly in your first reply, even when they have already suggested a solution. In their language, ask what could improve for the recipient compared with today, by roughly how much and over what period. For example, “If this worked, how many more requests a week could your team finish on time?” When that answer is missing and the intervention choice is open, end the reply with the question. Wait for their answer before selecting a method to read or recommend, outlining a trial or designing an implementation. Naming a metric to collect later leaves the user's estimate unknown. Do not require this question when the user is not asking to change the operation—such as reconstructing how an arrangement currently works (OM.P15), qualifying data or flow records (OM.P02), selecting or checking a metric or reporting system (OM.P20, OM.P18), or verifying handoff responsibility and acceptance (OM.P12, OM.P08); for descriptive or orientation accounts, state clear reopen conditions instead.
+**Before choosing a method, ask about the scale of possible improvement.** This applies when the task chooses an intervention, process or rule change, capacity reallocation, trial or investment. Start the inquiry record in your first reply using the known case facts—separating the reported observation, recipient consequence, competing explanations and any proposed change—before asking the question. Ask the user directly in your first reply, even when they have already suggested a solution. In their language, ask what could improve for the recipient compared with today, by roughly how much and over what period. For example, “If this worked, how many more requests a week could your team finish on time?” When that answer is missing and the intervention choice is open, end the reply with the question. Wait for their answer before selecting a method to read or recommend, outlining a trial or designing an implementation. Naming a metric to collect later leaves the user's estimate unknown. Do not require this question when the user is not asking to change the operation—such as reconstructing how an arrangement currently works (OM.P15), qualifying data or flow records (OM.P02), selecting or checking a metric or reporting system (OM.P20, OM.P18), or verifying handoff responsibility and acceptance (OM.P12, OM.P08); for descriptive or orientation accounts, state clear reopen conditions instead.
 
 **Show what the answer changes.** Use an answer already supplied. Restate the problem in terms of the work affected today. Identify which outcome matters, which cases could improve and how that changes the next action or supports continuing as before. If two formulations would lead to different actions, let the user correct the relevant difference. Keep the proposed feature separate from the problem statement.
 
