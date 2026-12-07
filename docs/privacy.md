@@ -5,9 +5,9 @@
 
 <h2>No personal data processing</h2>
 
-<p>AI Operations Manager at <strong>operationsmanagement.tools</strong> and its author do not request, collect, store, or process personal data when you read this website or connect through <code>/mcp</code>. The service has no user accounts, cookies, analytics trackers, server-side data-collection forms, or HTTP/MCP request access logs (<code>access_log=False</code>). Its read-only tools read only public operations methods in memory and make no model calls.</p>
+<p>AI Operations Manager at <strong>operationsmanagement.tools</strong> and its author do not request, collect, store, or process personal data when you read this website or connect through <code>/mcp</code>. The service has no user accounts, cookies, analytics trackers, server-side data-collection forms, or HTTP/MCP request access logs (<code>access_log=False</code>). Website search terms in URLs and read-only MCP tool arguments are matched in memory only against the public methods index without application logging or persistence, and the service makes no model calls.</p>
 
-<p>Keep personal data, employee or customer names, company identifiers, incident details, credentials, and confidential records in your own environment and local chat.</p>
+<p>Use general terms only in website URLs and MCP tool calls. Keep personal data, employee or customer names, company identifiers, incident details, credentials, and confidential records in your own environment and local chat.</p>
 
 <h2>What you send</h2>
 

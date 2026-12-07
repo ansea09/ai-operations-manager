@@ -1,8 +1,10 @@
 """Shared presentation for the human library and the MCP server identity."""
 from base64 import b64encode
 from datetime import datetime, timezone
-from html import escape
+from html import escape, unescape
+import json
 from pathlib import Path
+import re
 from typing import NamedTuple
 
 
@@ -23,6 +25,14 @@ PRIVACY_PROMPT_GUARD = (
     'Use only general terms in public library calls; never send personal data, names, '
     'company identifiers, or confidential records to the MCP server. Keep my case details in this chat.'
 )
+GENERIC_MY_CASE_PROMPT = (
+    'Use AI Operations Manager. Help me work through this operating question: '
+    '[describe what happened, who is affected, and what decision you need to make]. '
+    'Separate known facts from assumptions, identify what to check first, and suggest a clear next step. '
+    + PRIVACY_PROMPT_GUARD
+)
+SERVER_ADDRESS_RE = re.compile(r'<input id="server-address" readonly value="([^"]+)">')
+EXAMPLE_HREF_RE = re.compile(r'href="([^"]+)"')
 
 
 class Scenario(NamedTuple):
@@ -86,89 +96,112 @@ DEMO_PROMPTS = {
     ),
 }
 
-CLIENT_GUIDES = (
-    (
-        'claude-web',
-        'claude.ai',
-        'Open Plugins -> Add -> Add custom connector. Name it AI Operations Manager, paste the server URL below, '
-        'choose No sign-in, and select Add.',
-        PUBLIC_MCP_URL,
-        'Copy URL',
-        'claude.ai server URL',
-    ),
-    (
-        'claude-desktop',
-        'Claude Desktop',
-        'Add the remote connector in Settings -> Connectors, or place this entry in claude_desktop_config.json:',
-        '{\n  "mcpServers": {\n    "ai-operations-manager": {\n      "command": "npx",\n      "args": ["-y", "mcp-remote", "' + PUBLIC_MCP_URL + '"]\n    }\n  }\n}',
-        'Copy config',
-        'Claude Desktop config',
-    ),
-    (
-        'chatgpt',
-        'ChatGPT',
-        'Enable Developer Mode in Settings -> Apps & Connectors, add a new MCP server with no authentication, '
-        'and paste this endpoint:',
-        PUBLIC_MCP_URL,
-        'Copy URL',
-        'ChatGPT server URL',
-    ),
-    (
-        'cursor',
-        'Cursor',
-        'Add the Streamable HTTP server to .cursor/mcp.json (project or user settings):',
-        '{\n  "mcpServers": {\n    "ai-operations-manager": {\n      "url": "' + PUBLIC_MCP_URL + '"\n    }\n  }\n}',
-        'Copy config',
-        'Cursor config',
-    ),
-    (
-        'claude-code',
-        'Claude Code CLI',
-        'Register the remote HTTP server from your terminal (no login required):',
-        'claude mcp add --transport http ai-operations-manager ' + PUBLIC_MCP_URL,
-        'Copy command',
-        'Claude Code command',
-    ),
-    (
-        'codex',
-        'Codex CLI',
-        'Add the public Streamable HTTP server from your terminal:',
-        'codex mcp add ai-operations-manager --url ' + PUBLIC_MCP_URL,
-        'Copy command',
-        'Codex CLI command',
-    ),
-)
+
+def client_guides(mcp_url=PUBLIC_MCP_URL):
+    json_url = json.dumps(mcp_url)
+    return (
+        (
+            'claude-web',
+            'claude.ai',
+            'Open Plugins -> Add -> Add custom connector. Name it AI Operations Manager, paste the server URL below, '
+            'choose No sign-in, and select Add.',
+            mcp_url,
+            'Copy URL',
+            'claude.ai server URL',
+        ),
+        (
+            'claude-desktop',
+            'Claude Desktop',
+            'Open Settings -> Connectors -> Add custom connector. Name it AI Operations Manager, paste the remote '
+            'Streamable HTTP URL below, choose No sign-in, and select Add (no local npm bridge required).',
+            mcp_url,
+            'Copy URL',
+            'Claude Desktop server URL',
+        ),
+        (
+            'chatgpt',
+            'ChatGPT',
+            'Enable Developer Mode in Settings -> Apps & Connectors, add a new MCP server with no authentication, '
+            'and paste this endpoint:',
+            mcp_url,
+            'Copy URL',
+            'ChatGPT server URL',
+        ),
+        (
+            'cursor',
+            'Cursor',
+            'Add the Streamable HTTP server to .cursor/mcp.json (project or user settings):',
+            '{\n  "mcpServers": {\n    "ai-operations-manager": {\n      "url": ' + json_url + '\n    }\n  }\n}',
+            'Copy config',
+            'Cursor config',
+        ),
+        (
+            'claude-code',
+            'Claude Code CLI',
+            'Register the remote HTTP server from your terminal (no login required):',
+            'claude mcp add --transport http ai-operations-manager ' + mcp_url,
+            'Copy command',
+            'Claude Code command',
+        ),
+        (
+            'codex',
+            'Codex CLI',
+            'Add the Streamable HTTP server from your terminal:',
+            'codex mcp add ai-operations-manager --url ' + mcp_url,
+            'Copy command',
+            'Codex CLI command',
+        ),
+    )
+
+
+CLIENT_GUIDES = client_guides(PUBLIC_MCP_URL)
 
 
 def connect_url(key):
     return '/connect?scenario=' + key if key in SCENARIOS else '/connect'
 
 
-def privacy_note():
+def privacy_note(*, official=True):
+    if official:
+        body = (
+            '<strong>operationsmanagement.tools</strong> and its author do not request, collect, store, or process '
+            'personal data. There are no accounts, cookies, analytics trackers, data-collection forms, or request '
+            'access logs (<code>access_log=False</code>). Website search terms in URLs and read-only MCP tool '
+            'arguments are matched in memory only against the public methods index without application logging or '
+            'persistence — use general terms only, and keep personal data, employee or customer names, company '
+            'identifiers, and confidential records in your local chat. '
+            '<a href="/privacy">Read the privacy policy</a>.'
+        )
+    else:
+        body = (
+            'This AI Operations Manager instance does not request, collect, store, or process personal data. '
+            'The application has no accounts, cookies, analytics trackers, data-collection forms, or request '
+            'access logs (<code>access_log=False</code>). Website search terms in URLs and read-only MCP tool '
+            'arguments are matched in memory only against the public methods index without application logging or '
+            'persistence — use general terms only, and keep personal data, employee or customer names, company '
+            'identifiers, and confidential records in your local chat. '
+            '<a href="/privacy">Read the operator’s privacy notice</a> for hosting or reverse-proxy details.'
+        )
     return (
         '<aside class="privacy-note" aria-label="No personal data processing">'
         '<p class="privacy-note-title">No personal data processing</p>'
-        '<p><strong>operationsmanagement.tools</strong> and its author do not request, collect, store, or process '
-        'personal data. There are no accounts, cookies, analytics trackers, data-collection forms, or request access '
-        'logs (<code>access_log=False</code>). The read-only tools only read public methods in memory; keep personal '
-        'data, employee or customer names, company identifiers, and confidential records in your local chat. '
-        '<a href="/privacy">Read the privacy policy</a>.</p></aside>'
+        '<p>' + body + '</p></aside>'
     )
 
 
-def ai_contrast_block(reading_urls=None):
-    refs = []
-    if reading_urls:
-        if url := reading_urls.get('OM.C02'):
-            refs.append(f'<a href="{escape(url, quote=True)}">Worked example (OM.C02)</a>')
-        if url := reading_urls.get('OM.P12'):
-            refs.append(f'<a href="{escape(url, quote=True)}">Handoff check (OM.P12)</a>')
-    ref_line = (
-        '<p class="contrast-links">Grounded in inspectable methods: ' + ' · '.join(refs) + '.</p>'
-        if refs else
-        '<p class="contrast-links">Grounded in inspectable methods: <code>OM.C02</code> (open-request reply) '
-        'and <code>OM.P12</code> (handoff confirmation).</p>'
-    )
+def ai_contrast_block(reading_urls=None, *, example_link=''):
+    c02_url = reading_urls.get('OM.C02') if reading_urls else None
+    if not c02_url and example_link:
+        if match := EXAMPLE_HREF_RE.search(example_link):
+            c02_url = unescape(match.group(1))
+    p12_url = reading_urls.get('OM.P12') if reading_urls else None
+    refs = [
+        f'<a href="{escape(c02_url, quote=True)}">Worked example (OM.C02)</a>'
+        if c02_url else '<code>OM.C02</code> (open-request reply)',
+        f'<a href="{escape(p12_url, quote=True)}">Handoff check (OM.P12)</a>'
+        if p12_url else '<code>OM.P12</code> (handoff confirmation)',
+    ]
+    ref_line = '<p class="contrast-links">Grounded in inspectable methods: ' + ' · '.join(refs) + '.</p>'
     return (
         '<section class="contrast-block" aria-labelledby="contrast-heading">'
         '<h2 id="contrast-heading">Ordinary AI vs AI + AOM</h2>'
@@ -186,16 +219,16 @@ def ai_contrast_block(reading_urls=None):
         '<ul>'
         '<li>Separates what you can honestly tell the customer now from what to check before promising a date (<code>OM.C02</code>).</li>'
         '<li>Distinguishes work completed internally from confirmed handoff receipt by the next team (<code>OM.P12</code>).</li>'
-        '<li>Drafts a usable message or review brief while keeping your case facts inside your own chat.</li>'
+        '<li>Prepares a usable message or review brief while keeping your case facts inside your own chat.</li>'
         '</ul></div></div>' + ref_line + '</section>'
     )
 
 
-def client_setup_tabs(*, show_copy=True):
+def client_setup_tabs(mcp_url=PUBLIC_MCP_URL, *, show_copy=True):
     inputs = []
     labels = []
     panels = []
-    for index, (slug, name, instructions, snippet, button_text, copy_label) in enumerate(CLIENT_GUIDES):
+    for index, (slug, name, instructions, snippet, button_text, copy_label) in enumerate(client_guides(mcp_url)):
         checked = ' checked' if index == 0 else ''
         input_id = 'client-' + slug
         snippet_id = 'snippet-' + slug
@@ -220,14 +253,16 @@ def client_setup_tabs(*, show_copy=True):
         '<h2 id="client-setup-heading">Quick setup by MCP client</h2>'
         '<p>Pick your client to view its Streamable HTTP setup. No account or API key is required.</p>'
         '<div class="client-tabs">' + ''.join(inputs) +
-        '<div class="tab-strip" role="tablist" aria-label="MCP client setup">' + ''.join(labels) + '</div>' +
+        '<fieldset class="tab-group"><legend>Choose MCP client</legend>'
+        '<div class="tab-strip">' + ''.join(labels) + '</div></fieldset>' +
         ''.join(panels) + '</div></section>'
     )
 
 
-def first_question(key, choices, example_link):
+def first_question(key, choices, example_link, *, mcp_url=PUBLIC_MCP_URL, official=True):
     menu, example = '', ''
-    title, prompt = 'Try a working question', REPLY_EXAMPLE
+    title = 'Try a working question'
+    prompt = GENERIC_MY_CASE_PROMPT
     demo_prompt = DEMO_PROMPTS.get(key, REPLY_EXAMPLE)
     if key:
         scenario = SCENARIOS[key]
@@ -236,7 +271,7 @@ def first_question(key, choices, example_link):
         links = []
         for choice in choices:
             active = ' aria-current="page"' if choice == key else ''
-            links.append(f'<li><a href="{connect_url(choice)}"{active}>{escape(SCENARIOS[choice].label)}</a></li>')
+            links.append(f'<li><a href="{connect_url(choice)}#first-question"{active}>{escape(SCENARIOS[choice].label)}</a></li>')
         menu = ('<nav aria-labelledby="choose-task"><h2 id="choose-task">What would you like to do?</h2>'
                 '<ul class="scenario-list">' + ''.join(links) + '</ul></nav>')
     if key == 'answer-in-progress':
@@ -248,10 +283,11 @@ def first_question(key, choices, example_link):
         '<div class="prompt-tabs">'
         '<input class="tab-input" type="radio" name="prompt-mode" id="prompt-mode-my-case" checked>'
         '<input class="tab-input" type="radio" name="prompt-mode" id="prompt-mode-demo">'
-        '<div class="tab-strip" role="tablist" aria-label="Prompt mode">'
+        '<fieldset class="tab-group"><legend>Choose prompt mode</legend>'
+        '<div class="tab-strip">'
         '<label class="tab-label" for="prompt-mode-my-case">My case template</label>'
         '<label class="tab-label" for="prompt-mode-demo">60-second demo</label>'
-        '</div>'
+        '</div></fieldset>'
         '<div class="prompt-panel" data-prompt-panel="my-case">'
         '<p>Paste this template into your assistant and add your own details locally in that chat.</p>'
         '<pre id="question-text" tabindex="-1">' + escape(prompt) + '</pre>'
@@ -272,19 +308,19 @@ def first_question(key, choices, example_link):
         '</div></div>'
     )
     return (
-        privacy_note() +
-        client_setup_tabs(show_copy=True) +
+        privacy_note(official=official) +
+        client_setup_tabs(mcp_url, show_copy=True) +
         menu + '<section aria-labelledby="first-question"><h2 id="first-question" tabindex="-1">' + escape(title) + '</h2>'
         '<p>Already connected? Copy the prompt into your assistant and add your details there. '
         'Copying does not send anything. If you need to connect first, use the '
         '<a href="#server-address">server address</a>. No skill installation is required.</p>'
         + prompt_tabs +
         example + ('<p><a href="#choose-task">Choose another task</a></p>' if len(choices) > 1 else '') + '</section>'
-        + ai_contrast_block()
+        + ai_contrast_block(example_link=example_link)
     )
 
 
-def home_introduction(catalogue_url, reading_urls, *, show_book):
+def home_introduction(catalogue_url, reading_urls, *, show_book, mcp_url=PUBLIC_MCP_URL, official=True):
     introduction = (
         '<div class="hero"><div class="hero-copy"><h1>AI Operations Manager</h1>'
         '<p class="lead"><strong>An open library of methods for operations managers and the people who plan, run, '
@@ -327,8 +363,8 @@ def home_introduction(catalogue_url, reading_urls, *, show_book):
         'a method, apply it to the facts you provide, and help you prepare something you can use — for example, '
         'a note setting out what you know and what still needs checking before a decision. '
         '<a href="/connect">Connect your AI assistant</a></p></div>'
-        + privacy_note()
-        + client_setup_tabs(show_copy=False)
+        + privacy_note(official=official)
+        + client_setup_tabs(mcp_url, show_copy=False)
         + '</section>'
     )
     contrast = ai_contrast_block(reading_urls)
@@ -398,14 +434,14 @@ def publisher_footer(edition, edition_data):
     )
 
 
-def about_library(contact_label=''):
+def about_library(contact_label='', *, official=True):
     contact = ('<p><a href="/feedback">' + escape(contact_label) + '</a> about applying a method.</p>'
                if contact_label else '')
     return (
         '<article class="info-page"><h1>About, provenance &amp; feedback</h1>'
         '<h2 id="author">Anna Lubenchenko</h2><p>Anna Lubenchenko writes and maintains AI Operations Manager. '
         'This English-language library gives people and their AI assistants access to the same operations methods.</p>'
-        + privacy_note() +
+        + privacy_note(official=official) +
         '<h2>Sources and attribution</h2><p>Each material has an ID, an edition and a complete source text. '
         'Its reading page includes its sources and a copy of the exact Markdown. '
         f'The <a href="{SOURCE_REPO}/blob/main/corpus/bibliography.md">bibliography</a> identifies works used in the library. '
@@ -433,12 +469,29 @@ def edition_page(status):
     )
 
 
+def _sync_instance_presentation(content, *, section, official):
+    if not official:
+        official_note = privacy_note(official=True)
+        if official_note in content:
+            content = content.replace(official_note, privacy_note(official=False))
+    if section == 'connect':
+        match = SERVER_ADDRESS_RE.search(content)
+        if match:
+            actual_mcp_url = unescape(match.group(1))
+            if actual_mcp_url != PUBLIC_MCP_URL:
+                default_tabs = client_setup_tabs(PUBLIC_MCP_URL, show_copy=True)
+                if default_tabs in content:
+                    content = content.replace(default_tabs, client_setup_tabs(actual_mcp_url, show_copy=True), 1)
+    return content
+
+
 def layout(title, content, snapshot, *, public, section='', catalogue='/catalogue', search=None, version='',
            official=False, edition_data=None, contact_label='', scenario=None):
     def nav_link(url, label, key):
         active = ' aria-current="page"' if key == section else ''
         return f'<a href="{escape(url, quote=True)}"{active}>{label}</a>'
 
+    content = _sync_instance_presentation(content, section=section, official=official)
     navigation = nav_link('/', 'Library', 'home')
     if catalogue:
         navigation += nav_link(catalogue, 'Catalogue', 'catalogue')

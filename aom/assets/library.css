@@ -609,13 +609,20 @@ main { overflow-wrap: anywhere; padding-block: 2rem; }
   text-underline-offset: .25em;
 }
 .agent-strip a:hover, .server-card a:hover {
-  color: var(--tab);
+  color: var(--strip-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
 /* --------------------------------------------------------------------------
    10. Footer & Publisher Block
    -------------------------------------------------------------------------- */
 .site-foot { border-top: 1px solid var(--rule); }
+.site-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 .foot-row {
   min-height: 3.5rem;
   gap: .4rem 1.1rem;
@@ -899,11 +906,23 @@ code { overflow-wrap: anywhere; }
   margin: 0;
   pointer-events: none;
 }
+.tab-group {
+  border: 0;
+  padding: 0;
+  margin: 0 0 .85rem;
+  min-inline-size: 0;
+}
+.tab-group legend {
+  padding: 0;
+  margin: 0 0 .45rem;
+  font: 600 var(--text-label)/1.3 var(--mono);
+  color: var(--slate);
+}
 .tab-strip {
   display: flex;
   flex-wrap: wrap;
   gap: .45rem;
-  margin: 0 0 .85rem;
+  margin: 0;
 }
 .connect .tab-label,
 .tab-label {
@@ -953,29 +972,48 @@ code { overflow-wrap: anywhere; }
   margin-top: .65rem;
 }
 
-#client-claude-web:checked ~ .tab-strip label[for="client-claude-web"],
-#client-claude-desktop:checked ~ .tab-strip label[for="client-claude-desktop"],
-#client-chatgpt:checked ~ .tab-strip label[for="client-chatgpt"],
-#client-cursor:checked ~ .tab-strip label[for="client-cursor"],
-#client-claude-code:checked ~ .tab-strip label[for="client-claude-code"],
-#client-codex:checked ~ .tab-strip label[for="client-codex"],
-#prompt-mode-my-case:checked ~ .tab-strip label[for="prompt-mode-my-case"],
-#prompt-mode-demo:checked ~ .tab-strip label[for="prompt-mode-demo"] {
+#client-claude-web:checked ~ .tab-group label[for="client-claude-web"],
+#client-claude-desktop:checked ~ .tab-group label[for="client-claude-desktop"],
+#client-chatgpt:checked ~ .tab-group label[for="client-chatgpt"],
+#client-cursor:checked ~ .tab-group label[for="client-cursor"],
+#client-claude-code:checked ~ .tab-group label[for="client-claude-code"],
+#client-codex:checked ~ .tab-group label[for="client-codex"],
+#prompt-mode-my-case:checked ~ .tab-group label[for="prompt-mode-my-case"],
+#prompt-mode-demo:checked ~ .tab-group label[for="prompt-mode-demo"] {
   background: var(--btn-bg);
   border-color: var(--btn-bg);
   color: var(--btn-ink);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  box-shadow: inset 0 -3px 0 var(--tab);
 }
 
-#client-claude-web:focus-visible ~ .tab-strip label[for="client-claude-web"],
-#client-claude-desktop:focus-visible ~ .tab-strip label[for="client-claude-desktop"],
-#client-chatgpt:focus-visible ~ .tab-strip label[for="client-chatgpt"],
-#client-cursor:focus-visible ~ .tab-strip label[for="client-cursor"],
-#client-claude-code:focus-visible ~ .tab-strip label[for="client-claude-code"],
-#client-codex:focus-visible ~ .tab-strip label[for="client-codex"],
-#prompt-mode-my-case:focus-visible ~ .tab-strip label[for="prompt-mode-my-case"],
-#prompt-mode-demo:focus-visible ~ .tab-strip label[for="prompt-mode-demo"] {
+#client-claude-web:focus-visible ~ .tab-group label[for="client-claude-web"],
+#client-claude-desktop:focus-visible ~ .tab-group label[for="client-claude-desktop"],
+#client-chatgpt:focus-visible ~ .tab-group label[for="client-chatgpt"],
+#client-cursor:focus-visible ~ .tab-group label[for="client-cursor"],
+#client-claude-code:focus-visible ~ .tab-group label[for="client-claude-code"],
+#client-codex:focus-visible ~ .tab-group label[for="client-codex"],
+#prompt-mode-my-case:focus-visible ~ .tab-group label[for="prompt-mode-my-case"],
+#prompt-mode-demo:focus-visible ~ .tab-group label[for="prompt-mode-demo"] {
   outline: 2px solid var(--tab);
   outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  #client-claude-web:checked ~ .tab-group label[for="client-claude-web"],
+  #client-claude-desktop:checked ~ .tab-group label[for="client-claude-desktop"],
+  #client-chatgpt:checked ~ .tab-group label[for="client-chatgpt"],
+  #client-cursor:checked ~ .tab-group label[for="client-cursor"],
+  #client-claude-code:checked ~ .tab-group label[for="client-claude-code"],
+  #client-codex:checked ~ .tab-group label[for="client-codex"],
+  #prompt-mode-my-case:checked ~ .tab-group label[for="prompt-mode-my-case"],
+  #prompt-mode-demo:checked ~ .tab-group label[for="prompt-mode-demo"] {
+    outline: 2px solid ButtonText;
+    outline-offset: 2px;
+    border-width: 2px;
+    text-decoration: underline;
+  }
 }
 
 #client-claude-web:checked ~ .tab-panel[data-client-panel="claude-web"],

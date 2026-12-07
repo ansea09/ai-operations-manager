@@ -8,20 +8,29 @@ function copyFromTarget(button, target, status, label) {
     }
   };
   const fallbackSelect = () => {
+    let selected = false;
     try {
-      target.focus();
-      if (target.select) {
+      if (typeof target.focus === 'function') {
+        target.focus();
+      }
+      if (typeof target.select === 'function') {
         target.select();
-      } else {
+        selected = true;
+      } else if (typeof window.getSelection === 'function') {
         const selection = window.getSelection();
-        if (selection) {
+        if (selection && typeof selection.selectAllChildren === 'function') {
           selection.selectAllChildren(target);
+          selected = selection.rangeCount > 0;
         }
       }
     } catch {
-      // Ignore selection errors in restricted environments.
+      selected = false;
     }
-    announce(name + ' selected. Use your device’s Copy command.');
+    if (selected) {
+      announce(name + ' selected. Use your device’s Copy command.');
+    } else {
+      announce(name + ' could not be copied automatically. Select and copy the text manually.');
+    }
   };
 
   if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {

@@ -259,7 +259,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             intro = self.html(await web.get('/introduction'))
             direct = self.html(await web.get('/connect'))
             choices = [link for link in direct.links if urlsplit(link).path == '/connect' and '?' in link]
-            self.assertEqual(['/connect?scenario=' + key for key in actions], choices)
+            self.assertEqual(['/connect?scenario=' + key + '#first-question' for key in actions], choices)
             for key, (action, product) in actions.items():
                 with self.subTest(key=key):
                     path = '/unit/OM.G05:' + key
@@ -270,7 +270,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(target, section.href_for('Connect MCP'))
                     response = await web.get(target)
                     reader = self.html(response)
-                    self.assertIn('href="' + target + '" aria-current="page"', response.text)
+                    self.assertIn('href="' + target + '#first-question" aria-current="page"', response.text)
                     self.assertIn('id="server-address" readonly value="' + self.settings.origin + '/mcp"', response.text)
                     self.assertEqual('#first-question', reader.href_for('Return to your prompt'))
                     prompt, = re.findall(r'<pre id="question-text"[^>]*>([^<]+)</pre>', response.text)
