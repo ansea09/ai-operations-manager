@@ -158,7 +158,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('ok', result['status']); self.assertTrue(result['data']['complete'])
             self.assertEqual((ROOT/unit['path']).read_bytes(), result['data']['text'].encode())
         async with self.web() as web:
-            home = await web.get('/'); self.assertIn('Public methods library', home.text)
+            home = await web.get('/'); self.assertIn('Public methods handbook', home.text)
             connection = await web.get('/connect'); self.assertIn('https://library.example/mcp', connection.text)
             self.assertIn('https://library.example/healthz', connection.text)
             self.assertNotIn('ai-operations-manager-e6nn.onrender.com/healthz', connection.text)
@@ -183,7 +183,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                 with self.subTest(origin=origin):
                     async with self.web(app, origin, {'Origin': origin}) as http:
                         home = await http.get('/'); self.assertEqual(200, home.status_code)
-                        self.assertIn('Public methods library', home.text)
+                        self.assertIn('Applied Operations Management Handbook', home.text)
                         connection = await http.get('/connect', headers={
                             'Forwarded': 'host=evil.example;proto=http', 'X-Forwarded-Host': 'evil.example',
                             'X-Forwarded-Proto': 'http'})
@@ -191,14 +191,14 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                         self.assertIn('id="server-address" readonly value="' + origin + '/mcp"', connection.text)
                         codex_section = connection.text.split('<h2 id="codex">', 1)[1].split('<h2', 1)[0]
                         prompt = codex_section.split('<pre>', 1)[1].split('</pre>', 1)[0]
-                        self.assertIn('Connect to AI Operations Manager at ' + origin + '/mcp ', prompt)
+                        self.assertIn('Connect to Applied Operations Management Handbook (AOM) at ' + origin + '/mcp ', prompt)
                         self.assertIn('discover the MCP endpoint', prompt)
                         self.assertIn('get_corpus_status with no arguments', prompt)
                         self.assertIn(primary + '/healthz', prompt)
                         self.assertIn(alias + '/healthz', prompt)
                         claude_section = connection.text.split('<h2 id="claude">', 1)[1].split('<h2', 1)[0]
                         claude_prompt = claude_section.split('<pre>', 1)[1].split('</pre>', 1)[0]
-                        self.assertIn('Use the AI Operations Manager connector for ' + origin + '/mcp.', claude_prompt)
+                        self.assertIn('Use the Applied Operations Management Handbook connector for ' + origin + '/mcp.', claude_prompt)
                         self.assertIn('No sign-in', claude_prompt)
                         self.assertIn('get_corpus_status with no arguments', claude_prompt)
                         self.assertIn(primary + '/healthz', claude_prompt)
@@ -215,7 +215,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                         async with streamable_http_client(origin+'/mcp', http_client=http) as (read, write):
                             async with ClientSession(read, write) as client:
                                 initialized = await client.initialize()
-                                self.assertEqual('0.31.0', initialized.server_info.version)
+                                self.assertEqual('0.32.0', initialized.server_info.version)
                                 status = self.payload(await client.call_tool('get_corpus_status', {}))
                                 self.assertEqual('ok', status['status']); self.assertEqual(self.public, status['snapshot'])
                                 result = self.payload(await client.call_tool('read_pattern', {'pattern_id': 'OM.P12', 'expected_snapshot': self.public}))
@@ -252,7 +252,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             for origin in settings.origins:
                 async with self.web(app, origin, {'X-Forwarded-Host': 'untrusted.example'}) as http:
                     home = await http.get('/')
-                    self.assertIn('<h1>Operations methods <em>library</em></h1>', home.text)
+                    self.assertIn('<h1>Applied Operations Management <em>Handbook</em></h1>', home.text)
                     self.assertIn('Accept', home.headers['vary'])
                     catalog_path = re.fullmatch(r'<([^>]+)>; rel="ai-catalog"', home.headers['link'])[1]
                     self.assertIn(f'rel="ai-catalog" href="{catalog_path}"', home.text)
@@ -460,13 +460,17 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                 reply = await client.call_tool('read_section', args)
                 self.assertTrue(reply.is_error)
                 self.assertIsNone(reply.structured_content)
-                self.assertEqual('snapshot_mismatch', json.loads(reply.content[0].text)['error']['code'])
-                self.assertIn(target, reply.content[1].text)
-                self.assertIn(digest, reply.content[1].text)
+                self.assertEqual(1, len(reply.content))
+                reply_body = json.loads(reply.content[0].text)
+                self.assertEqual('snapshot_mismatch', reply_body['error']['code'])
+                self.assertIn(target, reply_body['client_guidance'])
+                self.assertIn(digest, reply_body['client_guidance'])
                 pattern = await client.call_tool('read_pattern', {'pattern_id': 'OM.P02', 'expected_snapshot': old})
-                self.assertIn(base + 'corpus/en/patterns/OM.P02-', pattern.content[1].text)
+                self.assertEqual(1, len(pattern.content))
+                self.assertIn(base + 'corpus/en/patterns/OM.P02-', json.loads(pattern.content[0].text)['client_guidance'])
                 withdrawn = await client.call_tool('read_pattern', {'pattern_id': 'OM.P12', 'expected_snapshot': old})
-                self.assertNotIn('/blob/', withdrawn.content[1].text)
+                self.assertEqual(1, len(withdrawn.content))
+                self.assertNotIn('/blob/', json.loads(withdrawn.content[0].text)['client_guidance'])
                 page = await web.get('/unit/OM.P12', params={'snapshot': old, 'publication': publication})
                 self.assertEqual(409, page.status_code)
                 self.assertNotIn('Open the cited edition', page.text)
@@ -475,9 +479,11 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                                {'through': 'OM.P12:use'}, {'expected_snapshot': '0' * 64}):
                     with self.subTest(change=change):
                         mismatch = await client.call_tool('read_section', {**args, **change})
-                        self.assertNotIn('/blob/', mismatch.content[1].text)
+                        self.assertEqual(1, len(mismatch.content))
+                        self.assertNotIn('/blob/', json.loads(mismatch.content[0].text).get('client_guidance', ''))
                 wrong_kind = await client.call_tool('read_pattern', {'pattern_id': 'OM.G05', 'expected_snapshot': old})
-                self.assertNotIn('/blob/', wrong_kind.content[1].text)
+                self.assertEqual(1, len(wrong_kind.content))
+                self.assertNotIn('/blob/', json.loads(wrong_kind.content[0].text).get('client_guidance', ''))
 
     async def test_historical_links_require_permission_for_that_edition(self):
         old = 'e6cd3de81b68a70c8bf3881f3d2a12bef5f4fb63cef4c0b54b7c11e6ddd3c562'
@@ -499,7 +505,8 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                         self.assertEqual(409, response.status_code)
                         self.assertEqual(offers_link, 'Open the cited edition' in response.text)
                         reply = await client.call_tool('read_section', args)
-                        self.assertEqual(offers_link, '/blob/' in reply.content[1].text)
+                        self.assertEqual(1, len(reply.content))
+                        self.assertEqual(offers_link, '/blob/' in json.loads(reply.content[0].text).get('client_guidance', ''))
                 policy['editions'][old] = permitted
                 policy['editions'][self.public] = {'disposition': 'unavailable', 'replacement': None}
                 response = await web.get('/unit/OM.G05', params=params)

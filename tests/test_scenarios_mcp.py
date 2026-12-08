@@ -222,7 +222,7 @@ class ScenariosAndMCPPromptsTests(unittest.IsolatedAsyncioTestCase):
                 )
                 self.assertEqual(200, unavailable_sec.status_code)
                 self.assertNotIn('/connect?scenario=answer-in-progress', unavailable_sec.text)
-                self.assertIn('href="/connect">Connect MCP</a>', unavailable_sec.text)
+                self.assertIn('class="nav-cta" href="/connect">Connect your AI →</a>', unavailable_sec.text)
 
             # Prompt-body reference check: pops-3 mentions OM.G09:identify-the-result even though OM.G09 is not in recommended_units.
             pops_src = Path(tmp) / 'pops_src'
@@ -264,8 +264,8 @@ class ScenariosAndMCPPromptsTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('handbook-mcp-dark.webp', home.text)
             self.assertIn('handbook-mcp-light.webp', home.text)
             self.assertIn('width="800" height="800"', home.text)
-            self.assertIn('class="privacy-note"', home.text)
-            for label in ('Core Scenarios', 'IT PM', 'Delivery Lead', 'TechLead', 'Product Ops', 'PMO'):
+            self.assertIn('class="privacy-strip"', home.text)
+            for label in ('Core Tasks', 'IT PM', 'Delivery Lead', 'TechLead', 'Product Ops', 'PMO'):
                 self.assertIn(label, home.text)
             self.assertIn('/connect?scenario=pm-1', home.text)
 
