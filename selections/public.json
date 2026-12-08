@@ -35,14 +35,14 @@
       "id": "AOM.Library",
       "language": "en",
       "title": "AI Operations Manager",
-      "version": "0.33.0"
+      "version": "0.33.1"
     }
   ],
   "scope": "authored_public_library_v1",
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.33.0-handbook-clients-and-industries"
+      "revision": "aom-0.33.1-english-only-web-fixes"
     }
   ],
   "unavailable_entries": [],

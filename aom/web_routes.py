@@ -11,7 +11,8 @@ from .discovery import kind_label, profile_route, question_routes
 from .guidance import BOOTSTRAP
 from .reading import ReadingView, external_url, material_label, unit_url
 from .scenarios import known_scenario_keys
-from .web import (ASSETS, BOOK, BRAND_NAME, CATALOG, HERO_MEDIA, ICON_64_PNG_BYTES, MARK_IMAGE,
+from .web import (ASSETS, BOOK, BRAND_NAME, CATALOG, DEFAULT_META_DESCRIPTION, HERO_MEDIA,
+                  ICON_64_PNG_BYTES, MARK_IMAGE, OG_CARD_PATH, PUBLIC_ORIGIN,
                   PRACTITIONER_RUBRICS, SCENARIOS, about_library, agent_spec_banner, ai_contrast_block,
                   at_a_glance_card, compact_privacy_strip, connect_url, edition_page, favicon_ico_bytes,
                   first_question, genre_badge, home_introduction, icons, layout,
@@ -37,8 +38,18 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         except AOMError:
             return None
 
+    def canonical_base(request=None):
+        if official:
+            return PUBLIC_ORIGIN
+        if public is not None:
+            return public.origin
+        if request is not None:
+            return site_origin(request)
+        return ''
+
     async def page(title, content, snapshot='unavailable', status=200, *, search_form=None,
-                   section='', catalogue='/catalogue', version='', corpus_status=None, scenario=None, unit_count=None):
+                   section='', catalogue='/catalogue', version='', corpus_status=None, scenario=None, unit_count=None,
+                   description='', canonical_path='', robots='', og_type='website', json_ld=None, request=None):
         edition_data = None
         visible_snapshot = None if official and snapshot == 'unavailable' else snapshot
         if official and snapshot != 'unavailable':
@@ -52,10 +63,16 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                 edition_data = corpus_status['data']
                 visible_snapshot = corpus_status['snapshot']
         resolved_version = version or (edition_data.get('server_version', '') if edition_data else '') or __version__
+        c_base = canonical_base(request)
+        effective_robots = robots or ('noindex' if status >= 400 else '')
+        canonical_url = (c_base + canonical_path) if (c_base and canonical_path and status < 400) else ''
+        og_img = (c_base + OG_CARD_PATH) if (official and c_base) else ((c_base + '/assets/icon-512-light.png') if c_base else '')
         body = layout(title, content, visible_snapshot, public=public is not None, section=section,
                       catalogue=catalogue, search=search_form, version=resolved_version, official=official,
                       edition_data=edition_data, contact_label=feedback.contact_label if feedback.enabled else '',
-                      scenario=scenario, unit_count=unit_count)
+                      scenario=scenario, unit_count=unit_count, description=description or DEFAULT_META_DESCRIPTION,
+                      canonical_url=canonical_url, robots=effective_robots, og_type=og_type,
+                      og_image=og_img, json_ld=json_ld)
         policy = ("default-src 'none'; style-src 'self' https://fonts.googleapis.com; img-src 'self' data:; "
                   "font-src https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
         if section == 'connect':
@@ -79,6 +96,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         'icon-512-dark.png': 'image/png',
         'handbook-mcp-light.webp': 'image/webp',
         'handbook-mcp-dark.webp': 'image/webp',
+        'og-card.png': 'image/png',
     }
     def _pack_mem_asset(raw_bytes, media_type):
         return (raw_bytes, media_type, '"' + sha256_bytes(raw_bytes)[:32] + '"')
@@ -95,7 +113,6 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         '/favicon.ico': _pack_mem_asset(favicon_ico_bytes(png32_raw), 'image/x-icon'),
         '/favicon.png': _pack_mem_asset(ICON_64_PNG_BYTES, 'image/png'),
         '/apple-touch-icon.png': _pack_mem_asset(apple_raw, 'image/png'),
-        '/robots.txt': _pack_mem_asset(b'User-agent: *\nAllow: /\n', 'text/plain; charset=utf-8'),
     }
 
     def _serve_mem_asset(request, entry):
@@ -124,6 +141,55 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
 
     async def root_asset(request):
         return _serve_mem_asset(request, root_assets.get(request.url.path))
+
+    async def robots_txt(request):
+        c_base = canonical_base(request)
+        lines = ['User-agent: *', 'Allow: /', 'Disallow: /search']
+        if c_base:
+            lines.append(f'Sitemap: {c_base}/sitemap.xml')
+        raw = ('\n'.join(lines) + '\n').encode('utf-8')
+        return _serve_mem_asset(request, _pack_mem_asset(raw, 'text/plain; charset=utf-8'))
+
+    async def sitemap_xml(request):
+        c_base = canonical_base(request)
+        status_res = await invoke('get_corpus_status', {})
+        lastmod = ''
+        snapshot = None
+        if status_res.get('status') == 'ok':
+            snapshot = status_res.get('snapshot')
+            built_at = status_res.get('data', {}).get('built_at', '')
+            if isinstance(built_at, str) and len(built_at) >= 10:
+                lastmod = built_at[:10]
+        paths = ['/', '/introduction', '/catalogue', '/connect', '/privacy']
+        if feedback.enabled:
+            paths.append('/feedback')
+        if official:
+            paths.extend(['/about', '/editions'])
+        if snapshot:
+            toc = await invoke('get_table_of_contents', {'publication': 'AOM.Library', 'expected_snapshot': snapshot})
+            if toc.get('status') == 'ok':
+                if any(p.get('id') == 'software-operations' for p in toc['data'].get('profiles', ())):
+                    paths.insert(4, '/software-operations')
+                sitemap_faces = load_unit_human_faces()
+                for row in sorted(toc['data'].get('sections', ()), key=lambda r: r['id']):
+                    if sitemap_faces.get(row['id'], {}).get('audience') == 'agent_spec':
+                        continue
+                    paths.append('/unit/' + quote(row['id'], safe=':._-'))
+            scenarios_cat = await load_scenarios_catalog(snapshot)
+            if scenarios_cat:
+                for sc in scenarios_cat.get('scenarios', ()):
+                    paths.append('/connect?' + urlencode({'scenario': sc['id']}))
+        lastmod_xml = f'<lastmod>{escape(lastmod)}</lastmod>' if lastmod else ''
+        entries_xml = ''.join(
+            f'<url><loc>{escape(c_base + p)}</loc>{lastmod_xml}</url>'
+            for p in paths
+        )
+        xml_bytes = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            + entries_xml + '</urlset>\n'
+        ).encode('utf-8')
+        return _serve_mem_asset(request, _pack_mem_asset(xml_bytes, 'application/xml; charset=utf-8'))
 
     async def error(result):
         code = result['error']['code']
@@ -251,7 +317,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                         '</dd></dl>' + anchor(unit_url(target, publication, snapshot), 'Read ' + target) + '</details>')
         return content
 
-    def card_html(card, snapshot, *, level=2, snippet=None, method_fit=None, exact_sections=()):
+    def card_html(card, snapshot, *, level=2, snippet=None, method_fit=None, exact_sections=(), face=None):
         uid = card['id']
         parent = unit_url(uid, card['publication'], snapshot)
         heading = anchor(parent, card['title'])
@@ -259,9 +325,17 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             heading = '<br>'.join(anchor(unit_url(s['id'], card['publication'], snapshot),
                                          s['title'] + (' (' + s['id'] + ')' if len(exact_sections) > 1 else ''))
                                   for s in exact_sections)
+        if face is not None:
+            audience = face.get('audience', 'practitioner')
+            minutes = face.get('reading_minutes')
+            read_time = (f'<span class="read-time">~{int(minutes)} min read</span>'
+                         if isinstance(minutes, int) and minutes > 0 else '')
+            meta_head = ('<div class="handbook-card-meta">' + genre_badge(card['kind'], audience=audience) +
+                         '<span class="id">' + escape(uid) + '</span>' + read_time + '</div>')
+        else:
+            meta_head = '<div class="id">' + escape(uid) + ' · ' + escape(kind_label(card['kind'], plural=False)) + '</div>'
         content = ('<article class="material-card" data-unit="' + escape(uid, quote=True) +
-                   '"><div class="id">' + escape(uid) + ' · ' + escape(kind_label(card['kind'], plural=False)) +
-                   '</div><h' + str(level) + '>' + heading + '</h' + str(level) + '>')
+                   '">' + meta_head + '<h' + str(level) + '>' + heading + '</h' + str(level) + '>')
         if exact_sections:
             content += '<p>' + anchor(parent, 'Read the complete material · ' + card['title']) + '</p>'
         if method_fit:
@@ -370,12 +444,16 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                                      'Read the public bibliography and source contributions') + '</p>'
         return content if rows or catalogue else ''
 
-    def section_navigation(rows, publication, snapshot):
+    def section_navigation(rows, publication, snapshot, *, current_section=''):
         if not rows:
             return ''
-        return '<details class="unit-toc" open><summary>Sections in this material</summary><ul>' + ''.join(
-            '<li>' + anchor(unit_url(row['id'], publication, snapshot), row['title']) +
-            ' <code>' + escape(row['id']) + '</code></li>' for row in rows) + '</ul></details>'
+        items = []
+        for row in rows:
+            href = escape(unit_url(row['id'], publication, snapshot), quote=True)
+            current = ' aria-current="page"' if row['id'] == current_section else ''
+            items.append(f'<li><a href="{href}"{current}>{escape(row["title"])}</a> '
+                         f'<code>{escape(row["id"])}</code></li>')
+        return '<details class="unit-toc" open><summary>Sections in this material</summary><ul>' + ''.join(items) + '</ul></details>'
 
     async def section_index(ids, publication, snapshot, known=None):
         result = dict(known or {})
@@ -386,13 +464,16 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                 result[uid] = {row['id']: row for row in detail['data']['sections']}
         return result
 
-    def question_links(cards, sections, publication, snapshot, *, linked=()):
+    def question_links(cards, sections, publication, snapshot, *, linked=(), allow_agent_specs=False):
         if publication != 'AOM.Library':
             return ''
+        faces = load_unit_human_faces()
         links = []
         for route in question_routes():
             sid = route['section']
             uid, _, subsection = sid.partition(':')
+            if not allow_agent_specs and faces.get(uid, {}).get('audience') == 'agent_spec':
+                continue
             if sid not in linked and uid in cards and (not subsection or sid in sections.get(uid, {})):
                 links.append(anchor(unit_url(sid, publication, snapshot), route['label'] + ' (' + sid + ')'))
         return ('<nav class="question-routes" aria-label="Operating questions"><p>' +
@@ -400,32 +481,26 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
 
     def situation_choices(data):
         suggestions = data.get('situation_suggestions')
-        if not suggestions:
+        if (not suggestions or suggestions.get('language') != 'en'
+                or suggestions.get('status') not in ('suggested', 'clarify')):
             return ''
-        ru = suggestions['language'] == 'ru'
-        heading = 'Материалы по ситуации' if ru else 'Materials by situation'
-        parts = ['<section class="question-routes" aria-labelledby="situation-choices" lang="' +
-                 ('ru' if ru else 'en') + '"><h2 id="situation-choices">' + heading + '</h2>']
+        faces = load_unit_human_faces()
+        parts = ['<section class="question-routes" aria-labelledby="situation-choices" lang="en">'
+                 '<h2 id="situation-choices">Materials by situation</h2>']
         if message := suggestions.get('message'):
             parts.append('<p>' + escape(message) + '</p>')
         if question := suggestions.get('question'):
             parts.append('<p><strong>' + escape(question) + '</strong></p>')
             if not suggestions['candidates']:
-                prompt = ('Добавьте ответ к описанию ситуации в поле поиска.'
-                          if ru else 'Add your answer to the situation in the search box.')
-                parts.append('<p>' + prompt + '</p>')
+                parts.append('<p>Add your answer to the situation in the search box.</p>')
         if suggestions['candidates']:
             if suggestions.get('matched_across_library'):
-                notice = ('Профильный фильтр указывает на обзорное руководство; материалы ниже подобраны по всей библиотеке.'
-                          if ru else 'The profile filter locates its overview guide; these candidates were matched across the whole library.')
-                parts.append('<p>' + notice + '</p>')
-            intro = ('Сверьте тип материала и условия применения с вашей ситуацией. Названия и условия приведены на языке оригинала.'
-                     if ru else 'Check each material type and condition below before choosing.')
-            parts.append('<p>' + intro + '</p><ul lang="en">')
+                parts.append('<p>The profile filter locates its overview guide; these candidates were matched across the whole library.</p>')
+            parts.append('<p>Check each material type and condition below before choosing.</p><ul lang="en">')
             for item in suggestions['candidates']:
                 target = item['request']['arguments']
                 url = unit_url(target['section'], target['publication'], target['expected_snapshot'])
-                badge = '<span class="kind-label">' + escape(kind_label(item['kind'])) + '</span> '
+                badge = genre_badge(item['kind'], audience=faces.get(item['unit'], {}).get('audience', 'practitioner')) + ' '
                 link = anchor(url, item['title'] + ' (' + item['unit'] + ')')
                 parts.append('<li class="material-card">' + badge + link + '<p>' + escape(item['when']) + '</p></li>')
             parts.append('</ul>')
@@ -560,8 +635,8 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         status = await invoke('list_publications', {'expected_snapshot': query['snapshot']} if query else {})
         if status['status'] != 'ok':
             if status['error']['code'] == 'snapshot_mismatch':
-                return await page('Edition changed', '<p>This edition is no longer current. ' +
-                                  anchor('/software-operations', 'Open current Software Operations') + '</p>',
+                return await page('Edition changed', '<h1>Edition changed</h1><p>The handbook has been updated since this pinned link was shared.</p><p>' +
+                                  '<a class="button" href="/software-operations">Open current Software Operations</a></p>',
                                   status['snapshot'], 409)
             return await error(status)
         publication, snapshot = 'AOM.Library', status['snapshot']
@@ -582,7 +657,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             return RedirectResponse(source, status_code=303, headers={'Cache-Control': 'no-store'})
         catalogue = contents_url(publication, snapshot)
         scenarios_catalog = await load_scenarios_catalog(snapshot)
-        content = ('<nav aria-label="Reading location">' + anchor('/', 'Library') + ' / Software Operations</nav>'
+        content = ('<nav class="breadcrumb" aria-label="Reading location">' + anchor('/', 'Library') + ' / Software Operations</nav>'
                    '<h1>Software Operations</h1><h2>What do you need to decide?</h2>'
                    '<p>Choose a question about software delivery, a product or an IT service. '
                    'If a customer commitment and a wider product investment are both at stake, '
@@ -610,7 +685,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                     '<h2>Complete guides</h2>' + full_profile_link(profile, snapshot) +
                     search_suggestions(profile.get('subprofiles', ()), snapshot) +
                     '<p>' + anchor(catalogue, 'Browse all AOM materials') + '</p>')
-        return await page('Software Operations', content, snapshot, catalogue=catalogue)
+        return await page('Software Operations', content, snapshot, section='catalogue', catalogue=catalogue, unit_count=len(toc['data']['sections']), canonical_path='/software-operations', request=request)
 
     def handbook_card_html(card, face, snapshot, *, level=3):
         uid = card['id']
@@ -647,11 +722,36 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         url = contents_url(publication, snapshot)
         scenarios_catalog = await load_scenarios_catalog(snapshot)
         unit_count = len(cards)
+        home_faces = load_unit_human_faces() if publication == 'AOM.Library' else {}
+        agent_spec_count = sum(1 for uid in cards if home_faces.get(uid, {}).get('audience') == 'agent_spec')
+        practitioner_count = unit_count - agent_spec_count
+        if agent_spec_count and practitioner_count > 0:
+            spec_noun = 'AI routing spec' if agent_spec_count == 1 else 'AI routing specs'
+            hero_count_html = (
+                f'<strong>{practitioner_count} practical methods, calculation models, and worked cases</strong> '
+                f'(plus {agent_spec_count} {spec_noun})'
+            )
+            intro_desc = (
+                f'Overview of the Applied Operations Management Handbook: {practitioner_count} practical methods, '
+                f'calculation models, and worked cases ({unit_count} total materials) readable in your browser or via MCP.'
+            )
+            home_desc = (
+                f'An open, zero-data handbook of {practitioner_count} practical operations methods, calculation models, '
+                f'and worked cases (plus {agent_spec_count} {spec_noun}; {unit_count} materials total). '
+                'Read in your browser or connect your AI assistant via MCP.'
+            )
+        else:
+            hero_count_html = f'<strong>{unit_count} practical methods, calculation models, and worked cases</strong>'
+            intro_desc = (
+                f'Overview of the Applied Operations Management Handbook: read {unit_count} handbook materials '
+                'in your browser or connect your AI assistant via MCP.'
+            )
+            home_desc = DEFAULT_META_DESCRIPTION
         if request.url.path == '/introduction':
             sections = await section_index(set(cards) & {'OM.G04', 'OM.G05'}, publication, snapshot)
             reading_urls = {sid: unit_url(sid, publication, snapshot)
                             for guide_sections in sections.values() for sid in guide_sections}
-            for uid in ('OM.C02', 'OM.P12'):
+            for uid in ('OM.C02', 'OM.P12', 'OM.P13', 'OM.P15', 'OM.P10'):
                 if uid in cards:
                     reading_urls[uid] = unit_url(uid, publication, snapshot)
             content = home_introduction(
@@ -664,22 +764,23 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             )
             return await page('What is the Applied Operations Management Handbook?', content, snapshot,
                               section='introduction', catalogue=url, version=selected.get('version', ''),
-                              search_form='', unit_count=unit_count)
+                              search_form='', unit_count=unit_count, canonical_path='/introduction',
+                              description=intro_desc,
+                              request=request)
         contrast_urls = {uid: unit_url(uid, publication, snapshot) for uid in ('OM.C02', 'OM.P12') if uid in cards}
         # Screen 1: Hero
         content = (
             '<div class="hero"><div class="hero-copy">'
-            '<div class="kicker">' + escape(BRAND_NAME) + '</div>'
+            '<div class="kicker">Open Methods Library &amp; MCP Server</div>'
             '<h1>Applied Operations Management <em>Handbook</em></h1>'
-            f'<p class="lead"><strong>{unit_count} practical methods, calculation models, and worked cases</strong> '
+            f'<p class="lead">{hero_count_html} '
             'for managers who plan, run, and improve day-to-day work — readable on this site or connected directly to your AI assistant.</p>'
             '<div class="actions hero-actions">'
             '<a class="button" href="/connect">Connect your AI →</a>'
             f'<a class="button secondary" href="{escape(url, quote=True)}">Browse the Handbook ({unit_count}) →</a>'
             '</div>'
-            '<p class="hero-trust">CC BY 4.0 / MIT · Works in English, Russian &amp; your team’s language · '
-            'No personal data collected · <a href="/introduction">What is the Applied Operations Management Handbook? '
-            '<span>How to use it on this site or with your AI</span></a></p>'
+            '<p class="hero-trust">CC BY 4.0 / MIT · Use with your AI in any language · '
+            'No personal data collected · <a href="/introduction">New here? How to use the handbook on this site or with AI →</a></p>'
             '</div>'
             + (HERO_MEDIA if 'OM.G04' in cards else '') + '</div>'
         )
@@ -709,7 +810,9 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         # Screen 4: Six operating profiles (3x2) + quick entries OM.G06 / OM.G07 + 2-line privacy block
         profile_ids = {profile['request']['arguments']['section'] for profile in catalogue['data']['profiles']}
         if profile_ids:
-            content += '<section class="home-section"><h2>Six operating profiles — beyond software teams</h2><div class="profiles">'
+            content += ('<section class="home-section"><h2>Six operating profiles — beyond software teams</h2>'
+                        '<p>Software Operations plus five physical, fulfillment, field-service, appointment, and back-office domains.</p>'
+                        '<div class="profiles">')
         for profile in catalogue['data']['profiles']:
             uid = profile['request']['arguments']['section']
             heading = profile['title']
@@ -744,8 +847,29 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             )
         content += compact_privacy_strip(official=official)
         content += '<p class="hint"><a href="/llms.txt">Connection details for agents</a></p>'
+        home_base = canonical_base(request)
+        home_ld = {
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            'name': BRAND_NAME,
+            'alternateName': 'AOM Handbook',
+            'inLanguage': 'en',
+            'isAccessibleForFree': True,
+            'license': 'https://creativecommons.org/licenses/by/4.0/',
+            'description': home_desc,
+        }
+        if home_base:
+            home_ld['url'] = home_base + '/'
+            home_ld['potentialAction'] = {
+                '@type': 'SearchAction',
+                'target': home_base + '/search?q={search_term_string}',
+                'query-input': 'required name=search_term_string',
+            }
+        if official:
+            home_ld['author'] = {'@type': 'Person', 'name': 'Anna Lubenchenko'}
         return await page(BRAND_NAME, content, snapshot, section='home', catalogue=url,
-                          version=selected.get('version', ''), search_form='', unit_count=unit_count)
+                          version=selected.get('version', ''), search_form='', unit_count=unit_count,
+                          description=home_desc, canonical_path='/', json_ld=home_ld, request=request)
 
     async def contents(request: Request):
         pub = request.path_params['publication']
@@ -765,9 +889,9 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                         retry_filters['kind'] = request.query_params['kind']
                     if request.query_params.get('topic') in valid_topics:
                         retry_filters['topic'] = request.query_params['topic']
-                    content = ('<h1>Edition changed</h1><p>This catalogue link refers to snapshot <code>' +
-                               escape(requested_snapshot) + '</code>.</p><p>' +
-                               anchor(contents_url(pub, current_snapshot, **retry_filters), 'Open the current catalogue') + '</p>')
+                    content = ('<h1>Edition changed</h1><p>The handbook has been updated since this pinned catalogue link was shared '
+                               '(snapshot <code>' + escape(requested_snapshot) + '</code>).</p><p><a class="button" href="' +
+                               escape(contents_url(pub, current_snapshot, **retry_filters), quote=True) + '">Open the current catalogue</a></p>')
                     return await page('Edition changed', content, current_snapshot, status=409)
             return await error(result)
         snapshot = result['snapshot']
@@ -854,7 +978,9 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                 + '<div class="handbook-grid">' + agent_cards_html + '</div>'
             )
             content += (
-                '<div class="catalogue-tabs">'
+                f'<p class="catalogue-summary">{len(rows)} materials in this edition: '
+                f'{len(practitioner_rows)} for managers &amp; teams and {len(agent_rows)} for AI agents &amp; integrators.</p>'
+                '<div class="catalogue-tabs" role="radiogroup" aria-label="Choose handbook view">'
                 '<input class="tab-input" type="radio" name="catalogue-contour" id="cat-tab-practitioner" checked>'
                 '<input class="tab-input" type="radio" name="catalogue-contour" id="cat-tab-agent">'
                 '<fieldset class="tab-group"><legend>Choose handbook view</legend>'
@@ -879,9 +1005,16 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             ]
             content += '<div class="handbook-grid">' + ''.join(ordered[:12]) + '</div>'
             if len(ordered) > 12:
-                content += '<details class="more"><summary>Show more materials</summary><div class="handbook-grid">' + ''.join(ordered[12:]) + '</div></details>'
+                rem = len(ordered) - 12
+                content += (f'<details class="more"><summary>Show remaining {rem} materials ({len(ordered)} total)</summary>'
+                            '<div class="handbook-grid">' + ''.join(ordered[12:]) + '</div></details>')
+        is_default_cat = bool(pub == 'AOM.Library' and not kind and not topic)
+        cat_desc = (DEFAULT_META_DESCRIPTION if is_default_cat
+                    else f'Filtered handbook catalogue ({len(rows)} materials) in the Applied Operations Management Handbook.')
         return await page('Handbook Catalogue', content, snapshot, section='catalogue',
-                          catalogue=contents_url(pub, snapshot), search_form='', unit_count=unit_count)
+                          catalogue=contents_url(pub, snapshot), search_form='', unit_count=unit_count,
+                          description=cat_desc, canonical_path=('/catalogue' if is_default_cat else ''),
+                          robots=('' if is_default_cat else 'noindex, follow'), request=request)
 
     async def current_unit_link(args, snapshot):
         section = args['section']
@@ -905,7 +1038,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                 section, through = uid, None
                 note = '<p>The original selection has no matching view in this edition. Open the complete material below.</p>'
         label = 'Open the current edition of ' + section + (' through ' + through if through else '')
-        return note + '<p>' + anchor(unit_url(section, publication, snapshot, through=through), label) + '</p>'
+        return note + '<p><a class="button" href="' + escape(unit_url(section, publication, snapshot, through=through), quote=True) + '">' + escape(label) + '</a></p>'
 
     async def stale_unit(args, mismatch):
         snapshot = mismatch['snapshot']
@@ -919,8 +1052,8 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         current = await current_unit_link(args, snapshot)
         if not (historical or current):
             return await error(mismatch)
-        content = ('<h1>Edition changed</h1><p>This citation refers to snapshot <code>'
-                   + escape(args['expected_snapshot']) + '</code>.</p>' + historical + current)
+        content = ('<h1>Edition changed</h1><p>The handbook has been updated since this pinned citation was created '
+                   '(snapshot <code>' + escape(args['expected_snapshot']) + '</code>).</p>' + historical + current)
         return await page('Edition changed', content, snapshot, status=409)
 
     def material_references(request, card, args, snapshot, shareable):
@@ -930,12 +1063,13 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         if shareable:
             current = origin + unit_url(section, publication, through=through)
             content += ('<details id="share-material"><summary>Share current material</summary>'
-                        '<p>Copy this link to share the current version.</p>' +
+                        '<p>Floating link for chat and notes — always opens the latest published edition:</p>' +
                         anchor(current, current) + '</details>')
         pinned = origin + unit_url(section, publication, snapshot, through=through)
         selection = section + (' through ' + through if through else '')
         citation = f"{card['title']} ({selection}), version {card['unit_version']}. {publication}."
-        return (content + '<details id="cite-edition"><summary>Cite this edition</summary><p>' +
+        return (content + '<details id="cite-edition"><summary>Cite this edition</summary>'
+                '<p>Permanent citation pinned to this exact snapshot for policies, audits, and papers:</p><p>' +
                 escape(citation) + ' ' + anchor(pinned, pinned) +
                 ' · Snapshot <code>' + escape(snapshot[:12]) + '</code></p></details></div>')
 
@@ -1034,12 +1168,15 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             requested = view.linked_section_units(data['text']) | (set(cards) & {'OM.G04', 'OM.G08', 'OM.G09'})
             sections = await section_index(requested, args['publication'], snapshot, sections)
             view.sections = sections
-            routes = question_links(cards, sections, args['publication'], snapshot)
+            unit_faces = load_unit_human_faces() if args['publication'] == 'AOM.Library' else {}
+            is_unit_agent_spec = bool(unit_faces.get(card['id'], {}).get('audience') == 'agent_spec')
+            routes = question_links(cards, sections, args['publication'], snapshot, allow_agent_specs=is_unit_agent_spec)
             if card['id'] != 'OM.G04':
                 diag_html = diagnostic_routes_html(toc['data'].get('diagnostic_routes', ()), args['publication'], snapshot)
             if backlinks_res['status'] == 'ok':
                 incoming_html = incoming_backlinks_html(backlinks_res['data'].get('links', ()), snapshot, cards)
-            content += section_navigation(toc['data']['sections'], args['publication'], snapshot)
+            content += section_navigation(toc['data']['sections'], args['publication'], snapshot,
+                                          current_section=args['section'] if selected else '')
         else:
             view = ReadingView(card, [], snapshot)
         title = sections.get(card['id'], {}).get(args['section'], {}).get('title', card['title'])
@@ -1100,8 +1237,38 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         content += '<details><summary>View source — exact canonical Markdown</summary><pre id="canonical-text">' + escape(data['text']) + '</pre></details>'
         content += routes + diag_html + relationships(card, snapshot, cards) + incoming_html + sources(card, snapshot, sections)
         content += '<p class="meta">Content SHA-256: <code>' + escape(data['content_sha256']) + '</code></p></article></div>'
-        return await page(title, content, snapshot, catalogue=catalogue_url, scenario=scenario,
-                    search_form=filter_form(catalogue['data'].get('facets', {}), snapshot) if navigation_available else '')
+        if face and face.get('when_you_need_this') and face.get('what_you_get'):
+            unit_desc = f"{face['when_you_need_this']} {face['what_you_get']}"
+        else:
+            unit_desc = card.get('intended_use') or DEFAULT_META_DESCRIPTION
+        unit_canon = ('/unit/' + quote(card['id'] if (not selected or 'through' in args) else args['section'], safe=':._-')
+                      if args['publication'] == 'AOM.Library' else '')
+        unit_robots = 'noindex, follow' if 'through' in args else ''
+        unit_ld = None
+        if not selected and args['publication'] == 'AOM.Library':
+            u_base = canonical_base(request)
+            unit_ld = {
+                '@context': 'https://schema.org',
+                '@type': 'TechArticle',
+                'headline': title,
+                'identifier': card['id'],
+                'version': card['unit_version'],
+                'description': unit_desc,
+                'inLanguage': 'en',
+                'isAccessibleForFree': True,
+                'license': 'https://creativecommons.org/licenses/by/4.0/',
+                'isPartOf': {'@type': 'CreativeWorkSeries', 'name': BRAND_NAME},
+            }
+            if u_base and unit_canon:
+                unit_ld['url'] = u_base + unit_canon
+            if official:
+                unit_ld['author'] = {'@type': 'Person', 'name': 'Anna Lubenchenko'}
+            if face and isinstance(face.get('reading_minutes'), int) and face['reading_minutes'] > 0:
+                unit_ld['timeRequired'] = f"PT{int(face['reading_minutes'])}M"
+        return await page(title, content, snapshot, section='catalogue', catalogue=catalogue_url, scenario=scenario,
+                    search_form=filter_form(catalogue['data'].get('facets', {}), snapshot) if navigation_available else '',
+                    unit_count=len(cards) if cards else None, description=unit_desc, canonical_path=unit_canon,
+                    robots=unit_robots, og_type='article', json_ld=unit_ld, request=request)
 
     async def search(request: Request):
         if not request.query_params.get('q') and 'cursor' not in request.query_params:
@@ -1136,9 +1303,9 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                         retry_params['detail_level'] = args['detail_level']
                     if isinstance(args.get('limit'), int) and 1 <= args['limit'] <= 1000:
                         retry_params['limit'] = args['limit']
-                    content = ('<h1>Edition changed</h1><p>This search link refers to snapshot <code>' +
-                               escape(args.get('expected_snapshot', '')) + '</code>.</p><p>' +
-                               anchor('/search?' + urlencode(retry_params), 'Run this search in the current edition') + '</p>')
+                    content = ('<h1>Edition changed</h1><p>The handbook has been updated since this search link was shared '
+                               '(snapshot <code>' + escape(args.get('expected_snapshot', '')) + '</code>).</p><p><a class="button" href="' +
+                               escape('/search?' + urlencode(retry_params), quote=True) + '">Run this search in the current edition</a></p>')
                     return await page('Edition changed', content, current_snapshot, status=409, search_form='')
             return await error(result)
         snapshot = result['snapshot']
@@ -1165,8 +1332,8 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         if catalogue['status'] != 'ok': return await error(catalogue)
         data = result['error'] if rejected else result['data']
         suggestion = data.get('situation_suggestions', {})
-        ru = suggestion.get('language') == 'ru'
-        selected = suggestion.get('status') in ('suggested', 'clarify')
+        selected = (suggestion.get('language') == 'en'
+                    and suggestion.get('status') in ('suggested', 'clarify'))
         if rejected:
             limits, received = data['details']['limits'], data['details']['received']
             content = ('<h1>Search was not run</h1><p>' + escape(data['message']) + '</p><p>' +
@@ -1177,26 +1344,29 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         else:
             count = data['total_matches']
             match_mode = data.get('match_mode', 'strict_and')
-            heading = '<h1 lang="ru">Результаты поиска</h1>' if ru else '<h1>Search results</h1>'
-            if ru:
-                if count and match_mode == 'stemmed_quorum':
-                    summary = f'По частичному совпадению основ слов с учётом фильтров найдено материалов — {count} (точных совпадений всех слов нет).'
-                elif count:
-                    summary = f'По всем словам запроса с учётом фильтров найдено материалов — {count}.'
-                else:
-                    summary = 'Совпадений по всем словам запроса с учётом фильтров нет.'
-            elif count and match_mode == 'stemmed_quorum':
+            has_filters = bool(args.get('kind') or args.get('topic'))
+            if count and match_mode == 'stemmed_quorum':
                 noun = 'material' if count == 1 else 'materials'
-                summary = f'{count} matching {noun} by stemmed word quorum for these filters (no material matched every search word).'
+                f_note = ' and filters' if has_filters else ''
+                summary = f'{count} matching {noun} by stemmed word quorum{f_note} (no material matched all the search words).'
             elif count:
                 noun = 'material' if count == 1 else 'materials'
-                summary = f'{count} matching {noun} for these words and filters.'
+                f_note = ' and filters' if has_filters else ''
+                summary = f'{count} matching {noun} for these search words{f_note}.'
             else:
-                summary = 'No material matched all the search words and filters.'
-            content = heading + situation_choices(data)
-            content += ('<p lang="ru">' if ru else '<p>') + summary + '</p>'
+                f_note = ' and filters' if has_filters else ''
+                summary = f'No material matched all the search words{f_note}.'
+            content = '<h1>Search results</h1>' + situation_choices(data) + '<p>' + summary + '</p>'
+            has_non_ascii_alpha = any(ord(ch) > 127 and ch.isalpha() for ch in args.get('query', ''))
+            if count == 0 and has_non_ascii_alpha:
+                content += (
+                    '<aside class="recovery"><h2>Searching in another language?</h2>'
+                    '<p>This website and its search index are published in English. Try short English operating terms '
+                    'below, or <a href="/connect">connect your AI assistant via MCP</a> to work through your case '
+                    'in your own working language.</p></aside>'
+                )
         questions = search_work_questions(data, snapshot)
-        if suggestion and questions:
+        if selected and questions:
             questions = '<details><summary>Working questions and other choices</summary>' + questions + '</details>'
         empty = not rejected and data['total_matches'] == 0
         if empty:
@@ -1224,22 +1394,22 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         if not exact_first:
             navigation += search_recovery(data, snapshot)
         if navigation and selected:
-            label = ('<summary lang="ru">Другие способы поиска в библиотеке</summary>'
-                     if ru else '<summary>Other ways to search the library</summary>')
-            navigation = '<details>' + label + navigation + '</details>'
+            navigation = '<details><summary>Other ways to search the library</summary>' + navigation + '</details>'
         content += navigation
+        search_faces = load_unit_human_faces() if publication == 'AOM.Library' else {}
         for row in data.get('results', []):
             matching = row.get('matching_section')
             exact = ([matching, *row.get('other_matching_sections', [])]
                      if matching and 'request' in matching else [])
             content += card_html(row['unit'], snapshot, snippet=row['snippet'],
-                                 method_fit=row.get('method_fit'), exact_sections=exact)
+                                 method_fit=row.get('method_fit'), exact_sections=exact,
+                                 face=search_faces.get(row['unit']['id']))
             if matching and not exact:
                 content += '<p>' + anchor(unit_url(matching.get('section', matching.get('id', '')), row['citation']['publication'], snapshot), 'Read the matching section') + '</p>'
         if exact_first:
             content += search_recovery(data, snapshot)
         if not rejected and not selected and not data['results']:
-            content += ('<p>No materials matched these literal words and filters. This does not establish '
+            content += (f'<p>No materials matched these literal words{" and filters" if (args.get("kind") or args.get("topic")) else ""}. This does not establish '
                         'that a useful method is absent. Choose a shorter English query '
                         'or follow an available operating question. Read the selected method before applying it.</p>')
         content += '<p>' + anchor(contents_url(publication, snapshot), 'Browse available topics and materials') + '</p>'
@@ -1254,7 +1424,9 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             content += anchor('/search?' + urlencode(parameters), 'Next page')
         return await page('Search', content, snapshot, status=400 if rejected else 200, search_form='',
                     catalogue=contents_url(publication, snapshot), section='catalogue',
-                    corpus_status=search_corpus_status)
+                    corpus_status=search_corpus_status,
+                    description='Search results in the Applied Operations Management Handbook.',
+                    robots='noindex, follow', request=request)
 
     async def connect(request):
         selected = request.query_params.getlist('scenario')
@@ -1306,7 +1478,8 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
               The connector should show <strong>Connected</strong> and list
               <code>get_corpus_status</code> under <strong>Read-only tools</strong>.</li>
               <li>Open a new Claude chat and paste this prompt.
-              <pre>{escape(claude_prompt)}</pre>
+              <pre id="claude-verify-prompt" tabindex="-1">{escape(claude_prompt)}</pre>
+              <div class="copy-actions"><button class="button secondary" type="button" data-copy-target="claude-verify-prompt" data-copy-status="claude-verify-status" data-copy-label="Claude verification prompt" hidden>Copy verification prompt</button><span id="claude-verify-status" class="copy-status" role="status"></span></div>
               If Claude asks for permission, choose <strong>Allow once</strong>.</li>
               <li>Expand the tool activity in the chat and select <strong>Get corpus status</strong>.
               Under <strong>Response</strong>, a successful call returns <code>"status": "ok"</code>,
@@ -1348,7 +1521,17 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             return await page('Task unavailable', '<h1>This task is unavailable in the current edition</h1>'
                               '<p><a href="/connect">Open the connection guide</a>.</p>', snapshot, status=404)
         scenario = resolved_selected if selected else next(iter(choices), None)
-        return await page('Connect to ' + BRAND_NAME,
+        selected_sc = (
+            next((item for item in scenarios_catalog.get('scenarios', ()) if item['id'] == resolved_selected), None)
+            if (selected and resolved_selected and scenarios_catalog) else None
+        )
+        conn_title = f"{selected_sc['title']} — Connect to {BRAND_NAME}" if selected_sc else ('Connect to ' + BRAND_NAME)
+        conn_desc = (
+            f"{selected_sc['summary']} Deliverable: {selected_sc['deliverable_badge']}."
+            if selected_sc else DEFAULT_META_DESCRIPTION
+        )
+        conn_canon = f"/connect?scenario={resolved_selected}" if selected_sc else '/connect'
+        return await page(conn_title,
             '<section class="connect"><nav class="breadcrumb" aria-label="Connection location"><a href="/">Overview</a> / Connect your AI</nav>'
             '<div class="kicker">Step 1 · Model Context Protocol</div><h1>Connect your MCP client</h1>'
             '<p class="lead">Use the Applied Operations Management Handbook directly inside your AI assistant. '
@@ -1357,6 +1540,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             '<label for="server-address">Server address</label><div class="copy-row"><input id="server-address" readonly value="' +
             escape(origin + '/mcp', quote=True) + '"><button class="button secondary" id="copy-address" type="button" hidden>Copy address</button></div>'
             '<div id="copy-status" class="copy-status" role="status"></div>'
+            '<noscript><p class="hint">Select the server address above and copy it.</p></noscript>'
             '<p>Authentication: none. The eight read-only tools serve this public English handbook. '
             'Keep client records, personal data, and secrets inside your own chat.</p>'
             '<nav class="aux-links" aria-label="Client instructions">' + guide_link +
@@ -1369,7 +1553,8 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             '<div class="connection-reference-body">'
             '<h2 id="codex">Connect from Codex</h2>'
             '<p>Paste this prompt into the Codex chat where you want to use the handbook.</p>'
-            '<pre>' + escape(codex_prompt) + '</pre>' + claude_guide +
+            '<pre id="codex-verify-prompt" tabindex="-1">' + escape(codex_prompt) + '</pre>'
+            '<div class="copy-actions"><button class="button secondary" type="button" data-copy-target="codex-verify-prompt" data-copy-status="codex-verify-status" data-copy-label="Codex verification prompt" hidden>Copy verification prompt</button><span id="codex-verify-status" class="copy-status" role="status"></span></div>' + claude_guide +
             '<h2>After connecting</h2><p><a href="#first-question">Return to your prompt</a>.</p>'
             '<p>Test the connection by asking your client to call <code>get_corpus_status</code> '
             'and <code>list_publications</code>, then read a complete method. '
@@ -1408,7 +1593,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             'For a single source check, you can also open the cited method directly.</p>'
             '<p>The server uses no model API key. Your client model and this hosting service have separate costs.</p>'
             '</div></details></section>',
-            snapshot, section='connect', corpus_status=result, scenario=scenario if selected else None)
+            snapshot, section='connect', corpus_status=result, scenario=scenario if selected else None, description=conn_desc, canonical_path=conn_canon, request=request)
 
     # The operator notice is a trusted HTML fragment in the reviewed source package.
     # Load it once, independently of the active corpus or its serving disposition.
@@ -1459,7 +1644,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             'channels.</p>')
 
     async def privacy(request):
-        return await page('Privacy Guarantee — No Personal Data Processing', privacy_text, snapshot=None)
+        return await page('Privacy Guarantee — No Personal Data Processing', privacy_text, snapshot=None, canonical_path='/privacy', description='Zero-data privacy guarantee for Applied Operations Management Handbook: no accounts, cookies, analytics trackers, or request logs across web and MCP.', request=request)
 
     async def contact(request):
         material = None
@@ -1471,17 +1656,22 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                 if rows and rows[0]['id'] == ids[0]:
                     material = rows[0]['unit']
         return await page('Contact and feedback', feedback.page(anchor, material), snapshot=None,
-                          search_form='', section='feedback')
+                          search_form='', section='feedback', canonical_path='/feedback',
+                          robots=('noindex, follow' if ids else ''),
+                          description='Ask the author of the Applied Operations Management Handbook about applying a method or share an anonymized outcome.',
+                          request=request)
 
     async def about(request):
-        return await page('About, provenance & feedback', about_library(feedback.contact_label if feedback.enabled else '', official=official), snapshot=None, search_form='')
+        return await page('About, provenance & feedback', about_library(feedback.contact_label if feedback.enabled else '', official=official), snapshot=None, search_form='', canonical_path='/about', description='Authorship, bibliographic sources, and CC BY 4.0 / MIT licensing for the Applied Operations Management Handbook.', request=request)
 
     async def editions(request):
         result = await invoke('get_corpus_status', {})
         if result['status'] != 'ok':
             return await error(result)
         return await page('Source editions & update status', edition_page(result), result['snapshot'],
-                    corpus_status=result, search_form='')
+                    corpus_status=result, search_form='', canonical_path='/editions',
+                    description='Active snapshot ID, build timestamp, and source revision status served across the website and MCP endpoint.',
+                    request=request)
 
     async def health(request):
         ready = await anyio.to_thread.run_sync(library.ready, ready_snapshot, limiter=health_threads)
@@ -1515,7 +1705,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
     return [
         Route('/', home), Route('/introduction', home), Route('/catalogue', catalogue_entry), Route('/assets/{name}', asset),
         Route('/favicon.ico', root_asset), Route('/favicon.png', root_asset),
-        Route('/apple-touch-icon.png', root_asset), Route('/robots.txt', root_asset),
+        Route('/apple-touch-icon.png', root_asset), Route('/robots.txt', robots_txt), Route('/sitemap.xml', sitemap_xml),
         Route('/llms.txt', agent_guide), Route(catalog_path, ai_catalog),
         Route('/publication/{publication}', contents), Route('/unit/{unit}', unit),
         Route('/software-operations', software_operations),

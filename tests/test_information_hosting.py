@@ -148,9 +148,12 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn('Filter counts cover the full publication', catalogue_response.text)
         async with self.web() as web:
             g06_page = self.html(await web.get('/unit/OM.G06', params=self.params()))
-        for sid in ('OM.G04:operating-questions', 'OM.G09:choose-the-method'):
-            route = next(url for url in g06_page.links if urlsplit(url).path == '/unit/' + sid)
-            self.assertEqual([self.snapshot], parse_qs(urlsplit(route).query)['snapshot'])
+            g04_page = self.html(await web.get('/unit/OM.G04', params=self.params()))
+        route = next(url for url in g06_page.links if urlsplit(url).path == '/unit/OM.G09:choose-the-method')
+        self.assertEqual([self.snapshot], parse_qs(urlsplit(route).query)['snapshot'])
+        self.assertFalse(any(urlsplit(url).path == '/unit/OM.G04:operating-questions' for url in g06_page.links))
+        agent_route = next(url for url in g04_page.links if urlsplit(url).path == '/unit/OM.G04:operating-questions')
+        self.assertEqual([self.snapshot], parse_qs(urlsplit(agent_route).query)['snapshot'])
 
     async def test_home_software_card_ends_with_full_guide_link_and_opens_profile(self):
         async with self.web() as web:
@@ -191,9 +194,9 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             home = self.html(response)
             (label, link), = [(label, url) for label, url in zip(home.labels, home.links, strict=True)
                               if urlsplit(url).path == '/introduction']
-            title = 'What is the Applied Operations Management Handbook?'
+            title = 'New here?'
             self.assertIn(title, label)
-            self.assertTrue(label.split(title, 1)[1].strip(), 'Include the summary in the clickable card.')
+            self.assertTrue(label.split(title, 1)[1].strip(), 'Include the summary in the clickable link.')
             landmarks = ('Applied Operations Management <em>Handbook</em>', 'Ordinary AI vs AI + AOM Handbook',
                          'Start with a working scenario', 'Six operating profiles — beyond software teams')
             positions = [response.text.index(landmark) for landmark in landmarks]
@@ -331,23 +334,31 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                     self.assertIn('<h2>Start with your situation</h2>', response.text)
                     if path == '/introduction':
                         self.assertIn('Unsure where to start?', response.text)
-                    starts = [
-                        ('OM.G04:start-observation',
-                         'Investigate an observed problem' if path == '/introduction' else 'Describe what is happening'),
-                        ('OM.G04:start-proposed-change',
-                         'Assess a proposed change' if path == '/introduction' else 'Check a proposed change'),
-                    ]
-                    for sid, label in starts:
-                        url = page.href_for(label)
-                        self.assertEqual('/unit/' + sid, urlsplit(url).path)
-                        self.assertEqual({'publication': ['AOM.Library'], 'snapshot': [self.snapshot]},
-                                         parse_qs(urlsplit(url).query))
-                        read = self.html(await web.get(url))
-                        expected, _ = select_text(self.source('OM.G04'), 'OM.G04', sid)
-                        self.assertEqual(expected, ''.join(read.canonical))
-                        for next_section in ('diagnostic-ground-request', 'diagnostic-prepare-next-step'):
-                            self.assertTrue(any(urlsplit(link).path == '/unit/OM.G04:' + next_section
-                                                for link in read.links))
+                    if path == '/introduction':
+                        for uid, label in [('OM.P15', 'Investigate an observed problem'),
+                                           ('OM.P13', 'Assess a proposed change')]:
+                            url = page.href_for(label)
+                            self.assertEqual('/unit/' + uid, urlsplit(url).path)
+                            self.assertEqual({'publication': ['AOM.Library'], 'snapshot': [self.snapshot]},
+                                             parse_qs(urlsplit(url).query))
+                            read = self.html(await web.get(url))
+                            self.assertEqual(self.source(uid), ''.join(read.canonical))
+                    else:
+                        starts = [
+                            ('OM.G04:start-observation', 'Describe what is happening'),
+                            ('OM.G04:start-proposed-change', 'Check a proposed change'),
+                        ]
+                        for sid, label in starts:
+                            url = page.href_for(label)
+                            self.assertEqual('/unit/' + sid, urlsplit(url).path)
+                            self.assertEqual({'publication': ['AOM.Library'], 'snapshot': [self.snapshot]},
+                                             parse_qs(urlsplit(url).query))
+                            read = self.html(await web.get(url))
+                            expected, _ = select_text(self.source('OM.G04'), 'OM.G04', sid)
+                            self.assertEqual(expected, ''.join(read.canonical))
+                            for next_section in ('diagnostic-ground-request', 'diagnostic-prepare-next-step'):
+                                self.assertTrue(any(urlsplit(link).path == '/unit/OM.G04:' + next_section
+                                                    for link in read.links))
 
     async def test_approval_search_and_short_page_open_the_same_waiting_decision(self):
         short = 'OM.G04:approval-wait'
@@ -897,7 +908,8 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                 'snapshot': self.snapshot,
             })
             self.assertEqual(200, across.status_code)
-            self.assertIn('подобраны по всей библиотеке', across.text)
+            self.assertIn('Searching in another language?', across.text)
+            self.assertNotIn('lang="ru"', across.text)
 
             stale = '0' * 64
             stale_cat = await web.get('/publication/AOM.Library', params={'snapshot': stale, 'kind': 'guide'})

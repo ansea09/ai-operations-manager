@@ -1,7 +1,7 @@
 {
   "format_version": "aom-unit-human-faces-v1",
   "publication": "AOM.Library",
-  "source_snapshot": "b46bbd9828fa8f4f881574264722944ebfa4a9ee120866597054c16308494d49",
+  "source_snapshot": "3db98d5e61c6a1ef90590bb360a84d0fbe38d9234c8968b49baa6a145c65ac52",
   "units": {
     "OM.C01": {
       "audience": "practitioner",
@@ -113,7 +113,7 @@
       "reading_minutes": 22,
       "when_you_need_this": "You run a production floor or planning desk where shared machines, setups, batch sizes, kitting shortages, and rework threaten order dates.",
       "what_you_get": "A shop-floor decision guide for order release, CONWIP caps, lot-pure kitting, scrap recovery, and realistic delivery promises.",
-      "paired_scenario_id": "diagnose-case"
+      "paired_scenario_id": "mfg-1"
     },
     "OM.G11": {
       "audience": "practitioner",
@@ -121,7 +121,7 @@
       "reading_minutes": 34,
       "when_you_need_this": "You operate warehouses, sortation hubs, couriers, or pickup points where cutoff misses, storage overflow, and returns break delivery promises.",
       "what_you_get": "A logistics and fulfillment playbook connecting seller intake, wave cutoffs, parcel custody handoffs, pickup shelf limits, and reverse flow.",
-      "paired_scenario_id": "diagnose-case"
+      "paired_scenario_id": "ful-1"
     },
     "OM.G12": {
       "audience": "practitioner",
@@ -129,7 +129,7 @@
       "reading_minutes": 46,
       "when_you_need_this": "Planned preventive maintenance and urgent breakdowns compete for the same field technicians, spare parts, site access windows, and test gear.",
       "what_you_get": "A maintenance and field-service playbook linking failure evidence, spares readiness, outage windows, and verified return to service.",
-      "paired_scenario_id": "diagnose-case"
+      "paired_scenario_id": "mro-1"
     },
     "OM.G13": {
       "audience": "practitioner",
@@ -153,7 +153,7 @@
       "reading_minutes": 30,
       "when_you_need_this": "You manage a clinic, service desk, or inspection center balancing booked appointments, urgent walk-ins, late arrivals, and no-shows.",
       "what_you_get": "A service-scheduling guide separating booking slots from real staff capacity, urgent triage buffers, and multi-visit completion.",
-      "paired_scenario_id": "diagnose-case"
+      "paired_scenario_id": "svc-1"
     },
     "OM.G16": {
       "audience": "practitioner",
@@ -161,7 +161,7 @@
       "reading_minutes": 27,
       "when_you_need_this": "Back-office claims, approvals, access tickets, or compliance cases bounce across desks, and 'ticket closed' does not mean the requester got a result.",
       "what_you_get": "A case-operations guide tracking each dossier from intake and missing-document holds through authorized decision and verified account change.",
-      "paired_scenario_id": "diagnose-case"
+      "paired_scenario_id": "adm-1"
     },
     "OM.G17": {
       "audience": "agent_spec",
@@ -193,7 +193,7 @@
       "reading_minutes": 5,
       "when_you_need_this": "Everyone on the team is 100% busy, yet tasks sit waiting for days and you need to know whether batch size, arrival spikes, or missing inputs cause it.",
       "what_you_get": "A queueing model separating resource shortage, unready inputs, batching delay, and arrival variability so you pull the right lever.",
-      "paired_scenario_id": "diagnose-case"
+      "paired_scenario_id": "svc-1"
     },
     "OM.M03": {
       "audience": "practitioner",
@@ -457,7 +457,7 @@
       "reading_minutes": 5,
       "when_you_need_this": "Teams complain that central architecture, security, or QA review boards slow them down, while central leads fear uncoordinated changes breaking prod.",
       "what_you_get": "A governance trade-off framework defining where teams act autonomously under clear guardrails and where shared specialist review pays off.",
-      "paired_scenario_id": "tl-3"
+      "paired_scenario_id": "dm-3"
     }
   }
 }

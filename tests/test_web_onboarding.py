@@ -274,6 +274,80 @@ class WebOnboardingTests(unittest.TestCase):
                 self.assertIn(panel_sel, base_css)
 
 
+
+    def test_audit_remediations_css_faces_and_scenarios(self):
+        css = (ASSETS / 'library.css').read_text(encoding='utf-8')
+        self.assertIn('#question-text,\n#demo-question-text { font-family: var(--sans); }', css)
+        self.assertIn('--deliverable-bg:', css)
+        self.assertIn('border: 1px solid var(--deliverable-border);', css)
+        self.assertIn('@media print {', css)
+
+        import json
+        faces = json.loads((ROOT / 'corpus/en/contracts/unit-human-faces.json').read_text(encoding='utf-8'))
+        self.assertEqual('mfg-1', faces['units']['OM.G10']['paired_scenario_id'])
+        self.assertEqual('ful-1', faces['units']['OM.G11']['paired_scenario_id'])
+        self.assertEqual('mro-1', faces['units']['OM.G12']['paired_scenario_id'])
+        self.assertEqual('svc-1', faces['units']['OM.G15']['paired_scenario_id'])
+        self.assertEqual('adm-1', faces['units']['OM.G16']['paired_scenario_id'])
+        self.assertEqual('plan-sprint', faces['units']['OM.P07']['paired_scenario_id'])
+
+        # Strict English-only Web Human Face contract: 0 Cyrillic, 0 'Russian', 0 '(EN / RU)', 0 lang="ru"
+        cyrillic_re = re.compile(r'[\u0400-\u04FF]')
+        ru_mention_re = re.compile(r'(?i)(?:\brussian\b|\bEN\s*/\s*RU\b|lang=["\x27]ru\b)')
+        for rel_path in (
+            'aom/web.py',
+            'aom/web_routes.py',
+            'aom/reading.py',
+            'aom/assets/library.css',
+            'aom/assets/connect.js',
+            'corpus/en/contracts/unit-human-faces.json',
+            'corpus/en/contracts/onboarding-scenarios.json',
+        ):
+            candidate = ROOT / rel_path
+            if candidate.is_file():
+                text = candidate.read_text(encoding='utf-8')
+                self.assertIsNone(cyrillic_re.search(text), f'Cyrillic leak in {rel_path}')
+                self.assertIsNone(ru_mention_re.search(text), f'Russian mention leak in {rel_path}')
+
+        # SEO, OpenGraph, Twitter Card, Canonical & JSON-LD layout contracts
+        seo_html = layout(
+            'Connect to Applied Operations Management Handbook',
+            '<p>Body</p>',
+            'a' * 64,
+            public=True,
+            official=True,
+            section='connect',
+            canonical_url='https://operationsmanagement.tools/connect',
+            og_type='website',
+            json_ld={'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'AOM'},
+        )
+        self.assertIn('<link rel="canonical" href="https://operationsmanagement.tools/connect">', seo_html)
+        self.assertIn('<meta property="og:url" content="https://operationsmanagement.tools/connect">', seo_html)
+        self.assertIn('<meta property="og:title" content="Connect to Applied Operations Management Handbook">', seo_html)
+        self.assertNotIn('Applied Operations Management Handbook — Applied Operations Management Handbook', seo_html)
+        self.assertIn('<meta property="og:image" content="https://operationsmanagement.tools/assets/og-card.png">', seo_html)
+        self.assertIn('<meta property="og:image:width" content="1200">', seo_html)
+        self.assertIn('<meta property="og:image:height" content="630">', seo_html)
+        self.assertIn('<meta name="twitter:card" content="summary_large_image">', seo_html)
+        self.assertIn('<script type="application/ld+json">', seo_html)
+
+        # JSON-LD escapes '<', '>', and '&' to prevent raw active markup injection
+        xss_html = layout(
+            'Unit',
+            '<p>Body</p>',
+            'a' * 64,
+            public=True,
+            official=True,
+            json_ld={'@context': 'https://schema.org', '@type': 'TechArticle', 'headline': '<svg onload="alert(1)">'},
+        )
+        self.assertNotIn('<svg', xss_html)
+        self.assertIn('\\u003csvg', xss_html)
+
+        # Route anchor includes entry_section when distinct from recommended_units
+        mfg_html = first_question('mfg-1', ['mfg-1'], '')
+        self.assertIn('AOM method route: scenario=mfg-1 (OM.G10:release, OM.P03, OM.P05)', mfg_html)
+
+
 class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
     @classmethod
     def setUpClass(cls):
@@ -344,7 +418,8 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
 
             connect_resp = await web.get('/connect?scenario=pm-1')
             self.assertEqual(200, connect_resp.status_code)
-            self.assertIn('<meta name="description" content="An open, zero-data handbook', connect_resp.text)
+            self.assertIn('<meta name="description" content="Catch hidden unpaid support', connect_resp.text)
+            self.assertIn('<link rel="canonical" href="https://operationsmanagement.tools/connect?scenario=pm-1">', connect_resp.text)
             visible = re.sub(r'<details\b[^>]*>.*?</details>', '', connect_resp.text, flags=re.S)
             self.assertIsNone(banlist.search(visible), f'Banlist leak on visible /connect: {banlist.findall(visible)}')
 
@@ -381,6 +456,9 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(200, cat.status_code)
             self.assertIn('For Managers &amp; Teams (53)', cat.text)
             self.assertIn('For AI Agents &amp; Integrators (4)', cat.text)
+            self.assertIn('57 materials in this edition: 53 for managers &amp; teams and 4 for AI agents &amp; integrators.', cat.text)
+            self.assertIn('<strong>53 practical methods, calculation models, and worked cases</strong> (plus 4 AI routing specs)', home.text)
+            self.assertIn('placeholder="Search 57 materials…"', home.text)
             for rubric_heading in (
                 'Start Here — Worked Examples <span class="rubric-count">(4)</span>',
                 'Action Patterns <span class="rubric-count">(20)</span>',
@@ -393,8 +471,14 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('What you get:', cat.text)
 
             # G-06 /connect?scenario=pm-1
+            intro = await web.get('/introduction')
+            self.assertEqual(200, intro.status_code)
             conn = await web.get('/connect?scenario=pm-1')
             self.assertEqual(200, conn.status_code)
+            for page_res in (home, cat, intro, conn):
+                self.assertNotIn('57 practical methods', page_res.text)
+                self.assertNotIn('57 operational methods', page_res.text)
+                self.assertNotIn('Search 57 methods', page_res.text)
             self.assertEqual(1, len(re.findall(r'<input id="server-address"', conn.text)))
             self.assertEqual(10, len(re.findall(r'<input class="tab-input" type="radio" name="mcp-client" id="client-[a-z0-9-]+"', conn.text)))
             self.assertIn('&quot;operations-management&quot;', conn.text)
@@ -455,6 +539,52 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn('INTERNAL AI ROUTING SPECIFICATION', spec.text)
                 self.assertIn('/connect?scenario=diagnose-case', spec.text)
                 self.assertNotIn('class="at-a-glance"', spec.text)
+
+
+            # Audit regressions: single <h1> on practitioner units, active nav on /unit, open Working questions on /search
+            self.assertEqual(1, len(re.findall(r'<h1\b[^>]*>.*?</h1>', p12.text, flags=re.S)))
+            self.assertIn('aria-current="page">Handbook (57)</a>', p12.text)
+
+            stuck = await web.get('/search?q=stuck+handoff')
+            self.assertEqual(200, stuck.status_code)
+            self.assertNotIn('No material matched this situation under the current filters.', stuck.text)
+            self.assertNotIn('<summary>Working questions and other choices</summary>', stuck.text)
+            self.assertIn('Reconcile Handoffs and Recover Orphaned Work (OM.P12)', stuck.text)
+
+            # Strict English-only live route check (even when visitor submits a non-ASCII query)
+            non_en = await web.get('/search?q=%D0%B7%D0%B0%D1%81%D1%82%D1%80%D1%8F%D0%BB%D0%B0+%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0')
+            self.assertEqual(200, non_en.status_code)
+            self.assertIn('<h1>Search results</h1>', non_en.text)
+            self.assertIn('Searching in another language?', non_en.text)
+            self.assertNotIn('lang="ru"', non_en.text)
+            stripped_echo = re.sub(r'value="[^"]*"', 'value=""', non_en.text)
+            self.assertIsNone(re.search(r'[\u0400-\u04FF]', stripped_echo))
+            for surface_html in (home.text, cat.text, conn.text, sw.text, p12.text, stuck.text, non_en.text):
+                self.assertIsNone(re.search(r'(?i)(?:\brussian\b|\bEN\s*/\s*RU\b|lang=["\x27]ru\b)', surface_html))
+
+            # SEO & Discovery contracts: unit canonical/JSON-LD, search noindex, /robots.txt, /sitemap.xml, /assets/og-card.png
+            self.assertIn('<link rel="canonical" href="https://operationsmanagement.tools/unit/OM.P12">', p12.text)
+            self.assertIn('<meta property="og:type" content="article">', p12.text)
+            self.assertIn('"@type": "TechArticle"', p12.text)
+            self.assertIn('One team says &#x27;we handed it over,&#x27;', p12.text)
+            self.assertIn('<meta name="robots" content="noindex, follow">', stuck.text)
+
+            robots_resp = await web.get('/robots.txt')
+            self.assertEqual(200, robots_resp.status_code)
+            self.assertIn('Disallow: /search', robots_resp.text)
+            self.assertIn('Sitemap: https://operationsmanagement.tools/sitemap.xml', robots_resp.text)
+
+            sitemap_resp = await web.get('/sitemap.xml')
+            self.assertEqual(200, sitemap_resp.status_code)
+            self.assertIn('<loc>https://operationsmanagement.tools/unit/OM.P12</loc>', sitemap_resp.text)
+            self.assertIn('<loc>https://operationsmanagement.tools/connect?scenario=pm-1</loc>', sitemap_resp.text)
+            for spec_id in ('OM.G04', 'OM.G05', 'OM.G08', 'OM.G17'):
+                self.assertNotIn(f'<loc>https://operationsmanagement.tools/unit/{spec_id}</loc>', sitemap_resp.text)
+            self.assertNotIn('snapshot=', sitemap_resp.text)
+
+            og_img_resp = await web.get('/assets/og-card.png')
+            self.assertEqual(200, og_img_resp.status_code)
+            self.assertEqual('image/png', og_img_resp.headers['content-type'])
 
             # G-06 /privacy (official)
             priv = await web.get('/privacy')

@@ -149,8 +149,23 @@ class ReadingView:
         parser = _parser()
         tokens = parser.parse(_prose(text, self.card['id']))
         if (page_heading is not None and len(tokens) >= 3 and tokens[0].type == 'heading_open'
-                and tokens[1].content == page_heading and tokens[2].type == 'heading_close'):
+                and tokens[0].tag == 'h1' and tokens[2].type == 'heading_close'
+                and (tokens[1].content == page_heading or any(
+                    tokens[1].content == f"{self.card['id']}{sep}{page_heading}"
+                    for sep in (' — ', ' – ', ' - ', ': ')
+                ))):
             tokens = tokens[3:]
+        # Preserve explicit section anchor IDs on rendered headings without altering canonical Markdown.
+        section_queue = {}
+        for sec in parse_sections(text, self.card['id']):
+            section_queue.setdefault((sec['level'], sec['title']), []).append(sec['id'])
+        for idx, tok in enumerate(tokens[:-1]):
+            if tok.type == 'heading_open' and tok.tag in ('h2', 'h3', 'h4', 'h5', 'h6'):
+                lvl = int(tok.tag[1])
+                htitle = tokens[idx + 1].content.strip() if tokens[idx + 1].type == 'inline' else ''
+                bucket = section_queue.get((lvl, htitle))
+                if bucket:
+                    tok.attrSet('id', bucket.pop(0))
         links, seen = [], set()
         for token in tokens:
             if not token.children:

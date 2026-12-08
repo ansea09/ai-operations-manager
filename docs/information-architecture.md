@@ -266,3 +266,7 @@ Onboarding exposes **35 zero-text scenarios** with triple parity across the webs
 - `15` non-IT industry scenarios (`kind: "industry"`) across Manufacturing (`OM.G10`), Marketplace Fulfillment & Pickup (`OM.G11`), Maintenance & Field Service (`OM.G12`), Scheduled & Walk-in Service (`OM.G15`), and Case & Transaction Operations (`OM.G16`).
 
 `/connect` provides native remote HTTP MCP setup tabs (no sign-in, no local npm bridge, shared server key `"operations-management"`) for **10 AI clients**: `claude.ai`, `Claude Desktop`, `ChatGPT`, `Antigravity`, `Cursor`, `Gemini CLI`, `Claude Code CLI`, `Codex CLI`, `DeepSeek Harness`, and `DeepSeek`.
+
+## English-only web surface, SEO, and print clarity in 0.33.1
+
+The public web surface (`HTML`, `CSS`, `/search`, and the `35` visible web prompt templates) is strictly English-only (`0` Cyrillic UI strings or `lang="ru"` branches) while the MCP `search` tool retains its bilingual English/Russian situation dictionary for local AI chats. Pages expose canonical URLs, `OpenGraph` / `Twitter` metadata with `/assets/og-card.png`, `JSON-LD` (`WebSite` and `TechArticle`), `/robots.txt` (`Disallow: /search`), and `/sitemap.xml` (indexing the 53 practitioner chapters, 35 scenarios, and public service routes while omitting the 4 internal `agent_spec` units). Reading views strip duplicate inner `<h1>` headings, preserve section anchor IDs (`h2–h6`), and include `@media print` and mobile-bounded TOC styles.
