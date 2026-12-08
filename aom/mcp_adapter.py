@@ -9,7 +9,7 @@ from .editorial import EDITORIAL_GUIDANCE, EDITORIAL_GUIDANCE_BRIEF
 from .guidance import BOOTSTRAP, ENTRY_FALLBACK, SCENARIO_ENTRY, response_guidance
 from .library import Library
 from .scenarios import VALID_PROMPT_MODES
-from .web import icon
+from .web import icons
 
 MAX_INITIALIZE_INSTRUCTIONS_BYTES = 4096
 
@@ -180,7 +180,7 @@ def make_mcp(library, *, public=False, contact_guidance=''):
     server = Server('AI Operations Manager', version=__version__,
                     title='Applied Operations Management Handbook (AOM)',
                     website_url=library.public_origin,
-                    icons=[types.Icon(**icon(library.public_origin))],
+                    icons=[types.Icon(**item) for item in icons(library.public_origin)],
                     instructions='Use for operational decisions, including what to tell a recipient, whether work is complete, and what to verify before acting. ' + mode + ' No installed skill is required. ' + BOOTSTRAP
                     + (' ' + contact_guidance if contact_guidance else '')
                     + '\n\n' + EDITORIAL_GUIDANCE_BRIEF,

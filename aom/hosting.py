@@ -30,6 +30,10 @@ STATIC_ASSET_PATHS = frozenset({
     '/assets/icon-512-dark.png',
     '/assets/handbook-mcp-light.webp',
     '/assets/handbook-mcp-dark.webp',
+    '/favicon.ico',
+    '/favicon.png',
+    '/apple-touch-icon.png',
+    '/robots.txt',
 })
 
 

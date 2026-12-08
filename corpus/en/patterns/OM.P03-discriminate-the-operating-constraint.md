@@ -2,9 +2,9 @@
 id: OM.P03
 kind: pattern
 title: Discriminate the Operating Constraint
-version: 0.3.0
+version: 0.4.0
 language: en
-updated: 2026-12-03
+updated: 2026-12-08
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -77,7 +77,7 @@ Missing evidence should name a particular unresolved question. It does not estab
 <a id="OM.P03:procedure"></a>
 ## Procedure
 
-1. **State the question before naming the constraint.** Write the result, population/configuration, interval and comparison. Distinguish “what explains the observed delay?” from “what change could deliver this result by the required time?” and “what would have happened without the change?” A historical explanation does not by itself answer the intervention or counterfactual question.
+1. **State the question before naming the constraint.** Write the result, population/configuration, interval and comparison. Distinguish “what explains the observed delay?” from “what change could deliver this result by the required time?” and “what would have happened without the change?” Separate what started a backlog (`onset`), what keeps it from draining after the trigger ends (`persistence`) and what makes it grow (`amplification`), and state whether the decision concerns the deadline for a first accepted result or sustained accepted output over a period. A historical explanation does not by itself answer the intervention or counterfactual question.
 2. **Locate the lost result in actual events.** Establish what was ready, when the relevant resource could act, what advanced, what returned and what the recipient accepted. Separate active occupation, autonomous processing, external waiting, waiting for a batch and waiting for a required companion input. This prevents hiring for a queue whose next operation could not start with another person either.
 3. **Apply a sufficient bound first where available.** Compare known necessary demand with usable resource windows or the latest required input/acceptance time. A violated necessary condition can rule out a proposed result under the stated conditions. Passing it only means that this bound does not rule the result out; construct a feasible sequence when order and joint availability matter. Keep this local conclusion within its result and interval.
 4. **Retain serious rivals where the question remains open.** For each live explanation state the mechanism, evidence that fits it, a plausible competing account and what observation would distinguish them. Compare at least fit with the observed sequence and compatibility with actual resource/readiness conditions; a familiar label or a large queue alone is insufficient. Do not invent rivals merely to fill a table when direct evidence settles the decision.
@@ -85,6 +85,21 @@ Missing evidence should name a particular unresolved question. It does not estab
 6. **Explain the proposed response separately.** For each serious response trace: changed condition → intermediate operating event → required result, then identify displaced work, extra setup, returns or shifted waiting. State which links are observed, supplied by a valid deterministic model or still hypotheses. A cause outside the team's control may justify mitigation, a different service offer or an authorized later promise. Those responses can be useful without eliminating the original cause.
 7. **Compare feasible responses with continuing the current arrangement.** Inspect the accessible lever, required inputs and capability, usable windows, full cost and affected commitments. Use [OM.P05](OM.P05-protect-shared-capacity-and-control-release.md) for a shared-resource conflict and [OM.P06](OM.P06-reconcile-scope-forecast-and-promise.md) for a promise affected by the result. A plausible effect is not an allocated resource or permission to act.
 8. **Return the bounded result and stopping condition.** State what is supported, unresolved or ruled out, the scope of any recommended intervention, who can decide it and what changed condition would reopen the conclusion. An explanation can complete the assignment without executing an intervention or demonstrating its effect.
+
+<a id="OM.P03:temporal-roles-and-shifting-constraints"></a>
+## Queue persistence, first-result deadlines and shifting constraints
+
+**Separate queue onset, persistence and amplification.** Removing the event that created a backlog does not drain the items already waiting when ordinary arrivals match usable completions. Over discrete periods, ready backlog follows:
+
+```text
+ending backlog = max(0, starting backlog + arrivals + rework - usable completions)
+```
+
+Suppose an absent specialist or outage dates a queue's onset and leaves `12` comparable items waiting. After the specialist returns, `10` items arrive per day, rework is `0` and usable capacity completes `10` per day: the backlog stays at `12` (`persistence` under zero net drain margin, `completions - arrivals = 0`). If `2` completed items return for rework each day under the same capacity, the backlog grows by `2` per day (`amplification`). Preventing the original outage stops new onset; preventing avoidable returns stops growth; reducing the existing `12` items to zero still requires temporary extra completions, deferred admissions or an authorized scope reduction.
+
+**Separate a first-result deadline from sustained pace.** Across three serial operations taking `3`, `5` and `2` hours on single items, the first accepted item finishes at hour `10` while sustained pace cannot exceed one item every `5` hours. Removing `1` hour of setup on the `3`-hour upstream step (`2 / 5 / 2`) or cutting four `15`-minute handoff waits delivers the first item within a `9`-hour deadline without raising sustained throughput. Conversely, reassigning work to `3 / 4 / 4` leaves the first item at hour `11` while completing the fifth item at hour `27` instead of `30`. Match the response to whether the recipient needs one near-term delivery or higher recurring throughput.
+
+**Keep shifting and overlapping constraints distinct across windows.** When resource A limits completions during hours `0–6` of a `10`-hour window and resource B limits completions during hours `4–10`, both are active constraints during `4–6` and each constrains `60%` of the window. Do not average them into one permanent bottleneck or normalize overlapping `60%` shares to `100%`: relieving A alone cannot recover hours `6–10`. Weigh instrumentation effort before logging active intervals; if a direct feasibility bound already settles the immediate schedule choice, stop there.
 
 <a id="OM.P03:unexplained-outcome"></a>
 ## When the usual causes leave an outcome unexplained
@@ -146,7 +161,9 @@ Diagnosis grants no staffing, release, priority or spending authority. An alread
 
 OPS.9 and C.28, by Anatoly Levenchuk, were read in full through MCP FPF Tools in the source research at snapshot `20261125T054841Z-7b084255babf17c2`, source commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. This method draws on OPS.9 and C.28 for constraint discrimination, sufficient bounds and the separation of explanation from intervention. The procedure and examples are authored domain adaptations; they do not implement a general causal estimator. FPF original material is attributed under its [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
 
-Development cases must challenge a changed bottleneck/readiness condition, the sufficient-bound short path, an intervention that shifts the measurement boundary, and an authorized service revision.
+Version 0.4.0 incorporates queue onset, persistence and amplification distinctions from [FPF C.28.CM](https://github.com/ailev/FPF/blob/4d41bbdc142b072a3c0d57bd3ada09f3f6e63333/FPF-Spec.md?plain=1#L72053-L72284) (sections 4.1, 5.1 and 8) and first-result deadline versus sustained-pace and overlapping active-constraint distinctions from [OPS.9](https://github.com/ailev/FPF/blob/4d41bbdc142b072a3c0d57bd3ada09f3f6e63333/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L2787-L3006) (sections 4.2, 4.4 and 5.4–5.5), by Anatoly Levenchuk, read in full through MCP FPF Tools at snapshot `20261207T222132Z-c6d2a9dfbe943b07`, commit `4d41bbdc142b072a3c0d57bd3ada09f3f6e63333` ([licensing notice](https://github.com/ailev/FPF/blob/4d41bbdc142b072a3c0d57bd3ada09f3f6e63333/LICENSING.md)).
+
+Development cases must challenge a changed bottleneck/readiness condition, queue persistence after trigger removal, first-result deadline versus sustained throughput, overlapping constraint periods, the sufficient-bound short path, an intervention that shifts the measurement boundary, and an authorized service revision.
 
 <a id="OM.P03:attribution"></a>
 ## Attribution and source scope

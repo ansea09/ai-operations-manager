@@ -20,7 +20,15 @@ FORMAT_VERSION = "aom-onboarding-scenarios-v2"
 PROMPT_PREFIX = "aom-"
 VALID_PROMPT_MODES = frozenset({"my_case", "demo"})
 FIRST_TURN_MODES = frozenset({"direct_draft", "scale_gate_with_record"})
-HUMAN_FACE_FIELDS = ("title", "summary", "action_label")
+HUMAN_FACE_FIELDS = (
+    "role_label",
+    "title",
+    "summary",
+    "deliverable_badge",
+    "action_label",
+    "visible_prompt_body",
+    "visible_demo_body",
+)
 AGENT_FACE_FIELDS = (
     "entry_section",
     "recommended_units",
@@ -99,9 +107,13 @@ def _project_scenario(item):
         "group": item["group"],
         "human_face": human_face,
         "agent_face": agent_face,
+        "role_label": human_face["role_label"],
         "title": human_face["title"],
         "summary": human_face["summary"],
+        "deliverable_badge": human_face["deliverable_badge"],
         "action_label": human_face["action_label"],
+        "visible_prompt_body": human_face["visible_prompt_body"],
+        "visible_demo_body": human_face["visible_demo_body"],
         "entry_section": agent_face["entry_section"],
         "recommended_units": list(agent_face["recommended_units"]),
         "recommended_max_bytes": agent_face["recommended_max_bytes"],

@@ -215,7 +215,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                         async with streamable_http_client(origin+'/mcp', http_client=http) as (read, write):
                             async with ClientSession(read, write) as client:
                                 initialized = await client.initialize()
-                                self.assertEqual('0.32.0', initialized.server_info.version)
+                                self.assertEqual('0.32.1', initialized.server_info.version)
                                 status = self.payload(await client.call_tool('get_corpus_status', {}))
                                 self.assertEqual('ok', status['status']); self.assertEqual(self.public, status['snapshot'])
                                 result = self.payload(await client.call_tool('read_pattern', {'pattern_id': 'OM.P12', 'expected_snapshot': self.public}))
@@ -260,9 +260,22 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual('application/ai-catalog+json', catalog.headers['content-type'])
                     entry, = catalog.json()['entries']
                     self.assertEqual('application/mcp-server-card+json', entry['type'])
-                    mark, = entry['data']['icons']
+                    inline_png, raster_png, mark = entry['data']['icons']
+                    self.assertTrue(inline_png['src'].startswith('data:image/png;base64,'))
+                    self.assertLess(len(inline_png['src']), 10240)
+                    self.assertEqual('image/png', inline_png['mimeType'])
+                    self.assertEqual(['64x64'], inline_png['sizes'])
+                    self.assertEqual(origin + '/favicon.png', raster_png['src'])
+                    self.assertEqual(raster_png['mimeType'], (await http.get(raster_png['src'])).headers['content-type'])
                     self.assertEqual(origin + '/assets/mark.svg', mark['src'])
                     self.assertEqual(mark['mimeType'], (await http.get(mark['src'])).headers['content-type'])
+                    ico_res = await http.get('/favicon.ico')
+                    self.assertEqual(200, ico_res.status_code)
+                    self.assertEqual('image/x-icon', ico_res.headers['content-type'])
+                    self.assertEqual(b'\x00\x00\x01\x00\x02\x00', ico_res.content[:6])
+                    self.assertEqual('cross-origin', ico_res.headers.get('cross-origin-resource-policy'))
+                    self.assertEqual(200, (await http.get('/apple-touch-icon.png')).status_code)
+                    self.assertEqual(200, (await http.get('/robots.txt')).status_code)
                     remote, = entry['data']['remotes']
                     self.assertEqual({'type': 'streamable-http', 'url': origin + '/mcp'}, remote)
                     guide = await http.get('/llms.txt')
@@ -272,8 +285,10 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                             async with ClientSession(read, write) as client:
                                 initialized = await client.initialize()
                                 self.assertEqual(initialized.server_info.version, entry['data']['version'])
-                                server_icon, = initialized.server_info.icons
-                                self.assertEqual(settings.origin + '/assets/mark.svg', server_icon.src)
+                                srv_inline, srv_png, srv_svg = initialized.server_info.icons
+                                self.assertTrue(srv_inline.src.startswith('data:image/png;base64,'))
+                                self.assertEqual(settings.origin + '/favicon.png', srv_png.src)
+                                self.assertEqual(settings.origin + '/assets/mark.svg', srv_svg.src)
                                 result = self.payload(await client.call_tool('get_corpus_status', {}))
                                 self.assertEqual('ok', result['status'])
                                 self.assertEqual(self.public, result['snapshot'])

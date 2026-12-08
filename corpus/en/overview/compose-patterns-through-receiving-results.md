@@ -2,7 +2,7 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.14.1
+version: 0.15.0
 language: en
 updated: 2026-12-05
 author: Anna Lubenchenko
@@ -84,6 +84,9 @@ For a recurring operating problem, choose the question that matches the receivin
 - [Why are orders late when everyone is busy?](#OM.G04:problem-late-orders)
 - [Why does every urgent job seem to create another one?](#OM.G04:problem-expedite-displacement)
 - [Why are customers contacting us again?](#OM.G04:problem-repeat-contact)
+- [Why does the backlog stay high after the outage or absence ended?](#OM.G04:problem-persistent-backlog)
+- [Why did delivery lead time grow after AI or automation sped up one step?](#OM.G04:problem-ai-local-speedup)
+- [Did a local metric improve by borrowing shared capacity or shifting the boundary?](#OM.G04:problem-borrowed-metric-gain)
 
 Open [Ground the requested work](#OM.G04:diagnostic-ground-request) when the effect, recipient or criterion still changes the decision. Open [Prepare the next useful step](#OM.G04:diagnostic-prepare-next-step) when the purpose is clear and the choice concerns how to investigate or act. An existing procedure or sufficient answer can settle the question directly.
 
@@ -189,6 +192,38 @@ Keep one customer need separate from each contact or ticket. If an unresolved ne
 - The question is what happened when the recipient tried to use the result. Read [OM.P16](../patterns/OM.P16-trace-a-work-product-into-actual-use.md). An account of the receiving episode showing the outcome, remaining need and a justified continuation.
 
 [G12’s repeat-visit example](maintenance-field-service-operations.md#OM.G12:repeat-work) makes the same distinction for field service.
+
+<a id="OM.G04:problem-persistent-backlog"></a>
+### Why does the backlog stay high after the outage or absence ended?
+
+Separate what created the queue (`onset`), what keeps it from draining after normal capacity returns (`persistence` when arrivals match usable completions) and what makes it grow (`amplification` from rework or status returns).
+
+Removing the original disruption stops new onset, while zero net drain margin (`completions - arrivals = 0`) leaves the accumulated items waiting indefinitely. Check daily arrivals, rework returns and usable completions over the recovery window before assuming another hidden outage is active.
+
+- Someone must decide how to drain the remaining queue or distinguish continuing causes. Read [OM.P03](../patterns/OM.P03-discriminate-the-operating-constraint.md). A bounded queue-balance diagnosis separating onset, persistence and amplification, with the feasible drain or admission response.
+- Several readiness, window or variably arriving demands could explain why items still wait. Read [OM.M02](../models/OM.M02-readiness-variability-and-queueing.md). A timeline comparing item readiness, qualified windows and net drain capacity across the recovery interval.
+
+<a id="OM.G04:problem-ai-local-speedup"></a>
+### Why did delivery lead time grow after AI or automation sped up one step?
+
+Compare time saved in drafting or coding against added review queue wait, larger diffs, exception handling, tool upkeep and release batching across the whole path to recipient acceptance.
+
+Faster generation at an unconstrained step can shift effort and waiting onto scarce reviewers, shared test environments or batched release gates, while showcased wins often select easier tasks. Track end-to-end elapsed time, review age and rework on comparable eligible work rather than generated volume.
+
+- Effort or waiting may have shifted from makers into review, exceptions or upkeep. Read [OM.M08](../models/OM.M08-local-automation-and-displaced-burden.md). A role-by-role comparison of total minutes, review queue impact and recurring upkeep per accepted result.
+- Pipeline, DORA or tracker charts need qualification after an AI or release-gate change. Read [OM.G18](software-delivery-telemetry.md). A qualified software telemetry check separating coding speed from review wait, batch holding and deployment rework.
+- The team wants a worked ledger reconciling faster coding with longer release lead time. Read [OM.C04](../cases/OM.C04-reconciling-flow-and-dora-signals.md). A step-by-step case walkthrough separating truncated Git clocks, batch wait and downstream review bottlenecks.
+
+<a id="OM.G04:problem-borrowed-metric-gain"></a>
+### Did a local metric improve by borrowing shared capacity or shifting the boundary?
+
+Check whether the reported gain came from borrowing a shared specialist from another due queue, moving the start or closure clock, or splitting counted items rather than improving recipient outcomes.
+
+An unagreed transfer of shared specialist hours can lift one queue's completion count while displacing due commitments elsewhere. Verify shared-resource assignments, eligible populations, open aging work and active policy boundaries (`PolicyPin`) before standardizing the change.
+
+- A period review or favorable metric jump needs interpretation before acting or rewarding it. Read [OM.P18](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md). A regime-aware period interpretation checking collateral displacement, paired protections and proportionate response.
+- Reported counts may reflect a shifted clock, split tickets or changed closure rule. Read [OM.M05](../models/OM.M05-records-acceptance-and-metric-distortion.md). A reconciliation of recorded counts against recipient acceptance and unchanged counting boundaries.
+- Two queues or teams rely on the same specialist windows or shared equipment. Read [OM.M03](../models/OM.M03-shared-capacity-active-work-and-waiting.md). A shared-capacity account exposing displaced commitments across coupled workflows.
 
 <a id="OM.G04:delivery-promise"></a>
 ### Can we still commit to the delivery date?

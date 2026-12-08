@@ -2,9 +2,9 @@
 id: OM.P13
 kind: pattern
 title: Ground and Qualify a Work Request
-version: 0.5.1
+version: 0.6.0
 language: en
-updated: 2026-12-05
+updated: 2026-12-08
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -75,7 +75,7 @@ For example, an accepted request proposes sending a notice before a delivery. A 
 2. **Separate the claims.** Distinguish observations, participant reports, causal explanations, desired outcomes and proposed means. Link material claims to their source and time. “QA is slow,” “missing tests cause delay” and “automate checks” are different claims. Unknown and contradicted are different states; repeated assertions do not resolve either.
 3. **Establish the reason to act.** Name the criterion, obligation, opportunity or enabling dependency and why it applies here. For a claimed problem, establish the supported mismatch or consequence; do not infer a real failure merely because a pattern's problem frame sounds similar. If the basis is missing, state what would establish it. Do not invent revenue, urgency or a business KPI for a small necessary repair.
 4. **Define the change and its use.** State what should become different or remain protected, who needs that result, and how its adequacy would be recognized. Separate the eventual operating outcome from the immediate work product. For research, the product can be a comparison, evidence account or supported uncertainty boundary for a named decision; a positive finding is not a condition of valid completion.
-5. **Qualify the proposed means.** If the request already prescribes a solution, recover the reason it is necessary or treat it as a candidate. An established interface requirement may legitimately constrain the method. Otherwise preserve serious alternatives; do not silently replace the request with the practitioner's favorite solution.
+5. **Quarantine a premature fix and compare rival frames when contested.** If the request prescribes a remedy without an established interface obligation, hold that remedy as one candidate option rather than the problem statement. When one clear formulation already fits and no plausible rival would change the next action, keep that single thin account; when the cause or boundary is contested, contrast two or three formulations that point to different checks or remedies and name one observation that tells them apart. Do not silently replace the request with the practitioner's favorite solution.
 6. **Locate the consequential unknowns.** Ask which unknown blocks implementation, which can be resolved through the next inquiry, and which does not affect this decision. Identify the observation or answer that could change the continuation. Avoid expanding a local request into full enterprise analysis.
 7. **Return the bounded finding.** Preserve sufficient existing content and repair only the material gap. State which kind of next step the formulation supports, any remaining condition, who can resolve it and when to reconsider. If the finding is used later, keep it with the existing request rather than requiring a second ticket.
 
@@ -94,6 +94,19 @@ Use a compact note, not a mandatory new form: **situation and basis → reason t
 | Reframe or reconsider | A consequential premise is contradicted, the proposed means has no established purpose, or no worthwhile continuation is supported; route any change to an existing obligation to its responsible decision holder |
 
 These findings do not admit work, allocate resources, cancel a commitment or claim the intended result has been obtained. When result or acceptance framing remains open, use the receiving-use account in [OM.G01](../overview/from-team-work-to-recipient-use.md) and the work-product distinctions in [OM.G07](../concepts/operations-concepts-and-distinctions.md); OM.P02 qualifies evidence; OM.P04 handles operational readiness and admission. Use [OM.P12](OM.P12-reconcile-handoffs-and-recover-orphaned-work.md) when an existing necessary continuation may already be unclaimed, rather than assuming that naming a future recipient repairs it.
+
+<a id="OM.P13:plural-framing-and-boundary"></a>
+## Unbundle mixed complaints, quarantine premature fixes and compare rival frames
+
+**Split bundled complaints before diagnosing.** Keep one request note focused on one shared operating difficulty. If a sponsor complaint or epic bundles loosely connected troubles across different recipients and mechanisms—for example, customer invoice errors alongside internal build flakiness under “stabilize checkout”—split them into separate notes before sizing improvement or choosing a method. Group items together only when they share the affected result and constraining arrangement.
+
+**Quarantine a leaked solution and use plural framing selectively.** When a request opens with a remedy (“add a mandatory pre-review gate,” “expand the intake checklist,” “assign another coordinator”), record the proposed remedy as a candidate option under quarantine while recovering one dated episode and the recipient's actual loss. If one thin formulation already settles the next step and no credible rival would change the decision, stop there rather than filling extra rows to complete a template. When the mechanism is contested, a solution leaked into the request, or shared capacity and team rules are affected, state `2–3` concise rival formulations that shift at least one decision-changing dimension—affected recipient, boundary, failure mechanism or admissible remedy family—and identify **one observable fact** from a recent episode that distinguishes them:
+
+- **Upstream readiness gap:** work starts without a knowable acceptance condition, causing avoidable rework ([OM.M01](../models/OM.M01-incomplete-preparation-and-rework-load.md)) → inspect whether recent returned items lacked a criterion already available at start.
+- **Mid-flight requirement or configuration drift:** specifications or shared environments changed after start, so an extra intake gate at start would have passed and prevented nothing ([OM.M10](../models/OM.M10-configuration-churn-and-revalidation-loops.md)) → compare change timestamps against work start times.
+- **Clustered review windows without rework:** items wait unchanged for a scarce review slot rather than failing checks ([OM.P03](OM.P03-discriminate-the-operating-constraint.md)) → compare item readiness times with usable reviewer windows.
+
+**Record material boundary exclusions (`outside for now ≠ irrelevant`).** State explicitly what the current step leaves outside scope as `deferred` rather than `rejected`, and mark uninspected conditions as `open` rather than `verified absent`, together with the condition that reopens the boundary. Deferring external supplier terms while testing an internal handoff rule keeps the local inquiry tractable without pretending supplier delays cannot force a later reopen.
 
 <a id="OM.P13:software-search-entry-points"></a>
 ## Software search entry points
@@ -152,6 +165,8 @@ This AOM procedure uses the E.11.PUR distinctions between problem-frame fit and 
 Version 0.2.0 added the application above and links to related methods.
 
 Version 0.3.0 adds the reconsideration of continuing work, preserved results and actual commitment-change authority.
+
+Version 0.6.0 adds splitting bundled complaints and thin-stop discipline adapted from [FPF C.22.2](https://github.com/ailev/FPF/blob/4d41bbdc142b072a3c0d57bd3ada09f3f6e63333/FPF-Spec.md?plain=1#L66886-L67591) (sections 2.1–2.6), option-leakage quarantine and conditional plural formulations adapted from [PSDA.1](https://github.com/ailev/FPF/blob/4d41bbdc142b072a3c0d57bd3ada09f3f6e63333/DPFs/DECISION-DESIGN-PRINCIPLES-FRAMEWORK.md?plain=1#L462-L652) (sections 1, 4.3, 5.3, 6 and 7), and material boundary exclusions adapted from [PSDA.2](https://github.com/ailev/FPF/blob/4d41bbdc142b072a3c0d57bd3ada09f3f6e63333/DPFs/DECISION-DESIGN-PRINCIPLES-FRAMEWORK.md?plain=1#L653-L868) (sections 4.3–4.4), by Anatoly Levenchuk, read in full through MCP FPF Tools at snapshot `20261207T222132Z-c6d2a9dfbe943b07`, commit `4d41bbdc142b072a3c0d57bd3ada09f3f6e63333` ([licensing notice](https://github.com/ailev/FPF/blob/4d41bbdc142b072a3c0d57bd3ada09f3f6e63333/LICENSING.md)).
 
 <a id="OM.P13:attribution"></a>
 ## Attribution and source scope

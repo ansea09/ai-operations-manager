@@ -277,8 +277,9 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_g04_human_html_surfaces_have_zero_internal_protocol_leaks(self):
         banlist = re.compile(
-            r'\b(receiving_result|method_fit|detail_level|read_materials|expected_snapshot|data\.startup|include_guide)\b'
+            r'(?i)(?:\b(?:receiving_result|method_fit|detail_level|read_section|read_materials|max_bytes|expected_snapshot|structuredContent|PolicyPin|access_log|include_guide)\b|data\.startup|Streamable HTTP|inquiry record|no JavaScript required)'
         )
+        agent_spec_href = re.compile(r'href="[^"]*/unit/OM\.G(?:04|05|08|17)\b')
         app = create_app(self.store, public=PublicHosting('https://operationsmanagement.tools'))
         async with httpx2.AsyncClient(
             transport=httpx2.ASGITransport(app=app),
@@ -289,13 +290,21 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
                 with self.subTest(path=path):
                     resp = await web.get(path)
                     self.assertEqual(200, resp.status_code)
-                    self.assertIsNone(banlist.search(resp.text), f'Banlist leak on {path}: {banlist.findall(resp.text)}')
+                    self.assertIn('<meta name="description" content="An open, zero-data handbook', resp.text)
+                    self.assertIn('<meta property="og:description"', resp.text)
+                    self.assertIn('<link rel="icon" href="/favicon.ico" sizes="32x32 64x64">', resp.text)
+                    open_surface = re.sub(r'<details\b[^>]*>.*?</details>', '', resp.text, flags=re.S)
+                    self.assertIsNone(banlist.search(open_surface), f'Banlist leak on {path}: {banlist.findall(open_surface)}')
+                    if path == '/':
+                        self.assertIsNone(agent_spec_href.search(resp.text))
+                    if path.startswith('/publication/AOM.Library'):
+                        practitioner_panel = resp.text.split('data-catalogue-panel="practitioner">', 1)[1].split('data-catalogue-panel="agent">', 1)[0]
+                        self.assertIsNone(agent_spec_href.search(practitioner_panel))
 
             connect_resp = await web.get('/connect?scenario=pm-1')
             self.assertEqual(200, connect_resp.status_code)
-            visible = re.sub(r'<details id="connection-reference".*?</details>', '', connect_resp.text, flags=re.S)
-            visible = re.sub(r'<pre\b[^>]*>.*?</pre>', '', visible, flags=re.S)
-            visible = re.sub(r'<code\b[^>]*>.*?</code>', '', visible, flags=re.S)
+            self.assertIn('<meta name="description" content="An open, zero-data handbook', connect_resp.text)
+            visible = re.sub(r'<details\b[^>]*>.*?</details>', '', connect_resp.text, flags=re.S)
             self.assertIsNone(banlist.search(visible), f'Banlist leak on visible /connect: {banlist.findall(visible)}')
 
     async def test_g06_connect_catalogue_unit_home_and_privacy_contracts(self):

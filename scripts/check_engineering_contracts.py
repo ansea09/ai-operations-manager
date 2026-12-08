@@ -22,7 +22,7 @@ TOOLS = {'get_corpus_status', 'list_publications', 'get_table_of_contents',
 KINDS = {'model', 'pattern', 'guide', 'tradeoff', 'case'}
 OPERATIONAL = {'requires_result', 'continues_with', 'offers_alternative'}
 HUMAN_FACE_BANLIST_RE = re.compile(
-    r'\b(receiving_result|method_fit|detail_level|read_materials|expected_snapshot|data\.startup|include_guide)\b'
+    r'(?i)(?:\b(?:receiving_result|method_fit|detail_level|read_section|read_materials|max_bytes|expected_snapshot|structuredContent|PolicyPin|access_log|include_guide)\b|data\.startup|Streamable HTTP|inquiry record|no JavaScript required)'
 )
 HUMAN_FACE_AUDIENCES = frozenset({'practitioner', 'agent_spec'})
 
@@ -501,7 +501,7 @@ def check_onboarding_scenarios(root):
         if not isinstance(human_face, dict):
             errors.append(f'{sid}: missing human_face object')
         else:
-            for field in ('title', 'summary', 'action_label'):
+            for field in ('role_label', 'title', 'summary', 'deliverable_badge', 'action_label', 'visible_prompt_body', 'visible_demo_body'):
                 val = human_face.get(field)
                 if not isinstance(val, str) or not val.strip():
                     errors.append(f'{sid}: human_face missing non-empty {field}')
