@@ -1390,19 +1390,17 @@ code { overflow-wrap: anywhere; }
   padding: 1rem 1.15rem;
   min-width: 0;
 }
-.scenario-cards[data-count="2"] .scenario-card,
-.scenario-cards[data-count="4"] .scenario-card,
-.scenario-cards:has(> :nth-child(2):last-child) > .scenario-card,
-.scenario-cards:has(> :nth-child(4):last-child) > .scenario-card {
-  grid-column: span 3;
-}
-.scenario-cards[data-count="5"] .scenario-card:nth-child(-n+2),
-.scenario-cards:has(> :nth-child(5):last-child) > .scenario-card:nth-child(-n+2) {
-  grid-column: span 3;
-}
-.scenario-cards[data-count="5"] .scenario-card:nth-child(n+3),
-.scenario-cards:has(> :nth-child(5):last-child) > .scenario-card:nth-child(n+3) {
-  grid-column: span 2;
+@media (min-width: 52.0625rem) {
+  .scenario-cards[data-count="2"] .scenario-card,
+  .scenario-cards[data-count="4"] .scenario-card {
+    grid-column: span 3;
+  }
+  .scenario-cards[data-count="5"] .scenario-card:nth-child(-n+2) {
+    grid-column: span 3;
+  }
+  .scenario-cards[data-count="5"] .scenario-card:nth-child(n+3) {
+    grid-column: span 2;
+  }
 }
 .scenario-card h3 {
   margin: .35rem 0 .5rem;

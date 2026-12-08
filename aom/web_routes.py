@@ -657,7 +657,8 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             f'<a class="button secondary" href="{escape(url, quote=True)}">Browse the Handbook ({unit_count}) →</a>'
             '</div>'
             '<p class="hero-trust">CC BY 4.0 / MIT · Works in English, Russian &amp; your team’s language · '
-            'No personal data collected · <a href="/introduction">What is the Applied Operations Management Handbook?</a></p>'
+            'No personal data collected · <a href="/introduction">What is the Applied Operations Management Handbook? '
+            '<span>How to use it on this site or with your AI</span></a></p>'
             '</div>'
             + (HERO_MEDIA if 'OM.G04' in cards else '') + '</div>'
         )

@@ -610,8 +610,9 @@ def search_box(query='', *, fields='', hidden='', placeholder='Situation, words,
     )
 
 
-def header_search(unit_count=57):
-    placeholder = f'Search {unit_count} methods (EN / RU)…' if unit_count else 'Search methods (EN / RU)…'
+def header_search(unit_count=None):
+    resolved = unit_count if unit_count is not None else len(load_unit_human_faces())
+    placeholder = f'Search {resolved} methods (EN / RU)…' if resolved else 'Search methods (EN / RU)…'
     form = (
         '<form class="header-search-form" action="/search" method="get" role="search" aria-label="Search handbook">'
         '<label class="header-search-field"><span class="visually-hidden">Search methods</span>'
@@ -720,7 +721,9 @@ def layout(title, content, snapshot, *, public, section='', catalogue='/catalogu
     resolved_count = unit_count
     if resolved_count is None and edition_data and isinstance(edition_data.get('completeness'), dict):
         resolved_count = edition_data['completeness'].get('available_units')
-    handbook_label = f'Handbook ({resolved_count})' if resolved_count else 'Handbook (57)'
+    if resolved_count is None:
+        resolved_count = len(load_unit_human_faces())
+    handbook_label = f'Handbook ({resolved_count})' if resolved_count else 'Handbook'
     navigation = nav_link('/', 'Overview', 'home')
     if catalogue:
         navigation += nav_link(catalogue, handbook_label, 'catalogue')
@@ -757,7 +760,7 @@ def layout(title, content, snapshot, *, public, section='', catalogue='/catalogu
         + MARK_IMAGE +
         f'<span class="brand-full" aria-hidden="true">{BRAND_NAME}</span>'
         f'<span class="brand-short" aria-hidden="true">{BRAND_SHORT}</span></a>'
-        + ('' if section == 'feedback' else header_search(resolved_count or 57)) +
+        + ('' if section == 'feedback' else header_search(resolved_count)) +
         '<nav class="top-nav" aria-label="Main navigation">' + navigation + '</nav></div></header>'
         '<main class="wrap" id="main">' + content + '</main><footer class="site-foot"><div class="wrap">'
         + search_tools + footer + '</div></footer></body></html>'

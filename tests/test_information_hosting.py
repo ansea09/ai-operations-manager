@@ -146,6 +146,11 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn('I work in IT', response.text)
         self.assertNotIn('<option value="software-operations"', catalogue_response.text)
         self.assertIn('Filter counts cover the full publication', catalogue_response.text)
+        async with self.web() as web:
+            g06_page = self.html(await web.get('/unit/OM.G06', params=self.params()))
+        for sid in ('OM.G04:operating-questions', 'OM.G09:choose-the-method'):
+            route = next(url for url in g06_page.links if urlsplit(url).path == '/unit/' + sid)
+            self.assertEqual([self.snapshot], parse_qs(urlsplit(route).query)['snapshot'])
 
     async def test_home_software_card_ends_with_full_guide_link_and_opens_profile(self):
         async with self.web() as web:
@@ -188,6 +193,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                               if urlsplit(url).path == '/introduction']
             title = 'What is the Applied Operations Management Handbook?'
             self.assertIn(title, label)
+            self.assertTrue(label.split(title, 1)[1].strip(), 'Include the summary in the clickable card.')
             landmarks = ('Applied Operations Management <em>Handbook</em>', 'Ordinary AI vs AI + AOM Handbook',
                          'Start with a working scenario', 'Six operating profiles — beyond software teams')
             positions = [response.text.index(landmark) for landmark in landmarks]
