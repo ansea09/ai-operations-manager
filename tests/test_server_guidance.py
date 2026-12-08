@@ -47,15 +47,20 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
         return dict(publication='AOM.Library', section='OM.G05', expected_snapshot=self.snapshot)
     def data(self, response):
         self.assertIsNone(response.structured_content)
+        self.assertEqual(1, len(response.content))
         return json.loads(response.content[0].text)
     async def test_http_bootstrap_complete_read_without_skills(self):
         async with self.session() as (client,init):
+            self.assertEqual('AI Operations Manager', init.server_info.name)
+            self.assertEqual('Applied Operations Management Handbook (AOM)', init.server_info.title)
             self.assertIn('OM.G05', init.instructions)
             self.assertIn('return it populated with known case facts', init.instructions)
             self.assertIn('Suggest one next step unprompted', init.instructions)
             status = await client.call_tool('get_corpus_status', {})
-            self.assertEqual(self.snapshot, self.data(status)['snapshot'])
-            self.assertIn('Client retrieval guidance', status.content[1].text)
+            status_body = self.data(status)
+            self.assertEqual(self.snapshot, status_body['snapshot'])
+            self.assertIn('Client retrieval guidance', status_body['client_guidance'])
+            self.assertIn('editorial_guidance', status_body)
             response = await client.call_tool('read_section', self.args()); data = self.data(response)['data']
             self.assertIn('Write the known values in the product itself', data['text'])
             self.assertIn('the smallest check that can settle it', data['text'])
@@ -144,11 +149,14 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_guide_and_bootstrap_require_target_reads_before_first_turn_reply(self):
         async with self.session() as (client, initialized):
             status = await client.call_tool('get_corpus_status', {})
-            retrieval_hint = status.content[1].text
+            retrieval_hint = self.data(status)['client_guidance']
+            self.assertEqual(1192, len(retrieval_hint))
             self.assertLess(len(retrieval_hint), 1200)
             self.assertLessEqual(len(initialized.instructions.encode('utf-8')), 3300)
             for surface in (initialized.instructions, retrieval_hint):
                 self.assertNotIn('Turn 1: build from chat facts', surface)
+                self.assertIn('Applied Operations Management Handbook (AOM).', surface)
+                self.assertIn('See TOC scenarios.', surface)
                 self.assertIn('OM.G05 is a router only', surface)
                 self.assertLess(surface.index('OM.G05 is a router only'),
                                 surface.index('return it populated with known case facts'))
@@ -266,8 +274,9 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             discovered = await client.list_tools()
             status_tool = next(tool for tool in discovered.tools if tool.name == 'get_corpus_status')
             status = await client.call_tool('get_corpus_status', {})
-            self.assertNotIn('startup', self.data(status)['data'])
-            for surface in (initialized.instructions, status_tool.description, status.content[1].text):
+            status_body = self.data(status)
+            self.assertNotIn('startup', status_body['data'])
+            for surface in (initialized.instructions, status_tool.description, status_body['client_guidance']):
                 choices = ['plan personal or team work', 'answer a question about work in progress',
                            'prepare a case review with colleagues or a client']
                 positions = [surface.index(choice) for choice in choices]
@@ -278,8 +287,9 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_software_operations_route_is_discoverable_without_a_skill(self):
         async with self.session() as (client, init):
             status = await client.call_tool('get_corpus_status', {})
-            snapshot = self.data(status)['snapshot']
-            for instructions in (init.instructions, status.content[1].text):
+            status_body = self.data(status)
+            snapshot = status_body['snapshot']
+            for instructions in (init.instructions, status_body['client_guidance']):
                 self.assertIn('OM.G09', instructions)
                 self.assertIn('Software Operations', instructions)
                 self.assertIn('software delivery', instructions.lower())
@@ -648,8 +658,9 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 response = await client.call_tool('search',dict(query=query,expected_snapshot=self.snapshot))
                 result = self.data(response)
                 self.assertEqual('ok',result['status']); self.assertEqual([],result['data']['results'])
-                self.assertNotIn('guidance',result['data']); self.assertIn('shorter English query',response.content[1].text)
-                self.assertNotIn(query,response.content[1].text)
+                self.assertNotIn('guidance',result['data']); self.assertIn('shorter English query',result['client_guidance'])
+                self.assertIn('general operational terms without personal data', result['client_guidance'])
+                self.assertNotIn(query,result['client_guidance'])
             result = await client.call_tool('search',dict(query='work request',kind='pattern',expected_snapshot=self.snapshot))
             self.assertIn('OM.P13',[x['id'] for x in self.data(result)['data']['results']]); self.assertEqual(1,len(result.content))
             invalid = await client.call_tool('search',dict(query='work request',kind='invalid'))
@@ -724,7 +735,8 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
         async with self.session() as (client,_):
             activate(self.store,changed,self.snapshot)
             stale = await client.call_tool('read_section',self.args())
-            self.assertEqual('snapshot_mismatch',self.data(stale)['error']['code']); self.assertIn('discard the old cursor',stale.content[1].text)
+            stale_body = self.data(stale)
+            self.assertEqual('snapshot_mismatch',stale_body['error']['code']); self.assertIn('discard the old cursor',stale_body['client_guidance'])
             current = self.data(await client.call_tool('get_corpus_status',{}))['snapshot']
             fresh = self.data(await client.call_tool('read_section',{**self.args(),'expected_snapshot':current}))
             self.assertIn('Synthetic changed-edition marker.',fresh['data']['text'])
@@ -734,7 +746,10 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
         async with self.session() as (client,_):
             record_disposition(self.store,self.snapshot,'unavailable',reason='Synthetic test.',decision_ref='test:guide',expected_revision=0)
             response = await client.call_tool('read_section',self.args())
-            self.assertEqual('unavailable',self.data(response)['error']['code']); self.assertIn('not an empty search',response.content[1].text)
+            revoked = self.data(response)
+            self.assertEqual('unavailable',revoked['error']['code']); self.assertEqual({'reason': 'snapshot_revoked'}, revoked['error']['details']); self.assertIn('not an empty search',revoked['client_guidance'])
+            schema = json.loads((ROOT / 'schemas/application-contract.schema.json').read_text())
+            self.assertEqual([], validate(revoked, schema['$defs']['response'], schema))
             internal = build(ROOT/'examples/i1/s1',Path('selection.json'),self.store)['snapshot']
             activate(self.store,internal,self.snapshot)
             blocked = await client.call_tool('get_corpus_status',{})
@@ -752,6 +767,50 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('FIX.LIBRARY', request['arguments']['publication'])
             model = self.data(await client.call_tool(request['tool'], request['arguments']))['data']
             self.assertEqual(('FIX.M01', 'model'), (model['id'], model['kind']))
+    async def test_g07_toc_scenarios_parity_aliases_and_revocation(self):
+        from mcp import MCPError
+
+        schema = json.loads((ROOT / 'schemas/application-contract.schema.json').read_text())
+        async with self.session() as (client, _):
+            toc_tool = next(t for t in (await client.list_tools()).tools if t.name == 'get_table_of_contents')
+            self.assertIn('data.scenarios', toc_tool.description)
+            toc = self.data(await client.call_tool('get_table_of_contents', {
+                'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}))
+            self.assertEqual([], validate(toc, schema['$defs']['response'], schema))
+            toc_scenarios = toc['data']['scenarios']
+            toc_ids = {item['id'] for item in toc_scenarios}
+            self.assertEqual(20, len(toc_ids))
+
+            prompts = (await client.list_prompts()).prompts
+            mcp_ids = {p.name.removeprefix('aom-') for p in prompts}
+            web_ids = {item['id'] for item in self.app.state.library.list_scenarios(self.snapshot)['scenarios']}
+            self.assertEqual(20, len(mcp_ids))
+            self.assertEqual(web_ids, mcp_ids)
+            self.assertEqual(mcp_ids, toc_ids)
+
+            for alias, canonical in (('aom-plan-work', 'aom-plan-day'),
+                                     ('aom-prepare-case-review', 'aom-prep-meeting')):
+                with self.subTest(alias=alias):
+                    aliased = await client.get_prompt(alias, {'mode': 'demo'})
+                    direct = await client.get_prompt(canonical, {'mode': 'demo'})
+                    self.assertEqual(direct.messages[0].content.text, aliased.messages[0].content.text)
+
+            sample = toc_scenarios[0]
+            entry_read = self.data(await client.call_tool(
+                sample['entry_request']['tool'], sample['entry_request']['arguments']))
+            self.assertEqual('ok', entry_read['status'])
+            self.assertEqual(self.snapshot, entry_read['snapshot'])
+
+            record_disposition(self.store, self.snapshot, 'unavailable',
+                               reason='G-07 revocation test.', decision_ref='test:g07-revoke', expected_revision=0)
+            revoked_toc = self.data(await client.call_tool('get_table_of_contents', {
+                'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}))
+            self.assertEqual('unavailable', revoked_toc['error']['code'])
+            self.assertEqual({'reason': 'snapshot_revoked'}, revoked_toc['error']['details'])
+            self.assertEqual([], validate(revoked_toc, schema['$defs']['response'], schema))
+            with self.assertRaises(MCPError):
+                await client.list_prompts()
+
     async def test_stdio_without_skill_directory(self):
         params = StdioServerParameters(command=sys.executable,args=['-B','-m','aom','stdio','--store',str(self.store)],cwd=str(self.source))
         async with stdio_client(params) as (read,write):

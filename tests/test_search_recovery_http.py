@@ -82,6 +82,7 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
 
     def payload(self, response):
         self.assertIsNone(response.structured_content)
+        self.assertEqual(1, len(response.content))
         return json.loads(response.content[0].text)
 
     async def test_situation_choices_open_one_canonical_pattern_in_html_and_mcp(self):
@@ -102,7 +103,7 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                         self.assertEqual('pattern', v['candidates'][0]['kind'])
                     else:
                         self.assertEqual([], v['candidates'])
-                    self.assertIn('data.situation_suggestions', response.content[1].text)
+                    self.assertIn('data.situation_suggestions', body['client_guidance'])
                     page = await web.get('/search', params={'q': query, 'kind': 'pattern'})
                     self.assertEqual(200, page.status_code)
                     if not body['data']['total_matches']:
@@ -368,9 +369,10 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                 'publication': 'AOM.Library', 'section': 'OM.G05', 'expected_snapshot': self.snapshot})
             usage_body = self.payload(usage)
             self.assertTrue(usage_body['data']['complete'])
+            status_body = self.payload(status)
             for topic, uid in profiles.items():
                 with self.subTest(topic=topic):
-                    self.assertIn(uid, status.content[1].text)
+                    self.assertIn(uid, status_body['client_guidance'])
                     self.assertIn(uid, usage_body['data']['text'])
                     result = await client.call_tool('search', {
                         'query': uid, 'topic': topic, 'expected_snapshot': self.snapshot})
@@ -457,9 +459,10 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
             menu = self.payload(catalog)['data']['situation_entries']
             for query, key in [('glacier-marker', 'data'), ('context ' * 35, 'error')]:
                 response = await client.call_tool('search', {'query': query, 'expected_snapshot': self.snapshot})
-                self.assertEqual(menu, self.payload(response)[key]['situation_entries'])
-                self.assertIn(key + '.situation_entries', response.content[1].text)
-                self.assertNotIn(query, response.content[1].text)
+                body = self.payload(response)
+                self.assertEqual(menu, body[key]['situation_entries'])
+                self.assertIn(key + '.situation_entries', body['client_guidance'])
+                self.assertNotIn(query, body['client_guidance'])
             for choice in menu['choices']:
                 request = choice['request']
                 read = await client.call_tool(request['tool'], request['arguments'])
@@ -510,7 +513,7 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
         async with self.session() as client:
             tools = await client.list_tools()
             search = next(tool for tool in tools.tools if tool.name == 'search')
-            for text in ('512', '32', '4096', 'error.recovery', 'data.filter_context'):
+            for text in ('512', '32', '4096', 'error.recovery', 'data.filter_context', 'personal data'):
                 self.assertIn(text, search.description)
             query_schema = search.input_schema['properties']['query']
             self.assertEqual([], validate('z' * 4096, query_schema, {}))
@@ -524,18 +527,20 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('query_limit_exceeded', result['error']['details']['reason'])
             self.assertFalse(result['error']['details']['search_executed'])
             self.assertIsNone(result['error']['recovery']['effective_query'])
-            self.assertEqual(2, len(response.content))
-            hint = response.content[1].text
+            self.assertEqual(1, len(response.content))
+            hint = result['client_guidance']
             self.assertIn('no search was run', hint)
             self.assertIn('error.recovery', hint)
+            self.assertIn('general operational terms without personal data', hint)
             self.assertNotIn('No matches', hint)
             self.assertNotIn(query, hint)
             normal = await client.call_tool('search', {
                 'query': 'work request', 'topic': 'software-operations', 'expected_snapshot': self.snapshot})
             self.assertFalse(normal.is_error)
-            self.assertTrue(self.payload(normal)['data']['results'])
-            self.assertIn('data.filter_context', normal.content[1].text)
-            self.assertNotIn('No matches', normal.content[1].text)
+            normal_body = self.payload(normal)
+            self.assertTrue(normal_body['data']['results'])
+            self.assertIn('data.filter_context', normal_body['client_guidance'])
+            self.assertNotIn('No matches', normal_body['client_guidance'])
 
 
 if __name__ == '__main__':

@@ -469,6 +469,16 @@ class EfficientReadingTests(unittest.TestCase):
 
     def test_schema_covers_new_success_errors_and_continuations(self):
         self.assertEqual([], schema_support(self.schema))
+        self.assertNotIn('Omitted means full', json.dumps(self.schema))
+        self.assertNotIn('omitted detail remains full', self.schema['description'])
+        self.assertIn('default to compact detail', self.schema['description'])
+        section_detail = self.schema['$defs']['section_read_request']['properties']['arguments']['properties']['detail_level']['description']
+        self.assertIn('Omitted means compact', section_detail)
+        search_branch = next(b for b in self.schema['$defs']['request']['oneOf']
+                             if b.get('properties', {}).get('tool', {}).get('const') == 'search')
+        snap_desc = search_branch['properties']['arguments']['properties']['expected_snapshot']['description']
+        self.assertIn('active edition', snap_desc)
+        self.assertIn('initial search', snap_desc)
         request = self.batch_request(['OM.UNKNOWN', 'OM.P97', 'FIX.P01'], max_bytes=4096)
         texts, completed, _ = self.collect(request)
         self.assertEqual(['OM.UNKNOWN', 'OM.P97', 'FIX.P01'], completed)
@@ -582,6 +592,14 @@ class PublicEfficientReadingTests(unittest.IsolatedAsyncioTestCase):
                                                 self.assertIn(key, target, reference)
                                                 target = target[key]
                                         pending.extend(node.values())
+                                if tool.name == 'read_section':
+                                    detail_desc = schema['properties']['detail_level']['description']
+                                    self.assertNotIn('Omitted means full', detail_desc)
+                                    self.assertIn('Omitted means compact', detail_desc)
+                                if tool.name == 'search':
+                                    snap_desc = schema['properties']['expected_snapshot']['description']
+                                    self.assertIn('active edition', snap_desc)
+                                    self.assertIn('initial search', snap_desc)
                                 if tool.name == 'read_materials':
                                     self.assertEqual('object', schema['type'])
                                     self.assertEqual({'publication', 'units', 'expected_snapshot'}, set(schema['required']))
@@ -591,24 +609,26 @@ class PublicEfficientReadingTests(unittest.IsolatedAsyncioTestCase):
                         status = await client.call_tool('get_corpus_status', {})
                         self.assertFalse(status.is_error)
                         self.assertIsNone(status.structured_content)
-                        json.loads(status.content[0].text)
-                        retrieval = [item.text for item in status.content[1:]
-                                     if item.text != EDITORIAL_GUIDANCE]
-                        self.assertLess(sum(map(len, retrieval)), 1200)
-                        self.assertEqual(EDITORIAL_GUIDANCE, status.content[-1].text)
+                        self.assertEqual(1, len(status.content))
+                        status_body = json.loads(status.content[0].text)
+                        self.assertLess(len(status_body['client_guidance']), 1200)
+                        self.assertEqual(EDITORIAL_GUIDANCE, status_body['editorial_guidance'])
                         started = await client.call_tool('get_corpus_status', {'include_guide': True})
                         self.assertFalse(started.is_error)
                         self.assertIsNone(started.structured_content)
-                        self.assertLessEqual(len(started.content[0].text.encode('utf-8')), 65536)
-                        startup = json.loads(started.content[0].text)['data']['startup']
+                        self.assertEqual(1, len(started.content))
+                        self.assertLessEqual(len(started.content[0].text.encode('utf-8')), 45000)
+                        started_body = json.loads(started.content[0].text)
+                        startup = started_body['data']['startup']
                         self.assertTrue(startup['complete'])
-                        self.assertEqual(2, len(started.content))
-                        self.assertEqual(EDITORIAL_GUIDANCE, started.content[1].text)
+                        self.assertNotIn('client_guidance', started_body)
+                        self.assertEqual(EDITORIAL_GUIDANCE, started_body['editorial_guidance'])
                         arguments = {'publication': 'AOM.Library', 'units': ['OM.G05'],
                                      'expected_snapshot': self.snapshot, 'max_bytes': 32768}
                         result = await client.call_tool('read_materials', arguments)
                         self.assertFalse(result.is_error)
                         self.assertIsNone(result.structured_content)
+                        self.assertEqual(1, len(result.content))
                         self.assertLessEqual(len(result.content[0].text.encode('utf-8')), 32768)
                         result_body = json.loads(result.content[0].text)
                         self.assertEqual('compact', result_body['data']['detail_level'])

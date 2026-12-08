@@ -178,11 +178,12 @@ class ContactTests(unittest.IsolatedAsyncioTestCase):
                             self.assertTrue(all(tool.annotations.read_only_hint for tool in tools))
                             status = await client.call_tool('get_corpus_status', {})
                             self.assertIsNone(status.structured_content)
+                            self.assertEqual(1, len(status.content))
                             status_body = json.loads(status.content[0].text)
                             self.assertEqual('ok', status_body['status'])
-                            self.assertNotIn('/feedback', status.content[0].text)
-                            self.assertTrue(any(ORIGIN + '/feedback' in item.text and MAILBOX in item.text
-                                                for item in status.content[1:]))
+                            self.assertNotIn('/feedback', json.dumps(status_body['data']))
+                            self.assertIn(ORIGIN + '/feedback', status_body['client_guidance'])
+                            self.assertIn(MAILBOX, status_body['client_guidance'])
                             guide = await client.call_tool('read_section', {
                                 'publication': 'AOM.Library', 'section': 'OM.G05', 'expected_snapshot': snapshot})
                             self.assertIsNone(guide.structured_content)

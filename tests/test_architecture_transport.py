@@ -105,6 +105,7 @@ class ArchitectureTransportTests(unittest.IsolatedAsyncioTestCase):
 
     def application_result(self, response, expected_status="ok"):
         self.assertIsNone(response.structured_content)
+        self.assertEqual(1, len(response.content), response)
         result = json.loads(response.content[0].text)
         self.assertIsInstance(result, dict, response)
         self.assertEqual(expected_status, result["status"], result)
@@ -147,6 +148,7 @@ class ArchitectureTransportTests(unittest.IsolatedAsyncioTestCase):
                 ("search", {"query": "queue", "limit": 1}),
                 ("read_pattern", self.read_arguments()),
                 ("read_section", {"publication": self.pattern["publication"], "section": self.pattern["id"], "expected_snapshot": self.snapshot}),
+                ("read_materials", {"publication": self.pattern["publication"], "units": [self.pattern["id"]], "expected_snapshot": self.snapshot}),
                 ("backlinks", {"id": self.pattern["id"], "expected_snapshot": self.snapshot}),
             ]
             before = {str(path.relative_to(self.store)): sha256_bytes(path.read_bytes()) for path in self.store.rglob("*") if path.is_file()}
@@ -245,6 +247,64 @@ class ArchitectureTransportTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(503, (await self.web_unit(web)).status_code)
             blocked = self.application_result(await client.call_tool("read_pattern", self.read_arguments()), "error")
             self.assertEqual("unavailable", blocked["error"]["code"])
+            self.assertEqual({"reason": "snapshot_revoked"}, blocked["error"]["details"])
+            self.assertIn("client_guidance", blocked)
+
+    async def test_g01_single_block_envelope_and_prompts_get_invalid_params(self):
+        from mcp import MCPError
+        from scripts.check_engineering_contracts import validate
+
+        schema = json.loads((ROOT / "schemas/application-contract.schema.json").read_text())
+        marker = "PRIVATE_PROMPT_SECRET_42"
+        async with self.session() as client:
+            ok_calls = [
+                ("get_corpus_status", {}),
+                ("list_publications", {}),
+                ("get_table_of_contents", {"publication": self.pattern["publication"], "expected_snapshot": self.snapshot}),
+                ("search", {"query": "queue", "limit": 1}),
+                ("read_pattern", self.read_arguments()),
+                ("read_section", {"publication": self.pattern["publication"], "section": self.pattern["id"], "expected_snapshot": self.snapshot}),
+                ("read_materials", {"publication": self.pattern["publication"], "units": [self.pattern["id"]], "expected_snapshot": self.snapshot}),
+                ("backlinks", {"id": self.pattern["id"], "expected_snapshot": self.snapshot}),
+            ]
+            for tool, arguments in ok_calls:
+                with self.subTest(ok_tool=tool):
+                    res = await client.call_tool(tool, arguments)
+                    self.assertEqual(1, len(res.content))
+                    self.assertIsNone(res.structured_content)
+                    # bridge_reduce reads content[-1].text: single block preserves data and guidance.
+                    reduced = json.loads(res.content[-1].text)
+                    self.assertEqual("ok", reduced["status"])
+                    self.assertIn("data", reduced)
+                    self.assertEqual([], validate(reduced, schema["$defs"]["response"], schema))
+                    if tool == "get_corpus_status":
+                        self.assertIn("client_guidance", reduced)
+                        self.assertIn("editorial_guidance", reduced)
+            error_calls = [
+                ("read_pattern", {"pattern_id": self.pattern["id"], "expected_snapshot": "0" * 64}, "snapshot_mismatch"),
+                ("read_pattern", {"pattern_id": "FIX.M01", "expected_snapshot": self.snapshot}, "invalid_argument"),
+                ("search", {"query": "z" * 513, "expected_snapshot": self.snapshot}, "invalid_argument"),
+                ("read_pattern", {"pattern_id": "FIX.UNKNOWN", "expected_snapshot": self.snapshot}, "not_found"),
+            ]
+            for tool, arguments, expected_code in error_calls:
+                with self.subTest(error_tool=tool, code=expected_code):
+                    res = await client.call_tool(tool, arguments)
+                    self.assertTrue(res.is_error)
+                    self.assertEqual(1, len(res.content))
+                    self.assertIsNone(res.structured_content)
+                    reduced = json.loads(res.content[-1].text)
+                    self.assertEqual(expected_code, reduced["error"]["code"])
+                    self.assertEqual([], validate(reduced, schema["$defs"]["response"], schema))
+            for prompt_name, prompt_args in (
+                ("aom-unknown-" + marker, None),
+                ("aom-plan-day", {"mode": "demo", "extra": marker}),
+                ("aom-plan-day", {"mode": marker}),
+            ):
+                with self.subTest(prompt=prompt_name, args=prompt_args):
+                    with self.assertRaises(MCPError) as ctx:
+                        await client.get_prompt(prompt_name, prompt_args)
+                    self.assertEqual(-32602, ctx.exception.error.code)
+                    self.assertNotIn(marker, str(ctx.exception))
 
     async def test_malformed_stdio_message_has_safe_diagnostics_and_keeps_session_usable(self):
         marker = "PRIVATE_STDIO_PROTOCOL_MARKER"

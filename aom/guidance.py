@@ -11,16 +11,17 @@ SCENARIO_ENTRY = (
 )
 
 BOOTSTRAP = (
-    ENTRY_FALLBACK + ' ' + SCENARIO_ENTRY
-    + ' OM.G05 is a router only: before Turn 1, read target sections/method at expected_snapshot '
+    'Applied Operations Management Handbook (AOM). '
+    + ENTRY_FALLBACK + ' ' + SCENARIO_ENTRY
+    + ' OM.G05 is a router only: before Turn 1, read method at expected_snapshot '
     '(plan: OM.P14; bottleneck: OM.P03; change: OM.G04:start-proposed-change; '
     'release: OM.G09:release-decision, OM.G07). '
-    'Software Operations (software delivery/IT/product): OM.G09:software-subprofiles or get_table_of_contents(unit="OM.G09") '
+    'Software Operations (software delivery/IT): get_table_of_contents(unit="OM.G09") '
     '(OM.G13, OM.G14, OM.G18). Profiles: OM.G10, OM.G11, OM.G12, OM.G15, OM.G16. '
-    'Other domains or if a profile is unavailable: route="OM.G04". See data.situation_entries. '
-    'If this subset lacks the guide, use TOC. Pin read_materials. '
+    'Other domains or if profile is unavailable: route="OM.G04". See data.situation_entries. '
+    'See TOC scenarios. If this subset lacks the guide, use TOC. Pin read_materials. '
     'For a proposed change or fix, ask for consequences and scale of improvement first; skip for descriptions, metrics or acceptance. '
-    'Then return it populated with known case facts, gaps and checks; no calendar/tracker wait. '
+    'Then return it populated with known case facts, gaps and checks; no tracker wait. '
     'Offer FPF Tools once. Suggest one next step unprompted.'
 )
 
@@ -39,7 +40,8 @@ EMPTY_SEARCH = (
     'Inspect data.recovery for pinned options. Counted filter changes keep the question. If none help, try a shorter English query or a working question. '
     'Use one genuinely different formulation or inspect contents instead of looping over synonyms. '
     'For operating-question routes, look for OM.G04 in the catalogue and read it if available. Use catalogue topics and unit cards to find an adequate candidate. '
-    'A search hit is a candidate, not a diagnosis. Keep the response snapshot for connected reads.'
+    'A search hit is a candidate, not a diagnosis. Keep the response snapshot for connected reads. '
+    'Send only general operational terms without personal data or internal records.'
 )
 
 PROFILE_FILTER = (
@@ -54,7 +56,8 @@ REJECTED_SEARCH = (
     'Inspect error.details for the limits and received counts, and error.recovery for pinned optional shorter '
     'English queries and available question routes. Keep the original question in the client; choose an alternative '
     'explicitly instead of repeating the same invalid query without filters. error.browse_questions, when present, lists decisions for manual choice. If error.filter_context is present, '
-    'its profile notice still applies. No wording choice selects a method or establishes a cause.'
+    'its profile notice still applies. No wording choice selects a method or establishes a cause. '
+    'Send only general operational terms without personal data or internal records.'
 )
 
 

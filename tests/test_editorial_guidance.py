@@ -57,21 +57,24 @@ class EditorialGuidanceTests(unittest.IsolatedAsyncioTestCase):
 
     def assert_delivery(self, response, expected, *, editorial):
         self.assertIsNone(response.structured_content)
-        self.assertEqual(expected, json.loads(response.content[0].text))
+        self.assertEqual(1, len(response.content))
+        self.assertEqual('text', response.content[0].type)
         self.assertEqual(expected['status'] != 'ok', response.is_error)
-        texts = [json.dumps(expected, ensure_ascii=False)]
+        self.assertNotIn('client_guidance', expected)
+        self.assertNotIn('editorial_guidance', expected)
+        expected_envelope = dict(expected)
         hint = response_guidance(expected)
         if hint:
-            texts.append('Client retrieval guidance (not source text): ' + hint)
+            expected_envelope['client_guidance'] = 'Client retrieval guidance (not source text): ' + hint
         if editorial:
-            texts.append(EDITORIAL_GUIDANCE)
-        self.assertEqual(texts, [block.text for block in response.content])
-        self.assertNotIn(MARKER, response.content[0].text)
-        for block in response.content:
-            self.assertEqual('text', block.type)
-            if block.text == EDITORIAL_GUIDANCE:
-                # MCP audience is a presentation hint, not a secrecy boundary.
-                self.assertEqual(['assistant'], block.annotations.audience)
+            expected_envelope['editorial_guidance'] = EDITORIAL_GUIDANCE
+        payload = json.loads(response.content[0].text)
+        self.assertEqual(expected_envelope, payload)
+        self.assertEqual(response.content[0].text, response.content[-1].text)
+        if 'data' in payload:
+            self.assertNotIn(MARKER, json.dumps(payload['data']))
+            self.assertNotIn('client_guidance', payload['data'])
+            self.assertNotIn('editorial_guidance', payload['data'])
 
     async def test_initialize_and_each_successful_status_deliver_separate_guidance(self):
         self.assertTrue(EDITORIAL_GUIDANCE.startswith(MARKER))
@@ -115,8 +118,9 @@ class EditorialGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 expected = self.app.state.library.call(request)
                 response = await client.call_tool(request['tool'], request['arguments'])
                 self.assert_delivery(response, expected, editorial=True)
-                self.assertIn(PARTIAL_STARTUP, response.content[1].text)
-                startup = json.loads(response.content[0].text)['data']['startup']
+                payload = json.loads(response.content[0].text)
+                self.assertIn(PARTIAL_STARTUP, payload['client_guidance'])
+                startup = payload['data']['startup']
                 self.assertFalse(startup['complete'])
                 pieces = [startup['items'][0]['data']['text']]
                 for _ in range(32):

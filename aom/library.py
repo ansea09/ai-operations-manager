@@ -31,7 +31,7 @@ from .situations import situation_suggestions
 from .discovery import (browse_questions, discovery_sources, kind_label, profile_filter_context, profile_route, question_routes, recovery_needed, search_recovery,
                         situation_entries, software_subprofiles, SOFTWARE_OVERVIEW, software_decisions,
                         work_question_match, work_question_routes)
-from .scenarios import available_scenarios, prompt_definitions, render_prompt
+from .scenarios import available_scenarios, prompt_definitions, render_prompt, toc_scenario_entries
 from .store import active_snapshot, cursor_secret
 from .navigation import (parse_sections, select_text, source_range, citation,
                          source_locator, matching_section, external_url, prose_start)
@@ -286,7 +286,10 @@ class Library:
         if self.required_scope is not None and scope not in permitted_scopes:
             raise AOMError('unavailable', 'The active edition is not admitted to this service.')
         policy = serving_policy(self.store, snapshot)
-        if not policy["serve"] or (require_discover and not policy["discover"]):
+        if not policy["serve"]:
+            raise AOMError("unavailable", "The requested library operation is unavailable under the current disposition.",
+                           details={"reason": "snapshot_revoked"})
+        if require_discover and not policy["discover"]:
             raise AOMError("unavailable", "The requested library operation is unavailable under the current disposition.")
         if expected_snapshot is not None and expected_snapshot != snapshot:
             raise AOMError("snapshot_mismatch", "The requested snapshot is not active.")
@@ -429,8 +432,11 @@ class Library:
             if self._pattern_slots is not None:
                 # A hint for admission only. Never serve from it or extend the handle cache.
                 self._discovery_handle = weakref.ref(handle) if policy['serve'] and policy['discover'] else None
-            if not policy["serve"] or (not policy["discover"] and tool in {
-                    "list_publications", "get_table_of_contents", "search", "backlinks"}):
+            if not policy["serve"]:
+                raise AOMError("unavailable", "The requested library operation is unavailable under the current disposition.",
+                               details={"reason": "snapshot_revoked"})
+            if not policy["discover"] and tool in {
+                    "list_publications", "get_table_of_contents", "search", "backlinks"}:
                 raise AOMError("unavailable", "The requested library operation is unavailable under the current disposition.")
             args = request["arguments"]
             if args.get("expected_snapshot", snapshot) != snapshot:
@@ -901,6 +907,9 @@ class Library:
             if publication == 'AOM.Library' and guide and guide['publication'] == publication:
                 if entries := situation_entries(self._section_ids(directory, guide), snapshot):
                     result['situation_entries'] = entries
+            if publication == 'AOM.Library':
+                if scenarios := toc_scenario_entries(handle.units, handle.lookup.addresses, snapshot):
+                    result['scenarios'] = scenarios
             catalogue = self._catalogue(directory, handle, snapshot)
             if catalogue:
                 result['source_catalogue'] = catalogue['locator']

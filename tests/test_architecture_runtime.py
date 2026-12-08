@@ -395,9 +395,12 @@ class ServerDecompositionTests(unittest.TestCase):
         )
 
     def test_mcp_adapter_and_server_import_without_web_or_markdown_dependencies(self):
+        adapter_source = (ROOT / "aom/mcp_adapter.py").read_text(encoding="utf-8")
+        self.assertNotIn("unit-human-faces.json", adapter_source)
         probe = (
             "import json, sys\n"
             "import aom.mcp_adapter, aom.server\n"
+            "from aom.library import TOOLS\n"
             "forbidden = ['markdown_it', 'aom.reading', 'aom.web_routes', 'starlette', 'uvicorn']\n"
             "loaded = [name for name in forbidden if name in sys.modules]\n"
             "reexports = {\n"
@@ -405,13 +408,14 @@ class ServerDecompositionTests(unittest.TestCase):
             "    'run_stdio': aom.server.run_stdio is aom.mcp_adapter.run_stdio,\n"
             "    'DESCRIPTIONS': aom.server.DESCRIPTIONS is aom.mcp_adapter.DESCRIPTIONS,\n"
             "}\n"
-            "print(json.dumps({'loaded': loaded, 'reexports': reexports}))\n"
+            "print(json.dumps({'loaded': loaded, 'reexports': reexports, 'tool_count': len(TOOLS)}))\n"
         )
         process = self._run_python(probe)
         self.assertEqual(0, process.returncode, process.stderr)
         payload = json.loads(process.stdout)
         self.assertEqual([], payload["loaded"])
         self.assertEqual({"make_mcp": True, "run_stdio": True, "DESCRIPTIONS": True}, payload["reexports"])
+        self.assertEqual(8, payload["tool_count"])
 
     @unittest.skipUnless(importlib.util.find_spec("mcp") is not None, "MCP SDK not installed in this Python")
     def test_make_mcp_runs_when_markdown_it_and_reading_are_blocked(self):
@@ -425,10 +429,23 @@ class ServerDecompositionTests(unittest.TestCase):
                 "sys.modules['markdown_it'] = None\n"
                 "sys.modules['aom.reading'] = None\n"
                 "sys.modules['aom.web_routes'] = None\n"
-                "from aom.library import Library\n"
+                "orig_read_bytes = Path.read_bytes\n"
+                "orig_read_text = Path.read_text\n"
+                "def guard_bytes(self, *a, **kw):\n"
+                "    assert self.name != 'unit-human-faces.json', f'Unexpected read: {self}'\n"
+                "    return orig_read_bytes(self, *a, **kw)\n"
+                "def guard_text(self, *a, **kw):\n"
+                "    assert self.name != 'unit-human-faces.json', f'Unexpected read: {self}'\n"
+                "    return orig_read_text(self, *a, **kw)\n"
+                "Path.read_bytes = guard_bytes\n"
+                "Path.read_text = guard_text\n"
+                "from aom.library import Library, TOOLS\n"
                 "from aom.mcp_adapter import make_mcp\n"
                 f"server = make_mcp(Library(Path({str(store)!r})))\n"
                 "assert server.name == 'AI Operations Manager'\n"
+                "assert server.title == 'Applied Operations Management Handbook (AOM)'\n"
+                "assert len(TOOLS) == 8\n"
+                "assert len(server.instructions.encode('utf-8')) <= 3300\n"
                 "assert 'aom.server' not in sys.modules\n"
             )
             process = self._run_python(probe)
