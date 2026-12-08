@@ -255,3 +255,14 @@ Acceptance checks cover inclusion in the explicit selection, full exact reading,
 G16 adds the `case-transaction` locator for administrative requests, access, expense claims, claim dispositions and account corrections. Its receiving result connects sufficient evidence, an authorized decision, executed effects and a usable outcome. It does not select every work item called a case or every technical database transaction. A case-review conversation remains a general usage scenario.
 
 G04, G05, startup instructions, the catalogue, profile reader and connection page lead to the same canonical guide. Bounded English and Russian entry phrases can offer G16 beside literal search results or after an empty result; they do not change the query or decide the method. The profile filter offers a pinned complete guide and a retry without that filter so shared methods remain reachable. An unavailable G16 produces no fabricated reading address. Source attribution and detailed relations remain available on demand.
+
+## Handbook onboarding, 35 scenarios, and 10 AI clients in 0.33.0
+
+The public reader presents the **Applied Operations Management Handbook (AOM)** while preserving the canonical publication identifier `AOM.Library` and MCP `serverInfo.name` (`AI Operations Manager`). Its 57 published materials are organized for human readers into 53 practitioner chapters and 4 internal AI routing specifications (`OM.G04`, `OM.G05`, `OM.G08`, `OM.G17`).
+
+Onboarding exposes **35 zero-text scenarios** with triple parity across the website, MCP `prompts/list`, and `get_table_of_contents` (`data.scenarios`):
+- `5` core tasks (`kind: "core"`),
+- `15` software and IT role scenarios (`kind: "role"`), also isolated on `/software-operations`, and
+- `15` non-IT industry scenarios (`kind: "industry"`) across Manufacturing (`OM.G10`), Marketplace Fulfillment & Pickup (`OM.G11`), Maintenance & Field Service (`OM.G12`), Scheduled & Walk-in Service (`OM.G15`), and Case & Transaction Operations (`OM.G16`).
+
+`/connect` provides native remote HTTP MCP setup tabs (no sign-in, no local npm bridge, shared server key `"operations-management"`) for **10 AI clients**: `claude.ai`, `Claude Desktop`, `ChatGPT`, `Antigravity`, `Cursor`, `Gemini CLI`, `Claude Code CLI`, `Codex CLI`, `DeepSeek Harness`, and `DeepSeek`.

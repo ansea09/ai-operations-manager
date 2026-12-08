@@ -11,9 +11,10 @@ from .discovery import kind_label, profile_route, question_routes
 from .guidance import BOOTSTRAP
 from .reading import ReadingView, external_url, material_label, unit_url
 from .scenarios import known_scenario_keys
-from .web import (ASSETS, BOOK, BRAND_NAME, CATALOG, HERO_MEDIA, MARK_IMAGE, PRACTITIONER_RUBRICS, SCENARIOS,
-                  about_library, agent_spec_banner, ai_contrast_block, at_a_glance_card, compact_privacy_strip,
-                  connect_url, edition_page, first_question, genre_badge, home_introduction, icon, layout,
+from .web import (ASSETS, BOOK, BRAND_NAME, CATALOG, HERO_MEDIA, ICON_64_PNG_BYTES, MARK_IMAGE,
+                  PRACTITIONER_RUBRICS, SCENARIOS, about_library, agent_spec_banner, ai_contrast_block,
+                  at_a_glance_card, compact_privacy_strip, connect_url, edition_page, favicon_ico_bytes,
+                  first_question, genre_badge, home_introduction, icons, layout,
                   load_unit_human_faces, privacy_note, scenario_showcase, search_box)
 
 
@@ -79,14 +80,25 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         'handbook-mcp-light.webp': 'image/webp',
         'handbook-mcp-dark.webp': 'image/webp',
     }
+    def _pack_mem_asset(raw_bytes, media_type):
+        return (raw_bytes, media_type, '"' + sha256_bytes(raw_bytes)[:32] + '"')
+
     in_memory_assets = {}
     for asset_name, media_type in asset_types.items():
-        raw_bytes = (ASSETS / asset_name).read_bytes()
-        etag = '"' + sha256_bytes(raw_bytes)[:32] + '"'
-        in_memory_assets[asset_name] = (raw_bytes, media_type, etag)
+        asset_path = ASSETS / asset_name
+        if asset_path.is_file():
+            in_memory_assets[asset_name] = _pack_mem_asset(asset_path.read_bytes(), media_type)
 
-    async def asset(request):
-        entry = in_memory_assets.get(request.path_params['name'])
+    png32_raw = in_memory_assets['favicon-light-32.png'][0] if 'favicon-light-32.png' in in_memory_assets else None
+    apple_raw = in_memory_assets['apple-touch-icon.png'][0] if 'apple-touch-icon.png' in in_memory_assets else ICON_64_PNG_BYTES
+    root_assets = {
+        '/favicon.ico': _pack_mem_asset(favicon_ico_bytes(png32_raw), 'image/x-icon'),
+        '/favicon.png': _pack_mem_asset(ICON_64_PNG_BYTES, 'image/png'),
+        '/apple-touch-icon.png': _pack_mem_asset(apple_raw, 'image/png'),
+        '/robots.txt': _pack_mem_asset(b'User-agent: *\nAllow: /\n', 'text/plain; charset=utf-8'),
+    }
+
+    def _serve_mem_asset(request, entry):
         if entry is None:
             return Response(status_code=404)
         raw_bytes, media_type, etag = entry
@@ -97,6 +109,8 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             'Referrer-Policy': 'no-referrer',
             'Content-Security-Policy': "default-src 'none'",
         }
+        if media_type.startswith('image/'):
+            headers['Cross-Origin-Resource-Policy'] = 'cross-origin'
         inm = request.headers.get('if-none-match', '')
         if inm == '*' or any(tag.strip().removeprefix('W/') == etag for tag in inm.split(',')):
             return Response(status_code=304, headers=headers)
@@ -104,6 +118,12 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             headers['Content-Length'] = str(len(raw_bytes))
             return Response(b'', media_type=media_type, headers=headers)
         return Response(raw_bytes, media_type=media_type, headers=headers)
+
+    async def asset(request):
+        return _serve_mem_asset(request, in_memory_assets.get(request.path_params['name']))
+
+    async def root_asset(request):
+        return _serve_mem_asset(request, root_assets.get(request.url.path))
 
     async def error(result):
         code = result['error']['code']
@@ -502,7 +522,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             '> A read-only English handbook of operations management methods for managers and AI assistants.\n\n'
             '## Connect\n\n'
             f'- [MCP endpoint]({origin}/mcp): Connect with Streamable HTTP and no authentication.\n'
-            f'- [Setup guide]({origin}/connect): Instructions for configuring an MCP client.\n'
+            f'- [Setup guide]({origin}/connect): Instructions for 10 MCP clients (claude.ai, Claude Desktop, ChatGPT, Antigravity, Cursor, Gemini CLI, Claude Code CLI, Codex CLI, DeepSeek Harness, DeepSeek).\n'
             + (f'- [{feedback.contact_label}]({origin}/feedback): See available contact options.\n' if feedback.enabled else '')
             + '\nCall `get_corpus_status` with no arguments to verify the connection.\n\n' + BOOTSTRAP + '\n')
 
@@ -513,7 +533,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             'name': 'tools.operationsmanagement/ai-operations-manager',
             'title': 'Applied Operations Management Handbook', 'version': __version__,
             'description': 'Read-only English handbook of operations management methods.',
-            'icons': [icon(origin)],
+            'icons': icons(origin),
             'remotes': [{'type': 'streamable-http', 'url': origin + '/mcp'}],
         }
         return JSONResponse({'specVersion': '0.9', 'entries': [{
@@ -571,6 +591,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             scenarios_catalog,
             include_core=False,
             include_roles=True,
+            include_industries=False,
             heading='Role-based scenarios for IT teams',
             intro='Choose your role to open a ready prompt and MCP setup for your assistant.',
         )
@@ -664,13 +685,26 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         )
         # Screen 2: 8-second proof (Ordinary AI vs AI + AOM Handbook)
         content += ai_contrast_block(contrast_urls, include_demo_cta=bool(contrast_urls))
-        # Screen 3: Start with a working scenario (20 scenarios in 6 pure-CSS tabs, 6-col Bento)
+        # Screen 3: Start with a working scenario (Core + IT roles, plus non-IT industry showcase)
         content += scenario_showcase(
             scenarios_catalog,
             include_core=True,
             include_roles=True,
+            include_industries=False,
             heading='Start with a working scenario',
-            intro='Choose a core task or IT role to open a ready prompt and MCP setup.',
+            intro='Choose a core task, IT role, or pick an industry profile below to open a ready prompt and MCP setup.',
+            radio_name='scenario-role',
+            heading_id='scenario-showcase-heading',
+        )
+        content += scenario_showcase(
+            scenarios_catalog,
+            include_core=False,
+            include_roles=False,
+            include_industries=True,
+            heading='Industry & domain scenarios',
+            intro='Choose an operating profile beyond software teams to open a ready prompt and MCP setup.',
+            radio_name='scenario-industry',
+            heading_id='industry-showcase-heading',
         )
         # Screen 4: Six operating profiles (3x2) + quick entries OM.G06 / OM.G07 + 2-line privacy block
         profile_ids = {profile['request']['arguments']['section'] for profile in catalogue['data']['profiles']}
@@ -761,7 +795,10 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             content += empty_intersection(data['sections'], pub, snapshot, kind, topic)
         if kind == 'case' or topic == 'case-transaction':
             content += await case_choices(data, snapshot)
-        content += situation_navigation(data, snapshot) + profile_entry(data['profiles'], snapshot)
+        dual_contour_catalogue = bool(pub == 'AOM.Library' and not kind and not topic and human_faces)
+        if not dual_contour_catalogue:
+            content += situation_navigation(data, snapshot)
+        content += profile_entry(data['profiles'], snapshot)
         if topic != requested_topic:
             content += '<p>The former ' + escape(topic_name(requested_topic)) + ' is covered by Manufacturing Operations.</p>'
         if topic in profiles:
@@ -813,7 +850,8 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             agent_panel = (
                 '<p class="agent-contour-note">These specifications are intended for MCP-connected AI assistants '
                 'and editors to handle diagnostic routing, session startup rules, search recovery, and bibliographic resolution.</p>'
-                '<div class="handbook-grid">' + agent_cards_html + '</div>'
+                + situation_navigation(data, snapshot)
+                + '<div class="handbook-grid">' + agent_cards_html + '</div>'
             )
             content += (
                 '<div class="catalogue-tabs">'
@@ -1314,8 +1352,8 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             '<section class="connect"><nav class="breadcrumb" aria-label="Connection location"><a href="/">Overview</a> / Connect your AI</nav>'
             '<div class="kicker">Step 1 · Model Context Protocol</div><h1>Connect your MCP client</h1>'
             '<p class="lead">Use the Applied Operations Management Handbook directly inside your AI assistant. '
-            'Add the server address below and choose Streamable HTTP (no sign-in required).</p>'
-            '<div class="server-card">' + MARK_IMAGE + '<div><h2>' + BRAND_NAME + '</h2><small>Read-only MCP · Streamable HTTP</small></div></div>'
+            'Add the server address below (no account, sign-in, or API key required).</p>'
+            '<div class="server-card">' + MARK_IMAGE + '<div><h2>' + BRAND_NAME + '</h2><small>Free · Read-only · No sign-in or API key</small></div></div>'
             '<label for="server-address">Server address</label><div class="copy-row"><input id="server-address" readonly value="' +
             escape(origin + '/mcp', quote=True) + '"><button class="button secondary" id="copy-address" type="button" hidden>Copy address</button></div>'
             '<div id="copy-status" class="copy-status" role="status"></div>'
@@ -1476,6 +1514,8 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
     information_routes = [Route('/about', about), Route('/editions', editions)] if official else []
     return [
         Route('/', home), Route('/introduction', home), Route('/catalogue', catalogue_entry), Route('/assets/{name}', asset),
+        Route('/favicon.ico', root_asset), Route('/favicon.png', root_asset),
+        Route('/apple-touch-icon.png', root_asset), Route('/robots.txt', root_asset),
         Route('/llms.txt', agent_guide), Route(catalog_path, ai_catalog),
         Route('/publication/{publication}', contents), Route('/unit/{unit}', unit),
         Route('/software-operations', software_operations),

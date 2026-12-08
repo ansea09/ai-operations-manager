@@ -1,11 +1,12 @@
 """Shared presentation for the human library and the MCP server identity."""
-from base64 import b64encode
+from base64 import b64decode, b64encode
 from datetime import datetime, timezone
 from functools import lru_cache
 from html import escape, unescape
 import json
 from pathlib import Path
 import re
+import struct
 from typing import NamedTuple
 
 from .scenarios import (
@@ -205,7 +206,7 @@ def client_guides(mcp_url=PUBLIC_MCP_URL):
             'claude-desktop',
             'Claude Desktop',
             'Open Settings -> Connectors -> Add custom connector. Name it Applied Operations Management Handbook, '
-            'paste the remote Streamable HTTP URL below, choose No sign-in, and select Add '
+            'paste the remote connection URL below, choose No sign-in, and select Add '
             '(no local npm bridge required).',
             mcp_url,
             'Copy URL',
@@ -221,12 +222,28 @@ def client_guides(mcp_url=PUBLIC_MCP_URL):
             'ChatGPT server URL',
         ),
         (
+            'antigravity',
+            'Antigravity',
+            'Add the remote MCP server to ~/.gemini/config/mcp_config.json (then check MCP Servers in Antigravity):',
+            '{\n  "mcpServers": {\n    "operations-management": {\n      "url": ' + json_url + '\n    }\n  }\n}',
+            'Copy config',
+            'Antigravity config',
+        ),
+        (
             'cursor',
             'Cursor',
-            'Add the Streamable HTTP server to .cursor/mcp.json (project or user settings):',
+            'Add the remote MCP server to .cursor/mcp.json (project or user settings):',
             '{\n  "mcpServers": {\n    "operations-management": {\n      "url": ' + json_url + '\n    }\n  }\n}',
             'Copy config',
             'Cursor config',
+        ),
+        (
+            'gemini',
+            'Gemini CLI',
+            'Register the remote HTTP MCP server from your terminal (or set "httpUrl" in ~/.gemini/settings.json):',
+            'gemini mcp add --transport http operations-management ' + mcp_url,
+            'Copy command',
+            'Gemini CLI command',
         ),
         (
             'claude-code',
@@ -239,10 +256,34 @@ def client_guides(mcp_url=PUBLIC_MCP_URL):
         (
             'codex',
             'Codex CLI',
-            'Add the Streamable HTTP server from your terminal:',
+            'Add the remote MCP server from your terminal:',
             'codex mcp add operations-management --url ' + mcp_url,
             'Copy command',
             'Codex CLI command',
+        ),
+        (
+            'deepseek-harness',
+            'DeepSeek Harness',
+            'Add the remote MCP server plugin block to cordis.yml or cordis.patch.yml (no auth headers needed):',
+            '- insert:\n'
+            '    - id: mcp-operations-management\n'
+            "      name: '@deepseek-ai/dsh-mcp-client'\n"
+            '      config:\n'
+            '        serverName: operations-management\n'
+            '        transport: streamable-http\n'
+            '        url: ' + mcp_url,
+            'Copy config',
+            'DeepSeek Harness config',
+        ),
+        (
+            'deepseek',
+            'DeepSeek',
+            'Use DeepSeek with the handbook via DeepSeek Harness (see tab), any MCP desktop/IDE client configured '
+            'with your DeepSeek API key and the remote connection URL below, or paste the Step 2 prompt directly '
+            'into chat.deepseek.com:',
+            mcp_url,
+            'Copy URL',
+            'DeepSeek server URL',
         ),
     )
 
@@ -259,26 +300,32 @@ def privacy_note(*, official=True):
         body = (
             '<strong>operationsmanagement.tools</strong> and its author do not request, collect, store, or process '
             'personal data. There are no accounts, cookies, analytics trackers, data-collection forms, or request '
-            'access logs (<code>access_log=False</code>). Website search terms in URLs and read-only MCP tool '
+            'logs. Website search terms in URLs and read-only MCP tool '
             'arguments are matched in memory only against the public methods index without application logging or '
             'persistence — use general terms only, and keep personal data, employee or customer names, company '
             'identifiers, and confidential records in your local chat. '
-            '<a href="/privacy">Read the privacy policy</a>.'
+            '<a href="/privacy">Read the privacy guarantee</a>.'
         )
     else:
         body = (
             'This Applied Operations Management Handbook (AOM) instance does not request, collect, store, or process '
             'personal data. The application has no accounts, cookies, analytics trackers, data-collection forms, or '
-            'request access logs (<code>access_log=False</code>). Website search terms in URLs and read-only MCP tool '
+            'request logs. Website search terms in URLs and read-only MCP tool '
             'arguments are matched in memory only against the public methods index without application logging or '
             'persistence — use general terms only, and keep personal data, employee or customer names, company '
             'identifiers, and confidential records in your local chat. '
             '<a href="/privacy">Read the operator’s privacy notice</a> for hosting or reverse-proxy details.'
         )
+    tech_details = (
+        '<details class="privacy-tech"><summary>Technical verification for InfoSec &amp; security reviewers</summary>'
+        '<p>HTTP and MCP request logging is disabled at the application process boundary '
+        '(Uvicorn <code>access_log=False</code>). Built-in MCP slash-prompts accept only a closed mode selector '
+        'and reject arbitrary user text without logging or echoing.</p></details>'
+    )
     return (
         '<aside class="privacy-note" aria-label="No personal data processing">'
         '<p class="privacy-note-title">No personal data processing</p>'
-        '<p>' + body + '</p></aside>'
+        '<p>' + body + '</p>' + tech_details + '</aside>'
     )
 
 
@@ -291,7 +338,7 @@ def compact_privacy_strip(*, official=True):
     return (
         '<aside class="privacy-strip" aria-label="No personal data processing">'
         '<p><strong>No personal data collected:</strong> ' + subject + ' has no accounts, cookies, analytics, or '
-        'request access logs (<code>access_log=False</code>). Keep case details in your local chat and send only '
+        'request logs. Keep case details in your local chat and send only '
         'general operating terms. <a href="/privacy">' + link_label + '</a>.</p></aside>'
     )
 
@@ -360,7 +407,7 @@ def client_setup_tabs(mcp_url=PUBLIC_MCP_URL, *, show_copy=True):
     return (
         '<section class="client-setup" aria-labelledby="client-setup-heading">'
         '<h2 id="client-setup-heading">Quick setup by MCP client</h2>'
-        '<p>Pick your client to view its Streamable HTTP setup. No account or API key is required.</p>'
+        '<p>Pick your client to view its 30-second setup. No account or API key is required.</p>'
         '<div class="client-tabs">' + ''.join(inputs) +
         '<fieldset class="tab-group"><legend>Choose MCP client</legend>'
         '<div class="tab-strip">' + ''.join(labels) + '</div></fieldset>' +
@@ -369,8 +416,11 @@ def client_setup_tabs(mcp_url=PUBLIC_MCP_URL, *, show_copy=True):
 
 
 def scenario_showcase(scenarios_catalog, *, include_core=True, include_roles=True,
+                      include_industries=True,
                       heading='Start with a working scenario',
-                      intro='Choose a core task or IT role to open a ready prompt and MCP setup.'):
+                      intro='Choose a core task, IT role, or industry profile to open a ready prompt and MCP setup.',
+                      radio_name='scenario-role',
+                      heading_id='scenario-showcase-heading'):
     if not scenarios_catalog or not scenarios_catalog.get('scenarios'):
         return ''
     by_group = {}
@@ -383,6 +433,8 @@ def scenario_showcase(scenarios_catalog, *, include_core=True, include_roles=Tru
             continue
         if kind == 'role' and not include_roles:
             continue
+        if kind == 'industry' and not include_industries:
+            continue
         if by_group.get(group['id']):
             groups.append(group)
     if not groups:
@@ -390,6 +442,8 @@ def scenario_showcase(scenarios_catalog, *, include_core=True, include_roles=Tru
     inputs = []
     labels = []
     panels = []
+    safe_radio_name = escape(radio_name, quote=True)
+    safe_heading_id = escape(heading_id, quote=True)
     for index, group in enumerate(groups):
         slug = group['slug']
         input_id = 'role-' + slug
@@ -397,15 +451,20 @@ def scenario_showcase(scenarios_catalog, *, include_core=True, include_roles=Tru
         group_items = by_group[group['id']]
         tab_title = 'Core Tasks' if group['id'] == 'core' else group['label']
         tab_label = f'{tab_title} ({len(group_items)})'
-        inputs.append(f'<input class="tab-input" type="radio" name="scenario-role" id="{input_id}"{checked}>')
+        inputs.append(f'<input class="tab-input" type="radio" name="{safe_radio_name}" id="{input_id}"{checked}>')
         labels.append(f'<label class="tab-label" for="{input_id}">{escape(tab_label)}</label>')
         cards = []
         for item in group_items:
             href = connect_url(item['id'])
             prompt_id = item.get('prompt_name', 'aom-' + item['id'])
+            badge = item.get('deliverable_badge')
+            meta_badge = (
+                f'<span class="deliverable-badge">{escape(badge)}</span>'
+                if badge else f'<code>/{escape(prompt_id)}</code>'
+            )
             cards.append(
                 '<article class="scenario-card">'
-                f'<div class="scenario-card-meta"><code>/{escape(prompt_id)}</code></div>'
+                f'<div class="scenario-card-meta">{meta_badge}</div>'
                 f'<h3><a href="{escape(href, quote=True)}">{escape(item["title"])}</a></h3>'
                 f'<p>{escape(item["summary"])}</p>'
                 '<div class="scenario-card-actions">'
@@ -417,8 +476,8 @@ def scenario_showcase(scenarios_catalog, *, include_core=True, include_roles=Tru
             f'<div class="scenario-cards" data-count="{len(cards)}">' + ''.join(cards) + '</div></div>'
         )
     return (
-        '<section class="home-section scenario-showcase" aria-labelledby="scenario-showcase-heading">'
-        f'<h2 id="scenario-showcase-heading">{escape(heading)}</h2>'
+        f'<section class="home-section scenario-showcase" aria-labelledby="{safe_heading_id}">'
+        f'<h2 id="{safe_heading_id}">{escape(heading)}</h2>'
         f'<p>{escape(intro)}</p>'
         '<div class="role-tabs">' + ''.join(inputs) +
         '<fieldset class="tab-group"><legend>Choose scenario group</legend>'
@@ -441,12 +500,16 @@ def first_question(key, choices, example_link, *, mcp_url=PUBLIC_MCP_URL, offici
     if resolved_key and resolved_key in by_id:
         item = by_id[resolved_key]
         title = item['title']
-        prompt = item['my_case_template']
-        demo_prompt = item['demo_prompt']
+        route_units = ', '.join(item.get('recommended_units', ()))
+        route_anchor = (
+            f"\n\nAOM method route: scenario={item['id']} ({route_units})"
+            if route_units else f"\n\nAOM method route: scenario={item['id']}"
+        )
+        prompt = item['visible_prompt_body'] + route_anchor
+        demo_prompt = item['visible_demo_body'] + route_anchor
         prompt_id = item.get('prompt_name', 'aom-' + item['id'])
         prompt_badge = (
-            f'<p class="meta">MCP Prompt: <code>/{escape(prompt_id)}</code> '
-            '(accepts only <code>mode="my_case"</code> or <code>mode="demo"</code>; other arguments are rejected without logging or echoing).</p>'
+            f'<p class="meta">Slash command in Claude, Cursor, or Codex CLI: <code>/{escape(prompt_id)}</code></p>'
         )
     elif key and key in SCENARIOS:
         scenario = SCENARIOS[key]
@@ -539,8 +602,9 @@ def home_introduction(catalogue_url, reading_urls, *, show_book, mcp_url=PUBLIC_
             scenarios_catalog,
             include_core=True,
             include_roles=True,
+            include_industries=True,
             heading='What can you do with your AI assistant?',
-            intro='Pick a core task or IT role to open its ready prompt and MCP setup.',
+            intro='Pick a core task, IT role, or industry profile to open its ready prompt and MCP setup.',
         )
     else:
         scenario_items = ''.join(
@@ -595,9 +659,104 @@ def home_introduction(catalogue_url, reading_urls, *, show_book, mcp_url=PUBLIC_
     return introduction + assistant_uses + uses + access + contrast + situation
 
 
+ICON_64_PNG_B64 = (
+    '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'
+)
+ICON_64_PNG_BYTES = b64decode(ICON_64_PNG_B64)
+
+
+def favicon_ico_bytes(png32_bytes=None):
+    """Build a standards-compliant multi-size (32x32 + 64x64) PNG-in-ICO binary."""
+    frames = []
+    if png32_bytes:
+        frames.append((32, 32, png32_bytes))
+    frames.append((64, 64, ICON_64_PNG_BYTES))
+    header = struct.pack('<HHH', 0, 1, len(frames))
+    offset = 6 + 16 * len(frames)
+    entries = []
+    payloads = []
+    for width, height, data in frames:
+        w_byte = 0 if width >= 256 else width
+        h_byte = 0 if height >= 256 else height
+        entries.append(struct.pack('<BBBBHHII', w_byte, h_byte, 0, 0, 1, 32, len(data), offset))
+        payloads.append(data)
+        offset += len(data)
+    return header + b''.join(entries) + b''.join(payloads)
+
+
 def icon(origin=None):
     src = origin + MARK if origin else 'data:image/svg+xml;base64,' + b64encode((ASSETS / 'mark.svg').read_bytes()).decode('ascii')
     return {'src': src, 'mimeType': 'image/svg+xml', 'sizes': ['any']}
+
+
+def icons(origin=None):
+    """Return MCP & AI-Catalog icons: inline 64x64 PNG first (Claude/stdio), HTTPS PNG second, SVG third."""
+    items = [
+        {'src': 'data:image/png;base64,' + ICON_64_PNG_B64, 'mimeType': 'image/png', 'sizes': ['64x64']},
+    ]
+    if origin:
+        items.append({'src': origin + '/favicon.png', 'mimeType': 'image/png', 'sizes': ['64x64']})
+    items.append(icon(origin))
+    return items
 
 
 def search_box(query='', *, fields='', hidden='', placeholder='Situation, words, title or ID'):
@@ -710,8 +869,16 @@ def _sync_instance_presentation(content, *, section, official):
     return content
 
 
+DEFAULT_META_DESCRIPTION = (
+    'An open, zero-data handbook of 57 operational methods and calculation models. '
+    'Connect it to Claude, ChatGPT, or Cursor in 60 seconds so your AI catches unaccepted handoffs, '
+    'gamed KPIs, and scope traps—or read directly in your browser.'
+)
+
+
 def layout(title, content, snapshot, *, public, section='', catalogue='/catalogue', search=None, version='',
-           official=False, edition_data=None, contact_label='', scenario=None, unit_count=None):
+           official=False, edition_data=None, contact_label='', scenario=None, unit_count=None,
+           description=DEFAULT_META_DESCRIPTION):
     def nav_link(url, label, key, *, css_class=''):
         active = ' aria-current="page"' if key == section else ''
         cls = f' class="{css_class}"' if css_class else ''
@@ -742,12 +909,19 @@ def layout(title, content, snapshot, *, public, section='', catalogue='/catalogu
     footer = (publisher_footer(edition, edition_data) if official else
               '<div class="foot-row"><span>' + discovery + '</span>' + edition + '<a href="/privacy">Privacy</a></div>')
     script = '<script src="/assets/connect.js" defer></script>' if section == 'connect' else ''
+    og_title = BRAND_NAME if title == BRAND_NAME else f'{title} — {BRAND_NAME}'
+    meta_desc = description or DEFAULT_META_DESCRIPTION
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        f'<meta name="description" content="{escape(meta_desc, quote=True)}">'
+        f'<meta property="og:title" content="{escape(og_title, quote=True)}">'
+        f'<meta property="og:description" content="{escape(meta_desc, quote=True)}">'
+        '<meta property="og:type" content="website">'
         '<link rel="preconnect" href="https://fonts.googleapis.com">'
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         f'<link rel="ai-catalog" href="{CATALOG}" type="application/ai-catalog+json">'
+        '<link rel="icon" href="/favicon.ico" sizes="32x32 64x64">'
         f'<link rel="icon" type="image/svg+xml" href="{MARK}">'
         '<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-light-32.png" media="(prefers-color-scheme: light)">'
         '<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-dark-32.png" media="(prefers-color-scheme: dark)">'

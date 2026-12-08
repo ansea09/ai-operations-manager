@@ -2,7 +2,7 @@
 id: OM.G17
 kind: guide
 title: MCP Retrieval, Recovery and FPF Reference
-version: 0.1.3
+version: 0.2.0
 language: en
 updated: 2026-12-06
 author: Anna Lubenchenko
@@ -120,6 +120,8 @@ FPF Tools is an optional second MCP connection in the user's assistant. Start wi
 | What the user needs | What to obtain from the source and how to use it |
 | --- | --- |
 | Put an operating problem into words before choosing a remedy. | Use [C.22.2 ProblemCard](https://fpf.tools/C.22.2) to help the user identify whose work is affected, under what conditions, what they needed and what was observed. Offer a case-specific first formulation and ask them to reword the part that would change the inquiry. |
+| Contrast rival problem formulations or record deferred boundary exclusions when a fix is contested. | When a request smuggles in a preferred remedy, bundles unrelated complaints or leaves an external dependency outside the immediate step, use [PSDA.1](https://fpf.tools/PSDA.1) to compare materially different problem frames and [PSDA.2](https://fpf.tools/PSDA.2) to record deferred exclusions (`outside for now` versus `irrelevant`) and reopen triggers alongside [C.22.2](https://fpf.tools/C.22.2). P13 supplies the AOM thin-stop framing and option quarantine. |
+| Construct and challenge a causal model when queue persistence, feedback loops or sample selection distort diagnosis. | When a backlog stays high after an outage ends, incident-only or AI-showcase samples introduce collider bias, or rival mechanisms fit the same aggregate chart, use [C.28.CM](https://fpf.tools/C.28.CM) to separate onset, persistence, amplification and selection paths, and [RMP.5](https://fpf.tools/RMP.5) to separate historical description, causal contribution and next-period transfer. P03 and P02 supply the local AOM checks. |
 | Verify where a consequential claim came from. For a bibliography link alone, G08 already supplies the citation. | For a counted unit, check [OPS.3](https://fpf.tools/OPS.3) against the [pinned OPS.3 and OPS.Reference §4 passages](../../bibliography.md#OM.G08:FPF-OPS-WORK-UNITS-9d38fbf). Attribute both requirements to that source. Give the identity rule (what counts as one and what counts as the same unit across records) and its receiving use (who uses the count for which decision). Then identify the application AOM added. G02 shows how a Jira Version record can represent the work of coordinating a release. The team decides whether to adopt that convention for its workflow. |
 | Define a reusable mapping across independently governed systems. | Use [SIE.4](https://fpf.tools/SIE.4) to establish whether one team's completion event can stand for another team's acceptance event **for the specified report**. Give the analyst the event on each side, the intended use and direction, the evidence or conditions under which the mapping holds, and how to handle exceptions or an unresolved match. |
 | Carry an operating finding into a decision owned by another discipline. | When finance needs to know whether released testing hours reduce expense, use [MA.2](https://fpf.tools/MA.2) to distinguish capacity made available, its next feasible use and a change in paid provision. Give the financial decision owner the comparison and the payment terms or purchasing decision still needed to support a savings claim. Use AOM alone for an ordinary scheduling question settled by the available windows. |

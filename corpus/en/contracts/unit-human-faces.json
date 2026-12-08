@@ -294,7 +294,7 @@
     "OM.P02": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
-      "reading_minutes": 14,
+      "reading_minutes": 17,
       "when_you_need_this": "Two dashboards disagree, a vendor claims '85% done,' or a flaky CI signal makes it unclear whether delivery actually improved or degraded.",
       "what_you_get": "A reproducible evidence audit showing what the current records prove, what they hide, and the single sharpest check to close the gap.",
       "paired_scenario_id": "pm-2"
@@ -302,7 +302,7 @@
     "OM.P03": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
-      "reading_minutes": 13,
+      "reading_minutes": 16,
       "when_you_need_this": "Delivery is slow and opinions split between hiring more people, fixing requirements, cutting WIP, or automating tests.",
       "what_you_get": "A step-by-step constraint diagnosis that isolates the true limiting factor and picks the smallest test or action that moves end-to-end output.",
       "paired_scenario_id": "dm-1"
@@ -382,7 +382,7 @@
     "OM.P13": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
-      "reading_minutes": 14,
+      "reading_minutes": 17,
       "when_you_need_this": "Stakeholders arrive demanding a pre-baked solution ('build feature X' or 'automate Y') without clear evidence of the underlying problem.",
       "what_you_get": "A request-qualification brief separating observed facts, assumed causes, and requested solutions so you commit only to a justified next step.",
       "paired_scenario_id": "pops-2"

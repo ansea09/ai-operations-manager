@@ -170,6 +170,32 @@ class ContractMutationTests(unittest.TestCase):
         response['data']['items'][-1]['error']['message'] = 'x' * 32768
         self.assert_rejected('material batch exceeds its application JSON byte budget')
 
+    def test_onboarding_scenarios_allow_industry_kind_and_reject_unknown_kind(self):
+        import shutil
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_root = Path(tmp)
+            shutil.copytree(ROOT / 'corpus', fake_root / 'corpus')
+            shutil.copytree(ROOT / 'selections', fake_root / 'selections')
+            scenarios_path = fake_root / 'corpus/en/contracts/onboarding-scenarios.json'
+            doc = json.loads(scenarios_path.read_text(encoding='utf-8'))
+            doc['groups'][-1]['kind'] = 'industry'
+            target_group = doc['groups'][-1]['id']
+            for item in doc['scenarios']:
+                if item['group'] == target_group:
+                    item['kind'] = 'industry'
+            scenarios_path.write_text(json.dumps(doc), encoding='utf-8')
+            errors, count = checks.check_onboarding_scenarios(fake_root)
+            self.assertEqual([], errors)
+            self.assertEqual(len(doc['scenarios']), count)
+
+            doc['groups'][-1]['kind'] = 'unsupported'
+            doc['scenarios'][0]['kind'] = 'unsupported'
+            scenarios_path.write_text(json.dumps(doc), encoding='utf-8')
+            bad_errors, _ = checks.check_onboarding_scenarios(fake_root)
+            self.assertTrue(any('group ' in e and 'invalid kind' in e for e in bad_errors), bad_errors)
+            self.assertTrue(any(doc['scenarios'][0]['id'] in e and 'invalid kind' in e for e in bad_errors), bad_errors)
+
 
 if __name__ == '__main__':
     unittest.main()

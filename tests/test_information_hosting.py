@@ -217,9 +217,11 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn(self.settings.origin + '/mcp', connect.text)
             connection = self.html(connect)
             self.assertEqual('#first-question', connection.href_for('Try a working question'))
-            self.assertIn('Use the Applied Operations Management Handbook (AOM). Read OM.G04:start-observation', connect.text)
+            self.assertIn('using the Applied Operations Management Handbook (AOM).', connect.text)
+            self.assertIn('AOM method route: scenario=diagnose-case', connect.text)
+            self.assertNotIn('Read OM.G04:start-observation', connect.text)
             self.assertNotIn('average completion time for closed requests', connect.text)
-            reply = await web.get(connection.href_for('Answer a question about work in progress'))
+            reply = await web.get(connection.href_for("Answer 'when will this be ready?' without fake dates"))
             self.assertIn('average completion time for closed requests', reply.text)
             self.assertIn('when their open request will be ready', reply.text)
             self.assertIn('what should I check first?', reply.text)
@@ -250,7 +252,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
         async with self.web() as web:
             direct = self.html(await web.get('/connect'))
             choices = [link for link in direct.links if urlsplit(link).path == '/connect' and '?' in link]
-            self.assertEqual(20, len(choices))
+            self.assertEqual(35, len(choices))
             self.assertIn('/connect?scenario=plan-day#first-question', choices)
             self.assertIn('/connect?scenario=answer-in-progress#first-question', choices)
             self.assertIn('/connect?scenario=prep-meeting#first-question', choices)

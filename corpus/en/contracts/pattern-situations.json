@@ -206,8 +206,54 @@
     "OM.M02": {
       "kind": "model",
       "fit_sha256": "72f3221e960e815d9543bd713b8d51e22e555ab789ec164c0120b395598bb1ed",
-      "en_terms": "readiness variability queueing orders wait while busy capacity preparation release elapsed time waiting queue growth",
-      "ru_terms": "готовность вариабельность и очереди почему заказы ждут при высокой загрузке рост очереди время ожидания пропускная способность"
+      "en_terms": "readiness variability queueing orders wait while busy capacity preparation release elapsed time waiting queue growth outage resolved specialist returned vacation backlog stays high queue does not shrink drain margin persistence arrivals equal completions",
+      "ru_terms": "готовность вариабельность и очереди почему заказы ждут при высокой загрузке рост очереди время ожидания пропускная способность после отпуска сбоя специалист вышел вернулся очередь задач не уменьшается не рассасывается бэклог хвост нулевой запас разгрузки приток равен выходу",
+      "rules": [
+        [
+          [
+            "queue*",
+            "backlog*",
+            "очеред*",
+            "бэклог*",
+            "хвост*"
+          ],
+          [
+            "not shrink*",
+            "does not shrink*",
+            "not drain*",
+            "stays high",
+            "remain* high",
+            "не уменьша*",
+            "не рассасыва*",
+            "не сокраща*"
+          ]
+        ],
+        [
+          [
+            "outage*",
+            "specialist*",
+            "vacation",
+            "отпуск*",
+            "сбой",
+            "сбоя",
+            "специалист*"
+          ],
+          [
+            "queue*",
+            "backlog*",
+            "очеред*",
+            "бэклог*"
+          ],
+          [
+            "shrink*",
+            "drain*",
+            "stay*",
+            "уменьша*",
+            "рассасыва*",
+            "сокраща*"
+          ]
+        ]
+      ]
     },
     "OM.M03": {
       "kind": "model",
@@ -218,18 +264,79 @@
     "OM.M04": {
       "kind": "model",
       "fit_sha256": "5594a77307d2ad586ea6e8b823add1383a4b54b09e6d81bff322732894dd4e7c",
-      "en_terms": "missing scope false forecast confidence tracked tasks untracked work delivery launch acceptance date overestimate certainty",
-      "ru_terms": "неполный объем требований и ложная уверенность в прогнозе неучтенные работы скрытый объем срок поставки иллюзия точности прогноза",
+      "en_terms": "missing scope false forecast confidence tracked tasks untracked work delivery launch acceptance date overestimate certainty high sprint velocity features miss release date hidden integration hardening acceptance work",
+      "ru_terms": "неполный объем требований и ложная уверенность в прогнозе неучтенные работы скрытый объем срок поставки иллюзия точности прогноза высокая скорость спринта велосити фичи не попадают в дату релиза скрытая доработка интеграция приемка",
       "exclude": [
         "weather forecast",
         "прогноз* погод*"
+      ],
+      "rules": [
+        [
+          [
+            "velocity",
+            "sprint*",
+            "велосити",
+            "спринт*"
+          ],
+          [
+            "miss*",
+            "slip*",
+            "late",
+            "срыва*",
+            "опаздыва*",
+            "не попада*"
+          ],
+          [
+            "release*",
+            "date*",
+            "launch*",
+            "релиз*",
+            "дат*",
+            "запуск*"
+          ]
+        ]
       ]
     },
     "OM.M05": {
       "kind": "model",
       "fit_sha256": "c6f3432b314f831d03282a613f7d3d8e560bc9442ccfb7789d3121142cf6c95e",
-      "en_terms": "records acceptance metric distortion closed ticket local activity counting units splitting rule reporting procedure workflow change",
-      "ru_terms": "записи приемка и искажение метрик закрытый тикет не равен приемке изменение правил подсчета дробление задач искаженная статистика"
+      "en_terms": "records acceptance metric distortion closed ticket local activity counting units splitting rule reporting procedure workflow change customers write message chat call back again after ticket closed resolved repeat contact reopened borrowed specialist shifted boundary",
+      "ru_terms": "записи приемка и искажение метрик закрытый тикет не равен приемке изменение правил подсчета дробление задач искаженная статистика клиенты пользователи снова пишут звонят обращаются возвращаются в чат поддержку после закрытия тикета заявки обращения повторные обращения закрыли тикет заимствование специалиста сдвиг границы",
+      "rules": [
+        [
+          [
+            "клиент*",
+            "пользовател*",
+            "заказчик*",
+            "customer*",
+            "user*"
+          ],
+          [
+            "снова",
+            "повторн*",
+            "опять",
+            "возвраща*",
+            "пишут",
+            "пишет",
+            "звон*",
+            "обраща*",
+            "again",
+            "back",
+            "repeat*"
+          ],
+          [
+            "закрыт*",
+            "закрыл*",
+            "тикет*",
+            "заявк*",
+            "обращен*",
+            "close*",
+            "resolv*",
+            "ticket*",
+            "case*"
+          ]
+        ]
+      ]
     },
     "OM.M06": {
       "kind": "model",
@@ -251,8 +358,50 @@
     "OM.M08": {
       "kind": "model",
       "fit_sha256": "43bd9a59f11fd5b68cb485c8600071b7288202d2c18d05b73a99d4da6e3d0806",
-      "en_terms": "local automation displaced burden automated step faster tool shifted work review exceptions upkeep downstream receiving burden",
-      "ru_terms": "локальная автоматизация и перенос нагрузки автоматизировали один шаг переложили работу на соседний отдел рост проверок исключений поддержки"
+      "en_terms": "local automation displaced burden automated step faster tool shifted work review exceptions upkeep downstream receiving burden AI coding copilot assistant codegen faster drafting PR diff review bottleneck release delivery leadage showcase selection",
+      "ru_terms": "локальная автоматизация и перенос нагрузки автоматизировали один шаг переложили работу на соседний отдел рост проверок исключений поддержки ИИ копилот ассистент генерация кода ускорил разработку пишем код быстрее ревью пулреквест дифф релиз поставка вырос увеличился",
+      "rules": [
+        [
+          [
+            "ai",
+            "copilot",
+            "assistant*",
+            "automat*",
+            "codegen",
+            "ии",
+            "копилот*",
+            "ассистент*",
+            "автоматиз*",
+            "нейросет*"
+          ],
+          [
+            "faster",
+            "speed*",
+            "sped",
+            "quicker",
+            "acceler*",
+            "быстре*",
+            "ускор*"
+          ],
+          [
+            "lead time",
+            "cycle time",
+            "release*",
+            "deliver*",
+            "review*",
+            "срок*",
+            "поставк*",
+            "релиз*",
+            "ревью",
+            "проверк*"
+          ]
+        ]
+      ],
+      "exclude": [
+        "time out",
+        "timed out",
+        "согласованный срок проверки завтра"
+      ]
     },
     "OM.M09": {
       "kind": "model",
@@ -326,8 +475,8 @@
     "OM.P02": {
       "kind": "pattern",
       "fit_sha256": "83dfb6bf6cbb1d9304787345928e16c8bf8b3a29210b8dc0fc9ecadba1a1b517",
-      "en_terms": "qualify evidence conflicting reports inconsistent metrics data records trust measurement decision basis lead time cycle time throughput median percentile flow metrics event log",
-      "ru_terms": "проверить достоверность данных расхождение цифр в отчетах противоречивые показатели метрики чему верить время выполнения время цикла пропускная способность медиана перцентиль метрики потока журнал событий",
+      "en_terms": "qualify evidence conflicting reports inconsistent metrics data records trust measurement decision basis lead time cycle time throughput median percentile flow metrics event log customers write call back again after ticket closed incident collider sample censored intake finite batch bounds",
+      "ru_terms": "проверить достоверность данных расхождение цифр в отчетах противоречивые показатели метрики чему верить время выполнения время цикла пропускная способность медиана перцентиль метрики потока журнал событий клиенты снова пишут звонят обращаются после закрытия тикета заявки ошибка коллайдера выборка инцидентов цензурированный спрос границы партии",
       "focus": {
         "en": "check which records support the decision",
         "ru": "сверить данные перед решением"
@@ -383,14 +532,40 @@
             "измен*",
             "поменял*"
           ]
+        ],
+        [
+          [
+            "клиент*",
+            "пользовател*",
+            "customer*"
+          ],
+          [
+            "снова",
+            "повторн*",
+            "пишут",
+            "звон*",
+            "обраща*",
+            "again",
+            "call* back",
+            "write again"
+          ],
+          [
+            "закрыт*",
+            "закрыл*",
+            "тикет*",
+            "заявк*",
+            "close*",
+            "resolv*",
+            "ticket*"
+          ]
         ]
       ]
     },
     "OM.P03": {
       "kind": "pattern",
       "fit_sha256": "1507dbfc71809d63ea6b72d66cd9c0729a55ac93fc5f04087bc0b0df8ee098b9",
-      "en_terms": "discriminate operating constraint bottleneck cause of delay late shipments waiting queue diagnosis",
-      "ru_terms": "выявить операционное ограничение узкое место причина задержек опоздание поставок и отгрузок",
+      "en_terms": "discriminate operating constraint bottleneck cause of delay late shipments waiting queue diagnosis outage resolved specialist returned vacation absence backlog stays high does not shrink drain persistence amplification shifting bottleneck first result deadline",
+      "ru_terms": "выявить операционное ограничение узкое место причина задержек опоздание поставок и отгрузок очередь задач не уменьшается не рассасывается хвост бэклог стоит после сбоя аварии специалист вышел вернулся из отпуска устранили причину узкое место",
       "focus": {
         "en": "identify what causes the delay",
         "ru": "выяснить причину задержки"
@@ -455,6 +630,64 @@
             "определить",
             "выявить",
             "проверить"
+          ]
+        ],
+        [
+          [
+            "queue*",
+            "backlog*",
+            "очеред*",
+            "бэклог*",
+            "хвост*"
+          ],
+          [
+            "not shrink*",
+            "does not shrink*",
+            "not drain*",
+            "stays high",
+            "remain* high",
+            "still high",
+            "persist*",
+            "не уменьша*",
+            "не рассасыва*",
+            "не сокраща*",
+            "стоит",
+            "остает*",
+            "держит*"
+          ]
+        ],
+        [
+          [
+            "outage*",
+            "incident*",
+            "specialist*",
+            "vacation",
+            "absence",
+            "сбой",
+            "сбоя",
+            "авари*",
+            "специалист*",
+            "отпуск*",
+            "отсутств*"
+          ],
+          [
+            "queue*",
+            "backlog*",
+            "очеред*",
+            "бэклог*",
+            "задач*",
+            "заявк*"
+          ],
+          [
+            "shrink*",
+            "drain*",
+            "stay*",
+            "remain*",
+            "уменьша*",
+            "рассасыва*",
+            "сокраща*",
+            "копит*",
+            "растет"
           ]
         ]
       ]
@@ -593,8 +826,8 @@
     "OM.P06": {
       "kind": "pattern",
       "fit_sha256": "ad1431be688d09d5ade6fdca11da49e52fb07efda03d1588b788927bb6d2222b",
-      "en_terms": "reconcile scope forecast promise reliable delivery date deadline remaining work dependencies",
-      "ru_terms": "согласовать объем прогноз и обещанный срок поставки реалистичная дата завершения",
+      "en_terms": "reconcile scope forecast promise reliable delivery date deadline remaining work dependencies high sprint velocity story points completed features still miss release delivery date slip",
+      "ru_terms": "согласовать объем прогноз и обещанный срок поставки реалистичная дата завершения высокая скорость спринта велосити стори поинты закрываем задачи но срываем дату релиза срок поставки",
       "focus": {
         "en": "reassess a delivery promise",
         "ru": "уточнить, какой срок можно обещать"
@@ -644,6 +877,34 @@
             "успеем",
             "успеть",
             "пересмотр* срок*"
+          ]
+        ],
+        [
+          [
+            "velocity",
+            "sprint*",
+            "велосити",
+            "спринт*"
+          ],
+          [
+            "miss*",
+            "slip*",
+            "late",
+            "delay*",
+            "срыва*",
+            "опаздыва*",
+            "сдвига*",
+            "не успева*"
+          ],
+          [
+            "release*",
+            "date*",
+            "deliver*",
+            "deadline*",
+            "релиз*",
+            "дат*",
+            "срок*",
+            "поставк*"
           ]
         ]
       ],
@@ -1259,8 +1520,8 @@
     "OM.P16": {
       "kind": "pattern",
       "fit_sha256": "1eff37354c853b9ec54366c74f580733cab5ad65b25fd713de1af03dd78029e2",
-      "en_terms": "trace work product actual use who reads uses report deliverable decisions after handover",
-      "ru_terms": "проследить фактическое использование результата кто читает и использует отчет дашборд после сдачи",
+      "en_terms": "trace work product actual use who reads uses report deliverable decisions after handover customers contact write call back again after ticket closed resolved result did not work in use",
+      "ru_terms": "проследить фактическое использование результата кто читает и использует отчет дашборд после сдачи клиенты снова пишут звонят обращаются после закрытия тикета заявки проблема не решилась при использовании",
       "focus": {
         "en": "find out how the delivered result is used",
         "ru": "узнать, как используют готовый результат"
@@ -1298,6 +1559,32 @@
             "переделыва*",
             "для каких решений",
             "какие решения"
+          ]
+        ],
+        [
+          [
+            "клиент*",
+            "пользовател*",
+            "customer*"
+          ],
+          [
+            "снова",
+            "повторн*",
+            "пишут",
+            "звон*",
+            "обраща*",
+            "again",
+            "call* back",
+            "write again"
+          ],
+          [
+            "закрыт*",
+            "закрыл*",
+            "тикет*",
+            "заявк*",
+            "close*",
+            "resolv*",
+            "ticket*"
           ]
         ]
       ]

@@ -1,73 +1,330 @@
 {
   "schema_version": "aom-search-entry-terms-v1",
-  "dictionary_version": "1.19.0",
+  "dictionary_version": "1.20.0",
   "definition": "An entry term is a reader's wording that can lead to an authored operating question. It is a discovery aid, not a synonym assertion, diagnosis, or instruction to apply a method.",
   "maintenance_rule": "An editor adds or changes an entry only with an observed wording problem, an available authored source section, an ordinary example, a boundary example, and a regression check. Keep the list small; review terminology with changes to its source sections. Do not add private case text.",
   "matching_rule": "Match complete case-insensitive word sequences in the original query. Show at most two matching entries and two short English queries per entry. Working questions use the listed English word forms. A question matches an explicit phrase or one clue from each group in a rule, in any order. A single ambiguous symptom is insufficient. Exclusions apply to the whole question. Never change the submitted query automatically.",
   "empty_result_rule": "Zero literal matches describe this query and its filters in this edition. They establish neither the absence of a useful method nor a cause of the operating problem. Offer explicit recovery choices; the reader decides whether a route or term fits.",
-  "default_entry_ids": ["work-request", "handover"],
+  "default_entry_ids": [
+    "work-request",
+    "handover"
+  ],
   "routes": [
-    {"section": "OM.G04:operating-questions", "label": "Browse operating questions"},
-    {"section": "OM.G09:choose-the-method", "label": "Choose a method for Software Operations", "topic": "software-operations"},
-    {"section": "OM.G10", "label": "Choose a method for manufacturing operations", "topic": "manufacturing-operations", "former_topics": ["plant-warehouse-operations"]},
-    {"section": "OM.G11", "label": "Choose a method for marketplace fulfillment and pickup networks", "topic": "marketplace-fulfillment"},
-    {"section": "OM.G12", "label": "Choose a method for maintenance and field service operations", "topic": "maintenance-field-service"},
-    {"section": "OM.G15", "label": "Choose a method for scheduled and walk-in service operations", "topic": "scheduled-walk-in-service"},
-    {"section": "OM.G16", "label": "Choose a method for case and transaction operations", "topic": "case-transaction"}
+    {
+      "section": "OM.G04:operating-questions",
+      "label": "Browse operating questions"
+    },
+    {
+      "section": "OM.G09:choose-the-method",
+      "label": "Choose a method for Software Operations",
+      "topic": "software-operations"
+    },
+    {
+      "section": "OM.G10",
+      "label": "Choose a method for manufacturing operations",
+      "topic": "manufacturing-operations",
+      "former_topics": [
+        "plant-warehouse-operations"
+      ]
+    },
+    {
+      "section": "OM.G11",
+      "label": "Choose a method for marketplace fulfillment and pickup networks",
+      "topic": "marketplace-fulfillment"
+    },
+    {
+      "section": "OM.G12",
+      "label": "Choose a method for maintenance and field service operations",
+      "topic": "maintenance-field-service"
+    },
+    {
+      "section": "OM.G15",
+      "label": "Choose a method for scheduled and walk-in service operations",
+      "topic": "scheduled-walk-in-service"
+    },
+    {
+      "section": "OM.G16",
+      "label": "Choose a method for case and transaction operations",
+      "topic": "case-transaction"
+    }
   ],
   "word_forms": {
-    "order": ["orders"],
-    "customer": ["customers"],
-    "expedite": ["expedites", "expedited", "expediting"],
-    "displace": ["displaces", "displaced", "displacing", "displacement"],
-    "bump": ["bumps", "bumped", "bumping"],
-    "close": ["closed", "closes", "closing"],
-    "resolve": ["resolves", "resolved", "resolving"],
-    "call": ["calls", "called", "calling"],
-    "job": ["jobs"],
-    "contact": ["contacts", "contacted", "contacting"],
-    "ask": ["asks", "asked", "asking"],
-    "block": ["blocked", "blocking"],
-    "change": ["changed", "changing", "changes"],
-    "clarify": ["clarifying", "clarified", "clarification"],
-    "commit": ["commits", "committed", "committing", "commitment", "commitments"],
-    "confirm": ["confirmed", "confirming", "confirmation"],
-    "count": ["counts", "counting", "counted"],
-    "date": ["dates"],
-    "deadline": ["deadlines"],
-    "deliver": ["delivers", "delivering", "delivered"],
-    "delivery": ["deliveries"],
-    "estimate": ["estimates", "estimated", "estimating"],
-    "expect": ["expected", "expects", "expecting"],
-    "forecast": ["forecasts", "forecasting"],
-    "handoff": ["handoffs", "handover", "handovers"],
-    "hour": ["hours"],
-    "log": ["logs", "logged", "logging"],
-    "maintain": ["maintains", "maintained", "maintaining", "maintenance"],
-    "miss": ["missed", "missing", "misses"],
-    "own": ["owns", "owned", "owning"],
-    "pick": ["picked", "picks", "picking"],
-    "promise": ["promises", "promised", "promising"],
-    "queue": ["queues", "queued"],
-    "receive": ["received", "receives", "receiving", "receipt"],
-    "record": ["records", "recorded", "recording"],
-    "release": ["releases", "released", "releasing"],
-    "request": ["requests", "requested", "requesting"],
-    "review": ["reviews", "reviewed", "reviewing"],
-    "schedule": ["schedules", "scheduled", "scheduling"],
-    "send": ["sent", "sends", "sending"],
-    "ship": ["ships", "shipped", "shipping", "shipment"],
-    "sign": ["signs", "signed", "signing"],
-    "slip": ["slipped", "slipping", "slips"],
-    "solve": ["solves", "solved", "solving"],
-    "spend": ["spends", "spent", "spending"],
-    "submit": ["submits", "submitted", "submitting"],
-    "ticket": ["tickets"],
-    "timesheet": ["timesheets"],
-    "tool": ["tools"],
-    "track": ["tracks", "tracked", "tracking"],
-    "use": ["uses", "used", "using"],
-    "wait": ["waiting", "waited", "waits"]
+    "order": [
+      "orders"
+    ],
+    "customer": [
+      "customers"
+    ],
+    "expedite": [
+      "expedites",
+      "expedited",
+      "expediting"
+    ],
+    "displace": [
+      "displaces",
+      "displaced",
+      "displacing",
+      "displacement"
+    ],
+    "bump": [
+      "bumps",
+      "bumped",
+      "bumping"
+    ],
+    "close": [
+      "closed",
+      "closes",
+      "closing"
+    ],
+    "resolve": [
+      "resolves",
+      "resolved",
+      "resolving"
+    ],
+    "call": [
+      "calls",
+      "called",
+      "calling"
+    ],
+    "job": [
+      "jobs"
+    ],
+    "contact": [
+      "contacts",
+      "contacted",
+      "contacting"
+    ],
+    "ask": [
+      "asks",
+      "asked",
+      "asking"
+    ],
+    "block": [
+      "blocked",
+      "blocking"
+    ],
+    "change": [
+      "changed",
+      "changing",
+      "changes"
+    ],
+    "clarify": [
+      "clarifying",
+      "clarified",
+      "clarification"
+    ],
+    "commit": [
+      "commits",
+      "committed",
+      "committing",
+      "commitment",
+      "commitments"
+    ],
+    "confirm": [
+      "confirmed",
+      "confirming",
+      "confirmation"
+    ],
+    "count": [
+      "counts",
+      "counting",
+      "counted"
+    ],
+    "date": [
+      "dates"
+    ],
+    "deadline": [
+      "deadlines"
+    ],
+    "deliver": [
+      "delivers",
+      "delivering",
+      "delivered"
+    ],
+    "delivery": [
+      "deliveries"
+    ],
+    "estimate": [
+      "estimates",
+      "estimated",
+      "estimating"
+    ],
+    "expect": [
+      "expected",
+      "expects",
+      "expecting"
+    ],
+    "forecast": [
+      "forecasts",
+      "forecasting"
+    ],
+    "handoff": [
+      "handoffs",
+      "handover",
+      "handovers"
+    ],
+    "hour": [
+      "hours"
+    ],
+    "log": [
+      "logs",
+      "logged",
+      "logging"
+    ],
+    "maintain": [
+      "maintains",
+      "maintained",
+      "maintaining",
+      "maintenance"
+    ],
+    "miss": [
+      "missed",
+      "missing",
+      "misses"
+    ],
+    "own": [
+      "owns",
+      "owned",
+      "owning"
+    ],
+    "pick": [
+      "picked",
+      "picks",
+      "picking"
+    ],
+    "promise": [
+      "promises",
+      "promised",
+      "promising"
+    ],
+    "queue": [
+      "queues",
+      "queued"
+    ],
+    "receive": [
+      "received",
+      "receives",
+      "receiving",
+      "receipt"
+    ],
+    "record": [
+      "records",
+      "recorded",
+      "recording"
+    ],
+    "release": [
+      "releases",
+      "released",
+      "releasing"
+    ],
+    "request": [
+      "requests",
+      "requested",
+      "requesting"
+    ],
+    "review": [
+      "reviews",
+      "reviewed",
+      "reviewing"
+    ],
+    "schedule": [
+      "schedules",
+      "scheduled",
+      "scheduling"
+    ],
+    "send": [
+      "sent",
+      "sends",
+      "sending"
+    ],
+    "ship": [
+      "ships",
+      "shipped",
+      "shipping",
+      "shipment"
+    ],
+    "sign": [
+      "signs",
+      "signed",
+      "signing"
+    ],
+    "slip": [
+      "slipped",
+      "slipping",
+      "slips"
+    ],
+    "solve": [
+      "solves",
+      "solved",
+      "solving"
+    ],
+    "spend": [
+      "spends",
+      "spent",
+      "spending"
+    ],
+    "submit": [
+      "submits",
+      "submitted",
+      "submitting"
+    ],
+    "ticket": [
+      "tickets"
+    ],
+    "timesheet": [
+      "timesheets"
+    ],
+    "tool": [
+      "tools"
+    ],
+    "track": [
+      "tracks",
+      "tracked",
+      "tracking"
+    ],
+    "use": [
+      "uses",
+      "used",
+      "using"
+    ],
+    "wait": [
+      "waiting",
+      "waited",
+      "waits"
+    ],
+    "backlog": [
+      "backlogs"
+    ],
+    "shrink": [
+      "shrinks",
+      "shrinking",
+      "shrank",
+      "shrunk"
+    ],
+    "drain": [
+      "drains",
+      "draining",
+      "drained"
+    ],
+    "outage": [
+      "outages"
+    ],
+    "grow": [
+      "grows",
+      "growing",
+      "grew",
+      "grown"
+    ],
+    "increase": [
+      "increases",
+      "increasing",
+      "increased"
+    ],
+    "borrow": [
+      "borrows",
+      "borrowing",
+      "borrowed"
+    ]
   },
   "working_questions": [
     {
@@ -76,32 +333,189 @@
       "question": "Should we defer a planned feature to address recurring complaints?",
       "check": "Compare keeping the feature on schedule, helping affected users now and deferring it to free time for a fix. Show the product owner who gains, whose promise or work would move and which missing fact could change the choice. Complaint counts alone cannot settle it.",
       "phrases": [],
-      "exclude": ["complaint template", "sample complaints", "test data"],
+      "exclude": [
+        "complaint template",
+        "sample complaints",
+        "test data"
+      ],
       "clues": [
         [
-          ["roadmap", "feature", "features", "product backlog", "product investment"],
-          ["delay", "pause", "defer", "postpone", "shelve", "reschedule", "pull", "put off", "push back", "drop", "hold", "prioritize", "prioritise", "ahead of", "instead of", "move", "slip", "vs", "versus", "trade off"],
-          ["repeated", "repeat", "repeating", "recurring", "same issue", "same problem", "same complaint", "same complaints", "again", "keep complaining", "keeps complaining", "keep reporting", "multiple", "repeatedly", "persist", "persistent"],
-          ["complaint", "complaints", "complain", "complaining", "complained", "customers report", "customers reporting", "customers keep reporting", "support contacts", "support tickets"]
+          [
+            "roadmap",
+            "feature",
+            "features",
+            "product backlog",
+            "product investment"
+          ],
+          [
+            "delay",
+            "pause",
+            "defer",
+            "postpone",
+            "shelve",
+            "reschedule",
+            "pull",
+            "put off",
+            "push back",
+            "drop",
+            "hold",
+            "prioritize",
+            "prioritise",
+            "ahead of",
+            "instead of",
+            "move",
+            "slip",
+            "vs",
+            "versus",
+            "trade off"
+          ],
+          [
+            "repeated",
+            "repeat",
+            "repeating",
+            "recurring",
+            "same issue",
+            "same problem",
+            "same complaint",
+            "same complaints",
+            "again",
+            "keep complaining",
+            "keeps complaining",
+            "keep reporting",
+            "multiple",
+            "repeatedly",
+            "persist",
+            "persistent"
+          ],
+          [
+            "complaint",
+            "complaints",
+            "complain",
+            "complaining",
+            "complained",
+            "customers report",
+            "customers reporting",
+            "customers keep reporting",
+            "support contacts",
+            "support tickets"
+          ]
         ]
       ],
-      "choices": [{"unit": "OM.P09", "when": "The choice still depends on the benefit or cost of a fix compared with a workaround.", "work_product": "A comparison for the product owner over the same period, including support effort, displaced work and the evidence that would change the recommendation."}]
+      "choices": [
+        {
+          "unit": "OM.P09",
+          "when": "The choice still depends on the benefit or cost of a fix compared with a workaround.",
+          "work_product": "A comparison for the product owner over the same period, including support effort, displaced work and the evidence that would change the recommendation."
+        }
+      ]
     },
     {
       "section": "OM.G04:problem-repeat-contact",
       "standalone": true,
       "question": "Why are customers contacting us again?",
       "check": "Check whether the contacts concern one unresolved need, a planned follow-up or separate problems. Tell support what each customer still needs and which record or conversation could settle it.",
-      "phrases": ["customers contacting us again", "customers still call back", "customers keep calling back", "repeat contacts after closure", "call back after we close their tickets"],
-      "exclude": ["callback function", "callback url", "callback handler", "phone number format", "complaint template", "sample complaints", "test data"],
+      "phrases": [
+        "customers contacting us again",
+        "customers still call back",
+        "customers keep calling back",
+        "repeat contacts after closure",
+        "call back after we close their tickets"
+      ],
+      "exclude": [
+        "callback function",
+        "callback url",
+        "callback handler",
+        "phone number format",
+        "complaint template",
+        "sample complaints",
+        "test data"
+      ],
       "clues": [
-        [["repeated", "repeat", "repeating", "recurring", "same issue", "same problem", "same complaint", "same complaints", "again", "keep complaining", "keeps complaining", "keep reporting", "multiple", "repeatedly", "persist", "persistent"], ["complaint", "complaints", "complain", "complaining", "complained", "customers report", "customers reporting", "customers keep reporting", "support contacts", "support tickets"]],
-        [["call back", "called back", "calling back", "contact again", "call again", "return visit", "repeat contact", "contact us again", "chase us again", "write again", "still calling", "get back in touch", "come back"], ["closed", "close", "resolved", "resolve", "complete", "done", "marked fixed", "closure"], ["ticket", "case", "customer", "service", "request", "user", "support"]]
+        [
+          [
+            "repeated",
+            "repeat",
+            "repeating",
+            "recurring",
+            "same issue",
+            "same problem",
+            "same complaint",
+            "same complaints",
+            "again",
+            "keep complaining",
+            "keeps complaining",
+            "keep reporting",
+            "multiple",
+            "repeatedly",
+            "persist",
+            "persistent"
+          ],
+          [
+            "complaint",
+            "complaints",
+            "complain",
+            "complaining",
+            "complained",
+            "customers report",
+            "customers reporting",
+            "customers keep reporting",
+            "support contacts",
+            "support tickets"
+          ]
+        ],
+        [
+          [
+            "call back",
+            "called back",
+            "calling back",
+            "contact again",
+            "call again",
+            "return visit",
+            "repeat contact",
+            "contact us again",
+            "chase us again",
+            "write again",
+            "still calling",
+            "get back in touch",
+            "come back"
+          ],
+          [
+            "closed",
+            "close",
+            "resolved",
+            "resolve",
+            "complete",
+            "done",
+            "marked fixed",
+            "closure"
+          ],
+          [
+            "ticket",
+            "case",
+            "customer",
+            "service",
+            "request",
+            "user",
+            "support"
+          ]
+        ]
       ],
       "choices": [
-        {"unit": "OM.M05", "when": "Closure counts and the recipient’s actual result appear to disagree.", "work_product": "A reconciliation of what closed, what the recipient received and whether the counting rule changed."},
-        {"unit": "OM.P02", "when": "The records leave the meaning or coverage of an event uncertain.", "work_product": "A qualified statement of what the records establish and a named source for the missing fact."},
-        {"unit": "OM.P16", "when": "The question is what happened when the recipient tried to use the result.", "work_product": "An account of the receiving episode showing the outcome, remaining need and a justified continuation."}
+        {
+          "unit": "OM.M05",
+          "when": "Closure counts and the recipient’s actual result appear to disagree.",
+          "work_product": "A reconciliation of what closed, what the recipient received and whether the counting rule changed."
+        },
+        {
+          "unit": "OM.P02",
+          "when": "The records leave the meaning or coverage of an event uncertain.",
+          "work_product": "A qualified statement of what the records establish and a named source for the missing fact."
+        },
+        {
+          "unit": "OM.P16",
+          "when": "The question is what happened when the recipient tried to use the result.",
+          "work_product": "An account of the receiving episode showing the outcome, remaining need and a justified continuation."
+        }
       ]
     },
     {
@@ -109,43 +523,197 @@
       "standalone": true,
       "question": "Did this release reach its intended users?",
       "check": "Match the deployed version to the intended audience. Check who could use the promised behaviour and when. Tell the delivery lead which groups have confirmed access, what is still unknown and whether acceptance was recorded. Stop if that answers the question.",
-      "phrases": ["rollout coverage", "release availability for users"],
-      "exclude": ["press release", "mailing list", "release announcement", "release notes"],
+      "phrases": [
+        "rollout coverage",
+        "release availability for users"
+      ],
+      "exclude": [
+        "press release",
+        "mailing list",
+        "release announcement",
+        "release notes"
+      ],
       "clues": [
         [
-          ["release", "rollout", "roll out", "deployment", "deployed", "released", "rolled out", "build", "version", "update", "new feature"],
-          ["users", "user", "customers", "tenants", "tenant", "audience", "everyone", "accounts", "cohort", "clients"],
-          ["reach", "reached", "get", "got", "see", "use", "available", "live", "access", "enabled", "rolled out", "receive", "received", "visible", "turned on"]
+          [
+            "release",
+            "rollout",
+            "roll out",
+            "deployment",
+            "deployed",
+            "released",
+            "rolled out",
+            "build",
+            "version",
+            "update",
+            "new feature"
+          ],
+          [
+            "users",
+            "user",
+            "customers",
+            "tenants",
+            "tenant",
+            "audience",
+            "everyone",
+            "accounts",
+            "cohort",
+            "clients"
+          ],
+          [
+            "reach",
+            "reached",
+            "get",
+            "got",
+            "see",
+            "use",
+            "available",
+            "live",
+            "access",
+            "enabled",
+            "rolled out",
+            "receive",
+            "received",
+            "visible",
+            "turned on"
+          ]
         ]
       ],
-      "choices": [{"unit": "OM.P02", "when": "Deployment, rollout or access records leave a gap that matters to the answer.", "work_product": "A status note for the delivery lead with the version, audience and time each source covers, and the next access check."}]
+      "choices": [
+        {
+          "unit": "OM.P02",
+          "when": "Deployment, rollout or access records leave a gap that matters to the answer.",
+          "work_product": "A status note for the delivery lead with the version, audience and time each source covers, and the next access check."
+        }
+      ]
     },
     {
       "section": "OM.P16:project-report",
       "standalone": true,
       "question": "Does anyone use this project report to make a decision?",
       "check": "Trace the latest report to a recipient and a decision or other required use. Check who relies on it and who can change the reporting obligation. A missing read receipt or reply leaves use unknown.",
-      "phrases": ["who uses the project report", "project report usefulness"],
-      "exclude": ["report template", "report generator", "report file format", "project report font", "report generation", "report automation", "cron job", "duplicate emails", "duplicate recurring reports"],
+      "phrases": [
+        "who uses the project report",
+        "project report usefulness"
+      ],
+      "exclude": [
+        "report template",
+        "report generator",
+        "report file format",
+        "project report font",
+        "report generation",
+        "report automation",
+        "cron job",
+        "duplicate emails",
+        "duplicate recurring reports"
+      ],
       "clues": [
         [
-          ["project report", "project status report", "status report", "weekly report", "steering report", "portfolio report", "project reporting", "weekly reporting", "weekly project update", "reporting meeting", "reporting ritual"],
-          ["need", "needed", "keep", "use", "uses", "read", "reads", "useful", "necessary", "required", "relies on", "simplify", "shorten", "cancel", "discontinue", "change", "drop", "retire", "stop", "scrap", "skip", "worth", "purpose", "decision", "value"]
+          [
+            "project report",
+            "project status report",
+            "status report",
+            "weekly report",
+            "steering report",
+            "portfolio report",
+            "project reporting",
+            "weekly reporting",
+            "weekly project update",
+            "reporting meeting",
+            "reporting ritual"
+          ],
+          [
+            "need",
+            "needed",
+            "keep",
+            "use",
+            "uses",
+            "read",
+            "reads",
+            "useful",
+            "necessary",
+            "required",
+            "relies on",
+            "simplify",
+            "shorten",
+            "cancel",
+            "discontinue",
+            "change",
+            "drop",
+            "retire",
+            "stop",
+            "scrap",
+            "skip",
+            "worth",
+            "purpose",
+            "decision",
+            "value"
+          ]
         ],
         [
-          ["recurring report", "recurring reports", "regular report", "regular reports", "periodic report", "periodic reports", "monthly report", "monthly reports", "weekly report", "weekly reports", "quarterly report", "quarterly reports", "recurring reporting"],
-          ["stop", "stopping", "cancel", "cancelling", "canceling", "discontinue", "retire", "drop", "scrap", "simplify", "simplifying", "shorten", "trim", "scale back", "less often", "keep", "continue", "still need", "still needed", "still necessary"]
+          [
+            "recurring report",
+            "recurring reports",
+            "regular report",
+            "regular reports",
+            "periodic report",
+            "periodic reports",
+            "monthly report",
+            "monthly reports",
+            "weekly report",
+            "weekly reports",
+            "quarterly report",
+            "quarterly reports",
+            "recurring reporting"
+          ],
+          [
+            "stop",
+            "stopping",
+            "cancel",
+            "cancelling",
+            "canceling",
+            "discontinue",
+            "retire",
+            "drop",
+            "scrap",
+            "simplify",
+            "simplifying",
+            "shorten",
+            "trim",
+            "scale back",
+            "less often",
+            "keep",
+            "continue",
+            "still need",
+            "still needed",
+            "still necessary"
+          ]
         ]
       ],
-      "choices": [{"unit": "OM.P16", "when": "The report’s use or the consequences of changing it remain unclear.", "work_product": "A recommendation for the report owner to keep, simplify or retire it, with the use to preserve, any open check and who can agree to a change."}]
+      "choices": [
+        {
+          "unit": "OM.P16",
+          "when": "The report’s use or the consequences of changing it remain unclear.",
+          "work_product": "A recommendation for the report owner to keep, simplify or retire it, with the use to preserve, any open check and who can agree to a change."
+        }
+      ]
     },
     {
       "section": "OM.G05:prepare-case-review",
       "standalone": true,
       "question": "Prepare a case review with colleagues or a client",
       "check": "Ask what the participants observed, which explanations or changes they propose and what they need to decide. Use any answers already given to prepare a facilitator’s brief.",
-      "phrases": ["case review", "review a case with", "case discussion with"],
-      "exclude": ["administrative case review", "case review status", "case review queue", "legal case review"],
+      "phrases": [
+        "case review",
+        "review a case with",
+        "case discussion with"
+      ],
+      "exclude": [
+        "administrative case review",
+        "case review status",
+        "case review queue",
+        "legal case review"
+      ],
       "clues": [],
       "choices": []
     },
@@ -154,12 +722,56 @@
       "standalone": true,
       "question": "Can we still keep the delivery promise?",
       "check": "Start with the accepted scope and the last forecast. Which new fact changes the remaining path to acceptance?",
-      "phrases": ["Can we still keep the delivery promise?", "replan delivery", "what changed our forecast"],
-      "clues": [
-        [["agreed date", "promised scope", "delivery forecast"], ["change", "changed", "still", "revisit"]],
-        [["поставить", "поставка", "поставки", "релиз", "выпуск", "объёма", "объема", "приёмка", "приёмочный импорт", "приемка"], ["подтвердить срок", "обещанный", "согласованный срок", "сдвинется срок", "успеем", "обещать заказчику", "обещать клиенту", "перенести срок", "срок под угрозой", "пересчитать прогноз"]]
+      "phrases": [
+        "Can we still keep the delivery promise?",
+        "replan delivery",
+        "what changed our forecast"
       ],
-      "exclude": ["weather forecast", "shipping calculator"],
+      "clues": [
+        [
+          [
+            "agreed date",
+            "promised scope",
+            "delivery forecast"
+          ],
+          [
+            "change",
+            "changed",
+            "still",
+            "revisit"
+          ]
+        ],
+        [
+          [
+            "поставить",
+            "поставка",
+            "поставки",
+            "релиз",
+            "выпуск",
+            "объёма",
+            "объема",
+            "приёмка",
+            "приёмочный импорт",
+            "приемка"
+          ],
+          [
+            "подтвердить срок",
+            "обещанный",
+            "согласованный срок",
+            "сдвинется срок",
+            "успеем",
+            "обещать заказчику",
+            "обещать клиенту",
+            "перенести срок",
+            "срок под угрозой",
+            "пересчитать прогноз"
+          ]
+        ]
+      ],
+      "exclude": [
+        "weather forecast",
+        "shipping calculator"
+      ],
       "choices": []
     },
     {
@@ -167,12 +779,53 @@
       "standalone": true,
       "question": "Which programme milestone does the delay put at risk?",
       "check": "Work back from the shared result to the last usable handover for each required input.",
-      "phrases": ["Which programme milestone does the delay put at risk?", "program dependencies", "programme dependencies"],
-      "clues": [
-        [["programme", "program"], ["delay", "slip", "late", "at risk"], ["milestone", "launch", "outcome"]],
-        [["этап программы", "результат программы", "запуск филиала", "запуска филиала", "веха программы"], ["задержка", "опоздание", "риск", "перенос", "сдвинется", "успеем", "задерживается", "сохраняется ли"]]
+      "phrases": [
+        "Which programme milestone does the delay put at risk?",
+        "program dependencies",
+        "programme dependencies"
       ],
-      "exclude": ["program code", "package manager"],
+      "clues": [
+        [
+          [
+            "programme",
+            "program"
+          ],
+          [
+            "delay",
+            "slip",
+            "late",
+            "at risk"
+          ],
+          [
+            "milestone",
+            "launch",
+            "outcome"
+          ]
+        ],
+        [
+          [
+            "этап программы",
+            "результат программы",
+            "запуск филиала",
+            "запуска филиала",
+            "веха программы"
+          ],
+          [
+            "задержка",
+            "опоздание",
+            "риск",
+            "перенос",
+            "сдвинется",
+            "успеем",
+            "задерживается",
+            "сохраняется ли"
+          ]
+        ]
+      ],
+      "exclude": [
+        "program code",
+        "package manager"
+      ],
       "choices": []
     },
     {
@@ -180,12 +833,63 @@
       "standalone": true,
       "question": "Can the old and new versions run together?",
       "check": "Identify what each consumer must still be able to do during the change and after recovery.",
-      "phrases": ["Can the old and new versions run together?", "mixed versions migration", "schema migration compatibility", "can versions coexist"],
-      "clues": [
-        [["versions", "old reader", "old consumer", "previous version", "old version"], ["coexist", "read new data", "new writes", "schema migration", "read new events"]],
-        [["схему данных", "формат события", "формат событий", "схема данных", "миграция данных", "миграции данных", "старый потребитель", "старый сервис", "старый код", "прежняя версия", "совместимость версий", "старая версия"], ["две версии", "переходить", "миграции", "миграцию", "новые данные", "новые записи", "новый статус", "отката", "откат", "откатить", "старые события", "совместимы"]]
+      "phrases": [
+        "Can the old and new versions run together?",
+        "mixed versions migration",
+        "schema migration compatibility",
+        "can versions coexist"
       ],
-      "exclude": ["version control tutorial"],
+      "clues": [
+        [
+          [
+            "versions",
+            "old reader",
+            "old consumer",
+            "previous version",
+            "old version"
+          ],
+          [
+            "coexist",
+            "read new data",
+            "new writes",
+            "schema migration",
+            "read new events"
+          ]
+        ],
+        [
+          [
+            "схему данных",
+            "формат события",
+            "формат событий",
+            "схема данных",
+            "миграция данных",
+            "миграции данных",
+            "старый потребитель",
+            "старый сервис",
+            "старый код",
+            "прежняя версия",
+            "совместимость версий",
+            "старая версия"
+          ],
+          [
+            "две версии",
+            "переходить",
+            "миграции",
+            "миграцию",
+            "новые данные",
+            "новые записи",
+            "новый статус",
+            "отката",
+            "откат",
+            "откатить",
+            "старые события",
+            "совместимы"
+          ]
+        ]
+      ],
+      "exclude": [
+        "version control tutorial"
+      ],
       "choices": []
     },
     {
@@ -193,12 +897,58 @@
       "standalone": true,
       "question": "Can we release this build or expand the rollout?",
       "check": "Match each required check to the build, configuration, environment and audience before recommending release.",
-      "phrases": ["Can we release this build or expand the rollout?", "release readiness", "configuration revalidation", "go no go for release", "can we release this build", "допуск к релизу"],
-      "clues": [
-        [["build", "rollout", "canary", "pilot rollout"], ["go no go", "safe to release", "expand", "missing signals", "stop rollout", "revalidate", "hold the release"]],
-        [["сборку", "сборка", "сборки", "релиз", "пилот", "выкатку"], ["можно ли выпускать", "можно выпускать", "готова к выпуску", "расширять", "расширить", "остановить выкатку", "обязательная проверка", "повторная проверка"]]
+      "phrases": [
+        "Can we release this build or expand the rollout?",
+        "release readiness",
+        "configuration revalidation",
+        "go no go for release",
+        "can we release this build",
+        "допуск к релизу"
       ],
-      "exclude": ["release notes", "release party", "текст релизных заметок"],
+      "clues": [
+        [
+          [
+            "build",
+            "rollout",
+            "canary",
+            "pilot rollout"
+          ],
+          [
+            "go no go",
+            "safe to release",
+            "expand",
+            "missing signals",
+            "stop rollout",
+            "revalidate",
+            "hold the release"
+          ]
+        ],
+        [
+          [
+            "сборку",
+            "сборка",
+            "сборки",
+            "релиз",
+            "пилот",
+            "выкатку"
+          ],
+          [
+            "можно ли выпускать",
+            "можно выпускать",
+            "готова к выпуску",
+            "расширять",
+            "расширить",
+            "остановить выкатку",
+            "обязательная проверка",
+            "повторная проверка"
+          ]
+        ]
+      ],
+      "exclude": [
+        "release notes",
+        "release party",
+        "текст релизных заметок"
+      ],
       "choices": []
     },
     {
@@ -206,12 +956,50 @@
       "standalone": true,
       "question": "Should we delay delivery to reduce technical debt?",
       "check": "Compare the next delivery with a limited repair and a full transition over the same period.",
-      "phrases": ["Should we delay delivery to reduce technical debt?", "technical debt", "tech debt", "техдолг", "техдолга", "технический долг", "технического долга"],
-      "clues": [
-        [["platform upgrade", "replace the component"], ["defer", "postpone", "invest", "delivery"]],
-        [["платформенная доработка", "обновление платформы"], ["поставку", "отодвинет", "перенос", "интеграцию"]]
+      "phrases": [
+        "Should we delay delivery to reduce technical debt?",
+        "technical debt",
+        "tech debt",
+        "техдолг",
+        "техдолга",
+        "технический долг",
+        "технического долга"
       ],
-      "exclude": ["definition of technical debt", "what is technical debt", "что такое техдолг", "что такое технический долг", "not about technical debt", "не про техдолг", "не про технический долг"],
+      "clues": [
+        [
+          [
+            "platform upgrade",
+            "replace the component"
+          ],
+          [
+            "defer",
+            "postpone",
+            "invest",
+            "delivery"
+          ]
+        ],
+        [
+          [
+            "платформенная доработка",
+            "обновление платформы"
+          ],
+          [
+            "поставку",
+            "отодвинет",
+            "перенос",
+            "интеграцию"
+          ]
+        ]
+      ],
+      "exclude": [
+        "definition of technical debt",
+        "what is technical debt",
+        "что такое техдолг",
+        "что такое технический долг",
+        "not about technical debt",
+        "не про техдолг",
+        "не про технический долг"
+      ],
       "choices": []
     },
     {
@@ -219,10 +1007,52 @@
       "standalone": true,
       "question": "Can we compare delivery times across teams?",
       "check": "Check what starts and ends each clock before combining the records.",
-      "phrases": ["Can we compare delivery times across teams?", "cross team lead times"],
+      "phrases": [
+        "Can we compare delivery times across teams?",
+        "cross team lead times"
+      ],
       "clues": [
-        [["teams", "across teams", "team times"], ["compare", "comparable", "compare teams"], ["lead time", "lead times", "delivery times", "cycle times", "closure rules"]],
-        [["команд", "команды", "командами"], ["сравнить", "сравнивать", "сопоставить", "сопоставимы"], ["сроки", "срокам", "времени поставки", "время поставки", "время цикла", "длительность", "правила закрытия"]]
+        [
+          [
+            "teams",
+            "across teams",
+            "team times"
+          ],
+          [
+            "compare",
+            "comparable",
+            "compare teams"
+          ],
+          [
+            "lead time",
+            "lead times",
+            "delivery times",
+            "cycle times",
+            "closure rules"
+          ]
+        ],
+        [
+          [
+            "команд",
+            "команды",
+            "командами"
+          ],
+          [
+            "сравнить",
+            "сравнивать",
+            "сопоставить",
+            "сопоставимы"
+          ],
+          [
+            "сроки",
+            "срокам",
+            "времени поставки",
+            "время поставки",
+            "время цикла",
+            "длительность",
+            "правила закрытия"
+          ]
+        ]
       ],
       "exclude": [],
       "choices": []
@@ -232,12 +1062,48 @@
       "standalone": true,
       "question": "Does the requirements template help teams decide?",
       "check": "Measure the time and work through the receiving team's decision, including review and corrections.",
-      "phrases": ["Does the requirements template help teams decide?", "does this tool or practice help product teams"],
-      "clues": [
-        [["requirements template", "PRD template", "product practice"], ["help", "decisions", "rework", "roll out", "expand", "adopt"]],
-        [["шаблон требований", "шаблона требований", "шаблон PRD", "практику команды"], ["решения", "принимать", "помогает", "расширять", "переделку", "внедрять", "доработку"]]
+      "phrases": [
+        "Does the requirements template help teams decide?",
+        "does this tool or practice help product teams"
       ],
-      "exclude": ["download template", "скачать шаблон"],
+      "clues": [
+        [
+          [
+            "requirements template",
+            "PRD template",
+            "product practice"
+          ],
+          [
+            "help",
+            "decisions",
+            "rework",
+            "roll out",
+            "expand",
+            "adopt"
+          ]
+        ],
+        [
+          [
+            "шаблон требований",
+            "шаблона требований",
+            "шаблон PRD",
+            "практику команды"
+          ],
+          [
+            "решения",
+            "принимать",
+            "помогает",
+            "расширять",
+            "переделку",
+            "внедрять",
+            "доработку"
+          ]
+        ]
+      ],
+      "exclude": [
+        "download template",
+        "скачать шаблон"
+      ],
       "choices": []
     },
     {
@@ -245,11 +1111,55 @@
       "standalone": true,
       "question": "When does a request at a demo change the agreed scope?",
       "check": "Use requirements traceability to find the agreed behaviour, the work that implements it and the check the customer will use.",
-      "phrases": ["requirements traceability", "did the customer change the requirement"],
+      "phrases": [
+        "requirements traceability",
+        "did the customer change the requirement"
+      ],
       "exclude": [],
       "clues": [
-        [["demo", "meeting notes", "customer request"], ["scope", "requirement", "requirements", "specification"], ["change", "agreed", "approved", "proposed"]],
-        [["заказчик", "клиент", "демо", "демонстрации"], ["просит", "попросил", "изменил", "изменился", "согласован", "согласовали", "поменялся"], ["объём", "объем", "формат", "требования", "согласование"]]
+        [
+          [
+            "demo",
+            "meeting notes",
+            "customer request"
+          ],
+          [
+            "scope",
+            "requirement",
+            "requirements",
+            "specification"
+          ],
+          [
+            "change",
+            "agreed",
+            "approved",
+            "proposed"
+          ]
+        ],
+        [
+          [
+            "заказчик",
+            "клиент",
+            "демо",
+            "демонстрации"
+          ],
+          [
+            "просит",
+            "попросил",
+            "изменил",
+            "изменился",
+            "согласован",
+            "согласовали",
+            "поменялся"
+          ],
+          [
+            "объём",
+            "объем",
+            "формат",
+            "требования",
+            "согласование"
+          ]
+        ]
       ],
       "choices": []
     },
@@ -258,9 +1168,27 @@
       "standalone": true,
       "question": "Did we meet the sprint plan?",
       "check": "Match accepted items to the original plan and each agreed revision at the same cutoff. Check the Sprint Goal separately.",
-      "phrases": ["commitment reliability", "focus factor", "did we meet the sprint plan"],
+      "phrases": [
+        "commitment reliability",
+        "focus factor",
+        "did we meet the sprint plan"
+      ],
       "exclude": [],
-      "clues": [[["sprint"], ["urgent", "unplanned", "added", "replaced", "scope change", "replanned"]]],
+      "clues": [
+        [
+          [
+            "sprint"
+          ],
+          [
+            "urgent",
+            "unplanned",
+            "added",
+            "replaced",
+            "scope change",
+            "replanned"
+          ]
+        ]
+      ],
       "choices": []
     },
     {
@@ -268,9 +1196,31 @@
       "standalone": true,
       "question": "Do fewer bugs mean better quality?",
       "check": "Say up front that these defect counts alone cannot establish whether overall release quality changed. Name the measure that rose or fell.",
-      "phrases": ["bug leakage", "defect leakage", "escaped defects"],
+      "phrases": [
+        "bug leakage",
+        "defect leakage",
+        "escaped defects"
+      ],
       "exclude": [],
-      "clues": [[["bugs", "defects"], ["fewer", "fell", "down", "decreased"], ["quality", "release", "production"]]],
+      "clues": [
+        [
+          [
+            "bugs",
+            "defects"
+          ],
+          [
+            "fewer",
+            "fell",
+            "down",
+            "decreased"
+          ],
+          [
+            "quality",
+            "release",
+            "production"
+          ]
+        ]
+      ],
       "choices": []
     },
     {
@@ -280,7 +1230,28 @@
       "check": "A connected client may have a publishing tool. Check what the team has authorised it to do.",
       "phrases": [],
       "exclude": [],
-      "clues": [[["assistant", "agent", "AI"], ["draft", "post", "publish", "send", "retry"], ["status", "update", "message", "report"]]],
+      "clues": [
+        [
+          [
+            "assistant",
+            "agent",
+            "AI"
+          ],
+          [
+            "draft",
+            "post",
+            "publish",
+            "send",
+            "retry"
+          ],
+          [
+            "status",
+            "update",
+            "message",
+            "report"
+          ]
+        ]
+      ],
       "choices": []
     },
     {
@@ -288,26 +1259,178 @@
       "standalone": true,
       "question": "What can we build before the dependency is ready?",
       "check": "List what can start now, what must wait and what the recipient must verify before delivery. If those checks settle the start decision, stop here.",
-      "phrases": ["what can we build before the dependency"],
-      "exclude": ["dependency injection", "dependency scanner"],
-      "clues": [
-        [["dependency", "dependencies", "partner", "api", "supplier", "vendor", "integration"], ["development", "develop", "build", "coding", "implement", "implementation", "start work"], ["delivery", "deliver", "release", "ship", "go live", "before", "wait", "ready", "live"]],
-        [["start", "build"], ["dependency", "dependencies"], ["before", "waiting", "pending"]],
-        [["начать", "делать"], ["зависимость", "зависимости", "интеграционного теста"], ["пока", "не готова", "ждём", "ждем", "завтра"]]
+      "phrases": [
+        "what can we build before the dependency"
       ],
-      "choices": [{"unit": "OM.P14", "when": "The team still needs to choose how to test whether work can start.", "work_product": "A note for the team naming the next test, who needs its result and which work stays on hold."}]
+      "exclude": [
+        "dependency injection",
+        "dependency scanner"
+      ],
+      "clues": [
+        [
+          [
+            "dependency",
+            "dependencies",
+            "partner",
+            "api",
+            "supplier",
+            "vendor",
+            "integration"
+          ],
+          [
+            "development",
+            "develop",
+            "build",
+            "coding",
+            "implement",
+            "implementation",
+            "start work"
+          ],
+          [
+            "delivery",
+            "deliver",
+            "release",
+            "ship",
+            "go live",
+            "before",
+            "wait",
+            "ready",
+            "live"
+          ]
+        ],
+        [
+          [
+            "start",
+            "build"
+          ],
+          [
+            "dependency",
+            "dependencies"
+          ],
+          [
+            "before",
+            "waiting",
+            "pending"
+          ]
+        ],
+        [
+          [
+            "начать",
+            "делать"
+          ],
+          [
+            "зависимость",
+            "зависимости",
+            "интеграционного теста"
+          ],
+          [
+            "пока",
+            "не готова",
+            "ждём",
+            "ждем",
+            "завтра"
+          ]
+        ]
+      ],
+      "choices": [
+        {
+          "unit": "OM.P14",
+          "when": "The team still needs to choose how to test whether work can start.",
+          "work_product": "A note for the team naming the next test, who needs its result and which work stays on hold."
+        }
+      ]
     },
     {
       "section": "OM.P19:enter-only-for-the-unresolved-cross-case-question",
       "question": "Can we start another project with the people already committed?",
       "check": "Which promised work needs the same people in the same window? If both jobs fit and service and reserves stay covered, show the windows and stop.",
-      "phrases": ["another project with the people already committed", "start another project", "shared specialist capacity"],
-      "exclude": ["project template", "project file"],
-      "clues": [
-        [["project", "projects", "initiative", "initiatives"], ["start", "take on", "add", "launch", "kick off", "approve", "fit", "admit", "begin"], ["specialists", "engineers", "reviewers", "people", "team", "developers", "staff", "specialist", "engineer"], ["committed", "shared", "same", "booked", "busy", "tied up", "assigned", "taken", "overlap", "occupied", "at capacity", "fully allocated"]],
-        [["проект", "проекта", "запуска", "инициативы"], ["начать", "запустить", "принять оба", "запускать", "потянем", "возьмём", "возьмем"], ["теми же людьми", "же разработчиками", "та же команда", "специалиста", "общей командой", "одной командой"]]
+      "phrases": [
+        "another project with the people already committed",
+        "start another project",
+        "shared specialist capacity"
       ],
-      "choices": [{"unit": "OM.P19", "when": "Starting now could displace work or protection another recipient relies on.", "work_product": "Options for the portfolio owner showing what can start now or later, what each option displaces and who can agree to the change."}]
+      "exclude": [
+        "project template",
+        "project file"
+      ],
+      "clues": [
+        [
+          [
+            "project",
+            "projects",
+            "initiative",
+            "initiatives"
+          ],
+          [
+            "start",
+            "take on",
+            "add",
+            "launch",
+            "kick off",
+            "approve",
+            "fit",
+            "admit",
+            "begin"
+          ],
+          [
+            "specialists",
+            "engineers",
+            "reviewers",
+            "people",
+            "team",
+            "developers",
+            "staff",
+            "specialist",
+            "engineer"
+          ],
+          [
+            "committed",
+            "shared",
+            "same",
+            "booked",
+            "busy",
+            "tied up",
+            "assigned",
+            "taken",
+            "overlap",
+            "occupied",
+            "at capacity",
+            "fully allocated"
+          ]
+        ],
+        [
+          [
+            "проект",
+            "проекта",
+            "запуска",
+            "инициативы"
+          ],
+          [
+            "начать",
+            "запустить",
+            "принять оба",
+            "запускать",
+            "потянем",
+            "возьмём",
+            "возьмем"
+          ],
+          [
+            "теми же людьми",
+            "же разработчиками",
+            "та же команда",
+            "специалиста",
+            "общей командой",
+            "одной командой"
+          ]
+        ]
+      ],
+      "choices": [
+        {
+          "unit": "OM.P19",
+          "when": "Starting now could displace work or protection another recipient relies on.",
+          "work_product": "Options for the portfolio owner showing what can start now or later, what each option displaces and who can agree to the change."
+        }
+      ]
     },
     {
       "section": "OM.G09:incident-priority",
@@ -315,17 +1438,80 @@
       "question": "Should we pause planned work for an incident or an operating signal?",
       "check": "Follow any mandatory incident response now. A warning alone may leave the impact unclear. For choices still open, check who needs help, by when, whether a safe workaround will do and which promise is at risk if someone switches tasks.",
       "phrases": [],
-      "exclude": ["incident report template", "incident drill", "incident simulation"],
+      "exclude": [
+        "incident report template",
+        "incident drill",
+        "incident simulation"
+      ],
       "clues": [
         [
-          ["incident", "incidents", "outage", "outages", "service disruption", "production issue", "production failure", "operating signal", "operating signals", "operational signal", "operational signals", "service alert"],
-          ["interrupt", "interrupting", "pause", "stop", "suspend", "delay", "defer", "postpone", "preempt", "pre empt", "divert", "switch", "reassign", "pull", "take priority", "prioritize", "prioritise", "instead of", "ahead of", "put on hold", "drop"],
-          ["planned work", "scheduled work", "committed work", "project work", "sprint", "roadmap", "feature", "release", "delivery", "developer", "developers", "engineer", "engineers", "specialist", "team"]
+          [
+            "incident",
+            "incidents",
+            "outage",
+            "outages",
+            "service disruption",
+            "production issue",
+            "production failure",
+            "operating signal",
+            "operating signals",
+            "operational signal",
+            "operational signals",
+            "service alert"
+          ],
+          [
+            "interrupt",
+            "interrupting",
+            "pause",
+            "stop",
+            "suspend",
+            "delay",
+            "defer",
+            "postpone",
+            "preempt",
+            "pre empt",
+            "divert",
+            "switch",
+            "reassign",
+            "pull",
+            "take priority",
+            "prioritize",
+            "prioritise",
+            "instead of",
+            "ahead of",
+            "put on hold",
+            "drop"
+          ],
+          [
+            "planned work",
+            "scheduled work",
+            "committed work",
+            "project work",
+            "sprint",
+            "roadmap",
+            "feature",
+            "release",
+            "delivery",
+            "developer",
+            "developers",
+            "engineer",
+            "engineers",
+            "specialist",
+            "team"
+          ]
         ]
       ],
       "choices": [
-        {"unit": "OM.P09", "when": "The response rules leave a choice between a workaround and diverting someone from planned work.", "work_product": "A recommendation for the incident lead and the owner of the affected work, with the help due now, the commitment at risk, who can agree to a change and when to reconsider."},
-        {"unit": "OM.P18", "when": "A signal has arrived and it is unclear what happened or whether it calls for intervention.", "work_product": "A note for the responder with the observed event, affected users, what remains uncertain and the next check that could change the response."}
+        {
+          "unit": "OM.P09",
+          "when": "The response rules leave a choice between a workaround and diverting someone from planned work.",
+          "work_product": "A recommendation for the incident lead and the owner of the affected work, with the help due now, the commitment at risk, who can agree to a change and when to reconsider."
+        },
+        {
+          "unit": "OM.P18",
+          "when": "A signal has arrived and it is unclear what happened or whether it calls for intervention.",
+          "work_product": "A note for the responder with the observed event, affected users, what remains uncertain and the next check that could change the response."
+        }
       ]
     },
     {
@@ -333,141 +1519,1332 @@
       "standalone": true,
       "question": "How much capacity should we reserve for incidents?",
       "check": "A monthly total cannot justify booking a percentage of next week. Test the proposed share against the response owed, overlapping calls and qualified cover by window. Until then, leave the amount open.",
-      "phrases": ["incident reserve", "incident capacity", "on call reserve", "reserve for incidents"],
-      "exclude": ["disk space", "incident report template", "incident log storage"],
-      "clues": [[["incident", "incidents", "outage", "outages", "on call", "production issues", "production emergencies"],["reserve", "reserved", "set aside", "hold back", "keep free", "leave free", "keep available", "buffer", "protect", "spare", "allow for", "headroom", "save"],["capacity", "time", "hours", "people", "staff", "engineers", "sprint", "slots", "team", "days", "how much", "room"]]],
-      "choices": [{"unit": "OM.P05", "when": "Recovery and planned work may need the same qualified capacity.", "work_product": "A proposal for the service owner showing cover by window, the workload it can absorb, work displaced and when to revise the reserve."}]
+      "phrases": [
+        "incident reserve",
+        "incident capacity",
+        "on call reserve",
+        "reserve for incidents"
+      ],
+      "exclude": [
+        "disk space",
+        "incident report template",
+        "incident log storage"
+      ],
+      "clues": [
+        [
+          [
+            "incident",
+            "incidents",
+            "outage",
+            "outages",
+            "on call",
+            "production issues",
+            "production emergencies"
+          ],
+          [
+            "reserve",
+            "reserved",
+            "set aside",
+            "hold back",
+            "keep free",
+            "leave free",
+            "keep available",
+            "buffer",
+            "protect",
+            "spare",
+            "allow for",
+            "headroom",
+            "save"
+          ],
+          [
+            "capacity",
+            "time",
+            "hours",
+            "people",
+            "staff",
+            "engineers",
+            "sprint",
+            "slots",
+            "team",
+            "days",
+            "how much",
+            "room"
+          ]
+        ]
+      ],
+      "choices": [
+        {
+          "unit": "OM.P05",
+          "when": "Recovery and planned work may need the same qualified capacity.",
+          "work_product": "A proposal for the service owner showing cover by window, the workload it can absorb, work displaced and when to revise the reserve."
+        }
+      ]
     },
     {
       "section": "OM.G04:problem-late-orders",
       "question": "Why are orders late when everyone is busy?",
       "check": "Which promised result was late for the recipient? Compare the order’s ready time, the qualified work window, actual processing, receipt and posting.",
-      "phrases": ["orders are late when everyone is busy", "everyone is busy while orders are late", "all hands are busy but orders are late"],
-      "exclude": ["busy signal", "busy tone", "order by date", "order by clause"],
+      "phrases": [
+        "orders are late when everyone is busy",
+        "everyone is busy while orders are late",
+        "all hands are busy but orders are late"
+      ],
+      "exclude": [
+        "busy signal",
+        "busy tone",
+        "order by date",
+        "order by clause"
+      ],
       "clues": [
-        [["busy", "fully booked", "flat out", "at capacity", "working overtime", "fully occupied"], ["order", "customer", "delivery", "recipient", "queue"], ["late", "take longer", "wait", "waiting longer", "backlog", "slip", "miss", "fall behind"]]
+        [
+          [
+            "busy",
+            "fully booked",
+            "flat out",
+            "at capacity",
+            "working overtime",
+            "fully occupied"
+          ],
+          [
+            "order",
+            "customer",
+            "delivery",
+            "recipient",
+            "queue"
+          ],
+          [
+            "late",
+            "take longer",
+            "wait",
+            "waiting longer",
+            "backlog",
+            "slip",
+            "miss",
+            "fall behind"
+          ]
+        ]
       ],
       "choices": [
-        {"unit": "OM.M02", "when": "Several conditions could have produced the same wait.", "work_product": "A timeline showing readiness, usable windows and receipt, with the observation that would separate the remaining explanations."},
-        {"unit": "OM.P03", "when": "A particular result missed a window and the planner needs a supported response.", "work_product": "A bounded finding about the lost result, feasible responses or the smallest check that changes the decision."}
+        {
+          "unit": "OM.M02",
+          "when": "Several conditions could have produced the same wait.",
+          "work_product": "A timeline showing readiness, usable windows and receipt, with the observation that would separate the remaining explanations."
+        },
+        {
+          "unit": "OM.P03",
+          "when": "A particular result missed a window and the planner needs a supported response.",
+          "work_product": "A bounded finding about the lost result, feasible responses or the smallest check that changes the decision."
+        }
       ]
     },
     {
       "section": "OM.G04:problem-expedite-displacement",
       "question": "Why does every urgent job seem to create another one?",
       "check": "Which promised job lost a qualified slot when urgent work moved forward, and could it still recover in time under the existing agreement?",
-      "phrases": ["urgent job seem to create another", "every rush order creates another", "one expedite creates another"],
-      "exclude": ["shipping calculator", "priority queue implementation"],
+      "phrases": [
+        "urgent job seem to create another",
+        "every rush order creates another",
+        "one expedite creates another"
+      ],
+      "exclude": [
+        "shipping calculator",
+        "priority queue implementation"
+      ],
       "clues": [
-        [["expedite", "urgent", "rush", "fast track", "jump the queue", "priority override"], ["displace", "push back", "push out", "bump", "slip", "miss", "falls behind", "another rush", "another urgent", "create another"]],
-        [["urgent", "rush", "expedite"], ["other orders", "previous commitments", "promised work", "other deadlines", "promised dates"], ["late", "delay", "move", "keep", "break", "affect"]]
+        [
+          [
+            "expedite",
+            "urgent",
+            "rush",
+            "fast track",
+            "jump the queue",
+            "priority override"
+          ],
+          [
+            "displace",
+            "push back",
+            "push out",
+            "bump",
+            "slip",
+            "miss",
+            "falls behind",
+            "another rush",
+            "another urgent",
+            "create another"
+          ]
+        ],
+        [
+          [
+            "urgent",
+            "rush",
+            "expedite"
+          ],
+          [
+            "other orders",
+            "previous commitments",
+            "promised work",
+            "other deadlines",
+            "promised dates"
+          ],
+          [
+            "late",
+            "delay",
+            "move",
+            "keep",
+            "break",
+            "affect"
+          ]
+        ]
       ],
       "choices": [
-        {"unit": "OM.M06", "when": "The open question is whether a priority change caused another order to lose its place.", "work_product": "A before-and-after sequence identifying the affected order, its recovery window and the evidence for any later escalation."},
-        {"unit": "OM.P07", "when": "Someone must decide whether and how to admit this urgent work.", "work_product": "An urgency decision under the applicable rule, with qualified provision, displacement, recovery and any promise that needs attention."}
+        {
+          "unit": "OM.M06",
+          "when": "The open question is whether a priority change caused another order to lose its place.",
+          "work_product": "A before-and-after sequence identifying the affected order, its recovery window and the evidence for any later escalation."
+        },
+        {
+          "unit": "OM.P07",
+          "when": "Someone must decide whether and how to admit this urgent work.",
+          "work_product": "An urgency decision under the applicable rule, with qualified provision, displacement, recovery and any promise that needs attention."
+        }
       ]
     },
     {
       "section": "OM.G04:delivery-promise",
       "question": "Can we still commit to the delivery date?",
       "check": "What result was promised, to whom and on what authority? Check the latest scope, remaining work, capacity and calendar against the forecast used at the time.",
-      "phrases": ["promised date", "promise date", "delivery promise", "delivery commitment", "commitment date", "promised deadline", "promised delivery", "revised delivery date", "meet the deadline", "make the deadline", "hit the deadline", "stick to the deadline", "deadline at risk", "due date at risk"],
-      "exclude": ["javascript promise", "promise all", "date format", "date parsing", "date picker"],
+      "phrases": [
+        "promised date",
+        "promise date",
+        "delivery promise",
+        "delivery commitment",
+        "commitment date",
+        "promised deadline",
+        "promised delivery",
+        "revised delivery date",
+        "meet the deadline",
+        "make the deadline",
+        "hit the deadline",
+        "stick to the deadline",
+        "deadline at risk",
+        "due date at risk"
+      ],
+      "exclude": [
+        "javascript promise",
+        "promise all",
+        "date format",
+        "date parsing",
+        "date picker"
+      ],
       "clues": [
-        [["date", "deadline", "timeframe", "timeline", "schedule", "on time", "this month", "this quarter", "end of month", "end of quarter"], ["commit", "promise", "can we meet", "can we make", "still make", "can we stick", "still realistic", "still achievable", "still feasible", "at risk", "push back", "slip", "give the customer", "tell the customer", "tell the client", "tell sales"]],
-        [["estimate", "forecast", "timeline", "target date", "delivery date", "release date", "ship date", "delivery window"], ["still", "revisit", "revise", "reassess", "update", "hold", "change", "slip", "feasible", "reliable", "realistic", "believe", "trust", "confidence", "stand by"]],
-        [["client", "customer", "sales", "stakeholder"], ["when", "what date", "which date", "by then", "by the", "this date", "that date", "a date", "the date", "deadline"], ["deliver", "ship", "ready", "finish", "launch", "tell", "confirm", "agree", "commit"]],
-        [["release", "delivery", "launch", "ship", "ready"], ["still on track", "still possible", "run late", "running late", "on schedule", "meet our target", "meet our original", "make our original", "push back", "slip"]],
-        [["promise", "promised", "commit", "committed", "deliver", "ship", "release", "finish", "launch", "complete", "ready"], ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "next week", "this week", "on time", "in time", "on schedule", "in time for", "by tomorrow", "end of the month", "by the deadline"]],
-        [["estimate", "forecast", "commit", "promise", "promising", "meet", "hit", "make", "honor", "honour", "keep", "miss"], ["delivery date", "due date", "target date", "release date", "deadline"]],
-        [["when can we", "when will we", "when could we", "what date can we", "what date should we", "what date can i"], ["deliver", "ship", "promise", "commit", "finish", "release"]]
+        [
+          [
+            "date",
+            "deadline",
+            "timeframe",
+            "timeline",
+            "schedule",
+            "on time",
+            "this month",
+            "this quarter",
+            "end of month",
+            "end of quarter"
+          ],
+          [
+            "commit",
+            "promise",
+            "can we meet",
+            "can we make",
+            "still make",
+            "can we stick",
+            "still realistic",
+            "still achievable",
+            "still feasible",
+            "at risk",
+            "push back",
+            "slip",
+            "give the customer",
+            "tell the customer",
+            "tell the client",
+            "tell sales"
+          ]
+        ],
+        [
+          [
+            "estimate",
+            "forecast",
+            "timeline",
+            "target date",
+            "delivery date",
+            "release date",
+            "ship date",
+            "delivery window"
+          ],
+          [
+            "still",
+            "revisit",
+            "revise",
+            "reassess",
+            "update",
+            "hold",
+            "change",
+            "slip",
+            "feasible",
+            "reliable",
+            "realistic",
+            "believe",
+            "trust",
+            "confidence",
+            "stand by"
+          ]
+        ],
+        [
+          [
+            "client",
+            "customer",
+            "sales",
+            "stakeholder"
+          ],
+          [
+            "when",
+            "what date",
+            "which date",
+            "by then",
+            "by the",
+            "this date",
+            "that date",
+            "a date",
+            "the date",
+            "deadline"
+          ],
+          [
+            "deliver",
+            "ship",
+            "ready",
+            "finish",
+            "launch",
+            "tell",
+            "confirm",
+            "agree",
+            "commit"
+          ]
+        ],
+        [
+          [
+            "release",
+            "delivery",
+            "launch",
+            "ship",
+            "ready"
+          ],
+          [
+            "still on track",
+            "still possible",
+            "run late",
+            "running late",
+            "on schedule",
+            "meet our target",
+            "meet our original",
+            "make our original",
+            "push back",
+            "slip"
+          ]
+        ],
+        [
+          [
+            "promise",
+            "promised",
+            "commit",
+            "committed",
+            "deliver",
+            "ship",
+            "release",
+            "finish",
+            "launch",
+            "complete",
+            "ready"
+          ],
+          [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday",
+            "next week",
+            "this week",
+            "on time",
+            "in time",
+            "on schedule",
+            "in time for",
+            "by tomorrow",
+            "end of the month",
+            "by the deadline"
+          ]
+        ],
+        [
+          [
+            "estimate",
+            "forecast",
+            "commit",
+            "promise",
+            "promising",
+            "meet",
+            "hit",
+            "make",
+            "honor",
+            "honour",
+            "keep",
+            "miss"
+          ],
+          [
+            "delivery date",
+            "due date",
+            "target date",
+            "release date",
+            "deadline"
+          ]
+        ],
+        [
+          [
+            "when can we",
+            "when will we",
+            "when could we",
+            "what date can we",
+            "what date should we",
+            "what date can i"
+          ],
+          [
+            "deliver",
+            "ship",
+            "promise",
+            "commit",
+            "finish",
+            "release"
+          ]
+        ]
       ],
       "choices": [
-        {"unit": "OM.P06", "when": "The date still needs a forecast, a commitment decision or both.", "work_product": "A scoped forecast or bounded scenario, with assumptions and the commitment decision for the authorized recipient."},
-        {"unit": "OM.P02", "when": "The immediate question is whether anyone accepted or changed an agreement.", "work_product": "A qualified account of what the dated agreement or message establishes and what is still unknown."}
+        {
+          "unit": "OM.P06",
+          "when": "The date still needs a forecast, a commitment decision or both.",
+          "work_product": "A scoped forecast or bounded scenario, with assumptions and the commitment decision for the authorized recipient."
+        },
+        {
+          "unit": "OM.P02",
+          "when": "The immediate question is whether anyone accepted or changed an agreement.",
+          "work_product": "A qualified account of what the dated agreement or message establishes and what is still unknown."
+        }
       ]
     },
     {
       "section": "OM.G04:unaccounted-work",
       "question": "Where did the team’s time go?",
       "check": "Compare a recent work episode with the work already counted. Is effort missing from the account, or is the open decision how much to invest in future capability?",
-      "phrases": ["untracked work", "unrecorded work", "unplanned tooling work", "invisible work", "untracked hours", "unaccounted hours", "unlogged work", "unlogged hours", "missing effort", "untracked effort", "off the books work", "work nobody tracks"],
+      "phrases": [
+        "untracked work",
+        "unrecorded work",
+        "unplanned tooling work",
+        "invisible work",
+        "untracked hours",
+        "unaccounted hours",
+        "unlogged work",
+        "unlogged hours",
+        "missing effort",
+        "untracked effort",
+        "off the books work",
+        "work nobody tracks"
+      ],
       "exclude": [],
       "clues": [
-        [["work", "hours", "effort", "workload", "labor", "labour", "capacity", "time", "upkeep", "maintenance"], ["unlogged", "unrecorded", "untracked", "uncounted", "unreported", "invisible", "off the books", "nobody log", "nobody record", "nobody track", "not log", "not record", "not track", "never record", "never log", "never track", "doesn t show", "does not show", "not on our board", "off the board", "outside the board", "missing from", "absent from", "not captured", "goes unnoticed"]],
-        [["tool", "tooling", "pipeline", "build setup", "build system", "test environment", "infrastructure", "maintenance", "upkeep", "interruptions", "support requests"], ["time", "effort", "hours", "capacity", "bandwidth", "workload", "a week", "our week"], ["spend", "take up", "take away", "eat into", "goes into", "go into", "how much", "how many", "account", "cost", "record", "track", "disappear", "disappearing", "vanish", "vanishing", "behind the scenes", "keep", "maintain"]],
-        [["board", "timesheet", "sprint report", "workload report", "work log"], ["invisible", "incomplete", "leaves out", "missing", "understate", "understates", "capture", "reflect", "omits", "doesn t show", "does not show"], ["support", "tool", "tooling", "maintenance", "upkeep", "engineering", "interruptions", "effort", "time", "work"]],
-        [["developer", "developers", "engineering", "engineer", "engineers", "team", "staff"], ["time go", "time going", "time went", "hours go", "hours going", "hours went", "lost hours", "unaccounted time"]],
-        [["tools", "tooling", "pipeline", "build system", "build scripts", "internal tools", "test harness", "build infrastructure"], ["time spent", "spending time", "spent time", "how much time", "time fixing", "time repairing", "hours", "effort", "work missing", "capacity", "time goes", "time on", "time maintaining", "time improving"]],
-        [["tooling", "internal tools", "build system", "pipeline maintenance", "test harness"], ["trade off", "tradeoff", "invest", "investment", "afford", "budget", "allocate"]]
+        [
+          [
+            "work",
+            "hours",
+            "effort",
+            "workload",
+            "labor",
+            "labour",
+            "capacity",
+            "time",
+            "upkeep",
+            "maintenance"
+          ],
+          [
+            "unlogged",
+            "unrecorded",
+            "untracked",
+            "uncounted",
+            "unreported",
+            "invisible",
+            "off the books",
+            "nobody log",
+            "nobody record",
+            "nobody track",
+            "not log",
+            "not record",
+            "not track",
+            "never record",
+            "never log",
+            "never track",
+            "doesn t show",
+            "does not show",
+            "not on our board",
+            "off the board",
+            "outside the board",
+            "missing from",
+            "absent from",
+            "not captured",
+            "goes unnoticed"
+          ]
+        ],
+        [
+          [
+            "tool",
+            "tooling",
+            "pipeline",
+            "build setup",
+            "build system",
+            "test environment",
+            "infrastructure",
+            "maintenance",
+            "upkeep",
+            "interruptions",
+            "support requests"
+          ],
+          [
+            "time",
+            "effort",
+            "hours",
+            "capacity",
+            "bandwidth",
+            "workload",
+            "a week",
+            "our week"
+          ],
+          [
+            "spend",
+            "take up",
+            "take away",
+            "eat into",
+            "goes into",
+            "go into",
+            "how much",
+            "how many",
+            "account",
+            "cost",
+            "record",
+            "track",
+            "disappear",
+            "disappearing",
+            "vanish",
+            "vanishing",
+            "behind the scenes",
+            "keep",
+            "maintain"
+          ]
+        ],
+        [
+          [
+            "board",
+            "timesheet",
+            "sprint report",
+            "workload report",
+            "work log"
+          ],
+          [
+            "invisible",
+            "incomplete",
+            "leaves out",
+            "missing",
+            "understate",
+            "understates",
+            "capture",
+            "reflect",
+            "omits",
+            "doesn t show",
+            "does not show"
+          ],
+          [
+            "support",
+            "tool",
+            "tooling",
+            "maintenance",
+            "upkeep",
+            "engineering",
+            "interruptions",
+            "effort",
+            "time",
+            "work"
+          ]
+        ],
+        [
+          [
+            "developer",
+            "developers",
+            "engineering",
+            "engineer",
+            "engineers",
+            "team",
+            "staff"
+          ],
+          [
+            "time go",
+            "time going",
+            "time went",
+            "hours go",
+            "hours going",
+            "hours went",
+            "lost hours",
+            "unaccounted time"
+          ]
+        ],
+        [
+          [
+            "tools",
+            "tooling",
+            "pipeline",
+            "build system",
+            "build scripts",
+            "internal tools",
+            "test harness",
+            "build infrastructure"
+          ],
+          [
+            "time spent",
+            "spending time",
+            "spent time",
+            "how much time",
+            "time fixing",
+            "time repairing",
+            "hours",
+            "effort",
+            "work missing",
+            "capacity",
+            "time goes",
+            "time on",
+            "time maintaining",
+            "time improving"
+          ]
+        ],
+        [
+          [
+            "tooling",
+            "internal tools",
+            "build system",
+            "pipeline maintenance",
+            "test harness"
+          ],
+          [
+            "trade off",
+            "tradeoff",
+            "invest",
+            "investment",
+            "afford",
+            "budget",
+            "allocate"
+          ]
+        ]
       ],
       "choices": [
-        {"unit": "OM.P11", "when": "Necessary work appears absent or hidden in an estimate.", "work_product": "A reconciled account of work, demand and where its load is already counted."},
-        {"unit": "OM.T01", "when": "The load is understood and investment competes with current delivery.", "work_product": "A comparison of feasible delivery and capability options, including transition cost and the obligations each would displace."}
+        {
+          "unit": "OM.P11",
+          "when": "Necessary work appears absent or hidden in an estimate.",
+          "work_product": "A reconciled account of work, demand and where its load is already counted."
+        },
+        {
+          "unit": "OM.T01",
+          "when": "The load is understood and investment competes with current delivery.",
+          "work_product": "A comparison of feasible delivery and capability options, including transition cost and the obligations each would displace."
+        }
       ]
     },
     {
       "section": "OM.G04:frame-the-problem",
       "question": "How can I describe the problem before choosing a solution?",
       "check": "What changed for the person who needed the result? If this keeps happening, what could follow, and by when?",
-      "phrases": ["describe the problem", "describe our problem", "describe an operating problem", "frame the problem", "reframe the problem", "put the problem into words", "formulate the problem", "write a problem statement", "a better problem statement"],
-      "exclude": ["math problem", "algebra", "homework", "coding exercise", "problem statement parser", "translate the problem statement"],
+      "phrases": [
+        "describe the problem",
+        "describe our problem",
+        "describe an operating problem",
+        "frame the problem",
+        "reframe the problem",
+        "put the problem into words",
+        "formulate the problem",
+        "write a problem statement",
+        "a better problem statement"
+      ],
+      "exclude": [
+        "math problem",
+        "algebra",
+        "homework",
+        "coding exercise",
+        "problem statement parser",
+        "translate the problem statement"
+      ],
       "clues": [
-        [["where to start", "where to begin", "where do i start", "how do we start", "where should we begin", "how do i describe", "how can i describe"], ["operating problem", "operational problem", "this situation", "what happened at work", "problem at work"]],
-        [["problem statement", "problem formulation", "our problem", "the issue"], ["reword", "reframe", "put into words", "formulate", "help us describe", "struggling to describe"]]
+        [
+          [
+            "where to start",
+            "where to begin",
+            "where do i start",
+            "how do we start",
+            "where should we begin",
+            "how do i describe",
+            "how can i describe"
+          ],
+          [
+            "operating problem",
+            "operational problem",
+            "this situation",
+            "what happened at work",
+            "problem at work"
+          ]
+        ],
+        [
+          [
+            "problem statement",
+            "problem formulation",
+            "our problem",
+            "the issue"
+          ],
+          [
+            "reword",
+            "reframe",
+            "put into words",
+            "formulate",
+            "help us describe",
+            "struggling to describe"
+          ]
+        ]
       ],
       "choices": [
-        {"unit": "OM.P13", "when": "The intended result or the person who needs it is still unclear.", "work_product": "A problem statement naming the affected work and the result needed."},
-        {"unit": "OM.P02", "when": "The affected work is clear but accounts disagree about what happened.", "work_product": "A comparison of the accounts and the observation that could settle the difference."}
+        {
+          "unit": "OM.P13",
+          "when": "The intended result or the person who needs it is still unclear.",
+          "work_product": "A problem statement naming the affected work and the result needed."
+        },
+        {
+          "unit": "OM.P02",
+          "when": "The affected work is clear but accounts disagree about what happened.",
+          "work_product": "A comparison of the accounts and the observation that could settle the difference."
+        }
       ]
     },
     {
       "section": "OM.G04:request-purpose",
       "question": "What problem does this request need to solve?",
       "check": "Check the initiating observation, the person who will use the result and existing agreements. What evidence of purpose or receiving use is still missing for the next action?",
-      "phrases": ["unclear brief", "vague brief", "ambiguous brief", "unclear task", "vague request", "poorly defined task", "unclear requirements", "unclear purpose", "request grounding", "request without context", "ticket without context", "what problem are we solving", "what problem are we trying to solve", "what are we trying to solve", "what is the user problem", "what problem does this solve", "request supposed to solve", "no task description", "empty task description", "task without description", "task has no description", "ticket without description"],
-      "exclude": ["http request", "network request", "curl request"],
+      "phrases": [
+        "unclear brief",
+        "vague brief",
+        "ambiguous brief",
+        "unclear task",
+        "vague request",
+        "poorly defined task",
+        "unclear requirements",
+        "unclear purpose",
+        "request grounding",
+        "request without context",
+        "ticket without context",
+        "what problem are we solving",
+        "what problem are we trying to solve",
+        "what are we trying to solve",
+        "what is the user problem",
+        "what problem does this solve",
+        "request supposed to solve",
+        "no task description",
+        "empty task description",
+        "task without description",
+        "task has no description",
+        "ticket without description"
+      ],
+      "exclude": [
+        "http request",
+        "network request",
+        "curl request"
+      ],
       "clues": [
-        [["brief", "request", "ticket", "task", "requirement", "requirements", "specification", "proposal", "backlog item", "user story", "feature"], ["vague", "ambiguous", "unclear", "underspecified", "ill defined", "poorly defined", "thin on detail", "too little detail", "lacks context", "has no context", "is it clear", "why is this needed", "what is missing", "what is it supposed to", "why do they want", "only says", "clarify"]],
-        [["ask", "request", "ticket", "proposal", "feature", "sponsor", "stakeholder", "brief", "business case"], ["solve", "fix", "address", "improve", "achieve", "benefit", "use", "outcome", "purpose", "problem", "need"], ["why", "what for", "what problem", "which problem", "who will", "who would", "who is", "who needs", "trying to", "supposed to", "unclear", "nobody knows", "not sure", "we don t know", "no one knows", "don t understand", "do we know"]],
-        [["who", "which team", "which person"], ["use the result", "needs the result", "use the output", "benefit from", "use this feature", "use this report"], ["request", "ticket", "proposed", "proposal", "ask", "supposed", "actually"]],
-        [["request", "ticket", "task", "brief", "change", "requirement", "feature"], ["what problem", "which problem", "why are we", "why do we need", "who needs", "who will use", "who would use", "what is it for", "what is this for", "what outcome", "what is the point", "what is the purpose", "what purpose", "expected outcome", "expected result", "intended outcome", "what should it achieve", "unclear why", "unclear what", "only a title", "only has a title"]]
+        [
+          [
+            "brief",
+            "request",
+            "ticket",
+            "task",
+            "requirement",
+            "requirements",
+            "specification",
+            "proposal",
+            "backlog item",
+            "user story",
+            "feature"
+          ],
+          [
+            "vague",
+            "ambiguous",
+            "unclear",
+            "underspecified",
+            "ill defined",
+            "poorly defined",
+            "thin on detail",
+            "too little detail",
+            "lacks context",
+            "has no context",
+            "is it clear",
+            "why is this needed",
+            "what is missing",
+            "what is it supposed to",
+            "why do they want",
+            "only says",
+            "clarify"
+          ]
+        ],
+        [
+          [
+            "ask",
+            "request",
+            "ticket",
+            "proposal",
+            "feature",
+            "sponsor",
+            "stakeholder",
+            "brief",
+            "business case"
+          ],
+          [
+            "solve",
+            "fix",
+            "address",
+            "improve",
+            "achieve",
+            "benefit",
+            "use",
+            "outcome",
+            "purpose",
+            "problem",
+            "need"
+          ],
+          [
+            "why",
+            "what for",
+            "what problem",
+            "which problem",
+            "who will",
+            "who would",
+            "who is",
+            "who needs",
+            "trying to",
+            "supposed to",
+            "unclear",
+            "nobody knows",
+            "not sure",
+            "we don t know",
+            "no one knows",
+            "don t understand",
+            "do we know"
+          ]
+        ],
+        [
+          [
+            "who",
+            "which team",
+            "which person"
+          ],
+          [
+            "use the result",
+            "needs the result",
+            "use the output",
+            "benefit from",
+            "use this feature",
+            "use this report"
+          ],
+          [
+            "request",
+            "ticket",
+            "proposed",
+            "proposal",
+            "ask",
+            "supposed",
+            "actually"
+          ]
+        ],
+        [
+          [
+            "request",
+            "ticket",
+            "task",
+            "brief",
+            "change",
+            "requirement",
+            "feature"
+          ],
+          [
+            "what problem",
+            "which problem",
+            "why are we",
+            "why do we need",
+            "who needs",
+            "who will use",
+            "who would use",
+            "what is it for",
+            "what is this for",
+            "what outcome",
+            "what is the point",
+            "what is the purpose",
+            "what purpose",
+            "expected outcome",
+            "expected result",
+            "intended outcome",
+            "what should it achieve",
+            "unclear why",
+            "unclear what",
+            "only a title",
+            "only has a title"
+          ]
+        ]
       ],
       "choices": [
-        {"unit": "OM.P13", "when": "The purpose, problem evidence or receiving use still changes what should be asked for.", "work_product": "A qualified work request or the smallest inquiry needed to establish its grounds."},
-        {"unit": "OM.P14", "when": "The request is sufficiently grounded and the way forward is open.", "work_product": "A selected method, prepared next action, work product and receiving party, with any outstanding readiness condition."}
+        {
+          "unit": "OM.P13",
+          "when": "The purpose, problem evidence or receiving use still changes what should be asked for.",
+          "work_product": "A qualified work request or the smallest inquiry needed to establish its grounds."
+        },
+        {
+          "unit": "OM.P14",
+          "when": "The request is sufficiently grounded and the way forward is open.",
+          "work_product": "A selected method, prepared next action, work product and receiving party, with any outstanding readiness condition."
+        }
       ]
     },
     {
       "section": "OM.G04:approval-wait",
       "question": "Who owns the next step while this work waits for approval?",
       "check": "Check whether the receiving person or queue accepted this version and whether the agreed time or trigger for the next action has arrived. If responsibility is established and the action is not yet due, keep the existing arrangement while its conditions hold.",
-      "decision_guide": {"label": "Decide whether to follow up now", "section": "OM.G04:diagnostic-assess-waiting"},
-      "phrases": ["waiting for approval", "awaiting approval", "wait for approval", "waiting on approval", "stuck in approvals", "stuck in approval", "awaiting sign off", "waiting for sign off", "pending sign off", "pending approval", "waiting for signoff", "approval queue", "approval backlog"],
+      "decision_guide": {
+        "label": "Decide whether to follow up now",
+        "section": "OM.G04:diagnostic-assess-waiting"
+      },
+      "phrases": [
+        "waiting for approval",
+        "awaiting approval",
+        "wait for approval",
+        "waiting on approval",
+        "stuck in approvals",
+        "stuck in approval",
+        "awaiting sign off",
+        "waiting for sign off",
+        "pending sign off",
+        "pending approval",
+        "waiting for signoff",
+        "approval queue",
+        "approval backlog"
+      ],
       "exclude": [],
       "clues": [
-        [["approval", "approvals", "signoff", "sign off", "review queue", "reviewer", "for review", "for a review", "waiting on review", "awaiting review", "qa queue"], ["who has", "who should", "who will", "who own", "whose", "next step", "next action", "pick it up", "pick this up", "acknowledge", "confirm receive", "accepted it", "got it", "take responsibility", "take ownership", "follow up", "waiting", "stuck", "no response", "no reply", "no word"]],
-        [["wait", "pending", "stuck", "blocked", "stalled", "sitting", "aging"], ["approval", "sign off", "signoff", "review queue", "reviewer", "awaiting review", "for review", "for a review"]],
-
-        [["approval", "signoff", "sign off", "reviewer", "review queue", "for review"], ["send a reminder", "time to remind", "should we remind", "should i remind", "should we chase", "should i chase", "follow up now"]],
-        [["approval", "signoff", "sign off", "reviewer", "review queue", "qa queue"], ["still waiting", "still pending", "held up", "stalled", "taking so long", "next action", "who owns", "who is responsible", "what happens next"]]
+        [
+          [
+            "approval",
+            "approvals",
+            "signoff",
+            "sign off",
+            "review queue",
+            "reviewer",
+            "for review",
+            "for a review",
+            "waiting on review",
+            "awaiting review",
+            "qa queue"
+          ],
+          [
+            "who has",
+            "who should",
+            "who will",
+            "who own",
+            "whose",
+            "next step",
+            "next action",
+            "pick it up",
+            "pick this up",
+            "acknowledge",
+            "confirm receive",
+            "accepted it",
+            "got it",
+            "take responsibility",
+            "take ownership",
+            "follow up",
+            "waiting",
+            "stuck",
+            "no response",
+            "no reply",
+            "no word"
+          ]
+        ],
+        [
+          [
+            "wait",
+            "pending",
+            "stuck",
+            "blocked",
+            "stalled",
+            "sitting",
+            "aging"
+          ],
+          [
+            "approval",
+            "sign off",
+            "signoff",
+            "review queue",
+            "reviewer",
+            "awaiting review",
+            "for review",
+            "for a review"
+          ]
+        ],
+        [
+          [
+            "approval",
+            "signoff",
+            "sign off",
+            "reviewer",
+            "review queue",
+            "for review"
+          ],
+          [
+            "send a reminder",
+            "time to remind",
+            "should we remind",
+            "should i remind",
+            "should we chase",
+            "should i chase",
+            "follow up now"
+          ]
+        ],
+        [
+          [
+            "approval",
+            "signoff",
+            "sign off",
+            "reviewer",
+            "review queue",
+            "qa queue"
+          ],
+          [
+            "still waiting",
+            "still pending",
+            "held up",
+            "stalled",
+            "taking so long",
+            "next action",
+            "who owns",
+            "who is responsible",
+            "what happens next"
+          ]
+        ]
       ],
       "choices": [
-        {"unit": "OM.P12", "when": "Receipt or responsibility for the next operation is unresolved.", "work_product": "A reconciled handoff record with receiving evidence and any authorized recovery step."},
-        {"unit": "OM.P03", "when": "An identified queue owns the work and the reason for delay matters.", "work_product": "Evidence that distinguishes the limiting condition, or a bounded inquiry into the competing explanations."}
+        {
+          "unit": "OM.P12",
+          "when": "Receipt or responsibility for the next operation is unresolved.",
+          "work_product": "A reconciled handoff record with receiving evidence and any authorized recovery step."
+        },
+        {
+          "unit": "OM.P03",
+          "when": "An identified queue owns the work and the reason for delay matters.",
+          "work_product": "Evidence that distinguishes the limiting condition, or a bounded inquiry into the competing explanations."
+        }
       ]
     },
     {
       "section": "OM.G04:diagnostic-assess-waiting",
       "question": "Has the receiving person or queue accepted responsibility for this version of the work?",
       "check": "If so, is their next action due under the agreed time or trigger?",
-      "phrases": ["next owner", "who owns the next step", "who owns this now", "handoff", "hand off", "handover", "hand over"],
-      "exclude": ["approval", "approvals", "sign off", "signoff", "review queue", "reviewer", "for review", "for a review", "waiting on review", "awaiting review", "qa queue"],
+      "phrases": [
+        "next owner",
+        "who owns the next step",
+        "who owns this now",
+        "handoff",
+        "hand off",
+        "handover",
+        "hand over"
+      ],
+      "exclude": [
+        "approval",
+        "approvals",
+        "sign off",
+        "signoff",
+        "review queue",
+        "reviewer",
+        "for review",
+        "for a review",
+        "waiting on review",
+        "awaiting review",
+        "qa queue"
+      ],
       "clues": [
-        [["send", "submit", "forwarded", "passed", "handed", "queued", "left our desk", "pass on", "pass it on"], ["who has", "who should", "who will", "who own", "whose", "who is responsible", "who takes", "who picks", "next step", "next action", "pick it up", "pick this up", "acknowledge", "confirm receive", "accepted it", "got it", "take responsibility", "take ownership", "follow up", "chase it", "chase them", "no response", "no reply", "no word", "no confirmation", "no acknowledgement", "no acknowledgment"]]
+        [
+          [
+            "send",
+            "submit",
+            "forwarded",
+            "passed",
+            "handed",
+            "queued",
+            "left our desk",
+            "pass on",
+            "pass it on"
+          ],
+          [
+            "who has",
+            "who should",
+            "who will",
+            "who own",
+            "whose",
+            "who is responsible",
+            "who takes",
+            "who picks",
+            "next step",
+            "next action",
+            "pick it up",
+            "pick this up",
+            "acknowledge",
+            "confirm receive",
+            "accepted it",
+            "got it",
+            "take responsibility",
+            "take ownership",
+            "follow up",
+            "chase it",
+            "chase them",
+            "no response",
+            "no reply",
+            "no word",
+            "no confirmation",
+            "no acknowledgement",
+            "no acknowledgment"
+          ]
+        ]
       ],
       "choices": [
-        {"unit": "OM.P12", "when": "Unsure who accepted this version?", "work_product": "The message identifies the version and asks the receiving team to confirm responsibility for the next action."}
+        {
+          "unit": "OM.P12",
+          "when": "Unsure who accepted this version?",
+          "work_product": "The message identifies the version and asks the receiving team to confirm responsibility for the next action."
+        }
+      ]
+    },
+    {
+      "section": "OM.G04:problem-persistent-backlog",
+      "question": "Why does the backlog stay high after the outage or absence ended?",
+      "check": "Separate what created the queue (`onset`), what keeps it from draining after normal capacity returns (`persistence` when arrivals match usable completions) and what makes it grow (`amplification` from rework or status returns).",
+      "phrases": [
+        "backlog stays high",
+        "queue backlog does not shrink",
+        "backlog does not shrink",
+        "queue does not drain",
+        "backlog is not draining",
+        "queue stays high after outage",
+        "specialist returned but queue"
+      ],
+      "exclude": [
+        "product backlog refinement",
+        "backlog grooming template",
+        "how long did the outage last"
+      ],
+      "clues": [
+        [
+          [
+            "outage",
+            "incident",
+            "absence",
+            "vacation",
+            "leave",
+            "specialist",
+            "disruption",
+            "breakdown"
+          ],
+          [
+            "resolve",
+            "end",
+            "over",
+            "return",
+            "back",
+            "recover",
+            "fix"
+          ],
+          [
+            "queue",
+            "backlog"
+          ],
+          [
+            "stay",
+            "remain",
+            "persist",
+            "shrink",
+            "drain",
+            "clear",
+            "high",
+            "drop",
+            "decrease",
+            "reduce"
+          ]
+        ],
+        [
+          [
+            "queue",
+            "backlog"
+          ],
+          [
+            "not shrink",
+            "does not shrink",
+            "not drain",
+            "does not drain",
+            "stay high",
+            "remain high",
+            "still full",
+            "never clears"
+          ]
+        ]
+      ],
+      "choices": [
+        {
+          "unit": "OM.P03",
+          "when": "Someone must decide how to drain the remaining queue or distinguish continuing causes.",
+          "work_product": "A bounded queue-balance diagnosis separating onset, persistence and amplification, with the feasible drain or admission response."
+        },
+        {
+          "unit": "OM.M02",
+          "when": "Several readiness, window or variably arriving demands could explain why items still wait.",
+          "work_product": "A timeline comparing item readiness, qualified windows and net drain capacity across the recovery interval."
+        }
+      ]
+    },
+    {
+      "section": "OM.G04:problem-ai-local-speedup",
+      "question": "Why did delivery lead time grow after AI or automation sped up one step?",
+      "check": "Compare time saved in drafting or coding against added review queue wait, larger diffs, exception handling, tool upkeep and release batching across the whole path to recipient acceptance.",
+      "phrases": [
+        "release lead time increase",
+        "delivery lead time grow",
+        "ai coding faster",
+        "copilot faster but lead time",
+        "automation sped up one step"
+      ],
+      "exclude": [
+        "how to install copilot",
+        "api key for ai",
+        "model training time"
+      ],
+      "clues": [
+        [
+          [
+            "ai",
+            "copilot",
+            "assistant",
+            "automation",
+            "automated",
+            "codegen"
+          ],
+          [
+            "faster",
+            "speed",
+            "sped",
+            "quicker",
+            "accelerate",
+            "accelerated",
+            "save"
+          ],
+          [
+            "lead time",
+            "cycle time",
+            "release",
+            "delivery",
+            "review queue"
+          ],
+          [
+            "increase",
+            "grow",
+            "longer",
+            "worse",
+            "slower",
+            "rise",
+            "rose"
+          ]
+        ]
+      ],
+      "choices": [
+        {
+          "unit": "OM.M08",
+          "when": "Effort or waiting may have shifted from makers into review, exceptions or upkeep.",
+          "work_product": "A role-by-role comparison of total minutes, review queue impact and recurring upkeep per accepted result."
+        },
+        {
+          "unit": "OM.G18",
+          "when": "Pipeline, DORA or tracker charts need qualification after an AI or release-gate change.",
+          "work_product": "A qualified software telemetry check separating coding speed from review wait, batch holding and deployment rework."
+        },
+        {
+          "unit": "OM.C04",
+          "when": "The team wants a worked ledger reconciling faster coding with longer release lead time.",
+          "work_product": "A step-by-step case walkthrough separating truncated Git clocks, batch wait and downstream review bottlenecks."
+        }
+      ]
+    },
+    {
+      "section": "OM.G04:problem-borrowed-metric-gain",
+      "question": "Did a local metric improve by borrowing shared capacity or shifting the boundary?",
+      "check": "Check whether the reported gain came from borrowing a shared specialist from another due queue, moving the start or closure clock, or splitting counted items rather than improving recipient outcomes.",
+      "phrases": [
+        "borrowing shared capacity",
+        "borrow a shared specialist",
+        "local metric improved by borrowing",
+        "metric improved after shifting boundary"
+      ],
+      "exclude": [
+        "borrow checker rust",
+        "memory boundary alignment"
+      ],
+      "clues": [
+        [
+          [
+            "borrow",
+            "pull",
+            "divert",
+            "shift"
+          ],
+          [
+            "shared specialist",
+            "shared capacity",
+            "shared engineer",
+            "counting boundary",
+            "clock boundary"
+          ],
+          [
+            "metric",
+            "throughput",
+            "count",
+            "number",
+            "kpi",
+            "velocity"
+          ]
+        ]
+      ],
+      "choices": [
+        {
+          "unit": "OM.P18",
+          "when": "A period review or favorable metric jump needs interpretation before acting or rewarding it.",
+          "work_product": "A regime-aware period interpretation checking collateral displacement, paired protections and proportionate response."
+        },
+        {
+          "unit": "OM.M05",
+          "when": "Reported counts may reflect a shifted clock, split tickets or changed closure rule.",
+          "work_product": "A reconciliation of recorded counts against recipient acceptance and unchanged counting boundaries."
+        },
+        {
+          "unit": "OM.M03",
+          "when": "Two queues or teams rely on the same specialist windows or shared equipment.",
+          "work_product": "A shared-capacity account exposing displaced commitments across coupled workflows."
+        }
       ]
     }
   ],
@@ -508,101 +2885,276 @@
     },
     {
       "id": "scheduled-walk-in-service",
-      "input_terms": ["appointment", "appointments", "walk-in", "walk-ins", "no-show", "no-shows", "booked slot", "service slot", "joint availability", "customer arrival", "client arrival", "по записи", "без записи", "живая очередь", "живой очереди", "неявка клиента", "клиент не пришел", "клиент не пришёл", "запись на прием", "запись на приём", "окно приема", "окно приёма"],
+      "input_terms": [
+        "appointment",
+        "appointments",
+        "walk-in",
+        "walk-ins",
+        "no-show",
+        "no-shows",
+        "booked slot",
+        "service slot",
+        "joint availability",
+        "customer arrival",
+        "client arrival",
+        "по записи",
+        "без записи",
+        "живая очередь",
+        "живой очереди",
+        "неявка клиента",
+        "клиент не пришел",
+        "клиент не пришёл",
+        "запись на прием",
+        "запись на приём",
+        "окно приема",
+        "окно приёма"
+      ],
       "definition": "Connect an appointment or walk-in request to the customer's presence, qualified provider, resources and time window needed for service together.",
       "boundary": "A booking, arrival or apparently free slot alone does not establish readiness, completed service or permission to displace an existing appointment. Choose by the decision: a scheduling software release belongs in Software Operations; a professional priority remains with its authorized decision maker.",
-      "queries": ["walk-in", "scheduled service"],
-      "source_sections": ["OM.G15"],
+      "queries": [
+        "walk-in",
+        "scheduled service"
+      ],
+      "source_sections": [
+        "OM.G15"
+      ],
       "ordinary_example": "A walk-in arrives before the next appointment. Can the provider complete service and restore the required room and equipment in time?",
       "boundary_example": "An appointment-booking company asks whether its scheduling software release is ready. Use Software Operations for the software delivery decision."
     },
     {
       "id": "maintenance-field-service",
-      "input_terms": ["field service", "service visit", "technician visit", "equipment repair", "asset restoration", "preventive maintenance", "preventative maintenance", "planned maintenance", "condition-based maintenance", "onsite repair", "on-site repair", "on site repair"],
+      "input_terms": [
+        "field service",
+        "service visit",
+        "technician visit",
+        "equipment repair",
+        "asset restoration",
+        "preventive maintenance",
+        "preventative maintenance",
+        "planned maintenance",
+        "condition-based maintenance",
+        "onsite repair",
+        "on-site repair",
+        "on site repair"
+      ],
       "definition": "Connect a physical asset's required function to the diagnosis, parts, qualified people, access and windows needed for a feasible service visit or restoration.",
       "boundary": "A free technician, a completed visit or a closed work order alone does not establish restoration. Choose by the result under review: a software release belongs in Software Operations and a production-line materials kit belongs in Manufacturing Operations.",
-      "queries": ["field service", "asset restoration"],
-      "source_sections": ["OM.G12"],
+      "queries": [
+        "field service",
+        "asset restoration"
+      ],
+      "source_sections": [
+        "OM.G12"
+      ],
       "ordinary_example": "A technician is free tomorrow, but the equipment diagnosis and compatible spare part are unconfirmed. What can we promise the customer?",
       "boundary_example": "A field service company asks whether its dispatch software release is ready. Use Software Operations for the software delivery decision."
     },
     {
       "id": "marketplace-fulfillment",
-      "input_terms": ["pickup point", "pickup points", "pick up point", "collection point", "parcel shop", "pvz", "collect their order", "collect my order", "sortation center", "sortation centre", "marketplace fulfillment", "marketplace fulfilment", "linehaul"],
+      "input_terms": [
+        "pickup point",
+        "pickup points",
+        "pick up point",
+        "collection point",
+        "parcel shop",
+        "pvz",
+        "collect their order",
+        "collect my order",
+        "sortation center",
+        "sortation centre",
+        "marketplace fulfillment",
+        "marketplace fulfilment",
+        "linehaul"
+      ],
       "definition": "Trace the seller, warehouse, distribution center, transport and pickup point that carry an order to the customer or receive a return.",
       "boundary": "A pickup scan, a late truck or a crowded shelf alone cannot establish whether the recipient's promise was missed or which change would restore it.",
-      "queries": ["pickup point", "marketplace fulfillment"],
-      "source_sections": ["OM.G11"],
+      "queries": [
+        "pickup point",
+        "marketplace fulfillment"
+      ],
+      "source_sections": [
+        "OM.G11"
+      ],
       "ordinary_example": "The truck reached a pickup point before closing. Can the customer collect the complete order today?",
       "boundary_example": "A factory needs to replenish a line-side kit before the next assembly run. Use the manufacturing guide."
     },
     {
       "id": "handover",
-      "input_terms": ["handover", "hand over", "signoff", "sign off", "hand-off", "waiting for approval", "awaiting approval"],
+      "input_terms": [
+        "handover",
+        "hand over",
+        "signoff",
+        "sign off",
+        "hand-off",
+        "waiting for approval",
+        "awaiting approval"
+      ],
       "definition": "A result may need a named receiving responsibility and a usable continuation.",
       "boundary": "An owned queue or an existing agreement may already settle receiving responsibility; a separate acceptance event is not universally required.",
-      "queries": ["handoff", "next step"],
-      "source_sections": ["OM.G04:operating-questions", "OM.G04:software-search-entry-points", "OM.G09:choose-the-method"],
+      "queries": [
+        "handoff",
+        "next step"
+      ],
+      "source_sections": [
+        "OM.G04:operating-questions",
+        "OM.G04:software-search-entry-points",
+        "OM.G09:choose-the-method"
+      ],
       "ordinary_example": "A completed review has no identified receiver for the next required action.",
       "boundary_example": "Completed work is already in an owned queue under an agreed continuation policy."
     },
     {
       "id": "work-request",
-      "input_terms": ["task statement", "task definition", "unclear task", "vague request", "unclear brief", "vague brief", "what problem are we solving"],
+      "input_terms": [
+        "task statement",
+        "task definition",
+        "unclear task",
+        "vague request",
+        "unclear brief",
+        "vague brief",
+        "what problem are we solving"
+      ],
       "definition": "The request may need an explicit problem, purpose, receiving use, or expected result before selecting an approach.",
       "boundary": "A short request can be sufficient when its relevant agreements and context are already available; length is not a quality test.",
-      "queries": ["work request", "task framing"],
-      "source_sections": ["OM.G04:operating-questions", "OM.G04:software-search-entry-points", "OM.G09:choose-the-method"],
+      "queries": [
+        "work request",
+        "task framing"
+      ],
+      "source_sections": [
+        "OM.G04:operating-questions",
+        "OM.G04:software-search-entry-points",
+        "OM.G09:choose-the-method"
+      ],
       "ordinary_example": "A request names a new tool without explaining the problem or who will use the result.",
       "boundary_example": "A concise correction points to a stable specification and a known receiving use."
     },
     {
       "id": "missing-task-description",
-      "input_terms": ["missing task description", "task description missing", "empty task description", "no task description", "task without description", "task has no description", "ticket without description", "empty ticket description", "only a task title", "task title only"],
+      "input_terms": [
+        "missing task description",
+        "task description missing",
+        "empty task description",
+        "no task description",
+        "task without description",
+        "task has no description",
+        "ticket without description",
+        "empty ticket description",
+        "only a task title",
+        "task title only"
+      ],
       "definition": "A missing task description raises a question about where the purpose, expected result and receiving use are established for the next action.",
       "boundary": "A task title, status or empty description alone does not establish poor preparation or unreadiness. A parent request, accepted specification or existing agreement may already supply sufficient context.",
-      "queries": ["work request", "task framing"],
-      "source_sections": ["OM.G04:operating-questions", "OM.G09:choose-the-method", "OM.P13:use", "OM.P13:ground-characteristics-in-a-receiving-scenario"],
+      "queries": [
+        "work request",
+        "task framing"
+      ],
+      "source_sections": [
+        "OM.G04:operating-questions",
+        "OM.G09:choose-the-method",
+        "OM.P13:use",
+        "OM.P13:ground-characteristics-in-a-receiving-scenario"
+      ],
       "ordinary_example": "A task has no description, and its intended result and receiving use cannot be recovered from the linked request.",
       "boundary_example": "A task with an empty description links to an accepted specification that adequately defines this bounded correction."
     },
     {
       "id": "completion-evidence",
-      "input_terms": ["parent task completion", "parent task done", "parent task acceptance", "completion evidence", "acceptance evidence", "all subtasks done", "all child tasks done", "completed child tasks", "child tasks completed"],
+      "input_terms": [
+        "parent task completion",
+        "parent task done",
+        "parent task acceptance",
+        "completion evidence",
+        "acceptance evidence",
+        "all subtasks done",
+        "all child tasks done",
+        "completed child tasks",
+        "child tasks completed"
+      ],
       "definition": "A completion question asks which obtained result, scope or version and evidence satisfy the applicable completion and acceptance conditions.",
       "boundary": "A task title, status or completed child tasks alone do not establish completion or acceptance of the parent result. A future acceptance criterion is not an acceptance event; reuse sufficient current evidence under the actual agreement.",
-      "queries": ["completion evidence", "acceptance condition"],
-      "source_sections": ["OM.G04:operating-questions", "OM.G09:choose-the-method", "OM.P14:procedure", "OM.P14:result", "OM.P14:variant-slice-work-for-earlier-usable-feedback"],
+      "queries": [
+        "completion evidence",
+        "acceptance condition"
+      ],
+      "source_sections": [
+        "OM.G04:operating-questions",
+        "OM.G09:choose-the-method",
+        "OM.P14:procedure",
+        "OM.P14:result",
+        "OM.P14:variant-slice-work-for-earlier-usable-feedback"
+      ],
       "ordinary_example": "All child tasks are marked done, while evidence for the parent result's required integration and acceptance remains unestablished.",
       "boundary_example": "The agreed parent scope is already supported by current completion and acceptance evidence; its review does not require repeating every child check."
     },
     {
       "id": "lead-time",
-      "input_terms": ["lead time", "delivery late", "late delivery", "delivery delay", "promised date", "promise date", "delivery promise"],
+      "input_terms": [
+        "lead time",
+        "delivery late",
+        "late delivery",
+        "delivery delay",
+        "promised date",
+        "promise date",
+        "delivery promise"
+      ],
       "definition": "A delivery concern can require measurement, constraint discrimination, or a forecast and agreement.",
       "boundary": "A late item alone does not identify a bottleneck; a date request and a causal investigation can require different methods.",
-      "queries": ["lead time", "forecast"],
-      "source_sections": ["OM.G04:operating-questions", "OM.G09:choose-the-method"],
+      "queries": [
+        "lead time",
+        "forecast"
+      ],
+      "source_sections": [
+        "OM.G04:operating-questions",
+        "OM.G09:choose-the-method"
+      ],
       "ordinary_example": "Delivery dates are being missed and the operating question has not yet distinguished causes from commitments.",
       "boundary_example": "A team needs a date estimate without proposing a change to its flow."
     },
     {
       "id": "tooling-work",
-      "input_terms": ["developer tooling", "tooling repair", "build failure", "pipeline timeout", "invisible work", "untracked work", "untracked hours", "unrecorded work", "time spent fixing our own tools"],
+      "input_terms": [
+        "developer tooling",
+        "tooling repair",
+        "build failure",
+        "pipeline timeout",
+        "invisible work",
+        "untracked work",
+        "untracked hours",
+        "unrecorded work",
+        "time spent fixing our own tools"
+      ],
       "definition": "Tooling, support, or review may consume capacity without being represented in the operating arrangement.",
       "boundary": "A technical fault still needs technical diagnosis; an operating method does not identify its technical cause.",
-      "queries": ["invisible work", "work request"],
-      "source_sections": ["OM.G04:operating-questions", "OM.G04:software-search-entry-points", "OM.G09:choose-the-method"],
+      "queries": [
+        "invisible work",
+        "work request"
+      ],
+      "source_sections": [
+        "OM.G04:operating-questions",
+        "OM.G04:software-search-entry-points",
+        "OM.G09:choose-the-method"
+      ],
       "ordinary_example": "Repeated tooling repair consumes time that is absent from the team's work picture.",
       "boundary_example": "A known pipeline fault has a clear repair procedure and adequate receiving criteria."
     },
     {
       "id": "quality-review",
-      "input_terms": ["qa", "test signoff", "test sign off", "completed review"],
+      "input_terms": [
+        "qa",
+        "test signoff",
+        "test sign off",
+        "completed review"
+      ],
       "definition": "Quality or review wording may refer to the task, reuse of a completed result, or receiving responsibility.",
       "boundary": "QA is not a diagnosis or a single method. A software profile locates guidance; it is not a topic filter covering every relevant method.",
-      "queries": ["next step", "handoff"],
-      "source_sections": ["OM.G04:software-search-entry-points", "OM.G09:choose-the-method"],
+      "queries": [
+        "next step",
+        "handoff"
+      ],
+      "source_sections": [
+        "OM.G04:software-search-entry-points",
+        "OM.G09:choose-the-method"
+      ],
       "ordinary_example": "A completed test result does not identify the next required action or its receiver.",
       "boundary_example": "A quality signal needs interpretation before anyone chooses an intervention."
     },
@@ -624,8 +3176,14 @@
       ],
       "definition": "Reconstruct the end-to-end sequence of operations, shared resources, joins and acceptance conditions that carry work to its recipient.",
       "boundary": "A process diagram or pipeline name alone does not establish actual bottlenecks, shared resource contention or acceptance rules; trace concrete episodes and records.",
-      "queries": ["operating arrangement", "release decision"],
-      "source_sections": ["OM.P15", "OM.G09:choose-the-method"],
+      "queries": [
+        "operating arrangement",
+        "release decision"
+      ],
+      "source_sections": [
+        "OM.P15",
+        "OM.G09:choose-the-method"
+      ],
       "ordinary_example": "A team wants to map its release pipeline from pull request to verified production availability, including shared checks and approval gates.",
       "boundary_example": "A single handoff is already known to be unclaimed; reconcile that transfer directly instead of redrawing the entire delivery line."
     },
@@ -656,8 +3214,18 @@
       ],
       "definition": "Distinguish designing decision-bound operating indicators and reviewing period trade-offs from how work is batched, protected and qualified in historical records.",
       "boundary": "A smaller batch, higher aggregate flow efficiency or green binary SLA does not by itself establish faster end-to-end delivery or absence of recipient harm; qualify the counted unit, clock, regime pin and paired protections.",
-      "queries": ["operating indicators", "flow metrics"],
-      "source_sections": ["OM.P20", "OM.G18", "OM.P18", "OM.P02", "OM.P05", "OM.M10"],
+      "queries": [
+        "operating indicators",
+        "flow metrics"
+      ],
+      "source_sections": [
+        "OM.P20",
+        "OM.G18",
+        "OM.P18",
+        "OM.P02",
+        "OM.P05",
+        "OM.M10"
+      ],
       "ordinary_example": "An operations lead wants to choose a small set of KPIs and review quarterly performance after adding a new batch verification gate.",
       "boundary_example": "A single promised delivery date is at risk for a known customer order; reconcile the forecast and promise directly."
     },
@@ -708,8 +3276,18 @@
       ],
       "definition": "Disambiguate DORA software delivery telemetry from EU Regulation 2022/2554 compliance, then bind delivery, flow, service-level and AI-pipeline indicators to concrete decisions, qualified clocks and paired protections.",
       "boundary": "Industry DORA clusters, aggregate flow efficiency, raw commit counts and binary SLA pass rates are neither universal team grades nor individual engineer KPIs; regulated ICT change evidence and emergency hotfix bypasses require acceptance and release controls rather than a metrics dashboard.",
-      "queries": ["DORA metrics", "operating indicators"],
-      "source_sections": ["OM.G18", "OM.P20", "OM.P18", "OM.P02", "OM.P08", "OM.M13"],
+      "queries": [
+        "DORA metrics",
+        "operating indicators"
+      ],
+      "source_sections": [
+        "OM.G18",
+        "OM.P20",
+        "OM.P18",
+        "OM.P02",
+        "OM.P08",
+        "OM.M13"
+      ],
       "ordinary_example": "An engineering lead wants to set up DORA and flow metrics for an AI-assisted software pipeline where platform lead-time charts start at merge rather than first commit.",
       "boundary_example": "Financial compliance asks for EU DORA 2022/2554 release evidence and emergency hotfix controls; route to acceptance and release verification rather than DORA delivery charts."
     }

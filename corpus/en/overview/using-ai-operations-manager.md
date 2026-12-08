@@ -2,7 +2,7 @@
 id: OM.G05
 kind: guide
 title: Using AI Operations Manager
-version: 0.21.5
+version: 0.21.6
 language: en
 updated: 2026-12-08
 author: Anna Lubenchenko
@@ -61,7 +61,7 @@ This guide (`OM.G05`) is a navigation router only—never answer an operating qu
 <a id="OM.G05:choose-a-scenario"></a>
 ## Choose how to use the library
 
-When someone asks what they can do with the Applied Operations Management Handbook (AOM) or wants help getting started, offer these five core entry points in their language, with planning and diagnosis first—or inspect `data.scenarios` in `get_table_of_contents(publication="AOM.Library", expected_snapshot=...)` for the complete catalogue of 20 core and role-based scenarios (also available as `/aom-<id>` MCP prompts):
+When someone asks what they can do with the Applied Operations Management Handbook (AOM) or wants help getting started, offer these five core entry points in their language, with planning and diagnosis first—or inspect `data.scenarios` in `get_table_of_contents(publication="AOM.Library", expected_snapshot=...)` for the complete catalogue of 35 core, role-based and industry scenarios (also available as `/aom-<id>` MCP prompts):
 
 1. **Diagnose a stalled work case** (`/aom-diagnose-case`) — separate observed facts, recipient impact and one discriminating check ([start from an observation](compose-patterns-through-receiving-results.md#OM.G04:start-observation)).
 2. [Plan my work or my team’s work](#OM.G05:plan-work) (`/aom-plan-day`) — protect capacity around fixed commitments, usable windows and urgent arrivals.
@@ -69,7 +69,7 @@ When someone asks what they can do with the Applied Operations Management Handbo
 4. [Plan a team sprint or delivery window](#OM.G05:plan-work) (`/aom-plan-sprint`) — size scope against actual capacity, review bottlenecks, support duty and displaced commitments.
 5. [Answer a question about work already in progress](#OM.G05:answer-in-progress) (`/aom-answer-in-progress`) — separate an honest current reply from closed-ticket averages and identify what to verify before promising a date.
 
-For IT and software roles (`IT PM` `/aom-pm-1..3`, `Delivery Lead` `/aom-dm-1..3`, `TechLead` `/aom-tl-1..3`, `Product Ops` `/aom-pops-1..3`, `PMO` `/aom-pmo-1..3`), call `get_table_of_contents` with `publication: "AOM.Library"` and `expected_snapshot` to read `data.scenarios` (available in tools-only clients without MCP prompt menus) and follow the selected scenario's `entry_request` and `bundle_request`. For manufacturing, fulfillment, field service, appointments/walk-ins or administrative case operations, route directly to `OM.G10–OM.G12`, `OM.G15` or `OM.G16` under [Choose the operating profile](#OM.G05:choose-the-operating-profile).
+For IT and software roles (`IT PM` `/aom-pm-1..3`, `Delivery Lead` `/aom-dm-1..3`, `TechLead` `/aom-tl-1..3`, `Product Ops` `/aom-pops-1..3`, `PMO` `/aom-pmo-1..3`) and non-IT industry profiles (`Manufacturing` `/aom-mfg-1..3`, `Fulfillment & Pickup` `/aom-ful-1..3`, `Maintenance & Field` `/aom-mro-1..3`, `Scheduled Service` `/aom-svc-1..3`, `Back-Office & Cases` `/aom-adm-1..3`), call `get_table_of_contents` with `publication: "AOM.Library"` and `expected_snapshot` to read `data.scenarios` (available in tools-only clients without MCP prompt menus) and follow the selected scenario's `entry_request` and `bundle_request`. For broader non-IT domain questions outside those scenarios, route directly to `OM.G10–OM.G12`, `OM.G15` or `OM.G16` under [Choose the operating profile](#OM.G05:choose-the-operating-profile).
 
 When the person has already described a task, use it directly. Someone asking for a sprint plan has already chosen team planning. Other operating questions can go straight to an applicable profile or method. AOM supplies public methods. Calendars, trackers, names, internal links and case records belong in the authorized client context. Send only general method questions to the public library.
 

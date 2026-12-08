@@ -84,7 +84,7 @@ class ScenariosAndMCPPromptsTests(unittest.IsolatedAsyncioTestCase):
                         init = await session.initialize()
                         yield session, init, http
 
-    async def test_connect_and_mcp_prompts_parity_for_all_20_scenarios_and_2_aliases(self):
+    async def test_connect_and_mcp_prompts_parity_for_all_35_scenarios_and_2_aliases(self):
         origin = 'https://operationsmanagement.tools'
         app = create_app(
             self.store,
@@ -99,8 +99,21 @@ class ScenariosAndMCPPromptsTests(unittest.IsolatedAsyncioTestCase):
             listed = await session.list_prompts()
             prompt_names = [p.name for p in listed.prompts]
             expected_names = ['aom-' + s['id'] for s in self.contract['scenarios']]
-            self.assertEqual(20, len(prompt_names))
+            self.assertEqual(35, len(prompt_names))
             self.assertEqual(expected_names, prompt_names)
+            toc_res = await session.call_tool(
+                'get_table_of_contents',
+                {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot},
+            )
+            toc_data = json.loads(toc_res.content[0].text)['data']
+            self.assertEqual(35, len(toc_data['scenarios']))
+            self.assertEqual(
+                [s['id'] for s in self.contract['scenarios']],
+                [s['id'] for s in toc_data['scenarios']],
+            )
+            connect_root = await web.get('/connect')
+            self.assertEqual(200, connect_root.status_code)
+            self.assertIn('Switch working scenario (35 available)', connect_root.text)
             for p in listed.prompts:
                 self.assertEqual(1, len(p.arguments))
                 self.assertEqual('mode', p.arguments[0].name)
@@ -134,8 +147,16 @@ class ScenariosAndMCPPromptsTests(unittest.IsolatedAsyncioTestCase):
                 demo_html = re.search(r'<pre id="demo-question-text"[^>]*>(.*?)</pre>', page.text, re.S)
                 self.assertIsNotNone(my_case_html)
                 self.assertIsNotNone(demo_html)
-                self.assertEqual(item['my_case_template'], unescape(my_case_html.group(1)))
-                self.assertEqual(item['demo_prompt'], unescape(demo_html.group(1)))
+                rendered_my_case = unescape(my_case_html.group(1))
+                rendered_demo = unescape(demo_html.group(1))
+                self.assertIn(item['visible_prompt_body'], rendered_my_case)
+                self.assertIn(f'AOM method route: scenario={sid} (', rendered_my_case)
+                self.assertNotIn('read_materials', rendered_my_case)
+                self.assertNotIn('max_bytes', rendered_my_case)
+                self.assertIn(item['visible_demo_body'], rendered_demo)
+                self.assertIn(f'AOM method route: scenario={sid} (', rendered_demo)
+                self.assertNotIn('read_materials', rendered_demo)
+                self.assertNotIn('max_bytes', rendered_demo)
 
             for alias, target in self.contract['aliases'].items():
                 target_item = next(s for s in self.contract['scenarios'] if s['id'] == target)
@@ -144,7 +165,7 @@ class ScenariosAndMCPPromptsTests(unittest.IsolatedAsyncioTestCase):
                 alias_page = await web.get('/connect?scenario=' + alias)
                 self.assertEqual(200, alias_page.status_code)
                 my_case_html = re.search(r'<pre id="question-text"[^>]*>(.*?)</pre>', alias_page.text, re.S)
-                self.assertEqual(target_item['my_case_template'], unescape(my_case_html.group(1)))
+                self.assertIn(target_item['visible_prompt_body'], unescape(my_case_html.group(1)))
 
     async def test_zero_text_prompt_rejects_arbitrary_arguments_without_echo(self):
         origin = 'https://library.example'
@@ -172,7 +193,7 @@ class ScenariosAndMCPPromptsTests(unittest.IsolatedAsyncioTestCase):
             snap = built['snapshot']
             activate(store, snap, None)
             library = Library(store)
-            self.assertEqual(20, len(library.list_prompts()['prompts']))
+            self.assertEqual(35, len(library.list_prompts()['prompts']))
 
             record_disposition(store, snap, 'unavailable', reason='test revocation', decision_ref='TEST-001', expected_revision=0)
             origin = 'https://revoked.example'
@@ -265,9 +286,12 @@ class ScenariosAndMCPPromptsTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('handbook-mcp-light.webp', home.text)
             self.assertIn('width="800" height="800"', home.text)
             self.assertIn('class="privacy-strip"', home.text)
-            for label in ('Core Tasks', 'IT PM', 'Delivery Lead', 'TechLead', 'Product Ops', 'PMO'):
+            for label in ('Core Tasks', 'IT PM', 'Delivery Lead', 'TechLead', 'Product Ops', 'PMO',
+                          'Manufacturing', 'Fulfillment &amp; Pickup', 'Maintenance &amp; Field',
+                          'Scheduled Service', 'Back-Office &amp; Cases'):
                 self.assertIn(label, home.text)
             self.assertIn('/connect?scenario=pm-1', home.text)
+            self.assertIn('/connect?scenario=mfg-1', home.text)
 
             sw = await web.get('/software-operations?snapshot=' + self.snapshot)
             self.assertEqual(200, sw.status_code)
@@ -275,6 +299,8 @@ class ScenariosAndMCPPromptsTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('class="privacy-note"', sw.text)
             for label in ('IT PM', 'Delivery Lead', 'TechLead', 'Product Ops', 'PMO'):
                 self.assertIn(label, sw.text)
+            for ind_slug in ('manufacturing', 'fulfillment', 'maintenance', 'scheduled-service', 'back-office'):
+                self.assertNotIn(f'id="role-{ind_slug}"', sw.text)
             self.assertIn('/connect?scenario=tl-1', sw.text)
             # ADR09: all 23 decision_entries preserved + 400 on extra query params
             self.assertEqual(23, len(re.findall(r'<div class="profiles">.*?</div>', sw.text, re.S)[0].split('<article>')) - 1
@@ -285,8 +311,8 @@ class ScenariosAndMCPPromptsTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(200, connect.status_code)
             self.assertIn("script-src 'self'", connect.headers['content-security-policy'])
 
-            # All 12 static assets served from RAM with ETag and 304 Not Modified
-            self.assertEqual(12, len(STATIC_ASSET_PATHS))
+            # All 16 static & root icon/robots assets served from RAM with ETag and 304 Not Modified
+            self.assertEqual(16, len(STATIC_ASSET_PATHS))
             for asset_path in sorted(STATIC_ASSET_PATHS):
                 res = await web.get(asset_path)
                 self.assertEqual(200, res.status_code, asset_path)
@@ -393,10 +419,10 @@ class ScenariosV2AndHumanFacesGateTests(unittest.TestCase):
         snapshot, handle = self.library._admitted_handle(require_discover=True)
         catalog = available_scenarios(handle.units, handle.lookup.addresses, snapshot)
         self.assertEqual('aom-onboarding-scenarios-v2', catalog['format_version'])
-        self.assertEqual(20, len(catalog['scenarios']))
+        self.assertEqual(35, len(catalog['scenarios']))
 
         toc_entries = toc_scenario_entries(handle.units, handle.lookup.addresses, snapshot)
-        self.assertEqual(20, len(toc_entries))
+        self.assertEqual(35, len(toc_entries))
         self.assertEqual(
             [s['id'] for s in catalog['scenarios']],
             [e['id'] for e in toc_entries],
@@ -419,7 +445,7 @@ class ScenariosV2AndHumanFacesGateTests(unittest.TestCase):
     def test_g02_and_g04_gates_pass_and_reject_banlist_leaks(self):
         scenario_errors, scenario_count = CONTRACTS_CHECK.check_onboarding_scenarios(ROOT)
         self.assertEqual([], scenario_errors)
-        self.assertEqual(20, scenario_count)
+        self.assertEqual(35, scenario_count)
 
         face_errors, face_count = CONTRACTS_CHECK.check_unit_human_faces(ROOT)
         self.assertEqual([], face_errors)

@@ -8,6 +8,7 @@ import httpx2
 
 from aom.build import build
 from aom.hosting import PublicHosting
+from aom.scenarios import load_scenarios
 from aom.server import create_app
 from aom.store import activate
 from aom.web import (
@@ -19,6 +20,7 @@ from aom.web import (
     SCENARIOS,
     about_library,
     ai_contrast_block,
+    client_guides,
     connect_url,
     first_question,
     home_introduction,
@@ -53,7 +55,8 @@ class WebOnboardingTests(unittest.TestCase):
         connect_html = layout('Connect', '<p>Body</p>', 'a' * 64, public=True, section='connect')
         self.assertIn('<script src="/assets/connect.js" defer></script>', connect_html)
 
-    def test_first_question_renders_privacy_note_six_clients_prompt_modes_and_contrast(self):
+    def test_first_question_renders_privacy_note_ten_clients_prompt_modes_and_contrast(self):
+        self.assertEqual(10, len(CLIENT_GUIDES))
         choices = list(SCENARIOS)
         for key in choices:
             with self.subTest(scenario=key):
@@ -74,6 +77,10 @@ class WebOnboardingTests(unittest.TestCase):
                 self.assertIn('<fieldset class="tab-group"><legend>Choose prompt mode</legend>', html)
                 self.assertIn('<details class="scenario-picker"', html)
                 self.assertIn('operations-management', html)
+                self.assertIn('gemini mcp add --transport http operations-management ', html)
+                self.assertIn('@deepseek-ai/dsh-mcp-client', html)
+                self.assertIn('transport: streamable-http', html)
+                self.assertNotIn('Streamable HTTP', html)
                 self.assertNotIn('ai-operations-manager', html)
                 self.assertNotIn('role="tablist"', html)
                 self.assertNotIn('npx -y', html)
@@ -130,6 +137,8 @@ class WebOnboardingTests(unittest.TestCase):
         self.assertIn(self_hosted, rendered)
         self.assertIn('codex mcp add operations-management --url ' + self_hosted, rendered)
         self.assertIn('claude mcp add --transport http operations-management ' + self_hosted, rendered)
+        self.assertIn('gemini mcp add --transport http operations-management ' + self_hosted, rendered)
+        self.assertIn('url: ' + self_hosted, rendered)
         self.assertIn('&quot;url&quot;: &quot;' + self_hosted + '&quot;', rendered)
         self.assertNotIn(PUBLIC_MCP_URL, rendered)
         self.assertIn('This Applied Operations Management Handbook (AOM) instance does not request, collect, store, or process personal data.', rendered)
@@ -232,6 +241,38 @@ class WebOnboardingTests(unittest.TestCase):
                      'Google Fonts CDN', 'Your AI Client &amp; LLM Provider'):
             self.assertIn(node, doc)
 
+    def test_g08_css_zero_js_selectors_cover_all_clients_and_scenario_groups(self):
+        css = (ASSETS / 'library.css').read_text(encoding='utf-8')
+        fc_match = re.search(r'@media\s*\(forced-colors:\s*active\)\s*\{(.*?)\n\}', css, flags=re.S)
+        self.assertIsNotNone(fc_match, 'Missing @media (forced-colors: active) block in library.css')
+        fc_block = fc_match.group(1)
+        base_css = css[:fc_match.start()] + css[fc_match.end():]
+
+        clients = client_guides()
+        self.assertEqual(10, len(clients))
+        for slug, *_ in clients:
+            with self.subTest(client=slug):
+                checked_sel = f'#client-{slug}:checked ~ .tab-group label[for="client-{slug}"]'
+                focus_sel = f'#client-{slug}:focus-visible ~ .tab-group label[for="client-{slug}"]'
+                panel_sel = f'#client-{slug}:checked ~ .tab-panel[data-client-panel="{slug}"]'
+                self.assertIn(checked_sel, base_css)
+                self.assertIn(focus_sel, base_css)
+                self.assertIn(checked_sel, fc_block)
+                self.assertIn(panel_sel, base_css)
+
+        groups = load_scenarios()['groups']
+        self.assertEqual(11, len(groups))
+        for group in groups:
+            slug = group['slug']
+            with self.subTest(group=slug):
+                checked_sel = f'#role-{slug}:checked ~ .tab-group label[for="role-{slug}"]'
+                focus_sel = f'#role-{slug}:focus-visible ~ .tab-group label[for="role-{slug}"]'
+                panel_sel = f'#role-{slug}:checked ~ .role-panel[data-role-panel="{slug}"]'
+                self.assertIn(checked_sel, base_css)
+                self.assertIn(focus_sel, base_css)
+                self.assertIn(checked_sel, fc_block)
+                self.assertIn(panel_sel, base_css)
+
 
 class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
     @classmethod
@@ -277,8 +318,9 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_g04_human_html_surfaces_have_zero_internal_protocol_leaks(self):
         banlist = re.compile(
-            r'\b(receiving_result|method_fit|detail_level|read_materials|expected_snapshot|data\.startup|include_guide)\b'
+            r'(?i)(?:\b(?:receiving_result|method_fit|detail_level|read_section|read_materials|max_bytes|expected_snapshot|structuredContent|PolicyPin|access_log|include_guide)\b|data\.startup|Streamable HTTP|inquiry record|no JavaScript required)'
         )
+        agent_spec_href = re.compile(r'href="[^"]*/unit/OM\.G(?:04|05|08|17)\b')
         app = create_app(self.store, public=PublicHosting('https://operationsmanagement.tools'))
         async with httpx2.AsyncClient(
             transport=httpx2.ASGITransport(app=app),
@@ -289,13 +331,21 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
                 with self.subTest(path=path):
                     resp = await web.get(path)
                     self.assertEqual(200, resp.status_code)
-                    self.assertIsNone(banlist.search(resp.text), f'Banlist leak on {path}: {banlist.findall(resp.text)}')
+                    self.assertIn('<meta name="description" content="An open, zero-data handbook', resp.text)
+                    self.assertIn('<meta property="og:description"', resp.text)
+                    self.assertIn('<link rel="icon" href="/favicon.ico" sizes="32x32 64x64">', resp.text)
+                    open_surface = re.sub(r'<details\b[^>]*>.*?</details>', '', resp.text, flags=re.S)
+                    self.assertIsNone(banlist.search(open_surface), f'Banlist leak on {path}: {banlist.findall(open_surface)}')
+                    if path == '/':
+                        self.assertIsNone(agent_spec_href.search(resp.text))
+                    if path.startswith('/publication/AOM.Library'):
+                        practitioner_panel = resp.text.split('data-catalogue-panel="practitioner">', 1)[1].split('data-catalogue-panel="agent">', 1)[0]
+                        self.assertIsNone(agent_spec_href.search(practitioner_panel))
 
             connect_resp = await web.get('/connect?scenario=pm-1')
             self.assertEqual(200, connect_resp.status_code)
-            visible = re.sub(r'<details id="connection-reference".*?</details>', '', connect_resp.text, flags=re.S)
-            visible = re.sub(r'<pre\b[^>]*>.*?</pre>', '', visible, flags=re.S)
-            visible = re.sub(r'<code\b[^>]*>.*?</code>', '', visible, flags=re.S)
+            self.assertIn('<meta name="description" content="An open, zero-data handbook', connect_resp.text)
+            visible = re.sub(r'<details\b[^>]*>.*?</details>', '', connect_resp.text, flags=re.S)
             self.assertIsNone(banlist.search(visible), f'Banlist leak on visible /connect: {banlist.findall(visible)}')
 
     async def test_g06_connect_catalogue_unit_home_and_privacy_contracts(self):
@@ -346,17 +396,45 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             conn = await web.get('/connect?scenario=pm-1')
             self.assertEqual(200, conn.status_code)
             self.assertEqual(1, len(re.findall(r'<input id="server-address"', conn.text)))
+            self.assertEqual(10, len(re.findall(r'<input class="tab-input" type="radio" name="mcp-client" id="client-[a-z0-9-]+"', conn.text)))
             self.assertIn('&quot;operations-management&quot;', conn.text)
             self.assertIn('claude mcp add --transport http operations-management ', conn.text)
+            self.assertIn('gemini mcp add --transport http operations-management ', conn.text)
             self.assertIn('codex mcp add operations-management --url ', conn.text)
+            self.assertIn('@deepseek-ai/dsh-mcp-client', conn.text)
+            self.assertIn('transport: streamable-http', conn.text)
             self.assertNotIn('npx -y', conn.text)
             self.assertNotIn('mcp-remote', conn.text)
+            open_connect = re.sub(r'<details\b[^>]*>.*?</details>', '', conn.text, flags=re.S)
+            self.assertNotIn('Streamable HTTP', open_connect)
             self.assertEqual(1, len(re.findall(r'<pre id="question-text"', conn.text)))
             self.assertEqual(1, len(re.findall(r'<pre id="demo-question-text"', conn.text)))
             self.assertIn('My case template', conn.text)
             self.assertIn('60-second demo', conn.text)
             self.assertIn('<details class="scenario-picker"', conn.text)
             self.assertIn('<details id="connection-reference"', conn.text)
+
+            # Home dual showcases: distinct radio_name & heading_id without DOM collisions
+            self.assertIn('id="scenario-showcase-heading"', home.text)
+            self.assertIn('id="industry-showcase-heading"', home.text)
+            self.assertIn('name="scenario-role"', home.text)
+            self.assertIn('name="scenario-industry"', home.text)
+            self.assertEqual(1, home.text.count('id="scenario-showcase-heading"'))
+            self.assertEqual(1, home.text.count('id="industry-showcase-heading"'))
+            self.assertIn('/connect?scenario=mfg-1', home.text)
+            self.assertIn('/connect?scenario=adm-3', home.text)
+
+            # /software-operations isolation: IT roles only, zero industry groups or scenarios
+            sw = await web.get('/software-operations?snapshot=' + self.snapshot)
+            self.assertEqual(200, sw.status_code)
+            for it_slug in ('it-pm', 'delivery-lead', 'tech-lead', 'product-ops', 'pmo'):
+                self.assertIn(f'id="role-{it_slug}"', sw.text)
+            for ind_slug in ('manufacturing', 'fulfillment', 'maintenance', 'scheduled-service', 'back-office'):
+                self.assertNotIn(f'id="role-{ind_slug}"', sw.text)
+            self.assertNotIn('/connect?scenario=mfg-1', sw.text)
+            self.assertNotIn('/connect?scenario=ful-1', sw.text)
+            self.assertNotIn('/connect?scenario=adm-1', sw.text)
+            self.assertNotIn('name="scenario-industry"', sw.text)
 
             # G-06 /unit/OM.P12 (practitioner)
             p12 = await web.get('/unit/OM.P12')
