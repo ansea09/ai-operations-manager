@@ -230,31 +230,101 @@ class CaseComputationsTests(unittest.TestCase):
     def test_om_c04_dora_and_remediation_metrics(self):
         text = _read_corpus('cases/OM.C04-reconciling-flow-and-dora-signals.md')
         self.assertIn('`3/15 = 20%`', text)
-        self.assertIn('`2.6×`', text)
-        self.assertIn('`CFR = 2/5 = 40%`', text)
-        self.assertIn('`DRR = 2/5 = 40%`', text)
 
-        self.assertEqual(Fraction(1, 5), Fraction(3, 15))
-        commit_to_merge = [20, 30, 25, 40, 15, 90]
-        merge_to_live = [100, 20, 95, 15, 115, 10]
+        # Parse the 6 shipped PR rows directly from the OM.C04 ledger table.
+        row_re = re.compile(
+            r'^\|\s*`W\d+\s*/\s*PR\d+`\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*1 day\s*\|\s*`(D\d+)`\s*\(Day (\d+)\)\s*\|$',
+            re.MULTILINE,
+        )
+        rows = row_re.findall(text)
+        self.assertEqual(6, len(rows))
+
+        commit_to_merge = [int(cm) for cm, _, _, _, _ in rows]
+        merge_to_live = [int(ml) for _, ml, _, _, _ in rows]
+        documented_clt = [int(clt) for _, _, clt, _, _ in rows]
         full_clt = [a + b for a, b in zip(commit_to_merge, merge_to_live, strict=True)]
+        self.assertEqual(documented_clt, full_clt)
 
-        self.assertEqual(Fraction(13, 5), Fraction(max(full_clt), min(full_clt)))
-        self.assertEqual(Fraction(55, 2), _exact_median(commit_to_merge))
-        self.assertEqual(Fraction(115, 2), _exact_median(merge_to_live))
-        self.assertEqual(Fraction(85), _exact_median(commit_to_merge) + _exact_median(merge_to_live))
-        self.assertEqual(Fraction(110), _exact_median(full_clt))
-        self.assertEqual(Fraction(3, 5), Fraction(3, 5))  # DF over 5 calendar days
-        self.assertEqual(Fraction(6, 5), Fraction(6, 5))  # shipped changes/day
+        planned_deploys = sorted({dep for _, _, _, dep, _ in rows})
+        active_days = len({day for _, _, _, _, day in rows})
+        self.assertEqual(['D1', 'D2', 'D3'], planned_deploys)
+        self.assertEqual(3, active_days)
 
-        # Remediation extension: D1..D3 planned, D4 & D5 rework patches.
-        self.assertEqual(Fraction(1), Fraction(5, 5))  # total DF
-        self.assertEqual(Fraction(2, 5), Fraction(2, 5))  # CFR (D3 & D4 failed) and DRR (D4 & D5 rework)
-        self.assertEqual(Fraction(1, 5), Fraction(1, 5))  # single-incident CFR
-        self.assertEqual(Fraction(1, 3), Fraction(1, 3))  # planned-release failure share
-        self.assertEqual(45, _hm(16, 45) - _hm(16, 0))
-        self.assertGreater(Fraction(11), Fraction(8))
-        self.assertGreater(Fraction(84, 10), Fraction(8))
+        window_days = 5
+        self.assertIn('five-day, `120`-hour', text)
+        self.assertEqual(120, window_days * 24)
+
+        spread = Fraction(max(full_clt), min(full_clt))
+        self.assertEqual(Fraction(13, 5), spread)
+        self.assertIn(f'`{float(spread):.1f}×`', text)
+
+        p50_cm = _exact_median(commit_to_merge)
+        p50_ml = _exact_median(merge_to_live)
+        sum_stage_p50 = p50_cm + p50_ml
+        true_p50_clt = _exact_median(full_clt)
+        self.assertEqual(Fraction(55, 2), p50_cm)
+        self.assertEqual(Fraction(115, 2), p50_ml)
+        self.assertEqual(Fraction(85), sum_stage_p50)
+        self.assertEqual(Fraction(110), true_p50_clt)
+        self.assertIn('`P50(First Commit → Merge) = (25 + 30) / 2 = 27.5` minutes', text)
+        self.assertIn('`P50(Merge → Live) = (20 + 95) / 2 = 57.5` minutes', text)
+        self.assertIn('`27.5 + 57.5 = 85` minutes', text)
+        self.assertIn('`(100 + 120) / 2 = 110` minutes', text)
+
+        df_calendar = Fraction(len(planned_deploys), window_days)
+        changes_per_day = Fraction(len(rows), window_days)
+        df_active_only = Fraction(len(planned_deploys), active_days)
+        self.assertEqual(Fraction(3, 5), df_calendar)
+        self.assertEqual(Fraction(6, 5), changes_per_day)
+        self.assertEqual(Fraction(1), df_active_only)
+        self.assertIn(f'`{len(planned_deploys)} / {window_days} = {float(df_calendar):.1f}` deployments/day', text)
+        self.assertIn(f'`{float(changes_per_day):.1f}` changes/day', text)
+
+        # Remediation extension: classify D1..D5 from the OM.C04 text and cross-check every reported ratio.
+        scanner_limit_kib = Fraction(8)
+        d3_payload_kib = Fraction(11)
+        d4_payload_kib = Fraction(84, 10)
+        self.assertIn('`11 KiB`', text)
+        self.assertIn('`8.4 KiB`', text)
+        self.assertIn('`8.0 KiB`', text)
+
+        deployments = {
+            'D1': {'planned': True, 'failed': False, 'rework': False},
+            'D2': {'planned': True, 'failed': False, 'rework': False},
+            'D3': {'planned': True, 'failed': d3_payload_kib > scanner_limit_kib, 'rework': False},
+            'D4': {'planned': False, 'failed': d4_payload_kib > scanner_limit_kib, 'rework': True},
+            'D5': {'planned': False, 'failed': False, 'rework': True},
+        }
+        total_deploys = len(deployments)
+        planned_count = sum(1 for d in deployments.values() if d['planned'])
+        failed_count = sum(1 for d in deployments.values() if d['failed'])
+        planned_failed_count = sum(1 for d in deployments.values() if d['planned'] and d['failed'])
+        rework_count = sum(1 for d in deployments.values() if d['rework'])
+
+        total_df = Fraction(total_deploys, window_days)
+        planned_df = Fraction(planned_count, window_days)
+        cfr_all_failed = Fraction(failed_count, total_deploys)
+        cfr_single_incident = Fraction(planned_failed_count, total_deploys)
+        cfr_planned_only = Fraction(planned_failed_count, planned_count)
+        drr = Fraction(rework_count, total_deploys)
+
+        self.assertEqual(Fraction(1), total_df)
+        self.assertEqual(Fraction(3, 5), planned_df)
+        self.assertEqual(Fraction(2, 5), cfr_all_failed)
+        self.assertEqual(Fraction(1, 5), cfr_single_incident)
+        self.assertEqual(Fraction(1, 3), cfr_planned_only)
+        self.assertEqual(Fraction(2, 5), drr)
+
+        self.assertIn(f'`{total_deploys} / {window_days} = {float(total_df):.1f}` total production deployments/day', text)
+        self.assertIn(f'`{planned_count} / {window_days} = {float(planned_df):.1f}` planned release deployments/day', text)
+        self.assertIn(f'`CFR = {failed_count}/{total_deploys} = {int(cfr_all_failed * 100)}%`', text)
+        self.assertIn(f'`{planned_failed_count}/{planned_count}` of planned releases', text)
+        self.assertIn(f'`{planned_failed_count}/{total_deploys} = {int(cfr_single_incident * 100)}%`', text)
+        self.assertIn(f'`DRR = {rework_count}/{total_deploys} = {int(drr * 100)}%`', text)
+
+        fdrt_minutes = _hm(16, 45) - _hm(16, 0)
+        self.assertEqual(45, fdrt_minutes)
+        self.assertIn(f'`{fdrt_minutes}` minutes (`16:00 → 16:45 UTC`', text)
 
 
 class PatternComputationsTests(unittest.TestCase):
