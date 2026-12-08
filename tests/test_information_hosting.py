@@ -252,7 +252,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
         async with self.web() as web:
             direct = self.html(await web.get('/connect'))
             choices = [link for link in direct.links if urlsplit(link).path == '/connect' and '?' in link]
-            self.assertEqual(20, len(choices))
+            self.assertEqual(35, len(choices))
             self.assertIn('/connect?scenario=plan-day#first-question', choices)
             self.assertIn('/connect?scenario=answer-in-progress#first-question', choices)
             self.assertIn('/connect?scenario=prep-meeting#first-question', choices)

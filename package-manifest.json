@@ -1200,7 +1200,7 @@
       "bytes": 56466,
       "license": "MIT",
       "path": "tests/test_information_hosting.py",
-      "sha256": "50cddb8f4197470164db18bd5aeebcd05f39cf3a7dfbeb7a1443d34f1cf69923"
+      "sha256": "2d87fa79b89774278952b7bd35e37d290a98e5e0a2eef6db41706cde3dca4147"
     },
     {
       "bytes": 13920,
@@ -1341,5 +1341,5 @@
       "sha256": "07eab54037aa78bd1498263005f2eee618ec377c168700f69672256c2b262a20"
     }
   ],
-  "content_id": "595991b0daa1dc4677df7b114a07ad794ef969b8c42ab6e2a83495ca56c7d7df"
+  "content_id": "b80a3f042846b0f70a22dd74286b1d55032d1e1ee61ff573ed2dde3321427121"
 }
