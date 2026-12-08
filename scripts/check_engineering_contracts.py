@@ -21,6 +21,10 @@ TOOLS = {'get_corpus_status', 'list_publications', 'get_table_of_contents',
          'search', 'read_pattern', 'read_section', 'read_materials', 'backlinks'}
 KINDS = {'model', 'pattern', 'guide', 'tradeoff', 'case'}
 OPERATIONAL = {'requires_result', 'continues_with', 'offers_alternative'}
+HUMAN_FACE_BANLIST_RE = re.compile(
+    r'\b(receiving_result|method_fit|detail_level|read_materials|expected_snapshot|data\.startup|include_guide)\b'
+)
+HUMAN_FACE_AUDIENCES = frozenset({'practitioner', 'agent_spec'})
 
 
 def schema_support(schema, path='$'):
@@ -409,14 +413,14 @@ def load(root):
 
 
 def check_onboarding_scenarios(root):
-    """Validate corpus/en/contracts/onboarding-scenarios.json against selections/public.json."""
+    """Validate corpus/en/contracts/onboarding-scenarios.json (G-02) against selections/public.json."""
     errors = []
     scenarios_path = root / 'corpus/en/contracts/onboarding-scenarios.json'
     if not scenarios_path.is_file():
         return ['onboarding-scenarios.json: missing contract file'], 0
     doc = json.loads(scenarios_path.read_text(encoding='utf-8'))
-    if not isinstance(doc, dict) or doc.get('format_version') != 'aom-onboarding-scenarios-v1':
-        return ['onboarding-scenarios.json: unsupported format_version'], 0
+    if not isinstance(doc, dict) or doc.get('format_version') != 'aom-onboarding-scenarios-v2':
+        return ['onboarding-scenarios.json: unsupported format_version (expected aom-onboarding-scenarios-v2)'], 0
     scenarios = doc.get('scenarios', [])
     groups = doc.get('groups', [])
     aliases = doc.get('aliases', {})
@@ -493,20 +497,31 @@ def check_onboarding_scenarios(root):
             errors.append(f'{sid}: invalid kind {item.get("kind")!r}')
         if item.get('group') not in group_ids:
             errors.append(f'{sid}: unknown group {item.get("group")!r}')
-        for field in ('title', 'summary', 'action_label'):
-            if not isinstance(item.get(field), str) or not item[field].strip():
-                errors.append(f'{sid}: missing non-empty {field}')
-        if item.get('first_turn_mode') not in FIRST_TURN_MODES:
-            errors.append(f'{sid}: unsupported first_turn_mode {item.get("first_turn_mode")!r}')
-        max_bytes = item.get('recommended_max_bytes')
+        human_face = item.get('human_face')
+        if not isinstance(human_face, dict):
+            errors.append(f'{sid}: missing human_face object')
+        else:
+            for field in ('title', 'summary', 'action_label'):
+                val = human_face.get(field)
+                if not isinstance(val, str) or not val.strip():
+                    errors.append(f'{sid}: human_face missing non-empty {field}')
+                elif HUMAN_FACE_BANLIST_RE.search(val):
+                    errors.append(f'{sid}: human_face.{field} contains banned internal protocol term')
+        agent_face = item.get('agent_face')
+        if not isinstance(agent_face, dict):
+            errors.append(f'{sid}: missing agent_face object')
+            continue
+        if agent_face.get('first_turn_mode') not in FIRST_TURN_MODES:
+            errors.append(f'{sid}: unsupported first_turn_mode {agent_face.get("first_turn_mode")!r}')
+        max_bytes = agent_face.get('recommended_max_bytes')
         if type(max_bytes) is not int or not 4096 <= max_bytes <= 131072:
             errors.append(f'{sid}: recommended_max_bytes out of bounds')
-        entry_section = item.get('entry_section', '')
+        entry_section = agent_face.get('entry_section', '')
         if not isinstance(entry_section, str) or not entry_section:
             errors.append(f'{sid}: missing entry_section')
         else:
             check_ref(sid, entry_section, 'entry_section')
-        rec_units = item.get('recommended_units', [])
+        rec_units = agent_face.get('recommended_units', [])
         if not isinstance(rec_units, list) or not rec_units:
             errors.append(f'{sid}: recommended_units must be a non-empty list')
         else:
@@ -519,10 +534,10 @@ def check_onboarding_scenarios(root):
                     total_rec_bytes += size
             if type(max_bytes) is int and total_rec_bytes >= max_bytes:
                 errors.append(f'{sid}: recommended_units ({total_rec_bytes} B) exceed recommended_max_bytes ({max_bytes} B)')
-        template = item.get('my_case_template', '')
+        template = agent_face.get('my_case_template', '')
         if not isinstance(template, str) or PRIVACY_PROMPT_GUARD not in template:
             errors.append(f'{sid}: my_case_template is missing exact Privacy Note guard')
-        demo = item.get('demo_prompt', '')
+        demo = agent_face.get('demo_prompt', '')
         if not isinstance(demo, str) or not demo.strip():
             errors.append(f'{sid}: demo_prompt must be non-empty')
         for ref in scenario_references(item):
@@ -538,6 +553,86 @@ def check_onboarding_scenarios(root):
     return errors, len(scenarios)
 
 
+def _walk_strings(value, path='$'):
+    if isinstance(value, str):
+        yield path, value
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            yield from _walk_strings(item, f'{path}/{key}')
+    elif isinstance(value, list):
+        for idx, item in enumerate(value):
+            yield from _walk_strings(item, f'{path}/{idx}')
+
+
+def check_unit_human_faces(root):
+    """Validate corpus/en/contracts/unit-human-faces.json and scenario human_face banlist (G-04)."""
+    errors = []
+    faces_path = root / 'corpus/en/contracts/unit-human-faces.json'
+    if not faces_path.is_file():
+        return ['unit-human-faces.json: missing contract file'], 0
+    doc = json.loads(faces_path.read_text(encoding='utf-8'))
+    if not isinstance(doc, dict) or doc.get('format_version') != 'aom-unit-human-faces-v1':
+        return ['unit-human-faces.json: unsupported format_version (expected aom-unit-human-faces-v1)'], 0
+    if doc.get('publication') != 'AOM.Library':
+        errors.append(f'unit-human-faces.json: unexpected publication {doc.get("publication")!r}')
+    face_units = doc.get('units')
+    if not isinstance(face_units, dict) or not face_units:
+        return errors + ['unit-human-faces.json: units must be a non-empty object'], 0
+
+    selection_path = root / 'selections/public.json'
+    selection = json.loads(selection_path.read_text(encoding='utf-8'))
+    public_ids = {
+        (entry.get('id') or entry['metadata']['id'])
+        for entry in selection.get('units', [])
+        if entry.get('metadata', {}).get('publication') == 'AOM.Library'
+    }
+    face_ids = set(face_units)
+    missing_ids = sorted(public_ids - face_ids)
+    extra_ids = sorted(face_ids - public_ids)
+    if missing_ids:
+        errors.append(f'unit-human-faces.json: missing public unit IDs: {", ".join(missing_ids)}')
+    if extra_ids:
+        errors.append(f'unit-human-faces.json: unexpected unit IDs not in selections/public.json: {", ".join(extra_ids)}')
+
+    scenarios_path = root / 'corpus/en/contracts/onboarding-scenarios.json'
+    scenario_ids = set()
+    if scenarios_path.is_file():
+        scenarios_doc = json.loads(scenarios_path.read_text(encoding='utf-8'))
+        for item in scenarios_doc.get('scenarios', []):
+            if isinstance(item, dict) and isinstance(item.get('id'), str):
+                scenario_ids.add(item['id'])
+                human_face = item.get('human_face')
+                if isinstance(human_face, dict):
+                    for path, text in _walk_strings(human_face, f'scenarios/{item["id"]}/human_face'):
+                        match = HUMAN_FACE_BANLIST_RE.search(text)
+                        if match:
+                            errors.append(f'onboarding-scenarios.json: {path} matches banlist term {match.group(0)!r}')
+
+    for uid, entry in sorted(face_units.items()):
+        if not isinstance(entry, dict):
+            errors.append(f'unit-human-faces.json: {uid} entry must be an object')
+            continue
+        if entry.get('audience') not in HUMAN_FACE_AUDIENCES:
+            errors.append(f'unit-human-faces.json: {uid} has invalid audience {entry.get("audience")!r}')
+        for field in ('human_rubric', 'when_you_need_this', 'what_you_get'):
+            val = entry.get(field)
+            if not isinstance(val, str) or not val.strip():
+                errors.append(f'unit-human-faces.json: {uid} missing non-empty {field}')
+        minutes = entry.get('reading_minutes')
+        if type(minutes) is not int or minutes <= 0:
+            errors.append(f'unit-human-faces.json: {uid} reading_minutes must be a positive integer')
+        paired = entry.get('paired_scenario_id')
+        if paired is not None and (not isinstance(paired, str) or paired not in scenario_ids):
+            errors.append(f'unit-human-faces.json: {uid} has invalid paired_scenario_id {paired!r}')
+
+    for path, text in _walk_strings(doc, 'unit-human-faces'):
+        match = HUMAN_FACE_BANLIST_RE.search(text)
+        if match:
+            errors.append(f'unit-human-faces.json: {path} matches banlist term {match.group(0)!r}')
+
+    return errors, len(face_units)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
@@ -547,12 +642,15 @@ def main():
         errors = check_bundle(schema, bundle, relations)
         scenario_errors, scenario_count = check_onboarding_scenarios(args.root)
         errors.extend(scenario_errors)
+        face_errors, face_count = check_unit_human_faces(args.root)
+        errors.extend(face_errors)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         print(f'Contract package could not be checked: {exc}', file=sys.stderr)
         return 1
     print(json.dumps({'scope':'synthetic application schemas and invariants only',
                       'operations':len(TOOLS),'exchanges':len(bundle['cases']),
                       'scenarios':scenario_count,
+                      'unit_human_faces':face_count,
                       'errors':errors,'server_conformance':'not_run'}, indent=2))
     return bool(errors)
 

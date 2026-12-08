@@ -52,6 +52,7 @@ MODULE_RESOURCES = {'discovery': ('corpus/en/contracts/search-entry-terms.json',
                         'aom/assets/icon-512-dark.png',
                         'aom/assets/handbook-mcp-light.webp',
                         'aom/assets/handbook-mcp-dark.webp',
+                        'corpus/en/contracts/unit-human-faces.json',
                     )}
 SCHEMA_PATH = 'app/schemas/application-contract.schema.json'
 LOCK_PATH = 'app/requirements-serving.lock'

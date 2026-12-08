@@ -16,10 +16,19 @@ import re
 from .common import AOMError
 
 SCENARIOS_PATH = Path(__file__).resolve().parents[1] / "corpus/en/contracts/onboarding-scenarios.json"
-FORMAT_VERSION = "aom-onboarding-scenarios-v1"
+FORMAT_VERSION = "aom-onboarding-scenarios-v2"
 PROMPT_PREFIX = "aom-"
 VALID_PROMPT_MODES = frozenset({"my_case", "demo"})
 FIRST_TURN_MODES = frozenset({"direct_draft", "scale_gate_with_record"})
+HUMAN_FACE_FIELDS = ("title", "summary", "action_label")
+AGENT_FACE_FIELDS = (
+    "entry_section",
+    "recommended_units",
+    "recommended_max_bytes",
+    "first_turn_mode",
+    "my_case_template",
+    "demo_prompt",
+)
 SCENARIO_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,39}\Z")
 OM_REF_RE = re.compile(r"\b(OM\.[A-Z][0-9]{2}(?::[a-z0-9][a-z0-9-]*)?)\b")
 PRIVACY_PROMPT_GUARD = (
@@ -46,11 +55,33 @@ def _load_raw():
         raise ValueError("Malformed onboarding scenarios contract.")
     by_id = {}
     for item in scenarios:
+        if not isinstance(item, dict):
+            raise ValueError("Malformed scenario entry in onboarding scenarios contract.")
         sid = item.get("id")
         if not isinstance(sid, str) or SCENARIO_ID_RE.fullmatch(sid) is None or sid in by_id:
             raise ValueError("Invalid or duplicate scenario identifier.")
-        if item.get("first_turn_mode") not in FIRST_TURN_MODES:
+        human_face = item.get("human_face")
+        agent_face = item.get("agent_face")
+        if not isinstance(human_face, dict) or not isinstance(agent_face, dict):
+            raise ValueError("Scenario entry must define human_face and agent_face.")
+        for field in HUMAN_FACE_FIELDS:
+            if not isinstance(human_face.get(field), str) or not human_face[field].strip():
+                raise ValueError(f"Malformed human_face.{field} in onboarding scenarios contract.")
+        if agent_face.get("first_turn_mode") not in FIRST_TURN_MODES:
             raise ValueError("Unsupported first_turn_mode in onboarding scenarios contract.")
+        if (
+            not isinstance(agent_face.get("entry_section"), str)
+            or not agent_face["entry_section"].strip()
+            or not isinstance(agent_face.get("recommended_units"), list)
+            or not agent_face["recommended_units"]
+            or type(agent_face.get("recommended_max_bytes")) is not int
+            or agent_face["recommended_max_bytes"] <= 0
+            or not isinstance(agent_face.get("my_case_template"), str)
+            or not agent_face["my_case_template"].strip()
+            or not isinstance(agent_face.get("demo_prompt"), str)
+            or not agent_face["demo_prompt"].strip()
+        ):
+            raise ValueError("Malformed agent_face in onboarding scenarios contract.")
         by_id[sid] = item
     for alias, target in aliases.items():
         if not isinstance(alias, str) or SCENARIO_ID_RE.fullmatch(alias) is None or target not in by_id:
@@ -58,9 +89,34 @@ def _load_raw():
     return data, by_id
 
 
+def _project_scenario(item):
+    """Return a scenario dict with nested human_face/agent_face and flat compatibility fields."""
+    human_face = deepcopy(item["human_face"])
+    agent_face = deepcopy(item["agent_face"])
+    return {
+        "id": item["id"],
+        "kind": item["kind"],
+        "group": item["group"],
+        "human_face": human_face,
+        "agent_face": agent_face,
+        "title": human_face["title"],
+        "summary": human_face["summary"],
+        "action_label": human_face["action_label"],
+        "entry_section": agent_face["entry_section"],
+        "recommended_units": list(agent_face["recommended_units"]),
+        "recommended_max_bytes": agent_face["recommended_max_bytes"],
+        "first_turn_mode": agent_face["first_turn_mode"],
+        "my_case_template": agent_face["my_case_template"],
+        "demo_prompt": agent_face["demo_prompt"],
+        "prompt_name": prompt_name(item["id"]),
+    }
+
+
 def load_scenarios():
-    """Return a copy of the authored scenarios contract."""
-    return deepcopy(_load_raw()[0])
+    """Return a copy of the authored scenarios contract with compatibility fields."""
+    data = deepcopy(_load_raw()[0])
+    data["scenarios"] = [_project_scenario(item) for item in data["scenarios"]]
+    return data
 
 
 def known_scenario_keys():
@@ -102,11 +158,12 @@ def _section_available(section, units, addresses):
 
 def scenario_references(item):
     """Extract all OM.* unit and section references mentioned in a scenario."""
+    face = item.get("agent_face") if isinstance(item.get("agent_face"), dict) else item
     refs = []
     seen = set()
-    candidates = [item.get("entry_section", ""), *item.get("recommended_units", ())]
+    candidates = [face.get("entry_section", ""), *face.get("recommended_units", ())]
     for field in ("my_case_template", "demo_prompt"):
-        text = item.get(field, "")
+        text = face.get(field, "")
         if isinstance(text, str):
             candidates.extend(OM_REF_RE.findall(text))
     for ref in candidates:
@@ -129,9 +186,7 @@ def available_scenarios(units, addresses, snapshot):
     for item in data["scenarios"]:
         if not _scenario_available(item, units, addresses):
             continue
-        projected = deepcopy(item)
-        projected["prompt_name"] = prompt_name(item["id"])
-        admitted.append(projected)
+        admitted.append(_project_scenario(item))
         admitted_ids.add(item["id"])
         active_groups.add(item["group"])
     aliases = {
@@ -147,6 +202,43 @@ def available_scenarios(units, addresses, snapshot):
         "groups": groups,
         "scenarios": admitted,
     }
+
+
+def toc_scenario_entries(units, addresses, snapshot):
+    """Project admitted scenarios into compact table-of-contents entries with pinned requests."""
+    catalog = available_scenarios(units, addresses, snapshot)
+    entries = []
+    for item in catalog["scenarios"]:
+        entries.append({
+            "id": item["id"],
+            "prompt_name": item["prompt_name"],
+            "kind": item["kind"],
+            "group": item["group"],
+            "title": item["title"],
+            "summary": item["summary"],
+            "entry_section": item["entry_section"],
+            "recommended_units": list(item["recommended_units"]),
+            "recommended_max_bytes": item["recommended_max_bytes"],
+            "first_turn_mode": item["first_turn_mode"],
+            "entry_request": {
+                "tool": "read_section",
+                "arguments": {
+                    "publication": "AOM.Library",
+                    "section": item["entry_section"],
+                    "expected_snapshot": snapshot,
+                },
+            },
+            "bundle_request": {
+                "tool": "read_materials",
+                "arguments": {
+                    "publication": "AOM.Library",
+                    "units": list(item["recommended_units"]),
+                    "max_bytes": item["recommended_max_bytes"],
+                    "expected_snapshot": snapshot,
+                },
+            },
+        })
+    return entries
 
 
 def prompt_definitions(units, addresses, snapshot):

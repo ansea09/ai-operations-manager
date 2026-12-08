@@ -100,9 +100,10 @@ class LocalReleaseTests(unittest.TestCase):
         files = record['identity']['files']
         for module in ('navigation', 'hosting', 'discovery', 'reading'):
             self.assertIn(f'app/aom/{module}.py', files)
-        resource = 'corpus/en/contracts/search-entry-terms.json'
-        self.assertIn('app/' + resource, files)
-        self.assertEqual((self.source / resource).read_bytes(), (self.bundle / 'app' / resource).read_bytes())
+        for resource in ('corpus/en/contracts/search-entry-terms.json',
+                         'corpus/en/contracts/unit-human-faces.json'):
+            self.assertIn('app/' + resource, files)
+            self.assertEqual((self.source / resource).read_bytes(), (self.bundle / 'app' / resource).read_bytes())
         for relative in files:
             if not relative.startswith('app/aom/') or not relative.endswith('.py'):
                 continue

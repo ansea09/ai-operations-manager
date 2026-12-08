@@ -1,0 +1,463 @@
+{
+  "format_version": "aom-unit-human-faces-v1",
+  "publication": "AOM.Library",
+  "source_snapshot": "b46bbd9828fa8f4f881574264722944ebfa4a9ee120866597054c16308494d49",
+  "units": {
+    "OM.C01": {
+      "audience": "practitioner",
+      "human_rubric": "worked_examples",
+      "reading_minutes": 7,
+      "when_you_need_this": "A release is slipping because several tasks compete for the same QA window, and summing raw hour estimates hides the real schedule bottleneck.",
+      "what_you_get": "A worked step-by-step release recovery schedule showing how to verify dependencies, shared QA windows, and realistic completion dates.",
+      "paired_scenario_id": "plan-sprint"
+    },
+    "OM.C02": {
+      "audience": "practitioner",
+      "human_rubric": "worked_examples",
+      "reading_minutes": 11,
+      "when_you_need_this": "Your team uses average duration of closed tickets to promise deadlines, ignoring stuck, returned, cancelled, or split items still sitting in the queue.",
+      "what_you_get": "A worked event-log audit demonstrating why completed-only averages mislead at a cutoff date and how to give an honest progress update.",
+      "paired_scenario_id": "answer-in-progress"
+    },
+    "OM.C03": {
+      "audience": "practitioner",
+      "human_rubric": "worked_examples",
+      "reading_minutes": 13,
+      "when_you_need_this": "Leadership wants to start new projects or onboard a new customer cohort without counting ongoing support load on the same key specialists.",
+      "what_you_get": "A worked portfolio calculation reconciling new build work, post-launch run load, cash timing, and protected specialist capacity.",
+      "paired_scenario_id": "pmo-2"
+    },
+    "OM.C04": {
+      "audience": "practitioner",
+      "human_rubric": "worked_examples",
+      "reading_minutes": 11,
+      "when_you_need_this": "AI-assisted coding sped up commits and DORA deployment failure rate reads 0%, yet end-to-end lead time grew and a customer workflow broke.",
+      "what_you_get": "A 5-day numerical pipeline audit showing how batch gates, hold statuses, and niche defects hide behind green aggregate DORA charts.",
+      "paired_scenario_id": "dm-1"
+    },
+    "OM.G01": {
+      "audience": "practitioner",
+      "human_rubric": "industry_guides",
+      "reading_minutes": 5,
+      "when_you_need_this": "Teams report busy task lists and shipped artifacts, yet nobody can clearly state what usable result the customer or next team actually receives.",
+      "what_you_get": "A practical map separating internal tool building, routine case delivery, and process change so you diagnose the right workflow.",
+      "paired_scenario_id": "diagnose-case"
+    },
+    "OM.G02": {
+      "audience": "practitioner",
+      "human_rubric": "industry_guides",
+      "reading_minutes": 11,
+      "when_you_need_this": "Your issue tracker mixes bugs, epics, subtasks, and unplanned requests in one pile, or someone wants to add new mandatory Jira fields.",
+      "what_you_get": "Clear rules for sizing and classifying work items around a concrete management decision without losing unscheduled scope.",
+      "paired_scenario_id": "pops-1"
+    },
+    "OM.G03": {
+      "audience": "practitioner",
+      "human_rubric": "industry_guides",
+      "reading_minutes": 13,
+      "when_you_need_this": "Someone waves a Cumulative Flow Diagram, cycle-time scatter plot, or throughput chart in a meeting to blame a team or push a reorg.",
+      "what_you_get": "A visual diagnostic guide for separating real queue bottlenecks from reporting artifacts, ticket-splitting effects, and survivor bias.",
+      "paired_scenario_id": "dm-1"
+    },
+    "OM.G04": {
+      "audience": "agent_spec",
+      "human_rubric": "ai_agent_rules",
+      "reading_minutes": 44,
+      "when_you_need_this": "Used automatically by connected AI assistants to qualify operational symptoms and link one method's output to the next valid step.",
+      "what_you_get": "Internal diagnostic routing tree, disambiguation questions, and continuation conditions executed by the AI assistant.",
+      "paired_scenario_id": null
+    },
+    "OM.G05": {
+      "audience": "agent_spec",
+      "human_rubric": "ai_agent_rules",
+      "reading_minutes": 24,
+      "when_you_need_this": "Read automatically by connected AI assistants at session startup to follow dialogue rules, proportional gates, and source limits.",
+      "what_you_get": "Internal operating protocol governing how an MCP-connected AI assistant structures drafts, asks clarifying questions, and cites methods.",
+      "paired_scenario_id": null
+    },
+    "OM.G06": {
+      "audience": "practitioner",
+      "human_rubric": "industry_guides",
+      "reading_minutes": 10,
+      "when_you_need_this": "You want a 10-minute bird's-eye view of how operational flow, capacity, commitments, metrics, and improvement fit together as one system.",
+      "what_you_get": "A concise architectural map of the entire handbook showing when to use a pattern, a causal model, a trade-off, or a worked example.",
+      "paired_scenario_id": "diagnose-case"
+    },
+    "OM.G07": {
+      "audience": "practitioner",
+      "human_rubric": "industry_guides",
+      "reading_minutes": 22,
+      "when_you_need_this": "Meetings stall because colleagues use words like 'done,' 'capacity,' 'lead time,' 'SLA,' or 'target' to mean completely different things.",
+      "what_you_get": "A decision-focused glossary that unpacks overloaded operational terms and points directly to the chapter that resolves each ambiguity.",
+      "paired_scenario_id": "prep-meeting"
+    },
+    "OM.G08": {
+      "audience": "agent_spec",
+      "human_rubric": "ai_agent_rules",
+      "reading_minutes": 69,
+      "when_you_need_this": "Consulted by AI assistants and editors to resolve source identifiers into exact book editions, authors, and transfer boundaries.",
+      "what_you_get": "Complete bibliographic registry and attribution rules backing every pattern, model, and worked example in the handbook.",
+      "paired_scenario_id": null
+    },
+    "OM.G09": {
+      "audience": "practitioner",
+      "human_rubric": "industry_guides",
+      "reading_minutes": 49,
+      "when_you_need_this": "You lead software delivery, engineering, or product teams and need to untangle release risk, architecture cutovers, tech debt, or sprint commitments.",
+      "what_you_get": "A complete IT decision playbook covering scope commitments, version transitions, rollback authority, CI/review queues, and live service.",
+      "paired_scenario_id": "tl-1"
+    },
+    "OM.G10": {
+      "audience": "practitioner",
+      "human_rubric": "industry_guides",
+      "reading_minutes": 22,
+      "when_you_need_this": "You run a production floor or planning desk where shared machines, setups, batch sizes, kitting shortages, and rework threaten order dates.",
+      "what_you_get": "A shop-floor decision guide for order release, CONWIP caps, lot-pure kitting, scrap recovery, and realistic delivery promises.",
+      "paired_scenario_id": "diagnose-case"
+    },
+    "OM.G11": {
+      "audience": "practitioner",
+      "human_rubric": "industry_guides",
+      "reading_minutes": 34,
+      "when_you_need_this": "You operate warehouses, sortation hubs, couriers, or pickup points where cutoff misses, storage overflow, and returns break delivery promises.",
+      "what_you_get": "A logistics and fulfillment playbook connecting seller intake, wave cutoffs, parcel custody handoffs, pickup shelf limits, and reverse flow.",
+      "paired_scenario_id": "diagnose-case"
+    },
+    "OM.G12": {
+      "audience": "practitioner",
+      "human_rubric": "industry_guides",
+      "reading_minutes": 46,
+      "when_you_need_this": "Planned preventive maintenance and urgent breakdowns compete for the same field technicians, spare parts, site access windows, and test gear.",
+      "what_you_get": "A maintenance and field-service playbook linking failure evidence, spares readiness, outage windows, and verified return to service.",
+      "paired_scenario_id": "diagnose-case"
+    },
+    "OM.G13": {
+      "audience": "practitioner",
+      "human_rubric": "industry_guides",
+      "reading_minutes": 11,
+      "when_you_need_this": "You deliver fixed-date or client-contracted software projects where vague sign-off rules, late client inputs, and mid-sprint requests erode margins.",
+      "what_you_get": "A project-delivery guide for stress-testing SOW promises, protecting committed milestones, and framing clean Change Requests.",
+      "paired_scenario_id": "pm-1"
+    },
+    "OM.G14": {
+      "audience": "practitioner",
+      "human_rubric": "industry_guides",
+      "reading_minutes": 10,
+      "when_you_need_this": "Your product teams drown in urgent sales escalations, heavy process rituals, or launches that neglect existing customer cohorts and support load.",
+      "what_you_get": "A product-organization guide for triaging commercial requests, pruning reporting overhead, and verifying real post-launch adoption.",
+      "paired_scenario_id": "pops-2"
+    },
+    "OM.G15": {
+      "audience": "practitioner",
+      "human_rubric": "industry_guides",
+      "reading_minutes": 30,
+      "when_you_need_this": "You manage a clinic, service desk, or inspection center balancing booked appointments, urgent walk-ins, late arrivals, and no-shows.",
+      "what_you_get": "A service-scheduling guide separating booking slots from real staff capacity, urgent triage buffers, and multi-visit completion.",
+      "paired_scenario_id": "diagnose-case"
+    },
+    "OM.G16": {
+      "audience": "practitioner",
+      "human_rubric": "industry_guides",
+      "reading_minutes": 27,
+      "when_you_need_this": "Back-office claims, approvals, access tickets, or compliance cases bounce across desks, and 'ticket closed' does not mean the requester got a result.",
+      "what_you_get": "A case-operations guide tracking each dossier from intake and missing-document holds through authorized decision and verified account change.",
+      "paired_scenario_id": "diagnose-case"
+    },
+    "OM.G17": {
+      "audience": "agent_spec",
+      "human_rubric": "ai_agent_rules",
+      "reading_minutes": 20,
+      "when_you_need_this": "Read automatically by connected AI assistants when handling paginated lookups, zero-hit search recovery, or cross-server FPF Tools calls.",
+      "what_you_get": "Internal technical reference for MCP batch budgets, cursor continuations, search fallback mechanics, and FPF pattern bridges.",
+      "paired_scenario_id": null
+    },
+    "OM.G18": {
+      "audience": "practitioner",
+      "human_rubric": "industry_guides",
+      "reading_minutes": 17,
+      "when_you_need_this": "You are setting up or auditing DORA metrics, Git/CI dashboards, or flow telemetry in an engineering org using AI coding tools.",
+      "what_you_get": "A telemetry guide separating DevOps DORA from EU DORA compliance, exposing platform dashboard blind spots, and measuring minute-scale queues.",
+      "paired_scenario_id": "tl-3"
+    },
+    "OM.M01": {
+      "audience": "practitioner",
+      "human_rubric": "calculation_models",
+      "reading_minutes": 3,
+      "when_you_need_this": "Work keeps bouncing back from QA or review for rework, and someone proposes adding a heavy upfront approval gate before every task.",
+      "what_you_get": "A causal and capacity model comparing the cost of upfront preparation against downstream rework load on scarce review slots.",
+      "paired_scenario_id": "dm-3"
+    },
+    "OM.M02": {
+      "audience": "practitioner",
+      "human_rubric": "calculation_models",
+      "reading_minutes": 5,
+      "when_you_need_this": "Everyone on the team is 100% busy, yet tasks sit waiting for days and you need to know whether batch size, arrival spikes, or missing inputs cause it.",
+      "what_you_get": "A queueing model separating resource shortage, unready inputs, batching delay, and arrival variability so you pull the right lever.",
+      "paired_scenario_id": "diagnose-case"
+    },
+    "OM.M03": {
+      "audience": "practitioner",
+      "human_rubric": "calculation_models",
+      "reading_minutes": 10,
+      "when_you_need_this": "Several roadmaps treat architects, QA, DBA, or security reviewers as dedicated resources even though they share the exact same people.",
+      "what_you_get": "A shared-capacity accounting model separating active work, reserved on-call windows, calendar waiting, and upcoming support load.",
+      "paired_scenario_id": "pmo-2"
+    },
+    "OM.M04": {
+      "audience": "practitioner",
+      "human_rubric": "calculation_models",
+      "reading_minutes": 3,
+      "when_you_need_this": "A forecast looks confident based on tickets currently in the board, but omits migration, security sign-off, training, or client data setup.",
+      "what_you_get": "A scope-completeness check showing why forecasting only tracked tasks produces systematically false delivery confidence.",
+      "paired_scenario_id": "pm-1"
+    },
+    "OM.M05": {
+      "audience": "practitioner",
+      "human_rubric": "calculation_models",
+      "reading_minutes": 12,
+      "when_you_need_this": "Throughput jumped after splitting tickets, or average cycle time suddenly worsened right when the team finally cleared old stuck items.",
+      "what_you_get": "A measurement-distortion model explaining how ticket splitting, status rules, and backlog cleanups bend charts without changing real speed.",
+      "paired_scenario_id": "pm-2"
+    },
+    "OM.M06": {
+      "audience": "practitioner",
+      "human_rubric": "calculation_models",
+      "reading_minutes": 4,
+      "when_you_need_this": "Frequent 'urgent' executive drop-ins push planned work aside, causing cascading missed dates across commitments that nobody explicitly rescheduled.",
+      "what_you_get": "A displacement model tracing which committed slot an expedite consumed, whether buffer absorbed it, and whose deadline must now be renegotiated.",
+      "paired_scenario_id": "plan-sprint"
+    },
+    "OM.M07": {
+      "audience": "practitioner",
+      "human_rubric": "calculation_models",
+      "reading_minutes": 3,
+      "when_you_need_this": "Engineering shipped the code, yet the customer still cannot use the service because partner setup, billing, or manual fallback work is unfinished.",
+      "what_you_get": "An end-to-end service model tracing every external dependency, manual exception handler, and settlement step outside the deploy button.",
+      "paired_scenario_id": "pops-3"
+    },
+    "OM.M08": {
+      "audience": "practitioner",
+      "human_rubric": "calculation_models",
+      "reading_minutes": 3,
+      "when_you_need_this": "An AI coding assistant or local automation sped up one step, but code review queues, bug triage, and maintenance toil quietly grew downstream.",
+      "what_you_get": "A whole-pipeline net-savings calculation accounting for shifted review load, exception handling, and upkeep across all affected teams.",
+      "paired_scenario_id": "dm-1"
+    },
+    "OM.M09": {
+      "audience": "practitioner",
+      "human_rubric": "calculation_models",
+      "reading_minutes": 7,
+      "when_you_need_this": "Teams quietly bypass an internal template, platform tool, or SOP with local spreadsheets and workarounds instead of using it as designed.",
+      "what_you_get": "A diagnostic model separating healthy local adaptation from broken tool fit and hidden downstream repair work.",
+      "paired_scenario_id": "pops-1"
+    },
+    "OM.M10": {
+      "audience": "practitioner",
+      "human_rubric": "calculation_models",
+      "reading_minutes": 7,
+      "when_you_need_this": "Late commits, schema tweaks, or config changes force QA and release engineers to re-run test suites over and over before cutover.",
+      "what_you_get": "A revalidation model pinning each test pass to an exact build configuration so you know which checks remain valid and which must re-run.",
+      "paired_scenario_id": "tl-1"
+    },
+    "OM.M11": {
+      "audience": "practitioner",
+      "human_rubric": "calculation_models",
+      "reading_minutes": 12,
+      "when_you_need_this": "Only two senior engineers understand a legacy core module, and every quarter refactoring or mentoring is postponed so they can ship features.",
+      "what_you_get": "A scarce-expertise model comparing continued feature push, bounded pairing/documentation, and modular refactoring over one planning horizon.",
+      "paired_scenario_id": "tl-2"
+    },
+    "OM.M12": {
+      "audience": "practitioner",
+      "human_rubric": "calculation_models",
+      "reading_minutes": 10,
+      "when_you_need_this": "After every single incident or slow week, managers add new sign-offs, reprioritize queues, or tweak quotas—making delivery even more erratic.",
+      "what_you_get": "A process-stability model separating normal week-to-week noise from genuine regime shifts so postmortems stop amplifying chaos.",
+      "paired_scenario_id": "dm-2"
+    },
+    "OM.M13": {
+      "audience": "practitioner",
+      "human_rubric": "calculation_models",
+      "reading_minutes": 13,
+      "when_you_need_this": "As soon as leadership ties bonuses or headcount to a metric like velocity or SLA closure, the number turns green while customers complain more.",
+      "what_you_get": "An incentive-distortion model exposing cherry-picking, premature closure, and sandbagging before you lock in quarterly KPI targets.",
+      "paired_scenario_id": "pmo-1"
+    },
+    "OM.P01": {
+      "audience": "practitioner",
+      "human_rubric": "action_patterns",
+      "reading_minutes": 4,
+      "when_you_need_this": "You are about to sign off a SOW, spec, or sprint goal where 'done' could mean completely different things to the builder and the client.",
+      "what_you_get": "A crisp acceptance agreement naming the recipient, usable deliverable, verification check, required client inputs, and boundary of responsibility.",
+      "paired_scenario_id": "pm-1"
+    },
+    "OM.P02": {
+      "audience": "practitioner",
+      "human_rubric": "action_patterns",
+      "reading_minutes": 14,
+      "when_you_need_this": "Two dashboards disagree, a vendor claims '85% done,' or a flaky CI signal makes it unclear whether delivery actually improved or degraded.",
+      "what_you_get": "A reproducible evidence audit showing what the current records prove, what they hide, and the single sharpest check to close the gap.",
+      "paired_scenario_id": "pm-2"
+    },
+    "OM.P03": {
+      "audience": "practitioner",
+      "human_rubric": "action_patterns",
+      "reading_minutes": 13,
+      "when_you_need_this": "Delivery is slow and opinions split between hiring more people, fixing requirements, cutting WIP, or automating tests.",
+      "what_you_get": "A step-by-step constraint diagnosis that isolates the true limiting factor and picks the smallest test or action that moves end-to-end output.",
+      "paired_scenario_id": "dm-1"
+    },
+    "OM.P04": {
+      "audience": "practitioner",
+      "human_rubric": "action_patterns",
+      "reading_minutes": 13,
+      "when_you_need_this": "A request or release candidate is pushing to start today, even though key inputs, environment checks, or rollback authority are still missing.",
+      "what_you_get": "A proportionate start-or-hold decision checklist separating a safe preparatory slice from premature full admission into active work.",
+      "paired_scenario_id": "tl-1"
+    },
+    "OM.P05": {
+      "audience": "practitioner",
+      "human_rubric": "action_patterns",
+      "reading_minutes": 25,
+      "when_you_need_this": "Multiple projects, bug fixes, and reviews flood one shared team, creating thrashing, half-finished tickets, and missed sprint promises.",
+      "what_you_get": "A practical work-release rule and shared-capacity schedule that reserves space for returns and urgent support without starving commitments.",
+      "paired_scenario_id": "plan-sprint"
+    },
+    "OM.P06": {
+      "audience": "practitioner",
+      "human_rubric": "action_patterns",
+      "reading_minutes": 15,
+      "when_you_need_this": "A client or executive asks 'when will this be ready?' or adds mid-stream scope, and you refuse to invent a fake date from wishful averages.",
+      "what_you_get": "A defensible date range or scope trade-off backed by remaining work, real calendars, and explicit conditions ready to send to stakeholders.",
+      "paired_scenario_id": "answer-in-progress"
+    },
+    "OM.P07": {
+      "audience": "practitioner",
+      "human_rubric": "action_patterns",
+      "reading_minutes": 12,
+      "when_you_need_this": "An urgent escalation lands mid-week and demands immediate work from people already booked on committed customer deliverables.",
+      "what_you_get": "An expedite admission protocol that verifies urgency, names which promise slips, plans recovery, and notifies affected owners upfront.",
+      "paired_scenario_id": "plan-sprint"
+    },
+    "OM.P08": {
+      "audience": "practitioner",
+      "human_rubric": "action_patterns",
+      "reading_minutes": 5,
+      "when_you_need_this": "A feature was deployed or a milestone marked complete, and you need to verify whether contractual obligations and cohort migrations are truly closed.",
+      "what_you_get": "A closure verification checklist separating technical deployment from formal recipient acceptance and tracking any remaining open obligations.",
+      "paired_scenario_id": "pops-3"
+    },
+    "OM.P09": {
+      "audience": "practitioner",
+      "human_rubric": "action_patterns",
+      "reading_minutes": 13,
+      "when_you_need_this": "You must choose between custom engineering, a manual workaround, an external vendor, or deferring a request under tight cash and staff limits.",
+      "what_you_get": "An apples-to-apples option table comparing real cash impact, shared specialist load, transition effort, and fallback risk over one period.",
+      "paired_scenario_id": "pops-2"
+    },
+    "OM.P10": {
+      "audience": "practitioner",
+      "human_rubric": "action_patterns",
+      "reading_minutes": 12,
+      "when_you_need_this": "Someone wants to roll out a new process, AI tool, or retro action item company-wide based on enthusiasm or a tiny sheltered pilot.",
+      "what_you_get": "A bounded trial design with clear baseline comparisons, safety guardrails, and explicit stop/keep/revise rules before scaling.",
+      "paired_scenario_id": "dm-2"
+    },
+    "OM.P11": {
+      "audience": "practitioner",
+      "human_rubric": "action_patterns",
+      "reading_minutes": 12,
+      "when_you_need_this": "Engineers spend half their week on untracked environment fixes, ad-hoc Slack help, and glue work that never appears on the sprint board.",
+      "what_you_get": "An invisible-work audit that surfaces hidden enabling load without punishing helpful work or double-counting capacity.",
+      "paired_scenario_id": "pops-1"
+    },
+    "OM.P12": {
+      "audience": "practitioner",
+      "human_rubric": "action_patterns",
+      "reading_minutes": 14,
+      "when_you_need_this": "One team says 'we handed it over,' the next team has not actually accepted ownership, and critical work sits orphaned between silos.",
+      "what_you_get": "A 1-page cross-team handoff agreement separating 'sent,' 'received,' 'ownership accepted,' and 'final result signed off.'",
+      "paired_scenario_id": "dm-3"
+    },
+    "OM.P13": {
+      "audience": "practitioner",
+      "human_rubric": "action_patterns",
+      "reading_minutes": 14,
+      "when_you_need_this": "Stakeholders arrive demanding a pre-baked solution ('build feature X' or 'automate Y') without clear evidence of the underlying problem.",
+      "what_you_get": "A request-qualification brief separating observed facts, assumed causes, and requested solutions so you commit only to a justified next step.",
+      "paired_scenario_id": "pops-2"
+    },
+    "OM.P14": {
+      "audience": "practitioner",
+      "human_rubric": "action_patterns",
+      "reading_minutes": 20,
+      "when_you_need_this": "Your day or week is overloaded with competing asks and you need to pick the right approach and define one concrete next deliverable.",
+      "what_you_get": "A focused next-step plan naming the exact output, recipient, time window, required inputs, and what is explicitly deferred.",
+      "paired_scenario_id": "plan-day"
+    },
+    "OM.P15": {
+      "audience": "practitioner",
+      "human_rubric": "action_patterns",
+      "reading_minutes": 13,
+      "when_you_need_this": "Org charts and process wiki pages say one thing, while real tickets, shared specialists, and approvals follow a completely different path.",
+      "what_you_get": "A factual operating-flow map reconstructing real steps, handoffs, rework loops, and shared bottlenecks sufficient to make a decision.",
+      "paired_scenario_id": "diagnose-case"
+    },
+    "OM.P16": {
+      "audience": "practitioner",
+      "human_rubric": "action_patterns",
+      "reading_minutes": 10,
+      "when_you_need_this": "Your team produces reports, internal tools, or deliverables, and you suspect recipients either ignore them or spend hours reformatting them.",
+      "what_you_get": "A recipient-use audit revealing which artifacts drive real decisions, which require hidden rework, and which meetings or reports to cut.",
+      "paired_scenario_id": "pops-1"
+    },
+    "OM.P17": {
+      "audience": "practitioner",
+      "human_rubric": "action_patterns",
+      "reading_minutes": 14,
+      "when_you_need_this": "A training session ran or a new engineering standard was announced, and leadership assumes teams actually use it under deadline pressure.",
+      "what_you_get": "A practice-adoption check distinguishing 'rule announced' from 'used with coaching' and 'sustained independently in real work.'",
+      "paired_scenario_id": "pmo-3"
+    },
+    "OM.P18": {
+      "audience": "practitioner",
+      "human_rubric": "action_patterns",
+      "reading_minutes": 21,
+      "when_you_need_this": "An alert fired, an SLA missed, or metrics diverged in a weekly review, and you must decide whether to act immediately, investigate, or hold steady.",
+      "what_you_get": "A signal-response protocol separating immediate customer containment from root-cause checks and preventing knee-jerk process tampering.",
+      "paired_scenario_id": "dm-2"
+    },
+    "OM.P19": {
+      "audience": "practitioner",
+      "human_rubric": "action_patterns",
+      "reading_minutes": 16,
+      "when_you_need_this": "Five individually 'approved' quarterly initiatives collide on the same platform team, test environment, or operational support budget.",
+      "what_you_get": "A portfolio reconciliation table sequencing starts, protecting live service buffers, and surfacing explicit trade-offs for leadership.",
+      "paired_scenario_id": "pmo-2"
+    },
+    "OM.P20": {
+      "audience": "practitioner",
+      "human_rubric": "action_patterns",
+      "reading_minutes": 15,
+      "when_you_need_this": "You are designing or auditing KPIs, OKRs, or SLAs and want metrics that guide decisions instead of encouraging teams to game the numbers.",
+      "what_you_get": "A complete metric specification pairing each indicator with clear start/stop rules, allowed decision role, and an anti-gaming counter-metric.",
+      "paired_scenario_id": "pmo-1"
+    },
+    "OM.T01": {
+      "audience": "practitioner",
+      "human_rubric": "tradeoffs",
+      "reading_minutes": 9,
+      "when_you_need_this": "You have to justify technical debt work, tooling, or training to executives when the same engineers are needed for this quarter's roadmap.",
+      "what_you_get": "A structured business-case comparison weighing immediate delivery delay against compounding incident load, maintenance drag, and risk.",
+      "paired_scenario_id": "tl-2"
+    },
+    "OM.T02": {
+      "audience": "practitioner",
+      "human_rubric": "tradeoffs",
+      "reading_minutes": 5,
+      "when_you_need_this": "Teams complain that central architecture, security, or QA review boards slow them down, while central leads fear uncoordinated changes breaking prod.",
+      "what_you_get": "A governance trade-off framework defining where teams act autonomously under clear guardrails and where shared specialist review pays off.",
+      "paired_scenario_id": "tl-3"
+    }
+  }
+}

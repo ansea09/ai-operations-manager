@@ -25,7 +25,7 @@ from aom.build import build
 from aom.hosting import PublicHosting, STATIC_ASSET_PATHS
 from aom.library import Library
 from aom.release import pack_release, restore_release, verify_release
-from aom.scenarios import load_scenarios
+from aom.scenarios import available_scenarios, load_scenarios, toc_scenario_entries
 from aom.server import create_app
 from aom.store import activate
 
@@ -33,6 +33,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SPEC_PKG = importlib.util.spec_from_file_location('public_package_check', ROOT / 'scripts/check_public_package.py')
 PKG_CHECK = importlib.util.module_from_spec(SPEC_PKG)
 SPEC_PKG.loader.exec_module(PKG_CHECK)
+
+SPEC_CONTRACTS = importlib.util.spec_from_file_location('engineering_contracts_check', ROOT / 'scripts/check_engineering_contracts.py')
+CONTRACTS_CHECK = importlib.util.module_from_spec(SPEC_CONTRACTS)
+SPEC_CONTRACTS.loader.exec_module(CONTRACTS_CHECK)
 
 SPEC_PROBE = importlib.util.spec_from_file_location('probe_rollout_mod', ROOT / 'scripts/probe_rollout.py')
 PROBE = importlib.util.module_from_spec(SPEC_PROBE)
@@ -102,9 +106,19 @@ class ScenariosAndMCPPromptsTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual('mode', p.arguments[0].name)
                 self.assertFalse(p.arguments[0].required)
 
+            self.assertEqual('aom-onboarding-scenarios-v2', self.contract['format_version'])
             for item in self.contract['scenarios']:
                 sid = item['id']
                 pname = 'aom-' + sid
+                self.assertIn('human_face', item)
+                self.assertIn('agent_face', item)
+                self.assertEqual(item['human_face']['title'], item['title'])
+                self.assertEqual(item['human_face']['summary'], item['summary'])
+                self.assertEqual(item['human_face']['action_label'], item['action_label'])
+                self.assertEqual(item['agent_face']['my_case_template'], item['my_case_template'])
+                self.assertEqual(item['agent_face']['demo_prompt'], item['demo_prompt'])
+                self.assertIn('Use the Applied Operations Management Handbook (AOM).', item['my_case_template'])
+                self.assertIn('Use the Applied Operations Management Handbook (AOM).', item['demo_prompt'])
                 res_default = await session.get_prompt(pname, None)
                 res_my_case = await session.get_prompt(pname, {'mode': 'my_case'})
                 res_demo = await session.get_prompt(pname, {'mode': 'demo'})
@@ -351,6 +365,7 @@ class ReleaseEnvelopeV1Tests(unittest.TestCase):
             record = pack_release(store, snap, bundle, ROOT)
             self.assertIn('app/aom/scenarios.py', record['identity']['files'])
             self.assertIn('app/corpus/en/contracts/onboarding-scenarios.json', record['identity']['files'])
+            self.assertIn('app/corpus/en/contracts/unit-human-faces.json', record['identity']['files'])
             self.assertIn('app/aom/assets/handbook-mcp-dark.webp', record['identity']['files'])
             verify_release(bundle)
 
@@ -358,6 +373,72 @@ class ReleaseEnvelopeV1Tests(unittest.TestCase):
             restored = restore_release(bundle, restored_dir, store)
             self.assertEqual('restored', restored['status'])
             self.assertEqual(snap, restored['active_snapshot'])
+
+
+class ScenariosV2AndHumanFacesGateTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.store = Path(cls.tmp.name) / 'store'
+        built = build(ROOT, Path('selections/public.json'), cls.store)
+        cls.snapshot = built['snapshot']
+        activate(cls.store, cls.snapshot, None)
+        cls.library = Library(cls.store)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_toc_scenario_entries_and_available_scenarios_preserve_v2_and_flat_fields(self):
+        snapshot, handle = self.library._admitted_handle(require_discover=True)
+        catalog = available_scenarios(handle.units, handle.lookup.addresses, snapshot)
+        self.assertEqual('aom-onboarding-scenarios-v2', catalog['format_version'])
+        self.assertEqual(20, len(catalog['scenarios']))
+
+        toc_entries = toc_scenario_entries(handle.units, handle.lookup.addresses, snapshot)
+        self.assertEqual(20, len(toc_entries))
+        self.assertEqual(
+            [s['id'] for s in catalog['scenarios']],
+            [e['id'] for e in toc_entries],
+        )
+        expected_keys = {
+            'id', 'prompt_name', 'kind', 'group', 'title', 'summary',
+            'entry_section', 'recommended_units', 'recommended_max_bytes',
+            'first_turn_mode', 'entry_request', 'bundle_request',
+        }
+        for entry in toc_entries:
+            self.assertEqual(expected_keys, set(entry))
+            self.assertEqual('read_section', entry['entry_request']['tool'])
+            self.assertEqual(snapshot, entry['entry_request']['arguments']['expected_snapshot'])
+            self.assertEqual(entry['entry_section'], entry['entry_request']['arguments']['section'])
+            self.assertEqual('read_materials', entry['bundle_request']['tool'])
+            self.assertEqual(snapshot, entry['bundle_request']['arguments']['expected_snapshot'])
+            self.assertEqual(entry['recommended_units'], entry['bundle_request']['arguments']['units'])
+            self.assertEqual(entry['recommended_max_bytes'], entry['bundle_request']['arguments']['max_bytes'])
+
+    def test_g02_and_g04_gates_pass_and_reject_banlist_leaks(self):
+        scenario_errors, scenario_count = CONTRACTS_CHECK.check_onboarding_scenarios(ROOT)
+        self.assertEqual([], scenario_errors)
+        self.assertEqual(20, scenario_count)
+
+        face_errors, face_count = CONTRACTS_CHECK.check_unit_human_faces(ROOT)
+        self.assertEqual([], face_errors)
+        self.assertEqual(57, face_count)
+
+        # G-05: aom/scenarios.py must never reference unit-human-faces.json
+        scenarios_src = (ROOT / 'aom/scenarios.py').read_text(encoding='utf-8')
+        self.assertNotIn('unit-human-faces.json', scenarios_src)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_root = Path(tmp)
+            shutil.copytree(ROOT / 'corpus/en/contracts', fake_root / 'corpus/en/contracts')
+            shutil.copytree(ROOT / 'selections', fake_root / 'selections')
+            faces_path = fake_root / 'corpus/en/contracts/unit-human-faces.json'
+            faces = json.loads(faces_path.read_text(encoding='utf-8'))
+            faces['units']['OM.P01']['what_you_get'] += ' Uses read_materials and detail_level.'
+            faces_path.write_text(json.dumps(faces), encoding='utf-8')
+            leaked_errors, _ = CONTRACTS_CHECK.check_unit_human_faces(fake_root)
+            self.assertTrue(any('banlist' in err for err in leaked_errors), leaked_errors)
 
 
 class RolloutProbePromptsUnitTests(unittest.IsolatedAsyncioTestCase):

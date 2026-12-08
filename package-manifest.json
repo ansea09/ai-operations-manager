@@ -154,14 +154,14 @@
     },
     {
       "path": "aom/assets/handbook-mcp-dark.webp",
-      "sha256": "a6753b6604e5074f7256da5f4d64c2d64c38cc915b8b614f70dd9fa67803caf1",
-      "bytes": 21362,
+      "sha256": "bbbea83e105e80c2b582be721366885b9f6c49c643ebc64b49febec6f2707aaa",
+      "bytes": 50700,
       "license": "MIT"
     },
     {
       "path": "aom/assets/handbook-mcp-light.webp",
-      "sha256": "6462a01dcef86105d3c6406d2d259e37fdd0dbbee16031c175ae0e455b1362ba",
-      "bytes": 20970,
+      "sha256": "f5eb34a578f081daf488233cda9c1da213c25159acd41d803194189653119923",
+      "bytes": 43710,
       "license": "MIT"
     },
     {
@@ -291,10 +291,10 @@
       "sha256": "97c92afc9c27d8a8ecfa16f7a08ccfa454efef122279f53d2e8fc741ce520f16"
     },
     {
-      "bytes": 26940,
+      "bytes": 27009,
       "license": "MIT",
       "path": "aom/release.py",
-      "sha256": "2c9d4b041640bc74de9fbd92428a543f5ea05835c762aa51e8135f2cf4a35bdc"
+      "sha256": "25683051e469bebdd23814db90d0e2cd33dc208f59045307857afecd67c7fbbd"
     },
     {
       "bytes": 14092,
@@ -304,8 +304,8 @@
     },
     {
       "path": "aom/scenarios.py",
-      "sha256": "fe0bb7a09ab2bf5e91a0b5674948d6d39ec5e52be20570dc2e90eec53afa45c9",
-      "bytes": 7699,
+      "sha256": "3236fce7a8ee8335f74cec5c8c92ce242e40ff46a72b2cd23bb16a62a7f1ad7a",
+      "bytes": 11790,
       "license": "MIT"
     },
     {
@@ -424,8 +424,8 @@
     },
     {
       "path": "corpus/en/contracts/onboarding-scenarios.json",
-      "sha256": "0c26d23a382808df2206aaf47d852f0c4e1605642c53c34cbaa5b19a562f337e",
-      "bytes": 48369,
+      "sha256": "72a31dda621bb182ea934230215da17495c570159f7bb623acaf7ed9b9be5cf6",
+      "bytes": 51167,
       "license": "MIT"
     },
     {
@@ -439,6 +439,12 @@
       "license": "MIT",
       "path": "corpus/en/contracts/search-entry-terms.json",
       "sha256": "58468d01ed940dee0811234bdcea034159e01f31f030525e2bfeca0ffdb0e5d4"
+    },
+    {
+      "bytes": 28292,
+      "license": "MIT",
+      "path": "corpus/en/contracts/unit-human-faces.json",
+      "sha256": "acb57adb0cdd2a402db0a7cf73451731d28c9f7afa16d2a78c94c1834b74abee"
     },
     {
       "path": "corpus/en/models/OM.M01-incomplete-preparation-and-rework-load.md",
@@ -963,10 +969,10 @@
       "license": "MIT"
     },
     {
-      "bytes": 30562,
+      "bytes": 35706,
       "license": "MIT",
       "path": "scripts/check_engineering_contracts.py",
-      "sha256": "1efe0f617e7cd8620104cddb4d7aa96e1468b8b45195952ebd2231b18b8a7302"
+      "sha256": "b4567d5c7afb851663efe59689260abe470a0c851e935c9f676ab812c6f61c06"
     },
     {
       "bytes": 14417,
@@ -1077,10 +1083,10 @@
       "sha256": "7b9eebd3b32801102cebb8f5ca2590ab9d4ef177c2a31229af45d325941ea32e"
     },
     {
-      "bytes": 19199,
+      "bytes": 19285,
       "license": "MIT",
       "path": "tests/test_architecture_release.py",
-      "sha256": "3cea48065d6cdc9bcc0a25dc5c4620577a6d30a00c8bb14ce73f36895ef5db4e"
+      "sha256": "affe080e55c2d21177864deb80277767930544f70c8ee3dfba14c35c039b7a87"
     },
     {
       "bytes": 21881,
@@ -1270,8 +1276,8 @@
     },
     {
       "path": "tests/test_scenarios_mcp.py",
-      "sha256": "d88663b5f6b66c7f81849b3ccc3d4b7d378f1b4e04aba7c72271dea6ab16a2f8",
-      "bytes": 21125,
+      "sha256": "0a86ac7af27a8876281f459b640f7efcf9cb0042e79b095418685f5bdef9a256",
+      "bytes": 25912,
       "license": "MIT"
     },
     {
@@ -1329,5 +1335,5 @@
       "sha256": "ce2a80c26fec2ec15d626668d6c5a8d92bdef3271c17c9751292f42eacdebac0"
     }
   ],
-  "content_id": "72784c9980155a90d7de7ebf045f8c5f4d61cb889b843ed0c4fd007bacb00c38"
+  "content_id": "94a7b5e5c1a21519bd741bbd5e6d35fcbf158bf7b3dba184c94cbf6f6d580209"
 }
