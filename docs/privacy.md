@@ -42,7 +42,7 @@
     </tr>
     <tr>
       <th scope="row">4. Your AI Client &amp; LLM Provider</th>
-      <td>Your local chat, case details, attachments, and pasted templates inside Claude, ChatGPT, Cursor, Codex, or another MCP client.</td>
+      <td>Your local chat, case details, attachments, and pasted templates inside Claude, ChatGPT, Antigravity, Cursor, Gemini CLI, Codex, DeepSeek, or another MCP client.</td>
       <td>Stays inside your chosen AI client and LLM provider under your own account settings and provider privacy policy; never sent to AOM unless you type it into a tool query.</td>
     </tr>
   </tbody>

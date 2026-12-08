@@ -1,24 +1,30 @@
-# AI Operations Manager
+# Applied Operations Management Handbook (AOM)
 
-**Server 0.30.0 · Library edition 0.30.0.** An open, read-only library of operations management methods, with an English corpus, a small HTML reader and Model Context Protocol (MCP) access. It helps a person or an MCP client inspect explanations, assumptions, examples and source references. Normal library operations use no LLM, model API key or enterprise connector.
+**Server 0.33.0 · Library edition 0.33.0.** An open, zero-data handbook of 57 operational methods and calculation models (`53` practitioner methods and `4` AI routing specifications), with an English corpus, a small HTML reader, and Model Context Protocol (MCP) access. Connect it to Claude, ChatGPT, Antigravity, Cursor, Gemini CLI, Codex CLI, or DeepSeek in 60 seconds so your AI catches unaccepted handoffs, gamed KPIs, and scope traps—or read directly in your browser. Normal library operations use no LLM, model API key, or enterprise connector.
 
 Have a question about a decision or how to apply a method? [Ask the author](https://operationsmanagement.tools/feedback) for a free reply by email within 14 calendar days of receipt. You can ask your AI assistant to help write the question in your language, edit it and send it yourself. Use the [GitHub issue chooser](https://github.com/ansea09/ai-operations-manager/issues/new/choose) if you want a public discussion.
 
-All **57 materials** in this edition are available in full. From an observation you can open three working questions about late orders despite busy teams, urgent work displacing promised jobs, and repeat contact after closure. Each connects possible causes to evidence and a next decision. The authored methods explain how to investigate operating situations, assess evidence and prepare the next useful result. Constructed examples illustrate their application. Read it at [the public library](https://operationsmanagement.tools/) or use [the MCP connection instructions](https://operationsmanagement.tools/connect). The source and deployment configurations are available in [the public repository](https://github.com/ansea09/ai-operations-manager).
+All **57 materials** in this edition are available in full. From an observation you can open working questions about late orders despite busy teams, urgent work displacing promised jobs, repeat contact after closure, persistent backlogs, AI local speedups that do not shorten lead time, and borrowed metric gains. Each connects possible causes to evidence and a next decision. The authored methods explain how to investigate operating situations, assess evidence and prepare the next useful result. Constructed examples illustrate their application. Read it at [the public library](https://operationsmanagement.tools/) or use [the MCP connection instructions](https://operationsmanagement.tools/connect). The source and deployment configurations are available in [the public repository](https://github.com/ansea09/ai-operations-manager).
 
 When an operating question needs a work product, the server guide asks the assistant to return a first version with the available case facts, what remains open and how to find out. See [Return the receiving result](corpus/en/overview/using-ai-operations-manager.md#OM.G05:return-the-receiving-result).
 
 ## Find the contribution your work needs
 
-An assistant connected to AOM can offer three starting points from its [usage guide](corpus/en/overview/using-ai-operations-manager.md#OM.G05:choose-a-scenario):
+The handbook offers **35 ready-to-use scenarios** across three contours—published identically on the website, in MCP `prompts/list`, and in the catalogue (`data.scenarios`):
+
+- **5 Core Tasks (`core`):** general entry points for planning work (`plan-work`), answering about work in progress (`answer-in-progress`), preparing a case review (`prepare-case-review`), diagnosing a recurring operating problem (`diagnose-case`), and checking a proposed change (`check-change`).
+- **15 Software & IT Role scenarios (`role`):** 5 IT roles (3 scenarios each), also focused on `/software-operations` alongside [OM.G09](corpus/en/overview/software-operations.md), [OM.G13](corpus/en/overview/software-project-organizations.md), and [OM.G14](corpus/en/overview/software-product-organizations.md).
+- **15 Non-IT Industry scenarios (`industry`):** 5 operational domains (3 scenarios each) covering Manufacturing ([OM.G10](corpus/en/overview/manufacturing-operations.md), `/aom-mfg-1..3`), Marketplace Fulfillment & Pickup ([OM.G11](corpus/en/overview/marketplace-fulfillment.md), `/aom-ful-1..3`), Maintenance & Field Service ([OM.G12](corpus/en/overview/maintenance-field-service-operations.md), `/aom-mro-1..3`), Scheduled & Walk-in Service ([OM.G15](corpus/en/overview/scheduled-walk-in-service-operations.md), `/aom-svc-1..3`), and Case & Transaction Operations ([OM.G16](corpus/en/overview/case-transaction-operations.md), `/aom-adm-1..3`).
+
+An assistant connected to AOM can also start directly from its [usage guide](corpus/en/overview/using-ai-operations-manager.md#OM.G05:choose-a-scenario):
 
 1. [Plan your own or your team’s work](corpus/en/overview/using-ai-operations-manager.md#OM.G05:plan-work). Plan a personal day or week, or a team week, two-week period or sprint. Calendars and task trackers can supply context through the assistant. A list or export also works.
 2. [Answer someone about work in progress](corpus/en/overview/using-ai-operations-manager.md#OM.G05:answer-in-progress). Prepare a message the recipient can use now and identify the evidence needed for a more precise answer.
 3. [Prepare a case review with colleagues or a client](corpus/en/overview/using-ai-operations-manager.md#OM.G05:prepare-case-review). Bring the decision, competing accounts and the evidence that could settle the next step.
 
-On the website, open a task from `/introduction`. Its action and the **Connect MCP** link both open the connection page at the prompt for that task. If your assistant is already connected, choose **Copy prompt**, paste it into the chat and add your details there. Otherwise, use **Copy address** to connect first. The server address ends in `/mcp` for all three tasks. Opening `/connect` directly offers the tasks available in the current edition, with planning first.
+On the website, open a scenario from `/` or `/introduction` (or IT role scenarios from `/software-operations`). Its action and the **Connect MCP** link open `/connect` at the prompt for that scenario. If your assistant is already connected, choose **Copy prompt**, paste it into the chat and add your details there. Otherwise, use the client tab on `/connect` to connect first. The server address ends in `/mcp` for all 35 scenarios.
 
-The task link carries only a public name, such as `/connect?scenario=plan-work#first-question`. Copying a prompt does not send it to an assistant. The prompt asks the assistant to keep case details out of public library calls. Check what your client shares before giving it sensitive information.
+The task link carries only a public scenario slug, such as `/connect?scenario=plan-work#first-question`. Copying a prompt does not send it to an assistant. Every prompt asks the assistant to keep case details out of public library calls (`prompts/get` accepts only the closed `mode = "my_case" | "demo"` selector). Check what your client shares before giving it sensitive information.
 
 **Unsure where to start?** Choose [Describe what is happening](corpus/en/overview/compose-patterns-through-receiving-results.md#OM.G04:start-observation) and describe one episode in your own words. What changed for the people involved? If it happens again, what could follow? A connected assistant can help you reframe the problem, estimate how much improvement is possible and suggest a next step. If someone has already requested a tool, report or procedure, use [Check a proposed change](corpus/en/overview/compose-patterns-through-receiving-results.md#OM.G04:start-proposed-change).
 
@@ -105,9 +111,24 @@ Configure the same command and arguments in your client with the package root as
 
 ## Connect and use the server
 
-Open `https://operationsmanagement.tools/` to read the library, or give the same address to a Streamable HTTP MCP client. Choose **No sign-in** if the client asks. An agent starting from the homepage can follow the `ai-catalog` link to the Server Card and use the URL in `remotes`. A client that sends MCP requests directly to the site address can connect there as well. For first use, call `get_corpus_status` with `include_guide: true` to obtain status and a bounded reading of [Using AI Operations Manager (OM.G05)](corpus/en/overview/using-ai-operations-manager.md).
+Open `https://operationsmanagement.tools/` to read the library, or connect a remote HTTP MCP client to `https://operationsmanagement.tools/mcp`. Choose **No sign-in** if the client asks (no account, API key, or local npm bridge is required). Use the server key `"operations-management"` in configuration files. An agent starting from the homepage can follow the `ai-catalog` link to the Server Card and use the URL in `remotes`. For first use, call `get_corpus_status` with `include_guide: true` to obtain status and a bounded reading of [Using AI Operations Manager (OM.G05)](corpus/en/overview/using-ai-operations-manager.md).
 
 The service is also available at its [Render MCP address](https://ai-operations-manager-e6nn.onrender.com/mcp). Both public addresses serve the same library.
+
+### Supported AI clients (`10` ready setups on `/connect`)
+
+| Client | Native remote HTTP setup (`No sign-in`, server key `operations-management`) |
+| --- | --- |
+| **claude.ai** | Open `Plugins -> Add -> Add custom connector`, name it `Applied Operations Management Handbook`, paste `https://operationsmanagement.tools/mcp`, choose `No sign-in`, and select `Add`. |
+| **Claude Desktop** | Open `Settings -> Connectors -> Add custom connector`, paste `https://operationsmanagement.tools/mcp`, choose `No sign-in`, and select `Add`. |
+| **ChatGPT** | Enable Developer Mode in `Settings -> Apps & Connectors`, add a new MCP server with no authentication, and paste `https://operationsmanagement.tools/mcp`. |
+| **Antigravity** | Add `{"mcpServers": {"operations-management": {"url": "https://operationsmanagement.tools/mcp"}}}` to `~/.gemini/config/mcp_config.json` (then check **MCP Servers** in Antigravity). |
+| **Cursor** | Add `{"mcpServers": {"operations-management": {"url": "https://operationsmanagement.tools/mcp"}}}` to `.cursor/mcp.json`. |
+| **Gemini CLI** | Run `gemini mcp add --transport http operations-management https://operationsmanagement.tools/mcp` (or set `"httpUrl"` in `~/.gemini/settings.json`). |
+| **Claude Code CLI** | Run `claude mcp add --transport http operations-management https://operationsmanagement.tools/mcp`. |
+| **Codex CLI** | Run `codex mcp add operations-management --url https://operationsmanagement.tools/mcp`. |
+| **DeepSeek Harness** | Add the `@deepseek-ai/dsh-mcp-client` plugin block to `cordis.yml` or `cordis.patch.yml` with `serverName: operations-management`, `transport: streamable-http`, and `url: https://operationsmanagement.tools/mcp` (no auth headers needed). |
+| **DeepSeek** | Use DeepSeek via DeepSeek Harness, any MCP desktop/IDE client configured with your DeepSeek API key and the remote connection URL `https://operationsmanagement.tools/mcp`, or paste a scenario prompt directly into `chat.deepseek.com`. |
 
 The startup guide in `data.startup` uses the same top-level `snapshot` as status. Inspect its item status and follow any exact `next_request` until all guide portions have been assembled and read. The combined application JSON is bounded to 32,768 bytes. A missing guide does not make status fail; report the startup item error. For a software delivery or IT operations decision, open the known section directly, or follow the software profile’s `overview` request for `OM.G09:software-subprofiles`. Its `data.decision_entries` provide the same questions and expected results as the website’s `/software-operations` page. Follow the relevant pinned request, recover context that could change the answer and read any method you apply in full. Startup does not load G09 or the whole library automatically. For a general operating question, follow G05 to the relevant methods.
 
@@ -131,7 +152,7 @@ For intermittent network failures, see [MCP client resilience](docs/client-resil
 
 ## Prepare an internet service
 
-Follow the [deployment guide](docs/deployment.md) for the selected managed Render service; a Linux VPS is documented as a portability fallback. Both use one English library: a website for people, `/connect` for connection information, `/mcp` for Streamable HTTP clients, `/status` for the source edition and `/healthz` for readiness. This arrangement takes the public reading model of [fpf.tools](https://fpf.tools/connect) as a reference; AI Operations Manager is an independent project.
+Follow the [deployment guide](docs/deployment.md) for the selected managed Render service; a Linux VPS is documented as a portability fallback. Both use one English library: a website for people, `/connect` for connection information, `/mcp` for remote HTTP MCP clients, `/status` for the source edition and `/healthz` for readiness. This arrangement takes the public reading model of [fpf.tools](https://fpf.tools/connect) as a reference; AI Operations Manager is an independent project.
 
 The explicit public profile admits only licensed public-library snapshots on every reading request. It checks the configured HTTPS authority and browser Origin, limits request size, slow body receipt, concurrent work and aggregate request rate, and exposes no administrative HTTP commands. It does not require OAuth or an API key because all served material is public. Infrastructure administration still requires the operator's normal credentials.
 
