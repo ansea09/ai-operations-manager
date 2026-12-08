@@ -21,7 +21,9 @@ ASSETS = Path(__file__).with_name('assets')
 UNIT_HUMAN_FACES_PATH = Path(__file__).resolve().parents[1] / 'corpus/en/contracts/unit-human-faces.json'
 MARK = '/assets/mark.svg'
 CATALOG = '/.well-known/ai-catalog.json'
+PUBLIC_ORIGIN = 'https://operationsmanagement.tools'
 PUBLIC_MCP_URL = 'https://operationsmanagement.tools/mcp'
+OG_CARD_PATH = '/assets/og-card.png'
 SOURCE_REPO = 'https://github.com/ansea09/ai-operations-manager'
 LICENSING = SOURCE_REPO + '/blob/main/LICENSING.md'
 BRAND_NAME = 'Applied Operations Management Handbook'
@@ -278,9 +280,9 @@ def client_guides(mcp_url=PUBLIC_MCP_URL):
         (
             'deepseek',
             'DeepSeek',
-            'Use DeepSeek with the handbook via DeepSeek Harness (see tab), any MCP desktop/IDE client configured '
-            'with your DeepSeek API key and the remote connection URL below, or paste the Step 2 prompt directly '
-            'into chat.deepseek.com:',
+            'Use DeepSeek with the handbook via DeepSeek Harness (see tab) or any MCP desktop/IDE client '
+            'configured with your DeepSeek API key and the remote server URL below (in web chat without MCP, '
+            'also paste the method’s canonical Markdown from its reading page):',
             mcp_url,
             'Copy URL',
             'DeepSeek server URL',
@@ -397,7 +399,8 @@ def client_setup_tabs(mcp_url=PUBLIC_MCP_URL, *, show_copy=True):
             f'data-copy-status="{status_id}" data-copy-label="{escape(copy_label, quote=True)}" hidden>'
             f'{escape(button_text)}</button>'
             f'<span id="{status_id}" class="copy-status" role="status"></span></div>'
-        ) if show_copy else ''
+            '<noscript><p class="hint">Select the configuration above and copy it.</p></noscript>'
+        ) if show_copy else '<p class="hint"><a href="/connect">Open interactive setup &amp; one-click copy →</a></p>'
         panels.append(
             f'<div class="tab-panel" data-client-panel="{slug}">'
             f'<p>{escape(instructions)}</p>'
@@ -408,7 +411,7 @@ def client_setup_tabs(mcp_url=PUBLIC_MCP_URL, *, show_copy=True):
         '<section class="client-setup" aria-labelledby="client-setup-heading">'
         '<h2 id="client-setup-heading">Quick setup by MCP client</h2>'
         '<p>Pick your client to view its 30-second setup. No account or API key is required.</p>'
-        '<div class="client-tabs">' + ''.join(inputs) +
+        '<div class="client-tabs" role="radiogroup" aria-label="Choose MCP client">' + ''.join(inputs) +
         '<fieldset class="tab-group"><legend>Choose MCP client</legend>'
         '<div class="tab-strip">' + ''.join(labels) + '</div></fieldset>' +
         ''.join(panels) + '</div></section>'
@@ -479,7 +482,7 @@ def scenario_showcase(scenarios_catalog, *, include_core=True, include_roles=Tru
         f'<section class="home-section scenario-showcase" aria-labelledby="{safe_heading_id}">'
         f'<h2 id="{safe_heading_id}">{escape(heading)}</h2>'
         f'<p>{escape(intro)}</p>'
-        '<div class="role-tabs">' + ''.join(inputs) +
+        '<div class="role-tabs" role="radiogroup" aria-label="Choose scenario group">' + ''.join(inputs) +
         '<fieldset class="tab-group"><legend>Choose scenario group</legend>'
         '<div class="tab-strip">' + ''.join(labels) + '</div></fieldset>' +
         ''.join(panels) + '</div></section>'
@@ -500,7 +503,10 @@ def first_question(key, choices, example_link, *, mcp_url=PUBLIC_MCP_URL, offici
     if resolved_key and resolved_key in by_id:
         item = by_id[resolved_key]
         title = item['title']
-        route_units = ', '.join(item.get('recommended_units', ()))
+        rec_units = list(item.get('recommended_units', ()))
+        entry_sec = item.get('entry_section', '')
+        ordered_refs = ([entry_sec] if entry_sec and entry_sec not in rec_units else []) + rec_units
+        route_units = ', '.join(ordered_refs)
         route_anchor = (
             f"\n\nAOM method route: scenario={item['id']} ({route_units})"
             if route_units else f"\n\nAOM method route: scenario={item['id']}"
@@ -541,7 +547,7 @@ def first_question(key, choices, example_link, *, mcp_url=PUBLIC_MCP_URL, offici
     elif not key:
         example = example_link
     prompt_tabs = (
-        '<div class="prompt-tabs">'
+        '<div class="prompt-tabs" role="radiogroup" aria-label="Choose prompt mode">'
         '<input class="tab-input" type="radio" name="prompt-mode" id="prompt-mode-my-case" checked>'
         '<input class="tab-input" type="radio" name="prompt-mode" id="prompt-mode-demo">'
         '<fieldset class="tab-group"><legend>Choose prompt mode</legend>'
@@ -641,18 +647,22 @@ def home_introduction(catalogue_url, reading_urls, *, show_book, mcp_url=PUBLIC_
         + '</section>'
     )
     contrast = ai_contrast_block(reading_urls, include_demo_cta=bool(reading_urls))
-    starts = (
-        ('OM.G04:start-observation', 'Unsure where to start? Describe one problem in your own words. '
-         'What happened, and what changed for the person involved?', 'Investigate an observed problem'),
-        ('OM.G04:start-proposed-change', 'If someone has already suggested a change, start with the proposal '
-         'and the result they expect it to produce.', 'Assess a proposed change'),
-        ('OM.C02', 'If you would like to see a method in use first, follow a worked example. A service owner '
-         'has an average completion time for past requests. What can they tell someone whose request is still open?',
-         'Read the worked example'),
-    )
+    obs_url = reading_urls.get('OM.P15')
+    chg_url = reading_urls.get('OM.P13') or reading_urls.get('OM.P10')
+    starts = [
+        (obs_url, 'Unsure where to start? Reconstruct what actually moves through the operation, '
+         'where work waits, and what changed for the recipient.', 'Investigate an observed problem'),
+        (chg_url, 'If someone has already suggested a new rule, tool, or batch policy, test which problem '
+         'the proposal solves before committing capacity.', 'Assess a proposed change'),
+    ]
+    if 'OM.C02' in reading_urls:
+        starts.append((reading_urls['OM.C02'],
+                       'If you would like to see a method in use first, follow a worked example. A service owner '
+                       'has an average completion time for past requests. What can they tell someone whose request is still open?',
+                       'Read the worked example'))
     choices = ''.join(
-        f'<p>{description} <a href="{escape(reading_urls[uid], quote=True)}">{label}</a></p>'
-        for uid, description, label in starts if uid in reading_urls
+        f'<p>{description} <a href="{escape(target_url, quote=True)}">{label}</a></p>'
+        for target_url, description, label in starts if target_url
     )
     situation = ('<section class="home-section home-situation"><h2>Start with your situation</h2>' +
                  choices + '</section>') if choices else ''
@@ -660,66 +670,55 @@ def home_introduction(catalogue_url, reading_urls, *, show_book, mcp_url=PUBLIC_
 
 
 ICON_64_PNG_B64 = (
-    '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'
+    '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'
 )
 ICON_64_PNG_BYTES = b64decode(ICON_64_PNG_B64)
 
@@ -771,7 +770,7 @@ def search_box(query='', *, fields='', hidden='', placeholder='Situation, words,
 
 def header_search(unit_count=None):
     resolved = unit_count if unit_count is not None else len(load_unit_human_faces())
-    placeholder = f'Search {resolved} methods (EN / RU)…' if resolved else 'Search methods (EN / RU)…'
+    placeholder = f'Search {resolved} materials…' if resolved else 'Search materials…'
     form = (
         '<form class="header-search-form" action="/search" method="get" role="search" aria-label="Search handbook">'
         '<label class="header-search-field"><span class="visually-hidden">Search methods</span>'
@@ -839,8 +838,12 @@ def about_library(contact_label='', *, official=True):
 
 def edition_page(status):
     data = status['data']
+    def _freshness_text(value):
+        if value == 'unknown':
+            return 'Bundled directly in this release snapshot.'
+        return 'Upstream freshness is ' + escape(value) + '.'
     revisions = ''.join('<li>' + escape(row['source']) + ' · <code>' + escape(row['revision']) +
-                        '</code><br>Upstream freshness is ' + escape(row['freshness']) + '.</li>'
+                        '</code><br>' + _freshness_text(row['freshness']) + '</li>'
                         for row in data['source_revisions'])
     return (
         '<article class="info-page"><h1>Source editions &amp; update status</h1>'
@@ -870,7 +873,7 @@ def _sync_instance_presentation(content, *, section, official):
 
 
 DEFAULT_META_DESCRIPTION = (
-    'An open, zero-data handbook of 57 operational methods and calculation models. '
+    'An open, zero-data handbook of practical operations methods, calculation models, and worked cases. '
     'Connect it to Claude, ChatGPT, or Cursor in 60 seconds so your AI catches unaccepted handoffs, '
     'gamed KPIs, and scope traps—or read directly in your browser.'
 )
@@ -878,7 +881,8 @@ DEFAULT_META_DESCRIPTION = (
 
 def layout(title, content, snapshot, *, public, section='', catalogue='/catalogue', search=None, version='',
            official=False, edition_data=None, contact_label='', scenario=None, unit_count=None,
-           description=DEFAULT_META_DESCRIPTION):
+           description=DEFAULT_META_DESCRIPTION, canonical_url='', robots='', og_type='website',
+           og_image='', json_ld=None):
     def nav_link(url, label, key, *, css_class=''):
         active = ' aria-current="page"' if key == section else ''
         cls = f' class="{css_class}"' if css_class else ''
@@ -909,15 +913,57 @@ def layout(title, content, snapshot, *, public, section='', catalogue='/catalogu
     footer = (publisher_footer(edition, edition_data) if official else
               '<div class="foot-row"><span>' + discovery + '</span>' + edition + '<a href="/privacy">Privacy</a></div>')
     script = '<script src="/assets/connect.js" defer></script>' if section == 'connect' else ''
-    og_title = BRAND_NAME if title == BRAND_NAME else f'{title} — {BRAND_NAME}'
+    og_title = title if BRAND_NAME in title else f'{title} — {BRAND_NAME}'
     meta_desc = description or DEFAULT_META_DESCRIPTION
+    robots_tag = f'<meta name="robots" content="{escape(robots, quote=True)}">' if robots else ''
+    canonical_tags = (
+        f'<link rel="canonical" href="{escape(canonical_url, quote=True)}">'
+        f'<meta property="og:url" content="{escape(canonical_url, quote=True)}">'
+    ) if canonical_url else ''
+    resolved_og_image = og_image or ((PUBLIC_ORIGIN + OG_CARD_PATH) if official else '')
+    if resolved_og_image:
+        is_wide_card = resolved_og_image.endswith('og-card.png')
+        img_dims = (
+            '<meta property="og:image:type" content="image/png">'
+            '<meta property="og:image:width" content="1200">'
+            '<meta property="og:image:height" content="630">'
+            f'<meta property="og:image:alt" content="{escape(BRAND_NAME, quote=True)} — practical operations methods, calculation models, worked cases, and MCP server">'
+        ) if is_wide_card else ''
+        tw_card = 'summary_large_image' if is_wide_card else 'summary'
+        social_img_tags = (
+            f'<meta property="og:image" content="{escape(resolved_og_image, quote=True)}">'
+            + img_dims +
+            f'<meta name="twitter:card" content="{tw_card}">'
+            f'<meta name="twitter:title" content="{escape(og_title, quote=True)}">'
+            f'<meta name="twitter:description" content="{escape(meta_desc, quote=True)}">'
+            f'<meta name="twitter:image" content="{escape(resolved_og_image, quote=True)}">'
+        )
+    else:
+        social_img_tags = (
+            '<meta name="twitter:card" content="summary">'
+            f'<meta name="twitter:title" content="{escape(og_title, quote=True)}">'
+            f'<meta name="twitter:description" content="{escape(meta_desc, quote=True)}">'
+        )
+    ld_tag = ''
+    if json_ld:
+        safe_ld = (
+            json.dumps(json_ld, ensure_ascii=False)
+            .replace('<', '\\u003c')
+            .replace('>', '\\u003e')
+            .replace('&', '\\u0026')
+        )
+        ld_tag = f'<script type="application/ld+json">{safe_ld}</script>'
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f'<meta name="description" content="{escape(meta_desc, quote=True)}">'
+        + robots_tag + canonical_tags +
+        f'<meta property="og:site_name" content="{escape(BRAND_NAME, quote=True)}">'
+        '<meta property="og:locale" content="en_US">'
         f'<meta property="og:title" content="{escape(og_title, quote=True)}">'
         f'<meta property="og:description" content="{escape(meta_desc, quote=True)}">'
-        '<meta property="og:type" content="website">'
+        f'<meta property="og:type" content="{escape(og_type, quote=True)}">'
+        + social_img_tags + ld_tag +
         '<link rel="preconnect" href="https://fonts.googleapis.com">'
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         f'<link rel="ai-catalog" href="{CATALOG}" type="application/ai-catalog+json">'

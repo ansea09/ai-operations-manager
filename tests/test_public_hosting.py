@@ -7,6 +7,7 @@ import importlib.util
 import json
 import logging
 from pathlib import Path
+import re
 import tempfile
 import threading
 import unittest
@@ -167,7 +168,8 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             companion = connection.text.split('<h2 id="fpf-tools">', 1)[1].split('</p>', 1)[0]
             self.assertIn('works on its own', companion)
             self.assertIn('href="https://fpf.tools/connect"', companion)
-            self.assertNotIn('fpf.tools', connection.text.split('<pre>', 1)[1].split('</pre>', 1)[0])
+            codex_verify = connection.text.split('<h2 id="codex">', 1)[1].split('<h2', 1)[0]
+            self.assertNotIn('fpf.tools', re.search(r'<pre\b[^>]*>(.*?)</pre>', codex_verify, re.S).group(1))
             self.assertIn('https://github.com/ansea09/ai-operations-manager/blob/main/corpus/en/overview/compose-patterns-through-receiving-results.md', connection.text)
             self.assertNotIn('href="/unit/OM.G04', connection.text)
             self.assertEqual({'ready':True}, (await web.get('/healthz')).json())
@@ -190,14 +192,14 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                         self.assertEqual(200, connection.status_code)
                         self.assertIn('id="server-address" readonly value="' + origin + '/mcp"', connection.text)
                         codex_section = connection.text.split('<h2 id="codex">', 1)[1].split('<h2', 1)[0]
-                        prompt = codex_section.split('<pre>', 1)[1].split('</pre>', 1)[0]
+                        prompt = re.search(r'<pre\b[^>]*>(.*?)</pre>', codex_section, re.S).group(1)
                         self.assertIn('Connect to Applied Operations Management Handbook (AOM) at ' + origin + '/mcp ', prompt)
                         self.assertIn('discover the MCP endpoint', prompt)
                         self.assertIn('get_corpus_status with no arguments', prompt)
                         self.assertIn(primary + '/healthz', prompt)
                         self.assertIn(alias + '/healthz', prompt)
                         claude_section = connection.text.split('<h2 id="claude">', 1)[1].split('<h2', 1)[0]
-                        claude_prompt = claude_section.split('<pre>', 1)[1].split('</pre>', 1)[0]
+                        claude_prompt = re.search(r'<pre\b[^>]*>(.*?)</pre>', claude_section, re.S).group(1)
                         self.assertIn('Use the Applied Operations Management Handbook connector for ' + origin + '/mcp.', claude_prompt)
                         self.assertIn('No sign-in', claude_prompt)
                         self.assertIn('get_corpus_status with no arguments', claude_prompt)
@@ -215,7 +217,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                         async with streamable_http_client(origin+'/mcp', http_client=http) as (read, write):
                             async with ClientSession(read, write) as client:
                                 initialized = await client.initialize()
-                                self.assertEqual('0.33.0', initialized.server_info.version)
+                                self.assertEqual('0.33.1', initialized.server_info.version)
                                 status = self.payload(await client.call_tool('get_corpus_status', {}))
                                 self.assertEqual('ok', status['status']); self.assertEqual(self.public, status['snapshot'])
                                 result = self.payload(await client.call_tool('read_pattern', {'pattern_id': 'OM.P12', 'expected_snapshot': self.public}))

@@ -106,25 +106,30 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                     self.assertIn('data.situation_suggestions', body['client_guidance'])
                     page = await web.get('/search', params={'q': query, 'kind': 'pattern'})
                     self.assertEqual(200, page.status_code)
-                    if not body['data']['total_matches']:
-                        summary = ('Совпадений по всем словам запроса' if v['language'] == 'ru'
-                                   else 'No material matched all the search words')
-                        self.assertLess(page.text.index('id="situation-choices"'), page.text.index(summary))
-                    block = page.text.split('id="situation-choices">', 1)[1].split('</section>', 1)[0]
-                    html = SearchHTML(block)
-                    self.assertEqual(len(v['candidates']), len(html.links))
-                    self.assert_pinned_links(html)
-                    if not expected:
-                        self.assertIn(v.get('question') or v['message'], block)
-                    for card, link in zip(v['candidates'], html.links):
-                        self.assertIn(card['unit'], block)
-                        req = card['request']
-                        original = self.payload(await client.call_tool(req['tool'], req['arguments']))
-                        self.assertTrue(original['data']['complete'])
-                        doc = ReaderHTML()
-                        doc.feed((await web.get(link)).text)
-                        self.assertEqual(original['data']['text'], ''.join(doc.canonical))
-                        self.assertIn(card['when'].splitlines()[0], original['data']['text'])
+                    self.assertNotIn('lang="ru"', page.text)
+                    if v['language'] == 'ru':
+                        self.assertIn('No material matched all the search words and filters.', page.text)
+                        self.assertIn('Searching in another language?', page.text)
+                        self.assertNotIn('id="situation-choices"', page.text)
+                    else:
+                        if not body['data']['total_matches']:
+                            self.assertLess(page.text.index('id="situation-choices"'),
+                                            page.text.index('No material matched all the search words'))
+                        block = page.text.split('id="situation-choices">', 1)[1].split('</section>', 1)[0]
+                        html = SearchHTML(block)
+                        self.assertEqual(len(v['candidates']), len(html.links))
+                        self.assert_pinned_links(html)
+                        if not expected:
+                            self.assertIn(v.get('question') or v['message'], block)
+                        for card, link in zip(v['candidates'], html.links):
+                            self.assertIn(card['unit'], block)
+                            req = card['request']
+                            original = self.payload(await client.call_tool(req['tool'], req['arguments']))
+                            self.assertTrue(original['data']['complete'])
+                            doc = ReaderHTML()
+                            doc.feed((await web.get(link)).text)
+                            self.assertEqual(original['data']['text'], ''.join(doc.canonical))
+                            self.assertIn(card['when'].splitlines()[0], original['data']['text'])
 
     async def test_exact_headings_and_ids_open_the_same_passage_on_the_site_and_mcp(self):
         from tests.test_information_hosting import ReaderHTML

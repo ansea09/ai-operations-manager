@@ -311,8 +311,8 @@ class ScenariosAndMCPPromptsTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(200, connect.status_code)
             self.assertIn("script-src 'self'", connect.headers['content-security-policy'])
 
-            # All 16 static & root icon/robots assets served from RAM with ETag and 304 Not Modified
-            self.assertEqual(16, len(STATIC_ASSET_PATHS))
+            # All 17 static & root icon/robots/og-card assets served from RAM with ETag and 304 Not Modified
+            self.assertEqual(17, len(STATIC_ASSET_PATHS))
             for asset_path in sorted(STATIC_ASSET_PATHS):
                 res = await web.get(asset_path)
                 self.assertEqual(200, res.status_code, asset_path)
