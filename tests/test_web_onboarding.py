@@ -62,9 +62,6 @@ class WebOnboardingTests(unittest.TestCase):
                 self.assertIn('No personal data processing', html)
                 self.assertIn('access_log=False', html)
                 self.assertIn('matched in memory only against the public methods index', html)
-                self.assertIn('Ordinary AI vs AI + AOM', html)
-                self.assertIn('OM.C02', html)
-                self.assertIn('OM.P12', html)
                 self.assertIn('My case template', html)
                 self.assertIn('60-second demo', html)
                 self.assertIn('id="prompt-mode-my-case"', html)
@@ -75,6 +72,9 @@ class WebOnboardingTests(unittest.TestCase):
                 self.assertIn('data-copy-target="demo-question-text"', html)
                 self.assertIn('<fieldset class="tab-group"><legend>Choose MCP client</legend>', html)
                 self.assertIn('<fieldset class="tab-group"><legend>Choose prompt mode</legend>', html)
+                self.assertIn('<details class="scenario-picker"', html)
+                self.assertIn('operations-management', html)
+                self.assertNotIn('ai-operations-manager', html)
                 self.assertNotIn('role="tablist"', html)
                 self.assertNotIn('npx -y', html)
                 self.assertNotIn('mcp-remote', html)
@@ -128,11 +128,11 @@ class WebOnboardingTests(unittest.TestCase):
         )
         rendered = layout('Connect', body, 'a' * 64, public=True, section='connect', official=False)
         self.assertIn(self_hosted, rendered)
-        self.assertIn('codex mcp add ai-operations-manager --url ' + self_hosted, rendered)
-        self.assertIn('claude mcp add --transport http ai-operations-manager ' + self_hosted, rendered)
+        self.assertIn('codex mcp add operations-management --url ' + self_hosted, rendered)
+        self.assertIn('claude mcp add --transport http operations-management ' + self_hosted, rendered)
         self.assertIn('&quot;url&quot;: &quot;' + self_hosted + '&quot;', rendered)
         self.assertNotIn(PUBLIC_MCP_URL, rendered)
-        self.assertIn('This AI Operations Manager instance does not request, collect, store, or process personal data.', rendered)
+        self.assertIn('This Applied Operations Management Handbook (AOM) instance does not request, collect, store, or process personal data.', rendered)
         self.assertIn('operator’s privacy notice', rendered)
         self.assertNotIn('operationsmanagement.tools</strong> and its author', rendered)
 
@@ -198,6 +198,11 @@ class WebOnboardingTests(unittest.TestCase):
         self.assertIn('min-height: 44px;', css)
         self.assertIn('url("/assets/mark-light.svg")', css)
         self.assertIn('url("/assets/mark-dark.svg")', css)
+        self.assertNotIn('.local-nav:has(details[open])', css)
+        self.assertIn('grid-template-columns: repeat(6, minmax(0, 1fr))', css)
+        self.assertIn('.at-a-glance', css)
+        self.assertIn('.agent-spec-banner', css)
+        self.assertIn('.genre-badge', css)
         self.assertNotIn('.agent-strip a:hover, .server-card a:hover {\n  color: var(--tab);', css)
         # Active external Google Fonts @import enabled in S-2 alongside CSP style-src.
         uncommented = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
@@ -214,6 +219,7 @@ class WebOnboardingTests(unittest.TestCase):
 
     def test_privacy_doc_opens_with_no_personal_data_processing(self):
         doc = (ROOT / 'docs/privacy.md').read_text(encoding='utf-8')
+        self.assertIn('<h1>Privacy Guarantee — No Personal Data Processing</h1>', doc)
         self.assertIn('<h2>No personal data processing</h2>', doc)
         self.assertLess(doc.index('<h2>No personal data processing</h2>'), doc.index('<h2>What you send</h2>'))
         self.assertIn('access_log=False', doc)
@@ -222,6 +228,9 @@ class WebOnboardingTests(unittest.TestCase):
         self.assertIn('public GitHub issues', doc)
         self.assertIn('mailto:', doc)
         self.assertIn('Do not send personal data', doc)
+        for node in ('AOM Application Server', 'Hosting &amp; TLS Edge (Render / Cloudflare)',
+                     'Google Fonts CDN', 'Your AI Client &amp; LLM Provider'):
+            self.assertIn(node, doc)
 
 
 class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
@@ -246,15 +255,15 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             connect = await web.get('/connect')
             self.assertEqual(200, connect.status_code)
             self.assertIn('https://reader.example:8443/mcp', connect.text)
-            self.assertIn('codex mcp add ai-operations-manager --url https://reader.example:8443/mcp', connect.text)
+            self.assertIn('codex mcp add operations-management --url https://reader.example:8443/mcp', connect.text)
             self.assertNotIn(PUBLIC_MCP_URL, connect.text)
-            self.assertIn('This AI Operations Manager instance does not request', connect.text)
+            self.assertIn('This Applied Operations Management Handbook (AOM) instance does not request', connect.text)
 
             intro = await web.get('/introduction')
             self.assertEqual(200, intro.status_code)
             self.assertIn('href="/unit/OM.C02?publication=AOM.Library&amp;snapshot=' + self.snapshot + '"', intro.text)
             self.assertIn('href="/unit/OM.P12?publication=AOM.Library&amp;snapshot=' + self.snapshot + '"', intro.text)
-            self.assertIn('This AI Operations Manager instance does not request', intro.text)
+            self.assertIn('This Applied Operations Management Handbook (AOM) instance does not request', intro.text)
 
         official = create_app(self.store, public=PublicHosting('https://operationsmanagement.tools'))
         async with httpx2.AsyncClient(
@@ -264,7 +273,118 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             connect = await web.get('/connect')
             self.assertEqual(200, connect.status_code)
             self.assertIn('operationsmanagement.tools</strong> and its author', connect.text)
-            self.assertIn('codex mcp add ai-operations-manager --url ' + PUBLIC_MCP_URL, connect.text)
+            self.assertIn('codex mcp add operations-management --url ' + PUBLIC_MCP_URL, connect.text)
+
+    async def test_g04_human_html_surfaces_have_zero_internal_protocol_leaks(self):
+        banlist = re.compile(
+            r'\b(receiving_result|method_fit|detail_level|read_materials|expected_snapshot|data\.startup|include_guide)\b'
+        )
+        app = create_app(self.store, public=PublicHosting('https://operationsmanagement.tools'))
+        async with httpx2.AsyncClient(
+            transport=httpx2.ASGITransport(app=app),
+            base_url='https://operationsmanagement.tools',
+        ) as web:
+            for path in ('/', '/publication/AOM.Library?snapshot=' + self.snapshot,
+                         '/software-operations?snapshot=' + self.snapshot):
+                with self.subTest(path=path):
+                    resp = await web.get(path)
+                    self.assertEqual(200, resp.status_code)
+                    self.assertIsNone(banlist.search(resp.text), f'Banlist leak on {path}: {banlist.findall(resp.text)}')
+
+            connect_resp = await web.get('/connect?scenario=pm-1')
+            self.assertEqual(200, connect_resp.status_code)
+            visible = re.sub(r'<details id="connection-reference".*?</details>', '', connect_resp.text, flags=re.S)
+            visible = re.sub(r'<pre\b[^>]*>.*?</pre>', '', visible, flags=re.S)
+            visible = re.sub(r'<code\b[^>]*>.*?</code>', '', visible, flags=re.S)
+            self.assertIsNone(banlist.search(visible), f'Banlist leak on visible /connect: {banlist.findall(visible)}')
+
+    async def test_g06_connect_catalogue_unit_home_and_privacy_contracts(self):
+        app = create_app(self.store, public=PublicHosting('https://operationsmanagement.tools'))
+        async with httpx2.AsyncClient(
+            transport=httpx2.ASGITransport(app=app),
+            base_url='https://operationsmanagement.tools',
+        ) as web:
+            # Home 4-screen & brand contracts
+            home = await web.get('/')
+            self.assertEqual(200, home.status_code)
+            self.assertIn('Applied Operations Management Handbook', home.text)
+            self.assertIn('AOM Handbook', home.text)
+            self.assertIn('Ordinary AI vs AI + AOM Handbook', home.text)
+            self.assertIn('/connect?scenario=pm-2', home.text)
+            self.assertIn('Core Tasks (5)', home.text)
+            self.assertIn('data-count="5"', home.text)
+            self.assertNotIn('no JavaScript required', home.text)
+            self.assertIn('Six operating profiles — beyond software teams', home.text)
+            self.assertIn('Library edition ', home.text)
+
+            # Catalog metadata & llms.txt
+            ai_cat = await web.get('/.well-known/ai-catalog.json')
+            self.assertEqual(200, ai_cat.status_code)
+            card = ai_cat.json()['entries'][0]['data']
+            self.assertEqual('tools.operationsmanagement/ai-operations-manager', card['name'])
+            self.assertEqual('Applied Operations Management Handbook', card['title'])
+            llms = await web.get('/llms.txt')
+            self.assertTrue(llms.text.startswith('# Applied Operations Management Handbook (AOM)'))
+
+            # Dual-contour /catalogue -> /publication/AOM.Library
+            cat = await web.get('/catalogue', follow_redirects=True)
+            self.assertEqual(200, cat.status_code)
+            self.assertIn('For Managers &amp; Teams (53)', cat.text)
+            self.assertIn('For AI Agents &amp; Integrators (4)', cat.text)
+            for rubric_heading in (
+                'Start Here — Worked Examples <span class="rubric-count">(4)</span>',
+                'Action Patterns <span class="rubric-count">(20)</span>',
+                'Calculation &amp; Cause Models <span class="rubric-count">(13)</span>',
+                'Industry &amp; Domain Guides <span class="rubric-count">(14)</span>',
+                'Trade-off Comparisons <span class="rubric-count">(2)</span>',
+            ):
+                self.assertIn(rubric_heading, cat.text)
+            self.assertIn('When you need this:', cat.text)
+            self.assertIn('What you get:', cat.text)
+
+            # G-06 /connect?scenario=pm-1
+            conn = await web.get('/connect?scenario=pm-1')
+            self.assertEqual(200, conn.status_code)
+            self.assertEqual(1, len(re.findall(r'<input id="server-address"', conn.text)))
+            self.assertIn('&quot;operations-management&quot;', conn.text)
+            self.assertIn('claude mcp add --transport http operations-management ', conn.text)
+            self.assertIn('codex mcp add operations-management --url ', conn.text)
+            self.assertNotIn('npx -y', conn.text)
+            self.assertNotIn('mcp-remote', conn.text)
+            self.assertEqual(1, len(re.findall(r'<pre id="question-text"', conn.text)))
+            self.assertEqual(1, len(re.findall(r'<pre id="demo-question-text"', conn.text)))
+            self.assertIn('My case template', conn.text)
+            self.assertIn('60-second demo', conn.text)
+            self.assertIn('<details class="scenario-picker"', conn.text)
+            self.assertIn('<details id="connection-reference"', conn.text)
+
+            # G-06 /unit/OM.P12 (practitioner)
+            p12 = await web.get('/unit/OM.P12')
+            self.assertEqual(200, p12.status_code)
+            self.assertIn('class="at-a-glance"', p12.text)
+            self.assertIn('At a glance', p12.text)
+            self.assertIn('When you need this', p12.text)
+            self.assertIn('What you get', p12.text)
+            self.assertIn('min read', p12.text)
+            self.assertIn('<details class="unit-toc" open>', p12.text)
+            self.assertNotIn('INTERNAL AI ROUTING SPECIFICATION', p12.text)
+            self.assertIn('Library edition ', p12.text)
+
+            # G-06 /unit/OM.G04 & /unit/OM.G05 (agent_spec)
+            for uid in ('OM.G04', 'OM.G05'):
+                spec = await web.get('/unit/' + uid)
+                self.assertEqual(200, spec.status_code)
+                self.assertIn('INTERNAL AI ROUTING SPECIFICATION', spec.text)
+                self.assertIn('/connect?scenario=diagnose-case', spec.text)
+                self.assertNotIn('class="at-a-glance"', spec.text)
+
+            # G-06 /privacy (official)
+            priv = await web.get('/privacy')
+            self.assertEqual(200, priv.status_code)
+            self.assertIn('<h1>Privacy Guarantee — No Personal Data Processing</h1>', priv.text)
+            for node in ('AOM Application Server', 'Hosting &amp; TLS Edge', 'Google Fonts CDN',
+                         'Your AI Client &amp; LLM Provider'):
+                self.assertIn(node, priv.text)
 
 
 if __name__ == '__main__':

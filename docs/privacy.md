@@ -1,15 +1,53 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
-<h1>Request privacy</h1>
+<h1>Privacy Guarantee — No Personal Data Processing</h1>
 
-<p>This notice covers AI Operations Manager at <a href="https://operationsmanagement.tools">operationsmanagement.tools</a> and <a href="https://ai-operations-manager-e6nn.onrender.com">ai-operations-manager-e6nn.onrender.com</a>. Both addresses reach the same service.</p>
+<p>This notice covers the Applied Operations Management Handbook (AOM) at <a href="https://operationsmanagement.tools">operationsmanagement.tools</a> and <a href="https://ai-operations-manager-e6nn.onrender.com">ai-operations-manager-e6nn.onrender.com</a>. Both addresses reach the same service.</p>
 
 <h2>No personal data processing</h2>
 
-<p>AI Operations Manager at <strong>operationsmanagement.tools</strong> and its author do not request, collect, store, or process personal data when you read this website or connect through <code>/mcp</code>. The service has no user accounts, cookies, analytics trackers, server-side data-collection forms, or HTTP/MCP request access logs (<code>access_log=False</code>). Website search terms in URLs and read-only MCP tool arguments are matched in memory only against the public methods index without application logging or persistence, and the service makes no model calls.</p>
+<p>The Applied Operations Management Handbook (AOM) at <strong>operationsmanagement.tools</strong> and its author do not request, collect, store, or process personal data when you read this website or connect through <code>/mcp</code>. The service has no user accounts, cookies, analytics trackers, server-side data-collection forms, or HTTP/MCP request access logs (<code>access_log=False</code>). Website search terms in URLs and read-only MCP tool arguments are matched in memory only against the public methods index without application logging or persistence, and the service makes no model calls.</p>
 
 <p><strong>Zero-Text MCP Prompts:</strong> MCP prompt endpoints (<code>prompts/list</code> and <code>prompts/get</code>) do not request or accept user situation text. Calling <code>prompts/get</code> accepts only the closed mode selector (<code>mode = "my_case" | "demo"</code>) and immediately rejects any other argument keys or values without logging, storing, or echoing them. You add your case details locally inside your own chat.</p>
 
 <p>Use general terms only in website URLs and MCP tool calls. Keep personal data, employee or customer names, company identifiers, incident details, credentials, and confidential records in your own environment and local chat.</p>
+
+<h2>Traffic handling across four infrastructure nodes</h2>
+
+<p>When you read the handbook or connect an AI client, your traffic touches four distinct nodes. Only the first is operated by the AOM application:</p>
+
+<div class="privacy-table-wrap">
+<table class="privacy-table">
+  <thead>
+    <tr>
+      <th scope="col">Node</th>
+      <th scope="col">What it receives</th>
+      <th scope="col">Storage &amp; privacy boundary</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">1. AOM Application Server</th>
+      <td>Public page requests, website search terms in URLs, and read-only MCP tool arguments (<code>/mcp</code>).</td>
+      <td>0 accounts, cookies, analytics trackers, or request access logs (<code>access_log=False</code>). Matched in memory only against the public methods index with no persistence and no LLM calls.</td>
+    </tr>
+    <tr>
+      <th scope="row">2. Hosting &amp; TLS Edge (Render / Cloudflare)</th>
+      <td>Standard TLS and HTTP network delivery metadata (including client IP address) needed to route traffic and protect against overload.</td>
+      <td>Handled outside the AOM application under <a href="https://render.com/privacy">Render’s privacy policy</a> and <a href="https://render.com/docs/logging">logging documentation</a> (and Cloudflare edge routing where applicable).</td>
+    </tr>
+    <tr>
+      <th scope="row">3. Google Fonts CDN</th>
+      <td>Browser stylesheet requests for <em>Source Serif 4</em>, <em>Atkinson Hyperlegible Next</em>, and <em>IBM Plex Mono</em> from <code>fonts.googleapis.com</code> and <code>fonts.gstatic.com</code> when viewing HTML pages.</td>
+      <td>No cookies are set by AOM. Browser font requests follow Google’s own network handling. MCP requests to <code>/mcp</code> do not load fonts or contact Google Fonts.</td>
+    </tr>
+    <tr>
+      <th scope="row">4. Your AI Client &amp; LLM Provider</th>
+      <td>Your local chat, case details, attachments, and pasted templates inside Claude, ChatGPT, Cursor, Codex, or another MCP client.</td>
+      <td>Stays inside your chosen AI client and LLM provider under your own account settings and provider privacy policy; never sent to AOM unless you type it into a tool query.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
 
 <h2>What you send</h2>
 

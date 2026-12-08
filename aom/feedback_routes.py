@@ -50,7 +50,7 @@ class FeedbackRoutes:
 
     @property
     def contact_label(self):
-        return 'Ask the author' if self.recipient == 'Anna Lubenchenko' else 'Ask the operator'
+        return 'Ask Author' if self.recipient == 'Anna Lubenchenko' else 'Ask the operator'
 
     def guidance(self, origin):
         if not self.enabled or not origin:
