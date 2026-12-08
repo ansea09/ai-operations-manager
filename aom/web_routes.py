@@ -522,7 +522,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             '> A read-only English handbook of operations management methods for managers and AI assistants.\n\n'
             '## Connect\n\n'
             f'- [MCP endpoint]({origin}/mcp): Connect with Streamable HTTP and no authentication.\n'
-            f'- [Setup guide]({origin}/connect): Instructions for configuring an MCP client.\n'
+            f'- [Setup guide]({origin}/connect): Instructions for 10 MCP clients (claude.ai, Claude Desktop, ChatGPT, Antigravity, Cursor, Gemini CLI, Claude Code CLI, Codex CLI, DeepSeek Harness, DeepSeek).\n'
             + (f'- [{feedback.contact_label}]({origin}/feedback): See available contact options.\n' if feedback.enabled else '')
             + '\nCall `get_corpus_status` with no arguments to verify the connection.\n\n' + BOOTSTRAP + '\n')
 
@@ -591,6 +591,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             scenarios_catalog,
             include_core=False,
             include_roles=True,
+            include_industries=False,
             heading='Role-based scenarios for IT teams',
             intro='Choose your role to open a ready prompt and MCP setup for your assistant.',
         )
@@ -684,13 +685,26 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         )
         # Screen 2: 8-second proof (Ordinary AI vs AI + AOM Handbook)
         content += ai_contrast_block(contrast_urls, include_demo_cta=bool(contrast_urls))
-        # Screen 3: Start with a working scenario (20 scenarios in 6 pure-CSS tabs, 6-col Bento)
+        # Screen 3: Start with a working scenario (Core + IT roles, plus non-IT industry showcase)
         content += scenario_showcase(
             scenarios_catalog,
             include_core=True,
             include_roles=True,
+            include_industries=False,
             heading='Start with a working scenario',
-            intro='Choose a core task or IT role to open a ready prompt and MCP setup.',
+            intro='Choose a core task, IT role, or pick an industry profile below to open a ready prompt and MCP setup.',
+            radio_name='scenario-role',
+            heading_id='scenario-showcase-heading',
+        )
+        content += scenario_showcase(
+            scenarios_catalog,
+            include_core=False,
+            include_roles=False,
+            include_industries=True,
+            heading='Industry & domain scenarios',
+            intro='Choose an operating profile beyond software teams to open a ready prompt and MCP setup.',
+            radio_name='scenario-industry',
+            heading_id='industry-showcase-heading',
         )
         # Screen 4: Six operating profiles (3x2) + quick entries OM.G06 / OM.G07 + 2-line privacy block
         profile_ids = {profile['request']['arguments']['section'] for profile in catalogue['data']['profiles']}

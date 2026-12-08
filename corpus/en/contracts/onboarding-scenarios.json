@@ -40,6 +40,36 @@
       "kind": "role",
       "slug": "pmo",
       "label": "PMO"
+    },
+    {
+      "id": "Manufacturing",
+      "kind": "industry",
+      "slug": "manufacturing",
+      "label": "Manufacturing"
+    },
+    {
+      "id": "Fulfillment & Pickup",
+      "kind": "industry",
+      "slug": "fulfillment",
+      "label": "Fulfillment & Pickup"
+    },
+    {
+      "id": "Maintenance & Field",
+      "kind": "industry",
+      "slug": "maintenance",
+      "label": "Maintenance & Field"
+    },
+    {
+      "id": "Scheduled Service",
+      "kind": "industry",
+      "slug": "scheduled-service",
+      "label": "Scheduled Service"
+    },
+    {
+      "id": "Back-Office & Cases",
+      "kind": "industry",
+      "slug": "back-office",
+      "label": "Back-Office & Cases"
     }
   ],
   "scenarios": [
@@ -560,6 +590,382 @@
         "first_turn_mode": "direct_draft",
         "my_case_template": "Use the Applied Operations Management Handbook (AOM). Call read_materials [\"OM.P10\", \"OM.P17\", \"OM.T01\"] with max_bytes: 65536.\n\nStalled initiatives or internal pilots under review:\n[List each initiative, elapsed time/spend, actual adoption or recipient use observed so far, scarce people tied up, and whether any external customer commitment depends on it]\n\nIn your first reply, prepare a diplomatic, evidence-based Steering Committee note grouping each initiative into: (1) active external commitment to finish, (2) bounded option with an explicit timebox and disconfirming stop trigger, or (3) orderly stop with reusable findings archived and named capacity freed—highlighting one decisive check on external obligations where unknown. Leave my calendar and trackers unchanged. Leave the message unsent. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
         "demo_prompt": "Use the Applied Operations Management Handbook (AOM). Demo case (synthetic data):\nCall read_materials [\"OM.P10\", \"OM.P17\", \"OM.T01\"] (max_bytes: 65536).\nPrepare a Steering Committee decision note on three internal initiatives competing for 4 data/platform engineers: (A) Internal AI ticket-summary bot (6 months running, $90k spent; only 4 of 45 agents use it weekly because summaries omit billing codes; sponsor argues we already invested too much to stop).\nRemaining initiatives: (B) Automated contract-clause extractor (3-week spike; cut legal triage from 40 min to 12 min on 15 sample contracts, needs 2-week production accuracy check); (C) Customer SLA portal refresh (promised in two signed enterprise renewals due next month, currently short 1 platform engineer held by A).\nSeparate active commitments, bounded options with stop triggers, and sunk-cost stops freeing capacity.\nLeave my calendar and trackers unchanged. Leave the message unsent."
+      }
+    },
+    {
+      "id": "mfg-1",
+      "kind": "industry",
+      "group": "Manufacturing",
+      "human_face": {
+        "role_label": "Manufacturing",
+        "title": "Decide what to release onto the production floor next",
+        "summary": "Work orders pile up in front of a shared machine or kitting bench while supervisors push early starts to keep operators busy.",
+        "deliverable_badge": "Shift release sequence + bottleneck rule",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Help me decide which production orders to release onto the shop floor next using the Applied Operations Management Handbook (AOM).\n1. Identify the current limiting work center or kitting constraint and check whether releasing more orders will increase accepted output or only inflate work-in-process queues.\n2. Separate orders with complete material kits and verified tooling from partial jobs that would stall mid-line.\n3. Propose a clear shift release sequence, WIP cap before the bottleneck, and what signal would tell us the constraint has shifted to another stage.\nLeave our MES, ERP, and shift sheets unchanged.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nOur floor queue and order list (write in English, Russian, or your working language):\n[Paste 4–10 lines describing open work orders, machine/line bottlenecks, kitting status, changeover times, and due times here]",
+        "visible_demo_body": "Decide the next shift release sequence for this sample plant floor using the Applied Operations Management Handbook (AOM):\n'Sheet-metal assembly plant preparing the 14:00–22:00 shift. Our single CNC laser cutter is the shared bottleneck (7.5 usable hours after a 30-min nozzle check). Five jobs are waiting: (A) Depot Order 401 due 08:00 tomorrow (complete kit, 2.5h laser, 1h welding), (B) Depot Order 402 due 16:00 tomorrow (complete kit, 3.0h laser), (C) Rush Sales Order 409 requested for 10:00 tomorrow (missing 2 brackets from incoming truck arriving 18:00, 2.0h laser), (D) Stock replenishment batch (complete kit, 2.5h laser, saves a 20-min changeover if run right after A), (E) Rework of 14 bent panels blocking packing bay (1.0h laser). Welding has 4 hours of idle time right now and wants us to release Order 409 early. Leave ERP and shift boards unchanged.'"
+      },
+      "agent_face": {
+        "entry_section": "OM.G10:release",
+        "recommended_units": [
+          "OM.P03",
+          "OM.P05"
+        ],
+        "recommended_max_bytes": 65536,
+        "first_turn_mode": "direct_draft",
+        "my_case_template": "Use the Applied Operations Management Handbook (AOM). Read OM.G10:release and OM.P03:temporal-roles-and-shifting-constraints, then call read_materials [\"OM.P03\", \"OM.P05\"] with max_bytes: 65536.\n\nMy production floor queue and shift constraints:\n[Describe open work orders, shared bottleneck equipment, kitting readiness, setup/changeover times, and customer delivery cutoffs]\n\nIn your first reply, produce a shift release sequence showing which jobs to release now, which incomplete jobs to hold at kitting, how to protect the limiting step from starvation or rework, and what early signal would show the bottleneck shifting downstream. Leave our ERP and shift trackers unchanged. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+        "demo_prompt": "Use the Applied Operations Management Handbook (AOM). Demo case (synthetic data):\nRead OM.G10:release and OM.P03:temporal-roles-and-shifting-constraints, then call read_materials [\"OM.P03\", \"OM.P05\"] (max_bytes: 65536).\nEvening shift (7.5 usable hours on a shared CNC laser cutter, which is the current plant constraint): (A) Order 401 due 08:00 tomorrow (complete kit, 2.5h laser), (B) Order 402 due 16:00 tomorrow (complete kit, 3.0h laser), (C) Rush Order 409 (brackets arrive 18:00, 2.0h laser), (D) Stock batch (complete kit, 2.5h laser, shares setup with A), (E) Rework of 14 panels holding up packing (1.0h laser).\nWelding is currently idle and asks for early release of C. Recommend the shift release sequence, WIP rule, and what to check before running D or C.\nLeave ERP and shift trackers unchanged."
+      }
+    },
+    {
+      "id": "mfg-2",
+      "kind": "industry",
+      "group": "Manufacturing",
+      "human_face": {
+        "role_label": "Manufacturing",
+        "title": "Verify a plant delivery promise before committing the truck",
+        "summary": "Sales or a depot asks if a shipment will make the 16:00 truck, but missing sub-parts, setup losses, and inspection queues threaten the cutoff.",
+        "deliverable_badge": "Feasible shipment promise + buffer check",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Help me verify whether our plant can reliably keep the customer or depot delivery promise below using the Applied Operations Management Handbook (AOM).\n1. Check full-kit readiness, remaining machine and inspection stages, and changeover time against the actual dispatch cutoff—not optimistic run-rate averages.\n2. Identify which buffer (safety stock, protective time, or reserved capacity) is already consumed and what single shortage or yield loss would break the truck cutoff.\n3. Draft a concrete promise or split-shipment option for the depot/customer along with one verification check to run before confirming.\nLeave ERP orders and customer messages unsent.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nDelivery cutoff and order status (write in English, Russian, or your working language):\n[Paste 4–10 lines on the promised delivery time, remaining operations, kit shortages, quality checks, and competing orders here]",
+        "visible_demo_body": "Verify whether this sample plant shipment can keep its 16:05 depot cutoff using the Applied Operations Management Handbook (AOM):\n'Regional depot needs 600 packed units of SKU-B on the 16:05 carrier truck (dock closes 15:45). Currently 320 units are boxed in finished goods, 220 units are waiting at final testing (capacity 120 units/hour, plus a 25-min calibration check at 13:00), and 100 units still need sub-assembly because 40 gaskets failed incoming inspection this morning. Spare gaskets from warehouse B take 45 minutes to transfer. Historical scrap at final test is 4%. Sales asks us to promise all 600 units on the 16:05 truck right now. Leave customer messages unsent.'"
+      },
+      "agent_face": {
+        "entry_section": "OM.G10:promise",
+        "recommended_units": [
+          "OM.P04",
+          "OM.P06"
+        ],
+        "recommended_max_bytes": 65536,
+        "first_turn_mode": "direct_draft",
+        "my_case_template": "Use the Applied Operations Management Handbook (AOM). Read OM.G10:promise and call read_materials [\"OM.P04\", \"OM.P06\"] with max_bytes: 65536.\n\nMy shipment cutoff and production state:\n[Paste promised quantity, dispatch cutoff, finished/WIP counts, kit shortages, remaining test/packing time, and scrap/changeover risks]\n\nIn your first reply, separate what quantity is reliably deliverable by the cutoff from what depends on unverified kit recovery or zero scrap, state the one check needed before committing the remainder, and draft a clear depot/customer promise with a fallback split-shipment option. Leave ERP orders and messages unsent. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+        "demo_prompt": "Use the Applied Operations Management Handbook (AOM). Demo case (synthetic data):\nRead OM.G10:promise and call read_materials [\"OM.P04\", \"OM.P06\"] (max_bytes: 65536).\nDepot expects 600 units on the 16:05 truck (dock closes 15:45; it is now 12:30). 320 units are packed, 220 wait at final testing (120 units/hr, 25-min calibration at 13:00, ~4% historical reject rate), and 100 units need sub-assembly pending a 45-min transfer of 40 replacement gaskets.\nSeparate the safe shipment commitment from the at-risk balance, list the single check to run first, and draft a calm depot update.\nLeave messages unsent."
+      }
+    },
+    {
+      "id": "mfg-3",
+      "kind": "industry",
+      "group": "Manufacturing",
+      "human_face": {
+        "role_label": "Manufacturing",
+        "title": "Test a proposed batch-size or shop-floor rule change",
+        "summary": "Managers want to double batch sizes to cut changeover minutes—or mandate overtime—without checking if it lengthens customer lead times.",
+        "deliverable_badge": "Proposal stress-test + bounded trial plan",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Stress-test the proposed shop-floor rule, batch-size, or line-layout change below using the Applied Operations Management Handbook (AOM).\n1. Separate the proposed fix from the actual customer or plant problem it claims to solve, surfacing rival explanations for the lost minutes or late deliveries.\n2. Check where the change could backfire (larger transfer batches trapping urgent orders, higher scrap exposure, or hidden WIP swelling).\n3. Design a small, reversible floor trial with explicit pass/fail evidence and a clear stop rule before changing plant-wide standards.\nLeave our SOPs and ERP parameters unchanged.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nProposed plant change and observed problem (write in English, Russian, or your working language):\n[Paste 4–10 lines describing what change is being proposed, why people want it, and what floor data or complaints triggered it here]",
+        "visible_demo_body": "Stress-test this proposed batch-size policy change using the Applied Operations Management Handbook (AOM):\n'Our packaging line runs 12 SKU changeovers per week (35 minutes each). Production engineering proposes doubling minimum production batch sizes from 500 to 1,000 units across all 18 SKUs to raise machine utilization from 74% to 86%. Meanwhile, distribution complains that small-volume SKUs already wait 9 days for replenishment and finished-goods pallet bays are 92% full. Should we approve the 1,000-unit minimum batch rule across the plant? Leave SOPs unchanged.'"
+      },
+      "agent_face": {
+        "entry_section": "OM.G10:batch",
+        "recommended_units": [
+          "OM.P13",
+          "OM.P10"
+        ],
+        "recommended_max_bytes": 65536,
+        "first_turn_mode": "scale_gate_with_record",
+        "my_case_template": "Use the Applied Operations Management Handbook (AOM). Read OM.G10:batch and OM.P13:plural-framing-and-boundary, then call read_materials [\"OM.P13\", \"OM.P10\"] with max_bytes: 65536.\n\nProposed shop-floor change and context:\n[Describe the proposed rule/batch/layout change, the operational symptom behind it, current changeover and lead-time numbers, and any warehouse or downstream constraints]\n\nIn your first reply, quarantine the proposed fix, separate process batch from transfer batch where relevant, lay out 2-3 rival frames with one discriminating check, and ask about the scale of improvement needed before recommending a bounded floor trial. Leave SOPs and ERP settings unchanged. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+        "demo_prompt": "Use the Applied Operations Management Handbook (AOM). Demo case (synthetic data):\nRead OM.G10:batch and OM.P13:plural-framing-and-boundary, then call read_materials [\"OM.P13\", \"OM.P10\"] (max_bytes: 65536).\nProduction engineering proposes doubling minimum batch sizes from 500 to 1,000 units across all 18 SKUs to cut 12 weekly 35-min changeovers and lift utilization from 74% to 86%. Distribution reports 9-day replenishment waits on small SKUs and 92%-full pallet bays.\nQuarantine the proposed rule, distinguish process vs. transfer batch and rival frames, identify one discriminating check, and outline a bounded trial instead of a plant-wide mandate.\nLeave SOPs unchanged."
+      }
+    },
+    {
+      "id": "ful-1",
+      "kind": "industry",
+      "group": "Fulfillment & Pickup",
+      "human_face": {
+        "role_label": "Fulfillment & Pickup",
+        "title": "Protect pickup promises across cutoffs and dispatch waves",
+        "summary": "Promo spikes and late seller drop-offs collide with fixed line-haul departures, threatening next-day pickup-point promises.",
+        "deliverable_badge": "Wave cutoff plan + displacement trade-off",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Help me manage our fulfillment dispatch waves and pickup-point cutoffs below using the Applied Operations Management Handbook (AOM).\n1. Separate orders that can still make the promised line-haul departure from late or unpicked volume that would delay already-packed routes if squeezed in.\n2. Make explicit which existing pickup promises get displaced if we prioritize a promo campaign or late seller batch.\n3. Propose a clear wave cutoff decision, reserve-capacity rule for exceptions, and early notice to affected pickup points or customers.\nLeave WMS waves and carrier manifests unchanged.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nCurrent wave volume and departure cutoffs (write in English, Russian, or your working language):\n[Paste 4–10 lines describing remaining pick/pack volume, sortation capacity, carrier departure times, and late/priority batches here]",
+        "visible_demo_body": "Build a wave cutoff and displacement decision for this sample fulfillment hub using the Applied Operations Management Handbook (AOM):\n'It is 19:15 at our regional sortation center. Two line-haul trucks depart at 21:00 (North Zone, 18 pickup points) and 21:30 (South Zone, 22 pickup points). Pack-and-sort capacity is 1,200 parcels/hour. Currently 1,650 standard next-day orders are in the pick queue (900 North, 750 South). At 19:05 a major marketplace seller dropped off 480 late flash-sale parcels (mostly South Zone) demanding same-night dispatch. Holding the 21:00 truck past 21:15 risks missing morning opening at 6 North pickup points. Leave WMS manifests unchanged.'"
+      },
+      "agent_face": {
+        "entry_section": "OM.G11:dispatch-cutoff",
+        "recommended_units": [
+          "OM.P05",
+          "OM.P07"
+        ],
+        "recommended_max_bytes": 65536,
+        "first_turn_mode": "direct_draft",
+        "my_case_template": "Use the Applied Operations Management Handbook (AOM). Read OM.G11:dispatch-cutoff and call read_materials [\"OM.P05\", \"OM.P07\"] with max_bytes: 65536.\n\nMy hub wave volume and carrier cutoffs:\n[Paste remaining pick/sort counts, hourly throughput, departure cutoffs, late or priority batches, and pickup-point constraints]\n\nIn your first reply, state which orders fit each departure cutoff, show the exact displacement cost if the late/priority batch is admitted, recommend a clear cutoff rule for tonight, and draft the notice for any shifted wave. Leave WMS and manifests unchanged. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+        "demo_prompt": "Use the Applied Operations Management Handbook (AOM). Demo case (synthetic data):\nRead OM.G11:dispatch-cutoff and call read_materials [\"OM.P05\", \"OM.P07\"] (max_bytes: 65536).\nAt 19:15, sortation capacity is 1,200 parcels/hr. North truck leaves 21:00 (900 queued), South truck leaves 21:30 (750 queued). A seller just dropped off 480 late flash-sale parcels (mostly South) asking for same-night dispatch. Delaying North past 21:15 misses morning opening at 6 pickup points.\nShow exact capacity math, displacement impact if the late batch is expedited, and a concrete cutoff decision.\nLeave WMS manifests unchanged."
+      }
+    },
+    {
+      "id": "ful-2",
+      "kind": "industry",
+      "group": "Fulfillment & Pickup",
+      "human_face": {
+        "role_label": "Fulfillment & Pickup",
+        "title": "Reconcile missing scans, custody gaps, and stuck parcels",
+        "summary": "Parcels show 'dispatched' in the hub system yet never appear at the pickup point, triggering endless finger-pointing between warehouse and couriers.",
+        "deliverable_badge": "Custody reconciliation checklist + recovery step",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Help me reconcile the parcel custody gaps and stalled handoffs below using the Applied Operations Management Handbook (AOM).\n1. Separate internal 'scanned out' events from confirmed custody receipt by the courier, pickup point, or collecting buyer.\n2. Pinpoint where parcels or return bags are falling into an unowned gap between systems or shifts.\n3. Propose one fast physical-plus-scan reconciliation check for today's stuck batch and a lightweight handoff confirmation rule going forward.\nLeave carrier claims and customer refunds unsent.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nHandoff gap and scan symptoms (write in English, Russian, or your working language):\n[Paste 4–10 lines describing where scans stop, how many parcels/returns are affected, and what each site claims happened here]",
+        "visible_demo_body": "Reconcile this sample parcel handoff gap using the Applied Operations Management Handbook (AOM):\n'Last week 74 prepaid orders showed status \"Dispatched from Hub B\" on Tuesday night, yet buyers still have no pickup code on Friday. Hub B says all cages were scanned onto Carrier X trailers before 22:00. Carrier X says pickup-point clerks often forget to scan individual parcels inside consolidated bags until a customer walks in. Pickup points say Carrier X leaves bags outside during lunch breaks without a joint count. Meanwhile support is issuing blind reshipments after 72 hours. Leave claims and refunds unsent.'"
+      },
+      "agent_face": {
+        "entry_section": "OM.G11:handover",
+        "recommended_units": [
+          "OM.P12",
+          "OM.P08"
+        ],
+        "recommended_max_bytes": 49152,
+        "first_turn_mode": "direct_draft",
+        "my_case_template": "Use the Applied Operations Management Handbook (AOM). Read OM.G11:handover and call read_materials [\"OM.P12\", \"OM.P08\"] with max_bytes: 49152.\n\nMy parcel handoff and scan-gap situation:\n[Describe where scans stop, which parties touch the parcel/return, volume affected, and what each side reports]\n\nIn your first reply, map the broken custody boundary (outbound scan vs. confirmed receipt), specify one concrete check on a small sample of stuck parcels to locate where custody broke, and define the minimum bilateral handoff evidence needed to prevent orphaned bags. Leave claims and customer messages unsent. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+        "demo_prompt": "Use the Applied Operations Management Handbook (AOM). Demo case (synthetic data):\nRead OM.G11:handover and call read_materials [\"OM.P12\", \"OM.P08\"] (max_bytes: 49152).\n74 orders show 'Dispatched from Hub B' Tuesday night with no pickup code by Friday. Hub B cites cage outbound scans; Carrier X blames pickup-point clerks skipping bag-level intake scans; pickup points say bags are dropped unattended at lunch. Support is auto-reshipping at 72h.\nMap the custody gap, propose a 1-day reconciliation check on 10 stuck orders, and specify minimum bilateral handover proof.\nLeave claims and messages unsent."
+      }
+    },
+    {
+      "id": "ful-3",
+      "kind": "industry",
+      "group": "Fulfillment & Pickup",
+      "human_face": {
+        "role_label": "Fulfillment & Pickup",
+        "title": "Diagnose rising late pickups when every hub reports green",
+        "summary": "Every warehouse and carrier hits 97% on-time targets on its own dashboard, yet customer complaints about late pickups keep climbing.",
+        "deliverable_badge": "Network diagnostic + metric trap audit",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Help me diagnose why end-to-end customer pickup performance is worsening while individual hub and carrier dashboards look green, using the Applied Operations Management Handbook (AOM).\n1. Audit how each site measures 'on-time' (exclusions, clock resets, closed-order bias, or uncounted wait between stages) so hidden delays are exposed.\n2. Distinguish real network capacity bottlenecks from local KPI gaming or exception queues dropped from reports.\n3. Recommend one end-to-end sample check before changing carrier penalties, SLA contracts, or hub headcount.\nLeave partner contracts and KPI dashboards unchanged.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nNetwork metrics and customer complaints (write in English, Russian, or your working language):\n[Paste 4–10 lines describing local SLA numbers, buyer wait complaints, and what leadership wants to penalize or change here]",
+        "visible_demo_body": "Diagnose this sample fulfillment network paradox using the Applied Operations Management Handbook (AOM):\n'Monthly review shows Warehouse Dispatch SLA = 98.1%, Line-Haul On-Time = 97.4%, and Pickup-Point Scan-to-Shelf = 99.0%. Yet buyer surveys show 19% of orders arrived 1–2 days past the checkout promise, and return-to-sender rates jumped from 3.5% to 7.2%. Warehouse excludes orders put on \"seller-label hold\" from its SLA; carriers stop the clock at regional cross-dock arrival rather than pickup-point drop; and management wants to double financial penalties on pickup-point franchisees next month. Leave contracts unchanged.'"
+      },
+      "agent_face": {
+        "entry_section": "OM.G11:exceptions",
+        "recommended_units": [
+          "OM.P02",
+          "OM.P18"
+        ],
+        "recommended_max_bytes": 65536,
+        "first_turn_mode": "scale_gate_with_record",
+        "my_case_template": "Use the Applied Operations Management Handbook (AOM). Read OM.G11:exceptions and OM.P02:claim-reach-and-selection-traps, then call read_materials [\"OM.P02\", \"OM.P18\"] with max_bytes: 65536.\n\nMy network SLA and late-pickup evidence:\n[Paste local site KPIs, buyer-visible late rates, known exclusions or clock boundaries, and any proposed penalty or staffing change]\n\nIn your first reply, screen the dashboards for selection traps, clock gaps, and uncounted holds, separate competing explanations for end-to-end lateness, propose one cohort check across a single customer clock, and ask about the scale of improvement sought before redesigning partner incentives. Leave contracts and KPI rules unchanged. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+        "demo_prompt": "Use the Applied Operations Management Handbook (AOM). Demo case (synthetic data):\nRead OM.G11:exceptions and OM.P02:claim-reach-and-selection-traps, then call read_materials [\"OM.P02\", \"OM.P18\"] (max_bytes: 65536).\nLocal SLAs all look green (Warehouse 98.1%, Line-Haul 97.4%, Pickup-Point 99.0%), yet 19% of buyers get orders 1-2 days late and return-to-sender doubled to 7.2%. Warehouse excludes 'seller-label hold'; carriers stop the clock at cross-dock arrival. Management proposes doubling franchisee penalties.\nAudit the clock/selection traps, propose one end-to-end cohort check, and explain why raising franchisee penalties now could backfire.\nLeave contracts unchanged."
+      }
+    },
+    {
+      "id": "mro-1",
+      "kind": "industry",
+      "group": "Maintenance & Field",
+      "human_face": {
+        "role_label": "Maintenance & Field",
+        "title": "Schedule field service visits without wasted truck rolls",
+        "summary": "Technicians arrive on site only to find the spare part missing, the equipment locked in production, or no escort available.",
+        "deliverable_badge": "Visit readiness gate + feasible dispatch list",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Help me screen and schedule our upcoming field-service or maintenance visits below using the Applied Operations Management Handbook (AOM).\n1. Separate jobs that are truly visit-ready (confirmed fault scope, reserved spares on the van, verified site access window, and required safety permit) from jobs needing a short pre-visit check first.\n2. Sequence confirmed visits around travel corridors and fixed access windows without breaking existing critical-asset commitments.\n3. Flag which jobs should be held back from dispatch until one specific prerequisite is confirmed, drafting the 2-line pre-visit confirmation message.\nLeave our dispatch board and work orders unchanged.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nUpcoming work orders and technician availability (write in English, Russian, or your working language):\n[Paste 4–10 lines describing open maintenance tickets, technician skills, spare-part status, site access windows, and travel constraints here]",
+        "visible_demo_body": "Screen and schedule tomorrow's field visits for this sample HVAC & refrigeration service team using the Applied Operations Management Handbook (AOM):\n'Two senior technicians available 08:00–17:00 tomorrow (Zones East & Central). Five open work orders: (1) Hospital cold-room compressor alarm (contractual 4h response, compressor relay in van stock, access 08:30–11:00), (2) Supermarket display-case leak (needs R-448A cylinder currently out of stock at depot until 13:00, site access any time), (3) Office tower chiller annual PM (requires building roof key + crane permit not yet signed by facility manager, 4h job), (4) Bakery walk-in freezer fan replacement (fan motor confirmed in bin B4, access 11:00–14:00, 15 min from Hospital), (5) Restaurant intermittent thermostat fault (no error code logged yet, customer only available after 15:00). Leave dispatch board unchanged.'"
+      },
+      "agent_face": {
+        "entry_section": "OM.G12:readiness",
+        "recommended_units": [
+          "OM.P04",
+          "OM.P14"
+        ],
+        "recommended_max_bytes": 65536,
+        "first_turn_mode": "direct_draft",
+        "my_case_template": "Use the Applied Operations Management Handbook (AOM). Read OM.G12:readiness and call read_materials [\"OM.P04\", \"OM.P14\"] with max_bytes: 65536.\n\nMy open field work orders and technician windows:\n[Paste open jobs, spare availability, site access/permit status, technician count, and contractual response commitments]\n\nIn your first reply, classify each job as dispatch-ready, bounded pre-visit prep/diagnosis, or held for missing spares/access, propose a feasible day route respecting access windows, and draft short pre-visit confirmation checks. Leave dispatch boards and customer messages unsent. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+        "demo_prompt": "Use the Applied Operations Management Handbook (AOM). Demo case (synthetic data):\nRead OM.G12:readiness and call read_materials [\"OM.P04\", \"OM.P14\"] (max_bytes: 65536).\nTwo senior HVAC technicians (08:00-17:00): (1) Hospital cold-room alarm (4h SLA, relay on van, access 08:30-11:00), (2) Supermarket leak (refrigerant arrives at depot 13:00), (3) Office chiller PM (4h, roof key & permit unsigned), (4) Bakery freezer fan (motor in bin B4, access 11:00-14:00, 15 min from Hospital), (5) Restaurant intermittent thermostat (no error code, access after 15:00).\nSeparate dispatch-ready visits from prep/held jobs and build a feasible schedule without wasted truck rolls.\nLeave dispatch board unchanged."
+      }
+    },
+    {
+      "id": "mro-2",
+      "kind": "industry",
+      "group": "Maintenance & Field",
+      "human_face": {
+        "role_label": "Maintenance & Field",
+        "title": "Stop repeat breakdowns after 'completed' repairs",
+        "summary": "Field tickets close on the first visit, yet the same machines fail again within 14 days and warranty call-backs eat technician hours.",
+        "deliverable_badge": "Repeat-failure audit + return-to-service check",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Help me investigate why assets keep failing shortly after 'completed' maintenance visits using the Applied Operations Management Handbook (AOM).\n1. Separate incomplete return-to-service verification (closed after resetting an alarm rather than testing under load) from misdiagnosis, wrong spares, or operator misuse.\n2. Check whether first-time-fix metrics are hiding call-backs by opening new ticket numbers or excluding follow-up visits.\n3. Propose one fast audit of 10 recent repeat failures and a concise return-to-service evidence checklist technicians can complete on site.\nLeave our CMMS records and technician KPIs unchanged.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nRepeat breakdown pattern and ticket records (write in English, Russian, or your working language):\n[Paste 4–10 lines describing which assets repeat-fail, time between visits, how closure is verified, and what leads disagree on here]",
+        "visible_demo_body": "Audit this sample repeat-breakdown problem using the Applied Operations Management Handbook (AOM):\n'Our forklift fleet maintenance contractor reports 91% First-Time-Fix Rate, yet 28% of hydraulic-lift repairs trigger another call-out within 10 days. Dispatch opens a fresh work order whenever a different operator reports the fault, so repeat visits rarely link to the original ticket. Field supervisors blame cheap aftermarket seals; warehouse managers say technicians clear fault codes and leave before testing a full-load lift cycle because they are paid per closed ticket. Leave CMMS records unchanged.'"
+      },
+      "agent_face": {
+        "entry_section": "OM.G12:repeat-work",
+        "recommended_units": [
+          "OM.P08",
+          "OM.P02",
+          "OM.M01"
+        ],
+        "recommended_max_bytes": 49152,
+        "first_turn_mode": "direct_draft",
+        "my_case_template": "Use the Applied Operations Management Handbook (AOM). Read OM.G12:repeat-work and OM.P02:claim-reach-and-selection-traps, then call read_materials [\"OM.P08\", \"OM.P02\", \"OM.M01\"] with max_bytes: 49152.\n\nMy repeat-breakdown pattern and closure evidence:\n[Describe asset class, repeat window, how First-Time-Fix is counted, and competing explanations from technicians, supervisors, or operators]\n\nIn your first reply, expose how ticket-closure counting masks repeat work, separate competing failure causes with one discriminating check on 10 recent repeat cases, and specify the minimum load-tested return-to-service proof before closure. Leave CMMS records unchanged. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+        "demo_prompt": "Use the Applied Operations Management Handbook (AOM). Demo case (synthetic data):\nRead OM.G12:repeat-work and OM.P02:claim-reach-and-selection-traps, then call read_materials [\"OM.P08\", \"OM.P02\", \"OM.M01\"] (max_bytes: 49152).\nForklift contractor reports 91% First-Time-Fix, yet 28% of hydraulic-lift repairs fail again within 10 days. Dispatch opens fresh tickets when a different operator calls. Supervisors blame aftermarket seals; warehouse blames technicians clearing codes without a full-load test because pay is per closed ticket.\nExpose the metric trap, design a 10-case discriminating check, and define minimum return-to-service evidence.\nLeave CMMS records unchanged."
+      }
+    },
+    {
+      "id": "mro-3",
+      "kind": "industry",
+      "group": "Maintenance & Field",
+      "human_face": {
+        "role_label": "Maintenance & Field",
+        "title": "Break the firefighting loop between PM and emergency call-outs",
+        "summary": "Urgent breakdowns constantly pull technicians off preventive maintenance, which creates even more breakdowns next month.",
+        "deliverable_badge": "PM vs. reactive capacity split + transition rule",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Help me redesign how our maintenance team balances planned preventive maintenance (PM) against emergency call-outs using the Applied Operations Management Handbook (AOM).\n1. Diagnose whether the real constraint is total technician hours, missing condition-based triage (servicing healthy assets on fixed calendars), or unprotected PM windows.\n2. Separate critical-asset failures that genuinely require immediate dispatch from non-urgent faults that can wait for a planned window.\n3. Propose a bounded 4-week shift from firefighting to protected PM windows, with explicit triage rules and leading indicators to verify breakdowns actually drop.\nLeave our CMMS schedules and contracts unchanged.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nCurrent PM backlog and emergency load (write in English, Russian, or your working language):\n[Paste 4–10 lines describing team size, % reactive vs. planned hours, overdue PMs, and what leadership proposes to fix it here]",
+        "visible_demo_body": "Evaluate this sample maintenance firefighting problem using the Applied Operations Management Handbook (AOM):\n'Our 8-technician plant maintenance crew spends 72% of its week on emergency breakdowns, leaving 65 monthly PM checklists overdue. Operations leadership proposes hiring 2 more technicians and mandating weekend overtime until PM compliance hits 95%. However, 40% of our overdue PM checklists are routine monthly inspections on low-criticality conveyors that have not failed in 3 years, while 3 aging packaging sealers cause half of all emergency stoppages. Leave CMMS schedules unchanged.'"
+      },
+      "agent_face": {
+        "entry_section": "OM.G12:policy",
+        "recommended_units": [
+          "OM.P03",
+          "OM.P19"
+        ],
+        "recommended_max_bytes": 65536,
+        "first_turn_mode": "scale_gate_with_record",
+        "my_case_template": "Use the Applied Operations Management Handbook (AOM). Read OM.G12:policy and OM.P03:temporal-roles-and-shifting-constraints, then call read_materials [\"OM.P03\", \"OM.P19\"] with max_bytes: 65536.\n\nMy PM vs. emergency maintenance situation:\n[Describe crew size, reactive vs. planned hour split, overdue PM backlog, top failure assets, and any proposed hiring or overtime mandate]\n\nIn your first reply, separate critical-asset failure drivers from low-value calendar PM compliance, diagnose what is actually constraining reliability right now, ask about the scale of improvement sought, and outline a protected-capacity trial focused on top failure modes before hiring or mandating overtime. Leave CMMS schedules unchanged. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+        "demo_prompt": "Use the Applied Operations Management Handbook (AOM). Demo case (synthetic data):\nRead OM.G12:policy and OM.P03:temporal-roles-and-shifting-constraints, then call read_materials [\"OM.P03\", \"OM.P19\"] (max_bytes: 65536).\nAn 8-tech plant maintenance crew spends 72% of time on emergencies with 65 overdue PMs. Leadership proposes hiring 2 techs and weekend overtime to reach 95% PM compliance. Yet 40% of overdue PMs are low-criticality conveyors with 0 failures in 3 years, while 3 aging sealers cause half of all stoppages.\nDiagnose the real constraint, question blanket PM compliance, and outline a bounded protected-window shift targeting the 3 sealers first.\nLeave CMMS schedules unchanged."
+      }
+    },
+    {
+      "id": "svc-1",
+      "kind": "industry",
+      "group": "Scheduled Service",
+      "human_face": {
+        "role_label": "Scheduled Service",
+        "title": "Decide whether to fit a walk-in before the next appointment",
+        "summary": "Squeezing one urgent walk-in into a tight clinic, salon, or service bay looks harmless until every booked client waits 40 minutes.",
+        "deliverable_badge": "Walk-in admission rule + wait-time boundary",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Help me decide whether to admit a walk-in or urgent add-on into our appointment schedule below using the Applied Operations Management Handbook (AOM).\n1. Check joint availability across all required resources (specialist, room/bay, equipment, and turnover time)—not just one open calendar line.\n2. Calculate the realistic spill-over risk onto already-booked customers if the walk-in runs 10–15 minutes long or needs an extra step.\n3. Give a clear admit / bounded-triage / offer-later-slot decision plus a polite, honest 2-sentence script for the customer.\nLeave our booking calendar and SMS notifications unchanged.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nCurrent schedule and walk-in request (write in English, Russian, or your working language):\n[Paste 4–10 lines describing remaining booked slots, rooms/staff available, walk-in service needed, and typical duration spread here]",
+        "visible_demo_body": "Decide whether to admit this sample walk-in using the Applied Operations Management Handbook (AOM):\n'Dental clinic at 10:15. Hygienist A just had a 10:15 cancellation and her next booked cleaning is at 11:00 (45 min open). A walk-in patient arrives with a chipped front tooth asking for an urgent repair. Dentist B is booked solid until 12:30, and X-ray room turnover takes 10 minutes. Hygienist A can do an initial X-ray and exam in 20 minutes, but the actual composite repair needs Dentist B for 25–35 minutes. Should we take the walk-in into the 10:15 gap, and what should front desk promise? Leave booking calendar unchanged.'"
+      },
+      "agent_face": {
+        "entry_section": "OM.G15:walk-in",
+        "recommended_units": [
+          "OM.P07",
+          "OM.M02"
+        ],
+        "recommended_max_bytes": 49152,
+        "first_turn_mode": "direct_draft",
+        "my_case_template": "Use the Applied Operations Management Handbook (AOM). Read OM.G15:walk-in and call read_materials [\"OM.P07\", \"OM.M02\"] with max_bytes: 49152.\n\nMy current appointment schedule and walk-in request:\n[Describe open gap, required specialists/rooms/equipment, realistic service-time spread, and booked customers right after]\n\nIn your first reply, check joint resource availability (including turnover and variability), show which booked appointments would be displaced if full service is started now, recommend a clear admit / split-triage / later-slot decision, and draft a calm front-desk explanation. Leave calendars and messages unsent. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+        "demo_prompt": "Use the Applied Operations Management Handbook (AOM). Demo case (synthetic data):\nRead OM.G15:walk-in and call read_materials [\"OM.P07\", \"OM.M02\"] (max_bytes: 49152).\nDental clinic at 10:15: Hygienist A has a 45-min gap (10:15-11:00) from a cancellation. A walk-in arrives with a chipped tooth. Dentist B is fully booked until 12:30; X-ray turnover takes 10 min. Hygienist A can do exam+X-ray (20 min), but repair needs Dentist B (25-35 min).\nCheck joint availability, separate triage from full repair, show displacement risk, and draft the exact front-desk offer.\nLeave booking calendar unchanged."
+      }
+    },
+    {
+      "id": "svc-2",
+      "kind": "industry",
+      "group": "Scheduled Service",
+      "human_face": {
+        "role_label": "Scheduled Service",
+        "title": "Recover a disrupted day after lateness or equipment delays",
+        "summary": "Two late arrivals and a delayed room have pushed the afternoon schedule 35 minutes behind, and waiting customers are getting frustrated.",
+        "deliverable_badge": "Schedule recovery plan + honest customer updates",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Help me recover our disrupted appointment schedule below using the Applied Operations Management Handbook (AOM).\n1. Separate what can still be served on time (by swapping rooms, splitting prep steps, or re-sequencing ready arrivals) from slots that must genuinely shift.\n2. Identify safe fallback offers (shorter confirmed scope today, priority rebooking, or truthful new arrival time) instead of letting everyone sit in the lobby.\n3. Produce a revised afternoon sequence and two short, honest messages for customers whose start times will move.\nLeave booking systems and customer messages unsent.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nDisrupted schedule and remaining bookings (write in English, Russian, or your working language):\n[Paste 4–10 lines describing current delay, remaining booked customers, room/bay constraints, and which arrivals are already on site here]",
+        "visible_demo_body": "Recover this sample disrupted auto-service schedule using the Applied Operations Management Handbook (AOM):\n'Tire & brake service center at 13:30. Lift Bay 2 is out of service for 2 hours due to a hydraulic lock, leaving only Bay 1 and Bay 3 operational. Remaining afternoon bookings: (1) 13:30 oil + tire rotation (customer waiting in lobby, 45 min), (2) 14:00 full brake-pad + rotor replacement (car dropped off, pickup promised 17:00, 90 min), (3) 14:15 wheel alignment (needs Bay 3 alignment rack specifically, customer waiting, 45 min), (4) 15:00 battery + diagnostics check (no lift needed, 30 min), (5) 15:30 seasonal tire swap (customer driving in, 40 min). Leave booking system and SMS unsent.'"
+      },
+      "agent_face": {
+        "entry_section": "OM.G15:changes-and-offers",
+        "recommended_units": [
+          "OM.P09",
+          "OM.P06"
+        ],
+        "recommended_max_bytes": 65536,
+        "first_turn_mode": "direct_draft",
+        "my_case_template": "Use the Applied Operations Management Handbook (AOM). Read OM.G15:changes-and-offers and call read_materials [\"OM.P09\", \"OM.P06\"] with max_bytes: 65536.\n\nMy disrupted schedule and remaining appointments:\n[Describe what caused the delay, remaining capacity/rooms/bays, waiting vs. drop-off customers, and promised finish times]\n\nIn your first reply, build a feasible recovery sequence that protects waiting customers and fixed equipment constraints, identify any booking that needs a fallback offer or honest reschedule, and draft clear customer updates. Leave booking systems and messages unsent. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+        "demo_prompt": "Use the Applied Operations Management Handbook (AOM). Demo case (synthetic data):\nRead OM.G15:changes-and-offers and call read_materials [\"OM.P09\", \"OM.P06\"] (max_bytes: 65536).\nAuto-service center at 13:30: Lift Bay 2 is down until 15:30; Bays 1 & 3 are working. Bookings: (1) 13:30 oil+rotation (waiting, 45m), (2) 14:00 brakes+rotors (drop-off due 17:00, 90m), (3) 14:15 alignment (needs Bay 3 specifically, waiting, 45m), (4) 15:00 battery+diag (no lift needed, 30m), (5) 15:30 tire swap (driving in, 40m).\nBuild a feasible afternoon bay sequence and draft any customer notice needed.\nLeave booking systems and messages unsent."
+      }
+    },
+    {
+      "id": "svc-3",
+      "kind": "industry",
+      "group": "Scheduled Service",
+      "human_face": {
+        "role_label": "Scheduled Service",
+        "title": "Rethink overbooking, slot lengths, and buffer policy",
+        "summary": "Clinicians or staff complain of idle gaps after no-shows, yet management's overbooking rule creates chaotic lobby waits every afternoon.",
+        "deliverable_badge": "Booking-policy diagnosis + bounded pilot",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Help me evaluate our booking template, no-show overbooking rule, or buffer-slot proposal below using the Applied Operations Management Handbook (AOM).\n1. Separate the competing causes of lobby waits and idle gaps (mismatched slot lengths, late intake/prep, high no-show segments, or unbuffered urgent add-ons).\n2. Explain why blanket overbooking or tighter slot templates often amplify afternoon cascades instead of raising completed visits.\n3. Propose a bounded 2-week template adjustment (such as targeted confirmation, split slot classes, or protected catch-up buffers) with clear metrics to test whether both wait time and completed visits improve.\nLeave our booking rules unchanged.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nCurrent booking rules, no-show rate, and wait complaints (write in English, Russian, or your working language):\n[Paste 4–10 lines describing slot lengths, no-show rates, afternoon delays, and the policy change being proposed here]",
+        "visible_demo_body": "Evaluate this sample clinic overbooking proposal using the Applied Operations Management Handbook (AOM):\n'Outpatient diagnostics clinic runs uniform 20-minute appointment slots from 08:00 to 17:00. Overall no-show rate is 14%, so operations proposes double-booking 2 slots every morning and 2 every afternoon to recover lost revenue. Meanwhile, average patient wait time already jumps from 6 minutes at 09:00 to 42 minutes by 15:00, and reception notes that first-time referrals regularly take 30–35 minutes because intake paperwork is incomplete at arrival. Leave booking templates unchanged.'"
+      },
+      "agent_face": {
+        "entry_section": "OM.G15:protection-and-load",
+        "recommended_units": [
+          "OM.P13",
+          "OM.P03"
+        ],
+        "recommended_max_bytes": 65536,
+        "first_turn_mode": "scale_gate_with_record",
+        "my_case_template": "Use the Applied Operations Management Handbook (AOM). Read OM.G15:protection-and-load, OM.P13:plural-framing-and-boundary, and OM.P03:temporal-roles-and-shifting-constraints, then call read_materials [\"OM.P13\", \"OM.P03\"] with max_bytes: 65536.\n\nMy booking policy and wait-time pattern:\n[Describe slot lengths, no-show rate, how wait times evolve across the day, intake/readiness issues, and the proposed overbooking or template change]\n\nIn your first reply, quarantine the proposed overbooking rule, compare rival explanations (slot-length mismatch, unready intake, no-show clustering) with one discriminating check on a week of appointment logs, and ask about the scale of improvement sought before proposing a bounded template test. Leave booking templates unchanged. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+        "demo_prompt": "Use the Applied Operations Management Handbook (AOM). Demo case (synthetic data):\nRead OM.G15:protection-and-load, OM.P13:plural-framing-and-boundary, and OM.P03:temporal-roles-and-shifting-constraints, then call read_materials [\"OM.P13\", \"OM.P03\"] (max_bytes: 65536).\nDiagnostics clinic uses uniform 20-min slots (08:00-17:00) with a 14% no-show rate. Operations proposes double-booking 4 slots/day. Yet patient wait already climbs from 6 min at 09:00 to 42 min by 15:00, and first-time referrals take 30-35 min due to incomplete intake.\nQuarantine the overbooking proposal, lay out rival frames and one discriminating check on recent logs, and outline a bounded pilot.\nLeave booking templates unchanged."
+      }
+    },
+    {
+      "id": "adm-1",
+      "kind": "industry",
+      "group": "Back-Office & Cases",
+      "human_face": {
+        "role_label": "Back-Office & Cases",
+        "title": "Unblock a stalled claim, application, or account correction",
+        "summary": "An administrative case bounces between intake, compliance, and billing for weeks because nobody verified what evidence and authority the next step actually requires.",
+        "deliverable_badge": "Case readiness checklist + next-owner handoff",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Help me unblock the stalled administrative case, claim, or account correction below using the Applied Operations Management Handbook (AOM).\n1. Separate what evidence is already verified from what single missing document, approval authority, or system action is actually holding the case.\n2. Identify where the case fell between teams (e.g., approved in email but never settled in the billing/account system).\n3. Draft a crisp, complete handoff note to the next owning desk plus one plain-language status update for the applicant or customer.\nLeave our CRM, ERP, and outbound emails unsent.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nStalled case timeline and current blocker (write in English, Russian, or your working language):\n[Paste 4–10 lines describing what the applicant/customer requested, which teams touched it, what is approved vs. executed, and what is stuck here]",
+        "visible_demo_body": "Unblock this sample stalled back-office case using the Applied Operations Management Handbook (AOM):\n'An enterprise customer requested a retroactive tax-exemption credit ($14,200) across 3 invoices 18 days ago. Support logged the ticket and attached the customer's state certificate. Tax Compliance replied \"certificate looks valid\" in an internal comment 9 days ago, so Support told the customer the refund was approved. Today the customer escalated because their balance still shows overdue and automated dunning notices went out. Billing says they never received a signed credit-memo authorization above the $10,000 threshold, and the state certificate is missing the parent-entity DBA name required for ERP posting. Leave CRM and emails unsent.'"
+      },
+      "agent_face": {
+        "entry_section": "OM.G16:prepare-next-operation",
+        "recommended_units": [
+          "OM.P04",
+          "OM.P12"
+        ],
+        "recommended_max_bytes": 65536,
+        "first_turn_mode": "direct_draft",
+        "my_case_template": "Use the Applied Operations Management Handbook (AOM). Read OM.G16:prepare-next-operation and call read_materials [\"OM.P04\", \"OM.P12\"] with max_bytes: 65536.\n\nMy stalled administrative case details:\n[Describe the request, timeline, evidence collected, approvals given vs. required authority, and where execution stalled]\n\nIn your first reply, separate verified facts from missing evidence/authority, map the broken handoff between approval and execution, prepare a complete ready-to-execute handoff package for the next owner, and draft an honest customer update. Leave CRM records and messages unsent. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+        "demo_prompt": "Use the Applied Operations Management Handbook (AOM). Demo case (synthetic data):\nRead OM.G16:prepare-next-operation and call read_materials [\"OM.P04\", \"OM.P12\"] (max_bytes: 65536).\nA $14,200 retroactive tax-exemption credit has stalled for 18 days. Tax Compliance commented 'certificate looks valid' and Support told the client it was approved, yet dunning notices went out. Billing lacks >$10k signed authorization and the certificate omits the parent DBA name needed for ERP posting.\nMap the evidence, authority, and handoff gaps, list the exact sequence to pause dunning and settle the credit, and draft the customer update.\nLeave CRM and emails unsent."
+      }
+    },
+    {
+      "id": "adm-2",
+      "kind": "industry",
+      "group": "Back-Office & Cases",
+      "human_face": {
+        "role_label": "Back-Office & Cases",
+        "title": "Stop premature case closures and repeat escalations",
+        "summary": "Back-office desks mark cases 'Resolved' when a form is forwarded or a batch job is queued, yet customers keep writing back because nothing actually changed on their account.",
+        "deliverable_badge": "Closure verification rule + rework check",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Help me stop premature case closures and repeat escalations in our back-office workflow below using the Applied Operations Management Handbook (AOM).\n1. Distinguish internal task completion ('sent to Finance,' 'script queued') from confirmed execution and a usable result in the recipient's account or hands.\n2. Trace where 'closed' cases generate hidden repeat contacts, manual exceptions, or compliance risk.\n3. Define a lightweight closure-verification standard (what proof must exist before closing) and one quick audit of recent reopened cases.\nLeave our ticketing rules and agent scorecards unchanged.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nClosure rules and repeat-contact symptoms (write in English, Russian, or your working language):\n[Paste 4–10 lines describing case types, when agents currently close tickets, why recipients write back, and what SLA pressures exist here]",
+        "visible_demo_body": "Audit this sample premature-closure pattern using the Applied Operations Management Handbook (AOM):\n'Our banking operations desk handles wire-recall and fee-reversal cases under a strict 48-hour ticket-closure SLA. Agents currently close tickets as soon as they submit the nightly settlement batch entry. Last month 96% of tickets met the 48-hour SLA, yet 23% of customers called or wrote back within 5 days because roughly 1 in 6 batch entries failed overnight validation (account mismatch or closed beneficiary IBAN) and sat in an unmonitored exception report while the customer ticket was already marked Resolved. Leave ticketing rules unchanged.'"
+      },
+      "agent_face": {
+        "entry_section": "OM.G16:closing-and-continuation",
+        "recommended_units": [
+          "OM.P08",
+          "OM.P16"
+        ],
+        "recommended_max_bytes": 49152,
+        "first_turn_mode": "direct_draft",
+        "my_case_template": "Use the Applied Operations Management Handbook (AOM). Read OM.G16:closing-and-continuation and call read_materials [\"OM.P08\", \"OM.P16\"] with max_bytes: 49152.\n\nMy case-closure and repeat-contact situation:\n[Describe case types, current closure trigger, downstream settlement/execution steps, repeat-contact rate, and SLA targets]\n\nIn your first reply, separate internal handoff from confirmed recipient-usable settlement, show how the current closure trigger manufactures repeat contacts, propose a minimum settlement-confirmed closure rule, and specify one sample check to quantify unmonitored exceptions. Leave ticketing rules unchanged. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+        "demo_prompt": "Use the Applied Operations Management Handbook (AOM). Demo case (synthetic data):\nRead OM.G16:closing-and-continuation and call read_materials [\"OM.P08\", \"OM.P16\"] (max_bytes: 49152).\nBanking ops closes wire-recall and fee-reversal tickets when submitting the nightly settlement batch (96% meet 48h SLA), yet 23% of customers escalate within 5 days because ~1 in 6 batch rows fail overnight validation into an unmonitored exception log.\nSeparate submission from settled outcome, define minimum closure proof, and outline a 1-week exception check.\nLeave ticketing rules unchanged."
+      }
+    },
+    {
+      "id": "adm-3",
+      "kind": "industry",
+      "group": "Back-Office & Cases",
+      "human_face": {
+        "role_label": "Back-Office & Cases",
+        "title": "Diagnose a growing back-office backlog before adding rules",
+        "summary": "Case backlogs double every quarter; one team demands stricter intake forms while another demands more analysts, without proving what is driving the queue.",
+        "deliverable_badge": "Backlog frame comparison + discriminating check",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Help me diagnose our growing back-office case backlog below before approving new headcount or stricter intake rules, using the Applied Operations Management Handbook (AOM).\n1. Separate competing explanations for the growing queue: incoming volume growth, high rework from incomplete submissions, a single approval bottleneck, or distorted closure metrics.\n2. Check whether closed-case cycle times are masking older stalled cases still sitting open in the backlog.\n3. Propose one fast, low-effort sample check on open and recently closed cases that distinguishes the rival explanations before changing policy or staffing.\nLeave our CRM queues and staffing plans unchanged.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nBacklog numbers and competing proposals (write in English, Russian, or your working language):\n[Paste 4–10 lines describing open backlog trend, intake volume, rework/approval steps, and what different managers propose to change here]",
+        "visible_demo_body": "Diagnose this sample growing back-office backlog using the Applied Operations Management Handbook (AOM):\n'Our vendor-onboarding & KYB desk backlog grew from 110 to 290 open cases in 8 weeks, even though weekly new submissions stayed flat at ~95/week and average closed-case turnaround still reads 3.8 days. Compliance leads want to hire 3 more analysts; Procurement wants to block submissions unless vendors upload a 14-document packet upfront. Analysts mention that 2 senior risk sign-offs are required for cross-border vendors (now 35% of intake vs. 15% last quarter) and that 45% of open cases are waiting on a single Legal reviewer who only reviews KYB files on Tuesdays and Fridays. Leave queues and staffing unchanged.'"
+      },
+      "agent_face": {
+        "entry_section": "OM.G16:flow-and-capacity",
+        "recommended_units": [
+          "OM.P02",
+          "OM.P13"
+        ],
+        "recommended_max_bytes": 65536,
+        "first_turn_mode": "scale_gate_with_record",
+        "my_case_template": "Use the Applied Operations Management Handbook (AOM). Read OM.G16:flow-and-capacity, OM.P02:claim-reach-and-selection-traps, and OM.P13:plural-framing-and-boundary, then call read_materials [\"OM.P02\", \"OM.P13\"] with max_bytes: 65536.\n\nMy back-office backlog and competing proposals:\n[Describe backlog growth, intake volume/mix, closed-case turnaround stats, approval/rework steps, and proposed policy or hiring fixes]\n\nIn your first reply, quarantine the proposed fixes, expose any closed-case selection bias hiding aged open cases, compare 2-3 rival frames with one discriminating check on a sample of open cases, and ask about the scale of improvement sought before selecting an intervention. Leave queues and staffing plans unchanged. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
+        "demo_prompt": "Use the Applied Operations Management Handbook (AOM). Demo case (synthetic data):\nRead OM.G16:flow-and-capacity, OM.P02:claim-reach-and-selection-traps, and OM.P13:plural-framing-and-boundary, then call read_materials [\"OM.P02\", \"OM.P13\"] (max_bytes: 65536).\nVendor-onboarding/KYB backlog grew from 110 to 290 open cases in 8 weeks while weekly intake stayed flat (~95/wk) and closed-case average reads 3.8 days. Compliance wants 3 more analysts; Procurement wants a mandatory 14-doc packet. Cross-border mix rose from 15% to 35%, and 45% of open cases wait on one Legal reviewer working KYB Tuesdays/Fridays.\nQuarantine both proposals, expose the closed-case selection trap, compare rival frames, and propose one discriminating check.\nLeave queues and staffing unchanged."
       }
     }
   ]
