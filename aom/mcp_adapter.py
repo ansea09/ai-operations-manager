@@ -147,7 +147,20 @@ def make_mcp(library, *, public=False, contact_guidance=''):
         try:
             result = await anyio.to_thread.run_sync(library.call, {'tool': name, 'arguments': arguments})
         except Exception:
-            return types.CallToolResult(content=[types.TextContent(type='text', text='Unsupported library operation.')], is_error=True)
+            error_envelope = {
+                'status': 'error',
+                'error': {
+                    'code': 'unavailable',
+                    'message': 'The library operation is unavailable.',
+                },
+            }
+            if name in DESCRIPTIONS:
+                error_envelope['tool'] = name
+                error_envelope['snapshot'] = 'unavailable'
+            return types.CallToolResult(
+                content=[types.TextContent(type='text', text=json.dumps(error_envelope, ensure_ascii=False))],
+                is_error=True,
+            )
         envelope = dict(result)
         hint = response_guidance(result)
         if public and result.get('error', {}).get('code') == 'snapshot_mismatch' and name in {'read_section', 'read_pattern'}:

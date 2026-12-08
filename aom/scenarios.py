@@ -45,7 +45,7 @@ PRIVACY_PROMPT_GUARD = (
 )
 PROMPT_MODE_ARGUMENT = {
     "name": "mode",
-    "description": "my_case (default template) or demo (ready 6-line IT example)",
+    "description": "my_case (default template) or demo (ready 6-line synthetic example)",
     "required": False,
 }
 

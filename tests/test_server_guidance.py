@@ -818,6 +818,28 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             with self.assertRaises(MCPError):
                 await client.list_prompts()
 
+    async def test_unexpected_tool_exception_returns_single_json_error_envelope(self):
+        async with self.session() as (client, _):
+            with patch.object(self.app.state.library, 'call', side_effect=RuntimeError('secret internal traceback detail')):
+                response = await client.call_tool('get_corpus_status', {})
+            self.assertTrue(response.is_error)
+            self.assertEqual(1, len(response.content))
+            raw_text = response.content[0].text
+            self.assertNotIn('secret internal traceback detail', raw_text)
+            payload = json.loads(raw_text)
+            self.assertEqual('error', payload['status'])
+            self.assertEqual('unavailable', payload['error']['code'])
+            self.assertEqual('get_corpus_status', payload['tool'])
+            self.assertEqual('unavailable', payload['snapshot'])
+
+            unknown = await client.call_tool('nonexistent_operation', {})
+            self.assertTrue(unknown.is_error)
+            self.assertEqual(1, len(unknown.content))
+            unknown_payload = json.loads(unknown.content[0].text)
+            self.assertEqual('error', unknown_payload['status'])
+            self.assertEqual('unavailable', unknown_payload['error']['code'])
+            self.assertNotIn('nonexistent_operation', unknown.content[0].text)
+
     async def test_stdio_without_skill_directory(self):
         params = StdioServerParameters(command=sys.executable,args=['-B','-m','aom','stdio','--store',str(self.store)],cwd=str(self.source))
         async with stdio_client(params) as (read,write):

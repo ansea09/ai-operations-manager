@@ -177,6 +177,44 @@ class PublicPackageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'cannot hash itself'):
             CHECK.check(self.root, refresh=True)
 
+    def test_package_version_must_match_aom_module_version(self):
+        init_path = self.root / 'aom/__init__.py'
+        init_path.parent.mkdir(parents=True, exist_ok=True)
+        raw = b'__version__ = "synthetic-fixture"\n'
+        init_path.write_bytes(raw)
+        self.manifest['files'].append({
+            'path': 'aom/__init__.py',
+            'sha256': CHECK.digest(raw),
+            'bytes': len(raw),
+            'license': 'MIT',
+        })
+        self.manifest['files'].sort(key=lambda row: row['path'])
+        self.save()
+        self.assertEqual('synthetic-fixture', CHECK.check(self.root)['package_version'])
+
+        mismatched = b'__version__ = "0.99.0"\n'
+        init_path.write_bytes(mismatched)
+        self.row('aom/__init__.py')['sha256'] = CHECK.digest(mismatched)
+        self.row('aom/__init__.py')['bytes'] = len(mismatched)
+        self.save()
+        with self.assertRaisesRegex(ValueError, 'Package version mismatch'):
+            CHECK.check(self.root)
+        with self.assertRaisesRegex(ValueError, 'Package version mismatch'):
+            CHECK.check(self.root, refresh=True)
+
+        missing = b'"""No version constant."""\n'
+        init_path.write_bytes(missing)
+        self.row('aom/__init__.py')['sha256'] = CHECK.digest(missing)
+        self.row('aom/__init__.py')['bytes'] = len(missing)
+        self.save()
+        with self.assertRaisesRegex(ValueError, 'Missing string __version__'):
+            CHECK.check(self.root)
+
+    def test_repository_package_version_matches_module_version(self):
+        import aom
+        result = CHECK.check(ROOT)
+        self.assertEqual(aom.__version__, result['package_version'])
+
 
 if __name__ == '__main__':
     unittest.main()

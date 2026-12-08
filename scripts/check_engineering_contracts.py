@@ -440,7 +440,7 @@ def check_onboarding_scenarios(root):
         if not isinstance(gid, str) or not gid.strip():
             errors.append('onboarding-scenarios.json: group missing non-empty id')
             continue
-        if group.get('kind') not in {'core', 'role'}:
+        if group.get('kind') not in {'core', 'role', 'industry'}:
             errors.append(f'group {gid!r}: invalid kind {group.get("kind")!r}')
         for field in ('slug', 'label'):
             if not isinstance(group.get(field), str) or not group[field].strip():
@@ -493,7 +493,7 @@ def check_onboarding_scenarios(root):
             errors.append(f'onboarding-scenarios.json: duplicate scenario id {sid}')
             continue
         seen_ids.add(sid)
-        if item.get('kind') not in {'core', 'role'}:
+        if item.get('kind') not in {'core', 'role', 'industry'}:
             errors.append(f'{sid}: invalid kind {item.get("kind")!r}')
         if item.get('group') not in group_ids:
             errors.append(f'{sid}: unknown group {item.get("group")!r}')
