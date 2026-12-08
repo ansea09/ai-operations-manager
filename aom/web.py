@@ -1,6 +1,7 @@
 """Shared presentation for the human library and the MCP server identity."""
 from base64 import b64encode
 from datetime import datetime, timezone
+from functools import lru_cache
 from html import escape, unescape
 import json
 from pathlib import Path
@@ -16,17 +17,20 @@ from .scenarios import (
 
 
 ASSETS = Path(__file__).with_name('assets')
+UNIT_HUMAN_FACES_PATH = Path(__file__).resolve().parents[1] / 'corpus/en/contracts/unit-human-faces.json'
 MARK = '/assets/mark.svg'
 CATALOG = '/.well-known/ai-catalog.json'
 PUBLIC_MCP_URL = 'https://operationsmanagement.tools/mcp'
 SOURCE_REPO = 'https://github.com/ansea09/ai-operations-manager'
 LICENSING = SOURCE_REPO + '/blob/main/LICENSING.md'
+BRAND_NAME = 'Applied Operations Management Handbook'
+BRAND_SHORT = 'AOM Handbook'
 MARK_IMAGE = '<span class="brand-mark" aria-hidden="true"></span>'
 HERO_MEDIA = (
     '<div class="theme-media"><picture>'
     '<source srcset="/assets/handbook-mcp-dark.webp" media="(prefers-color-scheme: dark)">'
     '<img src="/assets/handbook-mcp-light.webp" width="800" height="800" '
-    'alt="Operations Management Handbook connected via MCP" loading="eager" decoding="async">'
+    'alt="Applied Operations Management Handbook connected via MCP" loading="eager" decoding="async">'
     '</picture></div>'
 )
 BOOK = (
@@ -36,13 +40,89 @@ BOOK = (
     '<div class="card-lines"></div></div></div>'
 )
 GENERIC_MY_CASE_PROMPT = (
-    'Use AI Operations Manager. Help me work through this operating question: '
+    'Use the Applied Operations Management Handbook (AOM). Help me work through this operating question: '
     '[describe what happened, who is affected, and what decision you need to make]. '
     'Separate known facts from assumptions, identify what to check first, and suggest a clear next step. '
     + PRIVACY_PROMPT_GUARD
 )
 SERVER_ADDRESS_RE = re.compile(r'<input id="server-address" readonly value="([^"]+)">')
 EXAMPLE_HREF_RE = re.compile(r'href="([^"]+)"')
+
+PRACTITIONER_RUBRICS = (
+    ('worked_examples', 'Start Here — Worked Examples'),
+    ('action_patterns', 'Action Patterns'),
+    ('calculation_models', 'Calculation & Cause Models'),
+    ('industry_guides', 'Industry & Domain Guides'),
+    ('tradeoffs', 'Trade-off Comparisons'),
+)
+
+GENRE_BADGE_LABELS = {
+    'case': 'Worked Example',
+    'pattern': 'Action Pattern',
+    'model': 'Calculation Model',
+    'guide': 'Domain Guide',
+    'tradeoff': 'Trade-off',
+    'agent_spec': 'AI Routing Spec',
+}
+
+
+@lru_cache(maxsize=1)
+def load_unit_human_faces():
+    """Load corpus/en/contracts/unit-human-faces.json in memory for human-facing web views."""
+    if not UNIT_HUMAN_FACES_PATH.is_file():
+        return {}
+    data = json.loads(UNIT_HUMAN_FACES_PATH.read_text(encoding='utf-8'))
+    units = data.get('units')
+    return units if isinstance(units, dict) else {}
+
+
+def genre_badge(kind, *, audience='practitioner'):
+    badge_key = 'agent_spec' if audience == 'agent_spec' else kind
+    label = GENRE_BADGE_LABELS.get(badge_key, kind.title())
+    return f'<span class="genre-badge genre-badge--{escape(badge_key, quote=True)}">{escape(label)}</span>'
+
+
+def at_a_glance_card(uid, face, *, available_scenarios=None):
+    """Render the practitioner At a glance summary card on /unit/{id}."""
+    if not face or face.get('audience') != 'practitioner':
+        return ''
+    minutes = face.get('reading_minutes')
+    read_time = f'<span class="read-time">~{int(minutes)} min read</span>' if isinstance(minutes, int) and minutes > 0 else ''
+    when_text = face.get('when_you_need_this', '')
+    get_text = face.get('what_you_get', '')
+    paired = face.get('paired_scenario_id')
+    cta = ''
+    if paired and (available_scenarios is None or paired in available_scenarios):
+        cta = (
+            '<p class="at-a-glance-actions">'
+            f'<a class="button" href="{escape(connect_url(paired), quote=True)}">'
+            'Apply this method with your AI →</a></p>'
+        )
+    return (
+        '<aside class="at-a-glance" aria-label="At a glance">'
+        '<div class="at-a-glance-head"><span class="at-a-glance-title">At a glance</span>'
+        + read_time + '</div>'
+        '<dl>'
+        '<dt>When you need this</dt><dd>' + escape(when_text) + '</dd>'
+        '<dt>What you get</dt><dd>' + escape(get_text) + '</dd>'
+        '</dl>' + cta + '</aside>'
+    )
+
+
+def agent_spec_banner(catalogue_url='/catalogue'):
+    """Render the prominent barrier banner on internal AI specification units (OM.G04, G05, G08, G17)."""
+    target = catalogue_url or '/catalogue'
+    return (
+        '<aside class="agent-spec-banner" role="note" aria-label="Internal AI routing specification">'
+        '<p class="agent-spec-banner-title">INTERNAL AI ROUTING SPECIFICATION</p>'
+        '<p>This document is an internal routing, protocol, or bibliography specification read automatically by '
+        'MCP-connected AI assistants. If you are looking for practical methods, calculation models, or worked examples, '
+        'start in the practitioner handbook or launch a guided scenario.</p>'
+        '<p class="agent-spec-banner-actions">'
+        f'<a class="button" href="{escape(target, quote=True)}">Browse Handbook for Managers &amp; Teams</a>'
+        '<a class="button secondary" href="/connect?scenario=diagnose-case">Diagnose a case with your AI →</a>'
+        '</p></aside>'
+    )
 
 
 class Scenario(NamedTuple):
@@ -85,23 +165,25 @@ SCENARIOS = {
         'Leave the decision and any agreed follow-up for the participants to record.'),
 }
 
-REPLY_EXAMPLE = ('Use AI Operations Manager. Our report shows the average completion time for closed requests. '
-                 'A customer wants to know when their open request will be ready. '
-                 'What can I tell them now, and what should I check first?')
+REPLY_EXAMPLE = (
+    'Use the Applied Operations Management Handbook (AOM). Our report shows the average completion time for closed '
+    'requests. A customer wants to know when their open request will be ready. '
+    'What can I tell them now, and what should I check first?'
+)
 
 DEMO_PROMPTS = {
     'plan-work': (
-        'Use AI Operations Manager. Demo case (synthetic data): Plan one workday with two fixed review slots '
-        '(10:00-11:00 and 15:00-16:00) and five tasks: (1) finalize a client release note due today, '
+        'Use the Applied Operations Management Handbook (AOM). Demo case (synthetic data): Plan one workday with two '
+        'fixed review slots (10:00-11:00 and 15:00-16:00) and five tasks: (1) finalize a client release note due today, '
         '(2) triage 14 support escalations, (3) review a partner architecture proposal, (4) clean up next sprint '
         'backlog, and (5) prepare a quarterly summary due next week. Show what fits today, what to defer, '
         'the first action, and what could change the plan. Leave my calendar and trackers unchanged.'
     ),
     'answer-in-progress': REPLY_EXAMPLE,
     'prepare-case-review': (
-        'Use AI Operations Manager. Demo case (synthetic data): Prepare a 1-page review brief for a cross-team '
-        'meeting. Work items sit for 4-6 days between engineering completion and QA sign-off. One lead blames '
-        'unclear tickets; another blames shared staging contention. Set out the known facts, competing '
+        'Use the Applied Operations Management Handbook (AOM). Demo case (synthetic data): Prepare a 1-page review brief '
+        'for a cross-team meeting. Work items sit for 4-6 days between engineering completion and QA sign-off. One lead '
+        'blames unclear tickets; another blames shared staging contention. Set out the known facts, competing '
         'explanations, one check that distinguishes them, and the next step for each outcome.'
     ),
 }
@@ -113,8 +195,8 @@ def client_guides(mcp_url=PUBLIC_MCP_URL):
         (
             'claude-web',
             'claude.ai',
-            'Open Plugins -> Add -> Add custom connector. Name it AI Operations Manager, paste the server URL below, '
-            'choose No sign-in, and select Add.',
+            'Open Plugins -> Add -> Add custom connector. Name it Applied Operations Management Handbook, paste the '
+            'server URL below, choose No sign-in, and select Add.',
             mcp_url,
             'Copy URL',
             'claude.ai server URL',
@@ -122,8 +204,9 @@ def client_guides(mcp_url=PUBLIC_MCP_URL):
         (
             'claude-desktop',
             'Claude Desktop',
-            'Open Settings -> Connectors -> Add custom connector. Name it AI Operations Manager, paste the remote '
-            'Streamable HTTP URL below, choose No sign-in, and select Add (no local npm bridge required).',
+            'Open Settings -> Connectors -> Add custom connector. Name it Applied Operations Management Handbook, '
+            'paste the remote Streamable HTTP URL below, choose No sign-in, and select Add '
+            '(no local npm bridge required).',
             mcp_url,
             'Copy URL',
             'Claude Desktop server URL',
@@ -141,7 +224,7 @@ def client_guides(mcp_url=PUBLIC_MCP_URL):
             'cursor',
             'Cursor',
             'Add the Streamable HTTP server to .cursor/mcp.json (project or user settings):',
-            '{\n  "mcpServers": {\n    "ai-operations-manager": {\n      "url": ' + json_url + '\n    }\n  }\n}',
+            '{\n  "mcpServers": {\n    "operations-management": {\n      "url": ' + json_url + '\n    }\n  }\n}',
             'Copy config',
             'Cursor config',
         ),
@@ -149,7 +232,7 @@ def client_guides(mcp_url=PUBLIC_MCP_URL):
             'claude-code',
             'Claude Code CLI',
             'Register the remote HTTP server from your terminal (no login required):',
-            'claude mcp add --transport http ai-operations-manager ' + mcp_url,
+            'claude mcp add --transport http operations-management ' + mcp_url,
             'Copy command',
             'Claude Code command',
         ),
@@ -157,7 +240,7 @@ def client_guides(mcp_url=PUBLIC_MCP_URL):
             'codex',
             'Codex CLI',
             'Add the Streamable HTTP server from your terminal:',
-            'codex mcp add ai-operations-manager --url ' + mcp_url,
+            'codex mcp add operations-management --url ' + mcp_url,
             'Copy command',
             'Codex CLI command',
         ),
@@ -184,9 +267,9 @@ def privacy_note(*, official=True):
         )
     else:
         body = (
-            'This AI Operations Manager instance does not request, collect, store, or process personal data. '
-            'The application has no accounts, cookies, analytics trackers, data-collection forms, or request '
-            'access logs (<code>access_log=False</code>). Website search terms in URLs and read-only MCP tool '
+            'This Applied Operations Management Handbook (AOM) instance does not request, collect, store, or process '
+            'personal data. The application has no accounts, cookies, analytics trackers, data-collection forms, or '
+            'request access logs (<code>access_log=False</code>). Website search terms in URLs and read-only MCP tool '
             'arguments are matched in memory only against the public methods index without application logging or '
             'persistence — use general terms only, and keep personal data, employee or customer names, company '
             'identifiers, and confidential records in your local chat. '
@@ -199,7 +282,21 @@ def privacy_note(*, official=True):
     )
 
 
-def ai_contrast_block(reading_urls=None, *, example_link=''):
+def compact_privacy_strip(*, official=True):
+    subject = (
+        '<strong>operationsmanagement.tools</strong>' if official
+        else 'This Applied Operations Management Handbook instance'
+    )
+    link_label = 'Read the privacy guarantee' if official else 'Read the operator’s privacy notice'
+    return (
+        '<aside class="privacy-strip" aria-label="No personal data processing">'
+        '<p><strong>No personal data collected:</strong> ' + subject + ' has no accounts, cookies, analytics, or '
+        'request access logs (<code>access_log=False</code>). Keep case details in your local chat and send only '
+        'general operating terms. <a href="/privacy">' + link_label + '</a>.</p></aside>'
+    )
+
+
+def ai_contrast_block(reading_urls=None, *, example_link='', include_demo_cta=False):
     c02_url = reading_urls.get('OM.C02') if reading_urls else None
     if not c02_url and example_link:
         if match := EXAMPLE_HREF_RE.search(example_link):
@@ -211,10 +308,12 @@ def ai_contrast_block(reading_urls=None, *, example_link=''):
         f'<a href="{escape(p12_url, quote=True)}">Handoff check (OM.P12)</a>'
         if p12_url else '<code>OM.P12</code> (handoff confirmation)',
     ]
+    if include_demo_cta:
+        refs.append('<a href="/connect?scenario=pm-2">Try the 60-second demo →</a>')
     ref_line = '<p class="contrast-links">Grounded in inspectable methods: ' + ' · '.join(refs) + '.</p>'
     return (
         '<section class="contrast-block" aria-labelledby="contrast-heading">'
-        '<h2 id="contrast-heading">Ordinary AI vs AI + AOM</h2>'
+        '<h2 id="contrast-heading">Ordinary AI vs AI + AOM Handbook</h2>'
         '<p>See the difference in eight seconds before connecting a client.</p>'
         '<div class="contrast-grid">'
         '<div class="contrast-card">'
@@ -225,7 +324,7 @@ def ai_contrast_block(reading_urls=None, *, example_link=''):
         '<li>Suggests generic process fixes (more standups or extra approvals) without checking what causes the wait.</li>'
         '</ul></div>'
         '<div class="contrast-card contrast-card--after">'
-        '<h3>AI + AOM</h3>'
+        '<h3>AI + AOM Handbook</h3>'
         '<ul>'
         '<li>Separates what you can honestly tell the customer now from what to check before promising a date (<code>OM.C02</code>).</li>'
         '<li>Distinguishes work completed internally from confirmed handoff receipt by the next team (<code>OM.P12</code>).</li>'
@@ -270,8 +369,8 @@ def client_setup_tabs(mcp_url=PUBLIC_MCP_URL, *, show_copy=True):
 
 
 def scenario_showcase(scenarios_catalog, *, include_core=True, include_roles=True,
-                      heading='Start with a scenario',
-                      intro='Choose a working task or IT role to open a ready prompt and MCP setup — no JavaScript required.'):
+                      heading='Start with a working scenario',
+                      intro='Choose a core task or IT role to open a ready prompt and MCP setup.'):
     if not scenarios_catalog or not scenarios_catalog.get('scenarios'):
         return ''
     by_group = {}
@@ -295,10 +394,13 @@ def scenario_showcase(scenarios_catalog, *, include_core=True, include_roles=Tru
         slug = group['slug']
         input_id = 'role-' + slug
         checked = ' checked' if index == 0 else ''
+        group_items = by_group[group['id']]
+        tab_title = 'Core Tasks' if group['id'] == 'core' else group['label']
+        tab_label = f'{tab_title} ({len(group_items)})'
         inputs.append(f'<input class="tab-input" type="radio" name="scenario-role" id="{input_id}"{checked}>')
-        labels.append(f'<label class="tab-label" for="{input_id}">{escape(group["label"])}</label>')
+        labels.append(f'<label class="tab-label" for="{input_id}">{escape(tab_label)}</label>')
         cards = []
-        for item in by_group[group['id']]:
+        for item in group_items:
             href = connect_url(item['id'])
             prompt_id = item.get('prompt_name', 'aom-' + item['id'])
             cards.append(
@@ -312,7 +414,7 @@ def scenario_showcase(scenarios_catalog, *, include_core=True, include_roles=Tru
             )
         panels.append(
             f'<div class="role-panel" data-role-panel="{escape(slug, quote=True)}">'
-            '<div class="scenario-cards">' + ''.join(cards) + '</div></div>'
+            f'<div class="scenario-cards" data-count="{len(cards)}">' + ''.join(cards) + '</div></div>'
         )
     return (
         '<section class="home-section scenario-showcase" aria-labelledby="scenario-showcase-heading">'
@@ -326,7 +428,7 @@ def scenario_showcase(scenarios_catalog, *, include_core=True, include_roles=Tru
 
 
 def first_question(key, choices, example_link, *, mcp_url=PUBLIC_MCP_URL, official=True, scenarios_catalog=None):
-    menu, example = '', ''
+    picker, example = '', ''
     title = 'Try a working question'
     prompt = GENERIC_MY_CASE_PROMPT
     demo_prompt = REPLY_EXAMPLE
@@ -343,13 +445,13 @@ def first_question(key, choices, example_link, *, mcp_url=PUBLIC_MCP_URL, offici
         demo_prompt = item['demo_prompt']
         prompt_id = item.get('prompt_name', 'aom-' + item['id'])
         prompt_badge = (
-            f'<p class="meta">MCP Prompt: <code>{escape(prompt_id)}</code> '
+            f'<p class="meta">MCP Prompt: <code>/{escape(prompt_id)}</code> '
             '(accepts only <code>mode="my_case"</code> or <code>mode="demo"</code>; other arguments are rejected without logging or echoing).</p>'
         )
     elif key and key in SCENARIOS:
         scenario = SCENARIOS[key]
         title = scenario.label
-        prompt = 'Use AI Operations Manager. ' + scenario.prompt + ' ' + PRIVACY_PROMPT_GUARD
+        prompt = 'Use the Applied Operations Management Handbook (AOM). ' + scenario.prompt + ' ' + PRIVACY_PROMPT_GUARD
         demo_prompt = DEMO_PROMPTS.get(key, REPLY_EXAMPLE)
 
     if choices:
@@ -364,8 +466,12 @@ def first_question(key, choices, example_link, *, mcp_url=PUBLIC_MCP_URL, offici
             else:
                 label = choice
             links.append(f'<li><a href="{connect_url(choice)}#first-question"{active}>{escape(label)}</a></li>')
-        menu = ('<nav aria-labelledby="choose-task"><h2 id="choose-task">What would you like to do?</h2>'
-                '<ul class="scenario-list">' + ''.join(links) + '</ul></nav>')
+        picker = (
+            '<details class="scenario-picker" id="choose-task">'
+            f'<summary>Switch working scenario ({len(choices)} available)</summary>'
+            '<nav aria-label="Choose a working scenario">'
+            '<ul class="scenario-list">' + ''.join(links) + '</ul></nav></details>'
+        )
     if resolved_key == 'answer-in-progress':
         example = ('<details><summary>Example of a customer question</summary><p>' +
                    escape(REPLY_EXAMPLE) + '</p>' + example_link + '</details>')
@@ -400,31 +506,31 @@ def first_question(key, choices, example_link, *, mcp_url=PUBLIC_MCP_URL, offici
         '</div></div>'
     )
     return (
-        privacy_note(official=official) +
         client_setup_tabs(mcp_url, show_copy=True) +
-        menu + '<section aria-labelledby="first-question"><h2 id="first-question" tabindex="-1">' + escape(title) + '</h2>'
+        '<section class="connect-step" aria-labelledby="first-question">'
+        '<p class="kicker">Step 2 · Run your first prompt</p>'
+        '<h2 id="first-question" tabindex="-1">' + escape(title) + '</h2>'
         + prompt_badge +
         '<p>Already connected? Copy the prompt into your assistant and add your details there. '
         'Copying does not send anything. If you need to connect first, use the '
         '<a href="#server-address">server address</a>. No skill installation is required.</p>'
-        + prompt_tabs +
-        example + ('<p><a href="#choose-task">Choose another task</a></p>' if len(choices) > 1 else '') + '</section>'
-        + ai_contrast_block(example_link=example_link)
+        + prompt_tabs + example + picker + '</section>'
+        + privacy_note(official=official)
     )
 
 
 def home_introduction(catalogue_url, reading_urls, *, show_book, mcp_url=PUBLIC_MCP_URL, official=True,
                       scenarios_catalog=None):
     introduction = (
-        '<div class="hero"><div class="hero-copy"><h1>AI Operations Manager</h1>'
+        '<div class="hero"><div class="hero-copy"><h1>' + BRAND_NAME + '</h1>'
         '<p class="lead"><strong>An open library of methods for operations managers and the people who plan, run, '
-        'and improve day-to-day work.</strong> You can read the library on this website or connect your AI assistant '
+        'and improve day-to-day work.</strong> You can read the handbook on this website or connect your AI assistant '
         'to the same collection.</p>'
         '<p>Operations managers decide what work can start, how to use people’s time and shared equipment, '
         'and what the organization can promise its customers. Those decisions involve trade-offs. '
         'Taking an urgent order may delay an order you have already promised. Keeping some capacity free gives you '
         'room to respond when priorities change, but that flexibility comes at a cost.</p>'
-        '<p>The library helps you understand how work moves through an operation, investigate why a problem occurs, '
+        '<p>The handbook helps you understand how work moves through an operation, investigate why a problem occurs, '
         'and judge which trade-offs make sense in your situation.</p></div>'
         + (HERO_MEDIA if show_book else '') + '</div>'
     )
@@ -470,7 +576,7 @@ def home_introduction(catalogue_url, reading_urls, *, show_book, mcp_url=PUBLIC_
         + client_setup_tabs(mcp_url, show_copy=False)
         + '</section>'
     )
-    contrast = ai_contrast_block(reading_urls)
+    contrast = ai_contrast_block(reading_urls, include_demo_cta=bool(reading_urls))
     starts = (
         ('OM.G04:start-observation', 'Unsure where to start? Describe one problem in your own words. '
          'What happened, and what changed for the person involved?', 'Investigate an observed problem'),
@@ -494,13 +600,29 @@ def icon(origin=None):
     return {'src': src, 'mimeType': 'image/svg+xml', 'sizes': ['any']}
 
 
-def search_box(query='', *, fields='', hidden=''):
+def search_box(query='', *, fields='', hidden='', placeholder='Situation, words, title or ID'):
     return (
         '<form class="method-search" action="/search" role="search" aria-label="Find a method">'
         '<div class="search-row"><label class="search-field"><span class="visually-hidden">Find a method</span>'
-        '<input type="search" name="q" maxlength="4096" placeholder="Situation, words, title or ID" value="'
+        '<input type="search" name="q" maxlength="4096" placeholder="' + escape(placeholder, quote=True) + '" value="'
         + escape(query, quote=True) + '"></label><button class="button">Search</button></div>'
         + fields + hidden + '</form>'
+    )
+
+
+def header_search(unit_count=None):
+    resolved = unit_count if unit_count is not None else len(load_unit_human_faces())
+    placeholder = f'Search {resolved} methods (EN / RU)…' if resolved else 'Search methods (EN / RU)…'
+    form = (
+        '<form class="header-search-form" action="/search" method="get" role="search" aria-label="Search handbook">'
+        '<label class="header-search-field"><span class="visually-hidden">Search methods</span>'
+        '<input type="search" name="q" maxlength="512" placeholder="' + escape(placeholder, quote=True) + '">'
+        '</label><button class="header-search-btn" type="submit">Go</button></form>'
+    )
+    return (
+        '<div class="header-search-desktop">' + form + '</div>'
+        '<details class="mobile-search"><summary aria-label="Search methods">Search</summary>'
+        '<div class="mobile-search-panel">' + form + '</div></details>'
     )
 
 
@@ -526,7 +648,7 @@ def publisher_footer(edition, edition_data):
         '<p class="publisher-name"><a rel="author" aria-label="Anna Lubenchenko on LinkedIn" '
         'href="https://www.linkedin.com/in/anna-lubenchenko-8b79b9151/">Anna Lubenchenko</a></p>'
         '<a class="publisher-domain" href="/">operationsmanagement.tools</a>'
-        '<p>Public methods library for people and AI agents.</p></div>'
+        '<p>' + BRAND_NAME + ' — public methods for people and AI assistants.</p></div>'
         '<div class="publisher-links"><nav aria-label="Library information">'
         '<a href="/about">About, provenance &amp; feedback</a><a href="/privacy">Privacy policy</a>'
         '<a href="/editions">Source editions &amp; update status</a></nav>'
@@ -542,8 +664,8 @@ def about_library(contact_label='', *, official=True):
                if contact_label else '')
     return (
         '<article class="info-page"><h1>About, provenance &amp; feedback</h1>'
-        '<h2 id="author">Anna Lubenchenko</h2><p>Anna Lubenchenko writes and maintains AI Operations Manager. '
-        'This English-language library gives people and their AI assistants access to the same operations methods.</p>'
+        '<h2 id="author">Anna Lubenchenko</h2><p>Anna Lubenchenko writes and maintains the ' + BRAND_NAME + ' (AOM). '
+        'This English-language handbook gives people and their AI assistants access to the same operations methods.</p>'
         + privacy_note(official=official) +
         '<h2>Sources and attribution</h2><p>Each material has an ID, an edition and a complete source text. '
         'Its reading page includes its sources and a copy of the exact Markdown. '
@@ -589,19 +711,26 @@ def _sync_instance_presentation(content, *, section, official):
 
 
 def layout(title, content, snapshot, *, public, section='', catalogue='/catalogue', search=None, version='',
-           official=False, edition_data=None, contact_label='', scenario=None):
-    def nav_link(url, label, key):
+           official=False, edition_data=None, contact_label='', scenario=None, unit_count=None):
+    def nav_link(url, label, key, *, css_class=''):
         active = ' aria-current="page"' if key == section else ''
-        return f'<a href="{escape(url, quote=True)}"{active}>{label}</a>'
+        cls = f' class="{css_class}"' if css_class else ''
+        return f'<a{cls} href="{escape(url, quote=True)}"{active}>{label}</a>'
 
     content = _sync_instance_presentation(content, section=section, official=official)
-    navigation = nav_link('/', 'Library', 'home')
+    resolved_count = unit_count
+    if resolved_count is None and edition_data and isinstance(edition_data.get('completeness'), dict):
+        resolved_count = edition_data['completeness'].get('available_units')
+    if resolved_count is None:
+        resolved_count = len(load_unit_human_faces())
+    handbook_label = f'Handbook ({resolved_count})' if resolved_count else 'Handbook'
+    navigation = nav_link('/', 'Overview', 'home')
     if catalogue:
-        navigation += nav_link(catalogue, 'Catalogue', 'catalogue')
-    navigation += nav_link(connect_url(scenario), 'Connect MCP', 'connect')
+        navigation += nav_link(catalogue, handbook_label, 'catalogue')
     if contact_label:
         navigation += nav_link('/feedback', escape(contact_label), 'feedback')
-    discovery = 'Public methods library' if public else 'Local methods library'
+    navigation += nav_link(connect_url(scenario), 'Connect your AI →', 'connect', css_class='nav-cta')
+    discovery = 'Public methods handbook' if public else 'Local methods handbook'
     search_tools = search_box() if search is None else search
     if search_tools:
         search_tools = '<details class="footer-search"><summary>Find a method</summary>' + search_tools + '</details>'
@@ -627,7 +756,11 @@ def layout(title, content, snapshot, *, public, section='', catalogue='/catalogu
         '<meta name="theme-color" content="#0f1724" media="(prefers-color-scheme: dark)">'
         '<link rel="stylesheet" href="/assets/library.css"><title>' + escape(title) + '</title>' + script + '</head>'
         '<body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="wrap head-row">'
-        '<a class="wordmark" href="/">' + MARK_IMAGE + 'AI Operations Manager</a>'
+        f'<a class="wordmark" href="/" aria-label="{BRAND_NAME}">'
+        + MARK_IMAGE +
+        f'<span class="brand-full" aria-hidden="true">{BRAND_NAME}</span>'
+        f'<span class="brand-short" aria-hidden="true">{BRAND_SHORT}</span></a>'
+        + ('' if section == 'feedback' else header_search(resolved_count)) +
         '<nav class="top-nav" aria-label="Main navigation">' + navigation + '</nav></div></header>'
         '<main class="wrap" id="main">' + content + '</main><footer class="site-foot"><div class="wrap">'
         + search_tools + footer + '</div></footer></body></html>'

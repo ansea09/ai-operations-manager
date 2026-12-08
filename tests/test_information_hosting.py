@@ -128,22 +128,28 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
         async with self.web() as web:
             response = await web.get('/')
             page = self.html(response)
+            catalogue_response = await web.get('/publication/AOM.Library', params=self.params())
+            catalogue_page = self.html(catalogue_response)
         for role in ('project managers', 'delivery managers', 'operations managers in it'):
             self.assertIn(role, response.text.lower())
-        for uid in ('OM.G04', 'OM.G05', 'OM.G06', 'OM.G07', 'OM.G08'):
+        for uid in ('OM.C02', 'OM.P12', 'OM.G06', 'OM.G07'):
             self.assertTrue(any(urlsplit(url).path == '/unit/' + uid for url in page.links), uid)
+        for uid in ('OM.G04', 'OM.G05', 'OM.G06', 'OM.G07', 'OM.G08'):
+            self.assertTrue(any(urlsplit(url).path == '/unit/' + uid for url in catalogue_page.links), uid)
         for topic in ('work-requests', 'flow-capacity', 'commitments-forecasting',
                       'handoffs-acceptance', 'practice-capability', 'service-portfolio', 'library-use'):
-            self.assertTrue(any(parse_qs(urlsplit(url).query).get('topic') == [topic] for url in page.links), topic)
-        self.assertIn('name="kind"', response.text)
-        self.assertIn('name="topic"', response.text)
+            self.assertTrue(any(parse_qs(urlsplit(url).query).get('topic') == [topic] for url in catalogue_page.links), topic)
+        self.assertIn('name="kind"', catalogue_response.text)
+        self.assertIn('name="topic"', catalogue_response.text)
         self.assertNotRegex(response.text.lower(), r'\b(?:preview|draft\s+(?:edition|library|release|version|site))\b')
         self.assertIn('Software Operations profile', response.text)
         self.assertIn('I work in IT', response.text)
-        self.assertNotIn('<option value="software-operations"', response.text)
-        self.assertIn('Filter counts cover the full publication', response.text)
+        self.assertNotIn('<option value="software-operations"', catalogue_response.text)
+        self.assertIn('Filter counts cover the full publication', catalogue_response.text)
+        async with self.web() as web:
+            g06_page = self.html(await web.get('/unit/OM.G06', params=self.params()))
         for sid in ('OM.G04:operating-questions', 'OM.G09:choose-the-method'):
-            route = next(url for url in page.links if urlsplit(url).path == '/unit/' + sid)
+            route = next(url for url in g06_page.links if urlsplit(url).path == '/unit/' + sid)
             self.assertEqual([self.snapshot], parse_qs(urlsplit(route).query)['snapshot'])
 
     async def test_home_software_card_ends_with_full_guide_link_and_opens_profile(self):
@@ -185,11 +191,11 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             home = self.html(response)
             (label, link), = [(label, url) for label, url in zip(home.labels, home.links, strict=True)
                               if urlsplit(url).path == '/introduction']
-            title = 'What is AI Operations Manager?'
+            title = 'What is the Applied Operations Management Handbook?'
             self.assertIn(title, label)
             self.assertTrue(label.split(title, 1)[1].strip(), 'Include the summary in the clickable card.')
-            landmarks = ('Operations methods <em>library</em>', 'Describe what is happening',
-                         'class="method-search"', title, '<h2>Start with your work</h2>')
+            landmarks = ('Applied Operations Management <em>Handbook</em>', 'Ordinary AI vs AI + AOM Handbook',
+                         'Start with a working scenario', 'Six operating profiles — beyond software teams')
             positions = [response.text.index(landmark) for landmark in landmarks]
             self.assertEqual(sorted(positions), positions)
 
@@ -211,7 +217,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn(self.settings.origin + '/mcp', connect.text)
             connection = self.html(connect)
             self.assertEqual('#first-question', connection.href_for('Try a working question'))
-            self.assertIn('Use AI Operations Manager. Read OM.G04:start-observation', connect.text)
+            self.assertIn('Use the Applied Operations Management Handbook (AOM). Read OM.G04:start-observation', connect.text)
             self.assertNotIn('average completion time for closed requests', connect.text)
             reply = await web.get(connection.href_for('Answer a question about work in progress'))
             self.assertIn('average completion time for closed requests', reply.text)
@@ -231,7 +237,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             introduction = self.html(response)
             heading = 'What can you do with your AI assistant?'
             self.assertLess(response.text.index('An open library of methods'), response.text.index(heading))
-            self.assertLess(response.text.index(heading), response.text.index('Core Scenarios'))
+            self.assertLess(response.text.index(heading), response.text.index('Core Tasks (5)'))
             for sid in ('diagnose-case', 'plan-day', 'prep-meeting', 'plan-sprint', 'answer-in-progress', 'pm-1', 'tl-1'):
                 self.assertIn('/connect?scenario=' + sid, introduction.links)
 
@@ -254,7 +260,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                     section = self.html(await web.get(path + '&private=PRIVATE_MARKER'))
                     target = section.href_for(action)
                     self.assertEqual('/connect?scenario=' + key, target)
-                    self.assertEqual(target, section.href_for('Connect MCP'))
+                    self.assertEqual(target, section.href_for('Connect your AI →'))
                     response = await web.get(target)
                     reader = self.html(response)
                     self.assertIn('id="server-address" readonly value="' + self.settings.origin + '/mcp"', response.text)
@@ -268,7 +274,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual('no-referrer', response.headers['referrer-policy'])
             for path in ('/unit/OM.G05', '/unit/OM.G05:choose-a-scenario',
                          '/unit/OM.G05:plan-work?through=OM.G05:answer-in-progress'):
-                self.assertEqual('/connect', self.html(await web.get(path)).href_for('Connect MCP'))
+                self.assertEqual('/connect', self.html(await web.get(path)).href_for('Connect your AI →'))
 
     async def test_invalid_scenario_is_never_echoed_or_silently_replaced(self):
         async with self.web() as web:
@@ -315,13 +321,13 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_situation_starts_open_the_exact_sections_from_each_entry_point(self):
         async with self.web() as web:
-            for path, args in [('/', {}), ('/introduction', {}), ('/publication/AOM.Library', self.params()),
+            for path, args in [('/introduction', {}), ('/publication/AOM.Library', self.params()),
                                ('/search', {'q': 'glacier-marker', 'kind': 'pattern'})]:
                 with self.subTest(path=path):
                     response = await web.get(path, params=args)
                     page = self.html(response)
                     self.assertIn('<h2>Start with your situation</h2>', response.text)
-                    if path in ('/', '/introduction'):
+                    if path == '/introduction':
                         self.assertIn('Unsure where to start?', response.text)
                     starts = [
                         ('OM.G04:start-observation',
