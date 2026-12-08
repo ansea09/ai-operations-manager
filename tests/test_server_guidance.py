@@ -72,14 +72,14 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_publication_labels_and_application_status(self):
         async with self.session() as (client, init):
             self.assertNotRegex(init.instructions.lower(), r"\b(?:draft|preview)\b")
-            self.assertEqual('0.32.0', init.server_info.version)
+            self.assertEqual('0.32.1', init.server_info.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
             self.assertEqual({'available_units': 57, 'required_units': 57}, status['completeness'])
             self.assertNotIn('validation', status)
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
             self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
-                              'version': '0.32.0', 'language': 'en'}], pubs)
+                              'version': '0.32.1', 'language': 'en'}], pubs)
             tools = await client.list_tools()
             for tool in tools.tools:
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
@@ -235,7 +235,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
 
             instructions = await read(route)
             bibliography = await read(sources)
-            for method in ('C.22.2', 'OPS.3', 'SIE.4', 'MA.2', 'OPS.16'):
+            for method in ('C.22.2', 'PSDA.1', 'PSDA.2', 'C.28.CM', 'RMP.5', 'OPS.3', 'SIE.4', 'MA.2', 'OPS.16'):
                 with self.subTest(method=method):
                     self.assertIn(method, instructions)
                     self.assertIn('https://fpf.tools/' + method, bibliography)
@@ -817,6 +817,28 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual([], validate(revoked_toc, schema['$defs']['response'], schema))
             with self.assertRaises(MCPError):
                 await client.list_prompts()
+
+    async def test_unexpected_tool_exception_returns_single_json_error_envelope(self):
+        async with self.session() as (client, _):
+            with patch.object(self.app.state.library, 'call', side_effect=RuntimeError('secret internal traceback detail')):
+                response = await client.call_tool('get_corpus_status', {})
+            self.assertTrue(response.is_error)
+            self.assertEqual(1, len(response.content))
+            raw_text = response.content[0].text
+            self.assertNotIn('secret internal traceback detail', raw_text)
+            payload = json.loads(raw_text)
+            self.assertEqual('error', payload['status'])
+            self.assertEqual('unavailable', payload['error']['code'])
+            self.assertEqual('get_corpus_status', payload['tool'])
+            self.assertEqual('unavailable', payload['snapshot'])
+
+            unknown = await client.call_tool('nonexistent_operation', {})
+            self.assertTrue(unknown.is_error)
+            self.assertEqual(1, len(unknown.content))
+            unknown_payload = json.loads(unknown.content[0].text)
+            self.assertEqual('error', unknown_payload['status'])
+            self.assertEqual('unavailable', unknown_payload['error']['code'])
+            self.assertNotIn('nonexistent_operation', unknown.content[0].text)
 
     async def test_stdio_without_skill_directory(self):
         params = StdioServerParameters(command=sys.executable,args=['-B','-m','aom','stdio','--store',str(self.store)],cwd=str(self.source))

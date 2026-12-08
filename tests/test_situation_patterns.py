@@ -254,6 +254,11 @@ class SituationTests(unittest.TestCase):
             ('EU DORA Regulation 2022/2554 emergency hotfix change evidence', {}, {'OM.G18', 'OM.G07', 'OM.P08'}),
             ('Scrum PBI versus Kanban work item SLE and flaky test rate', {}, {'OM.G18'}),
             ('метрики ИИ-разработки размер PR и сдвиг очереди ревью', {}, {'OM.G18', 'OM.M08'}),
+            ('AI coding faster but release lead time increased', {}, {'OM.M08', 'OM.G18', 'OM.C04'}),
+            ('outage resolved but queue backlog does not shrink', {}, {'OM.P03', 'OM.M02'}),
+            ('специалист вышел из отпуска но очередь задач не уменьшается', {}, {'OM.P03', 'OM.M02'}),
+            ('почему клиенты снова пишут после закрытия тикета', {}, {'OM.M05', 'OM.P02', 'OM.P16'}),
+            ('high sprint velocity but features still miss release date', {}, {'OM.P06', 'OM.M04'}),
         )
         for query, opts, expected_any in cases:
             with self.subTest(query=query, opts=opts):

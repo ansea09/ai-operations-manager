@@ -10,6 +10,7 @@ source directory. Only root Git metadata is ignored during tree inspection.
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 import os
@@ -274,6 +275,34 @@ def check_links(contents):
                     reject('Unresolved bibliography anchor in ' + name)
 
 
+def extract_module_version(raw):
+    try:
+        tree = ast.parse(raw.decode('utf-8'))
+    except (SyntaxError, UnicodeError) as exc:
+        raise ValueError('Cannot parse aom/__init__.py to verify __version__.') from exc
+    for node in tree.body:
+        value = None
+        if isinstance(node, ast.Assign):
+            if any(isinstance(t, ast.Name) and t.id == '__version__' for t in node.targets):
+                value = node.value
+        elif isinstance(node, ast.AnnAssign):
+            if isinstance(node.target, ast.Name) and node.target.id == '__version__':
+                value = node.value
+        if isinstance(value, ast.Constant) and isinstance(value.value, str) and value.value:
+            return value.value
+    reject('Missing string __version__ in aom/__init__.py.')
+
+
+def check_package_version(manifest, contents):
+    raw = contents.get('aom/__init__.py')
+    if raw is None:
+        return
+    module_version = extract_module_version(raw)
+    if manifest['package_version'] != module_version:
+        reject(f"Package version mismatch: manifest has {manifest['package_version']!r}, "
+               f"aom/__init__.py has {module_version!r}.")
+
+
 def check(root, *, refresh=False):
     root = Path(root).resolve()
     manifest = read_manifest(root)
@@ -297,6 +326,7 @@ def check(root, *, refresh=False):
         rows.append(actual)
         contents[row['path']] = raw
     check_links(contents)
+    check_package_version(manifest, contents)
     identity['files'] = rows
     result = {**identity, 'content_id': digest(canonical(identity))}
     if refresh:

@@ -134,8 +134,16 @@ class ScenariosAndMCPPromptsTests(unittest.IsolatedAsyncioTestCase):
                 demo_html = re.search(r'<pre id="demo-question-text"[^>]*>(.*?)</pre>', page.text, re.S)
                 self.assertIsNotNone(my_case_html)
                 self.assertIsNotNone(demo_html)
-                self.assertEqual(item['my_case_template'], unescape(my_case_html.group(1)))
-                self.assertEqual(item['demo_prompt'], unescape(demo_html.group(1)))
+                rendered_my_case = unescape(my_case_html.group(1))
+                rendered_demo = unescape(demo_html.group(1))
+                self.assertIn(item['visible_prompt_body'], rendered_my_case)
+                self.assertIn(f'AOM method route: scenario={sid} (', rendered_my_case)
+                self.assertNotIn('read_materials', rendered_my_case)
+                self.assertNotIn('max_bytes', rendered_my_case)
+                self.assertIn(item['visible_demo_body'], rendered_demo)
+                self.assertIn(f'AOM method route: scenario={sid} (', rendered_demo)
+                self.assertNotIn('read_materials', rendered_demo)
+                self.assertNotIn('max_bytes', rendered_demo)
 
             for alias, target in self.contract['aliases'].items():
                 target_item = next(s for s in self.contract['scenarios'] if s['id'] == target)
@@ -144,7 +152,7 @@ class ScenariosAndMCPPromptsTests(unittest.IsolatedAsyncioTestCase):
                 alias_page = await web.get('/connect?scenario=' + alias)
                 self.assertEqual(200, alias_page.status_code)
                 my_case_html = re.search(r'<pre id="question-text"[^>]*>(.*?)</pre>', alias_page.text, re.S)
-                self.assertEqual(target_item['my_case_template'], unescape(my_case_html.group(1)))
+                self.assertIn(target_item['visible_prompt_body'], unescape(my_case_html.group(1)))
 
     async def test_zero_text_prompt_rejects_arbitrary_arguments_without_echo(self):
         origin = 'https://library.example'
@@ -285,8 +293,8 @@ class ScenariosAndMCPPromptsTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(200, connect.status_code)
             self.assertIn("script-src 'self'", connect.headers['content-security-policy'])
 
-            # All 12 static assets served from RAM with ETag and 304 Not Modified
-            self.assertEqual(12, len(STATIC_ASSET_PATHS))
+            # All 16 static & root icon/robots assets served from RAM with ETag and 304 Not Modified
+            self.assertEqual(16, len(STATIC_ASSET_PATHS))
             for asset_path in sorted(STATIC_ASSET_PATHS):
                 res = await web.get(asset_path)
                 self.assertEqual(200, res.status_code, asset_path)

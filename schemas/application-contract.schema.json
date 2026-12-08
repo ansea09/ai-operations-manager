@@ -620,7 +620,7 @@
                   "type": "string",
                   "minLength": 1,
                   "pattern": "^[\\s\\S]{1,4096}(?![\\s\\S])",
-                  "description": "Literal AND search executes at most 512 characters and 32 Unicode alphanumeric term occurrences (underscore separates terms). Inputs up to 4096 characters receive actionable recovery when over these execution limits; longer inputs are rejected without echo."
+                  "description": "Formulate anonymized operational symptoms and domain terms; never copy personal names, company identifiers, or raw confidential excerpts into query. Literal AND search executes at most 512 characters and 32 Unicode alphanumeric term occurrences (underscore separates terms). Inputs up to 4096 characters receive actionable recovery when over these execution limits; longer inputs are rejected without echo."
                 },
                 "publication": {
                   "type": "string",

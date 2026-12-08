@@ -48,9 +48,13 @@
       "kind": "core",
       "group": "core",
       "human_face": {
-        "title": "Investigate an operating problem or check a proposed change: facts, competing causes and one discriminating check",
-        "summary": "Separate observed events, recipient impact, and competing explanations from a proposed fix, and leave with a populated inquiry note and one decisive check.",
-        "action_label": "Investigate a case with my assistant"
+        "role_label": "Everyday Tasks",
+        "title": "Untangle a stuck workflow or recurring delay",
+        "summary": "Everyone looks 100% busy, yet work sits waiting for days and opinions split on what is actually slowing delivery down.",
+        "deliverable_badge": "Root-cause map + 1 testable next step",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Diagnose my operational bottleneck or recurring delay below using the Applied Operations Management Handbook (AOM).\n1. Trace what actually moves through the workflow, where it waits, and whether missing inputs, batching, rework loops, or a shared specialist queue is the real constraint.\n2. Separate symptoms and reporting noise from the single limiting step that governs end-to-end speed right now.\n3. Propose one concrete, low-risk action or check we can run this week—and tell me what local fix would only push the queue downstream.\nLeave our issue trackers and documents unchanged.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nMy situation or notes (write in English, Russian, or your working language):\n[Paste 4–10 lines describing what is delayed, who touches the work, and what you have already tried here]",
+        "visible_demo_body": "Diagnose this sample 6-line operational bottleneck using the Applied Operations Management Handbook (AOM) and propose one testable fix for this week:\n'Our B2B onboarding desk takes 19 calendar days to activate a paid customer even though actual setup takes under 3 hours of hands-on work. Sales submits the order form in CRM, Finance checks tax IDs in daily batches, Solutions Engineers wait on client SSO metadata, and QA verifies account permissions every Thursday afternoon. Roughly 40% of orders bounce back to Sales for missing billing contacts. Leadership wants to hire two more Solutions Engineers next month, while Sales wants mandatory 28-field validation before an order can be saved. Leave our trackers unchanged.'"
       },
       "agent_face": {
         "entry_section": "OM.G04:start-observation",
@@ -59,7 +63,7 @@
           "OM.P03"
         ],
         "recommended_max_bytes": 65536,
-        "first_turn_mode": "direct_draft",
+        "first_turn_mode": "scale_gate_with_record",
         "my_case_template": "Use the Applied Operations Management Handbook (AOM). Read OM.G04:start-observation (or OM.G04:start-proposed-change if I am proposing a process or tool change) and read OM.P15 and OM.P03 as needed (read_materials max_bytes: 65536).\n\nMy case details:\n[Describe in 3-6 lines what happened, who is affected, any numbers or waits you observed, and what decision is open]\n\nIn your first reply, return a populated case note separating observed facts, recipient consequences, and competing explanations, plus one discriminating check. If my input proposes a process or rule change, populate the inquiry record first and ask about the scale of possible improvement before choosing an intervention. Leave my calendar and trackers unchanged. Use only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.",
         "demo_prompt": "Use the Applied Operations Management Handbook (AOM). Demo case (synthetic data):\nRead OM.G04:start-observation and OM.P03.\nOur service desk closed 42 tickets within target time last week, yet 11 customers reopened or escalated within 48 hours.\nTeam leads say agents need stricter closure checklists; agents say billing-adjustment tickets require a back-office action that happens after ticket closure.\nSeparate the observed facts, recipient impact, and competing explanations in a populated case note.\nGive one concrete check on recent tickets that distinguishes the two explanations before changing team rules. Leave my calendar and trackers unchanged."
       }
@@ -69,9 +73,13 @@
       "kind": "core",
       "group": "core",
       "human_face": {
-        "title": "Plan your workday around commitments: first action, protected deliverable, usable window and what can wait",
-        "summary": "Turn 4-5 tasks and fixed meetings into a realistic workday plan in one turn, marking window assumptions without touching your calendar.",
-        "action_label": "Plan my workday"
+        "role_label": "Everyday Tasks",
+        "title": "Turn an overloaded day into a realistic plan",
+        "summary": "Your to-do list has twice as much work as hours in the day, back-to-back calls, and constant Slack drop-ins.",
+        "deliverable_badge": "Protected focus blocks + explicit defer list",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Turn my overloaded task list and schedule below into a realistic, usable day plan using the Applied Operations Management Handbook (AOM).\n1. Pick 1–2 concrete deliverables I can genuinely finish today, defining the exact output and recipient for each, plus explicit interrupt buffer for urgent requests.\n2. Flag tasks where a required input, decision, or access is still missing—and replace premature full starts with a 15-minute preparatory check.\n3. List what is explicitly deferred from today and draft two crisp 1-line expectation updates for anyone waiting on deferred items.\nLeave my calendar and task trackers unchanged.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nMy task list and calendar constraints (write in English, Russian, or your working language):\n[Paste your rough task list, fixed meetings, and expected interruptions for today here]",
+        "visible_demo_body": "Build a realistic daily plan from this sample overloaded schedule using the Applied Operations Management Handbook (AOM):\n'Workday: 09:30 to 18:00. Fixed meetings: 10:00–11:00 weekly ops sync, 13:30–14:30 vendor escalation call, 16:00–16:45 1:1 with QA lead. On my list today: (1) finalize Q3 pricing migration checklist for VP Product, (2) review 4 architecture PRs blocking backend devs, (3) draft incident postmortem before tomorrow noon, (4) write hiring scorecard for HR, (5) build data-export estimate for Sales even though the client has not sent schema volumes yet. Expect ~60–90 minutes of urgent production support pings on Slack. Leave my calendar and task trackers unchanged.'"
       },
       "agent_face": {
         "entry_section": "OM.G05:plan-work",
@@ -89,9 +97,13 @@
       "kind": "core",
       "group": "core",
       "human_face": {
-        "title": "Prepare a one-page meeting brief: known facts, competing explanations, discriminating check and actions by outcome",
-        "summary": "Walk into a status call, deadline negotiation, 1:1, or case review with a structured brief that compares accounts and leaves space for the participants' decision.",
-        "action_label": "Prepare a meeting brief"
+        "role_label": "Everyday Tasks",
+        "title": "Prepare a high-stakes status or alignment meeting",
+        "summary": "Meetings burn an hour arguing over vague words like 'almost done' or 'handed over' and end without a binding decision.",
+        "deliverable_badge": "1-page decision agenda + sign-off terms",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Help me prepare a one-page meeting brief for my upcoming meeting using the Applied Operations Management Handbook (AOM).\n1. Translate vague complaints or status claims ('almost ready,' 'aligned,' 'blocked on them') into verifiable facts and concrete acceptance conditions.\n2. Narrow the meeting down to 1–3 explicit decisions that must be made in the room, showing the real capacity or deadline trade-off behind each option.\n3. Draft a concise 30-minute agenda and closing commitment table (deliverable, accepting owner, required input, verification check, and date) I can share upfront.\nLeave my calendar invites and messages unsent so I can review them first.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nMy upcoming meeting context (write in English, Russian, or your working language):\n[Paste 4–10 lines on who is attending, what is in dispute or slipping, and what decision you need here]",
+        "visible_demo_body": "Prepare a 1-page decision brief and 30-minute agenda for this sample cross-team escalation meeting using the Applied Operations Management Handbook (AOM):\n'Tomorrow at 11:00 I have a 30-minute call with Head of Sales, Billing Lead, and Engineering Lead. Sales promised a flagship enterprise client custom invoice grouping by Nov 30, assuming Billing already supported multi-entity tax rules. Engineering says backend endpoints are merged, Billing Ops says nobody trained them or tested credit-note reversals, and the client starts user testing on Monday. Right now everyone blames each other and wants to keep the Nov 30 date without cutting anything. Leave calendar invites and messages unsent.'"
       },
       "agent_face": {
         "entry_section": "OM.G05:prepare-case-review",
@@ -111,9 +123,13 @@
       "kind": "core",
       "group": "core",
       "human_face": {
-        "title": "Plan a realistic team sprint: scope that fits, review and duty constraints, deferred work and displaced commitments",
-        "summary": "Build a defensible 1-2 week team plan from a pasted backlog or export, accounting for review bottlenecks, support duty, and what moves if urgent work enters.",
-        "action_label": "Plan a team sprint"
+        "role_label": "Everyday Tasks",
+        "title": "Stress-test a sprint or 2-week team plan",
+        "summary": "Raw hour estimates fit on paper, but shared reviewers, unready specs, and mid-week urgent bugs wreck the sprint by Tuesday.",
+        "deliverable_badge": "Capacity-checked scope + expedite rule",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Stress-test our upcoming sprint or 1–2 week delivery plan below using the Applied Operations Management Handbook (AOM).\n1. Check where candidate tasks collide on the same shared bottleneck (senior reviewer, QA window, DBA, or test environment) after deducting on-call, bug returns, and holiday absences.\n2. Separate truly ready work from items missing inputs or acceptance criteria—pulling only a bounded prep slice for unready items instead of committing full build scope.\n3. Recommend our safe commitment list, WIP cap, and an explicit displacement rule for what gets pushed out if an executive expedite lands mid-sprint.\nLeave our issue tracker and board unchanged.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nOur candidate backlog and team capacity (write in English, Russian, or your working language):\n[Paste 5–12 lines listing team headcount, shared bottlenecks, support load, and candidate sprint items here]",
+        "visible_demo_body": "Stress-test this sample 2-week sprint plan using the Applied Operations Management Handbook (AOM) and recommend a realistic commitment list:\n'Team: 4 backend devs, 2 frontend devs, 1 QA engineer (out Friday–Monday for 2 days), and 1 shared Staff Architect who only has 6 hours/week for security & schema reviews across 3 squads. Average production support + bug-fix returns eat 25% of dev time. Candidate sprint items: (A) checkout refund API (needs Staff Architect sign-off + full QA regression), (B) partner webhook retry worker (spec approved, ready), (C) admin audit export (waiting on Legal field list), (D) ledger shard migration script (needs Staff Architect + staging freeze), (E) 6 UI polish tickets. Sales also warned an urgent enterprise SSO hotfix may drop next Wednesday. Leave our board unchanged.'"
       },
       "agent_face": {
         "entry_section": "OM.G09:sprint-scope",
@@ -132,9 +148,13 @@
       "kind": "core",
       "group": "core",
       "human_face": {
-        "title": "Answer a question about work in progress",
-        "summary": "Prepare an honest status reply for an open customer or stakeholder request without turning closed-ticket averages into a false delivery promise.",
-        "action_label": "Prepare a reply with my assistant"
+        "role_label": "Everyday Tasks",
+        "title": "Answer 'when will this be ready?' without fake dates",
+        "summary": "A client or VP demands a hard date on half-finished work, and quoting historical ticket averages will set you up to miss.",
+        "deliverable_badge": "Honest forecast vs. commitment reply",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Help me draft an honest, defensible progress and ETA answer on the open work item below using the Applied Operations Management Handbook (AOM).\n1. Expose why closed-ticket averages or '% complete' estimates would mislead here, accounting for remaining verification steps, queue wait ahead of this item, and external dependencies.\n2. Separate three things clearly: our realistic forecast range, any internal target, and the exact conditions required to make a firm external date commitment.\n3. Draft a calm, credible message to the stakeholder offering concrete scope or priority options if they need an earlier cutoff.\nLeave the message unsent so I can review it first.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nCurrent state of the open work item (write in English, Russian, or your working language):\n[Paste 4–10 lines on what is finished, what remains, who is ahead in the queue, and who is asking for a date here]",
+        "visible_demo_body": "Draft an honest stakeholder ETA update for this sample in-progress feature using the Applied Operations Management Handbook (AOM):\n'VP Customer Success is asking if we can promise Tuesday 5 PM to an enterprise account for bulk CSV user-import. Dashboard shows average ticket cycle time is 4.2 days, and coding started 3 days ago. However, the average excludes 5 large imports that sat 8+ days in security & staging review. Right now CSV parsing code is written, but error-row rollback is unfinished, 3 higher-priority billing patches sit ahead of it in our single staging environment, and we still need a real 50k-row sample file from the client to validate memory limits. Leave the message unsent so I can review it first.'"
       },
       "agent_face": {
         "entry_section": "OM.G05:answer-in-progress",
@@ -153,9 +173,13 @@
       "kind": "role",
       "group": "IT PM",
       "human_face": {
-        "title": "Review an SOW, specification or project charter before sending: acceptance gaps, customer inputs and unpriced obligations",
-        "summary": "Audit a draft SOW, specification, or charter before customer sign-off to separate deployment from acceptance, pin down customer inputs, and close unpaid support tails.",
-        "action_label": "Review SOW or charter"
+        "role_label": "IT Project Manager",
+        "title": "Stress-test a draft SOW or spec before sign-off",
+        "summary": "Catch hidden unpaid support, missing client inputs, and deployment-vs-acceptance traps before you lock in a date or fixed price.",
+        "deliverable_badge": "3 protective contract clauses + risk check",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Review my draft SOW / specification / project charter below using the Applied Operations Management Handbook (AOM).\n1. Point out where technical deployment is confused with formal client sign-off, and list any missing client inputs or response deadlines.\n2. Flag hidden post-launch support work or vague scope promises that could turn into unpaid rework.\n3. Write 3 clear protective clauses I can paste directly into this document today.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nMy draft or notes (write in English, Russian, or your working language):\n[Paste 4–10 lines of your draft contract, scope email, or milestone terms here]",
+        "visible_demo_body": "Review this sample 6-line fixed-price API integration SOW using the Applied Operations Management Handbook (AOM) and write 3 protective clauses before sign-off:\n'Vendor will build and deploy the ERP-to-warehouse order sync integration by Friday, Nov 14 for a fixed fee. Milestone 2 payment (60%) is released upon successful production deployment and client confirmation. Client IT will provide sandbox credentials, tax-code mappings, and test orders as needed during development. Vendor includes two weeks of hypercare stabilization, bug fixes, and minor workflow adjustments after go-live. Existing historical orders will also be reconciled during launch week.'"
       },
       "agent_face": {
         "entry_section": "OM.G13:commitment",
@@ -176,9 +200,13 @@
       "kind": "role",
       "group": "IT PM",
       "human_face": {
-        "title": "Verify a green vendor or team status report: separate activity counts from confirmed handoffs and readiness",
-        "summary": "Check a formally green progress update for proxy metrics, unconfirmed cross-team handoffs, and untested integration gates, with four verification questions for the status call.",
-        "action_label": "Verify status report"
+        "role_label": "IT Project Manager",
+        "title": "Audit a 'status green, 85% done' vendor or team update",
+        "summary": "Weekly reports stay green right up until Thursday night because 'code sent' is counted as done while integration and sign-off sit orphaned.",
+        "deliverable_badge": "Hidden-slippage check + 4 verification questions",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Audit the 'green' or '% complete' delivery update below for hidden schedule risk using the Applied Operations Management Handbook (AOM).\n1. Separate work that was merely coded or sent over the fence from deliverables where the receiving team or client has formally accepted ownership and verified end-to-end behavior.\n2. Spot metric illusions (ticket splitting, uncounted hold states, untested edge cohorts, or deferred environment setup) hiding behind the headline percentage.\n3. Give me 4 pointed, evidence-based verification questions to ask on today's status call so hidden Friday blockers surface right now.\nLeave our trackers and messages unchanged.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nStatus update or board summary to audit (write in English, Russian, or your working language):\n[Paste 4–10 lines of the vendor report, sprint update, or milestone dashboard summary here]",
+        "visible_demo_body": "Audit this sample weekly vendor update for hidden slippage using the Applied Operations Management Handbook (AOM) and draft 4 pointed questions for today's status call:\n'Vendor weekly update (Monday): Overall milestone 85% complete, RAG status GREEN for Friday launch. 34 of 40 Jira stories closed (remaining 6 were split out from payment-webhook epic into phase-1b hardening). Core API endpoints are deployed to vendor dev cluster and Postman collection was emailed to client QA on Friday evening. Only end-to-end staging integration test, InfoSec firewall rule approval, and formal UAT sign-off remain before Friday cutover.'"
       },
       "agent_face": {
         "entry_section": "OM.P02",
@@ -199,9 +227,13 @@
       "kind": "role",
       "group": "IT PM",
       "human_face": {
-        "title": "Check whether a demo or mid-sprint request changes agreed scope: trace requirements, acceptance and needed CR approval",
-        "summary": "Compare a new stakeholder request from a demo against agreed acceptance criteria, protect the current milestone, and draft a Change Request reply with schedule impact.",
-        "action_label": "Check scope vs CR"
+        "role_label": "IT Project Manager",
+        "title": "Frame a mid-sprint client ask: in-scope or Change Request?",
+        "summary": "A stakeholder drops a 'small tweak' during a demo, forcing an awkward choice between absorbing unpaid overtime or sounding rigid.",
+        "deliverable_badge": "Scope ruling + 2-option client reply",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Evaluate the new mid-sprint or demo request below against our current commitment using the Applied Operations Management Handbook (AOM).\n1. Test clearly whether this ask clarifies an existing agreed acceptance criterion or introduces new states, integrations, test passes, or support obligations outside current scope.\n2. Calculate the real trade-off if we absorb it now: which committed milestone, QA window, or buffer takes the hit.\n3. Draft a constructive, non-defensive reply to the client offering concrete choices (swap an equal unstarted item, schedule as a priced Change Request after release, or shift the delivery date).\nLeave the client reply unsent so I can review it first.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nOriginal scope vs. new stakeholder request (write in English, Russian, or your working language):\n[Paste 4–10 lines describing what was originally agreed, what was just requested, and your current deadline here]",
+        "visible_demo_body": "Evaluate this sample mid-demo client request using the Applied Operations Management Handbook (AOM) and draft a constructive 2-option client reply:\n'Agreed scope (fixed release date in 9 business days): self-service PDF invoice download for active single-currency accounts. During today's sprint demo, the client's Finance Director said: \"Looks great—of course regional parent accounts also need one consolidated PDF combining GBP, EUR, and USD subsidiaries with historical FX rates on the day of billing; that is standard invoicing for us.\" Backend Lead estimates 5 days of tax-rounding logic plus full billing regression, and QA capacity is already 100% booked next week. Leave the client reply unsent.'"
       },
       "agent_face": {
         "entry_section": "OM.G13:requirement-change",
@@ -220,9 +252,13 @@
       "kind": "role",
       "group": "Delivery Lead",
       "human_face": {
-        "title": "Why faster AI coding hasn’t sped up releases: locate the shifted queue across review, verification and release windows",
-        "summary": "Trace why shorter coding time failed to move end-to-end lead time by mapping displaced review, QA, batching, and rework queues across your delivery pipeline.",
-        "action_label": "Locate the shifted queue"
+        "role_label": "Delivery Lead",
+        "title": "Explain why faster AI coding has not sped up releases",
+        "summary": "Commits and PR volume jumped 40% with AI coding tools, yet customer lead time got worse and senior reviewers are burning out.",
+        "deliverable_badge": "Whole-pipeline bottleneck audit + flow fix",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Diagnose why faster coding is not translating into faster, safer production delivery in our pipeline below using the Applied Operations Management Handbook (AOM).\n1. Calculate the whole-pipeline effect: trace where larger or more frequent AI-assisted PRs shifted load into code review, flaky CI retries, batch QA gates, or post-merge bug triage.\n2. Point out which aggregate DORA or velocity charts are masking hidden hold states, batch delays, or broken edge-case workflows.\n3. Recommend 2 concrete flow-policy changes (PR sizing, review slotting, or test-batch splitting) that improve real customer delivery without burning out senior reviewers.\nLeave our repositories and dashboards unchanged.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nOur pipeline metrics and symptoms (write in English, Russian, or your working language):\n[Paste 4–10 lines on PR volume, review wait time, QA/release cadence, and post-release bugs here]",
+        "visible_demo_body": "Diagnose this sample AI-coding throughput paradox using the Applied Operations Management Handbook (AOM) and propose 2 concrete pipeline fixes:\n'Three months after rolling out AI coding assistants across 18 developers, PR count per week rose +45% and median coding time dropped from 2 days to 5 hours. Yet end-to-end idea-to-production lead time climbed from 9 days to 16 days. Three Staff Engineers now have 28 open PRs waiting in their review queue (median PR size grew to 780 lines), staging deploys still batch once every Thursday, and our DORA dashboard shows 0% deployment failure rate even though Customer Support logged 14 regression hotfixes on enterprise permissions last month.'"
       },
       "agent_face": {
         "entry_section": "OM.G18:ai-accelerated-delivery",
@@ -243,9 +279,13 @@
       "kind": "role",
       "group": "Delivery Lead",
       "human_face": {
-        "title": "Filter retrospective and postmortem action items: drop reactive extra controls and frame a bounded trial",
-        "summary": "Screen raw retro or postmortem proposals against variation-amplifying tampering and displaced review burden before framing any process change.",
-        "action_label": "Filter retro action items"
+        "role_label": "Delivery Lead",
+        "title": "Cut retro and postmortem action items down to real fixes",
+        "summary": "Every incident spawns three new checklists and manual approvals, slowing normal releases down while repeat failures keep happening.",
+        "deliverable_badge": "1–3 bounded trials + control-bloat cuts",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Filter our draft retrospective or incident postmortem action items below using the Applied Operations Management Handbook (AOM).\n1. Separate knee-jerk tampering (adding permanent sign-offs, mandatory fields, or vague 'be more careful' reminders after a single event) from genuine structural risk reduction.\n2. Reject items whose ongoing compliance tax across every future release exceeds the failure cost they prevent.\n3. Rewrite the surviving 1–3 fixes as bounded, time-boxed trials with a named owner, baseline signal, and an explicit rule to keep, revise, or drop the rule after 2–4 weeks.\nLeave our trackers and wiki pages unchanged.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nIncident summary and proposed action items (write in English, Russian, or your working language):\n[Paste 5–12 lines describing what went wrong and the raw list of proposed retro/postmortem actions here]",
+        "visible_demo_body": "Filter this sample postmortem action list using the Applied Operations Management Handbook (AOM) down to 1–3 bounded, high-leverage fixes:\n'Incident: A hotfix config typo disabled EU webhook retries for 42 minutes on Tuesday. Proposed postmortem action items (8): (1) require VP Engineering manual sign-off on all config PRs, (2) add a 14-field Jira release checklist for every deploy, (3) hold weekly 45-minute config-hygiene review across 4 squads, (4) remind devs in Slack to double-check YAML indentation, (5) add schema-validation CI check on retry-timeout bounds, (6) freeze all Tuesday afternoon deploys, (7) write a synthetic canary alert when webhook queue age exceeds 3 minutes, (8) rewrite entire config service next quarter.'"
       },
       "agent_face": {
         "entry_section": "OM.M12",
@@ -266,9 +306,13 @@
       "kind": "role",
       "group": "Delivery Lead",
       "human_face": {
-        "title": "Unblock cross-team handoffs (Product ↔ Platform / QA / Security): diagnose the wait and draft a handover agreement",
-        "summary": "Distinguish unready inputs, orphaned transfers without intake receipt, and shared-specialist contention across teams, and produce a neutral one-page handover agreement.",
-        "action_label": "Unblock cross-team handoff"
+        "role_label": "Delivery Lead",
+        "title": "Unblock orphaned work stuck between two teams",
+        "summary": "Product says 'we threw the ticket over to Platform/Security two weeks ago,' Platform says 'not ready,' and the release sits orphaned.",
+        "deliverable_badge": "1-page handoff agreement + immediate recovery step",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Resolve the stuck cross-team handoff below using the Applied Operations Management Handbook (AOM).\n1. Separate four distinct states that are currently blurred together: 'request sent,' 'input package verified complete,' 'ownership accepted into a real capacity slot,' and 'usable output confirmed.'\n2. Balance upfront preparation against bounce-back rework so we do not invent a heavy bureaucratic gate, yet stop flooding a scarce shared team with unready tickets.\n3. Draft a 1-page working handoff agreement (minimum intake checklist, reserved review window, escalation SLA, and owner at each state) plus the immediate step to rescue the stuck item today.\nLeave our trackers and Slack channels unchanged.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nCross-team handoff friction (write in English, Russian, or your working language):\n[Paste 4–10 lines on which two teams are stuck, how requests are passed, and why items keep bouncing back here]",
+        "visible_demo_body": "Draft a 1-page cross-team handoff agreement and immediate rescue step for this sample stuck workflow using the Applied Operations Management Handbook (AOM):\n'Product squads open Jira tickets in the Data Platform backlog whenever a feature needs a new analytics event or permissions table. Product marks its own story \"Waiting on Platform\" and moves on. Data Platform (3 engineers supporting 7 squads plus daily pipeline incidents) rejects 60% of tickets 6–8 days later for missing retention rules or load estimates, pushing features across sprint boundaries. Right now our flagship billing-usage widget has bounced twice between Product Squad B and Data Platform with launch 5 days away.'"
       },
       "agent_face": {
         "entry_section": "OM.P12",
@@ -289,9 +333,13 @@
       "kind": "role",
       "group": "TechLead",
       "human_face": {
-        "title": "Check a cutover and migration runbook: rollback safety, version coexistence and stop-release authority",
-        "summary": "Audit a release or schema/queue migration runbook for irreversible data steps, invalidated pre-cutover checks, mixed-version traffic safety, and explicit abort authority.",
-        "action_label": "Check cutover runbook"
+        "role_label": "TechLead",
+        "title": "Audit a migration or release cutover runbook before go-live",
+        "summary": "Runbooks list happy-path shell commands, but miss the point of no return on live data, late-commit retest traps, and who can call a rollback.",
+        "deliverable_badge": "Go/No-Go checklist + rollback trigger table",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Audit my migration, schema change, or production cutover plan below using the Applied Operations Management Handbook (AOM).\n1. Pinpoint the exact irreversible step (data write, dual-write switch, DNS/traffic cutover, or external partner side effect) and separate reversible canary steps from point-of-no-return actions.\n2. Flag any late config/code edits that invalidate earlier staging test passes, and specify the minimum re-verification required on the frozen release build.\n3. Produce a crisp Go/No-Go readiness table: entry preconditions, live health signals during the window, hard numeric rollback triggers, named stop authority, and post-cutover closure checks.\nLeave our deployment scripts and runbooks unchanged.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nDraft cutover plan or migration notes (write in English, Russian, or your working language):\n[Paste 5–12 lines of your migration steps, maintenance window, rollback plan, and late changes here]",
+        "visible_demo_body": "Audit this sample Sunday night database & auth cutover runbook using the Applied Operations Management Handbook (AOM) and build a Go/No-Go + rollback trigger table:\n'Window: Sunday 22:00–01:00 UTC. Step 1 (22:00): pause background billing workers and run Postgres column-type migration + backfill on 48M subscription rows (~55 min in staging). Step 2 (23:05): deploy auth-service v3.4 with new JWT claims (note: hotfix for SSO timeout was merged 2 hours ago after Friday QA sign-off). Step 3 (23:20): switch API gateway traffic 100% to v3.4 and drop legacy token cache. Step 4: re-enable billing workers and verify login page loads. Rollback note: \"redeploy auth-service v3.3 if critical issues appear; decide together in Slack war-room.\"'"
       },
       "agent_face": {
         "entry_section": "OM.G09:architecture-transition",
@@ -310,9 +358,13 @@
       "kind": "role",
       "group": "TechLead",
       "human_face": {
-        "title": "Make a decision-ready technical debt case: compare delivery delay, incident load and support cost of deferring vs fixing now",
-        "summary": "Build a single-period comparison of deferring refactoring, introducing a bounded adapter, or replacing a component—accounting for dual-maintenance load and displaced commitments.",
-        "action_label": "Build technical debt case"
+        "role_label": "TechLead",
+        "title": "Turn technical debt into a business case leadership approves",
+        "summary": "'We need two sprints to refactor legacy code' gets cut every quarter because leadership only sees delayed features, not the compounding drag.",
+        "deliverable_badge": "3-option capacity & risk comparison memo",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Help me package our technical debt, reliability, or scarce-expert bottleneck below into an executive decision memo using the Applied Operations Management Handbook (AOM).\n1. Translate technical pain into concrete operational numbers leadership cares about: weekly hours lost to incidents/workarounds, single-person bottleneck risk on key seniors, and feature lead-time penalty over the next quarter.\n2. Compare 3 realistic options side by side—(A) defer again and keep pushing features, (B) bounded incremental slice alongside delivery, (C) dedicated refactoring window—showing net capacity and risk across one planning horizon.\n3. Define a clear falsifiable checkpoint so leadership sees measurable relief within 3–4 weeks instead of signing a blank check.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nTechnical bottleneck and roadmap pressure (write in English, Russian, or your working language):\n[Paste 4–10 lines on the legacy module, incident/toil cost, who knows the code, and competing feature deadlines here]",
+        "visible_demo_body": "Build a 3-option executive business case for this sample legacy bottleneck using the Applied Operations Management Handbook (AOM):\n'Our legacy pricing-rules engine is understood by only 1 Staff Engineer. Every promo or regional tax feature touches it, adding 4–6 days of manual regression and consuming 12 hours/week of that Staff Engineer's time on hotfixes and PR rescues. Product wants 4 new country launches in Q1 requiring that exact engineer, and rejected our ask for a 6-week full rewrite. Meanwhile, an isolation seam around tax-calculation tables could be extracted in 8 engineer-days while pairing a second senior engineer onto the module.'"
       },
       "agent_face": {
         "entry_section": "OM.G09:technical-debt",
@@ -332,9 +384,13 @@
       "kind": "role",
       "group": "TechLead",
       "human_face": {
-        "title": "Untangle CI slowdowns and code-review queues (flaky checks, oversized PRs, manual gates): protect production without false holds",
-        "summary": "Qualify flaky CI failures without 'rerun-until-green' masking, separate code races from shared-fixture or runner faults, and strip manual approval gates that add wait without reducing risk.",
-        "action_label": "Untangle CI and review queues"
+        "role_label": "TechLead",
+        "title": "Fix slow PR review queues, flaky CI, and noisy CAB gates",
+        "summary": "A 20-line safe fix waits 3 days in code review, fails twice on unrelated flaky E2E tests, and sits behind a rubber-stamp approval board.",
+        "deliverable_badge": "Fast-lane vs. deep-review policy + CI priority",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Untangle our CI pipeline, code-review queue, and release-approval bottlenecks below using the Applied Operations Management Handbook (AOM).\n1. Separate real defect-catching checks from flaky noise and batching delays (oversized PRs, shared end-to-end test queues, and rubber-stamp central approvals that rubber-stamp without reading).\n2. Design a two-tier governance rule: define exact guardrails where low-risk changes merge and ship autonomously versus high-blast-radius changes that genuinely earn specialist review.\n3. Pick the single highest-leverage fix across CI flake quarantine, PR transfer-batch size, or review slotting to cut wait time this sprint.\nLeave our CI configs and branch rules unchanged.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nCurrent CI, PR review, and release-gate timings (write in English, Russian, or your working language):\n[Paste 4–10 lines on CI duration/flake rate, PR wait times, and approval steps before deploy here]",
+        "visible_demo_body": "Untangle this sample CI, PR review, and release-gate slowdown using the Applied Operations Management Handbook (AOM):\n'Monorepo with 24 engineers. Median PR sits 31 hours waiting for first review plus another 14 hours across 2–3 re-runs of our 52-minute browser E2E suite (38% of runs fail on flaky third-party sandbox stubs, so devs click re-run until green). Every production release—even a CSS fix or feature-flagged copy tweak—also requires a ticket in Wednesday's 1-hour Architecture & CAB meeting, which approves 98% of tickets in 90 seconds each without inspecting diffs. Leave our CI configs unchanged.'"
       },
       "agent_face": {
         "entry_section": "OM.G09:release-quality",
@@ -353,9 +409,13 @@
       "kind": "role",
       "group": "Product Ops",
       "human_face": {
-        "title": "Cut process overhead: check which reports, tracker fields and recurring meetings no downstream decision uses",
-        "summary": "Trace recurring reports, mandatory ticket fields, and sync meetings into actual downstream decisions, surfacing hidden assembly hours before framing a 30-day removal trial.",
-        "action_label": "Audit process overhead"
+        "role_label": "Product Operations",
+        "title": "Cut status rituals, dead reports, and mandatory Jira tax",
+        "summary": "Squads spend hours filling mandatory tracker fields and slide decks while real decisions still happen in side spreadsheets and DMs.",
+        "deliverable_badge": "Keep / simplify / kill ritual audit",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Audit our recurring meetings, status reports, and mandatory tracker fields below using the Applied Operations Management Handbook (AOM).\n1. Test each ritual or field against one strict question: which specific person uses it to make what concrete operational decision, and do recipients quietly reformat or bypass it in local spreadsheets?\n2. Surface hidden glue work and invisible maintenance load that current mandatory fields completely miss.\n3. Give me a clean Keep / Simplify / Sunset table showing hours saved per week and the lightweight risk signals we keep so leadership never loses real visibility.\nLeave our tracker schemas and calendar invites unchanged.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nCurrent meetings, reports, and tracker rules (write in English, Russian, or your working language):\n[Paste 5–12 lines listing your recurring ceremonies, status decks, mandatory ticket fields, and team complaints here]",
+        "visible_demo_body": "Run a Keep / Simplify / Sunset overhead audit on this sample product org setup using the Applied Operations Management Handbook (AOM):\n'Six product squads (50 people). Current rituals & rules: (1) 19 mandatory Jira fields on every story including story-point sub-estimates, CapEx tag, and original quarter code (devs type \"TBD\" or \"1\" to save tickets), (2) weekly 12-slide Monday status deck manually pasted by each PM from Jira into Slides (execs only look at slide 2 red/amber blockers), (3) Tuesday 1-hour cross-squad dependency sync with 22 attendees where 17 people stay on mute, (4) PMs still keep a private Google Sheet to track real customer launch dates and support readiness. Leave calendars and Jira unchanged.'"
       },
       "agent_face": {
         "entry_section": "OM.G14:product-operations",
@@ -375,9 +435,13 @@
       "kind": "role",
       "group": "Product Ops",
       "human_face": {
-        "title": "Triage urgent Sales and Support requests against the roadmap: separate entitlements, paid orders, renewal bets and workarounds",
-        "summary": "Sort a batch of urgent Sales and Support escalations into four operational buckets—contractual entitlement, paid custom order, unverified renewal bet, or repeatable workaround—with follow-up questions.",
-        "action_label": "Triage urgent requests"
+        "role_label": "Product Operations",
+        "title": "Triage 'urgent' Sales & Support escalations without chaos",
+        "summary": "Every commercial deal or loud ticket arrives marked P0 with a pre-baked feature demand, thrashing engineering off the roadmap.",
+        "deliverable_badge": "1-page triage intake rule + 4 routing buckets",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Help me triage the incoming Sales / Support requests below and establish a calm intake policy using the Applied Operations Management Handbook (AOM).\n1. Strip pre-baked solution demands ('just add a custom toggle by Friday') back to observed customer facts, verified contractual urgency, and actual revenue or outage exposure.\n2. Route each ask across realistic options—true emergency expedite (naming which committed item slips), manual/config workaround, batched roadmap candidate, or explicit 'no'—comparing shared engineering and support cost.\n3. Draft a crisp 1-page intake rule and a ready-to-send triage response for stakeholders so emergency lanes stay protected for real emergencies.\nLeave our roadmap and messages unsent so I can review them first.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nIncoming commercial / support escalations (write in English, Russian, or your working language):\n[Paste 4–10 lines listing the incoming urgent requests, who is pushing them, and your current sprint capacity here]",
+        "visible_demo_body": "Triage these 4 sample 'urgent' Sales and Support escalations and draft a calm stakeholder response using the Applied Operations Management Handbook (AOM):\n'Squad has 1 protected expedite slot (3 dev-days) left this sprint; anything more delays our committed SOC-2 audit milestone. Today's 4 \"P0\" asks: (1) Account Exec wants a custom SAML role mapping by Friday to close a prospect who has not signed legal redlines yet, (2) Support flagged 9 paying customers failing invoice PDF export after browser v131 update (manual CSV export works as temporary fallback), (3) CSM wants bespoke webhook headers for 1 mid-tier renewal in 45 days, (4) VP Sales asks to \"just expose our internal admin bulk-delete button\" to a partner agency. Leave messages unsent.'"
       },
       "agent_face": {
         "entry_section": "OM.G09:commercial-basis",
@@ -397,9 +461,13 @@
       "kind": "role",
       "group": "Product Ops",
       "human_face": {
-        "title": "Check product launch readiness beyond deploy: earlier customer cohorts, onboarding peak load and verified user availability",
-        "summary": "Verify launch readiness past technical deployment by checking continuing duties to existing customer cohorts, support/onboarding surge capacity, and recipient-verified availability.",
-        "action_label": "Check launch readiness"
+        "role_label": "Product Operations",
+        "title": "Check launch readiness beyond the Deploy button",
+        "summary": "Code ships on time, then launch week blows up on unmigrated legacy tiers, billing edge cases, and an unprepared support desk.",
+        "deliverable_badge": "End-to-end launch readiness & cohort checklist",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Audit our upcoming product or feature launch below for end-to-end operational readiness using the Applied Operations Management Handbook (AOM).\n1. Trace the complete customer journey outside code deployment: provisioning, billing/refunds, partner dependencies, manual exception fallbacks, and support runbooks.\n2. Check every customer cohort (new sign-ups, legacy pricing plans, mid-flight orders, and custom enterprise accounts) so no niche segment breaks silently on day one.\n3. Estimate post-launch support and migration load on the same engineers scheduled to build next sprint's roadmap, and list our must-close blockers before public launch.\nLeave our launch trackers and announcements unchanged.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nUpcoming launch plan and customer cohorts (write in English, Russian, or your working language):\n[Paste 4–10 lines on what is launching, how billing/support works, existing customer tiers, and next sprint plans here]",
+        "visible_demo_body": "Audit this sample feature launch for operational blind spots beyond code deploy using the Applied Operations Management Handbook (AOM):\n'Launching usage-based AI document credits next Tuesday. Engineering confirmed feature flag and Stripe meter webhook pass all tests for new self-serve sign-ups. However: (1) 420 legacy annual-contract accounts have custom seat caps in Postgres with no credit-allowance mapping yet, (2) Support has no admin tool to refund credits burned when OCR fails on corrupted scans, (3) Legal updated Terms of Service only for US/UK self-serve checkout, and (4) the 3 engineers who built metering are booked 100% starting Wednesday on Q2 mobile sync.'"
       },
       "agent_face": {
         "entry_section": "OM.G14:cohort-commitments",
@@ -419,9 +487,13 @@
       "kind": "role",
       "group": "PMO",
       "human_face": {
-        "title": "Stress-test quarterly KPIs and OKRs before rollout: expose gaming paths, pin indicator definitions and pair counter-metrics",
-        "summary": "Test proposed department KPIs and OKRs for rational Goodhart gaming paths before rollout, rewriting each target into a pinned indicator contract with a paired quality counter-metric.",
-        "action_label": "Stress-test KPIs and OKRs"
+        "role_label": "PMO & Leadership",
+        "title": "Stress-test quarterly KPIs & OKRs for Goodhart gaming traps",
+        "summary": "Tie targets or bonuses to velocity, ticket closure, or DORA averages, and numbers turn bright green while customer outcomes get worse.",
+        "deliverable_badge": "Anti-gaming metric spec + paired safeguards",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Stress-test our proposed quarterly KPIs, OKRs, or SLAs below for gaming and perverse incentives using the Applied Operations Management Handbook (AOM).\n1. Show exactly how rational teams under deadline pressure could turn each metric green without improving real customer value (ticket splitting, cherry-picking easy cases, premature closure, or sandbagging commitments).\n2. Assign each metric a strict decision role (diagnostic health signal vs. hard guardrail vs. target) and tighten its start/stop counting rule so denominator shifts cannot fake progress.\n3. Pair every target with a concrete anti-gaming counter-metric so quality, tail latency, and cross-team handoffs stay protected.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nProposed KPIs, OKRs, or SLA targets (write in English, Russian, or your working language):\n[Paste 4–10 lines listing the metrics, target thresholds, and how leadership plans to reward or review them here]",
+        "visible_demo_body": "Stress-test this sample set of quarterly engineering & support OKRs for gaming traps using the Applied Operations Management Handbook (AOM) and add paired counter-metrics:\n'Draft Q1 leadership targets tied to team quarterly ratings: (1) increase story points completed per sprint by +25% across all squads, (2) cut average Jira cycle time under 4.0 days, (3) reach 95% sprint commitment hit rate, (4) bring L2 Support ticket closure SLA under 6 business hours (measured until agent clicks Resolved), and (5) keep DORA Change Failure Rate below 5%.'"
       },
       "agent_face": {
         "entry_section": "OM.P20",
@@ -442,9 +514,13 @@
       "kind": "role",
       "group": "PMO",
       "human_face": {
-        "title": "Reconcile the quarterly portfolio (QBR): shared-specialist bottlenecks, ongoing service load and feasible starts",
-        "summary": "Check a quarterly initiative slate for hidden contention over shared architects, security, DBA, or test environments, uncounted Run load, and double-counted shared platform work.",
-        "action_label": "Reconcile QBR portfolio"
+        "role_label": "PMO & Leadership",
+        "title": "Reconcile a quarterly portfolio before QBR collisions hit",
+        "summary": "Six 'approved' initiatives look staffed on their own slides, yet all six quietly double-book the same platform, data, or security specialists.",
+        "deliverable_badge": "Portfolio sequence table + trade-off brief",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Reconcile our quarterly project portfolio below for hidden capacity collisions before QBR sign-off using the Applied Operations Management Handbook (AOM).\n1. Deduct ongoing live-service run load, post-launch stabilization from last quarter's launches, and untracked glue work before counting 'available' capacity.\n2. Expose where multiple initiatives collide on the exact same shared bottleneck teams or specialists (Platform, DBA, Security, QA environments, or domain leads).\n3. Build a realistic staggered start sequence (commit now, hold until a dependency clears, or defer) with explicit leadership trade-offs so we finish fewer projects faster instead of stalling all of them at 70%.\nLeave our portfolio trackers unchanged.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nCandidate quarterly initiatives and shared teams (write in English, Russian, or your working language):\n[Paste 5–12 lines listing the proposed initiatives, target dates, shared specialist bottlenecks, and ongoing support load here]",
+        "visible_demo_body": "Reconcile this sample Q2 portfolio before executive QBR sign-off using the Applied Operations Management Handbook (AOM):\n'Five \"must-do\" Q2 initiatives across 4 product squads, all assuming full support from our shared Core Platform & Security group (4 engineers total): (1) EU data-residency split (regulatory deadline June 30, needs 6 engineer-weeks of Core Platform), (2) new enterprise RBAC v2 (needs 4 weeks Core Platform), (3) AI search beta launch, (4) billing ERP migration (needs 3 weeks Core Platform + Finance freeze in May), (5) mobile offline sync. Note: Q1's multi-region launch is still eating 40% of Core Platform's week on live migration incidents and enterprise onboarding scripts. Leave trackers unchanged.'"
       },
       "agent_face": {
         "entry_section": "OM.P19",
@@ -465,9 +541,13 @@
       "kind": "role",
       "group": "PMO",
       "human_face": {
-        "title": "Prepare a portfolio committee note on stalled initiatives and AI pilots: what to continue, bound as an option or stop",
-        "summary": "Separate active external commitments, bounded options with explicit review triggers, and initiatives whose premise failed—replacing sunk-cost inertia with a clean committee decision note.",
-        "action_label": "Prepare committee stop/bound note"
+        "role_label": "PMO & Leadership",
+        "title": "Decide on stalled initiatives & AI pilots: scale, bound, or cut",
+        "summary": "Zombie projects and sheltered AI pilots consume budget for months on demo slides without proving sustained results in real work.",
+        "deliverable_badge": "Investment committee memo: scale / bound / sunset",
+        "action_label": "Open prompt →",
+        "visible_prompt_body": "Draft an objective investment-committee evaluation for the stalled initiative or AI/process pilot below using the Applied Operations Management Handbook (AOM).\n1. Separate 'demo worked in a sheltered sandbox' or 'training announced' from independent, sustained adoption under real production load and exception cases.\n2. Audit the net operational math: include ongoing supervision, exception repair, license/infra upkeep, and scarce senior time pulled away from core delivery—ignoring sunk cost.\n3. Recommend a clear Scale / Re-bound as a 3-week falsifiable trial / Sunset decision, listing exact exit criteria and how freed capacity will be redeployed.\nLeave our portfolio docs unchanged.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nPilot or stalled initiative record (write in English, Russian, or your working language):\n[Paste 4–10 lines on what the pilot/initiative promised, how long it has run, actual usage vs. workarounds, and what is being asked next here]",
+        "visible_demo_body": "Write an investment-committee Scale / Bound / Sunset memo for this sample AI pilot using the Applied Operations Management Handbook (AOM):\n'Initiative: internal AI RFP & security-questionnaire auto-responder running for 5 months (spent $65k + 1.5 senior ML/Platform engineers). Vendor and sponsor now ask for $90k annual renewal and mandatory rollout to all 35 Account Execs. Facts from last 30 real RFPs: 2 champions used it heavily, 29 reps quietly exported answers back to old Word templates because Compliance still had to manually fact-check and rewrite 65% of generated security clauses (adding 4 hours of Legal/InfoSec review per RFP compared to pre-approved clause blocks).'"
       },
       "agent_face": {
         "entry_section": "OM.P10",

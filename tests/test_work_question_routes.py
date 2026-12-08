@@ -163,6 +163,9 @@ class WorkingQuestionTests(unittest.TestCase):
             ("Can taking an urgent order displace earlier commitments?", "problem-expedite-displacement", ["OM.M06", "OM.P07"]),
             ("We close more tickets but customers still call back", "problem-repeat-contact", ["OM.M05", "OM.P02", "OM.P16"]),
             ("A customer called back after support marked the case resolved", "problem-repeat-contact", ["OM.M05", "OM.P02", "OM.P16"]),
+            ("Outage resolved last week but our queue backlog does not shrink", "problem-persistent-backlog", ["OM.P03", "OM.M02"]),
+            ("AI coding is faster but release lead time increased across the team", "problem-ai-local-speedup", ["OM.M08", "OM.G18", "OM.C04"]),
+            ("Our local metric improved after borrowing shared capacity from platform", "problem-borrowed-metric-gain", ["OM.P18", "OM.M05", "OM.M03"]),
         ]
         for query, slug, expected in cases:
             with self.subTest(query=query):

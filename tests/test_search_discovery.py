@@ -365,7 +365,8 @@ class SearchDiscoveryTests(unittest.TestCase):
                     "requirement-change", "sprint-scope", "release-quality", "assistant-action",
                     "replan-delivery", "programme-milestone", "architecture-transition",
                     "release-decision", "technical-debt", "compare-teams", "product-operations",
-                    "buffers", "enter-only-for-the-unresolved-cross-case-question", "prepare-case-review"}
+                    "buffers", "enter-only-for-the-unresolved-cross-case-question", "prepare-case-review",
+                    "problem-persistent-backlog", "problem-ai-local-speedup", "problem-borrowed-metric-gain"}
         for query in ("glacier-marker", "What does the library contain?", "context " * 35):
             with self.subTest(query=query):
                 response = self.library.call({"tool": "search", "arguments": {"query": query}})
