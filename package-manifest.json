@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "package_version": "0.31.0",
+  "package_version": "0.32.0",
   "files": [
     {
       "path": ".github/ISSUE_TEMPLATE/config.yml",
@@ -1335,5 +1335,5 @@
       "sha256": "ce2a80c26fec2ec15d626668d6c5a8d92bdef3271c17c9751292f42eacdebac0"
     }
   ],
-  "content_id": "fb17d81167c983a43da835eae852814ca697161e04368b07fc56ac8d5579d95d"
+  "content_id": "8da0f9b22db1677bbff63324a84930d5b8ec94e22eee4c58ffc4f6a4fb576424"
 }
