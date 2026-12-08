@@ -222,12 +222,28 @@ def client_guides(mcp_url=PUBLIC_MCP_URL):
             'ChatGPT server URL',
         ),
         (
+            'antigravity',
+            'Antigravity',
+            'Add the remote MCP server to ~/.gemini/config/mcp_config.json (then check MCP Servers in Antigravity):',
+            '{\n  "mcpServers": {\n    "operations-management": {\n      "url": ' + json_url + '\n    }\n  }\n}',
+            'Copy config',
+            'Antigravity config',
+        ),
+        (
             'cursor',
             'Cursor',
             'Add the remote MCP server to .cursor/mcp.json (project or user settings):',
             '{\n  "mcpServers": {\n    "operations-management": {\n      "url": ' + json_url + '\n    }\n  }\n}',
             'Copy config',
             'Cursor config',
+        ),
+        (
+            'gemini',
+            'Gemini CLI',
+            'Register the remote HTTP MCP server from your terminal (or set "httpUrl" in ~/.gemini/settings.json):',
+            'gemini mcp add --transport http operations-management ' + mcp_url,
+            'Copy command',
+            'Gemini CLI command',
         ),
         (
             'claude-code',
@@ -244,6 +260,30 @@ def client_guides(mcp_url=PUBLIC_MCP_URL):
             'codex mcp add operations-management --url ' + mcp_url,
             'Copy command',
             'Codex CLI command',
+        ),
+        (
+            'deepseek-harness',
+            'DeepSeek Harness',
+            'Add the remote MCP server plugin block to cordis.yml or cordis.patch.yml (no auth headers needed):',
+            '- insert:\n'
+            '    - id: mcp-operations-management\n'
+            "      name: '@deepseek-ai/dsh-mcp-client'\n"
+            '      config:\n'
+            '        serverName: operations-management\n'
+            '        transport: streamable-http\n'
+            '        url: ' + mcp_url,
+            'Copy config',
+            'DeepSeek Harness config',
+        ),
+        (
+            'deepseek',
+            'DeepSeek',
+            'Use DeepSeek with the handbook via DeepSeek Harness (see tab), any MCP desktop/IDE client configured '
+            'with your DeepSeek API key and the remote connection URL below, or paste the Step 2 prompt directly '
+            'into chat.deepseek.com:',
+            mcp_url,
+            'Copy URL',
+            'DeepSeek server URL',
         ),
     )
 
@@ -376,8 +416,11 @@ def client_setup_tabs(mcp_url=PUBLIC_MCP_URL, *, show_copy=True):
 
 
 def scenario_showcase(scenarios_catalog, *, include_core=True, include_roles=True,
+                      include_industries=True,
                       heading='Start with a working scenario',
-                      intro='Choose a core task or IT role to open a ready prompt and MCP setup.'):
+                      intro='Choose a core task, IT role, or industry profile to open a ready prompt and MCP setup.',
+                      radio_name='scenario-role',
+                      heading_id='scenario-showcase-heading'):
     if not scenarios_catalog or not scenarios_catalog.get('scenarios'):
         return ''
     by_group = {}
@@ -390,6 +433,8 @@ def scenario_showcase(scenarios_catalog, *, include_core=True, include_roles=Tru
             continue
         if kind == 'role' and not include_roles:
             continue
+        if kind == 'industry' and not include_industries:
+            continue
         if by_group.get(group['id']):
             groups.append(group)
     if not groups:
@@ -397,6 +442,8 @@ def scenario_showcase(scenarios_catalog, *, include_core=True, include_roles=Tru
     inputs = []
     labels = []
     panels = []
+    safe_radio_name = escape(radio_name, quote=True)
+    safe_heading_id = escape(heading_id, quote=True)
     for index, group in enumerate(groups):
         slug = group['slug']
         input_id = 'role-' + slug
@@ -404,7 +451,7 @@ def scenario_showcase(scenarios_catalog, *, include_core=True, include_roles=Tru
         group_items = by_group[group['id']]
         tab_title = 'Core Tasks' if group['id'] == 'core' else group['label']
         tab_label = f'{tab_title} ({len(group_items)})'
-        inputs.append(f'<input class="tab-input" type="radio" name="scenario-role" id="{input_id}"{checked}>')
+        inputs.append(f'<input class="tab-input" type="radio" name="{safe_radio_name}" id="{input_id}"{checked}>')
         labels.append(f'<label class="tab-label" for="{input_id}">{escape(tab_label)}</label>')
         cards = []
         for item in group_items:
@@ -429,8 +476,8 @@ def scenario_showcase(scenarios_catalog, *, include_core=True, include_roles=Tru
             f'<div class="scenario-cards" data-count="{len(cards)}">' + ''.join(cards) + '</div></div>'
         )
     return (
-        '<section class="home-section scenario-showcase" aria-labelledby="scenario-showcase-heading">'
-        f'<h2 id="scenario-showcase-heading">{escape(heading)}</h2>'
+        f'<section class="home-section scenario-showcase" aria-labelledby="{safe_heading_id}">'
+        f'<h2 id="{safe_heading_id}">{escape(heading)}</h2>'
         f'<p>{escape(intro)}</p>'
         '<div class="role-tabs">' + ''.join(inputs) +
         '<fieldset class="tab-group"><legend>Choose scenario group</legend>'
@@ -555,8 +602,9 @@ def home_introduction(catalogue_url, reading_urls, *, show_book, mcp_url=PUBLIC_
             scenarios_catalog,
             include_core=True,
             include_roles=True,
+            include_industries=True,
             heading='What can you do with your AI assistant?',
-            intro='Pick a core task or IT role to open its ready prompt and MCP setup.',
+            intro='Pick a core task, IT role, or industry profile to open its ready prompt and MCP setup.',
         )
     else:
         scenario_items = ''.join(
