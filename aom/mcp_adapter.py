@@ -7,7 +7,7 @@ from .archives import archived_source
 from .branding import MCP_DISPLAY_NAME, icons
 from .common import AOMError, response_json
 from .editorial import EDITORIAL_GUIDANCE, EDITORIAL_GUIDANCE_BRIEF
-from .guidance import BOOTSTRAP, ENTRY_FALLBACK, SCENARIO_ENTRY, response_guidance
+from .guidance import BOOTSTRAP, ENTRY_FALLBACK, RELATED_METHOD_PROJECTION, SCENARIO_ENTRY, response_guidance
 from .library import Library
 from .scenarios import VALID_PROMPT_MODES
 
@@ -36,6 +36,10 @@ DESCRIPTIONS = {
     'read_materials': 'Read 1–16 unique full unit IDs in one publication at expected_snapshot. detail_level defaults to compact; full adds detailed metadata without changing canonical text. max_bytes bounds application JSON (4096–131072; default 32768). Inspect each item status, assemble text portions, and follow the exact next_request until complete. Keep snapshot, units, level and budget unchanged with cursor. Read only needed units; complete delivery is not proof of reading or application.',
     'backlinks': 'Find incoming mentions and authored relations, plus outgoing authored connections. Retain their condition, receiving result and reuse or stop boundary.',
 }
+
+DESCRIPTIONS['get_table_of_contents'] += (
+    ' A unit response can include data.related_methods. ' + RELATED_METHOD_PROJECTION
+)
 
 for _reader in ('read_pattern', 'read_section', 'read_materials'):
     DESCRIPTIONS[_reader] += (
@@ -210,6 +214,7 @@ def make_mcp(library, *, public=False, contact_guidance=''):
                     website_url=library.public_origin,
                     icons=[types.Icon(**item) for item in icons(library.public_origin)],
                     instructions='Use for operational decisions, including what to tell a recipient, whether work is complete, and what to verify before acting. ' + mode + ' No installed skill is required. ' + BOOTSTRAP
+                    + ' ' + RELATED_METHOD_PROJECTION
                     + (' ' + contact_guidance if contact_guidance else '')
                     + '\n\n' + EDITORIAL_GUIDANCE_BRIEF,
                     on_list_tools=list_tools, on_call_tool=call_tool,
