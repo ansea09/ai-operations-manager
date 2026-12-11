@@ -462,8 +462,9 @@ class Library:
                 if context:
                     error["filter_context"] = context
                 return {"tool": tool, "status": "error", "snapshot": snapshot, "error": error}
-            data = self._dispatch(tool, args, snapshot, directory, handle, position,
-                                  related=policy['discover'] and scope in PUBLIC_SCOPES)
+            data = self._dispatch(tool, args, snapshot, directory, handle, position)
+            if policy['discover'] and scope in PUBLIC_SCOPES:
+                self._attach_related_methods(tool, data, directory, handle, snapshot)
             if tool == 'read_materials':
                 return material_response(snapshot, deepcopy(data))
             if (tool == 'read_section' and args['publication'] == 'AOM.Library'
@@ -676,6 +677,44 @@ class Library:
         else:
             data.pop('related_methods', None)
 
+    def _attach_related_methods(self, tool, data, directory, handle, snapshot):
+        if tool == 'read_materials':
+            def fits():
+                return len(response_json(material_response(snapshot, data)).encode('utf-8')) <= data['max_bytes']
+
+            for item in data['items']:
+                if item['status'] != 'ok' or not (read := item['data'])['complete']:
+                    continue
+                unit = handle.units[item['id']]
+                try:
+                    text = self._text(directory, unit) if read['offset'] else read['text']
+                except AOMError:
+                    # The canonical portion has already been verified. Routes
+                    # derived from a separate read are optional.
+                    continue
+                self._fit_related_methods(read, self._related_methods(unit, text, handle, snapshot, whole=True), fits)
+        elif tool in {'read_pattern', 'read_section'} and data['complete']:
+            unit = handle.units[data['parent_unit']]
+            text = data['text']
+            if data['offset']:
+                try:
+                    text, _ = select_text(self._text(directory, unit), unit['id'], data['id'],
+                                          data['citation'].get('through'))
+                except AOMError:
+                    return
+            routes = self._related_methods(unit, text, handle, snapshot,
+                                           line_start=data['source_range']['line_start'], whole=data['id'] == unit['id'])
+            if routes:
+                data['related_methods'] = routes
+        elif tool == 'get_table_of_contents' and 'unit' in data:
+            unit = handle.units[data['unit']['id']]
+            try:
+                text = self._text(directory, unit)
+            except AOMError:
+                return
+            self._fit_related_methods(data, self._related_methods(unit, text, handle, snapshot, whole=True),
+                                      lambda: self._response_bytes(tool, snapshot, data) <= MAX_BATCH_BYTES)
+
     def _routes(self, directory, guide, handle):
         text = self._text(directory, guide)
         if handle.manifest['content_identity']['index_rules_version'] != INDEX_RULES:
@@ -801,7 +840,7 @@ class Library:
             index, offset = index + 1, 0
         return page(items, None)
 
-    def _read_data(self, tool, args, snapshot, directory, handle, *, related=False):
+    def _read_data(self, tool, args, snapshot, directory, handle):
         if tool == 'read_section' and args['publication'] not in handle.publications:
             raise AOMError('not_found', 'Publication not found.')
         selected = args.get('pattern_id', args.get('section'))
@@ -850,14 +889,9 @@ class Library:
         if compact:
             result['metadata_request'] = {'tool': 'get_table_of_contents', 'arguments': {
                 'publication': unit['publication'], 'unit': uid, 'expected_snapshot': snapshot}}
-        if related and result['complete']:
-            routes = self._related_methods(unit, text, handle, snapshot,
-                                           line_start=span['line_start'], whole=selected == uid)
-            if routes:
-                result['related_methods'] = routes
         return result
 
-    def _dispatch(self, tool, args, snapshot, directory, handle, position, *, related=False):
+    def _dispatch(self, tool, args, snapshot, directory, handle, position):
         manifest, units, publications = handle.manifest, handle.units, handle.publications
         if tool == "get_corpus_status":
             identity = manifest["content_identity"]
@@ -875,22 +909,9 @@ class Library:
                 result['startup'] = self._batch_read(selected, snapshot, directory, handle, [0, 0], wrap=wrap)
             return result
         if tool == "read_materials":
-            result = self._batch_read(args, snapshot, directory, handle, position)
-            if related:
-                def fits():
-                    return len(response_json(material_response(snapshot, result)).encode('utf-8')) <= result['max_bytes']
-
-                for item in result['items']:
-                    if item['status'] == 'ok' and (data := item['data'])['complete']:
-                        unit = units[item['id']]
-                        try:
-                            text = self._text(directory, unit) if data['offset'] else data['text']
-                        except AOMError:
-                            continue
-                        self._fit_related_methods(data, self._related_methods(unit, text, handle, snapshot, whole=True), fits)
-            return result
+            return self._batch_read(args, snapshot, directory, handle, position)
         if tool in {'read_pattern', 'read_section'}:
-            return self._read_data(tool, args, snapshot, directory, handle, related=related)
+            return self._read_data(tool, args, snapshot, directory, handle)
         if tool == "list_publications":
             return self._page(handle.ordered_publications, "publications", tool, args, snapshot, position)
         if tool == "get_table_of_contents" and args["publication"] not in publications:
@@ -929,13 +950,10 @@ class Library:
                 guide = units.get('OM.G04')
                 if guide and guide['publication'] == publication:
                     _, routes = self._routes(directory, guide, handle)
-                    diagnostics = [route_summary(route, publication, snapshot) for route in routes
-                                   if uid == guide['id'] or uid in route['method_refs']]
-                    if diagnostics:
-                        result['diagnostic_routes'] = diagnostics
-                if related:
-                    self._fit_related_methods(result, self._related_methods(unit, text, handle, snapshot, whole=True),
-                                              lambda: self._response_bytes(tool, snapshot, result) <= MAX_BATCH_BYTES)
+                    related = [route_summary(route, publication, snapshot) for route in routes
+                               if uid == guide['id'] or uid in route['method_refs']]
+                    if related:
+                        result['diagnostic_routes'] = related
                 return result
             cards = [self._summary_card(unit, handle)
                      for unit in sorted(units.values(), key=lambda unit: unit['id']) if unit['publication'] == publication]
