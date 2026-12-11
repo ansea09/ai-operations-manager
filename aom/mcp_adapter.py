@@ -32,7 +32,7 @@ DESCRIPTIONS = {
     'get_table_of_contents': (
         'Browse cards, subject/type counts and profiles. Software overview offers pinned decision_entries. '
         'Subprofiles show the question, guide title and pinned full read. case means worked example. '
-        'G05 covers case review. G16 covers administrative cases. Publication menus include '
+        'G05 covers case review. G16 covers administrative cases. Publication menus may include '
         'data.situation_entries and pinned data.scenarios. '
         'Use unit for full metadata, pinned section reads and available data.related_methods. '
         'Use route="OM.G04" for diagnostic questions, then its route ID for conditions and optional reads. '
