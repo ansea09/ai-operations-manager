@@ -51,34 +51,34 @@ source_refs:
     description: ECO.1 and ECO.5 supply comparison of attainable alternatives and conditional economic consequences without turning a favorable estimate into permission to break a promise.
 relations:
   - type: explains
-    target: OM.P09
+    target: OM.P12
     note: Compare feasible service and fallback choices with customer burden, displaced commitments, changed payments and funding dates.
   - type: explains
-    target: OM.P10
+    target: OM.P13
     note: Investigate a consequential assumption in a proposed booking or offer change only when the obtainable result warrants the work, preserving current service terms.
   - type: explains
-    target: OM.P04
+    target: OM.P07
     note: Prepare and admit the next useful service operation, including a diagnostic visit whose eventual remedy is unknown.
   - type: explains
-    target: OM.P05
+    target: OM.P08
     note: Fit customer participation, qualified staff, space, equipment and turnover into usable windows while protecting existing commitments.
   - type: explains
-    target: OM.P06
+    target: OM.P09
     note: Distinguish a booking, a conditional outlook and an agreed start or result promise, including changes after a missed window.
   - type: explains
-    target: OM.P07
+    target: OM.P10
     note: Apply the actual priority rule to an urgent arrival and account for displaced appointments and recovery.
   - type: explains
-    target: OM.P12
+    target: OM.P15
     note: Carry the case and remaining responsibility from reception through the service and any later result delivery.
   - type: explains
-    target: OM.P02
+    target: OM.P04
     note: Preserve request, booking, arrival, readiness, start and result events, including unfinished waits and cancellations.
   - type: uses_model
     target: OM.M03
     note: Explain how shared service capacity and future arrivals can create waiting even while the current station is free.
   - type: explains
-    target: OM.P15
+    target: OM.P17
     note: Recover the consequential service route and joint-resource arrangement when the booking calendar omits them.
 ---
 
@@ -124,7 +124,7 @@ Keep the service case related to its requests, bookings, visits and results. One
 
 Distinguish waiting for an appointment date, waiting after arrival and elapsed time until the promised result. Some preparation can overlap these intervals; do not add overlapping times twice. Rebooking, moving a case to an information queue or changing its identifier does not erase its earlier wait. Keep service abandonment, refusal, cancellation, no-show, rescheduling and unfinished work visible under their own definitions. A customer who arrived but left before service is different from one who did not arrive. Missing arrival evidence alone does not establish either.
 
-**Constructed clock example.** A request arrives Monday at 09:00. The customer attends Wednesday at 09:00, service starts at 09:20 and ends at 09:40. The promised reviewed result is delivered Thursday at 12:00. On the stipulated continuous calendar clock, the initial wait is 48 hours, the in-day wait is 20 minutes, contact lasts 20 minutes and request-to-result time is 75 hours. Reducing the in-day wait changes one component; it does not establish that the later delivery became earlier. Use a business-time clock only when that is the declared measure. [P02, Qualify the Evidence](../patterns/OM.P02-qualify-the-evidence.md)
+**Constructed clock example.** A request arrives Monday at 09:00. The customer attends Wednesday at 09:00, service starts at 09:20 and ends at 09:40. The promised reviewed result is delivered Thursday at 12:00. On the stipulated continuous calendar clock, the initial wait is 48 hours, the in-day wait is 20 minutes, contact lasts 20 minutes and request-to-result time is 75 hours. Reducing the in-day wait changes one component; it does not establish that the later delivery became earlier. Use a business-time clock only when that is the declared measure. [P04, Qualify the Evidence](../patterns/OM.P04-qualify-the-evidence.md)
 
 <a id="OM.G15:readiness"></a>
 ## What must be ready before booking and before starting?
@@ -135,7 +135,7 @@ Make preparation usable for the customer. Explain what to bring or do, when it i
 
 When the customer cannot supply a contribution, establish what prevents it. An unclear instruction may need explanation; unavailable access, time or assistance may require another arrangement; an unsuitable service may require a different offer or an informed refusal. Additional reminders address none of these by themselves. Reuse preparation already supplied and still fit for this visit.
 
-For a diagnostic consultation, the required preparation supports diagnosis; it need not contain the diagnosis or final treatment plan. **Constructed positive case:** a consultation has an authorized 20-minute window, a qualified practitioner, the required history and access. The unresolved cause is what the consultation is intended to investigate. Admit that bounded service under its standing rule and return the finding or next investigation; do not promise a completed remedy. If indispensable access is absent, hold the dependent operation and identify useful permitted work, such as obtaining that access. [P04, Prepare and Admit Work Proportionately](../patterns/OM.P04-prepare-and-admit-work-proportionately.md)
+For a diagnostic consultation, the required preparation supports diagnosis; it need not contain the diagnosis or final treatment plan. **Constructed positive case:** a consultation has an authorized 20-minute window, a qualified practitioner, the required history and access. The unresolved cause is what the consultation is intended to investigate. Admit that bounded service under its standing rule and return the finding or next investigation; do not promise a completed remedy. If indispensable access is absent, hold the dependent operation and identify useful permitted work, such as obtaining that access. [P07, Prepare and Admit Work Proportionately](../patterns/OM.P07-prepare-and-admit-work-proportionately.md)
 
 <a id="OM.G15:joint-window"></a>
 ## Does the complete service fit a usable window?
@@ -144,7 +144,7 @@ Recover the resource occupations, including customer participation, setup, turno
 
 Place the required occupations together. **Constructed joint-window case:** a practitioner is available 10:00–10:30 and an equipped room 10:20–10:50. A service needs both for twenty uninterrupted minutes. Their common window is only ten minutes, so this arrangement cannot supply that service. If the practitioner is instead available until 10:40 and the customer and other requirements hold, 10:20–10:40 is a feasible placement. Two separate thirty-minute totals do not establish either conclusion.
 
-A later recovery place, review or result-delivery step can govern how many visits can start or what can be promised. Include it when the route actually needs it; not every service has the hospital's route. If the local visit can validly finish before a separately arranged result, keep both commitments visible. Pooling queues helps only to the extent that customers and tasks can use the pooled capability. Different skills, equipment, location or preparation can make an apparently spare resource ineligible. [P05, Protect Shared Capacity and Control Release](../patterns/OM.P05-protect-shared-capacity-and-control-release.md)
+A later recovery place, review or result-delivery step can govern how many visits can start or what can be promised. Include it when the route actually needs it; not every service has the hospital's route. If the local visit can validly finish before a separately arranged result, keep both commitments visible. Pooling queues helps only to the extent that customers and tasks can use the pooled capability. Different skills, equipment, location or preparation can make an apparently spare resource ineligible. [P08, Protect Shared Capacity and Control Release](../patterns/OM.P08-protect-shared-capacity-and-control-release.md)
 
 <a id="OM.G15:walk-in"></a>
 ## Can we take a walk-in before the next appointment?
@@ -172,11 +172,11 @@ Retain the applicable terms and when a change takes effect. New deposit, cancell
 
 A waiting-list offer and a confirmed booking are different events. State how long an offer holds a place, what counts as acceptance and how competing offers are resolved. Use the existing allocation mechanism where it already prevents multiple commitments. **Constructed offer case:** one released place is offered to three people under a first-confirmed rule. After the first eligible confirmation, record the reservation and close or resolve the other offers. Do not confirm that same exclusive place to all three. A different policy can hold the place for one person until an explicit expiry.
 
-Treat overbooking as a separate operating choice. A historical 20% no-show rate does not mean that a specific fifth customer will be absent or that simultaneous attendance fits. Examine comparable arrivals, dependence between them, durations, eligible resources, waiting and overtime consequences, permitted priorities and customer terms. A forecasted benefit must be balanced against the attainable crowded case and its actual response. An established qualified policy can be used within its conditions; this profile supplies no universal overbooking percentage. [P06, Reconcile Scope, Forecast and Promise](../patterns/OM.P06-reconcile-scope-forecast-and-promise.md)
+Treat overbooking as a separate operating choice. A historical 20% no-show rate does not mean that a specific fifth customer will be absent or that simultaneous attendance fits. Examine comparable arrivals, dependence between them, durations, eligible resources, waiting and overtime consequences, permitted priorities and customer terms. A forecasted benefit must be balanced against the attainable crowded case and its actual response. An established qualified policy can be used within its conditions; this profile supplies no universal overbooking percentage. [P09, Reconcile Scope, Forecast and Promise](../patterns/OM.P09-reconcile-scope-forecast-and-promise.md)
 
 For a proposed overbooking policy, distinguish a served customer, a no-show and an attending customer who cannot be served. For each relevant state, identify receipts, refunds, additional compensation and any recovery work still owed, at their actual dates. **Constructed payment check:** returning a received 100 and paying an additional 200 compensation requires a payout of 300. Do not count that returned 100 twice. A favorable expected receipt does not establish permission to refuse service or a second usable window. An explicitly agreed standby offer can follow its own rule; it cannot silently replace a firm start promise. If a second qualified resource becomes available, reconsider the whole feasible option and its payments. [Pricing and Revenue Optimization](../../bibliography.md#OM.G08:PHILLIPS-PRICING-2021)
 
-If an urgent arrival changes the order, apply the appropriate priority and authority, then identify displaced starts or results and the feasible recovery. Inform affected recipients in time for a useful choice. Communication can reduce uncertainty or enable a later arrival; it does not itself shorten the service delay. [P07, Admit an Expedite and Account for Displacement](../patterns/OM.P07-admit-an-expedite-and-account-for-displacement.md)
+If an urgent arrival changes the order, apply the appropriate priority and authority, then identify displaced starts or results and the feasible recovery. Inform affected recipients in time for a useful choice. Communication can reduce uncertainty or enable a later arrival; it does not itself shorten the service delay. [P10, Decide What Can Wait When Urgent Work Comes In](../patterns/OM.P10-admit-an-expedite-and-account-for-displacement.md)
 
 <a id="OM.G15:protection-and-load"></a>
 ## What should spare time protect, and when can it be used?
@@ -202,12 +202,12 @@ Where the customer's expectation and the available service differ, recover what 
 
 Before obtaining more information, name the possible answer that could change the action or establish a required condition. Compare an attainable check with proceeding under the current arrangement, offering a narrower service, waiting or declining. Include customer and staff effort, delay, displaced service and obligations created by the check. A confirmation arriving after the last useful reassignment time cannot support that earlier decision. Sufficient current evidence can settle an ordinary choice; a genuine difference in priorities cannot be resolved merely by collecting more observations. [Decision Making contribution](../../bibliography.md#OM.G08:AOM-DECISION-DPF-0.6-SERVICE)
 
-For a proposed deposit, reminder, appointment-spacing or overbooking policy, state the future cases and terms it would cover. Separate existing reservations from new offers and retain any transition work. Changing the price, commitment or message can change who books, attends or leaves; the old no-show frequency is not automatically a forecast for the new arrangement. Use current evidence where adequate. When a further trial is warranted, specify the question, permitted scope, feasible service and cash provision, customer terms, observations and a continuation or stopping decision. Retain the unchanged alternative and comparable customer populations. A successful small trial supports only the scope justified by its demand, customer mix and provision. [P10, Test a Practice Change and Decide What to Keep](../patterns/OM.P10-test-a-practice-change-and-decide-what-to-keep.md)
+For a proposed deposit, reminder, appointment-spacing or overbooking policy, state the future cases and terms it would cover. Separate existing reservations from new offers and retain any transition work. Changing the price, commitment or message can change who books, attends or leaves; the old no-show frequency is not automatically a forecast for the new arrangement. Use current evidence where adequate. When a further trial is warranted, specify the question, permitted scope, feasible service and cash provision, customer terms, observations and a continuation or stopping decision. Retain the unchanged alternative and comparable customer populations. A successful small trial supports only the scope justified by its demand, customer mix and provision. [P13, Test a Practice Change and Decide What to Keep](../patterns/OM.P13-test-a-practice-change-and-decide-what-to-keep.md)
 
 <a id="OM.G15:money-and-capacity"></a>
 ## Does the chosen service fit both the calendar and the money available?
 
-Compare the whole feasible alternatives over the relevant period. Accepting a walk-in, holding an uncommitted window, offering a later visit or buying qualified cover can produce different customer results, payments and uses of scarce time. Preserve existing appointments and required priority. A higher price or contribution per hour does not authorize displacement. For an uncommitted window, use supported future-demand scenarios when holding it for another request could matter; neither an empty diary nor a successful past day establishes that request's probability. Count the work and contribution forgone once, not again under another cost label. [P09, Compare Service and Fallback Options](../patterns/OM.P09-compare-service-and-fallback-options.md)
+Compare the whole feasible alternatives over the relevant period. Accepting a walk-in, holding an uncommitted window, offering a later visit or buying qualified cover can produce different customer results, payments and uses of scarce time. Preserve existing appointments and required priority. A higher price or contribution per hour does not authorize displacement. For an uncommitted window, use supported future-demand scenarios when holding it for another request could matter; neither an empty diary nor a successful past day establishes that request's probability. Count the work and contribution forgone once, not again under another cost label. [P12, Compare Service and Fallback Options](../patterns/OM.P12-compare-service-and-fallback-options.md)
 
 Then check the paying party's actual money when a choice needs an earlier payment. Funds held by a booking platform, a promised payment and a usable receipt have different timing and access. Keep service performance, the customer's payment obligation, an invoice and settlement distinct. For an advance credited against the price, count the advance and the remaining balance once. A refundable advance can also create a later cash requirement under its actual terms; do not assume the whole bank balance is available for another use.
 
@@ -218,7 +218,7 @@ Advance payment changes funding; it creates no practitioner time or permission t
 <a id="OM.G15:completion-and-measures"></a>
 ## What result was delivered, and which cases remain open?
 
-Follow the promised result beyond the visit when necessary. A report needing review and delivery remains outstanding after the practitioner finishes contact. Establish the receiving responsibility for that continuation and the evidence needed under the existing service terms. A booking-system status cannot establish a clinical, technical or professional result by itself. A required signature should be obtained; an extra signature is unnecessary where a sufficient standing acceptance rule already applies. [P12, Reconcile Handoffs and Recover Orphaned Work](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md)
+Follow the promised result beyond the visit when necessary. A report needing review and delivery remains outstanding after the practitioner finishes contact. Establish the receiving responsibility for that continuation and the evidence needed under the existing service terms. A booking-system status cannot establish a clinical, technical or professional result by itself. A required signature should be obtained; an extra signature is unnecessary where a sufficient standing acceptance rule already applies. [P15, Reconcile Handoffs and Recover Orphaned Work](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md)
 
 Choose measures for the decision: time to an offered appointment, attendance, delay to start, total time at the service, time to the promised result, abandoned waits, repeat visits and affected customer classes. Define the unit, eligible population, events, clock, cutoff and observation coverage. Keep open or overdue cases in the appropriate population. A later planned visit is not automatically rework; a new booking number does not make an unresolved original problem a new success.
 
@@ -235,15 +235,15 @@ Return a first usable result for the question, using the facts already available
 
 | Question | Method and useful product |
 |---|---|
-| Can this visit start? | P04: the named service, readiness conditions, usable window, start decision and the exact missing contribution, if any. |
-| Can we serve the walk-in without losing the next booking? | P05: an interval schedule through turnover, protected event, displaced work and supported alternatives. |
-| What can we promise after a cancellation or delay? | P06: the current terms, supported offer or revision, unresolved conditions, actual decision holder and next useful update. |
-| What remains after cancellation, transfer or a guarantee claim? | P06 and P12: affected parties, effective terms, released window, service or money still due, responsible recipient and the event that will fulfill or change each remaining duty. |
-| Who acts after the consultation? | P12: the case, promised result, completed contribution, next receiving responsibility and handoff evidence. |
-| Why are customers waiting despite apparent free capacity? | P15 and M03: the relevant service route and shared windows, competing explanations, and the observation that would distinguish them. |
-| Which offer or fallback should we choose? | P09: feasible customer outcomes, participation and burden, current terms, displaced work, money by date and the supported preference or unresolved trade-off. |
-| Should we change the booking policy? | P10: affected future cases, current obligations, the decision-changing assumption, adequate existing evidence or a justified check, and a retain/change/stop decision. |
-| Has the change improved service? | P02: the declared population and event boundaries, original and current waits, open cases, comparable periods and limits of the evidence. |
+| Can this visit start? | P07: the named service, readiness conditions, usable window, start decision and the exact missing contribution, if any. |
+| Can we serve the walk-in without losing the next booking? | P08: an interval schedule through turnover, protected event, displaced work and supported alternatives. |
+| What can we promise after a cancellation or delay? | P09: the current terms, supported offer or revision, unresolved conditions, actual decision holder and next useful update. |
+| What remains after cancellation, transfer or a guarantee claim? | P09 and P15: affected parties, effective terms, released window, service or money still due, responsible recipient and the event that will fulfill or change each remaining duty. |
+| Who acts after the consultation? | P15: the case, promised result, completed contribution, next receiving responsibility and handoff evidence. |
+| Why are customers waiting despite apparent free capacity? | P17 and M03: the relevant service route and shared windows, competing explanations, and the observation that would distinguish them. |
+| Which offer or fallback should we choose? | P12: feasible customer outcomes, participation and burden, current terms, displaced work, money by date and the supported preference or unresolved trade-off. |
+| Should we change the booking policy? | P13: affected future cases, current obligations, the decision-changing assumption, adequate existing evidence or a justified check, and a retain/change/stop decision. |
+| Has the change improved service? | P04: the declared population and event boundaries, original and current waits, open cases, comparable periods and limits of the evidence. |
 
 Read the selected method in full when applying it. A simple settled case can finish with a short decision in the existing record. For an unresolved case, name the observation or qualified determination that would change the next action. Reopen affected decisions when readiness, attendance, duration, resource access, priority or the promised result changes; keep still-valid arrangements.
 

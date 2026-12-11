@@ -2,9 +2,9 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.15.0
+version: 0.16.0
 language: en
-updated: 2026-12-05
+updated: 2026-12-11
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -40,19 +40,32 @@ relations:
     target: OM.G09
     note: The release example distinguishes work waiting for access, a decision or a coordinated change across teams.
   - type: explains
-    target: OM.P14
+    target: OM.P16
     note: An actual receiving input and fit condition determine a continuation; listed order does not.
   - type: explains
-    target: OM.P18
+    target: OM.P20
     note: Different supported explanations of one aging signal can require different operations or no new work.
   - type: explains
-    target: OM.P20
+    target: OM.P22
     note: Routes indicator, target and dashboard design directly to a decision-bound measurement contract before periodic interpretation.
 ---
 
 # Compose Patterns through Receiving Results
 
 Use this guide to connect methods when their results serve one operating question. The output is a supported next use, a conditional continuation, a reuse decision or a sufficient stop. Pattern numbers, linked titles and publication order do not prescribe a process. Read the receiving procedure and its ordinary limits before recommending it.
+
+<a id="OM.G04:from-intent-to-an-agreed-result"></a>
+## From Intent to an Agreed Result
+
+Which question is still open?
+
+| Question | What to do with the answer |
+| --- | --- |
+| What decision or purpose prompted this request? | [OM.P01](../patterns/OM.P01-recover-and-test-the-initial-intent.md) returns the confirmed purpose and when it applied, or the plausible readings and what each changes. |
+| What contribution does this recipient need from the worker, and by when? | [OM.P02](../patterns/OM.P02-ground-and-qualify-a-work-request.md) establishes the assignment, its grounds and how far the worker can proceed. |
+| What will the parties count as delivery? | [OM.P03](../patterns/OM.P03-frame-the-agreed-result.md) identifies the agreed result, criteria for the presented version, the accepting authority and outstanding terms. |
+
+Start at any of these questions. At any stage, use [OM.P04](../patterns/OM.P04-qualify-the-evidence.md) when the decision depends on what a record establishes. Use [OM.P05](../patterns/OM.P05-support-the-claim.md) when the recipient needs the author's reasoning from the premises to a conclusion. A sufficient current agreement, directly applicable record or already justified conclusion can settle its own question.
 
 <a id="OM.G04:start-observation"></a>
 ## Describe what is happening
@@ -68,14 +81,14 @@ Unsure where to start? Describe one occasion in your own words. What happened, a
 
 Ask the person to reframe what matters in their own words before choosing a remedy. Here, ask “Which difficulty should the sentence capture for your shift, and how would you put it in your words? Was it when the lead heard, when the order arrived, or something else?” Use the correction in the next version. If their account already states the affected work and the gap clearly, use it. A problem statement can be the whole requested result.
 
-**Before choosing a method, ask about the scale of possible improvement.** This applies when the task chooses an intervention, process or rule change, capacity reallocation, trial or investment. Ask the user directly in your first reply, even if they have proposed a fix. “If this difficulty eased, what could improve for the recipient, by roughly how much and over what period?” Use their language and a unit that matters to them, such as orders received on time. If their facts already support a bound, give its basis and ask what part of that opportunity they could realistically reach. Wait for their answer before recommending a method. A qualitative answer or one material obligation can be enough. If they say the scale is unknown, identify one observation that could narrow it. Do not require this stop-question when the user is not asking to change the operation—such as reconstructing how an arrangement currently works ([OM.P15](../patterns/OM.P15-reconstruct-the-operating-arrangement.md)), qualifying data or flow records ([OM.P02](../patterns/OM.P02-qualify-the-evidence.md)), selecting or checking a metric or reporting system ([OM.P20](../patterns/OM.P20-choose-operating-indicators-targets-and-comparisons.md), [OM.P18](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md)), or verifying handoff responsibility and acceptance ([OM.P12](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md), [OM.P08](../patterns/OM.P08-verify-acceptance-and-closure.md)); for descriptive or orientation accounts, state clear reopen conditions instead.
+**Before choosing a method, ask about the scale of possible improvement.** This applies when the task chooses an intervention, process or rule change, capacity reallocation, trial or investment. Ask the user directly in your first reply, even if they have proposed a fix. “If this difficulty eased, what could improve for the recipient, by roughly how much and over what period?” Use their language and a unit that matters to them, such as orders received on time. If their facts already support a bound, give its basis and ask what part of that opportunity they could realistically reach. Wait for their answer before recommending a method. A qualitative answer or one material obligation can be enough. If they say the scale is unknown, identify one observation that could narrow it. Do not require this stop-question when the user is not asking to change the operation—such as reconstructing how an arrangement currently works ([OM.P17](../patterns/OM.P17-reconstruct-the-operating-arrangement.md)), qualifying data or flow records ([OM.P04](../patterns/OM.P04-qualify-the-evidence.md)), selecting or checking a metric or reporting system ([OM.P22](../patterns/OM.P22-choose-operating-indicators-targets-and-comparisons.md), [OM.P20](../patterns/OM.P20-interpret-operating-signals-and-choose-a-response.md)), or verifying handoff responsibility and acceptance ([OM.P15](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md), [OM.P11](../patterns/OM.P11-verify-acceptance-and-closure.md)); for descriptive or orientation accounts, state clear reopen conditions instead.
 
 Suppose 12 of 60 orders missed their promise last month. Those 12 receipts had room to improve. Only four had a recorded warning before the last rerouting opportunity. Acting on those warnings could have helped at most four of the 12. Whether another route was feasible for any of the four is still open. To estimate what a dashboard would add, compare it with how the shift already receives warnings and account for the work it would take to respond.
 
 When the inquiry is open, volunteer one specific next step even if the person only described events. For one of the four orders, compare the warning time, the routes actually available and the promised receipt time. If the user needs a record, put the known events in a timeline and identify the dispatch entry that could fill the gap. For help framing the problem with FPF Tools, follow the [connection and method guidance](mcp-retrieval-and-fpf-reference.md#OM.G17:when-to-use-fpf-tools).
 
-- The intended result or the person who needs it is still unclear. Read [OM.P13](../patterns/OM.P13-ground-and-qualify-a-work-request.md). A problem statement naming the affected work and the result needed.
-- The affected work is clear but accounts disagree about what happened. Read [OM.P02](../patterns/OM.P02-qualify-the-evidence.md). A comparison of the accounts and the observation that could settle the difference.
+- The intended result or the person who needs it is still unclear. Read [OM.P02](../patterns/OM.P02-ground-and-qualify-a-work-request.md). A problem statement naming the affected work and the result needed.
+- The affected work is clear but accounts disagree about what happened. Read [OM.P04](../patterns/OM.P04-qualify-the-evidence.md). A comparison of the accounts and the observation that could settle the difference.
 
 If a warning reached the team while someone could still act, trace the decision or handoff. If the first warning came after that opportunity, check where an earlier signal could have been obtained. Keep possible explanations open until an observation can distinguish them. For a future risk, use a bounded scenario and identify what would make it observable.
 
@@ -93,9 +106,9 @@ Open [Ground the requested work](#OM.G04:diagnostic-ground-request) when the eff
 <a id="OM.G04:unexplained-outcome"></a>
 ### What if the usual explanations leave something unexplained?
 
-Name the fact each explanation leaves open. “Could this still happen if the suspected delay never occurred?” Follow the result into the next person's work. Check what the record counted, what the recipient actually needed and whether two conditions had to coincide. Keep a new explanation when it accounts for a missing fact or predicts a different observation. Show what you would expect to see under each live explanation. When the cases differ, say which ones each explanation covers. [Compare mechanisms and revise the finding](../patterns/OM.P03-discriminate-the-operating-constraint.md#OM.P03:unexplained-outcome).
+Name the fact each explanation leaves open. “Could this still happen if the suspected delay never occurred?” Follow the result into the next person's work. Check what the record counted, what the recipient actually needed and whether two conditions had to coincide. Keep a new explanation when it accounts for a missing fact or predicts a different observation. Show what you would expect to see under each live explanation. When the cases differ, say which ones each explanation covers. [Compare mechanisms and revise the finding](../patterns/OM.P06-discriminate-the-operating-constraint.md#OM.P06:unexplained-outcome).
 
-Before recommending another check, say how its possible findings would change a decision or the explanation owed to someone. Could the result arrive in time, at what cost and with what access? If every finding supports the same urgent action, take that action under the existing authority. Any later investigation needs its own purpose. [Decide whether a check is worth doing](../patterns/OM.P14-select-a-method-and-prepare-the-next-step.md#OM.P14:value-of-a-check).
+Before recommending another check, say how its possible findings would change a decision or the explanation owed to someone. Could the result arrive in time, at what cost and with what access? If every finding supports the same urgent action, take that action under the existing authority. Any later investigation needs its own purpose. [Decide whether a check is worth doing](../patterns/OM.P16-select-a-method-and-prepare-the-next-step.md#OM.P16:value-of-a-check).
 
 <a id="OM.G04:start-proposed-change"></a>
 ## Check a proposed change
@@ -104,13 +117,13 @@ Before recommending another check, say how its possible findings would change a 
 
 **Ask the user directly about the scale of the possible improvement in your first reply.** For a shift lead who needs time to reroute an order, ask “Compared with today, how many more orders a week do you think the team could deliver on time with an earlier warning?” Adapt the question to the person, the outcome and a meaningful period. A rough range or an important consequence for one recipient can be enough. If the user already gave an estimate, use it to ask how much of the improvement this change could plausibly deliver.
 
-Make the question the next step. Wait for their answer before selecting a method, outlining a trial or recommending an implementation. If the answer is already in the request, use it now. Do not apply this stop-question when the user is asking to design, select or check a system of operating indicators or reporting contracts ([OM.P20](../patterns/OM.P20-choose-operating-indicators-targets-and-comparisons.md)), reconstruct how a current arrangement works ([OM.P15](../patterns/OM.P15-reconstruct-the-operating-arrangement.md)), qualify records ([OM.P02](../patterns/OM.P02-qualify-the-evidence.md)) or verify acceptance ([OM.P08](../patterns/OM.P08-verify-acceptance-and-closure.md)); for descriptive or orientation accounts, state clear reopen conditions instead.
+Make the question the next step. Wait for their answer before selecting a method, outlining a trial or recommending an implementation. If the answer is already in the request, use it now. Do not apply this stop-question when the user is asking to design, select or check a system of operating indicators or reporting contracts ([OM.P22](../patterns/OM.P22-choose-operating-indicators-targets-and-comparisons.md)), reconstruct how a current arrangement works ([OM.P17](../patterns/OM.P17-reconstruct-the-operating-arrangement.md)), qualify records ([OM.P04](../patterns/OM.P04-qualify-the-evidence.md)) or verify acceptance ([OM.P11](../patterns/OM.P11-verify-acceptance-and-closure.md)); for descriptive or orientation accounts, state clear reopen conditions instead.
 
 **Show what the answer changes.** Restate the difficulty, who experiences it and what improvement is within reach. In a constructed example the shift lead says every warning came in time, but no alternative vehicle was available on three trips last week. Investigate whether a vehicle could have been available on those trips. If a vehicle was available but the warning came too late, trace when a usable warning could have reached the lead. Either answer changes what to examine before investing in a dashboard.
 
 If they say they do not know, accept that answer. Compare one recent warning with the last feasible rerouting time to see whether earlier notice could have helped on that trip. If the customer has already been promised a daily list, its delivery can proceed on that agreement. If the facts defeat the initial account, [reopen the explanation](#OM.G04:unexplained-outcome).
 
-If someone wants to simplify or stop an existing project report and its use is unclear, [check who relies on the latest report](../patterns/OM.P16-trace-a-work-product-into-actual-use.md#OM.P16:project-report). Check which obligations would still apply. If that settles the question, give the report owner a recommendation and stop.
+If someone wants to simplify or stop an existing project report and its use is unclear, [check who relies on the latest report](../patterns/OM.P18-trace-a-work-product-into-actual-use.md#OM.P18:project-report). Check which obligations would still apply. If that settles the question, give the report owner a recommendation and stop.
 
 Open [Ground the requested work](#OM.G04:diagnostic-ground-request) when its use or recipient remains unclear. Open [Prepare the next useful step](#OM.G04:diagnostic-prepare-next-step) when the grounds support a test, design choice or delivery step. Give the recipient a first version of that product. Enter the stated purpose, the proposed change and the scope of any agreement. For a missing fact, say where to check it and how it would change the decision. Reuse an adequate existing result when available.
 
@@ -131,19 +144,19 @@ Begin with the result the user needs and the consequential fact that remains ope
 
 | Situation and topic | Question to establish | Candidate and useful first result | Branch, reuse or stopping condition |
 | --- | --- | --- | --- |
-| A work request names a solution but its purpose or recipient is unclear (`work-requests`) | What warrants this work, and which next step can its present grounds support? | P13 returns a qualified request; P14 selects an approach when the request is already sufficient | Reuse adequate grounding. Use [OM.P01](../patterns/OM.P01-frame-the-accepted-result.md) when the purpose is clear but people disagree on what the recipient needs to receive. A clear small repair can use its known procedure; an inquiry may legitimately start with an unknown answer. |
-| A worthwhile task cannot start (`work-requests`) | Which inputs, access, capability, window or admission condition is missing for this specific operation? | P04 returns a proportionate readiness and admission account | Readiness for inquiry differs from readiness for implementation. Open [OM.M01](../models/OM.M01-incomplete-preparation-and-rework-load.md) when a missing input may have caused repeat work. A resource conflict can require P05; lack of a filled template does not establish unreadiness. |
-| Work waits while several teams report spare capacity (`flow-capacity`) | Which actual resources and receiving conditions do these operations share? | M03 explains candidate conflicts; P15 recovers a missing arrangement and P05 checks a consequential order | Reuse a sufficient schedule. Distinguish input waiting, joint work and independent provision before proposing more capacity. |
-| A queue is growing or a bottleneck is alleged (`flow-capacity`) | Which condition limits the required result, and which observation can distinguish the explanations? | P03 returns a supported bound or discriminating inquiry; P02 qualifies the needed events | A long queue or high utilization alone does not identify the constraint. Stop when the named decision has sufficient grounds. |
-| A date is requested or a promise is at risk (`commitments-forecasting`) | What result and scope are required, what supports the outlook, and who can change the commitment? | P06 returns a reproducible forecast or bounded scenario and the needed agreement decision | A known feasible calendar may settle a bounded date question. Use [OM.M04](../models/OM.M04-missing-scope-and-false-forecast-confidence.md) if the forecast may end before a required step. A probability needs its own sampling/model basis; a revised forecast does not revise the promise. |
-| A new urgent request displaces accepted work (`commitments-forecasting`) | Which urgency rule applies, what response is necessary and what must be recovered? | P07 returns an urgency and displacement disposition | Preserve independently authorized protection. Use P05 or P06 only for an unresolved feasibility or promise consequence. |
-| A completed result has no evident next action (`handoffs-acceptance`) | Was responsibility accepted under the actual transfer or queue rule, and what continuation is still required? | P12 returns a reconciled handoff account or a bounded unresolved finding | An owned queue can settle responsibility without a personal acknowledgement. If responsibility is clear but closure is in doubt, use [OM.P08](../patterns/OM.P08-verify-acceptance-and-closure.md). Reuse an accepted current result; missing capacity is a different question. |
-| Developer tooling, support or review work is absent from the plan (`handoffs-acceptance`) | What necessary work is missing from this representation, and where is its load already counted? | P11 returns a reconciled work and demand account | Expose the contribution without double counting. Use P12 only if its required continuation also lacks established responsibility. |
-| A delivered method or tool does not support its intended use (`practice-capability`) | What happens when the recipient actually uses this version under current conditions? | P16 follows a use episode; P17 establishes the necessary practice and support account | M09 and M10 supply possible explanations for drift or repeat checking. A delivery record alone cannot select the remedy. |
-| Improvement or training competes with delivery (`practice-capability`) | Which feasible alternative preserves current obligations while changing future provision? | T01 and M11 frame the choice; P09 compares the operating consequences | Count transition and recurring support. Use [OM.M08](../models/OM.M08-local-automation-and-displaced-burden.md) if automation saves time in one role and may add work elsewhere. Reuse adequate capability evidence; a claim of saved hours does not establish avoided cash payments. |
-| Several locally feasible starts threaten service or later commitments (`service-portfolio`) | Where do the cases claim the same qualified windows, reserve or future operating provision? | P19 returns a cross-case comparison with protected commitments and the decision still required | Stay with P05 when a local arrangement settles the whole question. Use [OM.M07](../models/OM.M07-service-commitments-external-work-and-manual-fallbacks.md) if a provider delay puts a service promise at risk and someone proposes a manual fallback. A new release may replace old support rather than add net demand. |
-| A team needs to choose, rebuild or audit operating metrics, KPIs, targets or a dashboard (`service-portfolio`) | Which decisions and recipient outcomes must each indicator serve, under what contract, role and paired protections? | [OM.P20](../patterns/OM.P20-choose-operating-indicators-targets-and-comparisons.md) returns a decision-bound indicator contract and policy pin | Qualify historical baselines with P02; interpret period results and regime trade-offs with P18; test proposed practice changes with P10. Keep targets separate from forecasts, promises and individual rankings (M13). |
-| A dashboard signal, target miss, routine period review or regime change needs interpretation (`service-portfolio`) | What does the quantity mean across the active regime, which explanation is supported and what response rule applies? | G03 and P02 recover the signal's basis; P18 selects a supported response or periodic disposition | M05, M12 or M13 can change the explanation. Send a stable but unsatisfactory process or policy trial to P10, and proxy drift or broken indicator roles back to P20; keep necessary immediate protection available. |
+| The purpose is known, but the contribution or recipient of a proposed solution is unclear (`work-requests`) | What warrants this work, and which next step can its present grounds support? | P02 returns a qualified request; P16 selects an approach when the request is already sufficient | Reuse adequate grounding. Use [OM.P03](../patterns/OM.P03-frame-the-agreed-result.md) when the purpose is clear but people disagree on what the recipient needs to receive. A clear small repair can use its known procedure; an inquiry may legitimately start with an unknown answer. |
+| A worthwhile task cannot start (`work-requests`) | Which inputs, access, capability, window or admission condition is missing for this specific operation? | P07 returns a proportionate readiness and admission account | Readiness for inquiry differs from readiness for implementation. Open [OM.M01](../models/OM.M01-incomplete-preparation-and-rework-load.md) when a missing input may have caused repeat work. A resource conflict can require P08; lack of a filled template does not establish unreadiness. |
+| Work waits while several teams report spare capacity (`flow-capacity`) | Which actual resources and receiving conditions do these operations share? | M03 explains candidate conflicts; P17 recovers a missing arrangement and P08 checks a consequential order | Reuse a sufficient schedule. Distinguish input waiting, joint work and independent provision before proposing more capacity. |
+| A queue is growing or a bottleneck is alleged (`flow-capacity`) | Which condition limits the required result, and which observation can distinguish the explanations? | P06 returns a supported bound or discriminating inquiry; P04 qualifies the needed events | A long queue or high utilization alone does not identify the constraint. Stop when the named decision has sufficient grounds. |
+| A date is requested or a promise is at risk (`commitments-forecasting`) | What result and scope are required, what supports the outlook, and who can change the commitment? | P09 returns a reproducible forecast or bounded scenario and the needed agreement decision | A known feasible calendar may settle a bounded date question. Use [OM.M04](../models/OM.M04-missing-scope-and-false-forecast-confidence.md) if the forecast may end before a required step. A probability needs its own sampling/model basis; a revised forecast does not revise the promise. |
+| A new urgent request displaces accepted work (`commitments-forecasting`) | Which urgency rule applies, what response is necessary and what must be recovered? | P10 returns an urgency and displacement disposition | Preserve independently authorized protection. Use P08 or P09 only for an unresolved feasibility or promise consequence. |
+| A completed result has no evident next action (`handoffs-acceptance`) | Was responsibility accepted under the actual transfer or queue rule, and what continuation is still required? | P15 returns a reconciled handoff account or a bounded unresolved finding | An owned queue can settle responsibility without a personal acknowledgement. If responsibility is clear but closure is in doubt, use [OM.P11](../patterns/OM.P11-verify-acceptance-and-closure.md). Reuse an accepted current result; missing capacity is a different question. |
+| Developer tooling, support or review work is absent from the plan (`handoffs-acceptance`) | What necessary work is missing from this representation, and where is its load already counted? | P14 returns a reconciled work and demand account | Expose the contribution without double counting. Use P15 only if its required continuation also lacks established responsibility. |
+| A delivered method or tool does not support its intended use (`practice-capability`) | What happens when the recipient actually uses this version under current conditions? | P18 follows a use episode; P19 establishes the necessary practice and support account | M09 and M10 supply possible explanations for drift or repeat checking. A delivery record alone cannot select the remedy. |
+| Improvement or training competes with delivery (`practice-capability`) | Which feasible alternative preserves current obligations while changing future provision? | T01 and M11 frame the choice; P12 compares the operating consequences | Count transition and recurring support. Use [OM.M08](../models/OM.M08-local-automation-and-displaced-burden.md) if automation saves time in one role and may add work elsewhere. Reuse adequate capability evidence; a claim of saved hours does not establish avoided cash payments. |
+| Several locally feasible starts threaten service or later commitments (`service-portfolio`) | Where do the cases claim the same qualified windows, reserve or future operating provision? | P21 returns a cross-case comparison with protected commitments and the decision still required | Stay with P08 when a local arrangement settles the whole question. Use [OM.M07](../models/OM.M07-service-commitments-external-work-and-manual-fallbacks.md) if a provider delay puts a service promise at risk and someone proposes a manual fallback. A new release may replace old support rather than add net demand. |
+| A team needs to choose, rebuild or audit operating metrics, KPIs, targets or a dashboard (`service-portfolio`) | Which decisions and recipient outcomes must each indicator serve, under what contract, role and paired protections? | [OM.P22](../patterns/OM.P22-choose-operating-indicators-targets-and-comparisons.md) returns a decision-bound indicator contract and policy pin | Qualify historical baselines with P04; interpret period results and regime trade-offs with P20; test proposed practice changes with P13. Keep targets separate from forecasts, promises and individual rankings (M13). |
+| A dashboard signal, target miss, routine period review or regime change needs interpretation (`service-portfolio`) | What does the quantity mean across the active regime, which explanation is supported and what response rule applies? | G03 and P04 recover the signal's basis; P20 selects a supported response or periodic disposition | M05, M12 or M13 can change the explanation. Send a stable but unsatisfactory process or policy trial to P13, and proxy drift or broken indicator roles back to P22; keep necessary immediate protection available. |
 
 For evidence, workload or result terms used in several rows, consult the corresponding G07 entry and return to the selected full method. Topics are navigation facets, so a unit can belong to more than one. They do not define a compulsory order, a diagnosis or permission to act.
 
@@ -157,7 +170,7 @@ Which promised result was late for the recipient? Compare the order’s ready ti
 If eligible work waited through occupied windows, compare release, repeat demand and actual qualified capacity. If the required input came after a free window, find what controls readiness. If receipt was timely and only posting was late, the reporting record is the immediate correction. Retain the original customer clock when comparing changes. A due order can need protection before anyone has established a recurring cause.
 
 - Several conditions could have produced the same wait. Read [OM.M02](../models/OM.M02-readiness-variability-and-queueing.md). A timeline showing readiness, usable windows and receipt, with the observation that would separate the remaining explanations.
-- A particular result missed a window and the planner needs a supported response. Read [OM.P03](../patterns/OM.P03-discriminate-the-operating-constraint.md). A bounded finding about the lost result, feasible responses or the smallest check that changes the decision.
+- A particular result missed a window and the planner needs a supported response. Read [OM.P06](../patterns/OM.P06-discriminate-the-operating-constraint.md). A bounded finding about the lost result, feasible responses or the smallest check that changes the decision.
 
 For a parcel, trace the collection promise across sites in [G11](marketplace-fulfillment.md#OM.G11:exceptions). For a restored asset, include qualification after repair in [G12](maintenance-field-service-operations.md#OM.G12:restoration-flow).
 
@@ -169,7 +182,7 @@ Which promised job lost a qualified slot when urgent work moved forward, and cou
 Compare the sequence before the request with the feasible sequence after it. A reserve that can actually do the job may preserve both promises. A shared breakdown may have made both orders late already. Keep separately the documented slot change, the forecast it supports and any new promise that an authorized person actually made. If a protective response is already due, use its applicable rule and record what still needs recovery.
 
 - The open question is whether a priority change caused another order to lose its place. Read [OM.M06](../models/OM.M06-expedites-displacement-and-commitment-churn.md). A before-and-after sequence identifying the affected order, its recovery window and the evidence for any later escalation.
-- Someone must decide whether and how to admit this urgent work. Read [OM.P07](../patterns/OM.P07-admit-an-expedite-and-account-for-displacement.md). An urgency decision under the applicable rule, with qualified provision, displacement, recovery and any promise that needs attention.
+- An urgent task has arrived and someone must decide which job goes first. Read [OM.P10](../patterns/OM.P10-admit-an-expedite-and-account-for-displacement.md). A decision on what can start now, when any interrupted job can resume and who needs to act if a promise is at risk.
 
 If the remaining decision is what date to tell a recipient, continue to [the delivery promise](#OM.G04:delivery-promise).
 
@@ -188,8 +201,8 @@ Link the original request, agreed service, closure event and later contact. Did 
 Keep one customer need separate from each contact or ticket. If an unresolved need triggered a new call, record the original obligation, the recovery available to that customer and where to inspect the first attempt. A scheduled follow-up can fulfil the agreed service. A genuinely different request has its own result. Compare paired events before inferring that staff closed cases prematurely or that more closures improved service. When the count alone changed, check the recording rule, eligible population and open cases.
 
 - Closure counts and the recipient’s actual result appear to disagree. Read [OM.M05](../models/OM.M05-records-acceptance-and-metric-distortion.md). A reconciliation of what closed, what the recipient received and whether the counting rule changed.
-- The records leave the meaning or coverage of an event uncertain. Read [OM.P02](../patterns/OM.P02-qualify-the-evidence.md). A qualified statement of what the records establish and a named source for the missing fact.
-- The question is what happened when the recipient tried to use the result. Read [OM.P16](../patterns/OM.P16-trace-a-work-product-into-actual-use.md). An account of the receiving episode showing the outcome, remaining need and a justified continuation.
+- The records leave the meaning or coverage of an event uncertain. Read [OM.P04](../patterns/OM.P04-qualify-the-evidence.md). A qualified statement of what the records establish and a named source for the missing fact.
+- The question is what happened when the recipient tried to use the result. Read [OM.P18](../patterns/OM.P18-trace-a-work-product-into-actual-use.md). An account of the receiving episode showing the outcome, remaining need and a justified continuation.
 
 [G12’s repeat-visit example](maintenance-field-service-operations.md#OM.G12:repeat-work) makes the same distinction for field service.
 
@@ -200,7 +213,7 @@ Separate what created the queue (`onset`), what keeps it from draining after nor
 
 Removing the original disruption stops new onset, while zero net drain margin (`completions - arrivals = 0`) leaves the accumulated items waiting indefinitely. Check daily arrivals, rework returns and usable completions over the recovery window before assuming another hidden outage is active.
 
-- Someone must decide how to drain the remaining queue or distinguish continuing causes. Read [OM.P03](../patterns/OM.P03-discriminate-the-operating-constraint.md). A bounded queue-balance diagnosis separating onset, persistence and amplification, with the feasible drain or admission response.
+- Someone must decide how to drain the remaining queue or distinguish continuing causes. Read [OM.P06](../patterns/OM.P06-discriminate-the-operating-constraint.md). A bounded queue-balance diagnosis separating onset, persistence and amplification, with the feasible drain or admission response.
 - Several readiness, window or variably arriving demands could explain why items still wait. Read [OM.M02](../models/OM.M02-readiness-variability-and-queueing.md). A timeline comparing item readiness, qualified windows and net drain capacity across the recovery interval.
 
 <a id="OM.G04:problem-ai-local-speedup"></a>
@@ -221,7 +234,7 @@ Check whether the reported gain came from borrowing a shared specialist from ano
 
 An unagreed transfer of shared specialist hours can lift one queue's completion count while displacing due commitments elsewhere. Verify shared-resource assignments, eligible populations, open aging work and active policy boundaries (`PolicyPin`) before standardizing the change.
 
-- A period review or favorable metric jump needs interpretation before acting or rewarding it. Read [OM.P18](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md). A regime-aware period interpretation checking collateral displacement, paired protections and proportionate response.
+- A period review or favorable metric jump needs interpretation before acting or rewarding it. Read [OM.P20](../patterns/OM.P20-interpret-operating-signals-and-choose-a-response.md). A regime-aware period interpretation checking collateral displacement, paired protections and proportionate response.
 - Reported counts may reflect a shifted clock, split tickets or changed closure rule. Read [OM.M05](../models/OM.M05-records-acceptance-and-metric-distortion.md). A reconciliation of recorded counts against recipient acceptance and unchanged counting boundaries.
 - Two queues or teams rely on the same specialist windows or shared equipment. Read [OM.M03](../models/OM.M03-shared-capacity-active-work-and-waiting.md). A shared-capacity account exposing displaced commitments across coupled workflows.
 
@@ -230,15 +243,15 @@ An unagreed transfer of shared specialist hours can lift one queue's completion 
 
 What result was promised, to whom and on what authority? Check the latest scope, remaining work, capacity and calendar against the forecast used at the time.
 
-- The date still needs a forecast, a commitment decision or both. Read [OM.P06](../patterns/OM.P06-reconcile-scope-forecast-and-promise.md). A scoped forecast or bounded scenario, with assumptions and the commitment decision for the authorized recipient.
-- The immediate question is whether anyone accepted or changed an agreement. Read [OM.P02](../patterns/OM.P02-qualify-the-evidence.md). A qualified account of what the dated agreement or message establishes and what is still unknown.
+- The date still needs a forecast, a commitment decision or both. Read [OM.P09](../patterns/OM.P09-reconcile-scope-forecast-and-promise.md). A scoped forecast or bounded scenario, with assumptions and the commitment decision for the authorized recipient.
+- The immediate question is whether anyone accepted or changed an agreement. Read [OM.P04](../patterns/OM.P04-qualify-the-evidence.md). A qualified account of what the dated agreement or message establishes and what is still unknown.
 
 <a id="OM.G04:unaccounted-work"></a>
 ### Where did the team’s time go?
 
 Compare a recent work episode with the work already counted. Is effort missing from the account, or is the open decision how much to invest in future capability?
 
-- Necessary work appears absent or hidden in an estimate. Read [OM.P11](../patterns/OM.P11-discover-and-account-for-invisible-work.md). A reconciled account of work, demand and where its load is already counted.
+- Necessary work appears absent or hidden in an estimate. Read [OM.P14](../patterns/OM.P14-discover-and-account-for-invisible-work.md). A reconciled account of work, demand and where its load is already counted.
 - The load is understood and investment competes with current delivery. Read [OM.T01](../tradeoffs/deliver-now-or-invest-in-future-capability.md). A comparison of feasible delivery and capability options, including transition cost and the obligations each would displace.
 
 <a id="OM.G04:request-purpose"></a>
@@ -246,8 +259,8 @@ Compare a recent work episode with the work already counted. Is effort missing f
 
 Check the initiating observation, the person who will use the result and existing agreements. What evidence of purpose or receiving use is still missing for the next action?
 
-- The purpose, problem evidence or receiving use still changes what should be asked for. Read [OM.P13](../patterns/OM.P13-ground-and-qualify-a-work-request.md). A qualified work request or the smallest inquiry needed to establish its grounds.
-- The request is sufficiently grounded and the way forward is open. Read [OM.P14](../patterns/OM.P14-select-a-method-and-prepare-the-next-step.md). A selected method, prepared next action, work product and receiving party, with any outstanding readiness condition.
+- The purpose, problem evidence or receiving use still changes what should be asked for. Read [OM.P02](../patterns/OM.P02-ground-and-qualify-a-work-request.md). A qualified work request or the smallest inquiry needed to establish its grounds.
+- The request is sufficiently grounded and the way forward is open. Read [OM.P16](../patterns/OM.P16-select-a-method-and-prepare-the-next-step.md). A selected method, prepared next action, work product and receiving party, with any outstanding readiness condition.
 
 <a id="OM.G04:approval-wait"></a>
 ### Who owns the next step while this work waits for approval?
@@ -262,8 +275,8 @@ Should we follow up now or wait until the agreed review time? [Decide whether to
 
 If the agreed time or trigger is unknown, check the agreement before deciding that the action is overdue. Stop when you can answer whether to follow up. Choose a method only if one of these questions remains open.
 
-- Receipt or responsibility for the next operation is unresolved. Read [OM.P12](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md). A reconciled handoff record with receiving evidence and any authorized recovery step.
-- An identified queue owns the work and the reason for delay matters. Read [OM.P03](../patterns/OM.P03-discriminate-the-operating-constraint.md). Evidence that distinguishes the limiting condition, or a bounded inquiry into the competing explanations.
+- Receipt or responsibility for the next operation is unresolved. Read [OM.P15](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md). A reconciled handoff record with receiving evidence and any authorized recovery step.
+- An identified queue owns the work and the reason for delay matters. Read [OM.P06](../patterns/OM.P06-discriminate-the-operating-constraint.md). Evidence that distinguishes the limiting condition, or a bounded inquiry into the competing explanations.
 
 <a id="OM.G04:diagnostic-routes"></a>
 ## Distinguish the result needed now
@@ -286,7 +299,7 @@ Through MCP, request the compact directory with `get_table_of_contents(publicati
 | discriminating_question | Has someone already agreed what result the recipient needs and how they will use it? |
 | branch_consequences | If a current agreement answers those questions, use it and prepare the next step it supports. Otherwise identify the missing fact that would change what happens next. An investigation can start while its answer is still open. |
 | reuse_or_stop | Stop when the request supports the named next step. Preserve adequate existing wording and reopen only a changed premise. |
-| method_refs | OM.P13 |
+| method_refs | OM.P02 |
 | example_section | OM.G04:contrast-ground-request |
 
 <a id="OM.G04:diagnostic-prepare-next-step"></a>
@@ -299,9 +312,9 @@ Through MCP, request the compact directory with `get_table_of_contents(publicati
 | fit_conditions | The request is sufficiently grounded, but the approach or actionable continuation remains open. |
 | exclusion_conditions | A current result already answers the question, or a known adequate procedure settles the continuation. A solely technical question needs the relevant technical source. |
 | discriminating_question | What will help the recipient act next: a technical explanation, an answer to an open question, or a choice between commitments? |
-| branch_consequences | For a technical explanation, check the relevant technical evidence. For an open fact, prepare the smallest investigation that could settle it. For a choice between commitments, compare what each option would deliver or displace. Use P01 if the purpose is clear but the receiving conditions are open. Use P14 if the approach is open. Continue any work that can proceed independently. |
+| branch_consequences | For a technical explanation, check the relevant technical evidence. For an open fact, prepare the smallest investigation that could settle it. For a choice between commitments, compare what each option would deliver or displace. Use P03 if the purpose is clear but the receiving conditions are open. Use P16 if the approach is open. Continue any work that can proceed independently. |
 | reuse_or_stop | Reuse an adequate result or continue directly when sufficient. Stop at the requested recommendation or prepared product; readiness, allocation and permission require their own grounds. |
-| method_refs | OM.P14, OM.P01 |
+| method_refs | OM.P16, OM.P03 |
 | example_section | OM.G04:contrast-prepare-next-step |
 
 <a id="OM.G04:diagnostic-reconcile-handoff"></a>
@@ -316,7 +329,7 @@ Through MCP, request the compact directory with `get_table_of_contents(publicati
 | discriminating_question | Who took responsibility for this action and version, and what record shows it? |
 | branch_consequences | If the receiving person or queue accepted the next action under the agreed rule, the transfer is settled. If you only know it was sent, check with the recipient. If that check confirms nobody has taken responsibility, propose how to restore the handoff and keep the original waiting time. |
 | reuse_or_stop | Reuse the actual queue rule and existing acceptance evidence. Stop at a supported disposition; preserve original waiting time and distinguish recovery from performed work. |
-| method_refs | OM.P12 |
+| method_refs | OM.P15 |
 | example_section | OM.G04:contrast-reconcile-handoff |
 
 <a id="OM.G04:diagnostic-check-completion"></a>
@@ -329,9 +342,9 @@ Through MCP, request the compact directory with `get_table_of_contents(publicati
 | fit_conditions | The decision depends on what a status, check or acceptance record establishes for the current scope, version and receiving rule. |
 | exclusion_conditions | This route cannot supply an absent professional judgment or grant acceptance authority. A local completion need not establish deployment, availability or business effect. |
 | discriminating_question | Does the evidence show that this version meets the agreed criteria for the result being claimed? |
-| branch_consequences | Use P08 for a decision on what to accept or close. Use P02 if the meaning or coverage of an event is disputed. Confirm the part covered by matching evidence. Where evidence is missing or conflicting, tell the recipient what remains open and how to check it. If a dependency has changed, reopen the affected conclusion and keep the independent results. |
+| branch_consequences | Use P11 for a decision on what to accept or close. Use P04 if the meaning or coverage of an event is disputed. Confirm the part covered by matching evidence. Where evidence is missing or conflicting, tell the recipient what remains open and how to check it. If a dependency has changed, reopen the affected conclusion and keep the independent results. |
 | reuse_or_stop | Use sufficient current evidence and stop. Preserve independent completed results; a status alone neither proves acceptance nor proves that the work failed. |
-| method_refs | OM.P08, OM.P02 |
+| method_refs | OM.P11, OM.P04 |
 | example_section | OM.G04:contrast-check-completion |
 
 <a id="OM.G04:diagnostic-assess-waiting"></a>
@@ -345,39 +358,39 @@ Through MCP, request the compact directory with `get_table_of_contents(publicati
 | exclusion_conditions | Age or status alone cannot establish lost work, a capacity shortage or a valid wait. A request for technical cause requires the relevant technical evidence. |
 | discriminating_question | Has the receiving person or queue accepted responsibility for this version of the work? If so, is their next action due under the agreed time or trigger? |
 | branch_consequences | If the receiving person or queue is responsible under the agreement and the next action is not due, keep the existing arrangement while its service conditions hold. If responsibility is unclear, check receipt and ownership with the receiving team. If the agreed time has arrived or the triggering event has occurred, check whether the action took place. If it is still outstanding, ask the responsible person or queue for the action now due. A missed review alone does not undo acceptance. |
-| reuse_or_stop | Keep a functioning queue and its current evidence. Stop when the waiting disposition answers the question; use P14 only if preparing the due action remains unresolved. |
-| method_refs | OM.P12, OM.P14 |
+| reuse_or_stop | Keep a functioning queue and its current evidence. Stop when the waiting disposition answers the question; use P16 only if preparing the due action remains unresolved. |
+| method_refs | OM.P15, OM.P16 |
 | example_section | OM.G04:contrast-assess-waiting |
 
-Unsure who accepted this version? Use [OM.P12](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md) to prepare a handoff inquiry. The message identifies the version and asks the receiving team to confirm responsibility for the next action.
+Unsure who accepted this version? Use [OM.P15](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md) to prepare a handoff inquiry. The message identifies the version and asks the receiving team to confirm responsibility for the next action.
 
 <a id="OM.G04:contrast-ground-request"></a>
 ## Example: an empty description with or without sufficient grounds
 
 **Constructed pair.** Both tickets have an empty description, and the user asks what the designer can take next. In A, a current agreed brief says to replace “Total” with “Total due” in the invoice screen while preserving the amount. In B, that brief is unavailable and the intended meaning is not otherwise established. The decisive difference is available grounding.
 
-For A, reuse the brief and return: “Use the current brief: change the invoice-screen label to ‘Total due’, preserve the amount, and give the requester a screen showing both.” A known editing procedure can suffice. For B, prepare the consequential question: “Which amount should this label describe, and can you identify one screen where the present wording is misleading?” That answer can ground a bounded change or inquiry. P13 can support the clarification; it need not be repeated for A. Neither the blank field nor the missing brief proves that the enterprise never agreed the work.
+For A, reuse the brief and return: “Use the current brief: change the invoice-screen label to ‘Total due’, preserve the amount, and give the requester a screen showing both.” A known editing procedure can suffice. For B, prepare the consequential question: “Which amount should this label describe, and can you identify one screen where the present wording is misleading?” That answer can ground a bounded change or inquiry. P02 can support the clarification; it need not be repeated for A. Neither the blank field nor the missing brief proves that the enterprise never agreed the work.
 
 <a id="OM.G04:contrast-prepare-next-step"></a>
 ## Example: the same symptom serving different questions
 
 **Constructed pair.** Both reports describe an export timing out and provide the same authorized trace. A asks why the request fails; B asks which delivery commitment to revise if the needed repair consumes the shared engineer's slot. The changed condition is the requested use of the answer.
 
-For A, inspect the technical source and trace directly, or prepare: “Compare the recorded timeout with the documented limit and the request's elapsed stages; return the first supported discrepancy and remaining rival explanations to the engineer.” For B, return the supported limit and prepared comparison: “The trace alone does not settle which commitment to revise. Compare keeping the current slot with moving the repair into it; identify the displaced work, protection constraints and unresolved effort assumption for the person who can revise the commitment.” P14 can prepare either inquiry when that preparation is needed; the technical cause and commitment change still need their own evidence. The symptom alone does not establish a staffing remedy, and the recommendation does not revise a promise.
+For A, inspect the technical source and trace directly, or prepare: “Compare the recorded timeout with the documented limit and the request's elapsed stages; return the first supported discrepancy and remaining rival explanations to the engineer.” For B, return the supported limit and prepared comparison: “The trace alone does not settle which commitment to revise. Compare keeping the current slot with moving the repair into it; identify the displaced work, protection constraints and unresolved effort assumption for the person who can revise the commitment.” P16 can prepare either inquiry when that preparation is needed; the technical cause and commitment change still need their own evidence. The symptom alone does not establish a staffing remedy, and the recommendation does not revise a promise.
 
 <a id="OM.G04:contrast-reconcile-handoff"></a>
 ## Example: waiting after a review was sent
 
 **Constructed pair.** Both review records for version 3 say Waiting and name no individual. The same service rule assigns review responsibility when an eligible artifact enters its owned queue. In A, the queue receipt identifies the submitted version. In B, the available evidence establishes only a message containing a link; queue receipt remains unknown. The decisive condition is supported acceptance under that rule.
 
-For A, return: “The service accepted review of version 3 through its queue; individual assignment is not required for this transfer. Reuse that receipt.” For B, prepare: “Check whether version 3 entered the review queue. The message proves sending; receiving responsibility remains unresolved.” P12 can reconcile that fact. If checked evidence instead establishes an unclaimed required review, propose the actual intake route and preserve the original waiting origin. The acceptable continuation depends on that finding; another reminder by itself establishes no recovery, and neither variant establishes available review capacity.
+For A, return: “The service accepted review of version 3 through its queue; individual assignment is not required for this transfer. Reuse that receipt.” For B, prepare: “Check whether version 3 entered the review queue. The message proves sending; receiving responsibility remains unresolved.” P15 can reconcile that fact. If checked evidence instead establishes an unclaimed required review, propose the actual intake route and preserve the original waiting origin. The acceptable continuation depends on that finding; another reminder by itself establishes no recovery, and neither variant establishes available review capacity.
 
 <a id="OM.G04:contrast-check-completion"></a>
 ## Example: the same status with different completion evidence
 
 **Constructed pair.** Both records say Done. The agreed result is an accepted pilot export on build 8. A includes a matching acceptance record covering its criteria and pilot audience. B supplies only the status; acceptance evidence has not been obtained. The decisive difference is support for the scoped claim.
 
-For A, return: “The pilot export on build 8 meets the agreed acceptance scope. Reuse the acceptance record; general availability is outside this conclusion.” For B, return: “Done is recorded; pilot acceptance remains unverified. Obtain the acceptance result for build 8 against the agreed pilot criteria.” P02 can qualify the evidence without claiming the export failed or reopening A.
+For A, return: “The pilot export on build 8 meets the agreed acceptance scope. Reuse the acceptance record; general availability is outside this conclusion.” For B, return: “Done is recorded; pilot acceptance remains unverified. Obtain the acceptance result for build 8 against the agreed pilot criteria.” P04 can qualify the evidence without claiming the export failed or reopening A.
 
 A further controlled change tests reuse. A later edit outside the check's scope and dependencies leaves its basis intact; an edit to the parser on which the check depends reopens that claim. The useful products are respectively “Retain the unaffected check and its dependency basis” and “Recheck the parser-dependent criterion on the changed candidate; retain independently valid checks.” A new version label alone cannot decide between them.
 
@@ -386,7 +399,7 @@ A further controlled change tests reuse. A later edit outside the check's scope 
 
 **Constructed pair.** Both cases are accepted by the same service queue and wait for an environment. The service owner has agreed to review continuation when an environment slot is confirmed. In A, no slot has been confirmed and the agreed service condition still holds. In B, a slot has been confirmed but the review has not occurred. Only the trigger's state changes.
 
-For A, return: “The service owns the queued work. Continue under the existing environment condition; the agreed review becomes due when the slot is confirmed.” For B, prepare: “The slot is confirmed, so the service owner's continuation review is due. Use the confirmation to settle the next operation and its inputs.” P12 can establish the disposition; P14 contributes only if preparing that next operation remains open. B does not become orphaned merely because review is late. Neither conclusion establishes that work started, and another breached obligation would require its own supported response.
+For A, return: “The service owns the queued work. Continue under the existing environment condition; the agreed review becomes due when the slot is confirmed.” For B, prepare: “The slot is confirmed, so the service owner's continuation review is due. Use the confirmation to settle the next operation and its inputs.” P15 can establish the disposition; P16 contributes only if preparing that next operation remains open. B does not become orphaned merely because review is late. Neither conclusion establishes that work started, and another breached obligation would require its own supported response.
 
 <a id="OM.G04:software-search-entry-points"></a>
 ## Software search entry points
@@ -395,16 +408,16 @@ Use these English entry points when a software-work situation is easier to name 
 
 | Observed situation | Question that can justify this route | Candidate and short query | Boundary or alternative |
 | --- | --- | --- | --- |
-| CI build failure; pipeline timeout; broken developer tooling | Is the repair request grounded in a concrete failure and the behavior to preserve? | P13: `work request` or `task framing` | An adequate repair can proceed through its known engineering procedure. For an unresolved choice of approach, consider P14: `method selection`. Build diagnosis and command syntax require the actual technical sources. |
-| UI label change; copy correction; unclear interface wording | Are location, intended meaning and the affected value clear enough for this small change? | P13: `task framing` | A short request can suffice. Use P14: `next step` only when the way forward remains open; do not invent research or revenue criteria. |
-| Integration contract; API retry agreement; conflicting acceptance criteria | Which behavior and contract version should implementation and checking use? | P13: `work request`; P14: `method selection` when choosing the continuation | Recover existing decisions and reusable checks first. An operating method does not select a technical endpoint or supply missing contractual authority. |
-| QA result handoff; test signoff return; completed review awaiting use | Does the earlier result cover the current version, and who owns the required continuation? | P14: `next step` for reuse; P12: `handoff` for receiving responsibility | A return can follow a new version or condition. An owned queue is not orphaned work, and a completed check is not final acceptance of every later result. |
+| CI build failure; pipeline timeout; broken developer tooling | Is the repair request grounded in a concrete failure and the behavior to preserve? | P02: `work request` or `task framing` | An adequate repair can proceed through its known engineering procedure. For an unresolved choice of approach, consider P16: `method selection`. Build diagnosis and command syntax require the actual technical sources. |
+| UI label change; copy correction; unclear interface wording | Are location, intended meaning and the affected value clear enough for this small change? | P02: `task framing` | A short request can suffice. Use P16: `next step` only when the way forward remains open; do not invent research or revenue criteria. |
+| Integration contract; API retry agreement; conflicting acceptance criteria | Which behavior and contract version should implementation and checking use? | P02: `work request`; P16: `method selection` when choosing the continuation | Recover existing decisions and reusable checks first. An operating method does not select a technical endpoint or supply missing contractual authority. |
+| QA result handoff; test signoff return; completed review awaiting use | Does the earlier result cover the current version, and who owns the required continuation? | P16: `next step` for reuse; P15: `handoff` for receiving responsibility | A return can follow a new version or condition. An owned queue is not orphaned work, and a completed check is not final acceptance of every later result. |
 
 If the question is solely technical, such as the syntax of a compiler flag or a component API, use the relevant engineering documentation and source code. Finding one of these operating methods does not answer that question. Conversely, a technical setting does not make the operating question disappear when the request, choice or receiving action is unresolved.
 
 The library uses literal word matching: all query terms must match a candidate. It does not infer synonyms or silently run semantic expansion. After a successful empty search, restate the same receiving question with fewer general words; remove a restrictive `kind` filter when looking for guides as well as patterns. The queries in the table are options, not terms to concatenate into one long request. Read the selected full method and its ordinary limits. If no candidate fits, return the precise library gap rather than force a method choice. Errors or a changed snapshot require their own recovery; they are not empty results.
 
-These constructed examples illustrate conditional routes. P13, P14 and P12 need not run in sequence. Reuse adequate grounding, established receiving responsibility and current results; stop when the user's bounded question is answered.
+These constructed examples illustrate conditional routes. P02, P16 and P15 need not run in sequence. Reuse adequate grounding, established receiving responsibility and current results; stop when the user's bounded question is answered.
 
 <a id="OM.G04:release-waits"></a>
 ### Every release waits for the manager
@@ -431,13 +444,13 @@ In a unit's metadata, the containing unit is the source and the named `target` i
 | `continues_with` | An obtained source result can become an input to the target for a remaining question | The source's result passed to the target |
 | `offers_alternative` | The target can replace the source for the same bounded receiving question under the stated condition | The common result that either method can supply within that overlap |
 
-For example, P07 can need P05's checked response and recovery sequence when an expedite displaces work. That sequence is an input to the urgency decision; it cannot replace the urgency rule or the authority question. Conversely, after P05 establishes a consequence for an existing promise, its result can continue to P06 for the unresolved forecast or agreement decision. If current evidence already supplies the required result, reuse it and check only what remains open.
+For example, P10 can need P08's checked response and recovery sequence when an expedite displaces work. That sequence is an input to the urgency decision; it cannot replace the urgency rule or the authority question. Conversely, after P08 establishes a consequence for an existing promise, its result can continue to P09 for the unresolved forecast or agreement decision. If current evidence already supplies the required result, reuse it and check only what remains open.
 
-An alternative must answer the same question. P16 can replace a wider P15 inquiry when one observed product-use episode settles the entire receiving connection. That option does not extend to a question about simultaneous work across shared specialists. A model used to explain why alternatives differ has another relation: `uses_model`. Its mechanism still needs grounds in the inspected situation.
+An alternative must answer the same question. P18 can replace a wider P17 inquiry when one observed product-use episode settles the entire receiving connection. That option does not extend to a question about simultaneous work across shared specialists. A model used to explain why alternatives differ has another relation: `uses_model`. Its mechanism still needs grounds in the inspected situation.
 
 The other types carry understanding: `explains` supplies an explanatory contribution; `illustrates` supplies an example; `shows_boundary` identifies a particular limit; `tests_hypothesis` connects a described inquiry to the candidate model it can discriminate. None of these types asserts a completed test or its outcome. Keep the note with the edge so that the contribution and limit remain recoverable.
 
-The continuation contracts always show result supply from producer to consumer. Their `metadata_edge` and `direction` identify how this relates to the unit metadata. Thus the P14-to-P04 contract exposes the result supply behind **P04 `requires_result` P14**. It does not add the reverse prerequisite or require a new P14 run. Independently authored edges can point both ways for different reasons; no symmetric or transitive edge follows automatically.
+The continuation contracts always show result supply from producer to consumer. Their `metadata_edge` and `direction` identify how this relates to the unit metadata. Thus the P16-to-P07 contract exposes the result supply behind **P07 `requires_result` P16**. It does not add the reverse prerequisite or require a new P16 run. Independently authored edges can point both ways for different reasons; no symmetric or transitive edge follows automatically.
 
 These relations describe possible uses of the material. Their conditions are not evaluated by the files, and a valid kind pair does not establish a true relation. Compare the actual result with the receiving procedure, preserve its evidence limits and governing obligations, and stop when the question is settled. A known absent result and an unresolved result both leave the dependent claim open while independently supported work can continue. The [constructed relation cases](../../contracts/relation-examples.json) give accepted and rejected uses for review; their expected answers are authored examples.
 
@@ -448,12 +461,12 @@ An operating owner reports, “This case is old; get it finished.” First estab
 
 | Obtained result | Receiving continuation | Preserved limit and useful stop |
 |---|---|---|
-| A required continuation has no established receiving responsibility after checking the actual queue rule | P12 receives the identified obligation, transfer evidence and specific unclaimed continuation | Preserve the original wait; stop after supported responsibility/disposition, without inventing capacity or final acceptance |
-| Input is ready but two accepted operations require the same exclusive window | P05 receives the operations, common resource identity, calendar and receiving conditions | Check a feasible order or violated bound; do not infer a staffing remedy from age |
-| A revised forecast conflicts with the accepted promise | P06 receives scope, current grounds, promise and change authority | A notice is not a revised agreement; preserve unresolved disposition |
-| The apparent delay comes from a verified recording-time error | P02 receives the raw event and correction basis | Repair the dependent calculation; do not change the real process without another ground |
+| A required continuation has no established receiving responsibility after checking the actual queue rule | P15 receives the identified obligation, transfer evidence and specific unclaimed continuation | Preserve the original wait; stop after supported responsibility/disposition, without inventing capacity or final acceptance |
+| Input is ready but two accepted operations require the same exclusive window | P08 receives the operations, common resource identity, calendar and receiving conditions | Check a feasible order or violated bound; do not infer a staffing remedy from age |
+| A revised forecast conflicts with the accepted promise | P09 receives scope, current grounds, promise and change authority | A notice is not a revised agreement; preserve unresolved disposition |
+| The apparent delay comes from a verified recording-time error | P04 receives the raw event and correction basis | Repair the dependent calculation; do not change the real process without another ground |
 | A qualified current account already settles this same receiving question | Reuse that account and prepare its existing receiving use | Reopen only changed material conditions; no new pattern call is needed |
-| Individually feasible starts consume the same service or recovery provision | P19 receives the identified cross-case conflict and adequate local accounts | Compare only consequential alternatives; do not demand a complete enterprise model |
+| Individually feasible starts consume the same service or recovery provision | P21 receives the identified cross-case conflict and adequate local accounts | Compare only consequential alternatives; do not demand a complete enterprise model |
 
 Change one condition and inspect the dependent route. If the first case is already owned by a service queue, it is not orphaned simply because a personal acknowledgement is absent. If the shared operation becomes genuinely autonomous, recalculate actual occupation before preserving the previous conflict. If an effective standing authority revises a promise, do not demand duplicate permission. Correctness includes recognizing positive evidence and stopping when it is enough.
 

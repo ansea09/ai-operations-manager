@@ -28,11 +28,11 @@ source_refs:
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6056-L6292
 relations:
   - type: explains
-    target: OM.P05
+    target: OM.P08
     note: Explains why shared-resource competition requires actual common windows. Pass consequential operations, resource identities, occupied intervals and current windows when a start or sequence needs a feasibility check; preserve unknown duration and protected availability.
   - type: explains
-    target: OM.P19
-    note: Explains how future demand and conflicting current uses can make local decisions incompatible across cases or horizons. Pass that identified conflict when consequential; one sufficient local schedule can remain with P05.
+    target: OM.P21
+    note: Explains how future demand and conflicting current uses can make local decisions incompatible across cases or horizons. Pass that identified conflict when consequential; one sufficient local schedule can remain with P08.
   - type: shows_boundary
     target: OM.M11
     note: A present resource conflict does not establish a continuing dependence loop; that claim also needs the capability-change route and later receiving conditions.
@@ -69,7 +69,7 @@ The candidate mechanism is:
 
 Repeated switching can add setup, lost context or revalidation to that demand. Those additional costs require evidence or an explicit scenario assumption. A card moving between columns does not measure them. Likewise, reducing an item's waiting time does not automatically release an equal number of person-hours. Reducing internal WIP can move waiting before admission while accepted output and the recipient's elapsed wait remain unchanged.
 
-A sum of required hours greater than usable hours establishes a deficit under the stated assumptions. A sum that fits does not establish a feasible sequence: uninterrupted spans, predecessor readiness, joint work, operator returns and downstream acceptance can still exclude the result. [OM.P05](../patterns/OM.P05-protect-shared-capacity-and-control-release.md) constructs and checks the sequence when the question needs one.
+A sum of required hours greater than usable hours establishes a deficit under the stated assumptions. A sum that fits does not establish a feasible sequence: uninterrupted spans, predecessor readiness, joint work, operator returns and downstream acceptance can still exclude the result. [OM.P08](../patterns/OM.P08-protect-shared-capacity-and-control-release.md) constructs and checks the sequence when the question needs one.
 
 <a id="OM.M03:future-workload-is-distinct-from-the-current-queue"></a>
 ## Future workload is distinct from the current queue
@@ -112,7 +112,7 @@ Looking only at the ready queue suggests four hours remain after the first revie
 
 Possible responses include protecting a real window, changing start order, preparing the missing input, using qualified independent provision, reducing avoidable return work, or revising a promise under its authority. Each response needs a mechanism connecting the changed condition to the accepted result. Hiring, automating or delegating by name alone supplies none of the missing contributions.
 
-Return a compact account of **result/window → actual resource → current and future demand → readiness and occupation basis → protected availability → supported bound or unresolved relation → feasible response to check**. [OM.P11](../patterns/OM.P11-discover-and-account-for-invisible-work.md) can repair omitted work; [OM.P15](../patterns/OM.P15-reconstruct-the-operating-arrangement.md) can recover a missing route. Use only the unresolved contribution. Cross-case conflicts that also affect continuing service or future capability go to [OM.P19](../patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md).
+Return a compact account of **result/window → actual resource → current and future demand → readiness and occupation basis → protected availability → supported bound or unresolved relation → feasible response to check**. [OM.P14](../patterns/OM.P14-discover-and-account-for-invisible-work.md) can repair omitted work; [OM.P17](../patterns/OM.P17-reconstruct-the-operating-arrangement.md) can recover a missing route. Use only the unresolved contribution. Cross-case conflicts that also affect continuing service or future capability go to [OM.P21](../patterns/OM.P21-reconcile-portfolio-starts-buffers-and-operating-commitments.md).
 
 Observation and schedule maintenance consume provision too. Stop at the resolution needed for the current decision, preserve sufficient unchanged accounts, and reopen affected claims after changed mix, readiness, resource identity, qualification, calendar, return behavior or service obligation. A corrected plan establishes a better account; it does not establish that the operation has changed.
 

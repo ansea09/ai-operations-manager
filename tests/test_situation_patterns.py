@@ -16,28 +16,30 @@ from scripts.check_engineering_contracts import validate
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = {
-    'OM.P01': ('What will the recipient accept before we start work?',
+    'OM.P01': ('How do I recover the original intent of a request?', 'Как восстановить исходную цель просьбы?'),
+    'OM.P05': ('How do the premises support the claim?', 'Как обосновать тезис из этих посылок?'),
+    'OM.P03': ('What will the recipient accept before we start work?',
                'Как до начала работы согласовать, какой результат примет заказчик?'),
-    'OM.P08': ('They accepted only part of the order. Which obligations can we close?',
+    'OM.P11': ('They accepted only part of the order. Which obligations can we close?',
                'Заказчик принял только часть заказа. Что можно закрыть?'),
-    'OM.P02': ('Which records can we trust?', 'Два показателя противоречат друг другу.'),
-    'OM.P03': ('Why are shipments delayed?', 'Почему отгрузки опаздывают?'),
-    'OM.P04': ('Can we start with incomplete inputs?', 'Можно начинать, если исходных данных пока нет?'),
-    'OM.P05': ('Two queues share equipment. Can we release more jobs?', 'Один стенд на две очереди. Сколько запускать?'),
-    'OM.P06': ('Which delivery date can we promise?', 'Какой срок обещать клиенту?'),
-    'OM.P07': ('Which orders will the rush job displace?', 'Что придётся отложить ради срочного заказа?'),
-    'OM.P09': ('Defer delivery or use another supplier?', 'Отдать заказ частями или привлечь другого поставщика?'),
-    'OM.P10': ('Should we retain the pilot schedule?', 'Сохранить ли график после пилота?'),
-    'OM.P11': ('Support calls are missing from our timesheet.', 'Работу сделали, но в отчёте её нет.'),
-    'OM.P12': ('We sent the ticket. Who took over?', 'Задачу передали. Непонятно, кто её принял.'),
-    'OM.P13': ('What problem would this new feature solve?', 'Зачем команде новый экран?'),
-    'OM.P14': ('Which method should we choose for the task?', 'Как выбрать метод для этой задачи?'),
-    'OM.P15': ('Map the process across departments.', 'Как проследить путь заявки до результата для клиента?'),
-    'OM.P16': ('Who reads the report?', 'Кто пользуется отчётом после сдачи?'),
-    'OM.P17': ('Do they follow the new procedure?', 'Сотрудники соблюдают новый регламент после обучения?'),
-    'OM.P18': ('When should we restart after the alert?', 'Когда возобновлять работу после сигнала?'),
-    'OM.P19': ('Can we add a project with the same specialists?', 'Можно запустить проект с учётом прежних обязательств?'),
-    'OM.P20': ('How should we choose operating metrics and targets for our service?', 'Как выбрать и настроить систему показателей и целей для сервиса?'),
+    'OM.P04': ('Which records can we trust?', 'Два показателя противоречат друг другу.'),
+    'OM.P06': ('Why are shipments delayed?', 'Почему отгрузки опаздывают?'),
+    'OM.P07': ('Can we start with incomplete inputs?', 'Можно начинать, если исходных данных пока нет?'),
+    'OM.P08': ('Two queues share equipment. Can we release more jobs?', 'Один стенд на две очереди. Сколько запускать?'),
+    'OM.P09': ('Which delivery date can we promise?', 'Какой срок обещать клиенту?'),
+    'OM.P10': ('Which orders will the rush job displace?', 'Что придётся отложить ради срочного заказа?'),
+    'OM.P12': ('Defer delivery or use another supplier?', 'Отдать заказ частями или привлечь другого поставщика?'),
+    'OM.P13': ('Should we retain the pilot schedule?', 'Сохранить ли график после пилота?'),
+    'OM.P14': ('Support calls are missing from our timesheet.', 'Работу сделали, но в отчёте её нет.'),
+    'OM.P15': ('We sent the ticket. Who took over?', 'Задачу передали. Непонятно, кто её принял.'),
+    'OM.P02': ('What problem would this new feature solve?', 'Зачем команде новый экран?'),
+    'OM.P16': ('Which method should we choose for the task?', 'Как выбрать метод для этой задачи?'),
+    'OM.P17': ('Map the process across departments.', 'Как проследить путь заявки до результата для клиента?'),
+    'OM.P18': ('Who reads the report?', 'Кто пользуется отчётом после сдачи?'),
+    'OM.P19': ('Do they follow the new procedure?', 'Сотрудники соблюдают новый регламент после обучения?'),
+    'OM.P20': ('When should we restart after the alert?', 'Когда возобновлять работу после сигнала?'),
+    'OM.P21': ('Can we add a project with the same specialists?', 'Можно запустить проект с учётом прежних обязательств?'),
+    'OM.P22': ('How should we choose operating metrics and targets for our service?', 'Как выбрать и настроить систему показателей и целей для сервиса?'),
 }
 
 
@@ -91,6 +93,14 @@ class SituationTests(unittest.TestCase):
                     self.assertEqual({'section': uid, 'publication': 'AOM.Library',
                                       'expected_snapshot': self.snapshot}, args)
 
+    def test_new_urgent_task_finds_the_priority_decision(self):
+        for query in ('What do we do when a new urgent task comes in?',
+                      'Добавили новую срочную задачу. Что делать?'):
+            with self.subTest(query=query):
+                first = self.suggestions(query)['candidates'][0]
+                self.assertEqual('OM.P10', first['unit'])
+                self.assertEqual(self.snapshot, first['request']['arguments']['expected_snapshot'])
+
     def test_exact_id_title_and_section_bypass_situation_search(self):
         for uid, entry in self.entries.items():
             for query in (uid, entry['metadata']['title']):
@@ -98,9 +108,9 @@ class SituationTests(unittest.TestCase):
                     data = self.search(query, limit=1)['data']
                     self.assertEqual(uid, data['results'][0]['id'])
                     self.assertNotIn('situation_suggestions', data)
-        for query in ('OM.P12:procedure', 'OM.P12:missing', 'OM.P01', 'Procedure'):
+        for query in ('OM.P15:procedure', 'OM.P15:missing', 'OM.P03', 'Procedure'):
             self.assertNotIn('situation_suggestions', self.search(query)['data'])
-        self.assertNotIn('situation_suggestions', self.search('OM.P12', topic='flow-capacity')['data'])
+        self.assertNotIn('situation_suggestions', self.search('OM.P15', topic='flow-capacity')['data'])
 
     def test_first_page_only_and_no_change_to_literal_hits_or_cursor(self):
         query = "forecast promise"
@@ -121,16 +131,16 @@ class SituationTests(unittest.TestCase):
         deciding = self.suggestions('Что считать готовым?')
         self.assertEqual('clarify', deciding['status'])
         self.assertEqual([], deciding['candidates'])
-        self.assertEqual('OM.P01', self.suggestions(
+        self.assertEqual('OM.P03', self.suggestions(
             'Что считать готовым? До запуска согласуем результат.')['candidates'][0]['unit'])
-        self.assertEqual('OM.P08', self.suggestions(
+        self.assertEqual('OM.P11', self.suggestions(
             'Что считать готовым? Клиент подписал акт. Закрыть заказ?')['candidates'][0]['unit'])
         query = 'Не учли работу. Передали заявку, но неясно кто отвечает.'
         v = self.suggestions(query)
-        self.assertEqual({'OM.P11', 'OM.P12'}, {row['unit'] for row in v['candidates']})
+        self.assertEqual({'OM.P14', 'OM.P15'}, {row['unit'] for row in v['candidates']})
         self.assertEqual('clarify', v['status'])
         self.assertTrue(v['question'].endswith('?'))
-        self.assertEqual(['OM.P11'], [x['unit'] for x in
+        self.assertEqual(['OM.P14'], [x['unit'] for x in
                          self.suggestions(query, topic='flow-capacity', kind='pattern')['candidates']])
         guide_sugg = self.suggestions('Операционное управление на производстве и цеховой поток', kind='guide')
         self.assertEqual('suggested', guide_sugg['status'])
@@ -147,7 +157,7 @@ class SituationTests(unittest.TestCase):
         self.assertEqual('clarify', self.suggestions('Why is my request stuck?')['status'])
         answered = self.suggestions('Заявка зависла. Отправили заявку, неясно, кто принял работу.')
         self.assertEqual('suggested', answered['status'])
-        self.assertEqual('OM.P12', answered['candidates'][0]['unit'])
+        self.assertEqual('OM.P15', answered['candidates'][0]['unit'])
 
     def test_off_topic_and_known_boundaries(self):
         for query in ('Когда ближайшее полнолуние?', 'Who wrote War and Peace?',
@@ -175,9 +185,9 @@ class SituationTests(unittest.TestCase):
         self.assertEqual(v, self.suggestions(query))
 
     def test_missing_or_changed_applicability_cannot_borrow_a_rule(self):
-        meta = deepcopy(self.entries['OM.P11'])
+        meta = deepcopy(self.entries['OM.P14'])
         meta['metadata']['applicability'] = 'Changed.'
-        for subset in ({}, {'OM.P11': meta}):
+        for subset in ({}, {'OM.P14': meta}):
             with self.subTest(subset=list(subset)):
                 v = situation_suggestions('Untracked work', self.snapshot, subset)
                 self.assertEqual([], v['candidates'])
@@ -201,7 +211,7 @@ class SituationTests(unittest.TestCase):
         index_path = self.store / 'snapshots' / self.snapshot / 'index.sqlite'
         with closing(sqlite3.connect(index_path.as_uri() + '?mode=ro', uri=True)) as conn:
             count = conn.execute("SELECT COUNT(*) FROM situation_cards").fetchone()[0]
-        self.assertEqual(57, count)
+        self.assertEqual(59, count)
         probes = (
             ('Операционное управление на производстве и цеховой поток', 'OM.G10', 'guide'),
             ('Локальная автономия команд или общий контроль и надзор?', 'OM.T02', 'tradeoff'),
@@ -239,26 +249,26 @@ class SituationTests(unittest.TestCase):
 
     def test_operational_release_flow_queries_surface_target_methods_without_bibliography_first(self):
         cases = (
-            ('производственная линия релизов', {}, {'OM.P15'}),
-            ('release pipeline', {}, {'OM.P15'}),
-            ('production line release', {}, {'OM.P15', 'OM.G09'}),
-            ('batch size lead time', {}, {'OM.P05', 'OM.P02'}),
+            ('производственная линия релизов', {}, {'OM.P17'}),
+            ('release pipeline', {}, {'OM.P17'}),
+            ('production line release', {}, {'OM.P17', 'OM.G09'}),
+            ('batch size lead time', {}, {'OM.P08', 'OM.P04'}),
             ('cache reuse checks', {}, {'OM.M10'}),
-            ('software release workflow', {'topic': 'software-operations'}, {'OM.G09', 'OM.P15'}),
-            ('choose operating metrics and KPIs without gaming', {}, {'OM.P20'}),
-            ('как выбрать систему метрик и целей для команды', {}, {'OM.P20'}),
-            ('quarterly period review after a policy change with diverging metrics', {}, {'OM.P18'}),
-            ('разобрать итоги квартала и разнонаправленные показатели после смены политики', {}, {'OM.P18'}),
-            ('DORA deployment frequency change lead time CFR DRR telemetry', {}, {'OM.G18', 'OM.C04', 'OM.P20'}),
-            ('настроить DORA метрики поставки и время восстановления FDRT', {}, {'OM.G18', 'OM.P20'}),
-            ('EU DORA Regulation 2022/2554 emergency hotfix change evidence', {}, {'OM.G18', 'OM.G07', 'OM.P08'}),
+            ('software release workflow', {'topic': 'software-operations'}, {'OM.G09', 'OM.P17'}),
+            ('choose operating metrics and KPIs without gaming', {}, {'OM.P22'}),
+            ('как выбрать систему метрик и целей для команды', {}, {'OM.P22'}),
+            ('quarterly period review after a policy change with diverging metrics', {}, {'OM.P20'}),
+            ('разобрать итоги квартала и разнонаправленные показатели после смены политики', {}, {'OM.P20'}),
+            ('DORA deployment frequency change lead time CFR DRR telemetry', {}, {'OM.G18', 'OM.C04', 'OM.P22'}),
+            ('настроить DORA метрики поставки и время восстановления FDRT', {}, {'OM.G18', 'OM.P22'}),
+            ('EU DORA Regulation 2022/2554 emergency hotfix change evidence', {}, {'OM.G18', 'OM.G07', 'OM.P11'}),
             ('Scrum PBI versus Kanban work item SLE and flaky test rate', {}, {'OM.G18'}),
             ('метрики ИИ-разработки размер PR и сдвиг очереди ревью', {}, {'OM.G18', 'OM.M08'}),
             ('AI coding faster but release lead time increased', {}, {'OM.M08', 'OM.G18', 'OM.C04'}),
-            ('outage resolved but queue backlog does not shrink', {}, {'OM.P03', 'OM.M02'}),
-            ('специалист вышел из отпуска но очередь задач не уменьшается', {}, {'OM.P03', 'OM.M02'}),
-            ('почему клиенты снова пишут после закрытия тикета', {}, {'OM.M05', 'OM.P02', 'OM.P16'}),
-            ('high sprint velocity but features still miss release date', {}, {'OM.P06', 'OM.M04'}),
+            ('outage resolved but queue backlog does not shrink', {}, {'OM.P06', 'OM.M02'}),
+            ('специалист вышел из отпуска но очередь задач не уменьшается', {}, {'OM.P06', 'OM.M02'}),
+            ('почему клиенты снова пишут после закрытия тикета', {}, {'OM.M05', 'OM.P04', 'OM.P18'}),
+            ('high sprint velocity but features still miss release date', {}, {'OM.P09', 'OM.M04'}),
         )
         for query, opts, expected_any in cases:
             with self.subTest(query=query, opts=opts):
@@ -274,7 +284,7 @@ class SituationTests(unittest.TestCase):
                 sugg_ids = [c['unit'] for c in sugg['candidates'][:3]]
                 if opts.get('topic') == 'software-operations':
                     self.assertTrue(sugg.get('matched_across_library'))
-                    self.assertIn('OM.P15', sugg_ids)
+                    self.assertIn('OM.P17', sugg_ids)
                     self.assertEqual(['OM.G09'], [r['id'] for r in data['results']])
                 else:
                     self.assertNotIn('matched_across_library', sugg)

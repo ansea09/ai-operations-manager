@@ -29,7 +29,7 @@ source_refs:
     description: See the bibliography for the sources used in this model. The examples are constructed.
 relations:
   - type: explains
-    target: OM.P18
+    target: OM.P20
     note: Supplies a candidate mechanism to test before choosing a process response to ordinary variation.
   - type: shows_boundary
     target: OM.M13
@@ -103,7 +103,7 @@ The supported finding is that the proposed rule reacts to a target miss without 
 
 Compare continued observation under a suitable rule, investigation of a particular change, correction of a known fault, replacement of the reactive rule, and a deliberate change to an unsuitable process. Count qualification and data collection, false-signal investigations, missed-loss exposure, setup, transition, rollback, displaced service and continuing maintenance. Do not charge twice for observations already needed by an independent protection.
 
-Return **result and requirement → comparable population and baseline → actual response rule → supported facts and candidate mechanism → serious rival and discriminating evidence → permitted action or precise missing input → owner/use and review condition**. [OM.P18](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md) supplies the operating response procedure.
+Return **result and requirement → comparable population and baseline → actual response rule → supported facts and candidate mechanism → serious rival and discriminating evidence → permitted action or precise missing input → owner/use and review condition**. [OM.P20](../patterns/OM.P20-interpret-operating-signals-and-choose-a-response.md) supplies the operating response procedure.
 
 The ordinary short path is an adequate current observation interpreted under an applicable policy: apply the policy and record its scoped result. No new statistical study is required when it cannot change the needed decision. Stop when the receiving decision is supported or its material missing basis is explicit. Reopen the affected claim after a changed population, configuration, baseline, dependency, response rule or detection need; a newly observed protection breach reopens its immediate response regardless of the monitor.
 

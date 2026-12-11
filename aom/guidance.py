@@ -14,7 +14,7 @@ BOOTSTRAP = (
     'Applied Operations Management Handbook (AOM). '
     + ENTRY_FALLBACK + ' ' + SCENARIO_ENTRY
     + ' OM.G05 is a router only: before Turn 1, read method at expected_snapshot '
-    '(plan: OM.P14; bottleneck: OM.P03; change: OM.G04:start-proposed-change; '
+    '(plan: OM.P16; bottleneck: OM.P06; change: OM.G04:start-proposed-change; '
     'release: OM.G09:release-decision, OM.G07). '
     'Software Operations (software delivery/IT): get_table_of_contents(unit="OM.G09") '
     '(OM.G13, OM.G14, OM.G18). Profiles: OM.G10, OM.G11, OM.G12, OM.G15, OM.G16. '

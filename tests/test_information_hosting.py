@@ -132,7 +132,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             catalogue_page = self.html(catalogue_response)
         for role in ('project managers', 'delivery managers', 'operations managers in it'):
             self.assertIn(role, response.text.lower())
-        for uid in ('OM.C02', 'OM.P12', 'OM.G06', 'OM.G07'):
+        for uid in ('OM.C02', 'OM.P15', 'OM.G06', 'OM.G07'):
             self.assertTrue(any(urlsplit(url).path == '/unit/' + uid for url in page.links), uid)
         for uid in ('OM.G04', 'OM.G05', 'OM.G06', 'OM.G07', 'OM.G08'):
             self.assertTrue(any(urlsplit(url).path == '/unit/' + uid for url in catalogue_page.links), uid)
@@ -335,8 +335,8 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                     if path == '/introduction':
                         self.assertIn('Unsure where to start?', response.text)
                     if path == '/introduction':
-                        for uid, label in [('OM.P15', 'Investigate an observed problem'),
-                                           ('OM.P13', 'Assess a proposed change')]:
+                        for uid, label in [('OM.P17', 'Investigate an observed problem'),
+                                           ('OM.P02', 'Assess a proposed change')]:
                             url = page.href_for(label)
                             self.assertEqual('/unit/' + uid, urlsplit(url).path)
                             self.assertEqual({'publication': ['AOM.Library'], 'snapshot': [self.snapshot]},
@@ -371,7 +371,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('/unit/' + decision, urlsplit(decision_url).path)
             self.assertEqual({'publication': ['AOM.Library'], 'snapshot': [self.snapshot]},
                              parse_qs(urlsplit(decision_url).query))
-            for uid in ('OM.P12', 'OM.P03'):
+            for uid in ('OM.P15', 'OM.P06'):
                 method_label = self.units[uid]['metadata']['title'] + ' (' + uid + ')'
                 self.assertLess(search.labels.index(label), search.labels.index(method_label))
 
@@ -421,11 +421,11 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
         async with self.web() as web:
             requests = self.html(await web.get('/publication/AOM.Library', params=self.params(topic='work-requests')))
             models = self.html(await web.get('/publication/AOM.Library', params=self.params(kind='model')))
-            self.assertIn('OM.P13', requests.card_ids)
-            self.assertIn('OM.P14', requests.card_ids)
+            self.assertIn('OM.P02', requests.card_ids)
+            self.assertIn('OM.P16', requests.card_ids)
             self.assertNotIn('OM.M03', requests.card_ids)
             self.assertIn('OM.M03', models.card_ids)
-            self.assertNotIn('OM.P13', models.card_ids)
+            self.assertNotIn('OM.P02', models.card_ids)
             for args in ({'topic': 'unknown-topic'}, {'kind': 'unknown-kind'}):
                 invalid = await web.get('/publication/AOM.Library', params=self.params(**args))
                 self.assertEqual(400, invalid.status_code)
@@ -465,26 +465,26 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_complete_read_preserves_source_and_exposes_sections_relations_sources(self):
         async with self.web() as web:
-            response = await web.get('/unit/OM.P13', params=self.params())
+            response = await web.get('/unit/OM.P02', params=self.params())
             page = self.html(response)
-            self.assertEqual(self.source('OM.P13'), ''.join(page.canonical))
+            self.assertEqual(self.source('OM.P02'), ''.join(page.canonical))
             self.assertIn('reading-body', response.text)
             self.assertIn('View source — exact canonical Markdown', response.text)
-            self.assertIn(hashlib.sha256(self.source('OM.P13').encode()).hexdigest(), response.text)
-            sections = [url for url in page.links if urlsplit(url).path.startswith('/unit/OM.P13:')]
+            self.assertIn(hashlib.sha256(self.source('OM.P02').encode()).hexdigest(), response.text)
+            sections = [url for url in page.links if urlsplit(url).path.startswith('/unit/OM.P02:')]
             self.assertTrue(sections)
             self.assertIn('Connected contributions', response.text)
             self.assertIn('Needed result:', response.text)
             self.assertIn('Reuse or stop:', response.text)
             self.assertIn('Sources and attribution', response.text)
-            self.assertIn('Select a Method and Prepare the Next Step (OM.P14)', response.text)
+            self.assertIn('Select a Method and Prepare the Next Step (OM.P16)', response.text)
             self.assertIn('AOM operating-guide synthesis', response.text)
             self.assertTrue(any(urlsplit(url).path.startswith('/unit/OM.G08') for url in page.links))
             selected = self.html(await web.get(sections[0]))
             selected_text = ''.join(selected.canonical)
-            self.assertIn(selected_text, self.source('OM.P13'))
-            self.assertNotEqual(selected_text, self.source('OM.P13'))
-            self.assertTrue(any(urlsplit(url).path == '/unit/OM.P13' for url in selected.links))
+            self.assertIn(selected_text, self.source('OM.P02'))
+            self.assertNotEqual(selected_text, self.source('OM.P02'))
+            self.assertTrue(any(urlsplit(url).path == '/unit/OM.P02' for url in selected.links))
 
     async def test_short_case_address_and_citation_open_the_same_current_text(self):
         path = '/unit/OM.C02'
@@ -551,13 +551,13 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(new, (await web.get(current_link)).headers['X-AOM-Snapshot'])
 
     async def test_subsection_range_preserves_named_selection_and_current_edition(self):
-        keys = re.findall(r'<a id="(OM.P13:[A-Za-z0-9._-]+)"></a>', self.source('OM.P13'))
+        keys = re.findall(r'<a id="(OM.P02:[A-Za-z0-9._-]+)"></a>', self.source('OM.P02'))
         self.assertGreaterEqual(len(keys), 2)
         async with self.web() as web:
             response = await web.get('/unit/' + keys[0], params=self.params(through=keys[1]))
             page = self.html(response)
             self.assertIn('through <code>' + keys[1], response.text)
-            self.assertIn(''.join(page.canonical), self.source('OM.P13'))
+            self.assertIn(''.join(page.canonical), self.source('OM.P02'))
             share, cite = self.share_and_cite(page)
             self.assertEqual('/unit/' + keys[0], urlsplit(share).path)
             self.assertEqual({'through': [keys[1]]}, parse_qs(urlsplit(share).query))
@@ -572,7 +572,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_current_material_and_citation_land_on_the_same_text(self):
         async with self.web() as web:
-            for uid in ('OM.P12', 'OM.C02', 'OM.M05'):
+            for uid in ('OM.P15', 'OM.C02', 'OM.M05'):
                 with self.subTest(uid=uid):
                     short = '/unit/' + uid
                     current = self.html(await web.get(short))
@@ -690,11 +690,11 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_search_shows_method_fit_by_the_title_and_keeps_continuation_conditional(self):
         async with self.web() as web:
-            response = await web.get('/search', params={'q': 'OM.P12', 'snapshot': self.snapshot})
+            response = await web.get('/search', params={'q': 'OM.P14', 'snapshot': self.snapshot})
             reader = self.html(response)
-            self.assertEqual('OM.P12', reader.card_ids[0])
-            card = response.text.split('data-unit="OM.P12">', 1)[1].split('</article>', 1)[0]
-            metadata = self.units['OM.P12']['metadata']
+            self.assertEqual('OM.P14', reader.card_ids[0])
+            card = response.text.split('data-unit="OM.P14">', 1)[1].split('</article>', 1)[0]
+            metadata = self.units['OM.P14']['metadata']
             heading, body = card.split('</h2>', 1)
             self.assertIn(metadata['title'], heading)
             visible, disclosure = body.split('<details>', 1)
@@ -702,19 +702,19 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             for condition in metadata['applicability'].splitlines():
                 self.assertIn(escape(condition), visible)
             self.assertRegex(visible, r'<dt>What you can hand over</dt><dd>[^<]+</dd>')
-            self.assertIn('<summary>When to continue to OM.P11</summary>', disclosure)
+            self.assertIn('<summary>When to continue to OM.P15</summary>', disclosure)
             relation, = [row for row in metadata['relations'] if row['relation_type'] == 'continues_with']
             for key in ('condition', 'result', 'reuse_or_stop'):
                 self.assertIn(escape(relation[key]), disclosure)
-            self.assertNotIn('OM.P15', disclosure.split('</details>', 1)[0])
-            following = self.html(await web.get(reader.href_for('Read OM.P11')))
-            self.assertEqual(self.source('OM.P11'), ''.join(following.canonical))
+            self.assertNotIn('OM.P17', disclosure.split('</details>', 1)[0])
+            following = self.html(await web.get(reader.href_for('Read OM.P15')))
+            self.assertEqual(self.source('OM.P15'), ''.join(following.canonical))
 
             model = await web.get('/search', params={'q': 'OM.M02', 'snapshot': self.snapshot})
             self.assertIn('OM.M02', self.html(model).card_ids)
             self.assertNotIn('<dl class="method-fit">', model.text.split('data-unit="OM.M02">', 1)[1].split('</article>', 1)[0])
             catalogue = await web.get('/publication/AOM.Library', params={'snapshot': self.snapshot})
-            self.assertIn('OM.P12', self.html(catalogue).card_ids)
+            self.assertIn('OM.P15', self.html(catalogue).card_ids)
             self.assertNotIn('<dl class="method-fit">', catalogue.text)
 
     async def test_empty_handoff_search_reaches_the_receipt_and_time_decision(self):
@@ -745,7 +745,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             filtered = await web.get('/search', params={'q': 'work request', 'kind': 'pattern',
                 'topic': 'work-requests', 'snapshot': self.snapshot})
             selected = self.html(filtered)
-            self.assertIn('OM.P13', selected.card_ids)
+            self.assertIn('OM.P02', selected.card_ids)
             self.assertNotIn('OM.M03', selected.card_ids)
             self.assertIn('value="pattern" selected', filtered.text)
             self.assertIn('value="work-requests" selected', filtered.text)
@@ -782,18 +782,18 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                 target, = [url for url in page.links if urlsplit(url).path == '/unit/OM.G04:request-purpose']
                 self.assertEqual([self.snapshot], parse_qs(urlsplit(target).query)['snapshot'])
                 card = self.html(await web.get(target))
-                self.assertTrue(any(urlsplit(url).path == '/unit/OM.P13' for url in card.links))
+                self.assertTrue(any(urlsplit(url).path == '/unit/OM.P02' for url in card.links))
 
     async def test_stale_citations_offer_only_a_verified_current_view(self):
-        first, last = re.findall(r'<a id="(OM.P13:[A-Za-z0-9._-]+)"></a>', self.source('OM.P13'))[:2]
+        first, last = re.findall(r'<a id="(OM.P02:[A-Za-z0-9._-]+)"></a>', self.source('OM.P02'))[:2]
         stale = '0' * 64
         async with self.web() as web:
             for start, end, target, target_end in (
-                ('OM.P13', None, 'OM.P13', None),
+                ('OM.P02', None, 'OM.P02', None),
                 (first, None, first, None),
                 (first, last, first, last),
-                ('OM.P13:retired-section', None, 'OM.P13', None),
-                (first, 'OM.P13:retired-section', 'OM.P13', None),
+                ('OM.P02:retired-section', None, 'OM.P02', None),
+                (first, 'OM.P02:retired-section', 'OM.P02', None),
                 ('OM.P999', None, None, None),
                 ('OM.M01', None, 'OM.M01', None),
             ):
@@ -846,7 +846,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             return result
         with patch.object(self.app.state.library, 'call', side_effect=injected):
             async with self.web() as web:
-                response = await web.get('/unit/OM.P13', params=self.params())
+                response = await web.get('/unit/OM.P02', params=self.params())
         self.html(response)
         self.assertNotIn('<svg', response.text)
         self.assertNotIn('href="javascript:', response.text)
@@ -881,12 +881,12 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                 breadcrumb = unit_page.text.split('<nav class="breadcrumb"', 1)[1].split('</nav>', 1)[0]
                 self.assertIn('Software Operations', breadcrumb)
 
-            p20 = await web.get('/unit/OM.P20', params=self.params())
+            p20 = await web.get('/unit/OM.P22', params=self.params())
             self.assertEqual(200, p20.status_code)
             self.assertIn('Incoming connections', p20.text)
             self.assertIn('OM.G18', p20.text)
 
-            p13 = await web.get('/unit/OM.P13', params=self.params())
+            p13 = await web.get('/unit/OM.P02', params=self.params())
             self.assertEqual(200, p13.status_code)
             self.assertIn('Diagnostic questions using this method', p13.text)
             self.assertIn('OM.G04:diagnostic-', p13.text)

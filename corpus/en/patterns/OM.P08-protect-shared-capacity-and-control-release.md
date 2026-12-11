@@ -1,13 +1,13 @@
 ---
-id: OM.P05
+id: OM.P08
 kind: pattern
 title: Protect Shared Capacity and Control Release
-version: 0.2.12
+version: 0.3.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-02
+updated: 2026-12-11
 editorial_status: published
 distribution: public
 topics:
@@ -38,50 +38,50 @@ source_refs:
     description: OPS.8 distinguishes a queue from useful protection and requires eligible content, timely replenishment and a feasible response.
 relations:
   - type: continues_with
-    target: OM.P19
+    target: OM.P21
     note: Pass checked alternatives and their affected service, reserve and commitment conditions when the remaining decision crosses cases or horizons; do not impose a portfolio model on a settled local start.
     condition: "Checked local arrangements conflict across cases, services or consequential future horizons."
     result: "Adequate local operations, schedules or bounds, shared-resource identities and the particular cross-case conflict."
     reuse_or_stop: "Retain an adequate incumbent arrangement; stop without portfolio escalation when one local check settles the question."
   - type: requires_result
-    target: OM.P15
+    target: OM.P17
     note: Recover an adequate operation and resource account only where it is missing.
     condition: "Scheduling depends on a materially missing operation, resource identity, predecessor or receiving condition."
     result: "The consequential operation and resource account with versions, calendars, dependencies and receiving conditions."
     reuse_or_stop: "Reuse an adequate current account; obtain only the missing connection before relying on the affected sequence."
   - type: continues_with
-    target: OM.P06
+    target: OM.P09
     note: Reconcile changed scope and promises after a resource consequence is established.
     condition: "The checked resource consequence changes a requested forecast or affects an existing promise."
     result: "The feasible arrangement or bound, affected scope and current commitment with its unchanged authority conditions."
     reuse_or_stop: "Stop at the resource result if no forecast or commitment decision remains; preserve the promise until a valid revision takes effect."
   - type: continues_with
-    target: OM.P07
+    target: OM.P10
     note: Resolve an urgent claim and its displacement using the actual shared windows.
     condition: "The capacity account identifies an urgent claim whose priority, displacement or exception remains unresolved."
     result: "The current shared windows, affected operations, protected work and known displacement consequences."
     reuse_or_stop: "Reuse an effective urgency rule and current disposition; do not create an expedite decision from resource conflict alone."
 ---
 
-# OM.P05 — Protect Shared Capacity and Control Release
+# OM.P08 — Protect Shared Capacity and Control Release
 
-<a id="OM.P05:use"></a>
+<a id="OM.P08:use"></a>
 ## Use this when
 
 A queue owner, resource owner or service coordinator needs to decide what may start, what must wait or which current plan must change. Return a usable sequence and release decision for the named interval, or a precise reason why feasibility is ruled out or remains unresolved.
 
 A sum of available hours can conceal conflicting assignments, an unavailable skill, a missed predecessor or an unusable gap in the calendar. A WIP limit controls the unfinished population inside a defined boundary; it does not create capacity or choose a competent performer. Selecting the next operation inside existing WIP and admitting a new item are separate decisions.
 
-<a id="OM.P05:inputs"></a>
+<a id="OM.P08:inputs"></a>
 ## Minimum inputs and actual capability
 
-Obtain or reuse the required results, current WIP, ready candidates and relevant returns, retaining each item's identity and original recipient waiting time. For consequential operations identify predecessors, duration basis, setup, resource occupation, interruption/restart conditions and completion evidence. [OM.P15](OM.P15-reconstruct-the-operating-arrangement.md) supplies this account when needed; do not reconstruct a sufficient current one.
+Obtain or reuse the required results, current WIP, ready candidates and relevant returns, retaining each item's identity and original recipient waiting time. For consequential operations identify predecessors, duration basis, setup, resource occupation, interruption/restart conditions and completion evidence. [OM.P17](OM.P17-reconstruct-the-operating-arrangement.md) supplies this account when needed; do not reconstruct a sufficient current one.
 
 Recover actual calendars and commitments for each shared person, tool, environment and acceptance role. Confirm the needed skill and access in the window, including joint availability where two people must work together. Include support, recovery, handover and applicable protected conditions; do not add an allowance twice when it is already included in the duration. Unknown availability remains unresolved.
 
 Recover the governing admission and WIP rules and their owners: controlled boundary, unit, limit, release signal, return handling, candidate selection and exceptions. If no rule exists, the proposed rule below is a design for its authorized owner to accept. It is not permission for the agent to impose one.
 
-<a id="OM.P05:procedure"></a>
+<a id="OM.P08:procedure"></a>
 ## Procedure
 
 1. **Bound the decision and controlled population.** Identify the result, interval, included operations and recipients. Preserve waiting before internal admission. State whether the limit counts cases, active episodes, physical stock or remaining demand on a particular resource; these units cannot be substituted silently.
@@ -94,7 +94,7 @@ Recover the governing admission and WIP rules and their owners: controlled bound
 8. **Compare batching choices only if they affect this decision.** Separate the production batch that shares setup from the transfer batch released to the next operation or recipient. Recalculate setup, transfer/review cost and first/last useful completion. Smaller transfers may allow earlier independent use; smaller production batches may consume more capacity. A mandatory joint acceptance still needs its full bundle.
 9. **Return the authorized continuation or decision proposal.** Identify what can start under existing authority, what waits, whose arrangement or promise must change and what observation should reopen it. If performing starts is outside the assignment, return a recommendation. Recheck affected plans after an actual return, urgent response or lost window; do not update a tracker as a substitute for the decision.
 
-<a id="OM.P05:result"></a>
+<a id="OM.P08:result"></a>
 ## Required work product and short path
 
 For a small case, one table with **operation → predecessors → resource occupation → start/finish → completion evidence**, plus a short release rule, is sufficient. Give it to the queue/resource owner who can use it to admit or schedule work. The result must say which of these has been established:
@@ -107,7 +107,9 @@ For a small case, one table with **operation → predecessors → resource occup
 
 If an existing authorized rule and a current slot already settle a routine start, apply them and record the relevant event. No solver, new dashboard or enterprise-wide model is required.
 
-<a id="OM.P05:constructed-example-the-order-changes-feasibility"></a>
+Give [OM.P09](OM.P09-reconcile-scope-forecast-and-promise.md) the shared specialist's actual available windows, the order of ready work and the resulting feasible delivery times. Include the protected prior booking and any assumption about the recipient's hours. If the calendar settles the release decision and no promise is affected, the scheduler can use it directly.
+
+<a id="OM.P08:constructed-example-the-order-changes-feasibility"></a>
 ## Constructed example: the order changes feasibility
 
 A technician and a test rig are available from 09:00 to 12:00. Package A needs one hour of setup using both, then two hours of autonomous rig processing. The accepted run result is available at the end under this example's supplied completion rule. Package B needs one uninterrupted technician-hour and no rig. Both inputs are ready, all permissions hold, B is due at 11:00 and A at 12:00; this scenario has no return.
@@ -122,7 +124,7 @@ The technician has no conflict and the rig is continuously available. Starting t
 
 **Changed condition:** A's run now requires the technician continuously. The table is invalid; restore that occupation and check another qualified arrangement or a revised promise. Do not reuse the earlier conclusion because the total rig time stayed the same.
 
-<a id="OM.P05:constructed-event-replay-a-slot-and-a-return"></a>
+<a id="OM.P08:constructed-event-replay-a-slot-and-a-return"></a>
 ## Constructed event replay: a slot and a return
 
 The authorized example rule limits review-to-acceptance WIP to two episodes. Acceptance returns a permit; local completion alone does not. A ready return has precedence over fresh work, and every start still needs current access. Paused work remains within the boundary. This is one possible control design, not a universal acceptance-only rule.
@@ -137,14 +139,14 @@ The authorized example rule limits review-to-acceptance WIP to two episodes. Acc
 
 Keep R related to its original case and earlier acceptance; its return consumes capacity again without being counted as a new customer result. If R needs four specialist-hours and C only one, this count replay alone does not settle the resource fit: apply the actual workload/calendar check. Moving C's waiting outside WIP does not shorten its recipient's wait.
 
-<a id="OM.P05:constructed-batching-comparison-and-counterexample"></a>
+<a id="OM.P08:constructed-batching-comparison-and-counterexample"></a>
 ## Constructed batching comparison and counterexample
 
 Four units each require half an hour of machine processing. A production batch requires one hour of setup. With one batch of four, required machine time is `1 + 4 × 0.5 = 3` hours. If the downstream method permits separate units and transfer adds no machine or handling time in this example, unit transfers can occur at hours 1.5, 2, 2.5 and 3 instead of holding all units until hour 3. The first useful result arrives earlier without increasing setups.
 
 Changing the production batch to one gives four setups: `4 × (1 + 0.5) = 6` hours. It cannot fit a four-hour machine window. If the recipient accepts only the complete set, the earlier unit transfers also do not establish earlier final acceptance. Restore real transfer/inspection cost when it exists; this example's zero transfer cost is not a general assumption.
 
-<a id="OM.P05:choose-buffer-protection"></a>
+<a id="OM.P08:choose-buffer-protection"></a>
 ## Choose the protection the operation actually needs
 
 Start with the result or operating window at risk. A time margin, prepared stock and available capacity can coexist and protect different things. They can also depend on one another: a prepared-work buffer is replenished through operations that need qualified capacity. The [concept distinction](../concepts/operations-concepts-and-distinctions.md#OM.G07:buffer-reserve-and-protected-availability) separates the means of protection from the DBR, CCPM and TameFlow arrangements that use them.
@@ -169,7 +171,7 @@ TameFlow's **protective capacity** is additional capacity on nonconstraints that
 
 For domain applications, continue with [Software Operations](../overview/software-operations.md#OM.G09:buffers), [Manufacturing Operations](../overview/manufacturing-operations.md#OM.G10:buffers) or [Marketplace Fulfillment and Pickup Networks](../overview/marketplace-fulfillment.md#OM.G11:buffers).
 
-<a id="OM.P05:make-each-buffer-s-operating-rule-explicit"></a>
+<a id="OM.P08:make-each-buffer-s-operating-rule-explicit"></a>
 ## Make each buffer's operating rule explicit
 
 Before interpreting a buffer signal, establish what it protects. A ready-work buffer before a constrained operation protects its usable window against missing eligible input. A time reserve before an accepted-result deadline provides room for variation and response in that result's route. Reserved capacity protects the ability to perform a specified service or recovery. Their units and events differ even when a dashboard uses the same colors.
@@ -188,41 +190,41 @@ Use the following content only where it changes the control decision; an existin
 
 Replay the rule against an adequate normal sequence and a consequential adverse case. A ready-item count can be suitable for a similar mix; for unequal items inspect remaining demand on the actual resource. The same margin cannot be consumed independently by several predecessor branches. Replenishment that arrives after starvation or recovery that finishes after the acceptance window does not provide timely protection.
 
-An average rate, Little's Law or a checked deterministic sequence alone supplies no delivery or starvation probability. Nor does halving a point estimate identify its median or adding half of that duration establish an 80% completion probability. Keep locally selected thresholds distinct from measured calibration. [OM.P06](OM.P06-reconcile-scope-forecast-and-promise.md) qualifies a forecast; [OM.P18](OM.P18-interpret-operating-signals-and-choose-a-response.md) interprets a signal and its permitted response. Repeatedly moving the baseline to hide red does not restore the obligation.
+An average rate, Little's Law or a checked deterministic sequence alone supplies no delivery or starvation probability. Nor does halving a point estimate identify its median or adding half of that duration establish an 80% completion probability. Keep locally selected thresholds distinct from measured calibration. [OM.P09](OM.P09-reconcile-scope-forecast-and-promise.md) qualifies a forecast; [OM.P20](OM.P20-interpret-operating-signals-and-choose-a-response.md) interprets a signal and its permitted response. Repeatedly moving the baseline to hide red does not restore the obligation.
 
-<a id="OM.P05:constructed-replay-input-protection-and-deadline-protection-disagree"></a>
+<a id="OM.P08:constructed-replay-input-protection-and-deadline-protection-disagree"></a>
 ### Constructed replay: input protection and deadline protection disagree
 
 The supplied rule for a QA service retains at least two ready one-hour checks before Q, requires all inputs current, and uses Q's pull to signal replenishment when the remaining ready supply falls below two. These values are hypothetical. At 09:00 there are two eligible ready checks, and Q has a two-hour window. A separate required external certificate for package K cannot arrive until 13:00; K's only joint acceptance window ends at noon, and no permitted substitute is available.
 
 | Observation/event | Ready-work buffer account | Commitment account and action |
 |---|---|---|
-| 09:00, two eligible checks ready | The supplied ready-input target is met | K still cannot be accepted by noon under the known certificate bound; route the service consequence through P06 now |
+| 09:00, two eligible checks ready | The supplied ready-input target is met | K still cannot be accepted by noon under the known certificate bound; route the service consequence through P09 now |
 | 09:00, Q takes the first check into processing | One hour of work is now in process; one hour remains ready ahead of Q. This pull signals the entrance to replenish. Releasing a replacement there does not yet restore ready supply here | The missing certificate still blocks K |
 | 10:00, first check completed; no replacement ready and Q has yet to take the second | One eligible check remains waiting. Completion changes the processed count; the first replenishment signal was sent at 09:00 | The earlier certificate finding still holds; completing another unrelated check cannot cure it |
 | 10:15, a fresh item arrives without required access | It is prospective work, not eligible buffer stock | Obtain access or another ready candidate; do not count the arrival as restored protection |
 
 In the converse scenario K has a sufficiently supported later acceptance arrangement, but Q has no ready input for tomorrow's usable window and the earliest eligible replenishment is the day after. Delivery margin can coexist with imminent resource starvation. Respond to input preparation or the permissible allocation, rather than treating the favorable deadline status as proof that no action is needed. Neither example prescribes an obligation to keep a resource busy when the service has no useful ready demand.
 
-<a id="OM.P05:include-future-visits-before-deciding-the-next-start"></a>
+<a id="OM.P08:include-future-visits-before-deciding-the-next-start"></a>
 ## Include future visits before deciding the next start
 
 When already admitted upstream work will use this provision, expose those future visits alongside the current ready queue. Keep commitment status, required route, actual resource, readiness, duration basis and receiving window. Include consequential post-launch service and capability/transition work. Optional candidates remain separate; unknown requirements remain unknown. [OM.M03](../models/OM.M03-shared-capacity-active-work-and-waiting.md) explains why a local empty queue can conceal a future conflict.
 
-Do not sum unlike resource-hours or infer a throughput constraint from the longest elapsed column. Reconcile each common resource's calendar and construct the sequence the decision needs. A known future obligation can warrant holding a new start even though no current card is blocked. An independent qualified alternative can remove that conflict. Use P19 only when the remaining choice also needs cross-case service, economic or protection reconciliation.
+Do not sum unlike resource-hours or infer a throughput constraint from the longest elapsed column. Reconcile each common resource's calendar and construct the sequence the decision needs. A known future obligation can warrant holding a new start even though no current card is blocked. An independent qualified alternative can remove that conflict. Use P21 only when the remaining choice also needs cross-case service, economic or protection reconciliation.
 
-<a id="OM.P05:compare-a-return-with-repair-at-the-point-of-discovery"></a>
+<a id="OM.P08:compare-a-return-with-repair-at-the-point-of-discovery"></a>
 ## Compare a return with repair at the point of discovery
 
 When a downstream operation finds missing information or a defect, compare the actual recovery routes: return the item through an owned upstream queue, obtain qualified help where it is, replace a valid independent contribution, or hold for a required decision. Preserve the failed condition, version, original case and waiting origin in every route. A card left in Doing while waiting is not continuously active labor.
 
-For each route identify the qualified performer, current inputs/access, intervention window, interruption and restart work, donor obligations, affected verification and receiving acceptance. Calling an upstream specialist to help can avoid a handoff while taking that specialist away from another constrained operation. Include that displaced work and recovery before recommending a swarm. [OM.P12](OM.P12-reconcile-handoffs-and-recover-orphaned-work.md) resolves an ownership gap; restoring ownership alone does not make the route feasible.
+For each route identify the qualified performer, current inputs/access, intervention window, interruption and restart work, donor obligations, affected verification and receiving acceptance. Calling an upstream specialist to help can avoid a handoff while taking that specialist away from another constrained operation. Include that displaced work and recovery before recommending a swarm. [OM.P15](OM.P15-reconcile-handoffs-and-recover-orphaned-work.md) resolves an ownership gap; restoring ownership alone does not make the route feasible.
 
 In a constructed case, local assistance requires one specialist-hour plus fifteen minutes to leave and resume current work; an owned return requires the same correction hour plus thirty minutes of receiving/setup work. If all inputs and permissions hold and either route fits without losing protected work, the first route uses fifteen fewer specialist minutes under those supplied assumptions. That comparison alone does not establish accepted completion or cash savings.
 
 **Changed condition:** the specialist's current operation cannot be interrupted before a protected deadline, while a qualified return service has an available window and matching access. Local assistance is not currently feasible; an authorized return may be. A policy that prohibits all returns would discard that valid alternative. Actual corrections and rechecks remain work in either route, even when no card moves backward.
 
-<a id="OM.P05:cost-authority-stopping-and-reopening"></a>
+<a id="OM.P08:cost-authority-stopping-and-reopening"></a>
 ## Cost, authority, stopping and reopening
 
 Schedule maintenance and workload estimates have a cost. Use only the resolution that can alter the next start or promise, while preserving material windows, identities and protections. An elaborate optimal schedule can become obsolete before use; a checked adequate one may be sufficient.
@@ -231,7 +233,7 @@ Stop at the feasible continuation, established impossibility or exact remaining 
 
 Reopen affected operations and shared-resource neighbours when a duration basis, ready time, return, capability, calendar, interruption rule, mix, batch arrangement or acceptance event changes. Preserve useful unaffected results. Observe the original waiting population as well as internal flow, so an apparent improvement is not merely a moved boundary.
 
-<a id="OM.P05:grounds"></a>
+<a id="OM.P08:grounds"></a>
 ## Grounds and checks
 
 OPS.10.2, by Anatoly Levenchuk, was fully read through MCP FPF Tools in source research at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. This method reuses its qualified scheduling result. The selected book sections support the control and batching distinctions; the calculations and software/service examples here are authored adaptations. FPF attribution follows its [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
@@ -242,7 +244,7 @@ Version 0.2.6 adds the choice and recovery of time, ready-work, capacity and inv
 
 Version 0.2.0 (26 November 2026) adds explicit buffer operating fields, a replay separating ready-input protection from acceptance risk, future resource visits and a qualified comparison of recovery routes. The [public bibliography](../../bibliography.md) identifies the sources and rejected universal claims, including the retained Roser, Factory Physics and TameFlow contributions. New development branches must vary buffer eligibility, shared margin, missing access, donor interruption and independent qualified provision.
 
-<a id="OM.P05:attribution"></a>
+<a id="OM.P08:attribution"></a>
 ## Attribution and source scope
 
 Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md). FPF sources are by Anatoly Levenchuk, FPF Library, under CC BY 4.0. This AOM adaptation adds operating instructions, explanations and constructed examples under the stated limits; it does not reproduce or implement every source method.

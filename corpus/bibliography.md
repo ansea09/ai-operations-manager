@@ -2,14 +2,14 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.17.2
+version: 0.18.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
-updated: 2026-12-06
+updated: 2026-12-11
 topics:
   - library-use
 intended_use: Resolve an AOM source identifier to its author, edition, contribution and public source locator while preserving attribution and the source's scope.
@@ -47,7 +47,7 @@ Steve Tendon, *The Book of TameFlow*.
 
 **Edition and sections:** 17 January 2022; chapters 3–4 and 6; chapter 8, especially pp. 127–133; chapter 9, pp. 134–136 and 140–142; chapter 11, pp. 182–185; chapter 12, pp. 195–204; chapter 13, pp. 217–218; chapter 14, pp. 225–230; chapter 15, pp. 242–244; chapters 16–17
 
-**Contribution used in AOM:** M03/M11/P19 distinguish active work, prospective workload and later operating demand. P04/P05/T01 use preparation and the distinction between productive, protective and excess capacity. P05/P06/P18/P19 preserve different buffer purposes and actual response windows. G07 and the G09–G11 domain applications distinguish ready-input protection before a constraint (DBR), shared deadline protection (CCPM project and TameFlow MOVE buffers), and additional capacity on nonconstraints that can recover disturbances (protective capacity). On pp. 142 and 184, Tendon describes DBR as a time buffer because the ready supply must cover the interval until replenishment reaches the constraint. His team-board signal is the constraint taking an item into processing. Chapter 13's comparison of consumption with progress is retained without adopting every CCPM planning practice. A generic calendar gap is not automatically that control arrangement; a general incident-response reserve is not automatically TameFlow protective capacity. M13/P18 examine consequences of reporting and responses. G12 uses the preparation-at-joins account and the distinction between protective and excess capacity, qualified by its next-operation and response-window conditions. Fixed ratios, promised gains, universal constraint rules and unqualified claims of cost-free capacity are not adopted.
+**Contribution used in AOM:** M03/M11/P21 distinguish active work, prospective workload and later operating demand. P07/P08/T01 use preparation and the distinction between productive, protective and excess capacity. P08/P09/P20/P21 preserve different buffer purposes and actual response windows. G07 and the G09–G11 domain applications distinguish ready-input protection before a constraint (DBR), shared deadline protection (CCPM project and TameFlow MOVE buffers), and additional capacity on nonconstraints that can recover disturbances (protective capacity). On pp. 142 and 184, Tendon describes DBR as a time buffer because the ready supply must cover the interval until replenishment reaches the constraint. His team-board signal is the constraint taking an item into processing. Chapter 13's comparison of consumption with progress is retained without adopting every CCPM planning practice. A generic calendar gap is not automatically that control arrangement; a general incident-response reserve is not automatically TameFlow protective capacity. M13/P20 examine consequences of reporting and responses. G12 uses the preparation-at-joins account and the distinction between protective and excess capacity, qualified by its next-operation and response-window conditions. Fixed ratios, promised gains, universal constraint rules and unqualified claims of cost-free capacity are not adopted.
 
 G15 additionally uses chapter 2, printed pp. 43–45, and chapter 3, pp. 47–48, to preserve customer waiting outside the admitted process; chapter 11, pp. 173–174, and chapter 14, pp. 230–232, for right-sized preparation and inputs needed at later operations; and chapter 15 for separately useful exploratory work. These are selected original passages. A diagnostic visit can be ready before its eventual remedy is known. Customer effort is not assumed free, and the complete return from temporary use of protected capacity comes from OPS.8.2 rather than from TameFlow alone.
 
@@ -69,7 +69,7 @@ Michael Hannan, Wolfram Müller and Hilbert Robinson, *The CIO's Guide to Breakt
 
 **Edition and sections:** First printing, 2014; chapter 2, including *When IT Is the System Constraint*; chapters 3–4, 6 and 8
 
-**Contribution used in AOM:** M03/M11/P19/T01 and constructed case C03 use the conditional build-to-run demand mechanism, project staggering and portfolio protection. M13/P18 consider timely decisions and the consequences of early or adverse reports. Source-reported improvements do not become AOM effect estimates; forced common deadlines and blanket prohibitions on changing commitments are not adopted.
+**Contribution used in AOM:** M03/M11/P21/T01 and constructed case C03 use the conditional build-to-run demand mechanism, project staggering and portfolio protection. M13/P20 consider timely decisions and the consequences of early or adverse reports. Source-reported improvements do not become AOM effect estimates; forced common deadlines and blanket prohibitions on changing commitments are not adopted.
 
 G09 draws on chapter 2, *When IT Is the System Constraint*, for demand on a specialist during delivery and subsequent operation. Chapter 3, *Lean Process Value Stream Analysis*, considers repeated reviews, rework and required steps. Chapter 8, obstacles 7–8, examines the effect on the team lending a specialist and limits on reassignment. The release cases, approval rule and compatibility conditions are AOM constructions.
 
@@ -80,7 +80,7 @@ Daniel S. Vacanti, *Actionable Agile Metrics for Predictability*.
 
 **Edition and sections:** Title-page version 23 March 2015; the supplied EPUB separately records 15 August 2015 and a 24 December 2015 modification date. Chapters 2, 4–6, 9–13 and 14–17
 
-**Contribution used in AOM:** P02/M05/G03/C02 use event populations, observation boundaries, cumulative flow, duration distributions and completion bias. P18 uses aging work and flow debt to prepare a response. P05/P06 use qualified pull and forecasting contributions. Reported Siemens outcomes do not establish an isolated WIP effect.
+**Contribution used in AOM:** P04/M05/G03/C02 use event populations, observation boundaries, cumulative flow, duration distributions and completion bias. P20 uses aging work and flow debt to prepare a response. P08/P09 use qualified pull and forecasting contributions. Reported Siemens outcomes do not establish an isolated WIP effect.
 
 <a id="OM.G08:Vacanti-WhenWillItBeDone-2018"></a>
 ### When Will It Be Done?
@@ -89,7 +89,7 @@ Daniel S. Vacanti, *When Will It Be Done?*.
 
 **Edition and sections:** 29 July 2018; chapters 3, 5–6, 8–11 and 14
 
-**Contribution used in AOM:** P06 distinguishes count/date questions, calendar and sampling assumptions, unfinished paths and forecast adequacy. P02/M05/G03/P18 use compatible observations and aging work. AOM's numeric examples are constructed and calculated separately; book anecdotes are not independent calibration data.
+**Contribution used in AOM:** P09 distinguishes count/date questions, calendar and sampling assumptions, unfinished paths and forecast adequacy. P04/M05/G03/P20 use compatible observations and aging work. AOM's numeric examples are constructed and calculated separately; book anecdotes are not independent calibration data.
 
 <a id="OM.G08:kanban-pocket-guide-2022"></a>
 ### The Kanban Pocket Guide
@@ -98,7 +98,7 @@ Daniel Vacanti, Prateek Singh and Colleen Johnson, *The Kanban Pocket Guide: Wha
 
 **Edition and sections:** 19 August 2022; chapters 1–4, 6 and 8; Appendix A
 
-**Contribution used in AOM:** P15 uses a sufficient Definition of Workflow, including boundaries, transition rules and relevant policies. P04/P14 use bounded feedback opportunities; P18 uses aging work. P02/M05 use explicit measurement boundaries. G18 retains the general rule that outside Scrum, the flow unit is the discrete work item defined in the workflow's Definition of Workflow rather than a Scrum Product Backlog Item. No universal WIP limit, state count, cadence or service expectation is inferred.
+**Contribution used in AOM:** P17 uses a sufficient Definition of Workflow, including boundaries, transition rules and relevant policies. P07/P16 use bounded feedback opportunities; P20 uses aging work. P04/M05 use explicit measurement boundaries. G18 retains the general rule that outside Scrum, the flow unit is the discrete work item defined in the workflow's Definition of Workflow rather than a Scrum Product Backlog Item. No universal WIP limit, state count, cadence or service expectation is inferred.
 
 <a id="OM.G08:Vacanti-Seele-FlowMetrics-2022"></a>
 ### Flow Metrics for Scrum Teams
@@ -107,12 +107,12 @@ Daniel Vacanti and Will Seele, *Flow Metrics for Scrum Teams*.
 
 **Edition and sections:** Leanpub edition, 10 August 2022; chapters 1–2, 4–10, especially chapter 5, *Sprint Planning, Part I*, and chapter 7, *The Daily Scrum*
 
-**Contribution used in AOM:** P02/M05/G03 use measurement definitions, aging and retrospective chart interpretation. P04/P14 use slicing for earlier usable feedback while preserving mandatory outcomes and review cost. P06 qualifies forecast predicates and age checkpoints; P15 uses workflow records. G18 applies Product Backlog Items as the team flow unit, a Definition of Workflow wider than team DoD, and Monte Carlo sprint forecasts exclusively when a team explicitly operates under Scrum. EPUB sections are identified by chapter, without invented printed-page numbers.
+**Contribution used in AOM:** P04/M05/G03 use measurement definitions, aging and retrospective chart interpretation. P07/P16 use slicing for earlier usable feedback while preserving mandatory outcomes and review cost. P09 qualifies forecast predicates and age checkpoints; P17 uses workflow records. G18 applies Product Backlog Items as the team flow unit, a Definition of Workflow wider than team DoD, and Monte Carlo sprint forecasts exclusively when a team explicitly operates under Scrum. EPUB sections are identified by chapter, without invented printed-page numbers.
 
 
 The source contributions above retain several important limits. Reducing internal WIP can move waiting upstream without increasing accepted output or reducing a recipient's original wait. Work-item counts do not establish resource demand. More simulation draws do not repair unsuitable observations or a bad forecasting model. Buffer colors, fixed percentages, minimum sample counts, equal-size items and one-item-per-developer rules are not universal AOM requirements.
 
-In OM.P06, a date bound uses `P(completion date <= d)`; a minimum count uses `P(count >= k)`. Age is cutoff minus start under the declared clock. A ratio of aggregate active time to elapsed time does not alone determine a duration percentile. For continuous exchangeable observations with almost surely distinct ranks, the unconditional probability that the next value falls between the minimum and maximum of eleven previous values is `10/12`, not 90%. This statement does not supply a general sample-size threshold or calibration claim.
+In OM.P09, a date bound uses `P(completion date <= d)`; a minimum count uses `P(count >= k)`. Age is cutoff minus start under the declared clock. A ratio of aggregate active time to elapsed time does not alone determine a duration percentile. For continuous exchangeable observations with almost surely distinct ranks, the unconditional probability that the next value falls between the minimum and maximum of eleven previous values is `10/12`, not 90%. This statement does not supply a general sample-size threshold or calibration claim.
 
 <a id="OM.G08:flow-resource-and-economic-sources"></a>
 ## Flow, resource and economic sources
@@ -162,7 +162,7 @@ The diagram on PDF page 50 and the explanation on PDF page 51 connect the overal
 <a id="OM.G08:bits-escalation"></a>
 #### Escalation and return to work — printed pp. 13, 67–69
 
-Page 13 names the reach, frequency and latency of feedback. Pages 67–69 follow a problem beyond the team's power to resolve and describe management's response. The response rules are on PDF page 70. P12 adds four observable events so a team can locate the delay in a particular episode. [Page links for this passage](../examples/standing-on-bits-pages.html#bits-escalation) · [Edition and PDF index](#OM.G08:TENDON-STANDING-ON-BITS-2022)
+Page 13 names the reach, frequency and latency of feedback. Pages 67–69 follow a problem beyond the team's power to resolve and describe management's response. The response rules are on PDF page 70. P15 adds four observable events so a team can locate the delay in a particular episode. [Page links for this passage](../examples/standing-on-bits-pages.html#bits-escalation) · [Edition and PDF index](#OM.G08:TENDON-STANDING-ON-BITS-2022)
 
 <a id="OM.G08:Roser-Pull-2021"></a>
 ### All About Pull Production
@@ -171,7 +171,7 @@ Christoph Roser, [*All About Pull Production: Designing, Implementing, and Maint
 
 **Edition and sections:** AllAboutLean.com Publishing, first edition, version 1.00, 3 April 2021; chapter 6, CONWIP, and selected workload-control and card-return sections
 
-**Contribution used in AOM:** P05 retains the distinctions between permission to release, actual available capacity, controlled workload and the event returning a permission. The AOM explanation is independently written; no book text, figures or raw source file are distributed. The source notice names 1 January 2052 as the earliest future CC BY-SA 4.0 date for that edition. It is not treated as a present open-license grant.
+**Contribution used in AOM:** P08 retains the distinctions between permission to release, actual available capacity, controlled workload and the event returning a permission. The AOM explanation is independently written; no book text, figures or raw source file are distributed. The source notice names 1 January 2052 as the earliest future CC BY-SA 4.0 date for that edition. It is not treated as a present open-license grant.
 
 <a id="OM.G08:Pound-Bell-Spearman-2014"></a>
 ### Factory Physics for Managers
@@ -180,7 +180,7 @@ Edward S. Pound, Jeffrey H. Bell and Mark L. Spearman, *Factory Physics for Mana
 
 **Edition and sections:** 2014; chapter 4, *Practical Math for Managers*, and selected cycle-time, CONWIP and batching sections
 
-**Contribution used in AOM:** P03/P05 distinguish demand on a qualified resource, cycle-time components, production batches and transfer batches. Queue length or longest elapsed stage alone does not identify the operating constraint.
+**Contribution used in AOM:** P06/P08 distinguish demand on a qualified resource, cycle-time components, production batches and transfer batches. Queue length or longest elapsed stage alone does not identify the operating constraint.
 
 <a id="OM.G08:factory-physics-2008"></a>
 ### Factory Physics
@@ -189,7 +189,7 @@ Wallace J. Hopp and Mark L. Spearman, *Factory Physics*.
 
 **Edition and sections:** Third edition, 2008; Waveland reissue, 2011; selected matching/assembly and waiting-time discussion
 
-**Contribution used in AOM:** P03/P05 distinguish waiting for a required match or join from occupation of a scarce resource. The software applications and schedule illustrations are AOM constructions, not copied manufacturing datasets.
+**Contribution used in AOM:** P06/P08 distinguish waiting for a required match or join from occupation of a scarce resource. The software applications and schedule illustrations are AOM constructions, not copied manufacturing datasets.
 
 For production and warehouse decisions, G10 and G11 also draw on *Factory Physics*, chapters 2, 7–10 and 12–18, and *Factory Physics for Managers*, chapters 3–9. These readings distinguish the stock position used to replenish from material fit for issue, and process load from the elapsed time to an accepted delivery. The worked schedules in both guides are constructed for AOM.
 
@@ -202,7 +202,7 @@ Todd R. Zabelle, *Built to Fail: Why Construction Projects Take So Long, Cost To
 
 **Edition and sections:** PDF page references for the cited edition: chapter 3, physical PDF pp. 89–94; chapter 4, pp. 111–115, 141–145 and 154–159; chapter 5, pp. 165–176; chapter 6, pp. 206–210; chapter 7, pp. 224–231; chapter 9, pp. 264–276; chapter 10, pp. 291–295. These numbers refer to pages in the PDF.
 
-**Contribution used in AOM:** G12 adapts the distinction between local work progress and a usable functional system, production release through shared downstream operations, preparation of constrained execution windows, staged supply and kitting, and comparison of product/process arrangements. Commercial and reporting consequences are treated as hypotheses to examine using the actual service terms and evidence. P15, P05, M03 and M13 provide the existing AOM methods used by these routes; this citation does not create a separate universal construction method.
+**Contribution used in AOM:** G12 adapts the distinction between local work progress and a usable functional system, production release through shared downstream operations, preparation of constrained execution windows, staged supply and kitting, and comparison of product/process arrangements. Commercial and reporting consequences are treated as hypotheses to examine using the actual service terms and evidence. P17, P08, M03 and M13 provide the existing AOM methods used by these routes; this citation does not create a separate universal construction method.
 
 The maintenance and depot examples are AOM constructions. The complete outage conditions also use MNT.7; the connected operating account uses OPS.11.1. The book's reported project gains, stock horizons, WIP limits and standardization proportions do not supply service promises or operating limits for another asset. Shorter work at one location can create demand elsewhere. A modular exchange needs a qualified technical basis; a program relying on a repairable pool also needs replenishment that supports its continuing promises. Other arrangements retain their actual supply and disposition routes. Construction completion does not by itself establish readiness of the service that will use the facility. No reported project comparison is presented as an isolated causal estimate for one control change.
 
@@ -224,7 +224,7 @@ Mark Spearman, Jeff Bell and Ed Pound. *Operations Science Applied*. Hercher, fi
 
 **Edition and sections used for buffer choices:** Chapter 3, pp. 48–65, distinguishes inventory, time and capacity protection; chapters 5–6, pp. 86–145, develop replenishment, release, service measures and batching. Chapter 9, pp. 169–176, connects the promised service to the required provision, including parcel-delivery capacity. Chapters 12–13, pp. 208–227, relate operating controls, replenishment and service to economic choices. Chapters 15–16, pp. 243–260, examine common production resources serving different delivery needs and the circumstances in which stock or qualified capacity can support them.
 
-**Contribution used in AOM:** G07/P05 distinguish the means of protection and compare feasible combinations. G10 applies this distinction to make-to-stock, assemble-to-order, make-to-order and uncertain engineering or repair routes. G11 applies it to regional availability, parcel flow, departures and pickup-point intake: stock can precede demand, while a particular customer's delivery still requires usable processing and transport capacity. Both profiles retain the full time until replenishment becomes usable, competing claims, the distinction between service measures, and the effect of changed demand or mix.
+**Contribution used in AOM:** G07/P08 distinguish the means of protection and compare feasible combinations. G10 applies this distinction to make-to-stock, assemble-to-order, make-to-order and uncertain engineering or repair routes. G11 applies it to regional availability, parcel flow, departures and pickup-point intake: stock can precede demand, while a particular customer's delivery still requires usable processing and transport capacity. Both profiles retain the full time until replenishment becomes usable, competing claims, the distinction between service measures, and the effect of changed demand or mix.
 
 AOM’s schedules and examples are authored adaptations of the cited chapters. Specific queueing and inventory approximations, numerical utilisation targets, equal-cost conditions and reported scenario gains are not universal design rules. The profile examples do not rely on the edition's disputed formula renderings or arithmetic.
 
@@ -253,7 +253,7 @@ Eli Schragenheim, Henry Camp and Rocco Surace, *Throughput Economics: Making Goo
 
 **Edition and sections:** First edition, Routledge/Productivity Press, 2019; chapter 2, *A Conceptual, Yet Natural, Way to Make Decisions*, and the discussion of throughput per constraint unit and its conditions, pp. 41–42
 
-**Contribution used in AOM:** P09/T01 compare an entire operating period, including competing demand, capacity, existing obligations and expense steps. A local contribution-per-hour ranking does not settle a changed arrangement when another resource or an indivisible expense also binds.
+**Contribution used in AOM:** P12/T01 compare an entire operating period, including competing demand, capacity, existing obligations and expense steps. A local contribution-per-hour ranking does not settle a changed arrangement when another resource or an indivisible expense also binds.
 
 <a id="OM.G08:throughput-accounting-2007"></a>
 ### Throughput Accounting
@@ -262,7 +262,7 @@ Steven M. Bragg, *Throughput Accounting: A Guide to Constraint Management*.
 
 **Edition and sections:** Wiley, 2007; *Throughput and Traditional Cost Accounting Concepts*, especially *The Treatment of Direct Labor*, pp. 52–53
 
-**Contribution used in AOM:** P09/T01 distinguish released salaried hours from an actually avoided payment and require a whole-arrangement comparison. AOM's constructed calculations do not establish accounting recognition, tax treatment or financing authority.
+**Contribution used in AOM:** P12/T01 distinguish released salaried hours from an actually avoided payment and require a whole-arrangement comparison. AOM's constructed calculations do not establish accounting recognition, tax treatment or financing authority.
 
 
 <a id="OM.G08:variation-targets-and-reporting"></a>
@@ -284,7 +284,7 @@ Henry R. Neave, *Organization as a System*.
 
 **Edition and sections:** Russian edition, Alpina Publisher, 2014; ISBN 978-5-9614-3317-3; chapter 11
 
-**Contribution used in AOM:** P20 and P18 apply the distinction that meeting a binary specification or SLA threshold does not establish the absence of avoidable loss for recipients or downstream operations, and that a stable process with chronically unsatisfactory output requires system redesign rather than reactive adjustment.
+**Contribution used in AOM:** P22 and P20 apply the distinction that meeting a binary specification or SLA threshold does not establish the absence of avoidable loss for recipients or downstream operations, and that a stable process with chronically unsatisfactory output requires system redesign rather than reactive adjustment.
 
 <a id="OM.G08:NIST-SEMATECH-6.3.2"></a>
 ### NIST/SEMATECH e-Handbook of Statistical Methods
@@ -293,7 +293,7 @@ NIST/SEMATECH, [*e-Handbook of Statistical Methods*, §6.3.2, Variables Control 
 
 **Edition and sections:** Section consulted 26 November 2026
 
-**Contribution used in AOM:** M12/P18 preserve the distinction between control limits and specification limits and require a suitable basis for changing the monitoring baseline. Statistical stability does not establish acceptability; an authorized protective response need not await a statistical signal.
+**Contribution used in AOM:** M12/P20 preserve the distinction between control limits and specification limits and require a suitable basis for changing the monitoring baseline. Statistical stability does not establish acceptability; an authorized protective response need not await a statistical signal.
 
 <a id="OM.G08:HOPE-FRASER-2003-CH1"></a>
 ### Beyond Budgeting
@@ -321,7 +321,7 @@ Bjarte Bogsnes, *Implementing Beyond Budgeting: Unlocking the Performance Potent
 
 Most units use the [Operations Management Principles Framework](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md), 27 October 2026 edition at source commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. Relevant sections are OPS.7 (urgency and displacement), OPS.9 (constraint inquiry), OPS.10.2 (shared-resource/release arrangement), OPS.11.1 (operating arrangements), OPS.13 (scope, forecasts and commitments), OPS.14 (operating comparison), OPS.15.1 (operating quantities and evidence), OPS.16 (practice-change trials), OPS.18 (signal interpretation), OPS.19 (cross-case reconciliation) and OPS.20 (receiving practice). The same source edition of FPF Core contributes A.3.2.DE (a description for its intended use) and C.28 (causal questions and support).
 
-P11/P12 retain their separately pinned OPS.15.1 edition at `6888fbeafda36109c23755ae3bf8869c82d9cfc0`. P13/P14 retain their separately pinned pattern-use reasoning source at `d325a051ac7b2bb37cd870f90b4ed8b2d0426e58`. Their `source_refs` provide the relevant line ranges. These historical references identify the authoring basis, rather than a claim that it is the latest version.
+P14/P15 retain their separately pinned OPS.15.1 edition at `6888fbeafda36109c23755ae3bf8869c82d9cfc0`. P02/P16 retain their separately pinned pattern-use reasoning source at `d325a051ac7b2bb37cd870f90b4ed8b2d0426e58`. Their `source_refs` provide the relevant line ranges. These historical references identify the authoring basis, rather than a claim that it is the latest version.
 
 **Changes made in AOM:** the units turn selected source distinctions into English operating instructions, explanations, decision aids, receiving-result contracts and constructed examples. They add software/service conditions, counterexamples and explicit evidence limits. The attribution covers the selected contributions and adaptations. The original methods and their dependencies remain with the cited sources. No endorsement by the FPF author is implied.
 
@@ -339,10 +339,10 @@ The [AOM MCP and FPF reference guide](en/overview/mcp-retrieval-and-fpf-referenc
 | How does the use of capacity relate to its cost? | [Pinned MA.2 passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/MANAGEMENT-ACCOUNTING-PRINCIPLES-FRAMEWORK.md?plain=1#L483-L598) | [MA.2 in FPF Tools](https://fpf.tools/MA.2) |
 | What grounds a decision to retain or change a way of operating? | [Pinned OPS.16 passage](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5277-L5566) | [OPS.16 in FPF Tools](https://fpf.tools/OPS.16) |
 | How should a multi-system production or release line separate product runtime, creator pipeline, acting performers and artifact promotion? | Consulted at snapshot `20261205T220251Z-4ee795ab02ac87f5`, commit `36dfaa5ca9a938db2e62bcd6253bc5d1f2426264` ([SYSE.1](https://github.com/ailev/FPF/blob/36dfaa5ca9a938db2e62bcd6253bc5d1f2426264/DPFs/Engineering%20DPF%20Suite/SYSTEMS-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L863-L1169), [A.7](https://github.com/ailev/FPF/blob/36dfaa5ca9a938db2e62bcd6253bc5d1f2426264/FPF-Spec.md?plain=1#L26517-L26883), [SYSE.32](https://github.com/ailev/FPF/blob/36dfaa5ca9a938db2e62bcd6253bc5d1f2426264/DPFs/Engineering%20DPF%20Suite/SYSTEMS-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L13823-L13976), [SYSE.41](https://github.com/ailev/FPF/blob/36dfaa5ca9a938db2e62bcd6253bc5d1f2426264/DPFs/Engineering%20DPF%20Suite/SYSTEMS-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L15342-L15508)) and [C.18](#OM.G08:FPF-C18-5ce4207). | [SYSE.1](https://fpf.tools/SYSE.1) · [A.7](https://fpf.tools/A.7) · [SYSE.32](https://fpf.tools/SYSE.32) · [SYSE.41](https://fpf.tools/SYSE.41) · [C.18](https://fpf.tools/C.18) |
-| How can we contrast rival problem formulations and keep deferred boundary exclusions explicit? | Consulted at snapshot `20261207T222132Z-c6d2a9dfbe943b07`, commit `4d41bbdc142b072a3c0d57bd3ada09f3f6e63333` ([PSDA.1](https://github.com/ailev/FPF/blob/4d41bbdc142b072a3c0d57bd3ada09f3f6e63333/DPFs/DECISION-DESIGN-PRINCIPLES-FRAMEWORK.md?plain=1#L462-L652), [PSDA.2](https://github.com/ailev/FPF/blob/4d41bbdc142b072a3c0d57bd3ada09f3f6e63333/DPFs/DECISION-DESIGN-PRINCIPLES-FRAMEWORK.md?plain=1#L653-L868), [C.22.2](https://github.com/ailev/FPF/blob/4d41bbdc142b072a3c0d57bd3ada09f3f6e63333/FPF-Spec.md?plain=1#L66886-L67591)). P13 adapts option-leakage quarantine, thin-stop framing and deferred exclusions. | [PSDA.1 in FPF Tools](https://fpf.tools/PSDA.1) · [PSDA.2 in FPF Tools](https://fpf.tools/PSDA.2) |
-| How should we challenge a causal account when queue persistence, selection colliders or claim reach affect the action? | Consulted at snapshot `20261207T222132Z-c6d2a9dfbe943b07`, commit `4d41bbdc142b072a3c0d57bd3ada09f3f6e63333` ([C.28.CM](https://github.com/ailev/FPF/blob/4d41bbdc142b072a3c0d57bd3ada09f3f6e63333/FPF-Spec.md?plain=1#L72053-L72284), [RMP.5](https://github.com/ailev/FPF/blob/4d41bbdc142b072a3c0d57bd3ada09f3f6e63333/DPFs/RESEARCH-METHOD-PRACTICE-PRINCIPLES-FRAMEWORK.md?plain=1#L1818-L2068), [OPS.9](https://github.com/ailev/FPF/blob/4d41bbdc142b072a3c0d57bd3ada09f3f6e63333/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L2787-L3006)). P03 and P02 adapt onset/persistence/amplification, collider screening and finite-batch bounds. | [C.28.CM in FPF Tools](https://fpf.tools/C.28.CM) · [RMP.5 in FPF Tools](https://fpf.tools/RMP.5) |
+| How can we contrast rival problem formulations and keep deferred boundary exclusions explicit? | Consulted at snapshot `20261207T222132Z-c6d2a9dfbe943b07`, commit `4d41bbdc142b072a3c0d57bd3ada09f3f6e63333` ([PSDA.1](https://github.com/ailev/FPF/blob/4d41bbdc142b072a3c0d57bd3ada09f3f6e63333/DPFs/DECISION-DESIGN-PRINCIPLES-FRAMEWORK.md?plain=1#L462-L652), [PSDA.2](https://github.com/ailev/FPF/blob/4d41bbdc142b072a3c0d57bd3ada09f3f6e63333/DPFs/DECISION-DESIGN-PRINCIPLES-FRAMEWORK.md?plain=1#L653-L868), [C.22.2](https://github.com/ailev/FPF/blob/4d41bbdc142b072a3c0d57bd3ada09f3f6e63333/FPF-Spec.md?plain=1#L66886-L67591)). P02 adapts option-leakage quarantine, thin-stop framing and deferred exclusions. | [PSDA.1 in FPF Tools](https://fpf.tools/PSDA.1) · [PSDA.2 in FPF Tools](https://fpf.tools/PSDA.2) |
+| How should we challenge a causal account when queue persistence, selection colliders or claim reach affect the action? | Consulted at snapshot `20261207T222132Z-c6d2a9dfbe943b07`, commit `4d41bbdc142b072a3c0d57bd3ada09f3f6e63333` ([C.28.CM](https://github.com/ailev/FPF/blob/4d41bbdc142b072a3c0d57bd3ada09f3f6e63333/FPF-Spec.md?plain=1#L72053-L72284), [RMP.5](https://github.com/ailev/FPF/blob/4d41bbdc142b072a3c0d57bd3ada09f3f6e63333/DPFs/RESEARCH-METHOD-PRACTICE-PRINCIPLES-FRAMEWORK.md?plain=1#L1818-L2068), [OPS.9](https://github.com/ailev/FPF/blob/4d41bbdc142b072a3c0d57bd3ada09f3f6e63333/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L2787-L3006)). P06 and P04 adapt onset/persistence/amplification, collider screening and finite-batch bounds. | [C.28.CM in FPF Tools](https://fpf.tools/C.28.CM) · [RMP.5 in FPF Tools](https://fpf.tools/RMP.5) |
 
-To audit an existing AOM claim, follow the specific unit's source reference. For example, G02/G07 identify the [edition used for work units](#OM.G08:FPF-OPS-WORK-UNITS-9d38fbf), while P10 identifies an [earlier edition for practice-change trials](#OM.G08:FPF-OPS16-423f9d3). To apply a companion method today, use the current-method link and record the edition returned for that reading. A newer edition can be compared with the earlier one when the conclusion depends on a change.
+To audit an existing AOM claim, follow the specific unit's source reference. For example, G02/G07 identify the [edition used for work units](#OM.G08:FPF-OPS-WORK-UNITS-9d38fbf), while P13 identifies an [earlier edition for practice-change trials](#OM.G08:FPF-OPS16-423f9d3). To apply a companion method today, use the current-method link and record the edition returned for that reading. A newer edition can be compared with the earlier one when the conclusion depends on a change.
 
 <a id="OM.G08:FPF-OCE7-9d38fbf"></a>
 ### Coordinate product and organization architecture decisions
@@ -354,7 +354,7 @@ Anatoly Levenchuk, *FPF Library*, Organization Change Engineering Principles Fra
 
 Anatoly Levenchuk, *FPF Library*, edition at source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`. The problem entries in G04 and models M02 and M06 adapt the distinctions between urgency and obligation, readiness and capacity, candidate explanation and supported effect. The timelines, alternative schedules and customer-contact cases are AOM constructions. Source passages in this edition follow. [OPS.7](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L1968-L2170) · [OPS.9](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L2787-L3006) · [OPS.10](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3009-L3205) · [B.5.2](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L52018-L52332) · [C.28](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L71242-L72027)
 
-G04, G05, P03, P13 and P14 also draw on [B.5.PI](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L52996-L53231) and [PSDA.1](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/DECISION-DESIGN-PRINCIPLES-FRAMEWORK.md?plain=1#L462-L652) for framing the problem, [B.5.2.1](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L52568-L52766) for generating explanations, [C.28.CM](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L72028-L72259) for comparing their causal implications and [C.11.DUA](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L60560-L60820) for deciding whether to seek more information. Anna Lubenchenko's *Decision Making DPF* 0.6 (DM.05, DM.06, DM.09 and DM.16) informs the comparison of acting now, checking and stopping. The questions about scale, their timing and the operating examples are AOM applications. The comparison in P03 uses novelty, quality and diversity relative to explanations already considered. It calls for no numerical score.
+G04, G05, P06, P02 and P16 also draw on [B.5.PI](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L52996-L53231) and [PSDA.1](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/DECISION-DESIGN-PRINCIPLES-FRAMEWORK.md?plain=1#L462-L652) for framing the problem, [B.5.2.1](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L52568-L52766) for generating explanations, [C.28.CM](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L72028-L72259) for comparing their causal implications and [C.11.DUA](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/FPF-Spec.md?plain=1#L60560-L60820) for deciding whether to seek more information. Anna Lubenchenko's *Decision Making DPF* 0.6 (DM.05, DM.06, DM.09 and DM.16) informs the comparison of acting now, checking and stopping. The questions about scale, their timing and the operating examples are AOM applications. The comparison in P06 uses novelty, quality and diversity relative to explanations already considered. It calls for no numerical score.
 
 <a id="OM.G08:DECISION-QUALITY-FRAME"></a>
 ### Decision Quality
@@ -385,7 +385,7 @@ The scope of a promise remains distinct from a forecast. Hours available do not 
 <a id="OM.G08:FPF-OPS8-9d38fbf"></a>
 ### OPS.8 — queues, buffers and reserves
 
-Anatoly Levenchuk, *Operations Management Principles Framework*, OPS.8, retained source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`. The complete pattern was read through MCP FPF Tools at snapshot `20261126T210836Z-2911a9cddef818df`. G07/P05 use its distinctions between accumulated queues and useful protection, eligible buffer contents, replenishment, observation and a response that can still protect the required result. The buffer taxonomy and domain examples are AOM applications, not a new taxonomy attributed to OPS.8. [Pinned passage, lines 2173–2371](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L2173-L2371) · [Current OPS.8 in FPF Tools](https://fpf.tools/OPS.8) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+Anatoly Levenchuk, *Operations Management Principles Framework*, OPS.8, retained source commit `9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf`. The complete pattern was read through MCP FPF Tools at snapshot `20261126T210836Z-2911a9cddef818df`. G07/P08 use its distinctions between accumulated queues and useful protection, eligible buffer contents, replenishment, observation and a response that can still protect the required result. The buffer taxonomy and domain examples are AOM applications, not a new taxonomy attributed to OPS.8. [Pinned passage, lines 2173–2371](https://github.com/ailev/FPF/blob/9d38fbfe4ce5b72d8fe05e839cbca0025a5b31cf/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L2173-L2371) · [Current OPS.8 in FPF Tools](https://fpf.tools/OPS.8) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 <a id="OM.G08:FPF-OPS-WORK-UNITS-9d38fbf"></a>
 ### OPS — work units, products and flow subjects
@@ -434,12 +434,12 @@ The Control Architecture Design Principles Framework contributes two questions b
 <a id="OM.G08:FPF-PSDA9-9d38fbf"></a>
 ### Testing whether further evidence could change a decision
 
-Anatoly Levenchuk, [PSDA.9, Test Robustness and Sensitivity of Decision Alternatives and Their Comparison](https://fpf.tools/PSDA.9). The edition and its use in P09 appear in [the subprofile sources](#OM.G08:software-decision-subprofiles).
+Anatoly Levenchuk, [PSDA.9, Test Robustness and Sensitivity of Decision Alternatives and Their Comparison](https://fpf.tools/PSDA.9). The edition and its use in P12 appear in [the subprofile sources](#OM.G08:software-decision-subprofiles).
 
 <a id="OM.G08:FPF-MA8-9d38fbf"></a>
 ### Accounting for customers over time
 
-Anatoly Levenchuk, [MA.8, Account for Customer and Product Economics Over Time](https://fpf.tools/MA.8). P19 and the constructed C03 case use the customer group’s age and terms to place continuing obligations on a calendar. [Edition and application](#OM.G08:software-decision-subprofiles)
+Anatoly Levenchuk, [MA.8, Account for Customer and Product Economics Over Time](https://fpf.tools/MA.8). P21 and the constructed C03 case use the customer group’s age and terms to place continuing obligations on a calendar. [Edition and application](#OM.G08:software-decision-subprofiles)
 
 <a id="OM.G08:source-identifiers-and-exact-editions"></a>
 ## Source identifiers and exact editions
@@ -735,32 +735,32 @@ The case application retains identity across correspondence, makes independent a
 <a id="OM.G08:FPF-OPS15-5ce4207"></a>
 ### OPS.15 — decision-specific operating accounts
 
-Anatoly Levenchuk, FPF Library, CC BY 4.0, source commit `5ce420715e5c6924280ce3c53374995af9261af1`. [OPS.15, retained passage](https://github.com/ailev/FPF/blob/5ce420715e5c6924280ce3c53374995af9261af1/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4863-L5065). Supplies decision-specific indicator framing tied to actual readers, receiving questions and stopping boundaries in P20.
+Anatoly Levenchuk, FPF Library, CC BY 4.0, source commit `5ce420715e5c6924280ce3c53374995af9261af1`. [OPS.15, retained passage](https://github.com/ailev/FPF/blob/5ce420715e5c6924280ce3c53374995af9261af1/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4863-L5065). Supplies decision-specific indicator framing tied to actual readers, receiving questions and stopping boundaries in P22.
 
 <a id="OM.G08:FPF-OPS21-5ce4207"></a>
 ### OPS.21 — operating aims, targets and comparisons
 
-Anatoly Levenchuk, FPF Library, CC BY 4.0, source commit `5ce420715e5c6924280ce3c53374995af9261af1`. [OPS.21, retained passage](https://github.com/ailev/FPF/blob/5ce420715e5c6924280ce3c53374995af9261af1/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6596-L6752). Supplies choosing comparison bases and separating target uses before fixing numbers in P20.
+Anatoly Levenchuk, FPF Library, CC BY 4.0, source commit `5ce420715e5c6924280ce3c53374995af9261af1`. [OPS.21, retained passage](https://github.com/ailev/FPF/blob/5ce420715e5c6924280ce3c53374995af9261af1/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6596-L6752). Supplies choosing comparison bases and separating target uses before fixing numbers in P22.
 
 <a id="OM.G08:FPF-OPS22-5ce4207"></a>
 ### OPS.22 — interpreting period performance and choosing responses
 
-Anatoly Levenchuk, FPF Library, CC BY 4.0, source commit `5ce420715e5c6924280ce3c53374995af9261af1`. [OPS.22, retained passage](https://github.com/ailev/FPF/blob/5ce420715e5c6924280ce3c53374995af9261af1/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6753-L6911). Supplies periodic performance interpretation, examining conditions and trade-offs, and choosing proportionate operating responses in P18.
+Anatoly Levenchuk, FPF Library, CC BY 4.0, source commit `5ce420715e5c6924280ce3c53374995af9261af1`. [OPS.22, retained passage](https://github.com/ailev/FPF/blob/5ce420715e5c6924280ce3c53374995af9261af1/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6753-L6911). Supplies periodic performance interpretation, examining conditions and trade-offs, and choosing proportionate operating responses in P20.
 
 <a id="OM.G08:FPF-E13-5ce4207"></a>
 ### E.13 — pragmatic utility and proxy-to-value alignment
 
-Anatoly Levenchuk, FPF Library, CC BY 4.0, source commit `5ce420715e5c6924280ce3c53374995af9261af1`. [E.13, retained passage](https://github.com/ailev/FPF/blob/5ce420715e5c6924280ce3c53374995af9261af1/FPF-Spec.md?plain=1#L112608-L112819). Supplies naming recipient value before proxies, typing proxy uses and checking what got worse in P20.
+Anatoly Levenchuk, FPF Library, CC BY 4.0, source commit `5ce420715e5c6924280ce3c53374995af9261af1`. [E.13, retained passage](https://github.com/ailev/FPF/blob/5ce420715e5c6924280ce3c53374995af9261af1/FPF-Spec.md?plain=1#L112608-L112819). Supplies naming recipient value before proxies, typing proxy uses and checking what got worse in P22.
 
 <a id="OM.G08:FPF-C16-5ce4207"></a>
 ### C.16 — measurement and metrics characterization
 
-Anatoly Levenchuk, FPF Library, CC BY 4.0, source commit `5ce420715e5c6924280ce3c53374995af9261af1`. [C.16, retained passage](https://github.com/ailev/FPF/blob/5ce420715e5c6924280ce3c53374995af9261af1/FPF-Spec.md?plain=1#L61367-L61742). Supplies fixing measurand, subject, scale resolution, unit and time stance before interpreting operating numbers in P20.
+Anatoly Levenchuk, FPF Library, CC BY 4.0, source commit `5ce420715e5c6924280ce3c53374995af9261af1`. [C.16, retained passage](https://github.com/ailev/FPF/blob/5ce420715e5c6924280ce3c53374995af9261af1/FPF-Spec.md?plain=1#L61367-L61742). Supplies fixing measurand, subject, scale resolution, unit and time stance before interpreting operating numbers in P22.
 
 <a id="OM.G08:FPF-C18-5ce4207"></a>
 ### C.18 — policy-pin regime boundaries
 
-Anatoly Levenchuk, FPF Library, CC BY 4.0, source commit `5ce420715e5c6924280ce3c53374995af9261af1`. [C.18, retained passage](https://github.com/ailev/FPF/blob/5ce420715e5c6924280ce3c53374995af9261af1/FPF-Spec.md?plain=1#L63845-L64192). Supplies pinning regime boundaries so period comparisons do not splice incompatible rules or granularity in P20 and P18.
+Anatoly Levenchuk, FPF Library, CC BY 4.0, source commit `5ce420715e5c6924280ce3c53374995af9261af1`. [C.18, retained passage](https://github.com/ailev/FPF/blob/5ce420715e5c6924280ce3c53374995af9261af1/FPF-Spec.md?plain=1#L63845-L64192). Supplies pinning regime boundaries so period comparisons do not splice incompatible rules or granularity in P22 and P20.
 
 <a id="OM.G08:DORA-GUIDES-2024-2025"></a>
 ### DORA software delivery metrics and capabilities (2024–2025)
@@ -774,7 +774,7 @@ DORA (*DevOps Research and Assessment*), public guides consulted December 2026: 
 
 European Union, [*Regulation (EU) 2022/2554 of the European Parliament and of the Council of 14 December 2022 on digital operational resilience for the financial sector*](https://eur-lex.europa.eu/eli/reg/2022/2554/oj).
 
-**Contribution used in AOM:** G07 and G18 cite this regulation solely to disambiguate the homonym `DORA` in IT and financial services: regulated ICT change-evidence chains and controlled emergency-change procedures (where an urgent bypass defers evidence completion within a bounded closing window rather than skipping accountability) are routed to P08 and `G09:release-decision`, separately from software delivery performance telemetry. AOM provides no legal or regulatory compliance opinion.
+**Contribution used in AOM:** G07 and G18 cite this regulation solely to disambiguate the homonym `DORA` in IT and financial services: regulated ICT change-evidence chains and controlled emergency-change procedures (where an urgent bypass defers evidence completion within a bounded closing window rather than skipping accountability) are routed to P11 and `G09:release-decision`, separately from software delivery performance telemetry. AOM provides no legal or regulatory compliance opinion.
 
 <a id="OM.G08:FPF-SOFTWARE-DELIVERY-TELEMETRY-36dfaa5"></a>
 ### Systems engineering and multi-system release telemetry
@@ -782,3 +782,38 @@ European Union, [*Regulation (EU) 2022/2554 of the European Parliament and of th
 Anatoly Levenchuk, *FPF Library*, CC BY 4.0, read in full through MCP FPF Tools at snapshot `20261205T220251Z-4ee795ab02ac87f5`, source commit `36dfaa5ca9a938db2e62bcd6253bc5d1f2426264` ([source licensing notice](https://github.com/ailev/FPF/blob/36dfaa5ca9a938db2e62bcd6253bc5d1f2426264/LICENSING.md)).
 
 G17, G18 and C04 adapt five distinctions into software telemetry guidance and constructed pipeline examples: [SYSE.1](https://github.com/ailev/FPF/blob/36dfaa5ca9a938db2e62bcd6253bc5d1f2426264/DPFs/Engineering%20DPF%20Suite/SYSTEMS-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L863-L1169) ([current](https://fpf.tools/SYSE.1)) separates the product system-of-interest (`SoI`), the creator/release system and a continuous runtime policy gate; [SYSE.31](https://github.com/ailev/FPF/blob/36dfaa5ca9a938db2e62bcd6253bc5d1f2426264/DPFs/Engineering%20DPF%20Suite/SYSTEMS-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L13653-L13822) ([current](https://fpf.tools/SYSE.31)) connects continuous-integration feedback to current mainline combinations and distinguishes product defects from fixture or environment interference; [SYSE.32](https://github.com/ailev/FPF/blob/36dfaa5ca9a938db2e62bcd6253bc5d1f2426264/DPFs/Engineering%20DPF%20Suite/SYSTEMS-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L13823-L13976) ([current](https://fpf.tools/SYSE.32)) separates promoting a verified immutable artifact from rebuilding source per environment; [SYSE.41](https://github.com/ailev/FPF/blob/36dfaa5ca9a938db2e62bcd6253bc5d1f2426264/DPFs/Engineering%20DPF%20Suite/SYSTEMS-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L15342-L15508) ([current](https://fpf.tools/SYSE.41)) distinguishes controller job status from observed target runtime state and bounded deployment testing; and [A.7](https://github.com/ailev/FPF/blob/36dfaa5ca9a938db2e62bcd6253bc5d1f2426264/FPF-Spec.md?plain=1#L26517-L26883) ([current](https://fpf.tools/A.7)) separates the physical acting system and dated work occurrence from scripts and method descriptions.
+
+<a id="OM.G08:FPF-B5PI-0ddb71c"></a>
+## FPF-B5PI-0ddb71c
+
+Anatoly Levenchuk, *First Principles Framework*. Start from an episode of work and test a consequential question against the recipient's use. Applied in OM.P01. [Pinned source passage](https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L53032-L53267)
+
+<a id="OM.G08:FPF-C39QR-0ddb71c"></a>
+## FPF-C39QR-0ddb71c
+
+Anatoly Levenchuk, *First Principles Framework*. Recover the initiating question independently of the proposed answer and return the result to it. Applied in OM.P01. [Pinned source passage](https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L88133-L88379)
+
+<a id="OM.G08:FPF-E170-0ddb71c"></a>
+## FPF-E170-0ddb71c
+
+Anatoly Levenchuk, *First Principles Framework*. Select a way of describing the subject by the reader's question and the distinctions that can change the answer. Applied in OM.P01. [Pinned source passage](https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L114295-L114860)
+
+<a id="OM.G08:FPF-A2.3-0ddb71c"></a>
+## FPF-A2.3-0ddb71c
+
+Anatoly Levenchuk, *First Principles Framework*. Anatoly Levenchuk, FPF A.2.3. Specify the promised work, a required state at the agreed time, or both. Define the unit and criteria before assessing delivery. Applied in OM.P03. [Pinned source passage](https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L5828-L6383)
+
+<a id="OM.G08:FPF-A10-0ddb71c"></a>
+## FPF-A10-0ddb71c
+
+Anatoly Levenchuk, *First Principles Framework*. Anatoly Levenchuk, FPF A.10. Connect a particular claim to the source, work and result that support its intended use, then qualify the reach of that support. Applied in OM.P04. [Pinned source passage](https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L27829-L28242)
+
+<a id="OM.G08:FPF-E22-0ddb71c"></a>
+## FPF-E22-0ddb71c
+
+Anatoly Levenchuk, *First Principles Framework*. Anatoly Levenchuk, FPF E.22. Frame the quality question for its recipient, object version, criterion and intended decision. Distinguish a finding from a proposed improvement and its closure test. Applied in OM.P04. [Pinned source passage](https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L123347-L123822)
+
+<a id="OM.G08:FPF-B5WN-4-6-0ddb71c"></a>
+## FPF-B5WN-4-6-0ddb71c
+
+Anatoly Levenchuk, *First Principles Framework*. B.5.WN section 4.6 supplies the composition of an argument for a recipient, the test against contrary material and the return of changed premises to dependent reasoning. Applied in OM.P05. [Pinned source passage](https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L49097-L49106)

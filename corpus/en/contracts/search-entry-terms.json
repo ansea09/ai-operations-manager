@@ -403,7 +403,7 @@
       ],
       "choices": [
         {
-          "unit": "OM.P09",
+          "unit": "OM.P12",
           "when": "The choice still depends on the benefit or cost of a fix compared with a workaround.",
           "work_product": "A comparison for the product owner over the same period, including support effort, displaced work and the evidence that would change the recommendation."
         }
@@ -507,12 +507,12 @@
           "work_product": "A reconciliation of what closed, what the recipient received and whether the counting rule changed."
         },
         {
-          "unit": "OM.P02",
+          "unit": "OM.P04",
           "when": "The records leave the meaning or coverage of an event uncertain.",
           "work_product": "A qualified statement of what the records establish and a named source for the missing fact."
         },
         {
-          "unit": "OM.P16",
+          "unit": "OM.P18",
           "when": "The question is what happened when the recipient tried to use the result.",
           "work_product": "An account of the receiving episode showing the outcome, remaining need and a justified continuation."
         }
@@ -581,14 +581,14 @@
       ],
       "choices": [
         {
-          "unit": "OM.P02",
+          "unit": "OM.P04",
           "when": "Deployment, rollout or access records leave a gap that matters to the answer.",
           "work_product": "A status note for the delivery lead with the version, audience and time each source covers, and the next access check."
         }
       ]
     },
     {
-      "section": "OM.P16:project-report",
+      "section": "OM.P18:project-report",
       "standalone": true,
       "question": "Does anyone use this project report to make a decision?",
       "check": "Trace the latest report to a recipient and a decision or other required use. Check who relies on it and who can change the reporting obligation. A missing read receipt or reply leaves use unknown.",
@@ -692,7 +692,7 @@
       ],
       "choices": [
         {
-          "unit": "OM.P16",
+          "unit": "OM.P18",
           "when": "The report’s use or the consequences of changing it remain unclear.",
           "work_product": "A recommendation for the report owner to keep, simplify or retire it, with the use to preserve, any open check and who can agree to a change."
         }
@@ -1334,14 +1334,14 @@
       ],
       "choices": [
         {
-          "unit": "OM.P14",
+          "unit": "OM.P16",
           "when": "The team still needs to choose how to test whether work can start.",
           "work_product": "A note for the team naming the next test, who needs its result and which work stays on hold."
         }
       ]
     },
     {
-      "section": "OM.P19:enter-only-for-the-unresolved-cross-case-question",
+      "section": "OM.P21:enter-only-for-the-unresolved-cross-case-question",
       "question": "Can we start another project with the people already committed?",
       "check": "Which promised work needs the same people in the same window? If both jobs fit and service and reserves stay covered, show the windows and stop.",
       "phrases": [
@@ -1426,7 +1426,7 @@
       ],
       "choices": [
         {
-          "unit": "OM.P19",
+          "unit": "OM.P21",
           "when": "Starting now could displace work or protection another recipient relies on.",
           "work_product": "Options for the portfolio owner showing what can start now or later, what each option displaces and who can agree to the change."
         }
@@ -1503,12 +1503,12 @@
       ],
       "choices": [
         {
-          "unit": "OM.P09",
+          "unit": "OM.P12",
           "when": "The response rules leave a choice between a workaround and diverting someone from planned work.",
           "work_product": "A recommendation for the incident lead and the owner of the affected work, with the help due now, the commitment at risk, who can agree to a change and when to reconsider."
         },
         {
-          "unit": "OM.P18",
+          "unit": "OM.P20",
           "when": "A signal has arrived and it is unclear what happened or whether it calls for intervention.",
           "work_product": "A note for the responder with the observed event, affected users, what remains uncertain and the next check that could change the response."
         }
@@ -1574,7 +1574,7 @@
       ],
       "choices": [
         {
-          "unit": "OM.P05",
+          "unit": "OM.P08",
           "when": "Recovery and planned work may need the same qualified capacity.",
           "work_product": "A proposal for the service owner showing cover by window, the workload it can absorb, work displaced and when to revise the reserve."
         }
@@ -1631,7 +1631,7 @@
           "work_product": "A timeline showing readiness, usable windows and receipt, with the observation that would separate the remaining explanations."
         },
         {
-          "unit": "OM.P03",
+          "unit": "OM.P06",
           "when": "A particular result missed a window and the planner needs a supported response.",
           "work_product": "A bounded finding about the lost result, feasible responses or the smallest check that changes the decision."
         }
@@ -1703,9 +1703,9 @@
           "work_product": "A before-and-after sequence identifying the affected order, its recovery window and the evidence for any later escalation."
         },
         {
-          "unit": "OM.P07",
-          "when": "Someone must decide whether and how to admit this urgent work.",
-          "work_product": "An urgency decision under the applicable rule, with qualified provision, displacement, recovery and any promise that needs attention."
+          "unit": "OM.P10",
+          "when": "An urgent task has arrived and someone must decide which job goes first.",
+          "work_product": "A decision on what can start now, when any interrupted job can resume and who needs to act if a promise is at risk."
         }
       ]
     },
@@ -1927,12 +1927,12 @@
       ],
       "choices": [
         {
-          "unit": "OM.P06",
+          "unit": "OM.P09",
           "when": "The date still needs a forecast, a commitment decision or both.",
           "work_product": "A scoped forecast or bounded scenario, with assumptions and the commitment decision for the authorized recipient."
         },
         {
-          "unit": "OM.P02",
+          "unit": "OM.P04",
           "when": "The immediate question is whether anyone accepted or changed an agreement.",
           "work_product": "A qualified account of what the dated agreement or message establishes and what is still unknown."
         }
@@ -2149,7 +2149,7 @@
       ],
       "choices": [
         {
-          "unit": "OM.P11",
+          "unit": "OM.P14",
           "when": "Necessary work appears absent or hidden in an estimate.",
           "work_product": "A reconciled account of work, demand and where its load is already counted."
         },
@@ -2221,12 +2221,12 @@
       ],
       "choices": [
         {
-          "unit": "OM.P13",
+          "unit": "OM.P02",
           "when": "The intended result or the person who needs it is still unclear.",
           "work_product": "A problem statement naming the affected work and the result needed."
         },
         {
-          "unit": "OM.P02",
+          "unit": "OM.P04",
           "when": "The affected work is clear but accounts disagree about what happened.",
           "work_product": "A comparison of the accounts and the observation that could settle the difference."
         }
@@ -2406,12 +2406,12 @@
       ],
       "choices": [
         {
-          "unit": "OM.P13",
+          "unit": "OM.P02",
           "when": "The purpose, problem evidence or receiving use still changes what should be asked for.",
           "work_product": "A qualified work request or the smallest inquiry needed to establish its grounds."
         },
         {
-          "unit": "OM.P14",
+          "unit": "OM.P16",
           "when": "The request is sufficiently grounded and the way forward is open.",
           "work_product": "A selected method, prepared next action, work product and receiving party, with any outstanding readiness condition."
         }
@@ -2544,12 +2544,12 @@
       ],
       "choices": [
         {
-          "unit": "OM.P12",
+          "unit": "OM.P15",
           "when": "Receipt or responsibility for the next operation is unresolved.",
           "work_product": "A reconciled handoff record with receiving evidence and any authorized recovery step."
         },
         {
-          "unit": "OM.P03",
+          "unit": "OM.P06",
           "when": "An identified queue owns the work and the reason for delay matters.",
           "work_product": "Evidence that distinguishes the limiting condition, or a bounded inquiry into the competing explanations."
         }
@@ -2627,7 +2627,7 @@
       ],
       "choices": [
         {
-          "unit": "OM.P12",
+          "unit": "OM.P15",
           "when": "Unsure who accepted this version?",
           "work_product": "The message identifies the version and asks the receiving team to confirm responsibility for the next action."
         }
@@ -2708,7 +2708,7 @@
       ],
       "choices": [
         {
-          "unit": "OM.P03",
+          "unit": "OM.P06",
           "when": "Someone must decide how to drain the remaining queue or distinguish continuing causes.",
           "work_product": "A bounded queue-balance diagnosis separating onset, persistence and amplification, with the feasible drain or admission response."
         },
@@ -2831,7 +2831,7 @@
       ],
       "choices": [
         {
-          "unit": "OM.P18",
+          "unit": "OM.P20",
           "when": "A period review or favorable metric jump needs interpretation before acting or rewarding it.",
           "work_product": "A regime-aware period interpretation checking collateral displacement, paired protections and proportionate response."
         },
@@ -3051,8 +3051,8 @@
       "source_sections": [
         "OM.G04:operating-questions",
         "OM.G09:choose-the-method",
-        "OM.P13:use",
-        "OM.P13:ground-characteristics-in-a-receiving-scenario"
+        "OM.P02:use",
+        "OM.P02:ground-characteristics-in-a-receiving-scenario"
       ],
       "ordinary_example": "A task has no description, and its intended result and receiving use cannot be recovered from the linked request.",
       "boundary_example": "A task with an empty description links to an accepted specification that adequately defines this bounded correction."
@@ -3079,9 +3079,9 @@
       "source_sections": [
         "OM.G04:operating-questions",
         "OM.G09:choose-the-method",
-        "OM.P14:procedure",
-        "OM.P14:result",
-        "OM.P14:variant-slice-work-for-earlier-usable-feedback"
+        "OM.P16:procedure",
+        "OM.P16:result",
+        "OM.P16:variant-slice-work-for-earlier-usable-feedback"
       ],
       "ordinary_example": "All child tasks are marked done, while evidence for the parent result's required integration and acceptance remains unestablished.",
       "boundary_example": "The agreed parent scope is already supported by current completion and acceptance evidence; its review does not require repeating every child check."
@@ -3181,7 +3181,7 @@
         "release decision"
       ],
       "source_sections": [
-        "OM.P15",
+        "OM.P17",
         "OM.G09:choose-the-method"
       ],
       "ordinary_example": "A team wants to map its release pipeline from pull request to verified production availability, including shared checks and approval gates.",
@@ -3219,11 +3219,11 @@
         "flow metrics"
       ],
       "source_sections": [
-        "OM.P20",
+        "OM.P22",
         "OM.G18",
-        "OM.P18",
-        "OM.P02",
-        "OM.P05",
+        "OM.P20",
+        "OM.P04",
+        "OM.P08",
         "OM.M10"
       ],
       "ordinary_example": "An operations lead wants to choose a small set of KPIs and review quarterly performance after adding a new batch verification gate.",
@@ -3282,10 +3282,10 @@
       ],
       "source_sections": [
         "OM.G18",
+        "OM.P22",
         "OM.P20",
-        "OM.P18",
-        "OM.P02",
-        "OM.P08",
+        "OM.P04",
+        "OM.P11",
         "OM.M13"
       ],
       "ordinary_example": "An engineering lead wants to set up DORA and flow metrics for an AI-assisted software pipeline where platform lead-time charts start at merge rather than first commit.",

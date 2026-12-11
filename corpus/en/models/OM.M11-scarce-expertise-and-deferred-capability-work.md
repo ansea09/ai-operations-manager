@@ -33,13 +33,13 @@ source_refs:
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L6293-L6593
 relations:
   - type: explains
-    target: OM.P19
+    target: OM.P21
     note: Explains the dependence between current delivery and future capability demand on the same scarce provision. Pass dated build, run and capability demand only when their coexistence creates a cross-case or cross-horizon conflict; retain protection, transition and remaining qualification conditions.
   - type: explains
-    target: OM.P15
+    target: OM.P17
     note: Explains why a capability-change route and continuing delivery must retain their actual common resources.
   - type: shows_boundary
-    target: OM.P17
+    target: OM.P19
     note: Training and a published procedure do not establish usable receiving capability or retained practice.
 ---
 
@@ -125,7 +125,7 @@ A successful trial can justify the branch it tested. Estimating a continuing gai
 <a id="OM.M11:useful-return-stopping-and-recheck"></a>
 ## Useful return, stopping and recheck
 
-Return **current result and protected obligations → actual shared provision → current and transition demand → supported feasibility finding → proposed capability and missing evidence → serious alternatives → bounded next product, resource condition and review trigger**. Use [OM.P15](../patterns/OM.P15-reconstruct-the-operating-arrangement.md) for the common resource account, [OM.P11](../patterns/OM.P11-discover-and-account-for-invisible-work.md) for omitted support work and [OM.P17](../patterns/OM.P17-establish-and-verify-practice-adoption.md) for receiving practice. [OM.P05](../patterns/OM.P05-protect-shared-capacity-and-control-release.md) and [OM.P10](../patterns/OM.P10-test-a-practice-change-and-decide-what-to-keep.md) now provide procedures for capacity regulation and a practice-change decision. Their presence does not make a trial ready or its outcome known.
+Return **current result and protected obligations → actual shared provision → current and transition demand → supported feasibility finding → proposed capability and missing evidence → serious alternatives → bounded next product, resource condition and review trigger**. Use [OM.P17](../patterns/OM.P17-reconstruct-the-operating-arrangement.md) for the common resource account, [OM.P14](../patterns/OM.P14-discover-and-account-for-invisible-work.md) for omitted support work and [OM.P19](../patterns/OM.P19-establish-and-verify-practice-adoption.md) for receiving practice. [OM.P08](../patterns/OM.P08-protect-shared-capacity-and-control-release.md) and [OM.P13](../patterns/OM.P13-test-a-practice-change-and-decide-what-to-keep.md) now provide procedures for capacity regulation and a practice-change decision. Their presence does not make a trial ready or its outcome known.
 
 Stop at a supported choice or a precise missing contribution. Do not require an enterprise-wide staffing model for a sufficient local bound. Reopen affected conclusions when qualification, joint-work requirements, resource windows, protected demand, receiving support or evidence for the proposed benefit changes.
 

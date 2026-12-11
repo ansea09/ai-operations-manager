@@ -116,7 +116,7 @@ class ContractMutationTests(unittest.TestCase):
         arguments = {'publication': 'AOM.Library', 'expected_snapshot': 'snapshot', 'route': 'OM.G04'}
         request = {'tool': 'get_table_of_contents', 'arguments': arguments}
         self.assertEqual([], checks.validate(request, self.schema['$defs']['request'], self.schema))
-        arguments['unit'] = 'OM.P13'
+        arguments['unit'] = 'OM.P02'
         self.assertTrue(checks.validate(request, self.schema['$defs']['request'], self.schema))
         arrays = {'type': 'array', 'minItems': 1, 'maxItems': 2, 'uniqueItems': True, 'items': {'type': 'string'}}
         self.assertEqual([], checks.validate(['A', 'B'], arrays, arrays))
