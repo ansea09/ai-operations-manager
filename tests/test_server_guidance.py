@@ -73,7 +73,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_publication_labels_and_application_status(self):
         async with self.session() as (client, init):
             self.assertNotRegex(init.instructions.lower(), r"\b(?:draft|preview)\b")
-            self.assertEqual('0.33.2', init.server_info.version)
+            self.assertEqual('0.33.3', init.server_info.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
             self.assertEqual({'available_units': 57, 'required_units': 57}, status['completeness'])

@@ -212,20 +212,12 @@ class WebOnboardingTests(unittest.TestCase):
         self.assertIn('.at-a-glance', css)
         self.assertIn('.agent-spec-banner', css)
         self.assertIn('.genre-badge', css)
-        # Unified 6-step Swiss typography, strict 3-font roles & spacing grid invariants
-        self.assertIn('--text-hero: clamp(2.15rem, 1.65rem + 2.1vw, 3.25rem);', css)
-        self.assertIn('--text-h1: clamp(1.85rem, 1.55rem + 1.1vw, 2.45rem);', css)
-        self.assertIn('--text-h2: clamp(1.45rem, 1.3rem + .52vw, 1.75rem);', css)
-        self.assertIn('--text-h3: clamp(1.2rem, 1.08rem + .36vw, 1.4rem);', css)
-        self.assertIn('--text-body: clamp(1.0625rem, 1.01rem + .24vw, 1.1875rem);', css)
         self.assertIn('--text-reading: var(--text-body);', css)
-        self.assertIn('--text-label: clamp(.9375rem, .875rem + .24vw, 1.0625rem);', css)
-        self.assertIn('--text-ui: var(--text-label);', css)
-        self.assertIn('--text-badge: clamp(.875rem, .85rem + .08vw, .90625rem);', css)
-        self.assertIn('--space-section: clamp(2.25rem, 3.5vw, 3rem);', css)
+        self.assertIn('--text-label: var(--text-ui);', css)
+        self.assertIn('--space-section: clamp(3rem, 2.2rem + 2.5vw, 4.75rem);', css)
         self.assertIn('font: 600 var(--text-h2)/1.18 var(--serif);', css)
         self.assertIn('font: 500 var(--text-badge)/1.35 var(--sans);', css)
-        self.assertIn('@media (max-width: 72rem)', css)
+        self.assertIn('@media (max-width: 78rem)', css)
         self.assertIn('white-space: nowrap;', css)
         self.assertNotIn('.agent-strip a:hover, .server-card a:hover {\n  color: var(--tab);', css)
         # Active external Google Fonts @import enabled in S-2 alongside CSP style-src.
@@ -240,6 +232,35 @@ class WebOnboardingTests(unittest.TestCase):
         self.assertIn('Select and copy the text manually.', js)
         self.assertIn('copy-address', js)
         self.assertIn('copy-question', js)
+
+    def test_type_scale_across_supported_viewport_widths(self):
+        css = (ASSETS / 'library.css').read_text(encoding='utf-8')
+        roles = ('hero', 'h1', 'h2', 'h3', 'body', 'ui', 'badge')
+        number = r'([\d.]+)'
+        clamps = []
+        for role in roles:
+            rule = rf'--text-{role}: clamp\({number}rem, {number}rem \+ {number}vw, {number}rem\)'
+            match = re.search(rule, css)
+            self.assertIsNotNone(match, role)
+            clamps.append(tuple(map(float, match.groups())))
+
+        end_sizes = {
+            375: (44, 38, 30, 24, 19, 16.56, 14.5),
+            1280: (86.4, 68, 40, 27, 21, 18, 15.5),
+            1920: (86.4, 68, 40, 27, 21, 18, 15.5),
+        }
+        for width in range(320, 1921):
+            sizes = [min(16 * high, max(16 * low, 16 * offset + slope * width / 100))
+                     for low, offset, slope, high in clamps]
+            if width in end_sizes:
+                for size, expected in zip(sizes, end_sizes[width]):
+                    self.assertAlmostEqual(size, expected, places=4)
+            for role, larger, smaller in zip(roles, sizes, sizes[1:]):
+                self.assertGreaterEqual(larger / smaller, 1.135, (role, width))
+            _, _, h2, h3, body, ui, _ = sizes
+            self.assertGreaterEqual(h3 - body, 5, width)
+            self.assertGreaterEqual(h2 / ui, 1.81, width)
+            self.assertLessEqual(h2 / ui, 40 / 18, width)
 
     def test_privacy_doc_opens_with_no_personal_data_processing(self):
         doc = (ROOT / 'docs/privacy.md').read_text(encoding='utf-8')
@@ -541,7 +562,18 @@ class WebOnboardingTests(unittest.TestCase):
             k for k, v in light_map.items()
             if re.search(r'(?:#[0-9a-fA-F]{3,8}|rgb|hsl|gradient|transparent|url\()', v, flags=re.I)
         }
-        self.assertEqual(light_visual_keys, set(dark_map.keys()))
+        palette_roles = set('''
+            --paper --sheet --wash --ink --heading --navy --navy-hover --slate --placeholder
+            --tab --tab-text --rule --border-strong --quote-bar --btn-bg --btn-bg-hover --btn-ink
+            --strip-bg --strip-ink --strip-border --strip-mark-border --brand-mark-url
+            --badge-case-bg --badge-case-ink --badge-pattern-bg --badge-pattern-ink
+            --badge-model-bg --badge-model-ink --badge-guide-bg --badge-guide-ink
+            --badge-tradeoff-bg --badge-tradeoff-ink --badge-agent-bg --badge-agent-ink
+            --deliverable-bg --deliverable-ink --deliverable-border --book-border --book-pages
+            --book-shadow --card-shadow --book-mask --book-cover-grain --book-cover-frame --book-cover-spine
+        '''.split())
+        self.assertEqual(palette_roles, light_visual_keys)
+        self.assertEqual(palette_roles, set(dark_map))
 
         # 3. Mathematical WCAG 2.2 AAA (>= 7.0:1) text contrast & UI (>= 3.0:1) border contrast across --paper, --sheet, and --wash
         text_tokens = ('--ink', '--heading', '--navy', '--navy-hover', '--slate', '--placeholder', '--tab-text')
@@ -593,7 +625,8 @@ class WebOnboardingTests(unittest.TestCase):
 
         # 5. Human prose UI selectors must not regress to monospace var(--mono)
         for selector in ('.deliverable-badge', '.read-time', '.at-a-glance-title',
-                         '.agent-spec-banner-title', '.privacy-note-title', '.tab-group legend'):
+                         '.agent-spec-banner-title', '.privacy-note-title', '.tab-group legend',
+                         '.server-card small'):
             block_match = re.search(re.escape(selector) + r'\s*\{([^}]*)\}', css)
             self.assertIsNotNone(block_match, f'Missing selector {selector}')
             self.assertNotIn('var(--mono)', block_match.group(1), f'{selector} regressed to var(--mono)')
@@ -759,7 +792,7 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('data-count="5"', home.text)
             self.assertNotIn('no JavaScript required', home.text)
             self.assertIn('Six operating profiles — beyond software teams', home.text)
-            self.assertIn('Library edition ', home.text)
+            self.assertIn('Library edition 0.33.2', home.text)
 
             # Catalog metadata & llms.txt
             ai_cat = await web.get('/.well-known/ai-catalog.json')

@@ -67,20 +67,20 @@
   --sans: "Atkinson Hyperlegible Next", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
 
-  /* Swiss Modular 6-Step Type Scale & Vertical Rhythm */
-  --text-hero: clamp(2.15rem, 1.65rem + 2.1vw, 3.25rem);
-  --text-h1: clamp(1.85rem, 1.55rem + 1.1vw, 2.45rem);
-  --text-h2: clamp(1.45rem, 1.3rem + .52vw, 1.75rem);
-  --text-h3: clamp(1.2rem, 1.08rem + .36vw, 1.4rem);
-  --text-h4: clamp(1.08rem, 1.04rem + .2vw, 1.1875rem);
-  --text-lead: clamp(1.125rem, 1.06rem + .32vw, 1.25rem);
-  --text-body: clamp(1.0625rem, 1.01rem + .24vw, 1.1875rem);
+  /* Seven reading and interface sizes. Secondary roles share these sizes. */
+  --text-hero: clamp(2.75rem, 1.13rem + 5.34vw, 5.4rem);
+  --text-h1: clamp(2.375rem, 1.25rem + 3.75vw, 4.25rem);
+  --text-h2: clamp(1.875rem, 1.5rem + 1.25vw, 2.5rem);
+  --text-h3: clamp(1.5rem, 1.395rem + .37vw, 1.6875rem);
+  --text-body: clamp(1.1875rem, 1.11rem + .26vw, 1.3125rem);
+  --text-ui: clamp(1.035rem, .981rem + .18vw, 1.125rem);
+  --text-badge: clamp(.90625rem, .875rem + .12vw, .96875rem);
+  --text-h4: var(--text-body);
+  --text-lead: var(--text-body);
   --text-reading: var(--text-body);
-  --text-label: clamp(.9375rem, .875rem + .24vw, 1.0625rem);
-  --text-ui: var(--text-label);
-  --text-badge: clamp(.875rem, .85rem + .08vw, .90625rem);
+  --text-label: var(--text-ui);
   --text-wordmark: clamp(1.05rem, 1.32vw, 1.22rem);
-  --space-section: clamp(2.25rem, 3.5vw, 3rem);
+  --space-section: clamp(3rem, 2.2rem + 2.5vw, 4.75rem);
 
   /* Legacy Book/Card Art Tokens (Backward Compatibility) */
   --book-border: #0e2444;
@@ -163,6 +163,7 @@
    3. Accessibility & Base Reset
    -------------------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-block-start: 5.5rem; }
 
 body {
   margin: 0;
@@ -214,7 +215,7 @@ button, input, select { font: inherit; color: inherit; }
   position: absolute;
   top: .5rem;
   left: .6rem;
-  z-index: 10;
+  z-index: 41;
   padding: .6rem .9rem;
   background: var(--sheet);
   color: var(--heading);
@@ -285,9 +286,9 @@ button, input, select { font: inherit; color: inherit; }
 }
 
 .header-search-desktop {
-  flex: 1 1 12.5rem;
+  flex: 1 1 16rem;
   max-width: 19rem;
-  min-width: 10.5rem;
+  min-width: 16rem;
 }
 .header-search-form {
   display: flex;
@@ -315,7 +316,7 @@ button, input, select { font: inherit; color: inherit; }
   padding: .42rem 0;
   border: 0;
   background: transparent;
-  font-size: var(--text-label);
+  font-size: var(--text-ui);
 }
 .header-search-field input:focus { outline: none; }
 .header-search-field input::placeholder { color: var(--placeholder); opacity: 1; }
@@ -327,7 +328,7 @@ button, input, select { font: inherit; color: inherit; }
   border-radius: 4px;
   background: var(--sheet);
   color: var(--navy);
-  font: 600 var(--text-label)/1 var(--sans);
+  font: 600 var(--text-ui)/1 var(--sans);
   cursor: pointer;
 }
 .header-search-btn:hover {
@@ -363,7 +364,7 @@ button, input, select { font: inherit; color: inherit; }
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  font-size: var(--text-label);
+  font-size: var(--text-ui);
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
@@ -405,23 +406,24 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -.024em;
   line-height: 1.15;
 }
-h1 { font-size: var(--text-h1); line-height: 1.16; margin: .22em 0 .35em; }
-h2 { font-size: var(--text-h2); line-height: 1.22; margin: 1.25em 0 .45em; }
+h1 { font-size: var(--text-h1); line-height: 1.1; margin: .22em 0 .35em; }
+h2 { font-size: var(--text-h2); line-height: 1.18; margin: 1.25em 0 .45em; }
 h1 + h2 { margin-top: .45em; }
 h3, h4, h5, h6 { line-height: 1.26; letter-spacing: -.016em; }
 h3 { font-size: var(--text-h3); margin: .75em 0 .3em; }
 h4 { font-size: var(--text-h4); }
 h5, h6 { font-size: 1em; font-weight: 700; font-family: var(--sans); letter-spacing: 0; }
-h2, h3, h4 { scroll-margin-top: 5.5rem; }
 
 small { font-size: var(--text-label); }
 p { margin: .55em 0 1.05em; }
 main { overflow-wrap: anywhere; padding-block: 2rem; }
 main > :first-child,
+.search-results > :first-child,
 .info-page > :first-child,
 .connect > :first-child,
 .reader-main > :first-child { margin-top: 0; }
 main > :last-child,
+.search-results > :last-child,
 .info-page > :last-child,
 .connect > :last-child { margin-bottom: 0; }
 main :is(ul, ol):not(.topics):not(.scenario-list):not(.home-uses) {
@@ -681,6 +683,7 @@ main :is(ul, ol):not(.topics):not(.scenario-list):not(.home-uses) li {
   padding: .68rem 0;
   border: 0;
   background: transparent;
+  font-size: var(--text-ui);
 }
 .search-field input:focus { outline: none; }
 .search-field input::placeholder { color: var(--placeholder); opacity: 1; }
@@ -719,7 +722,7 @@ main :is(ul, ol):not(.topics):not(.scenario-list):not(.home-uses) li {
   text-decoration: underline;
   text-underline-offset: .18em;
 }
-.intro-card span { color: var(--slate); font-size: var(--text-ui); margin-top: .2rem; }
+.intro-card span { color: var(--slate); font-size: var(--text-body); margin-top: .2rem; }
 .intro-card:hover, .intro-card:focus-visible { border-color: var(--navy); }
 
 .section-heading, .agent-strip {
@@ -765,7 +768,7 @@ main :is(ul, ol):not(.topics):not(.scenario-list):not(.home-uses) li {
   color: var(--navy);
   text-decoration: underline;
 }
-.entries p, .profiles p { font-size: var(--text-ui); margin: .4em 0; }
+.entries p, .profiles p { font-size: var(--text-body); margin: .4em 0; }
 .aux-links, .topics { font-size: var(--text-ui); }
 
 .agent-strip { margin-block: var(--space-section) 1rem; }
@@ -861,10 +864,11 @@ main :is(ul, ol):not(.topics):not(.scenario-list):not(.home-uses) li {
 /* --------------------------------------------------------------------------
    11. Reader View (Optimized for Long-Form Reading & Low Vision)
    -------------------------------------------------------------------------- */
-.info-page, main > p { max-width: 70ch; }
+.info-page, main > p, .search-results > p { max-width: 70ch; }
 .info-page { font-size: var(--text-reading); }
 .info-page.privacy-page { max-width: 62rem; }
 .privacy-page > :is(p, ul, ol, h2, h3) { max-width: 70ch; }
+.privacy-page > :not(h1) + h2 { margin-block-start: var(--space-section); }
 .breadcrumb, .local-nav a, summary { font-size: var(--text-ui); }
 .breadcrumb { margin: 0 0 1.25rem; color: var(--slate); }
 
@@ -956,12 +960,13 @@ main :is(ul, ol):not(.topics):not(.scenario-list):not(.home-uses) li {
 .meta { margin: .25rem 0 .65rem; }
 .material-card:not(.handbook-card) { padding: 1.15rem 0; }
 .material-card + .material-card:not(.handbook-card) { margin-top: .2rem; }
-.material-card:not(.handbook-card) :is(h2, h3) { font-size: var(--text-h3); margin: .15em 0 .25em; }
-.material-card p { max-width: 72ch; margin: .35em 0; font-size: var(--text-ui); }
+.material-card:not(.handbook-card) :is(h2, h3) { font-size: var(--text-h3); line-height: 1.28; margin: .15em 0 .25em; }
+.material-card p { max-width: 70ch; margin: .35em 0; font-size: var(--text-body); }
+.material-card :is(.meta, .matching-section-link) { font-size: var(--text-ui); }
 .matching-section-link { margin: .5rem 0 .15rem; font-weight: 500; }
 .search-pagination { margin-block: 1.5rem 1rem; font-weight: 600; }
 .search-pagination a { display: inline-flex; align-items: center; min-height: 2.75rem; }
-.method-fit { max-width: 72ch; margin: .6rem 0; font-size: var(--text-ui); }
+.method-fit { max-width: 70ch; margin: .6rem 0; font-size: var(--text-body); }
 .method-fit dd { margin: .15rem 0 .55rem; }
 
 blockquote, .recovery, .question-routes {
@@ -976,6 +981,11 @@ blockquote, .recovery, .question-routes {
   border-radius: 0 4px 4px 0;
   margin-block: 1.15rem;
 }
+.search-results > :is(section, aside, nav),
+.search-results > :not(.material-card) + article.material-card {
+  margin-block-start: var(--space-section);
+}
+.search-results > :is(section, aside, nav) > h2:first-child { margin-block-start: 0; }
 
 dt { font-weight: 600; color: var(--heading); }
 dd { margin: .2rem 0 1rem; }
@@ -1035,7 +1045,6 @@ code { overflow-wrap: anywhere; }
 .decision-link small { display: block; color: var(--slate); font-size: var(--text-label); }
 .scenario-list a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .scenario-list a[aria-current] { font-weight: 700; text-decoration: underline; text-decoration-color: var(--tab); }
-#first-question { scroll-margin-top: 5.5rem; }
 #question-text,
 #demo-question-text { font-family: var(--sans); }
 .more { margin-top: 1.25rem; }
@@ -1053,7 +1062,8 @@ code { overflow-wrap: anywhere; }
   background: var(--wash);
   border-color: var(--navy);
 }
-.connect-step { margin-top: 1.5rem; padding-top: 1.15rem; border-top: 1px solid var(--rule); }
+.client-setup, .connect-step { margin-block-start: var(--space-section); }
+.connect-step { padding-top: 1.15rem; border-top: 1px solid var(--rule); }
 .scenario-picker,
 .connection-reference {
   margin: 1.25rem 0;
@@ -1085,7 +1095,7 @@ code { overflow-wrap: anywhere; }
   padding: .2rem .56rem;
   border-radius: 3px;
   font: 600 var(--text-badge)/1.3 var(--mono);
-  letter-spacing: .02em;
+  letter-spacing: .04em;
   white-space: nowrap;
 }
 .genre-badge--case { background: var(--badge-case-bg); color: var(--badge-case-ink); }
@@ -1098,7 +1108,7 @@ code { overflow-wrap: anywhere; }
 /* Dual-Contour Handbook Catalogue */
 .catalogue-tabs { position: relative; margin: 1.35rem 0 2rem; }
 .catalogue-panel { display: none; min-width: 0; }
-.rubric-section { margin: 1.75rem 0; }
+.rubric-section { margin-block: var(--space-section); }
 .rubric-section h2 { margin: 0 0 .85rem; font-size: var(--text-h2); }
 .rubric-count { color: var(--slate); font-family: var(--sans); font-size: .82em; font-weight: 500; }
 .agent-contour-note {
@@ -1144,8 +1154,8 @@ code { overflow-wrap: anywhere; }
 .handbook-card .card-when,
 .handbook-card .card-get {
   margin: 0;
-  font-size: var(--text-ui);
-  line-height: 1.5;
+  font-size: var(--text-body);
+  line-height: 1.6;
 }
 
 /* Unit Reader: At a Glance & AI Routing Spec Banner */
@@ -1242,7 +1252,7 @@ code { overflow-wrap: anywhere; }
   border: 1px solid var(--strip-mark-border);
   border-radius: .65rem;
 }
-.server-card small { font-family: var(--mono); opacity: .9; }
+.server-card small { font-family: var(--sans); }
 
 .copy-row input {
   min-height: 2.75rem;
@@ -1315,7 +1325,7 @@ code { overflow-wrap: anywhere; }
 }
 .contrast-card li {
   margin-block: .32rem;
-  font-size: var(--text-ui);
+  font-size: var(--text-body);
 }
 .contrast-links {
   margin: .75rem 0 0;
@@ -1581,8 +1591,8 @@ code { overflow-wrap: anywhere; }
 .scenario-card p {
   margin: 0 0 .85rem;
   color: var(--ink);
-  font-size: var(--text-ui);
-  line-height: 1.55;
+  font-size: var(--text-body);
+  line-height: 1.6;
 }
 .scenario-card-meta {
   display: flex;
@@ -1646,9 +1656,11 @@ code { overflow-wrap: anywhere; }
 /* --------------------------------------------------------------------------
    14. Responsive Breakpoints (Tablet, Mobile, Touch)
    -------------------------------------------------------------------------- */
-@media (max-width: 72rem) {
+@media (max-width: 78rem) {
+  html { scroll-padding-block-start: 8rem; }
   .head-row { flex-wrap: wrap; padding-block: .5rem; }
   .top-nav { width: 100%; flex-wrap: wrap; column-gap: clamp(.75rem, 2.5vw, 1.25rem); }
+  .local-nav { top: 8rem; max-height: calc(100vh - 8.75rem); }
 }
 
 @media (max-width: 52rem) {
@@ -1676,6 +1688,8 @@ code { overflow-wrap: anywhere; }
 @media (max-width: 48rem) {
   .header-search-desktop { display: none; }
   .mobile-search { display: block; }
+  .mobile-search[open] { flex-basis: 100%; }
+  html:has(.mobile-search[open]) { scroll-padding-block-start: 16.5rem; }
 }
 
 @media (max-width: 42rem) {
@@ -1704,12 +1718,15 @@ code { overflow-wrap: anywhere; }
   .privacy-table tbody th { white-space: normal; }
 }
 
-@media (max-width: 33rem) {
-  .brand-full { display: none; }
-  .brand-short { display: inline; }
+/* The full wordmark and navigation can occupy four rows just above 30rem. */
+@media (min-width: 30rem) and (max-width: 33rem) {
+  html { scroll-padding-block-start: 13.25rem; }
 }
 
 @media (max-width: 30rem) {
+  html { scroll-padding-block-start: 10.75rem; }
+  .brand-full { display: none; }
+  .brand-short { display: inline; }
   .top-nav {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(max-content, 1fr);

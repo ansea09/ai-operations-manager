@@ -66,13 +66,12 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             if corpus_status.get('status') == 'ok' and snapshot in (None, corpus_status['snapshot']):
                 edition_data = corpus_status['data']
                 visible_snapshot = corpus_status['snapshot']
-        resolved_version = version or (edition_data.get('server_version', '') if edition_data else '') or __version__
         c_base = canonical_base(request)
         effective_robots = robots or ('noindex' if status >= 400 else '')
         canonical_url = (c_base + canonical_path) if (c_base and canonical_path and status < 400) else ''
         og_img = (c_base + OG_CARD_PATH) if (official and c_base) else ((c_base + '/assets/icon-512-light.png') if c_base else '')
         body = layout(title, content, visible_snapshot, public=public is not None, section=section,
-                      catalogue=catalogue, search=search_form, version=resolved_version, official=official,
+                      catalogue=catalogue, search=search_form, version=version, official=official,
                       edition_data=edition_data, contact_label=feedback.contact_label if feedback.enabled else '',
                       scenario=scenario, unit_count=unit_count, description=description or DEFAULT_META_DESCRIPTION,
                       canonical_url=canonical_url, robots=effective_robots, og_type=og_type,
@@ -1625,7 +1624,8 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                           'detail_level': args['detail_level'], 'limit': args['limit']}
             parameters.update({name: args[name] for name in ('publication', 'kind', 'topic') if name in args})
             content += '<p class="search-pagination">' + anchor('/search?' + urlencode(parameters), 'Next page') + '</p>'
-        return await page('Search', content, snapshot, status=400 if rejected else 200, search_form='',
+        return await page('Search', '<div class="search-results">' + content + '</div>',
+                    snapshot, status=400 if rejected else 200, search_form='',
                     catalogue=contents_url(publication, snapshot), section='catalogue',
                     corpus_status=search_corpus_status,
                     description='Search results in the Applied Operations Management Handbook.',

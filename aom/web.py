@@ -835,7 +835,7 @@ def layout(title, content, snapshot, *, public, section='', catalogue='/catalogu
         search_tools = '<details class="footer-search"><summary>Find a method</summary>' + search_tools + '</details>'
     edition = ''
     if snapshot:
-        label = ('Library edition ' + version) if version else ('Edition ' + snapshot[:12])
+        label = 'Library edition ' + (version or snapshot[:12])
         edition = ('<details class="edition"><summary>' + escape(label) + '</summary>'
                    '<code>' + escape(snapshot) + '</code></details>')
     footer = (publisher_footer(edition, edition_data) if official else

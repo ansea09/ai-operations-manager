@@ -17,14 +17,14 @@ for directory in (ROOT, ROOT/'scripts'):
     if str(directory) not in sys.path:
         sys.path.insert(0, str(directory))
 from prepare_internal_selection import parse_metadata as _parse, mapped_metadata, selection_bytes, text
-from aom import __version__
 from aom.branding import BOOK_TITLE
 from aom.common import AOMError, sha256_bytes
 from aom.profiles import selection_identity
 from aom.snapshot import PUBLIC_SCOPE, PUBLIC_SCOPES, PUBLIC_SELECTION_VERSION, PUBLIC_LICENSE_PATHS, _relative_file, _json
 
+# A presentation-only server patch can serve the same cited library edition.
 PUBLICATION = {'id':'AOM.Library','title':BOOK_TITLE,
-               'version':__version__,'language':'en'}
+               'version':'0.33.2','language':'en'}
 
 
 def parse_metadata(raw):
