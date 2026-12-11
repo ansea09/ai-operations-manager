@@ -18,16 +18,16 @@ applicability:
   - A date or confidence level for tracked tasks is being used to promise delivery, launch or acceptance.
 source_refs:
   - id: AOM-PUBLIC-CORPUS
-    description: P06 connects the forecast population to a promise. P01 defines the receiving condition. The dependency example is an AOM construction.
+    description: P09 connects the forecast population to a promise. P03 defines the receiving condition. The dependency example is an AOM construction.
 relations:
   - type: explains
-    target: OM.P06
+    target: OM.P09
     note: A date for a subset of work can be mistaken for the date of the promised result.
   - type: explains
-    target: OM.P01
+    target: OM.P03
     note: The receiving condition determines which work must be accounted for.
   - type: shows_boundary
-    target: OM.P11
+    target: OM.P14
     note: Work can be recorded accurately and still be excluded from a particular forecast.
 ---
 
@@ -61,4 +61,4 @@ Change one fact. An earlier check covers exactly this configuration under the re
 
 Give the owner a short coverage table and four separate statements where applicable. Record the requested date, the scenario being calculated, the forecast for the scope actually covered and the commitment already in force. Identify the missing condition most likely to change the decision, its source and the latest useful time to check it.
 
-Use [OM.P01](../patterns/OM.P01-frame-the-accepted-result.md) if the receiving event is unclear. Use [OM.P06](../patterns/OM.P06-reconcile-scope-forecast-and-promise.md) to update the forecast or bring a proposed change of scope or date to someone authorized to negotiate it. If all necessary steps are already covered and the claim fits the forecast, retain it. Investigate forecasting accuracy separately if that is still in doubt.
+Use [OM.P03](../patterns/OM.P03-frame-the-agreed-result.md) if the receiving event is unclear. Use [OM.P09](../patterns/OM.P09-reconcile-scope-forecast-and-promise.md) to update the forecast or bring a proposed change of scope or date to someone authorized to negotiate it. If all necessary steps are already covered and the claim fits the forecast, retain it. Investigate forecasting accuracy separately if that is still in doubt.

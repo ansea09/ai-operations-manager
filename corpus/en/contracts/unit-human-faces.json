@@ -283,7 +283,7 @@
       "what_you_get": "An incentive-distortion model exposing cherry-picking, premature closure, and sandbagging before you lock in quarterly KPI targets.",
       "paired_scenario_id": "pmo-1"
     },
-    "OM.P01": {
+    "OM.P03": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
       "reading_minutes": 4,
@@ -291,7 +291,7 @@
       "what_you_get": "A crisp acceptance agreement naming the recipient, usable deliverable, verification check, required client inputs, and boundary of responsibility.",
       "paired_scenario_id": "pm-1"
     },
-    "OM.P02": {
+    "OM.P04": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
       "reading_minutes": 17,
@@ -299,7 +299,7 @@
       "what_you_get": "A reproducible evidence audit showing what the current records prove, what they hide, and the single sharpest check to close the gap.",
       "paired_scenario_id": "pm-2"
     },
-    "OM.P03": {
+    "OM.P06": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
       "reading_minutes": 16,
@@ -307,7 +307,7 @@
       "what_you_get": "A step-by-step constraint diagnosis that isolates the true limiting factor and picks the smallest test or action that moves end-to-end output.",
       "paired_scenario_id": "dm-1"
     },
-    "OM.P04": {
+    "OM.P07": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
       "reading_minutes": 13,
@@ -315,7 +315,7 @@
       "what_you_get": "A proportionate start-or-hold decision checklist separating a safe preparatory slice from premature full admission into active work.",
       "paired_scenario_id": "tl-1"
     },
-    "OM.P05": {
+    "OM.P08": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
       "reading_minutes": 25,
@@ -323,7 +323,7 @@
       "what_you_get": "A practical work-release rule and shared-capacity schedule that reserves space for returns and urgent support without starving commitments.",
       "paired_scenario_id": "plan-sprint"
     },
-    "OM.P06": {
+    "OM.P09": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
       "reading_minutes": 15,
@@ -331,7 +331,7 @@
       "what_you_get": "A defensible date range or scope trade-off backed by remaining work, real calendars, and explicit conditions ready to send to stakeholders.",
       "paired_scenario_id": "answer-in-progress"
     },
-    "OM.P07": {
+    "OM.P10": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
       "reading_minutes": 12,
@@ -339,7 +339,7 @@
       "what_you_get": "An expedite admission protocol that verifies urgency, names which promise slips, plans recovery, and notifies affected owners upfront.",
       "paired_scenario_id": "plan-sprint"
     },
-    "OM.P08": {
+    "OM.P11": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
       "reading_minutes": 5,
@@ -347,7 +347,7 @@
       "what_you_get": "A closure verification checklist separating technical deployment from formal recipient acceptance and tracking any remaining open obligations.",
       "paired_scenario_id": "pops-3"
     },
-    "OM.P09": {
+    "OM.P12": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
       "reading_minutes": 13,
@@ -355,7 +355,7 @@
       "what_you_get": "An apples-to-apples option table comparing real cash impact, shared specialist load, transition effort, and fallback risk over one period.",
       "paired_scenario_id": "pops-2"
     },
-    "OM.P10": {
+    "OM.P13": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
       "reading_minutes": 12,
@@ -363,7 +363,7 @@
       "what_you_get": "A bounded trial design with clear baseline comparisons, safety guardrails, and explicit stop/keep/revise rules before scaling.",
       "paired_scenario_id": "dm-2"
     },
-    "OM.P11": {
+    "OM.P14": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
       "reading_minutes": 12,
@@ -371,7 +371,7 @@
       "what_you_get": "An invisible-work audit that surfaces hidden enabling load without punishing helpful work or double-counting capacity.",
       "paired_scenario_id": "pops-1"
     },
-    "OM.P12": {
+    "OM.P15": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
       "reading_minutes": 14,
@@ -379,7 +379,7 @@
       "what_you_get": "A 1-page cross-team handoff agreement separating 'sent,' 'received,' 'ownership accepted,' and 'final result signed off.'",
       "paired_scenario_id": "dm-3"
     },
-    "OM.P13": {
+    "OM.P02": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
       "reading_minutes": 17,
@@ -387,7 +387,7 @@
       "what_you_get": "A request-qualification brief separating observed facts, assumed causes, and requested solutions so you commit only to a justified next step.",
       "paired_scenario_id": "pops-2"
     },
-    "OM.P14": {
+    "OM.P16": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
       "reading_minutes": 20,
@@ -395,7 +395,7 @@
       "what_you_get": "A focused next-step plan naming the exact output, recipient, time window, required inputs, and what is explicitly deferred.",
       "paired_scenario_id": "plan-day"
     },
-    "OM.P15": {
+    "OM.P17": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
       "reading_minutes": 13,
@@ -403,7 +403,7 @@
       "what_you_get": "A factual operating-flow map reconstructing real steps, handoffs, rework loops, and shared bottlenecks sufficient to make a decision.",
       "paired_scenario_id": "diagnose-case"
     },
-    "OM.P16": {
+    "OM.P18": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
       "reading_minutes": 10,
@@ -411,7 +411,7 @@
       "what_you_get": "A recipient-use audit revealing which artifacts drive real decisions, which require hidden rework, and which meetings or reports to cut.",
       "paired_scenario_id": "pops-1"
     },
-    "OM.P17": {
+    "OM.P19": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
       "reading_minutes": 14,
@@ -419,7 +419,7 @@
       "what_you_get": "A practice-adoption check distinguishing 'rule announced' from 'used with coaching' and 'sustained independently in real work.'",
       "paired_scenario_id": "pmo-3"
     },
-    "OM.P18": {
+    "OM.P20": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
       "reading_minutes": 21,
@@ -427,7 +427,7 @@
       "what_you_get": "A signal-response protocol separating immediate customer containment from root-cause checks and preventing knee-jerk process tampering.",
       "paired_scenario_id": "dm-2"
     },
-    "OM.P19": {
+    "OM.P21": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
       "reading_minutes": 16,
@@ -435,7 +435,7 @@
       "what_you_get": "A portfolio reconciliation table sequencing starts, protecting live service buffers, and surfacing explicit trade-offs for leadership.",
       "paired_scenario_id": "pmo-2"
     },
-    "OM.P20": {
+    "OM.P22": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
       "reading_minutes": 15,

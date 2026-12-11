@@ -583,11 +583,11 @@ class PublicEfficientReadingTests(unittest.IsolatedAsyncioTestCase):
             'list_publications': {**pinned, 'limit': 1},
             'get_table_of_contents': {**pinned, 'publication': 'AOM.Library'},
             'search': {**pinned, 'query': 'work request', 'detail_level': 'compact'},
-            'read_pattern': {**pinned, 'pattern_id': 'OM.P13', 'detail_level': 'compact'},
+            'read_pattern': {**pinned, 'pattern_id': 'OM.P02', 'detail_level': 'compact'},
             'read_section': {**pinned, 'publication': 'AOM.Library', 'section': 'OM.G05'},
             'read_materials': {**pinned, 'publication': 'AOM.Library', 'units': ['OM.G05'],
                                'detail_level': 'compact', 'max_bytes': 4096},
-            'backlinks': {**pinned, 'id': 'OM.P13'},
+            'backlinks': {**pinned, 'id': 'OM.P02'},
         }
         origin = 'https://efficient.example'
         app = create_app(self.store, public=PublicHosting(origin, burst=1000, rate_per_second=1000))

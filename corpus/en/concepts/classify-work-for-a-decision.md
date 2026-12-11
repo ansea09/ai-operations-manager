@@ -29,10 +29,10 @@ source_refs:
     description: Authored principles for choosing a whole or part for a decision, preserving the remaining scope and checking what a change in detail permits one to forecast or count.
 relations:
   - type: explains
-    target: OM.P15
+    target: OM.P17
     note: Separate classes only where routing, provision or receiving conditions affect the model.
   - type: explains
-    target: OM.P14
+    target: OM.P16
     note: The intended decision selects a useful distinction and its evidence.
 ---
 
@@ -73,9 +73,9 @@ Keep the parent when it still answers a question about the whole. If two success
 <a id="OM.G02:forecast-and-count-after-decomposition"></a>
 ## Forecast and count after decomposition
 
-Dividing the work can reveal a test that must precede integration or an unknown that a trial can resolve. That new information can support a forecast for the next part while later work remains provisional. To forecast when the whole result will be available, account for the order of the parts, access to shared people or equipment, waiting, integration and possible returns. Two tests that each occupy the same device for six hours require twelve device-hours in total. Their finish date also depends on the device's available windows and when each build arrives. [Reconcile scope, forecast and promise](../patterns/OM.P06-reconcile-scope-forecast-and-promise.md).
+Dividing the work can reveal a test that must precede integration or an unknown that a trial can resolve. That new information can support a forecast for the next part while later work remains provisional. To forecast when the whole result will be available, account for the order of the parts, access to shared people or equipment, waiting, integration and possible returns. Two tests that each occupy the same device for six hours require twelve device-hours in total. Their finish date also depends on the device's available windows and when each build arrives. [Reconcile scope, forecast and promise](../patterns/OM.P09-reconcile-scope-forecast-and-promise.md).
 
-Check the complete result against its own receiving conditions. Four closed tasks out of five tell the owner how many tasks closed. The remaining task could be the first check of whether the parts work together, and it could consume more effort than the other four combined. For throughput, compare the same population, unit, entry and exit events across periods. If the team starts counting checks that used to be steps within one item, establish which historical data still support a service level expectation for an item of the newly defined kind. Forecast the whole release against its own scope and completion event. Count the shared device demand once and count the crew's delivery when the crew's receiving condition is met. [Qualify the evidence](../patterns/OM.P02-qualify-the-evidence.md).
+Check the complete result against its own receiving conditions. Four closed tasks out of five tell the owner how many tasks closed. The remaining task could be the first check of whether the parts work together, and it could consume more effort than the other four combined. For throughput, compare the same population, unit, entry and exit events across periods. If the team starts counting checks that used to be steps within one item, establish which historical data still support a service level expectation for an item of the newly defined kind. Forecast the whole release against its own scope and completion event. Count the shared device demand once and count the crew's delivery when the crew's receiving condition is met. [Qualify the evidence](../patterns/OM.P04-qualify-the-evidence.md).
 
 <a id="OM.G02:version-group-release-item-and-release-type"></a>
 ## Version group, release item and Release type
@@ -88,7 +88,7 @@ In Jira Cloud the Releases feature manages Version records. An issue can name se
 | One work item to coordinate a release | The work of preparing and releasing a particular version for a named audience, its scope, responsibility, continuation rule and completion condition | Link the work that contributes to this result. The native Version record can represent the work item if the team adopts that convention and maintains the agreed information there or through links. |
 | A local work-item type called **Release** | The criterion for classifying release work items, such as the items for preparing versions 8 and 9 | Apply the type to those units. A Story, Bug or Task associated with either version retains its own type. |
 
-For example, one capability can arrive in several releases, and one release can carry changes for several initiatives. Use explicit links for contributions, dependencies and commitments. For a report that needs a delivery count, read and apply [P02, Qualify the Evidence](../patterns/OM.P02-qualify-the-evidence.md) to establish the counted event and audience. A version query identifies associated issues. Reconcile mirrored records before counting distinct work items. Class membership alone leaves open whether each linked item is part of the release scope or a dependency. A manifest supplies component versions. A package and evidence from its checks and availability support the release decision. An issue linked to two versions contributes one item to the combined population and incurs its actual work cost once. [Flow units](operations-concepts-and-distinctions.md#OM.G07:flow-unit-work-item-and-work-product) and [release candidates](operations-concepts-and-distinctions.md#OM.G07:software-configuration-and-release-candidate).
+For example, one capability can arrive in several releases, and one release can carry changes for several initiatives. Use explicit links for contributions, dependencies and commitments. For a report that needs a delivery count, read and apply [P04, Qualify the Evidence](../patterns/OM.P04-qualify-the-evidence.md) to establish the counted event and audience. A version query identifies associated issues. Reconcile mirrored records before counting distinct work items. Class membership alone leaves open whether each linked item is part of the release scope or a dependency. A manifest supplies component versions. A package and evidence from its checks and availability support the release decision. An issue linked to two versions contributes one item to the combined population and incurs its actual work cost once. [Flow units](operations-concepts-and-distinctions.md#OM.G07:flow-unit-work-item-and-work-product) and [release candidates](operations-concepts-and-distinctions.md#OM.G07:software-configuration-and-release-candidate).
 
 <a id="OM.G02:distinguish-why-work-was-outside-the-plan"></a>
 ## Distinguish why work was outside the plan
@@ -103,7 +103,7 @@ Use an origin distinction when it changes the next operating decision. A common 
 
 These are useful origins, not a mandatory mutually exclusive taxonomy. A late-recorded external request can also have been missing from a particular plan. Keep the dimensions separate when both matter: what was known at planning, why work is necessary now, whether an applicable rule makes it urgent, whether it has started, where its load is already counted and which commitment is affected. “Unplanned” alone grants no permission to start and does not establish that the work was unforeseeable or cannot be stopped.
 
-For a small decision, a few evidenced episodes and their consequences can suffice. If choosing an allowance or forecasting a period requires frequency and demand, preserve the population, interval, denominator, unknowns and overlapping contributions. Do not start from a universal contingency percentage. [OM.P11](../patterns/OM.P11-discover-and-account-for-invisible-work.md) can recover omitted work; [OM.P13](../patterns/OM.P13-ground-and-qualify-a-work-request.md) can reconsider its current grounds.
+For a small decision, a few evidenced episodes and their consequences can suffice. If choosing an allowance or forecasting a period requires frequency and demand, preserve the population, interval, denominator, unknowns and overlapping contributions. Do not start from a universal contingency percentage. [OM.P14](../patterns/OM.P14-discover-and-account-for-invisible-work.md) can recover omitted work; [OM.P02](../patterns/OM.P02-ground-and-qualify-a-work-request.md) can reconsider its current grounds.
 
 <a id="OM.G02:constructed-examples"></a>
 ## Constructed examples

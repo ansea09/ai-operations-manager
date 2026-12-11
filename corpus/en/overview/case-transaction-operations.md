@@ -33,37 +33,37 @@ source_refs:
     description: Selected communication passages inform a sufficient request, separately actionable points, necessary conditions and a concrete next step without invented authority.
 relations:
   - type: explains
-    target: OM.P13
+    target: OM.P02
     note: Establish the change or decision the requester needs, its recipient, constraints and evidence of a usable result.
   - type: explains
-    target: OM.P14
+    target: OM.P16
     note: Choose the next useful operation and prepare its inputs, performer, work product and receiving use.
   - type: explains
-    target: OM.P02
+    target: OM.P04
     note: Separate recorded status, evidence, authorized decision, executed effect and remaining unknowns.
   - type: explains
-    target: OM.P04
+    target: OM.P07
     note: Prepare and admit the next useful case operation without hiding received demand or requiring all final inputs before investigation.
   - type: explains
-    target: OM.P05
+    target: OM.P08
     note: Fit clarification, review, execution and communication into eligible resource windows and preserve existing commitments.
   - type: explains
-    target: OM.P06
+    target: OM.P09
     note: Reconcile the promised decision or completed transaction with actual terms, remaining work and feasible timing.
   - type: explains
-    target: OM.P09
+    target: OM.P12
     note: Compare authorized, feasible continuations with recipient effort, displaced work and dated financial consequences.
   - type: explains
-    target: OM.P11
+    target: OM.P14
     note: Recover work done through correspondence, exception handling, reconciliation and support outside the visible queue.
   - type: explains
-    target: OM.P12
+    target: OM.P15
     note: Make the receiving operation and any remaining responsibility visible across internal and external handoffs.
   - type: explains
-    target: OM.P16
+    target: OM.P18
     note: Follow the result into the recipient's actual use where closure evidence leaves that question open.
   - type: explains
-    target: OM.P18
+    target: OM.P20
     note: Interpret aging, returns and closure signals using their event populations and an actionable response window.
 ---
 
@@ -217,16 +217,16 @@ Use the route that addresses the live uncertainty. Read the chosen method comple
 
 | Working question | Method and immediate work product |
 |---|---|
-| What problem is this request meant to resolve? | P13: a grounded request with subject, recipient, desired change, constraints and evidence of the needed result. |
-| What should happen next, and by what method? | P14: the next useful operation, sufficient inputs, eligible performer, resulting work product and receiving use. |
-| Does this status establish that the change happened? | P02: a bounded account of the evidence, the claim it supports and the particular remaining unknown. |
-| Can this incomplete case make useful progress? | P04: readiness for the next operation, the exact missing prerequisite and a permitted investigation or continuation. |
-| Which queue or resource limits completion? | P05, with P11 where work is hidden: the shared workload, usable windows, return work and a feasible admission or sequencing decision. |
-| Can we promise a decision or executed result by this date? | P06: the actual promised outcome, timing basis, uncertainty, existing commitments and supported offer or revision. |
-| Who receives the work after this review? | P12: an actionable handoff with current evidence, remaining work, receiving operation and the responsibility retained under the actual rule. |
-| Is another permitted option better for this case? | P09: a comparison of feasible continuations, recipient burden, displacement and financial consequences where relevant. |
-| Did the recipient get a usable result? | P16: the receiving episode, supported outcome and justified continuation. |
-| What does rising return or closure volume mean? | P18: a signal with its population and competing explanations, followed by a proportionate check or timely response. |
+| What problem is this request meant to resolve? | P02: a grounded request with subject, recipient, desired change, constraints and evidence of the needed result. |
+| What should happen next, and by what method? | P16: the next useful operation, sufficient inputs, eligible performer, resulting work product and receiving use. |
+| Does this status establish that the change happened? | P04: a bounded account of the evidence, the claim it supports and the particular remaining unknown. |
+| Can this incomplete case make useful progress? | P07: readiness for the next operation, the exact missing prerequisite and a permitted investigation or continuation. |
+| Which queue or resource limits completion? | P08, with P14 where work is hidden: the shared workload, usable windows, return work and a feasible admission or sequencing decision. |
+| Can we promise a decision or executed result by this date? | P09: the actual promised outcome, timing basis, uncertainty, existing commitments and supported offer or revision. |
+| Who receives the work after this review? | P15: an actionable handoff with current evidence, remaining work, receiving operation and the responsibility retained under the actual rule. |
+| Is another permitted option better for this case? | P12: a comparison of feasible continuations, recipient burden, displacement and financial consequences where relevant. |
+| Did the recipient get a usable result? | P18: the receiving episode, supported outcome and justified continuation. |
+| What does rising return or closure volume mean? | P20: a signal with its population and competing explanations, followed by a proportionate check or timely response. |
 
 A sufficient case account can be short: **requested result → established facts → effective decision and authority → executed effects → remaining uncertainty or duty → next action and receiving result**. Keep only the fields needed for the current use; the arrows express questions to reconcile, not a required workflow engine.
 
@@ -239,13 +239,13 @@ The following cases are independently constructed teaching examples. Their rules
 
 A 180-unit reimbursement is approved for the recorded beneficiary. The payment instruction timed out. The case is marked “paid,” but the operator has neither a settlement record nor evidence of nonexecution. The processor supports lookup by the original transaction reference; a confirmed unexecuted instruction may be retried under the existing approval, while a settled one must not be paid again.
 
-Use P02 to establish the instruction's outcome, then P12 if a receiving operations team must reconcile it. The next step is the authorized lookup by reference. Its work product is a reconciliation that identifies the beneficiary, amount, outcome evidence and permitted continuation. If settled, use the agreed settlement and delivery evidence to determine completion. If unexecuted, retry under the existing rule and check the result. If still unknown, preserve that status and use the established investigation route. Neither the timeout nor the tracker label justifies a duplicate payment or a claim of completed reimbursement.
+Use P04 to establish the instruction's outcome, then P15 if a receiving operations team must reconcile it. The next step is the authorized lookup by reference. Its work product is a reconciliation that identifies the beneficiary, amount, outcome evidence and permitted continuation. If settled, use the agreed settlement and delivery evidence to determine completion. If unexecuted, retry under the existing rule and check the result. If still unknown, preserve that status and use the established investigation route. Neither the timeout nor the tracker label justifies a duplicate payment or a claim of completed reimbursement.
 
 ### A missing input for one decision does not stop every operation
 
 An account correction requires evidence of the correct address before execution. The request identifies the account and discrepancy, but the supporting file is unreadable. The same service authorizes staff to retrieve the original file from its existing protected case store; the file is available there. There is no unresolved identity or permission question.
 
-Use P04 for the next useful operation. Retrieve and inspect the available file rather than ask the customer to upload it again. The resulting work product is usable evidence for the correction, with the relevant version and applicability. If that evidence suffices, execute through the existing authorized route. If it does not, request only the additional fact needed. If the address change affects an already approved payment destination, reopen that dependent check before changing the payment; the unrelated identity check need not be repeated without a changed premise.
+Use P07 for the next useful operation. Retrieve and inspect the available file rather than ask the customer to upload it again. The resulting work product is usable evidence for the correction, with the relevant version and applicability. If that evidence suffices, execute through the existing authorized route. If it does not, request only the additional fact needed. If the address change affects an already approved payment destination, reopen that dependent check before changing the payment; the unrelated identity check need not be repeated without a changed premise.
 
 ### A supported refusal can complete a decision service
 
@@ -257,7 +257,7 @@ Use the current evidence and rule to issue the determination. Explain the releva
 
 Two ready cases each need twenty minutes from the same qualified reviewer and ten minutes from the same executing operator after review. Both resources are available from 14:00 to 15:00; submission to the external service must occur by 14:45, and the supplied completion rule is accepted submission. The ten-minute execution includes confirmation of accepted submission; there is no additional acknowledgment delay in this constructed case. Review A from 14:00–14:20, execute A from 14:20–14:30, review B from 14:20–14:40 and execute B from 14:40–14:50. One case misses the cutoff despite each resource having no more than an hour of total load.
 
-No sequence using these two resources can submit both by 14:45: the second review cannot finish before 14:40, leaving its ten-minute execution too late. Use P06 to keep the existing promise and consequence visible, and P05 to test another eligible resource arrangement or an earlier start. A promise revision needs the authority provided by the service terms. If the cutoff moves to 15:00 with all other facts unchanged, the displayed sequence supports both submissions. A later settlement promise would require its own downstream basis.
+No sequence using these two resources can submit both by 14:45: the second review cannot finish before 14:40, leaving its ten-minute execution too late. Use P09 to keep the existing promise and consequence visible, and P08 to test another eligible resource arrangement or an earlier start. A promise revision needs the authority provided by the service terms. If the cutoff moves to 15:00 with all other facts unchanged, the displayed sequence supports both submissions. A later settlement promise would require its own downstream basis.
 
 <a id="OM.G16:limits-and-recheck"></a>
 ## When to reconsider the account

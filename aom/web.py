@@ -348,12 +348,12 @@ def ai_contrast_block(reading_urls=None, *, example_link='', include_demo_cta=Fa
     if not c02_url and example_link:
         if match := EXAMPLE_HREF_RE.search(example_link):
             c02_url = unescape(match.group(1))
-    p12_url = reading_urls.get('OM.P12') if reading_urls else None
+    p12_url = reading_urls.get('OM.P15') if reading_urls else None
     refs = [
         f'<a href="{escape(c02_url, quote=True)}">Worked example (OM.C02)</a>'
         if c02_url else '<code>OM.C02</code> (open-request reply)',
-        f'<a href="{escape(p12_url, quote=True)}">Handoff check (OM.P12)</a>'
-        if p12_url else '<code>OM.P12</code> (handoff confirmation)',
+        f'<a href="{escape(p12_url, quote=True)}">Handoff check (OM.P15)</a>'
+        if p12_url else '<code>OM.P15</code> (handoff confirmation)',
     ]
     if include_demo_cta:
         refs.append('<a href="/connect?scenario=pm-2">Try the 60-second demo →</a>')
@@ -374,7 +374,7 @@ def ai_contrast_block(reading_urls=None, *, example_link='', include_demo_cta=Fa
         '<h3>AI + AOM Handbook</h3>'
         '<ul>'
         '<li>Separates what you can honestly tell the customer now from what to check before promising a date (<code>OM.C02</code>).</li>'
-        '<li>Distinguishes work completed internally from confirmed handoff receipt by the next team (<code>OM.P12</code>).</li>'
+        '<li>Distinguishes work completed internally from confirmed handoff receipt by the next team (<code>OM.P15</code>).</li>'
         '<li>Prepares a usable message or review brief while keeping your case facts inside your own chat.</li>'
         '</ul></div></div>' + ref_line + '</section>'
     )
@@ -645,8 +645,8 @@ def home_introduction(catalogue_url, reading_urls, *, show_book, mcp_url=PUBLIC_
         + '</section>'
     )
     contrast = ai_contrast_block(reading_urls, include_demo_cta=bool(reading_urls))
-    obs_url = reading_urls.get('OM.P15')
-    chg_url = reading_urls.get('OM.P13') or reading_urls.get('OM.P10')
+    obs_url = reading_urls.get('OM.P17')
+    chg_url = reading_urls.get('OM.P02') or reading_urls.get('OM.P13')
     starts = [
         (obs_url, 'Unsure where to start? Reconstruct what actually moves through the operation, '
          'where work waits, and what changed for the recipient.', 'Investigate an observed problem'),

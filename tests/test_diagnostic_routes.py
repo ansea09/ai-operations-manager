@@ -252,8 +252,8 @@ class PublicRouteTests(unittest.TestCase):
                 read = self.library.call(req)
                 self.assertEqual('ok', read['status'], read)
                 self.assertTrue(read['data']['complete'])
-        detail = self.library.call(self.request(unit='OM.P13'))
-        validate({'request': self.request(unit='OM.P13'), 'response': detail})
+        detail = self.library.call(self.request(unit='OM.P02'))
+        validate({'request': self.request(unit='OM.P02'), 'response': detail})
         self.assertEqual(['OM.G04:diagnostic-ground-request'], [r['id'] for r in detail['data']['diagnostic_routes']])
         self.assertNotIn('branch_consequences', json.dumps(detail['data']['diagnostic_routes']))
 
@@ -262,8 +262,8 @@ class PublicRouteTests(unittest.TestCase):
             source = Path(tmp)/'source'
             shutil.copytree(ROOT, source, ignore=shutil.ignore_patterns('.git', '__pycache__'))
             selection = json.loads((source/'selections/public.json').read_text())
-            selection['units'] = [u for u in selection['units'] if u['metadata']['id'] != 'OM.P13']
-            selection['unavailable_entries'].append({'id': 'OM.P13', 'kind': 'pattern', 'status': 'unavailable', 'reason': 'Outside this test subset.'})
+            selection['units'] = [u for u in selection['units'] if u['metadata']['id'] != 'OM.P02']
+            selection['unavailable_entries'].append({'id': 'OM.P02', 'kind': 'pattern', 'status': 'unavailable', 'reason': 'Outside this test subset.'})
             (source/'selections/public.json').write_text(json.dumps(selection))
             store = Path(tmp)/'store'
             snapshot = build(source, Path('selections/public.json'), store)['snapshot']
@@ -272,7 +272,7 @@ class PublicRouteTests(unittest.TestCase):
             request['arguments']['expected_snapshot'] = snapshot
             response = Library(store).call(request)
             validate({'request': request, 'response': response})
-            self.assertEqual([{'id': 'OM.P13', 'availability': 'unavailable'}], response['data']['route']['method_basis'])
+            self.assertEqual([{'id': 'OM.P02', 'availability': 'unavailable'}], response['data']['route']['method_basis'])
 
 
 class RouteHTTPTests(unittest.IsolatedAsyncioTestCase):

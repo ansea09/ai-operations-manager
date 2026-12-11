@@ -70,8 +70,8 @@ class EmbeddedCorpusPythonBlocksTests(unittest.TestCase):
         checked_paths = (
             sorted((CORPUS_EN / 'models').glob('OM.M*.md'))
             + [
-                CORPUS_EN / 'patterns/OM.P02-qualify-the-evidence.md',
-                CORPUS_EN / 'patterns/OM.P03-discriminate-the-operating-constraint.md',
+                CORPUS_EN / 'patterns/OM.P04-qualify-the-evidence.md',
+                CORPUS_EN / 'patterns/OM.P06-discriminate-the-operating-constraint.md',
                 CORPUS_EN / 'cases/OM.C01-release-recovery-with-shared-qa.md',
                 CORPUS_EN / 'cases/OM.C03-portfolio-starts-and-operating-load.md',
                 CORPUS_EN / 'overview/manufacturing-operations.md',
@@ -329,7 +329,7 @@ class CaseComputationsTests(unittest.TestCase):
 
 class PatternComputationsTests(unittest.TestCase):
     def test_om_p02_finite_population_bounds_and_interval_bounds(self):
-        text = _read_corpus('patterns/OM.P02-qualify-the-evidence.md')
+        text = _read_corpus('patterns/OM.P04-qualify-the-evidence.md')
         self.assertIn('`20` suspicious items in a `40`-item batch', text)
         self.assertIn('between `4` and `24` (`10%` to `60%`)', text)
         self.assertIn('at least `65%`', text)
@@ -359,7 +359,7 @@ class PatternComputationsTests(unittest.TestCase):
         self.assertTrue(lower_strict < Fraction(5) <= upper_inclusive)
 
     def test_om_p03_queue_persistence_pipeline_3_5_2_and_shifting_constraints(self):
-        text = _read_corpus('patterns/OM.P03-discriminate-the-operating-constraint.md')
+        text = _read_corpus('patterns/OM.P06-discriminate-the-operating-constraint.md')
         self.assertIn('ending backlog = max(0, starting backlog + arrivals + rework - usable completions)', text)
         self.assertIn('`3`, `5` and `2` hours', text)
         self.assertIn('`2 / 5 / 2`', text)

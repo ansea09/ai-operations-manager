@@ -43,7 +43,7 @@ G12 serves decisions about maintaining or restoring the required function of a p
 
 Authored entry phrases such as “field service”, “technician visit” and “preventive maintenance” offer optional short English searches. The original query and literal hits remain unchanged. The entry's boundary warns that a free technician, a completed visit or a closed work order does not establish restoration. Regression checks cover profile discovery and full reading, missing-profile behavior, conditional recovery, and retention of the software and production boundaries.
 
-G12 v0.2.0 adds a restoration-flow route through P15 and P05, with M03 for shared downstream demand and M13 for reporting or incentive hypotheses. Its examples retain the distinction between an independently accepted component and a required system function, a repair estimate and a whole outage, future supply and an operation-ready kit, and a fast exchange and replenishment of the serviceable pool. Selected *Built to Fail* passages supply the source contribution recorded in G08. The same profile ID, topic and server entry remain usable.
+G12 v0.2.0 adds a restoration-flow route through P17 and P08, with M03 for shared downstream demand and M13 for reporting or incentive hypotheses. Its examples retain the distinction between an independently accepted component and a required system function, a repair estimate and a whole outage, future supply and an operation-ready kit, and a fast exchange and replenishment of the serviceable pool. Selected *Built to Fail* passages supply the source contribution recorded in G08. The same profile ID, topic and server entry remain usable.
 
 ## Marketplace fulfillment in 0.18.0
 
@@ -59,11 +59,11 @@ Readers who want to describe a problem before choosing a solution can also find 
 
 ## Deciding whether an approval needs a reminder
 
-The approval question in search has a direct link to the waiting decision before its method choices. MCP clients can follow the optional `data.question_routes[].decision_guide.request` at the returned snapshot. The short approval page also explains the three possible actions. Confirm responsibility if receipt is unclear, keep the agreement while its conditions hold and the next action is still ahead, or check whether a due action has already happened and follow up if it remains outstanding. P12 helps reconcile an unresolved handoff. P03 applies when the team also needs to explain a delay.
+The approval question in search has a direct link to the waiting decision before its method choices. MCP clients can follow the optional `data.question_routes[].decision_guide.request` at the returned snapshot. The short approval page also explains the three possible actions. Confirm responsibility if receipt is unclear, keep the agreement while its conditions hold and the next action is still ahead, or check whether a due action has already happened and follow up if it remains outstanding. P15 helps reconcile an unresolved handoff. P06 applies when the team also needs to explain a delay.
 
 ### Choosing a method in search
 
-Each pattern hit in the current edition shows when to consider the method and what its recipient can do with the resulting work product. For example, P12 fits a handoff whose next responsible step cannot be established. Its handoff account tells the teams who has the next action for that version, or records what they still need to find out. They can stop once the handoff is accounted for and there is no gap in the work account. If the reconciliation uncovers consequential work missing from that account, P11 helps the planner account for it.
+Each pattern hit in the current edition shows when to consider the method and what its recipient can do with the resulting work product. For example, P15 fits a handoff whose next responsible step cannot be established. Its handoff account tells the teams who has the next action for that version, or records what they still need to find out. They can stop once the handoff is accounted for and there is no gap in the work account. If the reconciliation uncovers consequential work missing from that account, P14 helps the planner account for it.
 
 In compact and full MCP search results, `method_fit.when` carries the pattern's authored applicability and `method_fit.work_product` carries its authored `receiving_result`. Compare the conditions with the facts of the case, then open the method that supplies the needed result. The citation identifies the method and edition. A search match alone supplies no case evidence.
 
@@ -73,7 +73,7 @@ The choice of what to show draws on two FPF methods. E.11.PUR asks whether the c
 
 ## Problem descriptions and causal explanations in 0.23.0
 
-A reader can enter G04 through an observed problem. The busy-team, urgent-work and repeat-contact questions each identify the receiving result, competing mechanisms, a distinguishing observation and a conditional next use. M02 explains readiness, variation and waiting. M06 explains displacement and the recovery of commitments. Repeat contact draws on M05, P02 and P16. Each explanation can serve more than one problem or profile. A known fact can settle a local decision while the cause of a recurring loss remains open.
+A reader can enter G04 through an observed problem. The busy-team, urgent-work and repeat-contact questions each identify the receiving result, competing mechanisms, a distinguishing observation and a conditional next use. M02 explains readiness, variation and waiting. M06 explains displacement and the recovery of commitments. Repeat contact draws on M05, P04 and P18. Each explanation can serve more than one problem or profile. A known fact can settle a local decision while the cause of a recurring loss remains open.
 
 The existing working-question contract delivers these cards on the website and through MCP. The dictionary matches combined clues in the reader’s wording. A matched card carries a pinned section and optional full reads. Readers can also browse the full directory of working questions. A literal hit count describes that search, and an offered route is a choice the reader can inspect. The compact material catalogue and the five detailed routes for related handoff and task questions retain their original purposes.
 
@@ -89,7 +89,7 @@ An edition-pinned web citation whose snapshot is no longer active keeps its edit
 
 ## Choosing a material by situation
 
-On the first page of a free search, the website and MCP can offer up to three distinct materials across any admitted kind (`pattern`, `model`, `guide`, `case`, `tradeoff`). For example, a question about completed work omitted from a report can lead to OM.P11. If work was handed over and responsibility is unclear, OM.P12 may be appropriate. A request described only as stuck needs a question about acceptance and timing before either a delay or missing responsibility can be inferred.
+On the first page of a free search, the website and MCP can offer up to three distinct materials across any admitted kind (`pattern`, `model`, `guide`, `case`, `tradeoff`). For example, a question about completed work omitted from a report can lead to OM.P14. If work was handed over and responsibility is unclear, OM.P15 may be appropriate. A request described only as stuck needs a question about acceptance and timing before either a delay or missing responsibility can be inferred.
 
 In MCP, `data.situation_suggestions` is separate from `results`, `total_matches`, `next_cursor` and the existing navigation aids. Each candidate carries an explicit `kind`, `unit`, `title`, `when`, optional `work_product` and pinned `request` (`read_section`). Read its `status` as follows.
 
@@ -123,7 +123,7 @@ Source references with public URLs retain those destinations. A `source:ID` can 
 
 ## Addresses and reading boundaries
 
-Unit IDs retain their existing meaning. Authored anchors immediately before Markdown headings give important sections stable addresses of the form `OM.P13:section-name`. The address is written in the source; moving a section or changing its heading does not require renaming it. Contributors preserve existing anchors or provide a deliberate alias when an address still refers to the same contribution.
+Unit IDs retain their existing meaning. Authored anchors immediately before Markdown headings give important sections stable addresses of the form `OM.P02:section-name`. The address is written in the source; moving a section or changing its heading does not require renaming it. Contributors preserve existing anchors or provide a deliberate alias when an address still refers to the same contribution.
 
 **Share current material** gives the reader a link such as `/unit/OM.C02`. It opens the case in the edition available for discovery when the recipient follows the link. A link with only the material ID follows that ID across discoverable publications, even if the material moves. Share links generated for materials outside `AOM.Library` include their publication ID. **Cite this edition** gives the reader a citation with the material title, ID, unit version, publication and a link pinned to the displayed snapshot. Both actions preserve the section or range being read. Public installations use their configured public origin for these links, including when accessed through a hostname alias.
 
@@ -225,12 +225,12 @@ An editorial review followed six constructed questions from G04 to their complet
 
 | Question | Main contribution | Product and stopping condition |
 | --- | --- | --- |
-| The request already specifies an adequate next action | P13; P14 only if method choice remains open | Reuse the sufficient request and known procedure; no compulsory new business case or investigation. |
-| No personal acknowledgement, but an established service queue owns the continuation | P12 | Reconciled responsibility under the actual queue rule; no unsupported lost-work claim. |
-| Two checks need four exclusive hours within three available hours | M03 and P05 | A demonstrated infeasibility under the stated windows; P06 only for a resulting promise decision. |
-| The forecast moved while the accepted date did not | P06 | The forecast, retained commitment, feasible alternatives and the decision belonging to the actual authority. |
-| A developer-tool repair is invisible but already included in the feature estimate | P11 | A visible contribution linked to the existing load account, without adding the same hours twice. |
-| One adverse observation does not distinguish a causal explanation | P18, with G03/P02 where measurement is unresolved | A bounded interpretation and justified response or continued observation; independently warranted protective action remains available. |
+| The request already specifies an adequate next action | P02; P16 only if method choice remains open | Reuse the sufficient request and known procedure; no compulsory new business case or investigation. |
+| No personal acknowledgement, but an established service queue owns the continuation | P15 | Reconciled responsibility under the actual queue rule; no unsupported lost-work claim. |
+| Two checks need four exclusive hours within three available hours | M03 and P08 | A demonstrated infeasibility under the stated windows; P09 only for a resulting promise decision. |
+| The forecast moved while the accepted date did not | P09 | The forecast, retained commitment, feasible alternatives and the decision belonging to the actual authority. |
+| A developer-tool repair is invisible but already included in the feature estimate | P14 | A visible contribution linked to the existing load account, without adding the same hours twice. |
+| One adverse observation does not distinguish a causal explanation | P20, with G03/P04 where measurement is unresolved | A bounded interpretation and justified response or continued observation; independently warranted protective action remains available. |
 
 This was an editorial route review. It verifies that the navigation preserves the methods' supplied conditions and useful stopping points. Retrieval and exact reading are checked separately by the executable tests.
 
@@ -244,7 +244,7 @@ These grounds do not require another Suite, embeddings or duplicate publications
 
 ## Scheduled and walk-in service profile
 
-G15 adds the `scheduled-walk-in-service` profile topic for decisions requiring customer and provider participation in a usable time window. It distinguishes the service case, booking, arrival, readiness, operation and promised result. Its entry routes lead to P04/P05/P06/P07/P12/P02 and the shared-capacity account, preserving existing method IDs and the other profiles. G04, G05, the reader, bootstrap guidance and search recovery point to the same canonical guide.
+G15 adds the `scheduled-walk-in-service` profile topic for decisions requiring customer and provider participation in a usable time window. It distinguishes the service case, booking, arrival, readiness, operation and promised result. Its entry routes lead to P07/P08/P09/P10/P15/P04 and the shared-capacity account, preserving existing method IDs and the other profiles. G04, G05, the reader, bootstrap guidance and search recovery point to the same canonical guide.
 
 This topic locates G15; it does not claim that every applicable method has that tag. Profile-filter context offers the complete guide and an explicit query retry without the topic. The entry dictionary adds bounded English and Russian appointment/walk-in wording; suggestions never rewrite or execute the query. Generic service wording and asset-restoration questions retain their other routes.
 
@@ -271,9 +271,9 @@ Onboarding exposes **35 zero-text scenarios** with triple parity across the webs
 
 The public web surface (`HTML`, `CSS`, `/search`, and the `35` visible web prompt templates) is strictly English-only (`0` Cyrillic UI strings or `lang="ru"` branches) while the MCP `search` tool retains its bilingual English/Russian situation dictionary for local AI chats. Pages expose canonical URLs, `OpenGraph` / `Twitter` metadata with `/assets/og-card.png`, `JSON-LD` (`WebSite` and `TechArticle`), `/robots.txt` (`Disallow: /search`), and `/sitemap.xml` (indexing the 53 practitioner chapters, 35 scenarios, and public service routes while omitting the 4 internal `agent_spec` units). Reading views strip duplicate inner `<h1>` headings, preserve section anchor IDs (`h2–h6`), and include `@media print` and mobile-bounded TOC styles.
 
-## Swiss design-system contract, SEP-2127 agent discovery, evergreen `/catalogue`, and `plan-sprint` `OM.P07` in 0.33.2
+## Swiss design-system contract, SEP-2127 agent discovery, evergreen `/catalogue`, and `plan-sprint` `OM.P10` in 0.33.2
 
-Web presentation enforces a closed single-tier `:root` design-token contract (`AGENTS.md` and `tests/test_web_onboarding.py`) covering a 6-step modular type scale, strict three-font roles (`Source Serif 4`, `Atkinson Hyperlegible Next`, `IBM Plex Mono`), full light/dark visual token parity, `WCAG AAA >= 7.0:1` text contrast across `--paper`, `--sheet`, and `--wash`, `>= 44px` (`2.75rem`) interactive targets, and unified `--space-section` vertical rhythm across `/`, `/catalogue`, `/software-operations`, `/search`, and `/privacy`. Bare `GET /catalogue` serves `200 OK` directly without a `303` redirect loop, internal `agent_spec` pages (`OM.G04`, `OM.G05`, `OM.G08`, `OM.G17`) emit `noindex, follow` without `canonical` or `TechArticle` JSON-LD, and scenario `plan-sprint` includes `OM.P07` (`81920` B budget).
+Web presentation enforces a closed single-tier `:root` design-token contract (`AGENTS.md` and `tests/test_web_onboarding.py`) covering a 6-step modular type scale, strict three-font roles (`Source Serif 4`, `Atkinson Hyperlegible Next`, `IBM Plex Mono`), full light/dark visual token parity, `WCAG AAA >= 7.0:1` text contrast across `--paper`, `--sheet`, and `--wash`, `>= 44px` (`2.75rem`) interactive targets, and unified `--space-section` vertical rhythm across `/`, `/catalogue`, `/software-operations`, `/search`, and `/privacy`. Bare `GET /catalogue` serves `200 OK` directly without a `303` redirect loop, internal `agent_spec` pages (`OM.G04`, `OM.G05`, `OM.G08`, `OM.G17`) emit `noindex, follow` without `canonical` or `TechArticle` JSON-LD, and scenario `plan-sprint` includes `OM.P10` (`81920` B budget).
 
 The desktop header keeps the wordmark, search and navigation in one row above `72rem`. Below that threshold navigation can wrap, and at `48rem` the search moves into a disclosure. At `30rem` the links use two columns, with the second column reserving space for the Connect your AI button. Interactive links use underline or background changes for hover and an outline for keyboard focus. System colors and print use dedicated media rules in `aom/assets/library.css`.
 

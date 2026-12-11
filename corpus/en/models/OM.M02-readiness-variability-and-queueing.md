@@ -23,10 +23,10 @@ source_refs:
   - id: Pound-Bell-Spearman-2014
 relations:
   - type: explains
-    target: OM.P03
+    target: OM.P06
     note: Readiness and resource windows identify observations that can distinguish explanations of a lost result.
   - type: explains
-    target: OM.P05
+    target: OM.P08
     note: A release change affects waiting differently depending on eligible supply, shared capacity and later acceptance.
   - type: shows_boundary
     target: OM.M05
@@ -69,6 +69,6 @@ Little’s Law, **L = λW**, connects average population, flow rate and mean tim
 <a id="OM.M02:receiving-result"></a>
 ## What can the planner do with the result?
 
-Return a timeline that identifies the lost window, the grounds for the explanation, any rival still consistent with the records, and the action each finding supports. Show the route from a proposed change to receipt, including any new wait before work starts or extra load downstream. Reuse an available schedule or a sufficient bound. If all known facts fit two explanations, seek the least burdensome observation that changes the choice. Protect an already threatened commitment under its applicable rule while the cause remains open. Reopen when the work mix, usable windows or acceptance terms change. [Discriminate the Operating Constraint](../patterns/OM.P03-discriminate-the-operating-constraint.md) · [Protect Shared Capacity and Control Release](../patterns/OM.P05-protect-shared-capacity-and-control-release.md)
+Return a timeline that identifies the lost window, the grounds for the explanation, any rival still consistent with the records, and the action each finding supports. Show the route from a proposed change to receipt, including any new wait before work starts or extra load downstream. Reuse an available schedule or a sufficient bound. If all known facts fit two explanations, seek the least burdensome observation that changes the choice. Protect an already threatened commitment under its applicable rule while the cause remains open. Reopen when the work mix, usable windows or acceptance terms change. [Discriminate the Operating Constraint](../patterns/OM.P06-discriminate-the-operating-constraint.md) · [Protect Shared Capacity and Control Release](../patterns/OM.P08-protect-shared-capacity-and-control-release.md)
 
 The timelines are constructed for AOM. The sources describe queueing conditions and the limits of causal inference. [Factory Physics](../../bibliography.md#OM.G08:factory-physics-2008) · [Factory Physics for Managers](../../bibliography.md#OM.G08:Pound-Bell-Spearman-2014) · [FPF sources for operating diagnosis](../../bibliography.md#OM.G08:FPF-OPERATING-DIAGNOSIS-9d38fbf)

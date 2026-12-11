@@ -26,10 +26,10 @@ source_refs:
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/FPF-Spec.md?plain=1#L12266-L12452
 relations:
   - type: explains
-    target: OM.P16
+    target: OM.P18
     note: Supplies a candidate explanation to examine when tracing a work product into actual use.
   - type: shows_boundary
-    target: OM.P12
+    target: OM.P15
     note: Accepted responsibility and completed transfer do not establish suitability in the receiving use.
 ---
 
@@ -94,7 +94,7 @@ The episode establishes a mismatch and compensating work in this use. It does no
 
 Compare the repair at the point of the demonstrated gap: improve the common product, retain and maintain a receiving variant, correct the conversion, provide missing support, restore the right version, or keep the present arrangement. Count preparation, receiving adaptation, review, maintenance and feedback work across the affected participants. A local saving can increase another team's recurring burden. Preserve substantive quality requirements, protected service and existing authority.
 
-Return **product/version and receiving use → supported discrepancy or supported variation → observed work and remaining unknowns → candidate mechanism and serious alternative → justified next observation or repair → receiving owner/use and recheck condition**. Use [OM.P16](../patterns/OM.P16-trace-a-work-product-into-actual-use.md) for the walkthrough and [OM.P11](../patterns/OM.P11-discover-and-account-for-invisible-work.md) if consequential adaptation work is missing from the resource account. A missing handoff belongs with [OM.P12](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md); it is not established merely because the received product needs adaptation.
+Return **product/version and receiving use → supported discrepancy or supported variation → observed work and remaining unknowns → candidate mechanism and serious alternative → justified next observation or repair → receiving owner/use and recheck condition**. Use [OM.P18](../patterns/OM.P18-trace-a-work-product-into-actual-use.md) for the walkthrough and [OM.P14](../patterns/OM.P14-discover-and-account-for-invisible-work.md) if consequential adaptation work is missing from the resource account. A missing handoff belongs with [OM.P15](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md); it is not established merely because the received product needs adaptation.
 
 Stop when the supported account answers the receiving decision. Do not require observation of every user before making a bounded repair. Reopen affected claims after a changed product, receiving configuration, allowed variant, support arrangement or material new failure.
 

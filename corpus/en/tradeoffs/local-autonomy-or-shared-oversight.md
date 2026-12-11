@@ -23,13 +23,13 @@ source_refs:
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180
 relations:
   - type: requires_result
-    target: OM.P15
+    target: OM.P17
     note: Recover shared dependencies and actual authority before comparing the changed route.
     condition: "Comparing local action and oversight depends on unresolved shared dependencies, provision or actual decision authority."
     result: "A bounded account of the relevant route, shared resources, receiving conditions and authority holders."
     reuse_or_stop: "Reuse sufficient existing accounts and effective delegation; no duplicate approval or full enterprise reconstruction is required."
   - type: explains
-    target: OM.P14
+    target: OM.P16
     note: Distinguish professional suitability, full burden and readiness to proceed.
 ---
 
@@ -53,7 +53,7 @@ Specify whether the receiver is to execute a known procedure, select a method wi
 
 Use relevant existing performance evidence before prescribing more supervision. For an unfamiliar operation, a worked example, guided practice and a first reviewable result may supply needed support. For an already qualified performer under unchanged conditions, existing authority and evidence can justify direct action without repeating training or adding approval. For a capable team entrusted to resolve a problem, imposing an ungrounded fixed feature or method can remove the very choice being delegated. Applicable mandatory methods remain constraints in every branch.
 
-The workable arrangement identifies the result or operation, independent decisions, necessary help, actual windows for both receiver and reviewer, acceptance of responsibility under the governing rule and escalation conditions. A manager's assignment does not demonstrate receiving agreement or create the reviewer's capacity. Use [OM.P14](../patterns/OM.P14-select-a-method-and-prepare-the-next-step.md) to prepare the handoff and [OM.P17](../patterns/OM.P17-establish-and-verify-practice-adoption.md) when the relevant capability or support claim needs qualification.
+The workable arrangement identifies the result or operation, independent decisions, necessary help, actual windows for both receiver and reviewer, acceptance of responsibility under the governing rule and escalation conditions. A manager's assignment does not demonstrate receiving agreement or create the reviewer's capacity. Use [OM.P16](../patterns/OM.P16-select-a-method-and-prepare-the-next-step.md) to prepare the handoff and [OM.P19](../patterns/OM.P19-establish-and-verify-practice-adoption.md) when the relevant capability or support claim needs qualification.
 
 Compare the burden of oversight with the supported consequences it can prevent or reduce, including delays, repeated review and maintenance. Use historical cases or conditional scenarios where appropriate; the absence of failures does not measure prevented loss. Do not deliberately remove required protection to prove its value. A tabletop comparison or isolated trial may answer a narrower question when actual exposure is unjustified.
 

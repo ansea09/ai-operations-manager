@@ -24,16 +24,16 @@ source_refs:
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180
 relations:
   - type: requires_result
-    target: OM.P13
+    target: OM.P02
     note: Recover a material missing purpose; reuse sufficient grounding.
     condition: "The purpose or receiving use needed to connect the team contribution is materially unresolved."
     result: "A grounded receiving question, intended result and supported reason to act."
     reuse_or_stop: "Reuse sufficient current grounding; stop the grounding inquiry when the receiving question is clear enough."
   - type: explains
-    target: OM.P15
+    target: OM.P17
     note: Establishes the receiving question for an operating arrangement.
   - type: explains
-    target: OM.P16
+    target: OM.P18
     note: Distinguishes intended use from observed receiving work.
 ---
 
@@ -60,9 +60,9 @@ Keep the route that creates a tool distinct from the operation that uses it. Lin
 <a id="OM.G01:constructed-example-and-useful-continuation"></a>
 ## Constructed example and useful continuation
 
-A team says, “We publish test procedures.” A receiving engineer must determine whether a device satisfies a specified check using the available rig. The procedure therefore needs the applicable device/configuration, setup, observations, decision rule and response to an inconclusive result. The useful next question is whether the current procedure supplies those inputs for this rig. Follow one use through [OM.P16](../patterns/OM.P16-trace-a-work-product-into-actual-use.md); do not prescribe a new reporting form before knowing the missing contribution.
+A team says, “We publish test procedures.” A receiving engineer must determine whether a device satisfies a specified check using the available rig. The procedure therefore needs the applicable device/configuration, setup, observations, decision rule and response to an inconclusive result. The useful next question is whether the current procedure supplies those inputs for this rig. Follow one use through [OM.P18](../patterns/OM.P18-trace-a-work-product-into-actual-use.md); do not prescribe a new reporting form before knowing the missing contribution.
 
-If an existing accepted procedure and current use evidence already settle that question, reuse them. If the concern instead is staffing simultaneous checks, use [OM.P15](../patterns/OM.P15-reconstruct-the-operating-arrangement.md) to recover shared resources. The same product supports different questions; the question selects the necessary detail.
+If an existing accepted procedure and current use evidence already settle that question, reuse them. If the concern instead is staffing simultaneous checks, use [OM.P17](../patterns/OM.P17-reconstruct-the-operating-arrangement.md) to recover shared resources. The same product supports different questions; the question selects the necessary detail.
 
 An operating account can expose a missing engineering judgment, customer decision or organizational authority. Obtain that contribution from its competent holder. The account itself supplies none of those powers or specialist conclusions.
 
@@ -73,7 +73,7 @@ Name the object the team supplies and how it contributes to the recipient's targ
 
 For one consequential transition, recover the input objects and conditions, the work performed, the changed output condition, the observation establishing it and the next receiving action. Completing a work episode does not prove its intended transformation succeeded. Conversely, acceptance of a description under its agreed criteria need not wait for every later operating effect. Preserve the accepted description, actual use and wider effect as distinct claims with their own evidence.
 
-The functional location identifies the needed operation, while an actual person, tool or service supplies it. The intended route can branch when a recipient declines, an input fails or recovery becomes necessary. Follow the actual consequential branch through [OM.P15](../patterns/OM.P15-reconstruct-the-operating-arrangement.md) and [OM.P12](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md); a changed tracker label alone supplies neither a transformation nor a handoff.
+The functional location identifies the needed operation, while an actual person, tool or service supplies it. The intended route can branch when a recipient declines, an input fails or recovery becomes necessary. Follow the actual consequential branch through [OM.P17](../patterns/OM.P17-reconstruct-the-operating-arrangement.md) and [OM.P15](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md); a changed tracker label alone supplies neither a transformation nor a handoff.
 
 <a id="OM.G01:grounds"></a>
 ## Grounds and limits

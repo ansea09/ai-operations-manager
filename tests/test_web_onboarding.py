@@ -119,13 +119,13 @@ class WebOnboardingTests(unittest.TestCase):
     def test_ai_contrast_block_only_links_available_snapshot_urls(self):
         only_c02 = ai_contrast_block({'OM.C02': '/unit/OM.C02?snapshot=s1'})
         self.assertIn('href="/unit/OM.C02?snapshot=s1"', only_c02)
-        self.assertNotIn('href="/unit/OM.P12', only_c02)
-        self.assertIn('<code>OM.P12</code>', only_c02)
+        self.assertNotIn('href="/unit/OM.P15', only_c02)
+        self.assertIn('<code>OM.P15</code>', only_c02)
 
         neither = ai_contrast_block({})
         self.assertNotIn('<a href=', neither)
         self.assertIn('<code>OM.C02</code>', neither)
-        self.assertIn('<code>OM.P12</code>', neither)
+        self.assertIn('<code>OM.P15</code>', neither)
 
     def test_layout_syncs_dynamic_origin_and_self_hosted_privacy_note(self):
         self_hosted = 'https://reader.example:8443/mcp'
@@ -152,14 +152,14 @@ class WebOnboardingTests(unittest.TestCase):
         reading_urls = {
             'OM.G05:plan-work': '/unit/OM.G05:plan-work',
             'OM.C02': '/unit/OM.C02',
-            'OM.P12': '/unit/OM.P12',
+            'OM.P15': '/unit/OM.P15',
         }
         intro = home_introduction('/publication/AOM.Library', reading_urls, show_book=True)
         self.assertIn('class="privacy-note"', intro)
         self.assertIn('No personal data processing', intro)
         self.assertIn('Ordinary AI vs AI + AOM', intro)
         self.assertIn('Worked example (OM.C02)', intro)
-        self.assertIn('Handoff check (OM.P12)', intro)
+        self.assertIn('Handoff check (OM.P15)', intro)
         self.assertIn('class="client-tabs"', intro)
         self.assertIn('<fieldset class="tab-group"><legend>Choose MCP client</legend>', intro)
         self.assertNotIn('role="tablist"', intro)
@@ -304,7 +304,7 @@ class WebOnboardingTests(unittest.TestCase):
         self.assertEqual('mro-1', faces['units']['OM.G12']['paired_scenario_id'])
         self.assertEqual('svc-1', faces['units']['OM.G15']['paired_scenario_id'])
         self.assertEqual('adm-1', faces['units']['OM.G16']['paired_scenario_id'])
-        self.assertEqual('plan-sprint', faces['units']['OM.P07']['paired_scenario_id'])
+        self.assertEqual('plan-sprint', faces['units']['OM.P10']['paired_scenario_id'])
 
         # Strict English-only Web Human Face contract: 0 Cyrillic, 0 'Russian', 0 '(EN / RU)', 0 lang="ru"
         cyrillic_re = re.compile(r'[\u0400-\u04FF]')
@@ -358,11 +358,11 @@ class WebOnboardingTests(unittest.TestCase):
         self.assertNotIn('<svg', xss_html)
         self.assertIn('\\u003csvg', xss_html)
 
-        # Route anchor includes entry_section when distinct from recommended_units, and plan-sprint includes OM.P07
+        # Route anchor includes entry_section when distinct from recommended_units, and plan-sprint includes OM.P10
         mfg_html = first_question('mfg-1', ['mfg-1'], '')
-        self.assertIn('AOM method route: scenario=mfg-1 (OM.G10:release, OM.P03, OM.P05)', mfg_html)
+        self.assertIn('AOM method route: scenario=mfg-1 (OM.G10:release, OM.P06, OM.P08)', mfg_html)
         sprint_html = first_question('plan-sprint', ['plan-sprint'], '')
-        self.assertIn('AOM method route: scenario=plan-sprint (OM.G09:sprint-scope, OM.P04, OM.P05, OM.P07)', sprint_html)
+        self.assertIn('AOM method route: scenario=plan-sprint (OM.G09:sprint-scope, OM.P07, OM.P08, OM.P10)', sprint_html)
 
 
     _CSS_NAMED_COLORS = frozenset({
@@ -696,7 +696,7 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             intro = await web.get('/introduction')
             self.assertEqual(200, intro.status_code)
             self.assertIn('href="/unit/OM.C02?publication=AOM.Library&amp;snapshot=' + self.snapshot + '"', intro.text)
-            self.assertIn('href="/unit/OM.P12?publication=AOM.Library&amp;snapshot=' + self.snapshot + '"', intro.text)
+            self.assertIn('href="/unit/OM.P15?publication=AOM.Library&amp;snapshot=' + self.snapshot + '"', intro.text)
             self.assertIn('This Applied Operations Management Handbook (AOM) instance does not request', intro.text)
 
         official = create_app(self.store, public=PublicHosting('https://operationsmanagement.tools'))
@@ -840,8 +840,8 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn('/connect?scenario=adm-1', sw.text)
             self.assertNotIn('name="scenario-industry"', sw.text)
 
-            # G-06 /unit/OM.P12 (practitioner)
-            p12 = await web.get('/unit/OM.P12')
+            # G-06 /unit/OM.P15 (practitioner)
+            p12 = await web.get('/unit/OM.P15')
             self.assertEqual(200, p12.status_code)
             self.assertIn('class="at-a-glance"', p12.text)
             self.assertIn('At a glance', p12.text)
@@ -872,7 +872,7 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(200, stuck.status_code)
             self.assertNotIn('No material matched this situation under the current filters.', stuck.text)
             self.assertNotIn('<summary>Working questions and other choices</summary>', stuck.text)
-            self.assertIn('Reconcile Handoffs and Recover Orphaned Work (OM.P12)', stuck.text)
+            self.assertIn('Reconcile Handoffs and Recover Orphaned Work (OM.P15)', stuck.text)
 
             # Strict English-only live route check (even when visitor submits a non-ASCII query)
             non_en = await web.get('/search?q=%D0%B7%D0%B0%D1%81%D1%82%D1%80%D1%8F%D0%BB%D0%B0+%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B0')
@@ -886,7 +886,7 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIsNone(re.search(r'(?i)(?:\brussian\b|\bEN\s*/\s*RU\b|lang=["\x27]ru\b)', surface_html))
 
             # SEO & Discovery contracts: unit canonical/JSON-LD, search noindex, /robots.txt, /sitemap.xml, /assets/og-card.png
-            self.assertIn('<link rel="canonical" href="https://operationsmanagement.tools/unit/OM.P12">', p12.text)
+            self.assertIn('<link rel="canonical" href="https://operationsmanagement.tools/unit/OM.P15">', p12.text)
             self.assertIn('<meta property="og:type" content="article">', p12.text)
             self.assertIn('"@type": "TechArticle"', p12.text)
             self.assertIn('One team says &#x27;we handed it over,&#x27;', p12.text)
@@ -899,7 +899,7 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
 
             sitemap_resp = await web.get('/sitemap.xml')
             self.assertEqual(200, sitemap_resp.status_code)
-            self.assertIn('<loc>https://operationsmanagement.tools/unit/OM.P12</loc>', sitemap_resp.text)
+            self.assertIn('<loc>https://operationsmanagement.tools/unit/OM.P15</loc>', sitemap_resp.text)
             self.assertIn('<loc>https://operationsmanagement.tools/connect?scenario=pm-1</loc>', sitemap_resp.text)
             for spec_id in ('OM.G04', 'OM.G05', 'OM.G08', 'OM.G17'):
                 self.assertNotIn(f'<loc>https://operationsmanagement.tools/unit/{spec_id}</loc>', sitemap_resp.text)
@@ -1005,7 +1005,7 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('https://operationsmanagement.tools/llms-full.txt', llms.text)
             self.assertIn('## 2. Guided Operational Scenarios (35 MCP Prompts)', llms_full.text)
             self.assertIn('## 3. Practitioner Handbook Chapters (53 Materials)', llms_full.text)
-            self.assertIn('https://operationsmanagement.tools/unit/OM.P12', llms_full.text)
+            self.assertIn('https://operationsmanagement.tools/unit/OM.P15', llms_full.text)
             self.assertIn('https://operationsmanagement.tools/connect?scenario=plan-sprint', llms_full.text)
 
         # 3. Self-hosted origin isolation on server-card & /llms-full.txt

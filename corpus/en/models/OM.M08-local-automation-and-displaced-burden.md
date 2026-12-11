@@ -18,13 +18,13 @@ applicability:
   - A faster tool is credited with a saving while review, exceptions, upkeep or receiving work may have increased.
 source_refs:
   - id: AOM-PUBLIC-CORPUS
-    description: P11 accounts for work outside the tracker. P10 and P16 distinguish a change trial and use of its result. The labour comparison is an AOM construction.
+    description: P14 accounts for work outside the tracker. P13 and P18 distinguish a change trial and use of its result. The labour comparison is an AOM construction.
 relations:
   - type: explains
-    target: OM.P11
+    target: OM.P14
     note: Work removed from the maker’s record may reappear as review, exception handling or tooling support.
   - type: explains
-    target: OM.P10
+    target: OM.P13
     note: Compare the current and proposed practice over a common workload and quality threshold.
   - type: shows_boundary
     target: OM.M03
@@ -62,4 +62,4 @@ Drafting took 240 fewer minutes. The other activities took 260 more. The team sp
 
 A harder workload, a stricter specification or a new reviewer could also explain the difference. Compare similar items under the same requirements and track which changes produced each return. If the specification and the tool changed together, report the combined observation. A separate tool effect remains unknown.
 
-Give the owner the comparison, the role that gained or lost time, the quality threshold, any missing effort and the decision that another observation could change. Use [OM.P11](../patterns/OM.P11-discover-and-account-for-invisible-work.md) when upkeep or exception work is missing, [OM.P16](../patterns/OM.P16-trace-a-work-product-into-actual-use.md) when recipient use is uncertain, or [OM.P10](../patterns/OM.P10-test-a-practice-change-and-decide-what-to-keep.md) for a bounded comparison with the current practice. Keep, limit or withdraw automation according to the result and the capacity available. A count of generated tests, pages or tokens cannot settle that choice.
+Give the owner the comparison, the role that gained or lost time, the quality threshold, any missing effort and the decision that another observation could change. Use [OM.P14](../patterns/OM.P14-discover-and-account-for-invisible-work.md) when upkeep or exception work is missing, [OM.P18](../patterns/OM.P18-trace-a-work-product-into-actual-use.md) when recipient use is uncertain, or [OM.P13](../patterns/OM.P13-test-a-practice-change-and-decide-what-to-keep.md) for a bounded comparison with the current practice. Keep, limit or withdraw automation according to the result and the capacity available. A count of generated tests, pages or tokens cannot settle that choice.

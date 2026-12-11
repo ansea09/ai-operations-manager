@@ -18,13 +18,13 @@ applicability:
   - Work returns for correction and someone proposes more preparation or review before every start.
 source_refs:
   - id: AOM-PUBLIC-CORPUS
-    description: P13 distinguishes the purpose of a request from the proposed solution. P04 and P14 distinguish readiness from method choice. The causal account and label example are AOM constructions.
+    description: P02 distinguishes the purpose of a request from the proposed solution. P07 and P16 distinguish readiness from method choice. The causal account and label example are AOM constructions.
 relations:
   - type: explains
-    target: OM.P04
+    target: OM.P07
     note: A specific preventable return sets a limit on what an extra admission check might save.
   - type: explains
-    target: OM.P13
+    target: OM.P02
     note: The recipient’s intended use may have been available when the team chose what to make.
   - type: shows_boundary
     target: OM.M02
@@ -59,4 +59,4 @@ Separate correction and repeat checking from elapsed waiting. Find the qualified
 
 Give the work owner the two versions, the first knowable condition, the extra effort by role and any displaced booking. Mark an uncertain cause and name the record that would settle it. Compare likely avoided returns with the cost of preparing and reviewing every affected job, including delay to simple jobs. Start with a limited check for the exposed class of work.
 
-Use [OM.P13](../patterns/OM.P13-ground-and-qualify-a-work-request.md) if the purpose is still unclear, [OM.P14](../patterns/OM.P14-select-a-method-and-prepare-the-next-step.md) if the method cannot meet it, or [OM.P04](../patterns/OM.P04-prepare-and-admit-work-proportionately.md) if one missing input changes whether work can start. If new scope explains the return and no admission decision remains, update that job and stop. A single return cannot establish the cause of a whole queue.
+Use [OM.P02](../patterns/OM.P02-ground-and-qualify-a-work-request.md) if the purpose is still unclear, [OM.P16](../patterns/OM.P16-select-a-method-and-prepare-the-next-step.md) if the method cannot meet it, or [OM.P07](../patterns/OM.P07-prepare-and-admit-work-proportionately.md) if one missing input changes whether work can start. If new scope explains the return and no admission decision remains, update that job and stop. A single return cannot establish the cause of a whole queue.

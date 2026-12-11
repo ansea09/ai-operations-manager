@@ -161,7 +161,7 @@ class SearchRelevanceTests(unittest.TestCase):
 
 class SnippetTests(unittest.TestCase):
     def test_section_anchors_are_locators_not_excerpt_text(self):
-        body = '# Method\n\n<a id="OM.P13:queue"></a>\n## Use this when\n\nInspect the queue before changing release.\n'
+        body = '# Method\n\n<a id="OM.P02:queue"></a>\n## Use this when\n\nInspect the queue before changing release.\n'
         self.assertEqual('Inspect the queue before changing release.', make_snippet(body, ['queue']))
         self.assertNotIn('<a ', make_snippet(body, []))
 
@@ -225,8 +225,8 @@ class PublicSearchDiscoveryTests(unittest.TestCase):
                 destination = source / reference["path"]
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(ROOT / reference["path"], destination)
-            p11 = next(u for u in plan["units"] if u["metadata"]["id"] == "OM.P11")
-            p12 = next(u["metadata"] for u in plan["units"] if u["metadata"]["id"] == "OM.P12")
+            p11 = next(u for u in plan["units"] if u["metadata"]["id"] == "OM.P14")
+            p12 = next(u["metadata"] for u in plan["units"] if u["metadata"]["id"] == "OM.P15")
             plan["publications"].append(dict(plan["publications"][0], id="Second.Publication"))
             p11["metadata"]["publication"] = "Second.Publication"
             previous = None
@@ -235,24 +235,24 @@ class PublicSearchDiscoveryTests(unittest.TestCase):
                     if target == "unavailable":
                         plan["units"].remove(p11)
                         plan["unavailable_entries"].append({
-                            "id": "OM.P11", "kind": "pattern", "status": "unavailable",
+                            "id": "OM.P14", "kind": "pattern", "status": "unavailable",
                             "reason": "Omitted from this test edition."})
                     (source / "selection.json").write_text(json.dumps(plan))
                     snapshot = build(source, Path("selection.json"), store)["snapshot"]
                     activate(store, snapshot, previous)
                     previous = snapshot
                     answer = Library(store).call({"tool": "search", "arguments": {
-                        "query": "OM.P12", "expected_snapshot": snapshot}})
+                        "query": "OM.P15", "expected_snapshot": snapshot}})
                     self.assertEqual("ok", answer["status"], answer)
                     hit, = answer["data"]["results"]
                     self.assertEqual({"when": p12["applicability"], "work_product": p12["receiving_result"]},
                                      hit["method_fit"])
 
     def test_named_discovery_tasks_retrieve_the_intended_entry_first(self):
-        cases = {"method selection": "OM.P14", "next step": "OM.P14",
-                 "task framing": "OM.P13", "work request": "OM.P13",
-                 "capacity": "OM.P05", "practice change": "OM.P10",
-                 "handoff": "OM.P12", "expedite": "OM.P07"}
+        cases = {"method selection": "OM.P16", "next step": "OM.P16",
+                 "task framing": "OM.P02", "work request": "OM.P02",
+                 "capacity": "OM.P08", "practice change": "OM.P13",
+                 "handoff": "OM.P15", "expedite": "OM.P10"}
         for query, expected in cases.items():
             with self.subTest(query=query):
                 response = self.library.call({"tool": "search", "arguments": {"query": query, "kind": "pattern", "limit": 5}})
@@ -268,12 +268,12 @@ class PublicSearchDiscoveryTests(unittest.TestCase):
     def test_unfiltered_public_queries_retain_useful_first_candidates(self):
         cases = {
             # A general completion-evidence question can need qualification
-            # (P02) or a prepared continuation (P14); it does not prescribe P14.
-            "completion evidence": {"OM.P02", "OM.P14"}, "task completion evidence": "OM.P14",
-            "resource window": {"OM.P05", "OM.P03", "OM.M11", "OM.P14"}, "QA result handoff": "OM.P12",
-            "contract acceptance": "OM.P13", "work request missing": "OM.P13",
-            "readiness admission": "OM.P04", "service fallback": "OM.P09",
-            "capacity": "OM.P05", "practice adoption": "OM.P17",
+            # (P04) or a prepared continuation (P16); it does not prescribe P16.
+            "completion evidence": {"OM.P04", "OM.P16"}, "task completion evidence": "OM.P16",
+            "resource window": {"OM.P08", "OM.P06", "OM.M11", "OM.P16"}, "QA result handoff": "OM.P15",
+            "contract acceptance": "OM.P02", "work request missing": "OM.P02",
+            "readiness admission": "OM.P07", "service fallback": "OM.P12",
+            "capacity": "OM.P08", "practice adoption": "OM.P19",
         }
         for query, expected in cases.items():
             with self.subTest(query=query):
@@ -302,13 +302,13 @@ class PublicSearchDiscoveryTests(unittest.TestCase):
             "query": "parent task completion evidence", "limit": 100}})
         self.assertEqual("ok", response["status"], response)
         ids = [row["id"] for row in response["data"]["results"]]
-        self.assertIn("OM.P13", ids)
-        self.assertNotIn("OM.P14", ids)  # The public P14 text does not contain "parent".
+        self.assertIn("OM.P02", ids)
+        self.assertNotIn("OM.P16", ids)  # The public P16 text does not contain "parent".
         response = self.library.call({"tool": "search", "arguments": {
             "query": "missing task description", "limit": 100}})
         self.assertEqual("ok", response["status"], response)
-        # P13 does match, but its scattered terms do not warrant a lexical boost.
-        self.assertIn("OM.P13", [row["id"] for row in response["data"]["results"]])
+        # P02 does match, but its scattered terms do not warrant a lexical boost.
+        self.assertIn("OM.P02", [row["id"] for row in response["data"]["results"]])
 
     def test_software_entry_queries_and_bounded_reformulations(self):
         cases = json.loads((ROOT / "docs/search-entry-cases.json").read_text())
@@ -352,12 +352,12 @@ class PublicSearchDiscoveryTests(unittest.TestCase):
 
     def test_exact_id_snippet_preserves_independent_complete_read(self):
         snapshot = self.manifest["snapshot"]
-        result = self.library.call({"tool": "search", "arguments": {"query": "OM.P14"}})["data"]["results"][0]
-        full = self.library.call({"tool": "read_pattern", "arguments": {"pattern_id": "OM.P14", "expected_snapshot": snapshot}})["data"]
+        result = self.library.call({"tool": "search", "arguments": {"query": "OM.P16"}})["data"]["results"][0]
+        full = self.library.call({"tool": "read_pattern", "arguments": {"pattern_id": "OM.P16", "expected_snapshot": snapshot}})["data"]
         self.assertTrue(result["snippet"].startswith("The purpose is sufficiently clear"))
         self.assertTrue(full["complete"])
         self.assertTrue(full["text"].startswith("---\n"))
-        self.assertEqual((ROOT / "corpus/en/patterns/OM.P14-select-a-method-and-prepare-the-next-step.md").read_bytes(), full["text"].encode())
+        self.assertEqual((ROOT / "corpus/en/patterns/OM.P16-select-a-method-and-prepare-the-next-step.md").read_bytes(), full["text"].encode())
 
 
 if __name__ == "__main__":

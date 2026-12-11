@@ -667,7 +667,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         ('list_publications', 'List publications available in the active handbook edition (`AOM.Library`).'),
         ('get_table_of_contents', 'Inspect compact unit cards, domain profiles, diagnostic routes (`route="OM.G04"`), and 35 scenario prompts.'),
         ('search', 'Search methods, models, and cases by English keywords, unit IDs, or operational situation descriptions.'),
-        ('read_pattern', 'Read a complete operational action pattern (`OM.P01`–`OM.P20`) pinned to `expected_snapshot`.'),
+        ('read_pattern', 'Read a complete operational action pattern (`OM.P01`–`OM.P22`) pinned to `expected_snapshot`.'),
         ('read_section', 'Read any full unit (`OM.C*`, `OM.G*`, `OM.M*`, `OM.P*`, `OM.T*`) or anchored subsection range.'),
         ('read_materials', 'Batch-read 1–16 complete handbook units within a bounded byte budget (`max_bytes`).'),
         ('backlinks', 'Trace incoming and outgoing authored method dependencies, prerequisites, and boundary relations.'),
@@ -708,8 +708,8 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             '',
             '## Operational Domains & Problems Covered',
             '',
-            '- **Flow, Bottlenecks & Sprint Capacity**: Event-ledger flow reconstruction (`OM.P02`, `OM.C02`), constraint & bottleneck diagnosis (`OM.P03`), work-entry readiness / full-kit preparation (`OM.P04`), shared-resource scheduling & DBR buffers (`OM.P05`), expedite displacement rules (`OM.P07`), and deterministic vs probabilistic commitments (`OM.P06`).',
-            '- **Handoffs, KPIs & Software Delivery (DORA)**: Orphaned work & unaccepted handoff recovery (`OM.P12`), decision-bound KPI contracts preventing Goodhart gaming (`OM.P20`), five-metric DORA & AI-assisted pipeline reconciliation (`OM.G18`, `OM.C04`), software project & product portfolios (`OM.G09`, `OM.G13`, `OM.G14`, `OM.P19`).',
+            '- **Flow, Bottlenecks & Sprint Capacity**: Event-ledger flow reconstruction (`OM.P04`, `OM.C02`), constraint & bottleneck diagnosis (`OM.P06`), work-entry readiness / full-kit preparation (`OM.P07`), shared-resource scheduling & DBR buffers (`OM.P08`), expedite displacement rules (`OM.P10`), and deterministic vs probabilistic commitments (`OM.P09`).',
+            '- **Handoffs, KPIs & Software Delivery (DORA)**: Orphaned work & unaccepted handoff recovery (`OM.P15`), decision-bound KPI contracts preventing Goodhart gaming (`OM.P22`), five-metric DORA & AI-assisted pipeline reconciliation (`OM.G18`, `OM.C04`), software project & product portfolios (`OM.G09`, `OM.G13`, `OM.G14`, `OM.P21`).',
             '- **Six Physical & Service Operating Profiles**: Software & IT Operations (`OM.G09`), Manufacturing & Shop-Floor Release (`OM.G10`), Marketplace Fulfillment, Pickup & Reverse Logistics (`OM.G11`), Maintenance & Field Service MRO (`OM.G12`), Scheduled & Walk-In Service (`OM.G15`), and Administrative Case & Transaction Operations (`OM.G16`).',
             '',
         ])
@@ -952,7 +952,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             sections = await section_index(set(cards) & {'OM.G04', 'OM.G05'}, publication, snapshot)
             reading_urls = {sid: unit_url(sid, publication, snapshot)
                             for guide_sections in sections.values() for sid in guide_sections}
-            for uid in ('OM.C02', 'OM.P12', 'OM.P13', 'OM.P15', 'OM.P10'):
+            for uid in ('OM.C02', 'OM.P15', 'OM.P02', 'OM.P17', 'OM.P13'):
                 if uid in cards:
                     reading_urls[uid] = unit_url(uid, publication, snapshot)
             content = home_introduction(
@@ -968,7 +968,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                               search_form='', unit_count=unit_count, canonical_path='/introduction',
                               description=intro_desc,
                               request=request)
-        contrast_urls = {uid: unit_url(uid, publication, snapshot) for uid in ('OM.C02', 'OM.P12') if uid in cards}
+        contrast_urls = {uid: unit_url(uid, publication, snapshot) for uid in ('OM.C02', 'OM.P15') if uid in cards}
         # Screen 1: Hero
         content = (
             '<div class="hero"><div class="hero-copy">'

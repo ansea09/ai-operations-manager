@@ -1,5 +1,5 @@
 ---
-id: OM.P09
+id: OM.P12
 kind: pattern
 title: Compare Service and Fallback Options
 version: 0.1.9
@@ -28,7 +28,7 @@ source_refs:
     description: The guide compares the available service arrangements under the assumptions of each example.
 relations:
   - type: requires_result
-    target: OM.P05
+    target: OM.P08
     note: Reuse a sufficient shared-resource and schedule result; investigate only missing feasibility conditions.
     condition: "Comparing service alternatives depends on shared-resource feasibility not already supported."
     result: "A sufficient schedule or feasibility bound for each consequential alternative and its displaced work."
@@ -37,30 +37,30 @@ relations:
     target: OM.T01
     note: Connect released provision and capability work to a whole feasible alternative and actual payments.
   - type: continues_with
-    target: OM.P10
+    target: OM.P13
     note: Use a distinguishing check only when a material uncertainty warrants it; an adequate comparison needs no compulsory trial.
     condition: "A material uncertainty left by the operating comparison warrants a justified distinguishing check."
     result: "The compared alternatives, unresolved decision-changing assumption and protected operating conditions."
     reuse_or_stop: "Use the adequate existing comparison when it settles the choice; no trial is compulsory."
 ---
 
-# OM.P09 — Compare Service and Fallback Options
+# OM.P12 — Compare Service and Fallback Options
 
-<a id="OM.P09:use"></a>
+<a id="OM.P12:use"></a>
 ## Use this when
 
 A service owner must choose between continuing, accelerating, narrowing, deferring or changing how a result is supplied. A cheaper local operation may leave total payments unchanged; a profitable new order may displace a current promise; an earlier result may need money before the customer pays. The useful return is a comparison the actual decision holder can use, with each option's service, feasibility, burden, money and conditions visible.
 
 Use a short comparison when the relevant differences are already known. A whole-period resource and economic account is needed when alternatives compete for the same provision, change expense blocks or affect one another's demand. Existing adequate schedule, financial and service results can supply those answers without being recreated here.
 
-<a id="OM.P09:mechanism"></a>
+<a id="OM.P12:mechanism"></a>
 ## Mechanism and alternatives
 
 An improvement changes a particular operation. Its useful effect depends on what happens next: the recipient accepts a result, another resource can finish it, demand exists, a payment is avoided or a protected reserve becomes available. None follows merely from a lower local effort estimate. A diagnosis of the delay also does not establish that the proposed action changes its cause or the receiving result.
 
 Compare the actual current arrangement with serious attainable alternatives. These can include a later agreed service, a smaller independently useful result, qualified additional provision, a different method, recovery through an existing fallback or no change. A fallback must have its own trigger, available inputs, resource demand, hand-back and authority. It is not spare capacity merely because it is named in a plan.
 
-<a id="OM.P09:inputs"></a>
+<a id="OM.P12:inputs"></a>
 ## Minimum inputs
 
 - The receiving result, acceptance and service conditions, decision holder, operation boundary and common comparison period.
@@ -70,7 +70,7 @@ Compare the actual current arrangement with serious attainable alternatives. The
 
 An unknown input can leave a bounded option conditional. Do not invent demand, prices, funding, permission or an acceptance event to complete a table. Obtain a qualified financial, accounting or specialist result when that result is needed; this operating comparison supplies none of its missing rules.
 
-<a id="OM.P09:procedure"></a>
+<a id="OM.P12:procedure"></a>
 ## Procedure
 
 1. **Fix the choice and common basis.** State the result being compared, whose consequences count and the relevant horizon. Preserve current commitments until an authorized change takes effect. A request for one workable option needs a supported option; a claim that an option is best needs a sufficient comparison with serious alternatives.
@@ -82,7 +82,7 @@ An unknown input can leave a bounded option conditional. Do not invent demand, p
 7. **Test the assumptions that could reverse the choice.** Use supported scenarios for demand, acceptance, resource loss, returns, expense steps or payment delay. Recalculate resource feasibility as well as money under the same scenario for each option. Do not manufacture probabilities or use a favorable demand assumption only for the preferred option. Seek a further check only if its attainable contribution justifies its burden.
 8. **Return the choice and its execution conditions.** Recommend, retain a conditional preference, make the price of a service trade-off explicit or return the exact missing result. Name the actual authority and any unresolved permission, funding or provision. After authorized action, compare the relevant actual service and flows with the assumptions; reopen only dependent conclusions.
 
-<a id="OM.P09:information-before-commitment"></a>
+<a id="OM.P12:information-before-commitment"></a>
 ## Can a check change the decision before the offer expires?
 
 Identify the last point at which the decision holder can still choose differently. Give them the actions available today, the specific observation a check could supply, and what they could do after each result, including an inconclusive one. Compare acting now with waiting for that observation. Include the check's cost, the service or specialist time it consumes and any option that expires during the wait. If every result leads to the same action, or the result will arrive after commitment, stop the inquiry for this decision. It can still inform a later purchase or rollout.
@@ -91,14 +91,14 @@ Identify the last point at which the decision holder can still choose differentl
 
 When the option is to hold a **free specialist window** for a possible later request, first remove the hours already promised or protected for incident response. Compare the attainable result from the request in hand with what holding the remaining window preserves, when that window expires, and what happens if no other request appears. If the likelihood of later demand is unknown, show which demand or value would reverse the choice and leave its likelihood open. The portfolio owner's preference for a future request cannot free an already committed window. [PSDA.9 — test which assumptions change the choice](https://fpf.tools/PSDA.9)
 
-<a id="OM.P09:result"></a>
+<a id="OM.P12:result"></a>
 ## Return and short path
 
 Return **decision and common period → current commitments → feasible alternatives and receiving results → resource and burden differences → relevant economic quantities and dates → sensitive assumptions → preference or unresolved trade-off → authority, fallback and recheck**. Existing schedules and accounts can carry the detail. A second form or a full financial model is unnecessary for a bounded choice they already settle.
 
 If two authorized methods deliver the same accepted service in the same window, all protected conditions hold and the only changed payment is a confirmed cancelable purchase, their payment difference can settle that narrow question. Wider claims about long-term investment, funding, taxes or statutory recognition need the corresponding qualified account.
 
-<a id="OM.P09:constructed-example-an-additional-capacity-block-changes-the-comparison"></a>
+<a id="OM.P12:constructed-example-an-additional-capacity-block-changes-the-comparison"></a>
 ## Constructed example: an additional capacity block changes the comparison
 
 The following numbers are invented to explain the calculation, not measured enterprise performance. All amounts use one currency unit and one month. Under the supplied management model, the current operation has sales of 20,000, variable costs of 5,000 and other operating expense of 12,000. Its contribution is 15,000 and period result is 3,000. Current commitments, support and protection are included and remain unchanged in every option.
@@ -121,14 +121,14 @@ Suppose 1,000 is available on day 1 after current obligations have been funded, 
 
 **Changed labor terms:** reducing ten salaried hours while salary is unchanged confirms no payroll cash saving. Reducing ten externally purchased hours at 50 each saves 500 only if those hours can actually be canceled under the supplied terms, no minimum block remains payable and required service/replacement work is still covered. The labor label alone establishes neither answer.
 
-<a id="OM.P09:grounds"></a>
+<a id="OM.P12:grounds"></a>
 ## Checks and grounds
 
 Evaluate the common-period comparison, shared-resource and commitment constraints, expense steps, avoidability and early funding separately. Use the supplied assumptions to check the arithmetic of each alternative.
 
 OPS.14 by Anatoly Levenchuk, FPF Library, was read in full through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. It supplies the bounded alternatives, quantity distinctions, incremental account, horizon and funding conditions. See the pinned source above and [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The procedure and example are an authored operating application; they do not replace specialist finance, accounting or investment appraisal.
 
-<a id="OM.P09:attribution"></a>
+<a id="OM.P12:attribution"></a>
 ## Attribution and source scope
 
 Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md). FPF sources are by Anatoly Levenchuk, FPF Library, under CC BY 4.0. This AOM adaptation adds operating instructions, explanations and constructed examples under the stated limits; it does not reproduce or implement every source method.

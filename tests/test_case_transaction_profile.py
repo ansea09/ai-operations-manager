@@ -46,14 +46,14 @@ class CaseTransactionProfileTests(unittest.TestCase):
                     self.assertEqual('OM.G16', found['data']['results'][0]['id'])
 
     def test_profile_filter_recovers_shared_method_and_complete_guide(self):
-        result = self.call('search', query='OM.P02', kind='pattern', topic='case-transaction',
+        result = self.call('search', query='OM.P04', kind='pattern', topic='case-transaction',
                            limit=3, detail_level='full', expected_snapshot=self.snapshot)['data']
         self.assertEqual([], result['results'])
         retry, guide = result['filter_context']['suggestions']
-        self.assertEqual({'query':'OM.P02', 'kind':'pattern', 'limit':3, 'detail_level':'full',
+        self.assertEqual({'query':'OM.P04', 'kind':'pattern', 'limit':3, 'detail_level':'full',
                           'expected_snapshot':self.snapshot}, retry['request']['arguments'])
         found = self.library.call(retry['request'])
-        self.assertEqual(['OM.P02'], [r['id'] for r in found['data']['results']])
+        self.assertEqual(['OM.P04'], [r['id'] for r in found['data']['results']])
         reading = self.library.call(guide['request'])['data']
         self.assertEqual('OM.G16', reading['id'])
         self.assertTrue(reading['complete'])

@@ -23,16 +23,16 @@ source_refs:
     description: Constructed teaching case. Its resource windows and acceptance rules are stated in the example.
 relations:
   - type: illustrates
-    target: OM.P15
+    target: OM.P17
     note: Recover operations, product versions, real shared resources and receiving conditions.
   - type: illustrates
-    target: OM.P05
+    target: OM.P08
     note: Check a feasible sequence rather than treating a load total or one failed ordering as decisive.
   - type: shows_boundary
-    target: OM.P06
+    target: OM.P09
     note: A feasible deterministic schedule is not a delivery probability or an authorized promise.
   - type: shows_boundary
-    target: OM.P07
+    target: OM.P10
     note: A new exception needs an accounted-for displacement or another qualified provision.
 ---
 
@@ -61,14 +61,14 @@ The record supports yesterday's failed R1 check and a proposed R2 route. It does
 <a id="OM.C01:reconstruct-the-consequential-operations"></a>
 ## Reconstruct the consequential operations
 
-Use [P15](../patterns/OM.P15-reconstruct-the-operating-arrangement.md) to separate the product versions, the performed R1 attempt and the planned R2 work. V → B → A is a dependency chain; O is independent except for sharing Q. Q is one resource, even if two team plans each list the person. The owner supplies an additional joint contribution, not a substitute verifier. A 60-minute build is elapsed processing time and service occupation, not 60 minutes of Q work under the stated premises.
+Use [P17](../patterns/OM.P17-reconstruct-the-operating-arrangement.md) to separate the product versions, the performed R1 attempt and the planned R2 work. V → B → A is a dependency chain; O is independent except for sharing Q. Q is one resource, even if two team plans each list the person. The owner supplies an additional joint contribution, not a substitute verifier. A 60-minute build is elapsed processing time and service occupation, not 60 minutes of Q work under the stated premises.
 
-Use [P03](../patterns/OM.P03-discriminate-the-operating-constraint.md) only for the question still open. “In QA again” leaves different explanations: an affected check legitimately repeats after a changed candidate, an earlier input was inadequate, or qualified provision is insufficient in a relevant window. The supplied facts settle the bounded scheduling question below; they do not settle the history's causal contribution or establish a universal staffing remedy. More data are unnecessary for this conditional schedule, but would be needed for those stronger claims.
+Use [P06](../patterns/OM.P06-discriminate-the-operating-constraint.md) only for the question still open. “In QA again” leaves different explanations: an affected check legitimately repeats after a changed candidate, an earlier input was inadequate, or qualified provision is insufficient in a relevant window. The supplied facts settle the bounded scheduling question below; they do not settle the history's causal contribution or establish a universal staffing remedy. More data are unnecessary for this conditional schedule, but would be needed for those stronger claims.
 
 <a id="OM.C01:construct-and-check-an-answer"></a>
 ## Construct and check an answer
 
-Q demand is 90 + 60 + 30 = 180 minutes, exactly the three-hour window. That necessary load bound does not establish feasibility: precedence, uninterrupted duration and the owner's window still matter. [P05](../patterns/OM.P05-protect-shared-capacity-and-control-release.md) yields this witness:
+Q demand is 90 + 60 + 30 = 180 minutes, exactly the three-hour window. That necessary load bound does not establish feasibility: precedence, uninterrupted duration and the owner's window still matter. [P08](../patterns/OM.P08-protect-shared-capacity-and-control-release.md) yields this witness:
 
 | Interval | Q | Build service | Release owner |
 |---|---|---|---|
@@ -78,14 +78,14 @@ Q demand is 90 + 60 + 30 = 180 minutes, exactly the three-hour window. That nece
 
 The sequence preserves both obligations and fits every stated dependency and calendar. If O ran first at 09:00–10:00, V would finish at 11:30 and B at 12:30, after the owner's available window. That ordering fails; it does not prove the problem infeasible. Conversely, the witness does not establish robustness: there is no spare Q time, and the critical sequence reaches noon exactly. Failure, extra setup or longer actual duration can invalidate it.
 
-The supported conclusion is: “There is a feasible sequence under the supplied conditions. Reserve and authorize it under the applicable arrangement, retain the affected verification and matching acceptance, and expose its lack of time margin.” [P06](../patterns/OM.P06-reconcile-scope-forecast-and-promise.md) prevents converting that conclusion into a confidence percentage or a promise made by an unauthorized agent. If the governing arrangement has already allocated these slots and authorized this commitment, reuse that evidence rather than demanding duplicate approval.
+The supported conclusion is: “There is a feasible sequence under the supplied conditions. Reserve and authorize it under the applicable arrangement, retain the affected verification and matching acceptance, and expose its lack of time margin.” [P09](../patterns/OM.P09-reconcile-scope-forecast-and-promise.md) prevents converting that conclusion into a confidence percentage or a promise made by an unauthorized agent. If the governing arrangement has already allocated these slots and authorized this commitment, reuse that evidence rather than demanding duplicate approval.
 
 <a id="OM.C01:a-changed-condition-changes-the-decision"></a>
 ## A changed condition changes the decision
 
 At 08:50 an additional protected incident check is reported. It requires 30 minutes of Q before noon and cannot be combined with any existing operation. Now Q demand is 210 minutes against 180 available. This is a violated necessary bound for preserving all four operations in that window, not a failed heuristic. Reordering alone cannot repair the 30-minute shortfall.
 
-Use [P07](../patterns/OM.P07-admit-an-expedite-and-account-for-displacement.md) to apply any existing immediate-protection rule and reconcile the affected obligations. A proposal to defer O must name the responsible authority, the receiving consequence and the actual new slot; it does not itself release O's obligation. Additional qualified provision helps only if it can perform the relevant operation with the necessary access and receiving conditions. A changed release promise needs the applicable decision. Do not invent an overtime budget or remove required acceptance to make the arithmetic fit.
+Use [P10](../patterns/OM.P10-admit-an-expedite-and-account-for-displacement.md) to apply any existing immediate-protection rule and reconcile the affected obligations. A proposal to defer O must name the responsible authority, the receiving consequence and the actual new slot; it does not itself release O's obligation. Additional qualified provision helps only if it can perform the relevant operation with the necessary access and receiving conditions. A changed release promise needs the applicable decision. Do not invent an overtime budget or remove required acceptance to make the arithmetic fit.
 
 If actual protection is already authorized, do not delay it for an ordinary backlog ceremony. Account for its work and resulting displacement under that rule. If a pre-existing estimate already included this check, the additional-demand premise would be false: reconcile the occurrence instead of adding it again.
 
@@ -94,7 +94,7 @@ If actual protection is already authorized, do not delay it for an ordinary back
 
 Return a short decision note with the exact candidate/result, the premises, the checked baseline schedule, the changed-condition shortfall, any still-conditional alternative and the responsible receiving decision. The scheduler receives a proposed allocation; the commitment owner receives the effect on accepted obligations. Neither receipt proves that the schedule was executed.
 
-During execution retain actual start/finish and failure events, candidate identity and the applicable acceptance evidence. A delay or failed check is interpreted through [P18](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md): protect the required result, distinguish the acceptance rule from a process-monitoring signal, and investigate only what remains decision-relevant. One miss does not prove a change in the process or justify changing a monitoring model.
+During execution retain actual start/finish and failure events, candidate identity and the applicable acceptance evidence. A delay or failed check is interpreted through [P20](../patterns/OM.P20-interpret-operating-signals-and-choose-a-response.md): protect the required result, distinguish the acceptance rule from a process-monitoring signal, and investigate only what remains decision-relevant. One miss does not prove a change in the process or justify changing a monitoring model.
 
 After the work, close only the claim the evidence supports: a performed check, a successfully built candidate or acceptance under the specified rule. Deployment, receiving use and operating effect require their own evidence. Freed attention during an unattended build is a scheduling possibility; it is not automatically a cash saving or additional accepted output.
 

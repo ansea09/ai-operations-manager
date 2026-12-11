@@ -66,9 +66,9 @@ class SearchDiscoveryTests(unittest.TestCase):
             ('Which dependency blocks development and which blocks delivery?', 'OM.G09:portfolio-dependencies'),
             ('Can we build before the partner goes live?', 'OM.G09:portfolio-dependencies'),
             ('Should we start another project when the same specialists are already committed?',
-             'OM.P19:enter-only-for-the-unresolved-cross-case-question'),
+             'OM.P21:enter-only-for-the-unresolved-cross-case-question'),
             ('Can we take on a new initiative while our engineers are booked?',
-             'OM.P19:enter-only-for-the-unresolved-cross-case-question'),
+             'OM.P21:enter-only-for-the-unresolved-cross-case-question'),
             ('How much capacity should we reserve for incidents?', 'OM.G09:buffers'),
             ('How many hours do we set aside for outages?', 'OM.G09:buffers'),
             ('Can we promise the client a delivery date?', 'OM.G04:delivery-promise'),
@@ -153,7 +153,7 @@ class SearchDiscoveryTests(unittest.TestCase):
         self.assertEqual(expected, seen)
         self.assertEqual(0, self.search("handoff", kind="pattern", topic="software-operations")["total_matches"])
         self.assertEqual(1, self.search("handoff", topic="software-operations")["total_matches"])
-        self.assertEqual(1, self.search("OM.P12")["total_matches"])
+        self.assertEqual(1, self.search("OM.P15")["total_matches"])
         self.assertEqual(0, self.search("???")["total_matches"])
 
     def test_successful_empty_queries_include_actionable_pinned_routes(self):
@@ -229,15 +229,15 @@ class SearchDiscoveryTests(unittest.TestCase):
                     self.assertEqual("OM.G12", found["data"]["results"][0]["id"])
 
     def test_maintenance_locator_does_not_hide_shared_method_readings(self):
-        data = self.search("OM.P05", topic="maintenance-field-service", kind="pattern")
+        data = self.search("OM.P08", topic="maintenance-field-service", kind="pattern")
         self.assertEqual([], data["results"])
         retry, guide = data["filter_context"]["suggestions"]
         self.assertEqual("OM.G12", guide["section"])
         self.assertEqual("pattern", retry["request"]["arguments"]["kind"])
-        self.assertEqual("OM.P05", retry["request"]["arguments"]["query"])
+        self.assertEqual("OM.P08", retry["request"]["arguments"]["query"])
         self.assertNotIn("topic", retry["request"]["arguments"])
         found = self.library.call(retry["request"])
-        self.assertEqual(["OM.P05"], [row["id"] for row in found["data"]["results"]])
+        self.assertEqual(["OM.P08"], [row["id"] for row in found["data"]["results"]])
 
     def test_maintenance_entry_is_an_option_not_an_industry_diagnosis(self):
         data = self.search("Is our field service dispatch software release ready?")
@@ -275,16 +275,16 @@ class SearchDiscoveryTests(unittest.TestCase):
                     self.assertEqual("OM.G15", found["data"]["results"][0]["id"])
 
     def test_scheduled_service_locator_keeps_shared_methods_available_without_the_topic(self):
-        data = self.search("OM.P05", topic="scheduled-walk-in-service", kind="pattern", detail_level="full", limit=3)
+        data = self.search("OM.P08", topic="scheduled-walk-in-service", kind="pattern", detail_level="full", limit=3)
         self.assertEqual([], data["results"])
         context = data["filter_context"]
         self.assertIn("does not include every method", context["notice"])
         retry, guide = context["suggestions"]
         self.assertEqual("OM.G15", guide["section"])
-        self.assertEqual({"query": "OM.P05", "kind": "pattern", "detail_level": "full", "limit": 3,
+        self.assertEqual({"query": "OM.P08", "kind": "pattern", "detail_level": "full", "limit": 3,
                           "expected_snapshot": self.snapshot}, retry["request"]["arguments"])
         found = self.library.call(retry["request"])
-        self.assertEqual(["OM.P05"], [row["id"] for row in found["data"]["results"]])
+        self.assertEqual(["OM.P08"], [row["id"] for row in found["data"]["results"]])
         reading = self.library.call(guide["request"])
         self.assertEqual("OM.G15", reading["data"]["id"])
         self.assertTrue(reading["data"]["complete"])
@@ -384,7 +384,7 @@ class SearchDiscoveryTests(unittest.TestCase):
                     self.assertIn(choice["label"], read["data"]["text"])
                     opened.add(read["data"]["section"].split(":")[1])
                 self.assertEqual(expected, opened)
-        for query in ("OM.P06", "promised date"):
+        for query in ("OM.P09", "promised date"):
             self.assertNotIn("browse_questions", self.search(query))
 
     def test_optional_situation_entries_are_manual_and_independent_of_the_search(self):
@@ -428,7 +428,7 @@ class SearchDiscoveryTests(unittest.TestCase):
         self.assertGreater(nonempty["total_matches"], 0)
         self.assertEqual("OM.G04:delivery-promise", nonempty["question_routes"][0]["section"])
         self.assertNotIn("situation_entries", nonempty)
-        self.assertNotIn("situation_entries", self.search("OM.P13"))
+        self.assertNotIn("situation_entries", self.search("OM.P02"))
         self.assertNotIn("situation_entries", self.search("Ground and Qualify a Work Request"))
 
     def test_dictionary_has_grounded_definitions_and_boundary_examples(self):
@@ -545,7 +545,7 @@ class SearchPublicationFilterTests(unittest.TestCase):
 
             for args in (
                 {"query": "handoff", "publication": "AOM.Library"},
-                {"query": "OM.P12", "publication": "AOM.Library"},
+                {"query": "OM.P15", "publication": "AOM.Library"},
                 {"query": "QA", "publication": "AOM.Library", "kind": "pattern", "topic": "software-operations"},
                 {"query": "zebrawidget948152", "publication": "AOM.Library"},
             ):
