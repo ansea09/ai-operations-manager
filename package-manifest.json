@@ -267,22 +267,22 @@
       "sha256": "9fb02f5fbe5b1ea87bddd07754219888be40bb7b01687596daab55d40b6f3634"
     },
     {
-      "bytes": 73093,
+      "bytes": 76628,
       "license": "MIT",
       "path": "aom/library.py",
-      "sha256": "338b36481a4d5ffbc5fe3b7c2e67e690e93efbd3629730a6e4a429fa037c5344"
+      "sha256": "71bd79c944758b799d580c271b14f9ca5862e3b647bf2f512a39ce95c791f5e8"
     },
     {
-      "bytes": 14264,
+      "bytes": 14562,
       "license": "MIT",
       "path": "aom/mcp_adapter.py",
-      "sha256": "9aeab2c950501bad0c6c49f6c46263e3cc7f75fc7324d2fbeceda27d0eefe054"
+      "sha256": "90f7d51815ccd0ec3463b79cce3695b3625b63703aef79148ddee291ea2aa038"
     },
     {
-      "bytes": 7612,
+      "bytes": 9488,
       "license": "MIT",
       "path": "aom/navigation.py",
-      "sha256": "0041806df521dbb70bd8c0657619a60ffc0df57fa8456a90d5cb15c265b7cbd5"
+      "sha256": "86891bc97c51a46a19fc84a267c2f46e8dae9204f0a0a68e9f293f1604aca4db"
     },
     {
       "path": "aom/policy_document.py",
@@ -297,10 +297,10 @@
       "sha256": "6ee41f4949076d32ffbe4698f3c1d7d41cd4f61a0e02ca799722b93219a086d3"
     },
     {
-      "bytes": 9640,
+      "bytes": 8886,
       "license": "MIT",
       "path": "aom/reading.py",
-      "sha256": "7ba694aa1453d7242b806d2352b0629aff901a7138017bfd84a05dfa898c31c3"
+      "sha256": "b849f13d712351e4cb5e771aa6c65b10f9d58e8efee7cf450d697f65f3c90f01"
     },
     {
       "bytes": 27141,
@@ -969,10 +969,10 @@
       "sha256": "af85d30671080fd74244ce486b43244a9d25ff1964b8b3724f7666fd7dc6ff23"
     },
     {
-      "bytes": 94487,
+      "bytes": 95549,
       "license": "MIT",
       "path": "schemas/application-contract.schema.json",
-      "sha256": "8ecb7a2024c2fafa43e76c2509642632ab6afb4458467683a57273d3249f68b7"
+      "sha256": "d180b97c8b1240f059035ef9e06992ff30afb02c47a2e293bb74a5f6f6560339"
     },
     {
       "bytes": 6196,
@@ -1181,8 +1181,8 @@
     {
       "path": "tests/test_efficient_reading.py",
       "license": "MIT",
-      "bytes": 41306,
-      "sha256": "bf1eefc1845e389ec3bdf1367a01ec2b6989391f04b3eb47a65fbfb59a66d3af"
+      "bytes": 44829,
+      "sha256": "f53870297bc35ec568a79dc3d63fedb7854f2cf9c1156d683e1053455b1d20a5"
     },
     {
       "bytes": 11070,
@@ -1365,5 +1365,5 @@
       "sha256": "07eab54037aa78bd1498263005f2eee618ec377c168700f69672256c2b262a20"
     }
   ],
-  "content_id": "3151a5ad0480b6be85c1f7febb090ba8c68987c29a43ba78e44d6385d82da839"
+  "content_id": "98bd5bc35cab315f2e61532b3d32346071a332e568722f51c570178e6bf3d6a3"
 }

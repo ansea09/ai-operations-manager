@@ -6,8 +6,9 @@ snapshot identity fields. Legacy unanchored bodies remain completely readable.
 """
 from __future__ import annotations
 
+import posixpath
 import re
-from urllib.parse import quote, urlencode, urlsplit
+from urllib.parse import quote, unquote, urlencode, urlsplit
 
 from .common import AOMError
 from .constraints import valid_section_identifier
@@ -16,6 +17,8 @@ _ANCHOR = re.compile(r'^\s{0,3}<a\s+id=["\']([^"\']+)["\']\s*>\s*</a>\s*$')
 _HEADING = re.compile(r'^\s{0,3}(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$')
 _FENCE = re.compile(r'^\s{0,3}(`{3,}|~{3,})(.*)$')
 _FRONT = re.compile(r'\A\ufeff?[ \t]*---[ \t]*\r?\n.*?^[ \t]*---[ \t]*(?:\r?\n|\Z)', re.M | re.S)
+_INLINE_LINK = re.compile(r'(?<![!\\])\[([^\[\]\n]+)\]\(([^\s()]+)\)')
+_INLINE_CODE = re.compile(r'(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)')
 
 
 def prose_start(text):
@@ -28,6 +31,48 @@ def source_range(text, start, end):
     return {'start_character': start, 'end_character': end,
             'line_start': text.count('\n', 0, start) + 1,
             'line_end': text.count('\n', 0, max(start, end - 1)) + 1}
+
+
+def source_target(source_path, paths, destination):
+    """Resolve an authored relative destination in the admitted catalogue."""
+    if not source_path or not isinstance(destination, str):
+        return None
+    if any(ord(char) < 32 for char in destination) or '\\' in destination:
+        return None
+    try:
+        parsed = urlsplit(destination)
+    except ValueError:
+        return None
+    if parsed.scheme or parsed.netloc or parsed.path.startswith('/') or parsed.query:
+        return None
+    path = (posixpath.normpath(posixpath.join(posixpath.dirname(source_path), unquote(parsed.path)))
+            if parsed.path else source_path)
+    row = paths.get(path)
+    return (row, unquote(parsed.fragment)) if row else None
+
+
+def inline_source_links(text, line_start):
+    """Find inline links in canonical prose without a renderer dependency."""
+    start = prose_start(text) if line_start == 1 else 0
+    fence = None
+    for number, line in enumerate(text[start:].splitlines(), line_start + text[:start].count('\n')):
+        marker = _FENCE.fullmatch(line)
+        if fence:
+            if marker and marker[1][0] == fence[0] and len(marker[1]) >= fence[1] and not marker[2].strip():
+                fence = None
+            continue
+        if marker:
+            fence = (marker[1][0], len(marker[1]))
+            continue
+        if line.startswith(('    ', '\t')):
+            continue
+        for match in _INLINE_LINK.finditer(_INLINE_CODE.sub('', line)):
+            yield number, match[1], match[2]
+
+
+def section_request(publication, section, snapshot):
+    return {'tool': 'read_section', 'arguments': {
+        'publication': publication, 'section': section, 'expected_snapshot': snapshot}}
 
 
 def parse_sections(text, unit_id):

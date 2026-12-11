@@ -37,6 +37,11 @@ DESCRIPTIONS = {
     'backlinks': 'Find incoming mentions and authored relations, plus outgoing authored connections. Retain their condition, receiving result and reuse or stop boundary.',
 }
 
+for _reader in ('read_pattern', 'read_section', 'read_materials'):
+    DESCRIPTIONS[_reader] += (
+        ' Use related_methods only when the authored condition or linked context applies. '
+        'The unit table of contents offers these requests when the read budget leaves insufficient room.')
+
 
 def _bound_sdk_diagnostics():
     """SDK warning/error formatting may include caller-controlled tool names."""

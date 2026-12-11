@@ -34,8 +34,8 @@ from .discovery import (browse_questions, discovery_sources, kind_label, profile
                         work_question_match, work_question_routes)
 from .scenarios import available_scenarios, prompt_definitions, render_prompt, toc_scenario_entries
 from .store import active_snapshot, cursor_secret
-from .navigation import (parse_sections, select_text, source_range, citation,
-                         source_locator, matching_section, external_url, prose_start)
+from .navigation import (citation, external_url, inline_source_links, matching_section, parse_sections,
+                         prose_start, section_request, select_text, source_locator, source_range, source_target)
 from .diagnostic import INDEX_RULES, ROUTE_SCHEMA, TEXT_FIELDS, search_text, validate_routes, summary as route_summary
 
 
@@ -172,6 +172,7 @@ class _SnapshotHandle:
         self.units = {u["id"]: u for u in manifest["units"]}
         self.titles = frozenset(u["title"].casefold() for u in self.units.values())
         self.entries = {entry["id"]: entry for entry in manifest["content_identity"]["admitted_entries"]}
+        self.source_units = {entry['path']: self.units[uid] for uid, entry in self.entries.items()}
         self.unavailable = {u["id"]: u for u in manifest["content_identity"].get("unavailable_entries", [])}
         self.publications = {p["id"]: p for p in manifest["publications"]}
         self.ordered_publications = sorted(self.publications.values(), key=lambda p: p["id"])
@@ -461,7 +462,8 @@ class Library:
                 if context:
                     error["filter_context"] = context
                 return {"tool": tool, "status": "error", "snapshot": snapshot, "error": error}
-            data = self._dispatch(tool, args, snapshot, directory, handle, position)
+            data = self._dispatch(tool, args, snapshot, directory, handle, position,
+                                  related=policy['discover'] and scope in PUBLIC_SCOPES)
             if tool == 'read_materials':
                 return material_response(snapshot, deepcopy(data))
             if (tool == 'read_section' and args['publication'] == 'AOM.Library'
@@ -629,9 +631,50 @@ class Library:
             'citation': self._citation(unit, handle, snapshot, section=section['id'],
                                       span=source_range(text, section['start'], section['end']))}
         if include_request:
-            entry['request'] = {'tool': 'read_section', 'arguments': {
-                'publication': unit['publication'], 'section': section['id'], 'expected_snapshot': snapshot}}
+            entry['request'] = section_request(unit['publication'], section['id'], snapshot)
         return entry
+
+    @staticmethod
+    def _related_methods(unit, text, handle, snapshot, *, line_start=1, whole=False):
+        rows = {}
+        if whole:
+            for relation in unit['relations']:
+                target = handle.units.get(relation['target'])
+                if relation['relation_type'] == 'continues_with' and target and target['kind'] in {'guide', 'pattern'}:
+                    rows[target['id']] = {
+                        'kind': 'continuation', 'label': target['title'],
+                        **{k: relation[k] for k in ('condition', 'result', 'reuse_or_stop') if k in relation},
+                        'request': section_request(target['publication'], target['id'], snapshot)}
+        for number, label, destination in inline_source_links(text, line_start):
+            linked = source_target(handle.entries[unit['id']]['path'], handle.source_units, destination)
+            if linked is None:
+                continue
+            target, anchor = linked
+            if target['id'] == unit['id'] or target['kind'] not in {'guide', 'pattern'}:
+                continue
+            if anchor and (anchor.split(':', 1)[0] != target['id'] or anchor not in handle.lookup.addresses):
+                continue
+            selected = anchor or target['id']
+            rows.setdefault(selected, {
+                'kind': 'source_link', 'label': label, 'source_line': number,
+                'request': section_request(target['publication'], selected, snapshot)})
+        return list(rows.values())
+
+    @staticmethod
+    def _fit_related_methods(data, routes, fits):
+        # Pick the largest useful prefix without changing the text or cursor.
+        low, high = 0, len(routes)
+        while low < high:
+            count = (low + high + 1) // 2
+            data['related_methods'] = routes[:count]
+            if fits():
+                low = count
+            else:
+                high = count - 1
+        if low:
+            data['related_methods'] = routes[:low]
+        else:
+            data.pop('related_methods', None)
 
     def _routes(self, directory, guide, handle):
         text = self._text(directory, guide)
@@ -758,7 +801,7 @@ class Library:
             index, offset = index + 1, 0
         return page(items, None)
 
-    def _read_data(self, tool, args, snapshot, directory, handle):
+    def _read_data(self, tool, args, snapshot, directory, handle, *, related=False):
         if tool == 'read_section' and args['publication'] not in handle.publications:
             raise AOMError('not_found', 'Publication not found.')
         selected = args.get('pattern_id', args.get('section'))
@@ -807,9 +850,14 @@ class Library:
         if compact:
             result['metadata_request'] = {'tool': 'get_table_of_contents', 'arguments': {
                 'publication': unit['publication'], 'unit': uid, 'expected_snapshot': snapshot}}
+        if related and result['complete']:
+            routes = self._related_methods(unit, text, handle, snapshot,
+                                           line_start=span['line_start'], whole=selected == uid)
+            if routes:
+                result['related_methods'] = routes
         return result
 
-    def _dispatch(self, tool, args, snapshot, directory, handle, position):
+    def _dispatch(self, tool, args, snapshot, directory, handle, position, *, related=False):
         manifest, units, publications = handle.manifest, handle.units, handle.publications
         if tool == "get_corpus_status":
             identity = manifest["content_identity"]
@@ -827,9 +875,22 @@ class Library:
                 result['startup'] = self._batch_read(selected, snapshot, directory, handle, [0, 0], wrap=wrap)
             return result
         if tool == "read_materials":
-            return self._batch_read(args, snapshot, directory, handle, position)
+            result = self._batch_read(args, snapshot, directory, handle, position)
+            if related:
+                def fits():
+                    return len(response_json(material_response(snapshot, result)).encode('utf-8')) <= result['max_bytes']
+
+                for item in result['items']:
+                    if item['status'] == 'ok' and (data := item['data'])['complete']:
+                        unit = units[item['id']]
+                        try:
+                            text = self._text(directory, unit) if data['offset'] else data['text']
+                        except AOMError:
+                            continue
+                        self._fit_related_methods(data, self._related_methods(unit, text, handle, snapshot, whole=True), fits)
+            return result
         if tool in {'read_pattern', 'read_section'}:
-            return self._read_data(tool, args, snapshot, directory, handle)
+            return self._read_data(tool, args, snapshot, directory, handle, related=related)
         if tool == "list_publications":
             return self._page(handle.ordered_publications, "publications", tool, args, snapshot, position)
         if tool == "get_table_of_contents" and args["publication"] not in publications:
@@ -868,10 +929,13 @@ class Library:
                 guide = units.get('OM.G04')
                 if guide and guide['publication'] == publication:
                     _, routes = self._routes(directory, guide, handle)
-                    related = [route_summary(route, publication, snapshot) for route in routes
-                               if uid == guide['id'] or uid in route['method_refs']]
-                    if related:
-                        result['diagnostic_routes'] = related
+                    diagnostics = [route_summary(route, publication, snapshot) for route in routes
+                                   if uid == guide['id'] or uid in route['method_refs']]
+                    if diagnostics:
+                        result['diagnostic_routes'] = diagnostics
+                if related:
+                    self._fit_related_methods(result, self._related_methods(unit, text, handle, snapshot, whole=True),
+                                              lambda: self._response_bytes(tool, snapshot, result) <= MAX_BATCH_BYTES)
                 return result
             cards = [self._summary_card(unit, handle)
                      for unit in sorted(units.values(), key=lambda unit: unit['id']) if unit['publication'] == publication]
