@@ -2,12 +2,12 @@
 id: OM.P08
 kind: pattern
 title: Protect Shared Capacity and Control Release
-version: 0.2.12
+version: 0.3.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-02
+updated: 2026-12-11
 editorial_status: published
 distribution: public
 topics:
@@ -106,6 +106,8 @@ For a small case, one table with **operation → predecessors → resource occup
 | Unresolved | Missing inputs or incomplete search prevent either claim; state the useful next check or alternative |
 
 If an existing authorized rule and a current slot already settle a routine start, apply them and record the relevant event. No solver, new dashboard or enterprise-wide model is required.
+
+Give [OM.P09](OM.P09-reconcile-scope-forecast-and-promise.md) the shared specialist's actual available windows, the order of ready work and the resulting feasible delivery times. Include the protected prior booking and any assumption about the recipient's hours. If the calendar settles the release decision and no promise is affected, the scheduler can use it directly.
 
 <a id="OM.P08:constructed-example-the-order-changes-feasibility"></a>
 ## Constructed example: the order changes feasibility

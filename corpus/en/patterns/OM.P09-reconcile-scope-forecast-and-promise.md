@@ -2,9 +2,9 @@
 id: OM.P09
 kind: pattern
 title: Reconcile Scope, Forecast and Promise
-version: 0.2.9
+version: 0.3.0
 language: en
-updated: 2026-12-02
+updated: 2026-12-11
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -88,6 +88,8 @@ Keep three statements separate. A target says what the parties want. A forecast 
 Give the decision holder **required scope and accepted-result boundary → current terms → source series or bounded schedule → calculation and model conditions → forecast/scenario and calibration limits → feasible service options → authorized disposition or outstanding decision → review condition**. The data and settings can be an attachment to the existing service record; a new reporting system is optional.
 
 For a known small job fitting an already supported service arrangement, confirm its scope, slot and governing terms and stop. For insufficient data, a supported deterministic alternative or explicit unresolved answer is a complete result for the bounded inquiry. “Unknown” is preferable to a fabricated probability.
+
+**Constructed forecast.** Two registers can be reconciled by Thursday at 15:30 if the shared reviewer is available from 14:00 to 15:00 and both owners can receive the revisions by 16:00. The actual agreement in the service record calls for Friday at 12:00. Show these dates side by side. If the window moves, revise the estimate and identify the affected work. The service owner named in the agreement can change the promised date under its negotiation terms. A different internal assignment or forecast leaves the existing date in force until that change takes effect.
 
 <a id="OM.P09:constructed-example-events-to-an-exact-resampling-calculation"></a>
 ## Constructed example: events to an exact resampling calculation

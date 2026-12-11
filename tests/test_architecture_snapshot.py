@@ -124,7 +124,7 @@ class SnapshotArchitectureTests(unittest.TestCase):
         for entry in manifest['content_identity']['admitted_entries']:
             original = next(u['metadata'] for u in selected['units'] if u['metadata']['id'] == entry['id'])
             self.assertEqual(original, entry['metadata'])
-        unit = next(u for u in manifest['units'] if u['id'] == 'OM.P03')
+        unit = next(u for u in manifest['units'] if u['id'] == 'OM.P01')
         self.assertTrue(unit['citation']['uri'].startswith('aom-unit:'))
         self.assertEqual((self.source / 'corpus/en/FIX.P01.md').read_bytes(), read_unit(self.folder(manifest), unit).encode('utf-8'))
         self.assertEqual(manifest, verify_snapshot(self.folder(manifest)))

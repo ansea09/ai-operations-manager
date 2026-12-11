@@ -507,7 +507,7 @@ class PublicEfficientReadingTests(unittest.IsolatedAsyncioTestCase):
 
         publication = toc()
         self.assertEqual('ok', publication['status'])
-        self.assertEqual(57, len(publication['data']['sections']))
+        self.assertEqual(59, len(publication['data']['sections']))
         seen = set()
         for card in publication['data']['sections']:
             response = toc(unit=card['id'])
@@ -516,7 +516,7 @@ class PublicEfficientReadingTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual({'tool': 'read_section', 'arguments': {**args, 'section': section['id']}},
                                  section['request'])
                 seen.add(section['id'])
-        self.assertEqual(634, len(seen))
+        self.assertEqual(655, len(seen))
 
         sections = toc(unit='OM.G09')['data']['sections']
         release = next(section for section in sections if section['id'] == 'OM.G09:release-decision')

@@ -2,9 +2,9 @@
 id: OM.P15
 kind: pattern
 title: Reconcile Handoffs and Recover Orphaned Work
-version: 0.4.5
+version: 0.5.0
 language: en
-updated: 2026-12-05
+updated: 2026-12-11
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -37,6 +37,12 @@ relations:
     condition: "The handoff disposition depends on an unresolved receiving connection or shared-provision relation."
     result: "A sufficient route and provision account for the consequential sending and receiving operations."
     reuse_or_stop: "Reuse an adequate existing connection; do not expand the whole operating model to settle an already supported handoff."
+  - type: continues_with
+    target: OM.P16
+    note: "Recover the next step after a handoff has been accepted."
+    condition: "Responsibility for the remaining work is established but the new performer lacks the grounds to continue."
+    result: "The accepted case, responsible performer, available window, version and outstanding action."
+    reuse_or_stop: "Use a known authorized action directly. Check the authority for execution when only reconciliation is permitted."
 ---
 
 # OM.P15 — Reconcile Handoffs and Recover Orphaned Work
@@ -113,6 +119,8 @@ Return the affected case and version, expected continuation, transfer rule, evid
 For a confirmed unclaimed continuation, name the evidence and scope that establish the gap. If authority or the receiving arrangement is disputed, retain that dispute. An explicit decline is a useful event but does not by itself settle who must now discharge an outstanding obligation.
 
 Use [OM.P14](OM.P14-discover-and-account-for-invisible-work.md) when recovery reveals missing coordination or enabling work. Use [OM.P08](OM.P08-protect-shared-capacity-and-control-release.md) for capacity and [OM.P09](OM.P09-reconcile-scope-forecast-and-promise.md) for a changed promise. Use [OM.P07](OM.P07-prepare-and-admit-work-proportionately.md) for proportionate preparation and admission when that question remains open. Once responsibility is clear, stop if that settles the handoff. Open [OM.P11](OM.P11-verify-acceptance-and-closure.md) if the recipient still needs a decision on acceptance or closure.
+
+**Constructed handover.** The receiving shift accepts the remaining address correction under the case rule. Name that shift and the portion still owed. If it has lost the next step, hand the case and available window to [OM.P16](OM.P16-select-a-method-and-prepare-the-next-step.md#OM.P16:resume-short). A read-only operator can reconcile the two registers. An actual write needs the applicable authorization for that operator, subject and operation. Acceptance of the case establishes who is responsible for its continuation.
 
 <a id="OM.P15:software-search-entry-points"></a>
 ## Software search entry points

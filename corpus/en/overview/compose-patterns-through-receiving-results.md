@@ -2,9 +2,9 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.15.0
+version: 0.16.0
 language: en
-updated: 2026-12-05
+updated: 2026-12-11
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -53,6 +53,19 @@ relations:
 # Compose Patterns through Receiving Results
 
 Use this guide to connect methods when their results serve one operating question. The output is a supported next use, a conditional continuation, a reuse decision or a sufficient stop. Pattern numbers, linked titles and publication order do not prescribe a process. Read the receiving procedure and its ordinary limits before recommending it.
+
+<a id="OM.G04:from-intent-to-an-agreed-result"></a>
+## From Intent to an Agreed Result
+
+Which question is still open?
+
+| Question | What to do with the answer |
+| --- | --- |
+| What decision or purpose prompted this request? | [OM.P01](../patterns/OM.P01-recover-and-test-the-initial-intent.md) returns the confirmed purpose and when it applied, or the plausible readings and what each changes. |
+| What contribution does this recipient need from the worker, and by when? | [OM.P02](../patterns/OM.P02-ground-and-qualify-a-work-request.md) establishes the assignment, its grounds and how far the worker can proceed. |
+| What will the parties count as delivery? | [OM.P03](../patterns/OM.P03-frame-the-agreed-result.md) identifies the agreed result, criteria for the presented version, the accepting authority and outstanding terms. |
+
+Start at any of these questions. At any stage, use [OM.P04](../patterns/OM.P04-qualify-the-evidence.md) when the decision depends on what a record establishes. Use [OM.P05](../patterns/OM.P05-support-the-claim.md) when the recipient needs the author's reasoning from the premises to a conclusion. A sufficient current agreement, directly applicable record or already justified conclusion can settle its own question.
 
 <a id="OM.G04:start-observation"></a>
 ## Describe what is happening
@@ -131,7 +144,7 @@ Begin with the result the user needs and the consequential fact that remains ope
 
 | Situation and topic | Question to establish | Candidate and useful first result | Branch, reuse or stopping condition |
 | --- | --- | --- | --- |
-| A work request names a solution but its purpose or recipient is unclear (`work-requests`) | What warrants this work, and which next step can its present grounds support? | P02 returns a qualified request; P16 selects an approach when the request is already sufficient | Reuse adequate grounding. Use [OM.P03](../patterns/OM.P03-frame-the-agreed-result.md) when the purpose is clear but people disagree on what the recipient needs to receive. A clear small repair can use its known procedure; an inquiry may legitimately start with an unknown answer. |
+| The purpose is known, but the contribution or recipient of a proposed solution is unclear (`work-requests`) | What warrants this work, and which next step can its present grounds support? | P02 returns a qualified request; P16 selects an approach when the request is already sufficient | Reuse adequate grounding. Use [OM.P03](../patterns/OM.P03-frame-the-agreed-result.md) when the purpose is clear but people disagree on what the recipient needs to receive. A clear small repair can use its known procedure; an inquiry may legitimately start with an unknown answer. |
 | A worthwhile task cannot start (`work-requests`) | Which inputs, access, capability, window or admission condition is missing for this specific operation? | P07 returns a proportionate readiness and admission account | Readiness for inquiry differs from readiness for implementation. Open [OM.M01](../models/OM.M01-incomplete-preparation-and-rework-load.md) when a missing input may have caused repeat work. A resource conflict can require P08; lack of a filled template does not establish unreadiness. |
 | Work waits while several teams report spare capacity (`flow-capacity`) | Which actual resources and receiving conditions do these operations share? | M03 explains candidate conflicts; P17 recovers a missing arrangement and P08 checks a consequential order | Reuse a sufficient schedule. Distinguish input waiting, joint work and independent provision before proposing more capacity. |
 | A queue is growing or a bottleneck is alleged (`flow-capacity`) | Which condition limits the required result, and which observation can distinguish the explanations? | P06 returns a supported bound or discriminating inquiry; P04 qualifies the needed events | A long queue or high utilization alone does not identify the constraint. Stop when the named decision has sufficient grounds. |

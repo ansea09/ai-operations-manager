@@ -2,9 +2,9 @@
 id: OM.P16
 kind: pattern
 title: Select a Method and Prepare the Next Step
-version: 0.6.1
+version: 0.7.0
 language: en
-updated: 2026-12-05
+updated: 2026-12-11
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -46,6 +46,12 @@ relations:
     condition: "The selected useful inquiry is to reconstruct a consequential route, event or shared-resource connection."
     result: "The bounded operating question, required receiving result, consequential unknown and available accounts."
     reuse_or_stop: "Reuse an adequate reconstruction; stop at the selected scope instead of extending to a complete enterprise model."
+  - type: continues_with
+    target: OM.P04
+    note: "Reconcile a previously issued instruction before considering a repeat."
+    condition: "On return from a pause, the outcome of the earlier instruction remains unknown."
+    result: "The original instruction ID, subject or object, expected change, relevant version or recipient and execution source."
+    reuse_or_stop: "Reuse matching confirmation. Check the remainder after execution. Repeat only after confirmed nonexecution with current authority, then verify. Assign reconciliation and defer a repeat while unknown."
 ---
 
 # OM.P16 — Select a Method and Prepare the Next Step
@@ -150,6 +156,21 @@ Name the person who can use the finding and the last time it can help. Say what 
 In a constructed example, a dispatcher can still secure a vehicle for today's orders. Comparing records would take 15 minutes and the booking window closes in five. If both possible findings warrant booking now, recommend securing the vehicle within the dispatcher's authority. Explain what the booking protects and what is still uncertain.
 
 After recovery, make a separate decision about investigating. If tomorrow's pickup time can still be changed, compare the agreed time, actual arrival and time the goods were ready for one affected pickup. A vehicle arriving before the agreed time could warrant confirming the slot with the carrier. Goods ready after the agreed time could warrant changing the warehouse sequence. If the records cannot tell these apart, keep the cause open. Spend the 15 minutes only if the relevant people can use the finding in time and the expected benefit justifies the work. Otherwise stop or specify when to reopen. Keep mandatory checks in force.
+
+**Constructed case.** The case owner must decide by 16:00. An optional answer from the registry specialist at 15:00 could change which action is feasible. At 17:00 it cannot change today's decision. In the latter case use the available grounds within authority or agree a deferral with the recipient. An obligatory identity check remains binding under its own rule.
+
+<a id="OM.P16:resume-short"></a>
+## How to resume after a pause
+
+Identify the remaining obligation, who can continue it and the usable window. After displacement use the return window from [OM.P10](OM.P10-admit-an-expedite-and-account-for-displacement.md). After transfer use the receiving rule in [OM.P15](OM.P15-reconcile-handoffs-and-recover-orphaned-work.md) to establish that the new performer accepted responsibility. The same performer can resume directly. Recover the last version and applicable findings. Reopen the part that depends on a changed component. Perform a known, permitted next step directly. If permission for that operation is unresolved, check [OM.P07](OM.P07-prepare-and-admit-work-proportionately.md).
+
+When the outcome of an earlier instruction is uncertain, take its original ID, object and expected change to the execution source using [OM.P04](OM.P04-qualify-the-evidence.md). Match the build and group for a feature switch, or the person, register and new value for an address change. Acknowledgement of receipt or an empty, incomplete log leaves the outcome open.
+
+- **Executed.** Verify the remaining obligation and use [OM.P11](OM.P11-verify-acceptance-and-closure.md) if closure is due.
+- **Confirmed unexecuted.** If still owed and authorized, the performer can repeat the operation and verify its result.
+- **Unknown.** Preserve the confirmed portion, assign reconciliation to a named owner, state where or when they can obtain an answer and defer a repeat.
+
+Return to [OM.P02](OM.P02-ground-and-qualify-a-work-request.md) if the assignment itself has changed. Choose a method here only while the choice is open. A completed next step establishes that work resumed.
 
 <a id="OM.P16:prepare-stopping-deferral-or-delegation-as-real-continuations"></a>
 ## Prepare stopping, deferral or delegation as real continuations

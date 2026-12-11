@@ -348,12 +348,12 @@ def ai_contrast_block(reading_urls=None, *, example_link='', include_demo_cta=Fa
     if not c02_url and example_link:
         if match := EXAMPLE_HREF_RE.search(example_link):
             c02_url = unescape(match.group(1))
-    p12_url = reading_urls.get('OM.P15') if reading_urls else None
+    handoff_url = reading_urls.get('OM.P15') if reading_urls else None
     refs = [
         f'<a href="{escape(c02_url, quote=True)}">Worked example (OM.C02)</a>'
         if c02_url else '<code>OM.C02</code> (open-request reply)',
-        f'<a href="{escape(p12_url, quote=True)}">Handoff check (OM.P15)</a>'
-        if p12_url else '<code>OM.P15</code> (handoff confirmation)',
+        f'<a href="{escape(handoff_url, quote=True)}">Handoff check (OM.P15)</a>'
+        if handoff_url else '<code>OM.P15</code> (handoff confirmation)',
     ]
     if include_demo_cta:
         refs.append('<a href="/connect?scenario=pm-2">Try the 60-second demo →</a>')

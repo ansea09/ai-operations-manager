@@ -2,9 +2,9 @@
 id: OM.P10
 kind: pattern
 title: Admit an Expedite and Account for Displacement
-version: 0.2.2
+version: 0.3.0
 language: en
-updated: 2026-12-02
+updated: 2026-12-11
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -49,6 +49,12 @@ relations:
     condition: "The urgency or displacement decision depends on consequential work omitted from the current account."
     result: "A bounded reconciliation of omitted work, its origin, existing accounting and affected resource demand."
     reuse_or_stop: "Reuse an adequate work account; omission alone does not establish urgency or require a full time-accounting exercise."
+  - type: continues_with
+    target: OM.P16
+    note: "Use the protected return window to resume displaced work."
+    condition: "A displaced obligation has an available return window but its next action or prior state is uncertain."
+    result: "The interrupted case and version, the return window and its remaining obligation."
+    reuse_or_stop: "Perform a known authorized next step directly. Count resumption when that step actually takes place."
 ---
 
 # OM.P10 — Admit an Expedite and Account for Displacement
@@ -92,6 +98,8 @@ Use current sufficient records and the existing rule. Ask only for a gap that co
 Return **case and consequence → effective rule/authority → response with available inputs and capability → admitted/held disposition → displaced work and recovery sequence → commitment/notification consequence → next observation or unresolved decision**. The immediate receiver is the person able to enact the response; the promise holder receives any separate service decision. An existing incident or queue record is sufficient if it carries these facts.
 
 When a current rule, a suitable available slot and ready inputs settle the case without displacement, apply that short path and record the result. Do not create a comparison dossier merely because the request uses the word urgent. If a missing input prevents the intended action, return the specific blocker and independently feasible protection, rather than treating “urgent” as readiness.
+
+**Constructed investigation.** An analyst's incident investigation is interrupted for an urgent response. Reserving Tuesday 10:00 gives the analyst a return window. It establishes no resumed investigation. If the next action was lost, use the checkpoint and [OM.P16](OM.P16-select-a-method-and-prepare-the-next-step.md#OM.P16:resume-short) to recover the last applicable finding and the remaining question. Record the actual restart when the analyst performs the next authorized check.
 
 <a id="OM.P10:constructed-example-response-now-promise-decision-separately"></a>
 ## Constructed example: response now, promise decision separately

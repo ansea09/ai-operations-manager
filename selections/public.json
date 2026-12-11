@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "dd61d9356c9021297d448ae2c559ffed161f1547ef1a3fe25a33ac1670b618b5"
+      "sha256": "34f8bee56da6884c9710ab48cc8e3833130b402be5ace793e23119f6a44990bd"
     }
   ],
   "publications": [
@@ -42,7 +42,7 @@
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-second-prerelease-numbering"
+      "revision": "aom-second-technical-prerelease-patterns"
     }
   ],
   "unavailable_entries": [],
@@ -402,7 +402,7 @@
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
     },
     {
-      "expected_body_sha256": "32da4adafcba75b18fb399f31257432eca2d19baee7b13848fb2aad514039cb0",
+      "expected_body_sha256": "b4fc6c472b6ce66106a50e18e9103cdbbdaf4935b44d3eb469d71ba4e2749469",
       "metadata": {
         "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.\nSomeone needs to describe a problem before choosing a remedy or deciding what to investigate.\nA reader describes a delivery delay, displaced commitment or repeat contact and needs to distinguish possible explanations.\nA reader needs English software search entry points for a work request, build failure or QA handoff.",
         "author": "Anna Lubenchenko",
@@ -454,7 +454,7 @@
           "practice-capability",
           "service-portfolio"
         ],
-        "unit_version": "0.15.0",
+        "unit_version": "0.16.0",
         "validation_refs": []
       },
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
@@ -624,7 +624,7 @@
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "dd61d9356c9021297d448ae2c559ffed161f1547ef1a3fe25a33ac1670b618b5",
+      "expected_body_sha256": "34f8bee56da6884c9710ab48cc8e3833130b402be5ace793e23119f6a44990bd",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -655,7 +655,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.17.2",
+        "unit_version": "0.18.0",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"
@@ -1948,14 +1948,60 @@
       "path": "corpus/en/models/OM.M13-targets-distort-work-and-reporting.md"
     },
     {
-      "expected_body_sha256": "a951b31aef651b97fa91c95bedbd0ebd30bd35eb4a3289357a750c119c23d4ef",
+      "expected_body_sha256": "3206b8533121599d3544ea9d9ba10a0864368adddfe1832d8ce88ed994b0ba56",
       "metadata": {
-        "applicability": "A request's purpose, evidence, intended change or consequential unknowns are unclear or contested.\nThe practitioner needs to distinguish a sound inquiry from a premature implementation request.",
+        "applicability": "An artifact or action has been named, but people could use it to answer materially different questions.\nA proposed solution, a later clarification or a result already produced may have changed which question the worker is answering.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "published",
+        "id": "OM.P01",
+        "intended_use": "Establish what a request or a person's own initiative is meant to achieve when plausible readings would lead to different work.",
+        "kind": "pattern",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "receiving_result": "The initiator and worker can use a confirmed purpose for the time it applies or identify the plausible readings still open and what each would change in the recipient's decision.",
+        "relations": [
+          {
+            "condition": "The worker's contribution remains open under a confirmed purpose or under explicitly identified alternative purposes.",
+            "note": "Establish the contribution needed from this worker once the different purposes and their consequences are visible.",
+            "relation_type": "continues_with",
+            "result": "The confirmed purpose and the time it applies, or the working hypotheses and the decision each would change, with the initiator's response when available.",
+            "reuse_or_stop": "Use the existing assignment when it settles the contribution. While the purpose is open, a common authorized step can proceed and work that depends on the choice waits.",
+            "target": "OM.P02"
+          },
+          {
+            "condition": "The contribution is known and the terms of the result still need agreement.",
+            "note": "Agree what the recipient will receive when recovering the purpose changes the expected result.",
+            "relation_type": "continues_with",
+            "result": "The purpose, known assignment and the difference the recipient must be able to recognize in the result.",
+            "reuse_or_stop": "Use the current agreement directly when it already covers that use.",
+            "target": "OM.P03"
+          }
+        ],
+        "source_refs": [
+          "https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L53032-L53267",
+          "https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L88133-L88379",
+          "https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L114295-L114860"
+        ],
+        "title": "Recover and Test the Initial Intent",
+        "topics": [
+          "work-requests"
+        ],
+        "unit_version": "0.1.0",
+        "validation_refs": []
+      },
+      "path": "corpus/en/patterns/OM.P01-recover-and-test-the-initial-intent.md"
+    },
+    {
+      "expected_body_sha256": "c08929b5c2f427931071c6e2a1408a4d64e1a125b3b6ee31f363937bbfbb4361",
+      "metadata": {
+        "applicability": "The intended use is known or explicitly conditional, but the worker’s contribution, its grounds or the extent of the assignment remains open.\nThe practitioner needs to distinguish a sound inquiry from a premature implementation request.",
         "author": "Anna Lubenchenko",
         "distribution": "public",
         "editorial_status": "published",
         "id": "OM.P02",
-        "intended_use": "Establish what warrants a work request and whether its formulation supports a justified next step.",
+        "intended_use": "Establish which contribution the recipient needs for a decision, when it will be useful, and how far the available grounds and authority allow the worker to proceed.",
         "kind": "pattern",
         "language": "en",
         "license": "CC-BY-4.0",
@@ -1966,7 +2012,7 @@
             "condition": "The request is sufficiently grounded and the method or prepared next step remains unresolved.",
             "note": "Use P16 directly when the request is already grounded and the unresolved question is how to proceed.",
             "relation_type": "continues_with",
-            "result": "A qualified request, supported intended result, receiving use and consequential remaining uncertainty.",
+            "result": "The question, recipient and decision they must make, established grounds and the specific uncertainty. For an optional check, identify who could answer and the last time the answer could change this decision.",
             "reuse_or_stop": "Use adequate current grounding directly without repeating P02; stop when no method-selection or preparation question remains.",
             "target": "OM.P16"
           },
@@ -1974,6 +2020,38 @@
             "note": "Ground product characteristics in a relevant receiving use.",
             "relation_type": "explains",
             "target": "OM.G01"
+          },
+          {
+            "condition": "A new fact makes two intended uses plausible and the choice changes the work.",
+            "note": "Test the purpose of a changed assignment.",
+            "relation_type": "continues_with",
+            "result": "The original request, the alternative readings and who or what could distinguish them.",
+            "reuse_or_stop": "Keep the existing purpose if its source settles the question. Proceed with authorized work common to the open readings.",
+            "target": "OM.P01"
+          },
+          {
+            "condition": "The contribution is understood, but the scope, criteria or accepting party are disputed or have changed.",
+            "note": "Settle what the recipient will be able to accept.",
+            "relation_type": "continues_with",
+            "result": "The bounded contribution, recipient and exact disagreement about delivery.",
+            "reuse_or_stop": "Apply an agreement that already covers the case. Any new criterion takes effect for the versions the parties agree.",
+            "target": "OM.P03"
+          },
+          {
+            "condition": "Different readings of a record support different assignments.",
+            "note": "Check the fact that determines the requested contribution.",
+            "relation_type": "continues_with",
+            "result": "The factual question, the affected object and the decision each answer would change.",
+            "reuse_or_stop": "Reuse a single sufficient record and proceed within the authority it establishes.",
+            "target": "OM.P04"
+          },
+          {
+            "condition": "A change to the contribution would affect an accepted scope or date.",
+            "note": "Reconcile a revised assignment with an existing promise.",
+            "relation_type": "continues_with",
+            "result": "The old and proposed questions, affected promise, prior results and current forecast assumptions.",
+            "reuse_or_stop": "Keep existing terms until the authorized holder effects a change under the agreement.",
+            "target": "OM.P09"
           }
         ],
         "source_refs": [
@@ -1985,25 +2063,25 @@
         "topics": [
           "work-requests"
         ],
-        "unit_version": "0.6.0",
+        "unit_version": "0.7.0",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P02-ground-and-qualify-a-work-request.md"
     },
     {
-      "expected_body_sha256": "d1fa86f8d0ed82d3286f94ff27a8f966a6779c37e8d1ed3505da3089998241a9",
+      "expected_body_sha256": "94f3e70991a2bd1b44d0e704ea3a7f1093889d9c017dc50a7e72ec2b095dd29e",
       "metadata": {
-        "applicability": "The purpose is understood, but different interpretations of the output, scope or receiving rule would change the work.",
+        "applicability": "The purpose and contribution are understood, but two parties could deliver or accept different results under the same request.\nA version has been offered and the reviewer needs to recover its agreed criteria or the basis of the accepting party's authority.",
         "author": "Anna Lubenchenko",
         "distribution": "public",
         "editorial_status": "published",
         "id": "OM.P03",
-        "intended_use": "Agree what the recipient must receive and how the parties will recognize completion before committing work.",
+        "intended_use": "Agree what the recipient must receive, which criteria apply to the offered version and who can judge it under the agreement.",
         "kind": "pattern",
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
-        "receiving_result": "The maker and recipient get a short result description with agreed conditions, proposed checks, the accepting authority and the one open choice most likely to change the work.",
+        "receiving_result": "The maker and recipient can identify the agreed work or result, the criteria for its version, who can accept it and which proposed or open condition could still change the work.",
         "relations": [
           {
             "note": "Check what falls outside the current plan but inside the promised result.",
@@ -2011,39 +2089,48 @@
             "target": "OM.M04"
           },
           {
-            "condition": "Different accounts of the need imply different receiving conditions.",
-            "note": "Resolve a disputed purpose before specifying a costly deliverable.",
+            "condition": "The same words could serve two different decisions and the initiating request leaves the goal unsettled.",
+            "note": "Recover the intended use when two possible goals require different deliverables.",
             "relation_type": "continues_with",
-            "result": "The competing descriptions of the result and the intended use that would distinguish them.",
-            "reuse_or_stop": "Use the existing agreement if it already settles the purpose.",
-            "target": "OM.P02"
+            "result": "The original request, the two possible goals and what each would change for the recipient.",
+            "reuse_or_stop": "Reuse a dated confirmation that settles the relevant goal. Work contingent on a choice of goal waits for that choice.",
+            "target": "OM.P01"
           },
           {
-            "condition": "A version has been delivered or offered for acceptance and a closure decision is due.",
-            "note": "Revisit the receiving conditions when a candidate is ready.",
+            "condition": "A particular version is ready for an acceptance decision.",
+            "note": "Judge an offered version against the conditions agreed for it.",
             "relation_type": "continues_with",
-            "result": "The result, scope, mandatory criteria and accepting authority identified here.",
-            "reuse_or_stop": "Reuse a matching disposition if the authorized decision is already recorded.",
+            "result": "The identified version and scope, agreed criteria, rule for full or partial acceptance and authority at the time the rule specifies.",
+            "reuse_or_stop": "Reuse an applicable recorded decision. If all the maker needs now is the agreement, the handoff ends here.",
             "target": "OM.P11"
+          },
+          {
+            "condition": "A factual uncertainty about the candidate or its coverage affects the terms the parties can use.",
+            "note": "Establish whether the available records satisfy the agreed condition.",
+            "relation_type": "continues_with",
+            "result": "The recipient, criterion, object, version and relevant population or period.",
+            "reuse_or_stop": "Reuse one applicable record if it answers the whole question.",
+            "target": "OM.P04"
           }
         ],
         "source_refs": [
-          "source:AOM-PUBLIC-CORPUS"
+          "source:AOM-PUBLIC-CORPUS",
+          "https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L5828-L6383"
         ],
         "title": "Frame the Agreed Result",
         "topics": [
           "work-requests",
           "handoffs-acceptance"
         ],
-        "unit_version": "0.1.0",
+        "unit_version": "0.2.0",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P03-frame-the-agreed-result.md"
     },
     {
-      "expected_body_sha256": "d234b2ce4d20b4a133f53c05543215687b6f5f2ecbcd1f10166261f56c493430",
+      "expected_body_sha256": "68112bce50ef6eae4aadb5a9fcc02aef3fd5b690726ca71057864d753a212ac5",
       "metadata": {
-        "applicability": "An operating decision depends on records whose meaning, coverage, timing or applicability is uncertain.\nTwo measurements disagree, or an apparently improved metric may reflect changed counting rather than changed service.",
+        "applicability": "An operating decision depends on records whose meaning, coverage, timing or applicability is uncertain.\nTwo measurements disagree, or an apparently improved metric may reflect changed counting rather than changed service.\nSeveral findings cover different parts of one decision, or a reviewer challenges a claim the recipient is about to use.",
         "author": "Anna Lubenchenko",
         "distribution": "public",
         "editorial_status": "published",
@@ -2080,9 +2167,51 @@
             "note": "Establish the quantities and populations before interpreting a flow chart.",
             "relation_type": "explains",
             "target": "OM.G03"
+          },
+          {
+            "condition": "A verified fact within the rule's scope activates an independent protective duty.",
+            "note": "Give the established trigger to the participant authorized to protect the recipient.",
+            "relation_type": "continues_with",
+            "result": "The fact, affected version or group, applicable rule and protective action due now.",
+            "reuse_or_stop": "Act on adequate evidence at once. Continue inquiry only for a remaining decision or separate duty.",
+            "target": "OM.P20"
+          },
+          {
+            "condition": "The premises are sufficiently established and the conclusion still depends on a reasoned step, or a counterexample challenges that step.",
+            "note": "Let the author support the inference that the recipient needs to rely on.",
+            "relation_type": "continues_with",
+            "result": "The scoped premises, proposed conclusion and the exact step or counterexample that needs an answer.",
+            "reuse_or_stop": "A record that directly establishes the required fact can go straight to the recipient.",
+            "target": "OM.P05"
+          },
+          {
+            "condition": "A checked fact changes the requested contribution or supports only inquiry.",
+            "note": "Return the established facts to the person qualifying the assignment.",
+            "relation_type": "continues_with",
+            "result": "The supported part, its limits and the choices that depend on the remaining gap.",
+            "reuse_or_stop": "Reuse the unaffected grounds. Reopen only the part of the assignment that depends on this fact.",
+            "target": "OM.P02"
+          },
+          {
+            "condition": "A checked fact or a known gap changes which result the parties can agree to receive.",
+            "note": "Give the parties the factual basis for achievable receiving conditions.",
+            "relation_type": "continues_with",
+            "result": "The fact, scope and unresolved condition affecting the proposed terms.",
+            "reuse_or_stop": "Use the existing agreement if it already covers this case.",
+            "target": "OM.P03"
+          },
+          {
+            "condition": "The candidate and criterion are known and an acceptance decision depended on a conflicting record or changed dependency.",
+            "note": "Return the checked fact to the accepting party.",
+            "relation_type": "continues_with",
+            "result": "The criterion, candidate version, supported finding and remaining gap for the affected scope.",
+            "reuse_or_stop": "Reuse other applicable findings and let the authorized party record the disposition.",
+            "target": "OM.P11"
           }
         ],
         "source_refs": [
+          "https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L27829-L28242",
+          "https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L123347-L123822",
           "source:AOM-SEVEN-BOOKS-2026-11-26",
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5066-L5274",
           "source:Vacanti-ActionableAgile-2015",
@@ -2093,13 +2222,75 @@
           "flow-capacity",
           "commitments-forecasting"
         ],
-        "unit_version": "0.2.0",
+        "unit_version": "0.3.0",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P04-qualify-the-evidence.md"
     },
     {
-      "expected_body_sha256": "f2b742bcf48f0278e09ecd635ba66c5f8a162788f261f155ff799696a9872430",
+      "expected_body_sha256": "08cddee2c794da5c6ffa61d87862de44d3f675aa9231fd20673a32a36a6b5f4d",
+      "metadata": {
+        "applicability": "Established facts need an inferential step before they can answer the recipient's question.\nA recipient needs to know how an assumption, a contrary case or a changed premise affects a conclusion already in use.",
+        "author": "Anna Lubenchenko",
+        "distribution": "public",
+        "editorial_status": "published",
+        "id": "OM.P05",
+        "intended_use": "Compose and test the reasoning that a recipient needs in order to rely on a conclusion.",
+        "kind": "pattern",
+        "language": "en",
+        "license": "CC-BY-4.0",
+        "publication": "AOM.Library",
+        "receiving_result": "The recipient can follow the argument from its premises to its conclusion, identify the assumptions and limits, and see what a contrary case would change in the decision.",
+        "relations": [
+          {
+            "condition": "The requester still needs to choose the worker's contribution.",
+            "note": "Return to the request when the argument establishes that the same wording supports different assignments.",
+            "relation_type": "continues_with",
+            "result": "The claim, its grounds and the distinct consequence of each possible assignment.",
+            "reuse_or_stop": "If the assignment is clear, deliver the argument directly to the person who needs it.",
+            "target": "OM.P02"
+          },
+          {
+            "condition": "A reviewer disputes a particular part of an existing claim and the answer could change a recipient's decision.",
+            "note": "A reviewer can open the short objection procedure directly from a completed claim.",
+            "relation_type": "continues_with",
+            "result": "The claim version, disputed premise or step, the objection and its consequence for the decision.",
+            "reuse_or_stop": "Use an applicable earlier finding. The decision holder who commissioned the opinion can receive it directly.",
+            "target": "OM.P04"
+          },
+          {
+            "condition": "The conclusion removes a service option or makes its feasibility or admissibility conditional, and a choice remains.",
+            "note": "Compare service options using what the argument establishes about admissibility or feasibility.",
+            "relation_type": "continues_with",
+            "result": "The argument, its assumptions, its scope and the affected options.",
+            "reuse_or_stop": "Deliver the conclusion directly to the decision holder if no comparison remains.",
+            "target": "OM.P12"
+          },
+          {
+            "condition": "The proof itself is an agreed deliverable or the applicable acceptance criterion requires it.",
+            "note": "Present the reasoning with the version on which an acceptance decision is due.",
+            "relation_type": "continues_with",
+            "result": "The offered version, the argument, its assumptions and the boundary of its conclusion.",
+            "reuse_or_stop": "The authorized recipient applies the agreed criterion. An ordinary working conclusion can go straight to its recipient.",
+            "target": "OM.P11"
+          }
+        ],
+        "source_refs": [
+          "https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L49097-L49106"
+        ],
+        "title": "Support the Claim",
+        "topics": [
+          "work-requests",
+          "handoffs-acceptance",
+          "service-portfolio"
+        ],
+        "unit_version": "0.1.0",
+        "validation_refs": []
+      },
+      "path": "corpus/en/patterns/OM.P05-support-the-claim.md"
+    },
+    {
+      "expected_body_sha256": "5138237eaaf7e899915d0c68977d35e1f1ca9053405ffde64a963762781c1980",
       "metadata": {
         "applicability": "A required result is delayed, unavailable or restricted and the explanation changes the operating response.\nA sufficient resource or dependency bound may settle the question without a new experiment.",
         "author": "Anna Lubenchenko",
@@ -2153,13 +2344,13 @@
         "topics": [
           "flow-capacity"
         ],
-        "unit_version": "0.4.0",
+        "unit_version": "0.5.0",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P06-discriminate-the-operating-constraint.md"
     },
     {
-      "expected_body_sha256": "2dfa42f17e1b6652e1fe473f70897cd46f7b810a728154e6cd072b4b249b1175",
+      "expected_body_sha256": "bf26b6c239d717705d77949bc47251e92fa038ccbd24c73bb7fc37d242471688",
       "metadata": {
         "applicability": "A grounded request and suitable method need an operational readiness or start decision.\nPreparation, slicing or an inquiry could make the next result usable sooner without removing required outcome or protection conditions.",
         "author": "Anna Lubenchenko",
@@ -2216,13 +2407,13 @@
           "work-requests",
           "flow-capacity"
         ],
-        "unit_version": "0.1.6",
+        "unit_version": "0.2.0",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P07-prepare-and-admit-work-proportionately.md"
     },
     {
-      "expected_body_sha256": "1e41ed135c45da40acae102fe6ea72d11b7190ad356727383dcb7934aadff8af",
+      "expected_body_sha256": "9060ab732314e6c8c1b280f7390bb13f455698ff6d13ab4395e7835ea71cdf2d",
       "metadata": {
         "applicability": "Several works or services claim the same capability or resource window.\nA new start, return, batch policy or WIP change could alter what can be completed.",
         "author": "Anna Lubenchenko",
@@ -2284,13 +2475,13 @@
           "flow-capacity",
           "service-portfolio"
         ],
-        "unit_version": "0.2.12",
+        "unit_version": "0.3.0",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P08-protect-shared-capacity-and-control-release.md"
     },
     {
-      "expected_body_sha256": "c5eec25a0fe484a2f3e8c338105039cd24cc0c0987f5bd3bab66b54bad6bb85f",
+      "expected_body_sha256": "9e7bdeb6f9c5ed6c07393cb1de1ef1cf9d05ea5de21b5e04f84c8729d2efdee0",
       "metadata": {
         "applicability": "A proposed date or scope needs support from remaining work, calendars and a suitable history or scenario.\nAn existing promise is at risk because its scope, dependencies, available resources or forecasting basis changed.",
         "author": "Anna Lubenchenko",
@@ -2340,13 +2531,13 @@
           "commitments-forecasting",
           "flow-capacity"
         ],
-        "unit_version": "0.2.9",
+        "unit_version": "0.3.0",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P09-reconcile-scope-forecast-and-promise.md"
     },
     {
-      "expected_body_sha256": "28e0d41e885dc2a8e019e37c544c21d5d344018f9f6803eb0f69f4ad6a5cb31d",
+      "expected_body_sha256": "dbb7a6c3f2c53b5f31e7b6733f767761bcbd963693c83f8a95066f1afe8bbeef",
       "metadata": {
         "applicability": "Further delay can change a named consequence and a faster response competes with current work.\nRepeated urgent claims or conflicting priority rules make the effective resource choice unclear.",
         "author": "Anna Lubenchenko",
@@ -2388,6 +2579,14 @@
             "result": "A bounded reconciliation of omitted work, its origin, existing accounting and affected resource demand.",
             "reuse_or_stop": "Reuse an adequate work account; omission alone does not establish urgency or require a full time-accounting exercise.",
             "target": "OM.P14"
+          },
+          {
+            "condition": "A displaced obligation has an available return window but its next action or prior state is uncertain.",
+            "note": "Use the protected return window to resume displaced work.",
+            "relation_type": "continues_with",
+            "result": "The interrupted case and version, the return window and its remaining obligation.",
+            "reuse_or_stop": "Perform a known authorized next step directly. Count resumption when that step actually takes place.",
+            "target": "OM.P16"
           }
         ],
         "source_refs": [
@@ -2400,13 +2599,13 @@
           "commitments-forecasting",
           "service-portfolio"
         ],
-        "unit_version": "0.2.2",
+        "unit_version": "0.3.0",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P10-admit-an-expedite-and-account-for-displacement.md"
     },
     {
-      "expected_body_sha256": "cdeeda8907ab6a9bc92ed4431285e99ef4f084ba0371f8a48fa8c83de85ada24",
+      "expected_body_sha256": "456fd296712caffb705b53432dbf6fafebdd885a0ed41a75d0b3858273b22770",
       "metadata": {
         "applicability": "A result is reported complete and someone needs to know which version and scope are accepted or still open.",
         "author": "Anna Lubenchenko",
@@ -2445,6 +2644,22 @@
             "result": "The accepted version and the boundary of the recorded decision.",
             "reuse_or_stop": "Stop at acceptance if it settles the request and use is outside the obligation.",
             "target": "OM.P18"
+          },
+          {
+            "condition": "The applicable criterion or the authority to accept the offered version is disputed.",
+            "note": "Recover the terms and authority that apply to a presented version.",
+            "relation_type": "continues_with",
+            "result": "The delivered version, its agreement, disputed term and the moment at which the rule requires authority.",
+            "reuse_or_stop": "Use the existing rule when it settles the question. Agree separately which versions a revised criterion covers.",
+            "target": "OM.P03"
+          },
+          {
+            "condition": "Records about the same candidate disagree or a dependency that supplied the finding has changed.",
+            "note": "Resolve conflicting evidence for a known acceptance criterion.",
+            "relation_type": "continues_with",
+            "result": "The version, criterion, disputed observation and affected dependency.",
+            "reuse_or_stop": "Reuse all still-applicable findings. Return the supported conclusion on the disputed part to the accepting party.",
+            "target": "OM.P04"
           }
         ],
         "source_refs": [
@@ -2454,13 +2669,13 @@
         "topics": [
           "handoffs-acceptance"
         ],
-        "unit_version": "0.1.1",
+        "unit_version": "0.2.0",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P11-verify-acceptance-and-closure.md"
     },
     {
-      "expected_body_sha256": "3a6ae675d44e93f2f34f51dd0933ff959f4ae8e4917b16aab1f8d485a9ed256f",
+      "expected_body_sha256": "c6748d4fe681ad52d2f3526ebb273ab6a4233d3def84ae33502f125ccb1f3012",
       "metadata": {
         "applicability": "Earlier service, added capacity, reduced scope, deferral or another provider must be compared under current obligations.\nReleased hours, contribution per hour or a positive eventual cash result are being used to justify an operating choice.",
         "author": "Anna Lubenchenko",
@@ -2506,7 +2721,7 @@
           "service-portfolio",
           "practice-capability"
         ],
-        "unit_version": "0.1.9",
+        "unit_version": "0.2.0",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P12-compare-service-and-fallback-options.md"
@@ -2620,7 +2835,7 @@
       "path": "corpus/en/patterns/OM.P14-discover-and-account-for-invisible-work.md"
     },
     {
-      "expected_body_sha256": "80b34d420c54509472636cf18fbc73b382623e78224f3025da9ba0ee2c8b1d08",
+      "expected_body_sha256": "ef71b2b50dc34c0a2b614a35e2e1a9517f16c31993632cbda1688d47e7e1dd2b",
       "metadata": {
         "applicability": "A request, completed contribution or expected acceptance has no reliable account of its next responsible step.\nThe practitioner can inspect the applicable handoff rule and evidence from the sending and receiving sides.",
         "author": "Anna Lubenchenko",
@@ -2649,6 +2864,14 @@
             "result": "A sufficient route and provision account for the consequential sending and receiving operations.",
             "reuse_or_stop": "Reuse an adequate existing connection; do not expand the whole operating model to settle an already supported handoff.",
             "target": "OM.P17"
+          },
+          {
+            "condition": "Responsibility for the remaining work is established but the new performer lacks the grounds to continue.",
+            "note": "Recover the next step after a handoff has been accepted.",
+            "relation_type": "continues_with",
+            "result": "The accepted case, responsible performer, available window, version and outstanding action.",
+            "reuse_or_stop": "Use a known authorized action directly. Check the authority for execution when only reconciliation is permitted.",
+            "target": "OM.P16"
           }
         ],
         "source_refs": [
@@ -2660,13 +2883,13 @@
         "topics": [
           "handoffs-acceptance"
         ],
-        "unit_version": "0.4.5",
+        "unit_version": "0.5.0",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md"
     },
     {
-      "expected_body_sha256": "6c6cadef782886d77e3e31529b5853782a6e1b5630ca794f752174e7ac295650",
+      "expected_body_sha256": "6655464162cbe19ba09949f352c1c89b63b3046a7067a0f0334b7abcdc305a6f",
       "metadata": {
         "applicability": "A sufficiently grounded request leaves the method or actionable next step unresolved.\nSeveral approaches, an existing result or a conditional continuation may serve the current decision.",
         "author": "Anna Lubenchenko",
@@ -2703,6 +2926,14 @@
             "result": "The bounded operating question, required receiving result, consequential unknown and available accounts.",
             "reuse_or_stop": "Reuse an adequate reconstruction; stop at the selected scope instead of extending to a complete enterprise model.",
             "target": "OM.P17"
+          },
+          {
+            "condition": "On return from a pause, the outcome of the earlier instruction remains unknown.",
+            "note": "Reconcile a previously issued instruction before considering a repeat.",
+            "relation_type": "continues_with",
+            "result": "The original instruction ID, subject or object, expected change, relevant version or recipient and execution source.",
+            "reuse_or_stop": "Reuse matching confirmation. Check the remainder after execution. Repeat only after confirmed nonexecution with current authority, then verify. Assign reconciliation and defer a repeat while unknown.",
+            "target": "OM.P04"
           }
         ],
         "source_refs": [
@@ -2716,7 +2947,7 @@
           "work-requests",
           "practice-capability"
         ],
-        "unit_version": "0.6.1",
+        "unit_version": "0.7.0",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P16-select-a-method-and-prepare-the-next-step.md"
@@ -2879,7 +3110,7 @@
       "path": "corpus/en/patterns/OM.P19-establish-and-verify-practice-adoption.md"
     },
     {
-      "expected_body_sha256": "f699fdfff1ab1e30f53ed89f6b10c59df10385744de3d15f5b4a01bfbcf1beda",
+      "expected_body_sha256": "079998f64e744f99b93c1e6d50ac31a6425a92985875b5bda44b753095607816",
       "metadata": {
         "applicability": "A defect, target miss, monitoring signal, service loss or incident needs interpretation and a possible operating response.\nA team is running a calm periodic performance review without an incident, or needs to interpret diverging indicators after a policy or regime change.\nA team may be treating process stability, output acceptance, restored service and prevention as one status.",
         "author": "Anna Lubenchenko",
@@ -2958,6 +3189,14 @@
             "result": "Indicator blind spot, affected decision and unmeasured protected quality.",
             "reuse_or_stop": "Reuse an adequate indicator contract when only an operating response is needed.",
             "target": "OM.P22"
+          },
+          {
+            "condition": "A material signal has been established and competing mechanisms call for different changes.",
+            "note": "Distinguish the constraint when the operating signal admits different responses.",
+            "relation_type": "continues_with",
+            "result": "The observed boundary and period, competing explanations and the decision each would change.",
+            "reuse_or_stop": "Ordinary variation may warrant observation alone. Apply any independently required protection immediately.",
+            "target": "OM.P06"
           }
         ],
         "source_refs": [
@@ -2973,7 +3212,7 @@
           "service-portfolio",
           "flow-capacity"
         ],
-        "unit_version": "0.2.9",
+        "unit_version": "0.3.0",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P20-interpret-operating-signals-and-choose-a-response.md"
@@ -3050,7 +3289,7 @@
       "path": "corpus/en/patterns/OM.P21-reconcile-portfolio-starts-buffers-and-operating-commitments.md"
     },
     {
-      "expected_body_sha256": "54f0436a37e73eaabdd6060cbbe8bc1f82ce97526ef2ef241b692f784e52e7bc",
+      "expected_body_sha256": "141f7e7d799318acb58331516cc4fda74b257aaf870b57a275e68ea36ce98adc",
       "metadata": {
         "applicability": "An operating owner or team needs to choose, rebuild or audit a set of operating metrics, KPIs, OKRs, SLAs or dashboards for a service, line or pilot.\nExisting measures reward local scores while harming recipient outcomes, hiding waiting across handoffs or confusing targets with forecasts and commitments.",
         "author": "Anna Lubenchenko",
@@ -3117,7 +3356,7 @@
           "flow-capacity",
           "commitments-forecasting"
         ],
-        "unit_version": "0.1.0",
+        "unit_version": "0.2.0",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P22-choose-operating-indicators-targets-and-comparisons.md"

@@ -2,9 +2,9 @@
 id: OM.P20
 kind: pattern
 title: Interpret Operating Signals and Choose a Response
-version: 0.2.9
+version: 0.3.0
 language: en
-updated: 2026-12-05
+updated: 2026-12-11
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -81,6 +81,12 @@ relations:
     condition: "Review exposes hidden recipient harm, unmeasured waiting or conflated roles."
     result: "Indicator blind spot, affected decision and unmeasured protected quality."
     reuse_or_stop: "Reuse an adequate indicator contract when only an operating response is needed."
+  - type: continues_with
+    target: OM.P06
+    note: "Distinguish the constraint when the operating signal admits different responses."
+    condition: "A material signal has been established and competing mechanisms call for different changes."
+    result: "The observed boundary and period, competing explanations and the decision each would change."
+    reuse_or_stop: "Ordinary variation may warrant observation alone. Apply any independently required protection immediately."
 ---
 
 # OM.P20 — Interpret Operating Signals and Choose a Response
@@ -125,6 +131,10 @@ For recurring variation, obtain the suitable baseline, observation model and mon
 | What prevention is justified? | Incident reconstruction, material explanations and sufficient support for a feasible protective measure | A scoped correction or method-change proposal and its verification; a later recurrence claim needs its own exposure and observations |
 
 For a monitoring design, establish the changes worth detecting, useful detection time, false-signal and missed-loss consequences, data collection burden and executable response rule. Changing sample size, seasonality, clustering, dependence or rare events can make a familiar chart unsuitable. Reuse a qualified design or obtain the needed specialist contribution; do not paste ordinary chart limits onto a different data model. This procedure does not prescribe a universal sample count, threshold, significance level or guaranteed detection probability.
+
+When [OM.P04](OM.P04-qualify-the-evidence.md) establishes the condition for a standing protective response, give the authorized responder the verified fact, its scope and the applicable rule. For example, a confirmed export failure can trigger an immediate pilot stop. In a transaction case, a verified payee mismatch can require the operator to hold that transfer. Continue inquiry only for a question that can still change a decision in time or a separate duty to investigate. Otherwise, finish the check when the required protection has been taken.
+
+If a material signal still admits explanations with different remedies, give [OM.P06](OM.P06-discriminate-the-operating-constraint.md) the observed boundary, affected period and competing mechanisms. For release delay, distinguish review wait from a fixed release window. For a case queue, distinguish a specialist's availability from repeated returns for missing documents. Keep observing ordinary variation when it calls for no change.
 
 <a id="OM.P20:result"></a>
 ## Usable product and ordinary short path

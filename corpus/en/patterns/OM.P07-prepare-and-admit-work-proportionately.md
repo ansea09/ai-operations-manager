@@ -2,12 +2,12 @@
 id: OM.P07
 kind: pattern
 title: Prepare and Admit Work Proportionately
-version: 0.1.6
+version: 0.2.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-02
+updated: 2026-12-11
 editorial_status: published
 distribution: public
 topics:
@@ -76,6 +76,8 @@ For a familiar small repair, ready inputs, a suitable available window and an ap
 6. **Choose the smallest sufficient preparation or slice.** Compare direct start, targeted preparation, a smaller usable step, a separate inquiry, deferral or a qualified alternative. Apply the branches below when they can change the decision. Include their full burden and avoid additional decomposition that creates no earlier useful result.
 7. **Apply the actual admission and exception rule.** Record the controlled boundary, eligibility, permit or workload effect, current inputs/provision, responsible holder and disposition. Use standing delegated authority when it suffices. If an unresolved condition prevents an unconditional start, name the dependent operation and permitted independent work. A request for a missing input does not establish that it has been supplied.
 8. **Verify the next event and retain the continuation.** On execution, preserve actual start, result/version, required checks and transfer evidence. Preparation completion does not establish later acceptance or benefit. Keep remaining work, original waiting origin, current obligation and the condition that would stop, recall or reopen the operation.
+
+**Constructed case example.** The next step selected in [OM.P16](OM.P16-select-a-method-and-prepare-the-next-step.md) is to resolve an address discrepancy across two registers. The duty operator may read both records now. Writing the new address requires the representative's authority to be confirmed under the applicable rule. Admit the comparison for this operator and window, return the discrepancy and hold the write for that confirmation. If confirmation arrives, check the remaining conditions for the write.
 
 <a id="OM.P07:admit-preparation-as-work"></a>
 ## Admit preparation as work

@@ -774,14 +774,14 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             cat = await web.get('/catalogue')
             self.assertEqual(200, cat.status_code)
             self.assertIn('<link rel="canonical" href="https://operationsmanagement.tools/catalogue">', cat.text)
-            self.assertIn('For Managers &amp; Teams (53)', cat.text)
+            self.assertIn('For Managers &amp; Teams (55)', cat.text)
             self.assertIn('For AI Agents &amp; Integrators (4)', cat.text)
-            self.assertIn('57 materials in this edition: 53 for managers &amp; teams and 4 for AI agents &amp; integrators.', cat.text)
-            self.assertIn('<strong>53 practical methods, calculation models, and worked cases</strong> (plus 4 AI routing specs)', home.text)
-            self.assertIn('placeholder="Search 57 materials…"', home.text)
+            self.assertIn('59 materials in this edition: 55 for managers &amp; teams and 4 for AI agents &amp; integrators.', cat.text)
+            self.assertIn('<strong>55 practical methods, calculation models, and worked cases</strong> (plus 4 AI routing specs)', home.text)
+            self.assertIn('placeholder="Search 59 materials…"', home.text)
             for rubric_heading in (
                 'Start Here — Worked Examples <span class="rubric-count">(4)</span>',
-                'Action Patterns <span class="rubric-count">(20)</span>',
+                'Action Patterns <span class="rubric-count">(22)</span>',
                 'Calculation &amp; Cause Models <span class="rubric-count">(13)</span>',
                 'Industry &amp; Domain Guides <span class="rubric-count">(14)</span>',
                 'Trade-off Comparisons <span class="rubric-count">(2)</span>',
@@ -796,9 +796,9 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             conn = await web.get('/connect?scenario=pm-1')
             self.assertEqual(200, conn.status_code)
             for page_res in (home, cat, intro, conn):
-                self.assertNotIn('57 practical methods', page_res.text)
-                self.assertNotIn('57 operational methods', page_res.text)
-                self.assertNotIn('Search 57 methods', page_res.text)
+                self.assertNotIn('59 practical methods', page_res.text)
+                self.assertNotIn('59 operational methods', page_res.text)
+                self.assertNotIn('Search 59 methods', page_res.text)
             self.assertEqual(1, len(re.findall(r'<input id="server-address"', conn.text)))
             self.assertEqual(10, len(re.findall(r'<input class="tab-input" type="radio" name="mcp-client" id="client-[a-z0-9-]+"', conn.text)))
             self.assertIn('&quot;aom-handbook&quot;', conn.text)
@@ -866,7 +866,7 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
 
             # Audit regressions: single <h1> on practitioner units, active nav on /unit, open Working questions on /search
             self.assertEqual(1, len(re.findall(r'<h1\b[^>]*>.*?</h1>', p12.text, flags=re.S)))
-            self.assertIn('aria-current="page">Handbook (57)</a>', p12.text)
+            self.assertIn('aria-current="page">Handbook (59)</a>', p12.text)
 
             stuck = await web.get('/search?q=stuck+handoff')
             self.assertEqual(200, stuck.status_code)
@@ -1004,7 +1004,7 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('https://operationsmanagement.tools/mcp/server-card', llms.text)
             self.assertIn('https://operationsmanagement.tools/llms-full.txt', llms.text)
             self.assertIn('## 2. Guided Operational Scenarios (35 MCP Prompts)', llms_full.text)
-            self.assertIn('## 3. Practitioner Handbook Chapters (53 Materials)', llms_full.text)
+            self.assertIn('## 3. Practitioner Handbook Chapters (55 Materials)', llms_full.text)
             self.assertIn('https://operationsmanagement.tools/unit/OM.P15', llms_full.text)
             self.assertIn('https://operationsmanagement.tools/connect?scenario=plan-sprint', llms_full.text)
 

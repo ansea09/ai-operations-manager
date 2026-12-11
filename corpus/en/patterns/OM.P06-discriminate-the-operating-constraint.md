@@ -2,9 +2,9 @@
 id: OM.P06
 kind: pattern
 title: Discriminate the Operating Constraint
-version: 0.4.0
+version: 0.5.0
 language: en
-updated: 2026-12-08
+updated: 2026-12-11
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -100,6 +100,8 @@ Suppose an absent specialist or outage dates a queue's onset and leaves `12` com
 **Separate a first-result deadline from sustained pace.** Across three serial operations taking `3`, `5` and `2` hours on single items, the first accepted item finishes at hour `10` while sustained pace cannot exceed one item every `5` hours. Removing `1` hour of setup on the `3`-hour upstream step (`2 / 5 / 2`) or cutting four `15`-minute handoff waits delivers the first item within a `9`-hour deadline without raising sustained throughput. Conversely, reassigning work to `3 / 4 / 4` leaves the first item at hour `11` while completing the fifth item at hour `27` instead of `30`. Match the response to whether the recipient needs one near-term delivery or higher recurring throughput.
 
 **Keep shifting and overlapping constraints distinct across windows.** When resource A limits completions during hours `0–6` of a `10`-hour window and resource B limits completions during hours `4–10`, both are active constraints during `4–6` and each constrains `60%` of the window. Do not average them into one permanent bottleneck or normalize overlapping `60%` shares to `100%`: relieving A alone cannot recover hours `6–10`. Weigh instrumentation effort before logging active intervals; if a direct feasibility bound already settles the immediate schedule choice, stop there.
+
+**Constructed software example.** [OM.P20](OM.P20-interpret-operating-signals-and-choose-a-response.md) establishes that development time fell while time to production rose. In the *dm-1* scenario, compare dated changes over the same boundary before and after the acceleration. Trace ready-for-review, approval, eligibility for the release window and deployment. If changes reached the Thursday cutoff before and after the acceleration and waited for the same release window, that window could still explain the date in both periods. If changes formerly made the cutoff but now miss it after waiting for review, test whether review availability explains the missed release. Use matched changes and the actual cutoff to decide which change to try. A longer queue alone does not establish a new constraint.
 
 <a id="OM.P06:unexplained-outcome"></a>
 ## When the usual causes leave an outcome unexplained

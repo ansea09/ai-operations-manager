@@ -633,7 +633,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             'name': MCP_REGISTRY_NAME,
             'title': MCP_DISPLAY_NAME,
             'version': __version__,
-            'description': 'Read-only handbook of 53 operations methods, flow models, and worked cases for managers & AI.',
+            'description': 'Read-only handbook of 55 operations methods, flow models, and worked cases for managers & AI.',
             'websiteUrl': origin + '/',
             'icons': icons(origin),
             'remotes': [{'type': 'streamable-http', 'url': origin + '/mcp'}],
@@ -678,7 +678,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         lines = [
             '# Applied Operations Management Handbook (AOM)',
             '',
-            '> An open, zero-data, read-only English handbook and remote Model Context Protocol (MCP) server of 53 practical operations methods, calculation models, and worked cases (plus 4 AI routing specifications; 57 materials total) and 35 guided operational scenarios for managers, delivery leads, and AI agents.',
+            '> An open, zero-data, read-only English handbook and remote Model Context Protocol (MCP) server of 55 practical operations methods, calculation models, and worked cases (plus 4 AI routing specifications; 59 materials total) and 35 guided operational scenarios for managers, delivery leads, and AI agents.',
             '',
             '## Connect & Machine Discovery',
             '',
@@ -686,8 +686,8 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             f'- [MCP Server Card]({origin}{SERVER_CARD_PATH}): SEP-2127 pre-connection server card (`{MCP_REGISTRY_NAME}`).',
             f'- [AI Catalog]({origin}{CATALOG}): Domain-level AI catalog (`application/ai-catalog+json`).',
             f'- [Setup guide]({origin}/connect): Copy-paste configuration for 10 MCP clients (claude.ai, Claude Desktop, ChatGPT, Antigravity, Cursor, Gemini CLI, Claude Code CLI, Codex CLI, DeepSeek Harness, DeepSeek).',
-            f'- [Complete LLM & Agent Index]({origin}/llms-full.txt): Full catalog of all 53 practitioner chapters, 35 scenario prompts, and 8 MCP tools.',
-            f'- [Handbook Catalogue]({origin}/catalogue): Browse all 53 practitioner methods, models, guides, trade-offs, and worked cases.',
+            f'- [Complete LLM & Agent Index]({origin}/llms-full.txt): Full catalog of all 55 practitioner chapters, 35 scenario prompts, and 8 MCP tools.',
+            f'- [Handbook Catalogue]({origin}/catalogue): Browse all 55 practitioner methods, models, guides, trade-offs, and worked cases.',
             f'- [Software Operations Profile]({origin}/software-operations): Dedicated entry point for IT PMs, Delivery Leads, Tech Leads, Product Ops, and PMO.',
             f'- [Privacy Guarantee]({origin}/privacy): Zero personal data processing, zero cookies, zero request-body logging (`CC-BY-4.0` / `MIT`).',
         ]

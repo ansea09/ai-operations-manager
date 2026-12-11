@@ -2,9 +2,9 @@
 id: OM.P12
 kind: pattern
 title: Compare Service and Fallback Options
-version: 0.1.9
+version: 0.2.0
 language: en
-updated: 2026-12-02
+updated: 2026-12-11
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -90,6 +90,8 @@ Identify the last point at which the decision holder can still choose differentl
 **Constructed example.** A verification provider offers a slot until Friday noon. Booking it commits the buyer to a nonrefundable charge. A Thursday replay using an existing test window can establish whether the current service meets the customer's acceptance condition. If it passes, decline the offered slot; if it fails, the authorized buyer can book the slot while it is available. If the replay is inconclusive, use the agreed service fallback or return the unresolved exposure to the decision holder before noon. Compare the replay's burden and delay with what could actually be avoided or protected. If the identical replay first reports on Monday, decide on Friday using the evidence then available, or secure different terms before relying on the replay.
 
 When the option is to hold a **free specialist window** for a possible later request, first remove the hours already promised or protected for incident response. Compare the attainable result from the request in hand with what holding the remaining window preserves, when that window expires, and what happens if no other request appears. If the likelihood of later demand is unknown, show which demand or value would reverse the choice and leave its likelihood open. The portfolio owner's preference for a future request cannot free an already committed window. [PSDA.9 — test which assumptions change the choice](https://fpf.tools/PSDA.9)
+
+**Constructed options.** A service owner can offer a pilot-only release or enable export across both branches. The argument from [OM.P05](OM.P05-support-the-claim.md) establishes that the flag reaches pilot accounts only, under the current configuration. Remove an all-accounts offer that assumes this flag enables everyone. Keep the pilot and the staffed fallback in the comparison, with their capacity and receiving conditions. Evidence of a separately configured rollout for the second branch reopens only that option. If the owner asked solely whether today's flag reaches the second branch, send the conclusion directly.
 
 <a id="OM.P12:result"></a>
 ## Return and short path

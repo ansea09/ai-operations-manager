@@ -433,10 +433,90 @@
       "en_terms": "targets distort work reporting KPI gaming performance demand quota reward metric improves while recipient result degrades",
       "ru_terms": "цели и KPI искажают работу и отчетность плановые показатели подгонка цифр манипуляция метриками ухудшение реального результата"
     },
+    "OM.P01": {
+      "kind": "pattern",
+      "fit_sha256": "40e8520629b58b6dbde5cb7a32deea1f3c2ba122494727ab643477c4e276cc32",
+      "en_terms": "recover test original intent purpose competing readings request initial goal decision",
+      "ru_terms": "восстановить проверить исходное намерение цель смысл просьбы замысел разные трактовки решения",
+      "focus": {
+        "en": "test which purpose the request served",
+        "ru": "проверить исходную цель просьбы"
+      },
+      "rules": [
+        [
+          [
+            "initial intent",
+            "original intent",
+            "original purpose",
+            "исходное намерение",
+            "исходную цель",
+            "исходный замысел",
+            "два смысла"
+          ],
+          [
+            "recover",
+            "test",
+            "request",
+            "просьбы",
+            "запроса",
+            "уточнить",
+            "проверить",
+            "восстановить"
+          ]
+        ]
+      ]
+    },
+    "OM.P02": {
+      "kind": "pattern",
+      "fit_sha256": "2d2b0edaecc8eb37a472949dd14f909446ce2cd9499699cb3264b18a8ece2674",
+      "en_terms": "ground qualify work request underlying problem justification proposed feature dashboard needed",
+      "ru_terms": "проверить основание запроса зачем новая функция экран отчет какую проблему решает кому нужно",
+      "focus": {
+        "en": "check what justifies the request",
+        "ru": "проверить основание запроса"
+      },
+      "rules": [
+        [
+          [
+            "requested",
+            "request",
+            "dashboard",
+            "new feature",
+            "proposed tool",
+            "просит",
+            "просят",
+            "запрос*",
+            "новый экран",
+            "нов* отчет*",
+            "нов* функц*"
+          ],
+          [
+            "why we need",
+            "why do we need",
+            "what problem",
+            "which problem",
+            "a problem worth",
+            "worth solving",
+            "needed",
+            "underlying problem",
+            "purpose",
+            "who needs",
+            "зачем",
+            "какую проблему",
+            "есть ли проблема",
+            "для чего",
+            "кому это нужно",
+            "нужен ли",
+            "основан*",
+            "обоснов*"
+          ]
+        ]
+      ]
+    },
     "OM.P03": {
       "kind": "pattern",
-      "fit_sha256": "d6fe4b2d985eba5561e4f863b1dfaa83fcd1e0350a244c7a9e70774693469ac2",
-      "en_terms": "frame accepted result agree deliverable criteria before work starts recipient acceptance conditions",
+      "fit_sha256": "84a6a3087fcb30b3c82e427bda51c87e94e8292787984cc72e8530c8028278e0",
+      "en_terms": "frame agreed result agree deliverable criteria before work starts recipient acceptance conditions",
       "ru_terms": "согласовать принимаемый результат критерии готовности приемки с заказчиком до начала работы",
       "focus": {
         "en": "agree what the recipient will accept",
@@ -474,7 +554,7 @@
     },
     "OM.P04": {
       "kind": "pattern",
-      "fit_sha256": "83dfb6bf6cbb1d9304787345928e16c8bf8b3a29210b8dc0fc9ecadba1a1b517",
+      "fit_sha256": "1fce01623ddcf8ff30ad0cb4b6fb2be11d38a36f9a8a20bc882d33583e800423",
       "en_terms": "qualify evidence conflicting reports inconsistent metrics data records trust measurement decision basis lead time cycle time throughput median percentile flow metrics event log customers write call back again after ticket closed incident collider sample censored intake finite batch bounds",
       "ru_terms": "проверить достоверность данных расхождение цифр в отчетах противоречивые показатели метрики чему верить время выполнения время цикла пропускная способность медиана перцентиль метрики потока журнал событий клиенты снова пишут звонят обращаются после закрытия тикета заявки ошибка коллайдера выборка инцидентов цензурированный спрос границы партии",
       "focus": {
@@ -557,6 +637,39 @@
             "close*",
             "resolv*",
             "ticket*"
+          ]
+        ]
+      ]
+    },
+    "OM.P05": {
+      "kind": "pattern",
+      "fit_sha256": "e28632de99fb801e4983313e961eb6460f66270718f877e9833c9eff29223072",
+      "en_terms": "support claim justify conclusion premises argument counterexample reasoning assumptions",
+      "ru_terms": "обосновать тезис проверить аргумент посылки ход вывода контрпример пределы применимости",
+      "focus": {
+        "en": "show how the premises support the claim",
+        "ru": "показать, как посылки обосновывают тезис"
+      },
+      "rules": [
+        [
+          [
+            "claim",
+            "conclusion",
+            "argument",
+            "вывод",
+            "тезис",
+            "аргумент"
+          ],
+          [
+            "justify",
+            "substantiate",
+            "premises",
+            "counterexample",
+            "support the claim",
+            "посылки",
+            "посылок",
+            "контрпример",
+            "обосновать"
           ]
         ]
       ]
@@ -1371,53 +1484,6 @@
       "exclude": [
         "приняли в очеред*",
         "согласованный срок"
-      ]
-    },
-    "OM.P02": {
-      "kind": "pattern",
-      "fit_sha256": "981bd68d81efcde59f6ca867a11311b383174db0a90f47a340d5bf89bbe93789",
-      "en_terms": "ground qualify work request underlying problem justification proposed feature dashboard needed",
-      "ru_terms": "проверить основание запроса зачем новая функция экран отчет какую проблему решает кому нужно",
-      "focus": {
-        "en": "check what justifies the request",
-        "ru": "проверить основание запроса"
-      },
-      "rules": [
-        [
-          [
-            "requested",
-            "request",
-            "dashboard",
-            "new feature",
-            "proposed tool",
-            "просит",
-            "просят",
-            "запрос*",
-            "новый экран",
-            "нов* отчет*",
-            "нов* функц*"
-          ],
-          [
-            "why we need",
-            "why do we need",
-            "what problem",
-            "which problem",
-            "a problem worth",
-            "worth solving",
-            "needed",
-            "underlying problem",
-            "purpose",
-            "who needs",
-            "зачем",
-            "какую проблему",
-            "есть ли проблема",
-            "для чего",
-            "кому это нужно",
-            "нужен ли",
-            "основан*",
-            "обоснов*"
-          ]
-        ]
       ]
     },
     "OM.P16": {

@@ -2,9 +2,9 @@
 id: OM.P02
 kind: pattern
 title: Ground and Qualify a Work Request
-version: 0.6.0
+version: 0.7.0
 language: en
-updated: 2026-12-08
+updated: 2026-12-11
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -12,10 +12,10 @@ editorial_status: published
 distribution: public
 topics:
   - work-requests
-intended_use: Establish what warrants a work request and whether its formulation supports a justified next step.
+intended_use: Establish which contribution the recipient needs for a decision, when it will be useful, and how far the available grounds and authority allow the worker to proceed.
 receiving_result: "A qualified request tells the team which next step the evidence supports, whether it can only investigate for now, and what clarification would change that decision."
 applicability:
-  - A request's purpose, evidence, intended change or consequential unknowns are unclear or contested.
+  - The intended use is known or explicitly conditional, but the worker’s contribution, its grounds or the extent of the assignment remains open.
   - The practitioner needs to distinguish a sound inquiry from a premature implementation request.
 source_refs:
   - id: FPF-OPERATING-DIAGNOSIS-9d38fbf
@@ -29,11 +29,35 @@ relations:
     target: OM.P16
     note: Use P16 directly when the request is already grounded and the unresolved question is how to proceed.
     condition: "The request is sufficiently grounded and the method or prepared next step remains unresolved."
-    result: "A qualified request, supported intended result, receiving use and consequential remaining uncertainty."
+    result: "The question, recipient and decision they must make, established grounds and the specific uncertainty. For an optional check, identify who could answer and the last time the answer could change this decision."
     reuse_or_stop: "Use adequate current grounding directly without repeating P02; stop when no method-selection or preparation question remains."
   - type: explains
     target: OM.G01
     note: Ground product characteristics in a relevant receiving use.
+  - type: continues_with
+    target: OM.P01
+    note: "Test the purpose of a changed assignment."
+    condition: "A new fact makes two intended uses plausible and the choice changes the work."
+    result: "The original request, the alternative readings and who or what could distinguish them."
+    reuse_or_stop: "Keep the existing purpose if its source settles the question. Proceed with authorized work common to the open readings."
+  - type: continues_with
+    target: OM.P03
+    note: "Settle what the recipient will be able to accept."
+    condition: "The contribution is understood, but the scope, criteria or accepting party are disputed or have changed."
+    result: "The bounded contribution, recipient and exact disagreement about delivery."
+    reuse_or_stop: "Apply an agreement that already covers the case. Any new criterion takes effect for the versions the parties agree."
+  - type: continues_with
+    target: OM.P04
+    note: "Check the fact that determines the requested contribution."
+    condition: "Different readings of a record support different assignments."
+    result: "The factual question, the affected object and the decision each answer would change."
+    reuse_or_stop: "Reuse a single sufficient record and proceed within the authority it establishes."
+  - type: continues_with
+    target: OM.P09
+    note: "Reconcile a revised assignment with an existing promise."
+    condition: "A change to the contribution would affect an accepted scope or date."
+    result: "The old and proposed questions, affected promise, prior results and current forecast assumptions."
+    reuse_or_stop: "Keep existing terms until the authorized holder effects a change under the agreement."
 ---
 
 # OM.P02 — Ground and Qualify a Work Request
@@ -44,6 +68,8 @@ relations:
 Someone has asked for a change. Can the people who will do the work tell what problem it should solve, what obligation it meets or what opportunity it opens? If accounts differ, use one episode or the applicable requirement to establish what matters to the recipient. Give the recipient a short account of what happened, why it matters, what result they need and which question remains open. That may give the team enough to investigate while the cause and solution are still open.
 
 A small repair can already be well grounded. If the team knows which operation failed, what should happen and how the recipient will check it, carry that information into the repair. Use the existing procedure, or [P16](OM.P16-select-a-method-and-prepare-the-next-step.md) if the team still needs to choose a method. A grounded request by itself establishes neither authorization nor readiness to start.
+
+This is the assignment question in *From Intent to an Agreed Result*. Which decision needs your contribution, and by when? If the purpose itself has changed, take the original request and the competing uses to [OM.P01](OM.P01-recover-and-test-the-initial-intent.md). While it remains open, describe the assignment under each reading. You may check a signed revision if that step is authorized under both. Wait for the choice of purpose before doing work that depends on it.
 
 <a id="OM.P02:mechanism"></a>
 ## Mechanism and alternatives
@@ -94,6 +120,8 @@ Use a compact note, not a mandatory new form: **situation and basis → reason t
 | Reframe or reconsider | A consequential premise is contradicted, the proposed means has no established purpose, or no worthwhile continuation is supported; route any change to an existing obligation to its responsible decision holder |
 
 These findings do not admit work, allocate resources, cancel a commitment or claim the intended result has been obtained. When result or acceptance framing remains open, use the receiving-use account in [OM.G01](../overview/from-team-work-to-recipient-use.md) and the work-product distinctions in [OM.G07](../concepts/operations-concepts-and-distinctions.md); OM.P04 qualifies evidence; OM.P07 handles operational readiness and admission. Use [OM.P15](OM.P15-reconcile-handoffs-and-recover-orphaned-work.md) when an existing necessary continuation may already be unclaimed, rather than assuming that naming a future recipient repairs it.
+
+If the contribution is clear but the parties differ about what counts as delivery, take the disputed term to [OM.P03](OM.P03-frame-the-agreed-result.md). A disputed fact about the assignment goes to [OM.P04](OM.P04-qualify-the-evidence.md). Give [OM.P16](OM.P16-select-a-method-and-prepare-the-next-step.md) the question, the recipient and their decision, established grounds and the particular unknown. For an optional check, name who can answer and when the answer can still change the decision. A late answer leaves the recipient to act on available grounds or agree a deferral. A mandatory check keeps its own rule. If it is already clear what to do, check admission in [OM.P07](OM.P07-prepare-and-admit-work-proportionately.md) when needed. Use [OM.P17](OM.P17-reconstruct-the-operating-arrangement.md) when the gap concerns where the work or waiting actually occurs.
 
 <a id="OM.P02:plural-framing-and-boundary"></a>
 ## Unbundle mixed complaints, quarantine premature fixes and compare rival frames
@@ -147,6 +175,8 @@ When the grounds have changed, compare continuing, stopping, deferring, delegati
 Return the concrete disposition with its grounds, affected recipients and promises, preserved results and useful findings, required transition or hand-back, remaining obligations and condition for reconsideration. Until the required change takes effect, the existing obligation remains. Retain what actually occurred and its costs; a useful negative research finding can justify stopping implementation without making the inquiry wasted work.
 
 In a constructed example, the recipient confirms that a weekly report no longer informs a decision and no applicable control depends on it. If the responsible holder can stop it under current authority, the supported result is cessation with any necessary record preservation and notification route. If the same report supplies required evidence, that use must first be replaced or the obligation properly changed. Delegating it to another person does not remove its total burden. Use [OM.P16](OM.P16-select-a-method-and-prepare-the-next-step.md) to prepare the selected continuation or hand-back; compare consequential service and resource alternatives through [OM.P12](OM.P12-compare-service-and-fallback-options.md).
+
+When a request changes, put the earlier question beside the proposed question and say why it changed. Identify findings that still apply and promises or recipients affected by the difference. The holder of the relevant authority can revise, transfer, defer or stop the earlier work within the terms that still bind it. Take a change to agreed criteria to [OM.P03](OM.P03-frame-the-agreed-result.md) and a change to a promise already made to [OM.P09](OM.P09-reconcile-scope-forecast-and-promise.md). Record what continues to be owed until the change takes effect.
 
 <a id="OM.P02:trade-offs-stopping-and-recheck"></a>
 ## Trade-offs, stopping and recheck

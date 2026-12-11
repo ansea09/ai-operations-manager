@@ -449,7 +449,7 @@ class ScenariosV2AndHumanFacesGateTests(unittest.TestCase):
 
         face_errors, face_count = CONTRACTS_CHECK.check_unit_human_faces(ROOT)
         self.assertEqual([], face_errors)
-        self.assertEqual(57, face_count)
+        self.assertEqual(59, face_count)
 
         # G-05: aom/scenarios.py must never reference unit-human-faces.json
         scenarios_src = (ROOT / 'aom/scenarios.py').read_text(encoding='utf-8')

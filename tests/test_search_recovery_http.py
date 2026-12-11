@@ -503,7 +503,9 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
 
             handoffs = (await search('QA result handoff', limit=3))['results']
             compact = next(row for row in handoffs if row['id'] == 'OM.P15')
-            self.assertEqual('OM.P14', compact['method_fit']['continuation']['target'])
+            self.assertNotIn('continuation', compact['method_fit'])
+            single, = (await search('OM.P14'))['results']
+            self.assertEqual('OM.P15', single['method_fit']['continuation']['target'])
             full, = (await search('OM.P15', detail_level='full'))['results']
             self.assertEqual(compact['method_fit'], full['method_fit'])
             guide, = (await search('OM.G04'))['results']

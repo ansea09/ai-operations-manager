@@ -16,6 +16,8 @@ from scripts.check_engineering_contracts import validate
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = {
+    'OM.P01': ('How do I recover the original intent of a request?', 'Как восстановить исходную цель просьбы?'),
+    'OM.P05': ('How do the premises support the claim?', 'Как обосновать тезис из этих посылок?'),
     'OM.P03': ('What will the recipient accept before we start work?',
                'Как до начала работы согласовать, какой результат примет заказчик?'),
     'OM.P11': ('They accepted only part of the order. Which obligations can we close?',
@@ -201,7 +203,7 @@ class SituationTests(unittest.TestCase):
         index_path = self.store / 'snapshots' / self.snapshot / 'index.sqlite'
         with closing(sqlite3.connect(index_path.as_uri() + '?mode=ro', uri=True)) as conn:
             count = conn.execute("SELECT COUNT(*) FROM situation_cards").fetchone()[0]
-        self.assertEqual(57, count)
+        self.assertEqual(59, count)
         probes = (
             ('Операционное управление на производстве и цеховой поток', 'OM.G10', 'guide'),
             ('Локальная автономия команд или общий контроль и надзор?', 'OM.T02', 'tradeoff'),

@@ -212,6 +212,158 @@
         "target": "OM.P22"
       },
       "direction": "source_result_to_target_input"
+    },
+    {
+      "source": "OM.P20",
+      "target": "OM.P06",
+      "trigger": "A material signal has been established and competing mechanisms call for different changes.",
+      "source_result": "The observed boundary and period, competing explanations and the decision each would change.",
+      "target_input": "Which of the observed mechanisms explains the current bound?",
+      "preserved_conditions": "Keep the period, observed boundary and protection rule.",
+      "remaining_question": "Which of the observed mechanisms explains the current bound?",
+      "receiver_use": "The owner can check the competing mechanisms against the work.",
+      "stop_or_reuse": "Ordinary variation may warrant observation alone. Apply any independently required protection immediately.",
+      "counterexample": "Ordinary variation alone does not establish a constraint.",
+      "new_burden": "Count the work of this check or response only when its condition is met.",
+      "metadata_edge": {
+        "source": "OM.P20",
+        "type": "continues_with",
+        "target": "OM.P06"
+      },
+      "direction": "source_result_to_target_input"
+    },
+    {
+      "source": "OM.P16",
+      "target": "OM.P04",
+      "trigger": "On return from a pause, the outcome of the earlier instruction remains unknown.",
+      "source_result": "The original instruction ID, subject or object, expected change, relevant version or recipient and execution source.",
+      "target_input": "Did this particular instruction execute?",
+      "preserved_conditions": "Keep the original instruction ID, subject, expected change and present permission.",
+      "remaining_question": "Did this particular instruction execute?",
+      "receiver_use": "The performer can check the remainder, repeat with current authority, or assign reconciliation.",
+      "stop_or_reuse": "Reuse matching confirmation. Check the remainder after execution. Repeat only after confirmed nonexecution with current authority, then verify. Assign reconciliation and defer a repeat while unknown.",
+      "counterexample": "An empty log which is still receiving entries cannot establish nonexecution.",
+      "new_burden": "Count the work of this check or response only when its condition is met.",
+      "metadata_edge": {
+        "source": "OM.P16",
+        "type": "continues_with",
+        "target": "OM.P04"
+      },
+      "direction": "source_result_to_target_input"
+    },
+    {
+      "source": "OM.P05",
+      "target": "OM.P12",
+      "trigger": "The conclusion removes a service option or makes its feasibility or admissibility conditional, and a choice remains.",
+      "source_result": "The argument, its assumptions, its scope and the affected options.",
+      "target_input": "Which permitted service options remain feasible?",
+      "preserved_conditions": "Keep the argument, its assumptions and scope of application.",
+      "remaining_question": "Which permitted service options remain feasible?",
+      "receiver_use": "The service owner compares the remaining feasible options.",
+      "stop_or_reuse": "Deliver the conclusion directly to the decision holder if no comparison remains.",
+      "counterexample": "An argument about pilot accounts cannot establish rollout to every branch.",
+      "new_burden": "Count the work of this check or response only when its condition is met.",
+      "metadata_edge": {
+        "source": "OM.P05",
+        "type": "continues_with",
+        "target": "OM.P12"
+      },
+      "direction": "source_result_to_target_input"
+    },
+    {
+      "source": "OM.P05",
+      "target": "OM.P11",
+      "trigger": "The proof itself is an agreed deliverable or the applicable acceptance criterion requires it.",
+      "source_result": "The offered version, the argument, its assumptions and the boundary of its conclusion.",
+      "target_input": "Does this version of the argument meet the agreed acceptance criterion?",
+      "preserved_conditions": "Keep the offered version, assumptions and applicable acceptance terms.",
+      "remaining_question": "Does this version of the argument meet the agreed acceptance criterion?",
+      "receiver_use": "The authorized holder decides on the agreed proof.",
+      "stop_or_reuse": "The authorized recipient applies the agreed criterion. An ordinary working conclusion can go straight to its recipient.",
+      "counterexample": "An opinion requested for an ordinary decision needs no acceptance verdict.",
+      "new_burden": "Count the work of this check or response only when its condition is met.",
+      "metadata_edge": {
+        "source": "OM.P05",
+        "type": "continues_with",
+        "target": "OM.P11"
+      },
+      "direction": "source_result_to_target_input"
+    },
+    {
+      "source": "OM.P05",
+      "target": "OM.P04",
+      "trigger": "A reviewer disputes a particular part of an existing claim and the answer could change a recipient's decision.",
+      "source_result": "The claim version, disputed premise or step, the objection and its consequence for the decision.",
+      "target_input": "Does the objection change the conclusion on which this decision depends?",
+      "preserved_conditions": "Keep the version, disputed step, grounds of the objection and decision at stake.",
+      "remaining_question": "Does the objection change the conclusion on which this decision depends?",
+      "receiver_use": "The author or commissioning owner receives a scoped opinion or an open question with an owner.",
+      "stop_or_reuse": "Use an applicable earlier finding. The decision holder who commissioned the opinion can receive it directly.",
+      "counterexample": "A valid objection to one mode does not defeat evidence about the other modes.",
+      "new_burden": "Count the work of this check or response only when its condition is met.",
+      "metadata_edge": {
+        "source": "OM.P05",
+        "type": "continues_with",
+        "target": "OM.P04"
+      },
+      "direction": "source_result_to_target_input"
+    },
+    {
+      "source": "OM.P11",
+      "target": "OM.P03",
+      "trigger": "The applicable criterion or the authority to accept the offered version is disputed.",
+      "source_result": "The delivered version, its agreement, disputed term and the moment at which the rule requires authority.",
+      "target_input": "Which criterion applies to this version and who holds authority at the specified moment?",
+      "preserved_conditions": "Preserve the agreement for the submitted version and the time fixed by the appointment rule.",
+      "remaining_question": "Which criterion applies to this version and who holds authority at the specified moment?",
+      "receiver_use": "The accepting party can use the proper criterion and authority.",
+      "stop_or_reuse": "Use the existing rule when it settles the question. Agree separately which versions a revised criterion covers.",
+      "counterexample": "A new holder can judge the same version under the earlier criterion.",
+      "new_burden": "Count the work of this check or response only when its condition is met.",
+      "metadata_edge": {
+        "source": "OM.P11",
+        "type": "continues_with",
+        "target": "OM.P03"
+      },
+      "direction": "source_result_to_target_input"
+    },
+    {
+      "source": "OM.P11",
+      "target": "OM.P04",
+      "trigger": "Records about the same candidate disagree or a dependency that supplied the finding has changed.",
+      "source_result": "The version, criterion, disputed observation and affected dependency.",
+      "target_input": "What does the disputed record establish for this acceptance decision?",
+      "preserved_conditions": "Retain unaffected findings and identify the version and changed dependency.",
+      "remaining_question": "What does the disputed record establish for this acceptance decision?",
+      "receiver_use": "The holder receives a finding on the affected part.",
+      "stop_or_reuse": "Reuse all still-applicable findings. Return the supported conclusion on the disputed part to the accepting party.",
+      "counterexample": "A parser change in one mode does not invalidate the other mode tests.",
+      "new_burden": "Count the work of this check or response only when its condition is met.",
+      "metadata_edge": {
+        "source": "OM.P11",
+        "type": "continues_with",
+        "target": "OM.P04"
+      },
+      "direction": "source_result_to_target_input"
+    },
+    {
+      "source": "OM.P04",
+      "target": "OM.P20",
+      "trigger": "A verified fact within the rule's scope activates an independent protective duty.",
+      "source_result": "The fact, affected version or group, applicable rule and protective action due now.",
+      "target_input": "Which protective response is now due?",
+      "preserved_conditions": "Preserve the triggering fact, its scope and the governing rule.",
+      "remaining_question": "Which protective response is now due?",
+      "receiver_use": "The authorized responder acts immediately and assigns any separately required investigation.",
+      "stop_or_reuse": "Act on adequate evidence at once. Continue inquiry only for a remaining decision or separate duty.",
+      "counterexample": "A later answer to an optional question cannot postpone protection.",
+      "new_burden": "Count the work of this check or response only when its condition is met.",
+      "metadata_edge": {
+        "source": "OM.P04",
+        "type": "continues_with",
+        "target": "OM.P20"
+      },
+      "direction": "source_result_to_target_input"
     }
   ],
   "version": "0.1.3",

@@ -20,7 +20,7 @@ from scripts.check_engineering_contracts import validate, schema_support
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTION = ROOT / "selections/public.json"
-REVISION = "aom-0.33.2-design-contract-seo-catalogue-p07"
+REVISION = "aom-second-technical-prerelease-patterns"
 SPEC = importlib.util.spec_from_file_location("prepare_public_selection_for_tests", ROOT / "scripts/prepare_public_selection.py")
 PREPARE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PREPARE)
@@ -47,6 +47,42 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
 
     def read(self, uid):
         return self.call("read_section", publication="AOM.Library", section=uid, expected_snapshot=self.snapshot)
+
+    def test_reissued_pattern_numbers_resolve_by_edition(self):
+        old_snapshot = "3db98d5e61c6a1ef90590bb360a84d0fbe38d9234c8968b49baa6a145c65ac52"
+        archive = json.loads((ROOT / "selections/citation-archive.json").read_bytes())
+        old_units = archive["editions"][old_snapshot]["units"]
+        new_for_old = (3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 2, 16, 17, 18, 19, 20, 21, 22)
+        current = {row["metadata"]["id"]: row["path"] for row in self.selection["units"]}
+        for old_number, new_number in enumerate(new_for_old, 1):
+            old_id, new_id = f"OM.P{old_number:02}", f"OM.P{new_number:02}"
+            with self.subTest(old=old_id, current=new_id):
+                cited_path = archive["sources"][old_units[old_id]]["path"]
+                old_slug = Path(cited_path).name.removeprefix(old_id + "-")
+                new_slug = old_slug.replace("frame-the-accepted-result", "frame-the-agreed-result")
+                self.assertEqual(new_id + "-" + new_slug, Path(current[new_id]).name)
+                read = self.call("read_pattern", pattern_id=new_id, expected_snapshot=self.snapshot)
+                self.assertEqual("ok", read["status"])
+                self.assertEqual(self.original[new_id], read["data"]["text"].encode("utf-8"))
+        for uid, title in (("OM.P01", "Recover and Test the Initial Intent"), ("OM.P05", "Support the Claim")):
+            read = self.call("read_pattern", pattern_id=uid, expected_snapshot=self.snapshot)
+            self.assertEqual("ok", read["status"])
+            self.assertIn(f"# {uid} — {title}", read["data"]["text"])
+
+    def test_prerelease_continuations_reach_the_intended_methods(self):
+        rows = {r["metadata"]["id"]: r["metadata"]["relations"] for r in self.selection["units"]
+                if r["metadata"]["kind"] == "pattern"}
+        edges = {(uid, row["target"]) for uid, relations in rows.items() for row in relations
+                 if row["relation_type"] == "continues_with"}
+        expected = {("OM.P20", "OM.P06"), ("OM.P16", "OM.P04"), ("OM.P05", "OM.P12"),
+                    ("OM.P05", "OM.P11"), ("OM.P05", "OM.P04"), ("OM.P11", "OM.P03"),
+                    ("OM.P11", "OM.P04"), ("OM.P04", "OM.P20")}
+        self.assertTrue(expected <= edges, expected - edges)
+        for anchor in ("OM.P04:objection-short", "OM.P16:resume-short"):
+            self.assertEqual("ok", self.read(anchor)["status"], anchor)
+        for candidate in ("examine-a-material-objection", "resume-unfinished-work"):
+            self.assertTrue((ROOT / "docs" / "trials" / f"{candidate}.md").is_file())
+            self.assertFalse(any(candidate in unit["path"] for unit in self.selection["units"]))
 
     def test_public_navigation_responses_conform_to_the_application_schema(self):
         schema = json.loads((ROOT/'schemas/application-contract.schema.json').read_text())
@@ -259,7 +295,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
         # Their authored IDs also remain individually addressable in the catalogue.
         authored = {ref for raw in self.original.values()
                     for ref in re.findall(r"^  - id: (.+)$", raw.decode('utf-8').split('---', 2)[1], re.M)}
-        self.assertEqual(82, len(authored))
+        self.assertEqual(89, len(authored))
         for reference in authored:
             self.assertEqual('ok', self.read('OM.G08:' + reference)['status'], reference)
 
@@ -336,8 +372,8 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                                  ids(topic=topic, kind='pattern'))
 
     def test_all_published_bodies_read_in_full_without_rewriting_frontmatter_or_status(self):
-        self.assertEqual(57, len(self.selection["units"]))
-        self.assertEqual(57, len(self.manifest["units"]))
+        self.assertEqual(59, len(self.selection["units"]))
+        self.assertEqual(59, len(self.manifest["units"]))
         self.assertEqual("authored_public_library_v1", self.manifest["content_identity"]["scope"])
         for unit in self.selection["units"]:
             meta = unit["metadata"]
@@ -397,7 +433,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                 self.assertTrue(item["complete"])
         self.assertEqual("not_found", self.read("OM.UNKNOWN")["error"]["code"])
 
-    def test_handoff_query_retrieves_p12_and_related_complete_bodies(self):
+    def test_handoff_query_retrieves_the_handoff_method_and_related_complete_bodies(self):
         # This input is the authored P15 teaching example, not an observed enterprise incident.
         trial_input = ("A developer completes a component and posts a review link. "
                        "The named team confirms receipt but has not accepted the review. "
@@ -410,7 +446,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
         self.assertIn("## Constructed example: a review request with no accepted owner", p12["data"]["text"])
         self.assertIn("neither is established", p12["data"]["text"])
         relations = next(u["relations"] for u in self.manifest["units"] if u["id"] == "OM.P15")
-        self.assertEqual({"OM.P14", "OM.P17"}, {r["target"] for r in relations})
+        self.assertEqual({"OM.P14", "OM.P16", "OM.P17"}, {r["target"] for r in relations})
         for relation in relations:
             self.assertTrue(all(relation[k] for k in ("condition", "result", "reuse_or_stop")))
             response = self.read(relation["target"])

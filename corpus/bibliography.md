@@ -2,14 +2,14 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.17.2
+version: 0.18.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
-updated: 2026-12-06
+updated: 2026-12-11
 topics:
   - library-use
 intended_use: Resolve an AOM source identifier to its author, edition, contribution and public source locator while preserving attribution and the source's scope.
@@ -782,3 +782,38 @@ European Union, [*Regulation (EU) 2022/2554 of the European Parliament and of th
 Anatoly Levenchuk, *FPF Library*, CC BY 4.0, read in full through MCP FPF Tools at snapshot `20261205T220251Z-4ee795ab02ac87f5`, source commit `36dfaa5ca9a938db2e62bcd6253bc5d1f2426264` ([source licensing notice](https://github.com/ailev/FPF/blob/36dfaa5ca9a938db2e62bcd6253bc5d1f2426264/LICENSING.md)).
 
 G17, G18 and C04 adapt five distinctions into software telemetry guidance and constructed pipeline examples: [SYSE.1](https://github.com/ailev/FPF/blob/36dfaa5ca9a938db2e62bcd6253bc5d1f2426264/DPFs/Engineering%20DPF%20Suite/SYSTEMS-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L863-L1169) ([current](https://fpf.tools/SYSE.1)) separates the product system-of-interest (`SoI`), the creator/release system and a continuous runtime policy gate; [SYSE.31](https://github.com/ailev/FPF/blob/36dfaa5ca9a938db2e62bcd6253bc5d1f2426264/DPFs/Engineering%20DPF%20Suite/SYSTEMS-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L13653-L13822) ([current](https://fpf.tools/SYSE.31)) connects continuous-integration feedback to current mainline combinations and distinguishes product defects from fixture or environment interference; [SYSE.32](https://github.com/ailev/FPF/blob/36dfaa5ca9a938db2e62bcd6253bc5d1f2426264/DPFs/Engineering%20DPF%20Suite/SYSTEMS-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L13823-L13976) ([current](https://fpf.tools/SYSE.32)) separates promoting a verified immutable artifact from rebuilding source per environment; [SYSE.41](https://github.com/ailev/FPF/blob/36dfaa5ca9a938db2e62bcd6253bc5d1f2426264/DPFs/Engineering%20DPF%20Suite/SYSTEMS-ENGINEERING-PRINCIPLES-FRAMEWORK.md?plain=1#L15342-L15508) ([current](https://fpf.tools/SYSE.41)) distinguishes controller job status from observed target runtime state and bounded deployment testing; and [A.7](https://github.com/ailev/FPF/blob/36dfaa5ca9a938db2e62bcd6253bc5d1f2426264/FPF-Spec.md?plain=1#L26517-L26883) ([current](https://fpf.tools/A.7)) separates the physical acting system and dated work occurrence from scripts and method descriptions.
+
+<a id="OM.G08:FPF-B5PI-0ddb71c"></a>
+## FPF-B5PI-0ddb71c
+
+Anatoly Levenchuk, *First Principles Framework*. Start from an episode of work and test a consequential question against the recipient's use. Applied in OM.P01. [Pinned source passage](https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L53032-L53267)
+
+<a id="OM.G08:FPF-C39QR-0ddb71c"></a>
+## FPF-C39QR-0ddb71c
+
+Anatoly Levenchuk, *First Principles Framework*. Recover the initiating question independently of the proposed answer and return the result to it. Applied in OM.P01. [Pinned source passage](https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L88133-L88379)
+
+<a id="OM.G08:FPF-E170-0ddb71c"></a>
+## FPF-E170-0ddb71c
+
+Anatoly Levenchuk, *First Principles Framework*. Select a way of describing the subject by the reader's question and the distinctions that can change the answer. Applied in OM.P01. [Pinned source passage](https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L114295-L114860)
+
+<a id="OM.G08:FPF-A2.3-0ddb71c"></a>
+## FPF-A2.3-0ddb71c
+
+Anatoly Levenchuk, *First Principles Framework*. Anatoly Levenchuk, FPF A.2.3. Specify the promised work, a required state at the agreed time, or both. Define the unit and criteria before assessing delivery. Applied in OM.P03. [Pinned source passage](https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L5828-L6383)
+
+<a id="OM.G08:FPF-A10-0ddb71c"></a>
+## FPF-A10-0ddb71c
+
+Anatoly Levenchuk, *First Principles Framework*. Anatoly Levenchuk, FPF A.10. Connect a particular claim to the source, work and result that support its intended use, then qualify the reach of that support. Applied in OM.P04. [Pinned source passage](https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L27829-L28242)
+
+<a id="OM.G08:FPF-E22-0ddb71c"></a>
+## FPF-E22-0ddb71c
+
+Anatoly Levenchuk, *First Principles Framework*. Anatoly Levenchuk, FPF E.22. Frame the quality question for its recipient, object version, criterion and intended decision. Distinguish a finding from a proposed improvement and its closure test. Applied in OM.P04. [Pinned source passage](https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L123347-L123822)
+
+<a id="OM.G08:FPF-B5WN-4-6-0ddb71c"></a>
+## FPF-B5WN-4-6-0ddb71c
+
+Anatoly Levenchuk, *First Principles Framework*. B.5.WN section 4.6 supplies the composition of an argument for a recipient, the test against contrary material and the return of changed premises to dependent reasoning. Applied in OM.P05. [Pinned source passage](https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L49097-L49106)

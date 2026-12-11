@@ -2,9 +2,9 @@
 id: OM.P04
 kind: pattern
 title: Qualify the Evidence
-version: 0.2.0
+version: 0.3.0
 language: en
-updated: 2026-12-08
+updated: 2026-12-11
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -18,7 +18,14 @@ receiving_result: "An evidence note shows the decision maker what the records es
 applicability:
   - An operating decision depends on records whose meaning, coverage, timing or applicability is uncertain.
   - Two measurements disagree, or an apparently improved metric may reflect changed counting rather than changed service.
+  - Several findings cover different parts of one decision, or a reviewer challenges a claim the recipient is about to use.
 source_refs:
+  - id: FPF-A10-0ddb71c
+    url: https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L27829-L28242
+    description: Anatoly Levenchuk, FPF A.10. Connect a particular claim to the source, work and result that support its intended use, then qualify the reach of that support.
+  - id: FPF-E22-0ddb71c
+    url: https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L123347-L123822
+    description: Anatoly Levenchuk, FPF E.22. Frame the quality question for its recipient, object version, criterion and intended decision. Distinguish a finding from a proposed improvement and its closure test.
   - id: AOM-SEVEN-BOOKS-2026-11-26
     description: Authored application informed by the cited seven-book sources; public editions, bounded contributions and transfer limits are identified in the bibliography.
   - id: FPF-OPS15.1-423f9d3
@@ -47,11 +54,41 @@ relations:
   - type: explains
     target: OM.G03
     note: Establish the quantities and populations before interpreting a flow chart.
+  - type: continues_with
+    target: OM.P20
+    note: Give the established trigger to the participant authorized to protect the recipient.
+    condition: A verified fact within the rule's scope activates an independent protective duty.
+    result: The fact, affected version or group, applicable rule and protective action due now.
+    reuse_or_stop: Act on adequate evidence at once. Continue inquiry only for a remaining decision or separate duty.
+  - type: continues_with
+    target: OM.P05
+    note: Let the author support the inference that the recipient needs to rely on.
+    condition: The premises are sufficiently established and the conclusion still depends on a reasoned step, or a counterexample challenges that step.
+    result: The scoped premises, proposed conclusion and the exact step or counterexample that needs an answer.
+    reuse_or_stop: A record that directly establishes the required fact can go straight to the recipient.
+  - type: continues_with
+    target: OM.P02
+    note: "Return the established facts to the person qualifying the assignment."
+    condition: "A checked fact changes the requested contribution or supports only inquiry."
+    result: "The supported part, its limits and the choices that depend on the remaining gap."
+    reuse_or_stop: "Reuse the unaffected grounds. Reopen only the part of the assignment that depends on this fact."
+  - type: continues_with
+    target: OM.P03
+    note: "Give the parties the factual basis for achievable receiving conditions."
+    condition: "A checked fact or a known gap changes which result the parties can agree to receive."
+    result: "The fact, scope and unresolved condition affecting the proposed terms."
+    reuse_or_stop: "Use the existing agreement if it already covers this case."
+  - type: continues_with
+    target: OM.P11
+    note: "Return the checked fact to the accepting party."
+    condition: "The candidate and criterion are known and an acceptance decision depended on a conflicting record or changed dependency."
+    result: "The criterion, candidate version, supported finding and remaining gap for the affected scope."
+    reuse_or_stop: "Reuse other applicable findings and let the authorized party record the disposition."
 ---
 
 # OM.P04 — Qualify the Evidence
 
-Use this method when an operating owner, analyst or reviewing agent needs to know what the available evidence actually establishes. The result is a supported statement for a defined question, with any material limit and the next necessary contribution. A new data collection exercise is optional: an adequate existing record, a useful bound or an explicit unresolved conclusion can finish the inquiry.
+Use this method at any stage when a recipient needs to know what the available evidence establishes for a decision. Give them the supported part, its limits and any gap that matters to what they can do. If one applicable record settles the question, identify it and return the answer. Several records are useful when different conditions need support.
 
 This is an authored method. Its examples illustrate reasoning and calculation. The method does not authorize changing source records, accepting a product or making a service commitment.
 
@@ -61,6 +98,8 @@ This is an authored method. Its examples illustrate reasoning and calculation. T
 Name the receiving question, subject, relevant version or population and time scope. “A check was performed,” “this candidate passed,” “the recipient accepted the result,” “the process improved” and “the next release will finish on Friday” need different evidence. A historical interview may establish what a participant reported at that time without establishing the present condition. A valid local completion can be sufficient for its own criterion even when later deployment or use remains open.
 
 Recover the current observations and their origin, the applicable meaning of the labels and fields, the reporting or extraction interval, and any material gaps. Identify who can explain the work event or provide a missing professional judgment. Access to a tracker does not supply that judgment automatically. Use authorized sources and collect only the detail that can affect the requested result.
+
+For a quality review, find out what judgment the recipient will use. Checking an agreed minimum, looking for an improvement and checking whether a proposed fix worked call for different evidence. Name the version, the relevant criterion or basis for comparison, and the consequence for the recipient. If a reviewer's checklist misses a requirement in the commission, report what the checklist establishes and identify the open requirement. Describe a proposed correction and the check that would establish its effect separately from the observed finding.
 
 <a id="OM.P04:procedure"></a>
 ## Procedure
@@ -72,6 +111,31 @@ Recover the current observations and their origin, the applicable meaning of the
 5. **Reconstruct only the calculation needed.** Use the variant below for flow quantities. For another quantity, retain its subject, population, units, clock and aggregation rule. Reconcile incompatible definitions before comparing values. Keep a derived observation separate from an explanatory model or a forecast. Do not manufacture a complete history when a partial interval already supports the required bound.
 6. **Resolve the discrepancy to the necessary depth.** If two sources disagree, locate the consequential difference: event meaning, subject identity, time, eligibility, duplication, observation delay or a genuine conflicting account. Use a discriminating record when it can change the conclusion. Correct the derived account within authority, retain the earlier basis and reassess dependent claims. If the conflict cannot be resolved, give the supported alternatives or bounds rather than selecting the more convenient source.
 7. **Return the claim with its usable limit.** State what is established, for which subject and interval, from what evidence and construction. Name what remains unsupported and whether it matters to the decision. If another observation is needed, identify the particular missing result and its receiving use; do not end with “collect more data.” Reuse independently sufficient findings while reopening only the conclusions affected by new evidence.
+
+<a id="OM.P04:combine-findings"></a>
+## Combine partial findings for one decision
+
+For each condition that could change the decision, identify the record and the particular result it establishes. Use the underlying entry or observation when a copied status hides which work was performed. Match subject, version, group, time and criterion before using two findings together. Check which conditions must hold together, where an alternative suffices and whether any eligible cases were outside the source. Return the conclusion for the covered portion and identify the exact missing condition for the remainder. If a further inference is needed, its author can take those premises to [OM.P05](OM.P05-support-the-claim.md).
+
+**Constructed software example.** A pilot requires the owner's permission for a named group and a successful test covering every export mode enabled for that group. The permission applies and the configuration shows which modes the group uses. Tests passed on build A. On build B the parser for one enabled mode changed. A check of the dependencies shows the other modes still use the tested paths. Those findings stand. The owner still needs an applicable test for the changed mode before opening this pilot. A passing run for that mode on B supplies the missing part. With the other conditions satisfied, the owner can open the agreed pilot. A pilot-group test alone leaves use by other accounts open.
+
+**Constructed case example.** An address correction was ordered in two registers. The first has confirmed execution. For the second, match the original instruction ID, person and intended new address against the execution source. An execution record showing the correction was applied establishes that outcome. Check the remaining obligation and closure conditions. Definitive non-execution allows a still-required repeat under current authority, followed by a result check. An acknowledgment of receipt, a timeout or an empty log with a reporting delay leaves execution open. Give the discrepancy to a named reconciler and defer a repeat.
+
+Give an established finding back to the person who needs it. When it changes the worker’s assignment or supports only inquiry, take the bounded fact and remaining gap to [OM.P02](OM.P02-ground-and-qualify-a-work-request.md). When it changes the deliverable the parties can agree to, take it to [OM.P03](OM.P03-frame-the-agreed-result.md). If an accepting party asked about a disputed record for a known criterion, return the finding for that version to [OM.P11](OM.P11-verify-acceptance-and-closure.md). One applicable record can settle the decision directly.
+
+<a id="OM.P04:objection-short"></a>
+## Resolve a material objection
+
+A reviewer can start here with an existing claim, including one received from [OM.P05](OM.P05-support-the-claim.md). Identify its version, the disputed passage, the basis for the objection and what would change for the recipient if the objection held.
+
+| What is disputed? | Who can settle it and what they need |
+| --- | --- |
+| A fact | Find the observation that would distinguish the two accounts. Reuse a matching record if it already answers the question. |
+| An inference | Give the author the accepted premises and a counterexample or missing step. A flag enabled for pilot accounts supports a claim about those accounts. One disabled account outside the pilot refutes a claim about every account while leaving the pilot finding intact. |
+| The applicable rule | Send its wording, disputed boundary and case to the competent holder of the rule. For example, confirming a representative's document leaves open which changes its mandate covers. |
+| A choice the rule leaves open | Send the admissible options and their consequences to the decision owner. |
+
+The author can correct, narrow, withdraw or retain the affected conclusion with reasons. Return the reviewer's finding on this version, the part that still applies and the owner of any open question. If the decision owner commissioned the review, give them the finding directly. When acceptance requires expert review, pass the finding and its limits to the authorized recipient in [OM.P11](OM.P11-verify-acceptance-and-closure.md).
 
 <a id="OM.P04:claim-reach-and-selection-traps"></a>
 ## Match claim reach and screen for selection traps
@@ -162,12 +226,16 @@ For a routine acceptance question with matching current evidence, verify the app
 <a id="OM.P04:burden-stopping-and-reopening"></a>
 ## Burden, stopping and reopening
 
-Reconciling sources, interviewing participants and instrumenting missing events consume work. Compare that burden with the decision consequence and any required assurance; reuse adequate records and stop when the scoped conclusion is supported. Missing evidence can justify an unresolved answer, while an independent protective duty may still require action under [OM.P20](OM.P20-interpret-operating-signals-and-choose-a-response.md).
+Reconciling sources, interviewing participants and instrumenting missing events consume work. Compare that burden with the decision consequence and any required assurance. For an optional check, name who could answer and when the answer would still change the decision. A later answer can justify an agreed delay if one is available. Otherwise the recipient acts within the current evidence and authority. A mandatory check keeps its own conditions.
+
+When a fact already triggers a protective duty, send the fact, its scope and the governing rule to the authorized participant in [OM.P20](OM.P20-interpret-operating-signals-and-choose-a-response.md). **Constructed example.** The pilot rule requires a pause on a confirmed export failure. The release owner pauses the affected pilot immediately. If the rule separately requires investigation, continue it after protection. If no decision or obligation remains open, the inquiry is complete.
 
 Reopen affected conclusions when the unit, population, completion rule, configuration, observation procedure, source coverage, clock or relevant period changes. A repaired export does not prove that the operating process changed. A newly established failure does not wait for a full data cleanup before an already required protective response.
 
 <a id="OM.P04:grounds"></a>
 ## Grounds and checks
+
+Anatoly Levenchuk's FPF A.10 supplies the link from a particular source claim to the specific use it can support. E.22 supplies the distinction between the quality question, the finding on the examined version and a proposed improvement. The pilot, two-register example and objection routes apply those distinctions in AOM. [FPF A.10](https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L27829-L28242) · [FPF E.22](https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L123347-L123822) · [Source licensing](https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/LICENSING.md)
 
 OPS.15.1 by Anatoly Levenchuk was read in full through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. It supplies the event, interval, population and observation-window constructions; see the pinned source and its [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md). The broader source-qualification procedure and local work product are authored applications for this corpus.
 

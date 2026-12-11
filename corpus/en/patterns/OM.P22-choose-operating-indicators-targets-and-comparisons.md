@@ -2,9 +2,9 @@
 id: OM.P22
 kind: pattern
 title: Choose Operating Indicators, Targets and Comparisons
-version: 0.1.0
+version: 0.2.0
 language: en
-updated: 2026-12-05
+updated: 2026-12-11
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -122,6 +122,8 @@ Identify the available event sources, their recording timing and any known blind
 | Target | Guide system improvement over a horizon | Comparison basis, paired counter-measures, feasible means | Turning shared-flow targets into individual rankings ([OM.M13](../models/OM.M13-targets-distort-work-and-reporting.md)) |
 | External commitment | State an obligation to a recipient | Protective margin and actual authority ([OM.P09](OM.P09-reconcile-scope-forecast-and-promise.md)) | Auto-revising promises from a raw forecast |
 | Release / safety gate | Admit or hold a concrete item or lot | Explicit criteria, evidence and override window ([OM.P11](OM.P11-verify-acceptance-and-closure.md)) | Inferring zero recipient harm from a `100%` binary pass rate |
+
+**Constructed indicator pairings.** For a release team, compare review duration for changes eligible in the same week with the fraction of those changes that skipped a required review. Report the skip count over all changes requiring review, including those bypassed. State the review start and decision events and list still-open reviews and their ages at the cutoff. For a case desk, compare time to first substantive reply with the fraction of replied cases returning for the same reason within 14 days. Use replied cases with a complete 14-day follow-up as the denominator. Report newer cases awaiting follow-up and cases still awaiting a first reply separately. Keep the arrival cohort, clock and cutoffs fixed across the comparison.
 
 <a id="OM.P22:result"></a>
 ## Usable product and ordinary short path

@@ -690,11 +690,11 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_search_shows_method_fit_by_the_title_and_keeps_continuation_conditional(self):
         async with self.web() as web:
-            response = await web.get('/search', params={'q': 'OM.P15', 'snapshot': self.snapshot})
+            response = await web.get('/search', params={'q': 'OM.P14', 'snapshot': self.snapshot})
             reader = self.html(response)
-            self.assertEqual('OM.P15', reader.card_ids[0])
-            card = response.text.split('data-unit="OM.P15">', 1)[1].split('</article>', 1)[0]
-            metadata = self.units['OM.P15']['metadata']
+            self.assertEqual('OM.P14', reader.card_ids[0])
+            card = response.text.split('data-unit="OM.P14">', 1)[1].split('</article>', 1)[0]
+            metadata = self.units['OM.P14']['metadata']
             heading, body = card.split('</h2>', 1)
             self.assertIn(metadata['title'], heading)
             visible, disclosure = body.split('<details>', 1)
@@ -702,13 +702,13 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             for condition in metadata['applicability'].splitlines():
                 self.assertIn(escape(condition), visible)
             self.assertRegex(visible, r'<dt>What you can hand over</dt><dd>[^<]+</dd>')
-            self.assertIn('<summary>When to continue to OM.P14</summary>', disclosure)
+            self.assertIn('<summary>When to continue to OM.P15</summary>', disclosure)
             relation, = [row for row in metadata['relations'] if row['relation_type'] == 'continues_with']
             for key in ('condition', 'result', 'reuse_or_stop'):
                 self.assertIn(escape(relation[key]), disclosure)
             self.assertNotIn('OM.P17', disclosure.split('</details>', 1)[0])
-            following = self.html(await web.get(reader.href_for('Read OM.P14')))
-            self.assertEqual(self.source('OM.P14'), ''.join(following.canonical))
+            following = self.html(await web.get(reader.href_for('Read OM.P15')))
+            self.assertEqual(self.source('OM.P15'), ''.join(following.canonical))
 
             model = await web.get('/search', params={'q': 'OM.M02', 'snapshot': self.snapshot})
             self.assertIn('OM.M02', self.html(model).card_ids)
