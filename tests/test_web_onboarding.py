@@ -212,6 +212,21 @@ class WebOnboardingTests(unittest.TestCase):
         self.assertIn('.at-a-glance', css)
         self.assertIn('.agent-spec-banner', css)
         self.assertIn('.genre-badge', css)
+        # Unified 6-step Swiss typography, strict 3-font roles & spacing grid invariants
+        self.assertIn('--text-hero: clamp(2.15rem, 1.65rem + 2.1vw, 3.25rem);', css)
+        self.assertIn('--text-h1: clamp(1.85rem, 1.55rem + 1.1vw, 2.45rem);', css)
+        self.assertIn('--text-h2: clamp(1.45rem, 1.3rem + .52vw, 1.75rem);', css)
+        self.assertIn('--text-h3: clamp(1.2rem, 1.08rem + .36vw, 1.4rem);', css)
+        self.assertIn('--text-body: clamp(1.0625rem, 1.01rem + .24vw, 1.1875rem);', css)
+        self.assertIn('--text-reading: var(--text-body);', css)
+        self.assertIn('--text-label: clamp(.9375rem, .875rem + .24vw, 1.0625rem);', css)
+        self.assertIn('--text-ui: var(--text-label);', css)
+        self.assertIn('--text-badge: clamp(.875rem, .85rem + .08vw, .90625rem);', css)
+        self.assertIn('--space-section: clamp(2.25rem, 3.5vw, 3rem);', css)
+        self.assertIn('font: 600 var(--text-h2)/1.18 var(--serif);', css)
+        self.assertIn('font: 500 var(--text-badge)/1.35 var(--sans);', css)
+        self.assertIn('@media (max-width: 72rem)', css)
+        self.assertIn('white-space: nowrap;', css)
         self.assertNotIn('.agent-strip a:hover, .server-card a:hover {\n  color: var(--tab);', css)
         # Active external Google Fonts @import enabled in S-2 alongside CSP style-src.
         uncommented = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
@@ -343,9 +358,313 @@ class WebOnboardingTests(unittest.TestCase):
         self.assertNotIn('<svg', xss_html)
         self.assertIn('\\u003csvg', xss_html)
 
-        # Route anchor includes entry_section when distinct from recommended_units
+        # Route anchor includes entry_section when distinct from recommended_units, and plan-sprint includes OM.P07
         mfg_html = first_question('mfg-1', ['mfg-1'], '')
         self.assertIn('AOM method route: scenario=mfg-1 (OM.G10:release, OM.P03, OM.P05)', mfg_html)
+        sprint_html = first_question('plan-sprint', ['plan-sprint'], '')
+        self.assertIn('AOM method route: scenario=plan-sprint (OM.G09:sprint-scope, OM.P04, OM.P05, OM.P07)', sprint_html)
+
+
+    _CSS_NAMED_COLORS = frozenset({
+        'aliceblue', 'antiquewhite', 'aqua', 'aquamarine', 'azure', 'beige', 'bisque', 'black',
+        'blanchedalmond', 'blue', 'blueviolet', 'brown', 'burlywood', 'cadetblue', 'chartreuse',
+        'chocolate', 'coral', 'cornflowerblue', 'cornsilk', 'crimson', 'cyan', 'darkblue',
+        'darkcyan', 'darkgoldenrod', 'darkgray', 'darkgreen', 'darkgrey', 'darkkhaki',
+        'darkmagenta', 'darkolivegreen', 'darkorange', 'darkorchid', 'darkred', 'darksalmon',
+        'darkseagreen', 'darkslateblue', 'darkslategray', 'darkslategrey', 'darkturquoise',
+        'darkviolet', 'deeppink', 'deepskyblue', 'dimgray', 'dimgrey', 'dodgerblue', 'firebrick',
+        'floralwhite', 'forestgreen', 'fuchsia', 'gainsboro', 'ghostwhite', 'gold', 'goldenrod',
+        'gray', 'green', 'greenyellow', 'grey', 'honeydew', 'hotpink', 'indianred', 'indigo',
+        'ivory', 'khaki', 'lavender', 'lavenderblush', 'lawngreen', 'lemonchiffon', 'lightblue',
+        'lightcoral', 'lightcyan', 'lightgoldenrodyellow', 'lightgray', 'lightgreen', 'lightgrey',
+        'lightpink', 'lightsalmon', 'lightseagreen', 'lightskyblue', 'lightslategray',
+        'lightslategrey', 'lightsteelblue', 'lightyellow', 'lime', 'limegreen', 'linen',
+        'magenta', 'maroon', 'mediumaquamarine', 'mediumblue', 'mediumorchid', 'mediumpurple',
+        'mediumseagreen', 'mediumslateblue', 'mediumspringgreen', 'mediumturquoise',
+        'mediumvioletred', 'midnightblue', 'mintcream', 'mistyrose', 'moccasin', 'navajowhite',
+        'navy', 'oldlace', 'olive', 'olivedrab', 'orange', 'orangered', 'orchid', 'palegoldenrod',
+        'palegreen', 'paleturquoise', 'palevioletred', 'papayawhip', 'peachpuff', 'peru', 'pink',
+        'plum', 'powderblue', 'purple', 'rebeccapurple', 'red', 'rosybrown', 'royalblue',
+        'saddlebrown', 'salmon', 'sandybrown', 'seagreen', 'seashell', 'sienna', 'silver',
+        'skyblue', 'slateblue', 'slategray', 'slategrey', 'snow', 'springgreen', 'steelblue',
+        'tan', 'teal', 'thistle', 'tomato', 'turquoise', 'violet', 'wheat', 'white',
+        'whitesmoke', 'yellow', 'yellowgreen',
+    })
+
+    _COLOR_BEARING_PROPS = frozenset({
+        'color', 'background', 'background-color', 'background-image', 'border', 'border-top',
+        'border-right', 'border-bottom', 'border-left', 'border-inline', 'border-inline-start',
+        'border-inline-end', 'border-block', 'border-block-start', 'border-block-end',
+        'border-color', 'border-top-color', 'border-right-color', 'border-bottom-color',
+        'border-left-color', 'outline', 'outline-color', 'box-shadow', 'text-shadow',
+        'text-decoration', 'text-decoration-color', 'fill', 'stroke', 'accent-color',
+        'caret-color', 'column-rule', 'column-rule-color',
+    })
+
+    @classmethod
+    def _find_css_design_token_violations(cls, css_text: str) -> list[str]:
+        """Return design-contract violations (raw font-sizes, raw colors, named colors, hardcoded font families, or <44px interactive min-heights) outside :root and @media print."""
+        uncommented = re.sub(r'/\*.*?\*/', '', css_text, flags=re.S)
+
+        def strip_balanced_block(src: str, header_pattern: str) -> str:
+            out = []
+            pos = 0
+            for m in re.finditer(header_pattern, src):
+                if m.start() < pos:
+                    continue
+                out.append(src[pos:m.start()])
+                brace_open = src.find('{', m.end() - 1)
+                depth = 0
+                idx = brace_open
+                while idx < len(src):
+                    if src[idx] == '{':
+                        depth += 1
+                    elif src[idx] == '}':
+                        depth -= 1
+                        if depth == 0:
+                            pos = idx + 1
+                            break
+                    idx += 1
+            out.append(src[pos:])
+            return ''.join(out)
+
+        body_css = strip_balanced_block(uncommented, r'@media\s*\(\s*prefers-color-scheme:\s*dark\s*\)\s*\{')
+        body_css = strip_balanced_block(body_css, r'@media\s+print\s*\{')
+        body_css = strip_balanced_block(body_css, r'(?<![\w-])(?::root)\s*\{')
+
+        violations: list[str] = []
+
+        # 1. Block raw #hex or functional rgb/hsl/hwb/lab/lch/oklab/oklch/light-dark color literals
+        color_re = re.compile(
+            r'(?:#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|light-dark)\s*\()',
+            flags=re.I,
+        )
+        for m in color_re.finditer(body_css):
+            snippet = body_css[max(0, m.start() - 35):min(len(body_css), m.end() + 35)].strip()
+            violations.append(f'raw_color: {m.group(0)} in `{snippet}`')
+
+        # 2. Block CSS named colors, untokenized font-size, hardcoded font-family, and <44px interactive min-heights
+        allowed_em = {'1em', '.92em', '0.92em', '.82em', '0.82em'}
+        allowed_families = {'var(--serif)', 'var(--sans)', 'var(--mono)', 'inherit'}
+        interactive_sel_re = re.compile(
+            r'(?:\.button|\bbutton\b|\.nav-cta|\.header-search-btn|\.header-search-field|'
+            r'\.tab-label|\.site-foot\s+a|\.top-nav\s+a|\bsummary\b|\.facets\s+select|\.copy-row\s+input|\.search-pagination\s+a)'
+        )
+
+        for rule_match in re.finditer(r'([^{}]+)\{([^{}]*)\}', body_css):
+            selector = ' '.join(rule_match.group(1).strip().split())
+            decls = rule_match.group(2)
+            is_interactive = bool(interactive_sel_re.search(selector))
+
+            for decl_match in re.finditer(r'([\w-]+)\s*:\s*([^;{}]+);', decls):
+                prop = decl_match.group(1).strip().lower()
+                val = ' '.join(decl_match.group(2).strip().split())
+
+                if prop in cls._COLOR_BEARING_PROPS or 'color-mix(' in val.lower():
+                    stripped_vars = re.sub(r'var\(--[a-z0-9-]+\)', '', val, flags=re.I)
+                    words = [w.lower() for w in re.findall(r'(?<![-\w])[a-zA-Z]+(?![-\w(])', stripped_vars)]
+                    named_hits = [w for w in words if w in cls._CSS_NAMED_COLORS]
+                    if named_hits:
+                        violations.append(f'raw_named_color: `{prop}: {val};` ({named_hits[0]})')
+
+                if prop == 'font-size':
+                    if not (val == 'inherit' or val in allowed_em or re.fullmatch(r'var\(--text-[a-z0-9-]+\)', val)):
+                        violations.append(f'raw_font_size: `{prop}: {val};`')
+                elif prop == 'font-family':
+                    if val not in allowed_families:
+                        violations.append(f'raw_font_family: `{prop}: {val};`')
+                elif prop == 'font':
+                    if val == 'inherit':
+                        continue
+                    if not re.search(r'var\(--text-[a-z0-9-]+\)', val):
+                        violations.append(f'raw_font_shorthand_size: `{prop}: {val};`')
+                    if not any(fam in val for fam in ('var(--serif)', 'var(--sans)', 'var(--mono)')):
+                        violations.append(f'raw_font_shorthand_family: `{prop}: {val};`')
+                elif prop == 'min-height' and is_interactive:
+                    m_rem = re.fullmatch(r'([0-9]*\.?[0-9]+)rem', val)
+                    m_px = re.fullmatch(r'([0-9]*\.?[0-9]+)px', val)
+                    if (m_rem and float(m_rem.group(1)) < 2.75) or (m_px and float(m_px.group(1)) < 44.0):
+                        violations.append(f'sub_44px_touch_target: `{selector} {{ min-height: {val}; }}`')
+
+        return violations
+
+    @staticmethod
+    def _find_python_inline_style_violations(py_text: str, label: str) -> list[str]:
+        """Block inline style='...' attributes or embedded <style> blocks in Python HTML renderers."""
+        violations: list[str] = []
+        for m in re.finditer(r'(?:\bstyle\s*=\s*["\'][^"\']+["\']|<style\b[^>]*>)', py_text, flags=re.I):
+            violations.append(f'inline_style:{label}:{m.group(0)}')
+        return violations
+
+    @staticmethod
+    def _wcag_contrast_ratio(hex_fg: str, hex_bg: str) -> float:
+        def to_lum(h: str) -> float:
+            raw = h.strip().lstrip('#')
+            if len(raw) == 3:
+                raw = ''.join(ch * 2 for ch in raw)
+            channels = []
+            for idx in (0, 2, 4):
+                c = int(raw[idx:idx + 2], 16) / 255.0
+                channels.append(c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4)
+            return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+
+        l1, l2 = to_lum(hex_fg), to_lum(hex_bg)
+        return (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
+
+    def test_design_system_token_guard_blocks_raw_font_sizes_and_colors(self):
+        css = (ASSETS / 'library.css').read_text(encoding='utf-8')
+        self.assertEqual([], self._find_css_design_token_violations(css))
+
+        # 1. Zero inline style="..." or <style> tags across all aom/web*.py and feedback_routes.py modules
+        for py_path in sorted((ROOT / 'aom').glob('*web*.py')) + [ROOT / 'aom/feedback_routes.py']:
+            if py_path.exists():
+                self.assertEqual(
+                    [],
+                    self._find_python_inline_style_violations(py_path.read_text(encoding='utf-8'), py_path.name),
+                )
+
+        # 2. 100% Light/Dark :root parity across ALL visual/color/shadow/gradient/asset custom properties
+        uncommented = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+        dark_match = re.search(
+            r'@media\s*\(\s*prefers-color-scheme:\s*dark\s*\)\s*\{\s*:root\s*\{([^}]*)\}\s*\}',
+            uncommented,
+            flags=re.S,
+        )
+        self.assertIsNotNone(dark_match)
+        dark_map = {k: v.strip() for k, v in re.findall(r'(--[a-z0-9-]+)\s*:\s*([^;]+);', dark_match.group(1))}
+        no_dark = uncommented[:dark_match.start()] + uncommented[dark_match.end():]
+        light_match = re.search(r':root\s*\{([^}]*)\}', no_dark, flags=re.S)
+        self.assertIsNotNone(light_match)
+        light_map = {k: v.strip() for k, v in re.findall(r'(--[a-z0-9-]+)\s*:\s*([^;]+);', light_match.group(1))}
+
+        light_visual_keys = {
+            k for k, v in light_map.items()
+            if re.search(r'(?:#[0-9a-fA-F]{3,8}|rgb|hsl|gradient|transparent|url\()', v, flags=re.I)
+        }
+        self.assertEqual(light_visual_keys, set(dark_map.keys()))
+
+        # 3. Mathematical WCAG 2.2 AAA (>= 7.0:1) text contrast & UI (>= 3.0:1) border contrast across --paper, --sheet, and --wash
+        text_tokens = ('--ink', '--heading', '--navy', '--navy-hover', '--slate', '--placeholder', '--tab-text')
+        surface_tokens = ('--paper', '--sheet', '--wash')
+        component_text_pairs = (
+            ('--btn-ink', '--btn-bg'),
+            ('--btn-ink', '--btn-bg-hover'),
+            ('--strip-ink', '--strip-bg'),
+            ('--deliverable-ink', '--deliverable-bg'),
+            ('--badge-case-ink', '--badge-case-bg'),
+            ('--badge-pattern-ink', '--badge-pattern-bg'),
+            ('--badge-model-ink', '--badge-model-bg'),
+            ('--badge-guide-ink', '--badge-guide-bg'),
+            ('--badge-tradeoff-ink', '--badge-tradeoff-bg'),
+            ('--badge-agent-ink', '--badge-agent-bg'),
+        )
+        for theme_name, palette in (('light', light_map), ('dark', dark_map)):
+            for fg in text_tokens:
+                for bg in surface_tokens:
+                    ratio = self._wcag_contrast_ratio(palette[fg], palette[bg])
+                    self.assertGreaterEqual(
+                        ratio, 7.0, f'{theme_name} {fg} ({palette[fg]}) on {bg} ({palette[bg]}) = {ratio:.2f}:1 < 7.0:1'
+                    )
+            for fg, bg in component_text_pairs:
+                ratio = self._wcag_contrast_ratio(palette[fg], palette[bg])
+                self.assertGreaterEqual(
+                    ratio, 7.0, f'{theme_name} {fg} ({palette[fg]}) on {bg} ({palette[bg]}) = {ratio:.2f}:1 < 7.0:1'
+                )
+            for bg in surface_tokens:
+                ui_ratio = self._wcag_contrast_ratio(palette['--border-strong'], palette[bg])
+                self.assertGreaterEqual(
+                    ui_ratio, 3.0, f'{theme_name} --border-strong on {bg} = {ui_ratio:.2f}:1 < 3.0:1'
+                )
+            deliv_border_ratio = self._wcag_contrast_ratio(palette['--deliverable-border'], palette['--deliverable-bg'])
+            self.assertGreaterEqual(deliv_border_ratio, 3.0)
+
+        # 4. Semantic role-alias bindings (--text-reading on reading columns; --text-ui beneath --text-h2 in footer)
+        for reading_sel in (r'\.reader-main', r'\.reading-body', r'\.info-page'):
+            m_read = re.search(reading_sel + r'\s*\{([^}]*)\}', css)
+            self.assertIsNotNone(m_read, f'Missing reading selector {reading_sel}')
+            self.assertIn('var(--text-reading)', m_read.group(1))
+
+        pub_block = re.search(r'\.publisher\s*\{([^}]*)\}', css)
+        pub_nav_block = re.search(r'\.publisher-links nav a\s*\{([^}]*)\}', css)
+        self.assertIsNotNone(pub_block)
+        self.assertIsNotNone(pub_nav_block)
+        self.assertIn('font-size: var(--text-ui);', pub_block.group(1))
+        self.assertIn('font-size: var(--text-ui);', pub_nav_block.group(1))
+
+        # 5. Human prose UI selectors must not regress to monospace var(--mono)
+        for selector in ('.deliverable-badge', '.read-time', '.at-a-glance-title',
+                         '.agent-spec-banner-title', '.privacy-note-title', '.tab-group legend'):
+            block_match = re.search(re.escape(selector) + r'\s*\{([^}]*)\}', css)
+            self.assertIsNotNone(block_match, f'Missing selector {selector}')
+            self.assertNotIn('var(--mono)', block_match.group(1), f'{selector} regressed to var(--mono)')
+
+        # 6. Self-test the guard against 10 synthetic regressions (font-size, color, named color, touch target, inline style)
+        for bad_snippet, expected_kind in (
+            ('.rogue { font-size: 1.15rem; }', 'raw_font_size'),
+            ('.rogue { font-size: clamp(1rem, 2vw, 1.4rem); }', 'raw_font_size'),
+            ('.rogue { font: 600 18px/1.4 var(--sans); }', 'raw_font_shorthand_size'),
+            ('.rogue { font-family: Inter, sans-serif; }', 'raw_font_family'),
+            ('.rogue { color: #123456; }', 'raw_color'),
+            ('.rogue { background: rgba(14, 36, 68, 0.5); }', 'raw_color'),
+            ('.rogue { color: black; }', 'raw_named_color'),
+            ('.rogue { background: color-mix(in srgb, white 50%, transparent); }', 'raw_named_color'),
+            ('.header-search-btn { min-height: 2.25rem; }', 'sub_44px_touch_target'),
+        ):
+            flagged = self._find_css_design_token_violations(css + '\n' + bad_snippet)
+            self.assertTrue(
+                any(item.startswith(expected_kind) for item in flagged),
+                f'Guard failed to catch {expected_kind} in: {bad_snippet} (got {flagged})',
+            )
+        self.assertTrue(
+            self._find_python_inline_style_violations('<div style="color:#000">x</div>', 'web_routes.py')
+        )
+
+        # 7. Verify AGENTS.md carries the deontic/invariant Web Design System Contract
+        agents_doc = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')
+        self.assertIn('## Web Design System Contract', agents_doc)
+        self.assertIn('Model Invariants', agents_doc)
+        self.assertIn('Agent Obligations & CI Gate', agents_doc)
+    def test_agent_indexing_manifests_and_mcp_tool_titles(self):
+        import json
+        import aom
+        from aom.mcp_adapter import DESCRIPTIONS, TOOL_TITLES
+
+        # 1. All 8 MCP tools must declare concise, non-draft human-readable titles
+        self.assertEqual(set(DESCRIPTIONS.keys()), set(TOOL_TITLES.keys()))
+        self.assertEqual(8, len(TOOL_TITLES))
+        for name, title in TOOL_TITLES.items():
+            with self.subTest(tool=name):
+                self.assertTrue(isinstance(title, str) and 4 <= len(title) <= 60)
+                self.assertNotRegex(title.lower(), r'\b(?:draft|preview)\b')
+
+        # 2. Official MCP Registry server.json (2025-12-11 schema invariants & version lockstep)
+        server_manifest = json.loads((ROOT / 'server.json').read_text(encoding='utf-8'))
+        self.assertEqual(
+            'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json',
+            server_manifest['$schema'],
+        )
+        self.assertEqual('tools.operationsmanagement/ai-operations-manager', server_manifest['name'])
+        self.assertEqual('Applied Operations Management Handbook', server_manifest['title'])
+        self.assertEqual(aom.__version__, server_manifest['version'])
+        self.assertTrue(1 <= len(server_manifest['description']) <= 100)
+        self.assertEqual('https://operationsmanagement.tools/', server_manifest['websiteUrl'])
+        self.assertEqual(
+            {'url': 'https://github.com/ansea09/ai-operations-manager', 'source': 'github'},
+            server_manifest['repository'],
+        )
+        self.assertEqual(
+            [{'type': 'streamable-http', 'url': 'https://operationsmanagement.tools/mcp'}],
+            server_manifest['remotes'],
+        )
+        self.assertGreaterEqual(len(server_manifest['icons']), 3)
+        for icon in server_manifest['icons']:
+            self.assertTrue(icon['src'].startswith('https://operationsmanagement.tools/'))
+            self.assertLessEqual(len(icon['src']), 255)
+
+        # 3. Glama maintainer manifest glama.json
+        glama_manifest = json.loads((ROOT / 'glama.json').read_text(encoding='utf-8'))
+        self.assertEqual('https://glama.ai/mcp/schemas/server.json', glama_manifest['$schema'])
+        self.assertEqual(['ansea09'], glama_manifest['maintainers'])
 
 
 class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
@@ -451,9 +770,10 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             llms = await web.get('/llms.txt')
             self.assertTrue(llms.text.startswith('# Applied Operations Management Handbook (AOM)'))
 
-            # Dual-contour /catalogue -> /publication/AOM.Library
-            cat = await web.get('/catalogue', follow_redirects=True)
+            # Bare evergreen /catalogue serves 200 OK directly (no 303 <-> canonical redirect loop)
+            cat = await web.get('/catalogue')
             self.assertEqual(200, cat.status_code)
+            self.assertIn('<link rel="canonical" href="https://operationsmanagement.tools/catalogue">', cat.text)
             self.assertIn('For Managers &amp; Teams (53)', cat.text)
             self.assertIn('For AI Agents &amp; Integrators (4)', cat.text)
             self.assertIn('57 materials in this edition: 53 for managers &amp; teams and 4 for AI agents &amp; integrators.', cat.text)
@@ -539,6 +859,9 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn('INTERNAL AI ROUTING SPECIFICATION', spec.text)
                 self.assertIn('/connect?scenario=diagnose-case', spec.text)
                 self.assertNotIn('class="at-a-glance"', spec.text)
+                self.assertIn('<meta name="robots" content="noindex, follow">', spec.text)
+                self.assertNotIn('"@type": "TechArticle"', spec.text)
+                self.assertNotIn('<link rel="canonical"', spec.text)
 
 
             # Audit regressions: single <h1> on practitioner units, active nav on /unit, open Working questions on /search
@@ -586,13 +909,109 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(200, og_img_resp.status_code)
             self.assertEqual('image/png', og_img_resp.headers['content-type'])
 
-            # G-06 /privacy (official)
+            # /software-operations & /search spacing wrappers
+            self.assertIn('<section class="home-section"><h2>Software guides</h2>', sw.text)
+            self.assertIn('<p><a href="/unit/OM.G09', sw.text)
+            paged = await web.get('/search?q=work&limit=3')
+            self.assertEqual(200, paged.status_code)
+            self.assertIn('<p class="search-pagination"><a href="/search?', paged.text)
+            self.assertNotIn('</article><p><a href="/unit/', paged.text)
+
+            # G-06 /privacy (official, wrapped in .info-page.privacy-page)
             priv = await web.get('/privacy')
             self.assertEqual(200, priv.status_code)
+            self.assertIn('<article class="info-page privacy-page">', priv.text)
             self.assertIn('<h1>Privacy Guarantee — No Personal Data Processing</h1>', priv.text)
             for node in ('AOM Application Server', 'Hosting &amp; TLS Edge', 'Google Fonts CDN',
                          'Your AI Client &amp; LLM Provider'):
                 self.assertIn(node, priv.text)
+
+    async def test_sep2127_server_cards_cors_etag_and_llms_full_discovery(self):
+        import json
+        import aom
+        from aom.editorial import EDITORIAL_GUIDANCE, EDITORIAL_GUIDANCE_BRIEF
+        from aom.mcp_adapter import TOOL_TITLES
+
+        app = create_app(self.store, public=PublicHosting('https://operationsmanagement.tools'))
+        async with httpx2.AsyncClient(
+            transport=httpx2.ASGITransport(app=app),
+            base_url='https://operationsmanagement.tools',
+        ) as web:
+            # 1. AI Catalog v1.0 + SEP-2127 Server Cards (/mcp/server-card & /.well-known/mcp/server-card.json)
+            cat_res = await web.get('/.well-known/ai-catalog.json', headers={'Origin': 'https://claude.ai'})
+            self.assertEqual(200, cat_res.status_code)
+            self.assertEqual('*', cat_res.headers.get('access-control-allow-origin'))
+            self.assertEqual('public, max-age=3600', cat_res.headers.get('cache-control'))
+            self.assertTrue(cat_res.headers.get('etag'))
+            cat_json = cat_res.json()
+            self.assertEqual('1.0', cat_json['specVersion'])
+            entry = cat_json['entries'][0]
+            self.assertEqual('urn:air:operationsmanagement.tools:mcp:ai-operations-manager', entry['identifier'])
+            self.assertEqual('application/mcp-server-card+json', entry['type'])
+
+            for card_path in ('/mcp/server-card', '/.well-known/mcp/server-card.json'):
+                with self.subTest(card_path=card_path):
+                    opt = await web.options(card_path, headers={'Origin': 'https://claude.ai'})
+                    self.assertEqual(204, opt.status_code)
+                    self.assertEqual('*', opt.headers.get('access-control-allow-origin'))
+
+                    card_res = await web.get(card_path, headers={'Origin': 'https://claude.ai'})
+                    self.assertEqual(200, card_res.status_code)
+                    self.assertIn('application/mcp-server-card+json', card_res.headers['content-type'])
+                    self.assertEqual('*', card_res.headers.get('access-control-allow-origin'))
+                    self.assertEqual('public, max-age=3600', card_res.headers.get('cache-control'))
+                    etag = card_res.headers.get('etag')
+                    self.assertTrue(etag)
+                    card_body = card_res.json()
+                    self.assertEqual(entry['data'], card_body)
+                    self.assertEqual(aom.__version__, card_body['version'])
+                    self.assertLessEqual(len(card_body['description']), 100)
+                    self.assertEqual('https://operationsmanagement.tools/', card_body['websiteUrl'])
+                    self.assertEqual('https://github.com/ansea09/ai-operations-manager', card_body['repository']['url'])
+
+                    # ETag 304 Not Modified revalidation
+                    not_mod = await web.get(card_path, headers={'If-None-Match': etag, 'Origin': 'https://claude.ai'})
+                    self.assertEqual(304, not_mod.status_code)
+                    self.assertEqual(b'', not_mod.content)
+
+            # Cross-origin protection on /mcp itself MUST remain enforced (403)
+            mcp_cross = await web.options('/mcp', headers={'Origin': 'https://claude.ai'})
+            self.assertEqual(403, mcp_cross.status_code)
+
+            # 2. Rich /llms.txt and /llms-full.txt
+            llms = await web.get('/llms.txt')
+            llms_full = await web.get('/llms-full.txt')
+            self.assertEqual(200, llms.status_code)
+            self.assertEqual(200, llms_full.status_code)
+            for doc_res in (llms, llms_full):
+                self.assertIsNone(re.search(r'[\u0400-\u04FF]', doc_res.text))
+                for forbidden in (EDITORIAL_GUIDANCE, EDITORIAL_GUIDANCE_BRIEF):
+                    self.assertNotIn(forbidden, doc_res.text)
+                for tool_name, tool_title in TOOL_TITLES.items():
+                    self.assertIn(tool_name, doc_res.text)
+                    self.assertIn(tool_title, doc_res.text)
+            self.assertIn('https://operationsmanagement.tools/mcp/server-card', llms.text)
+            self.assertIn('https://operationsmanagement.tools/llms-full.txt', llms.text)
+            self.assertIn('## 2. Guided Operational Scenarios (35 MCP Prompts)', llms_full.text)
+            self.assertIn('## 3. Practitioner Handbook Chapters (53 Materials)', llms_full.text)
+            self.assertIn('https://operationsmanagement.tools/unit/OM.P12', llms_full.text)
+            self.assertIn('https://operationsmanagement.tools/connect?scenario=plan-sprint', llms_full.text)
+
+        # 3. Self-hosted origin isolation on server-card & /llms-full.txt
+        self_hosted = create_app(self.store, public=PublicHosting('https://reader.example:8443'))
+        async with httpx2.AsyncClient(
+            transport=httpx2.ASGITransport(app=self_hosted),
+            base_url='https://reader.example:8443',
+        ) as sh_web:
+            sh_cat = (await sh_web.get('/.well-known/ai-catalog.json')).json()
+            self.assertEqual('urn:air:reader.example:mcp:ai-operations-manager', sh_cat['entries'][0]['identifier'])
+            sh_card = (await sh_web.get('/mcp/server-card')).json()
+            self.assertEqual('https://reader.example:8443/mcp', sh_card['remotes'][0]['url'])
+            self.assertNotIn('repository', sh_card)
+            self.assertNotIn('operationsmanagement.tools', json.dumps(sh_card))
+            sh_full = (await sh_web.get('/llms-full.txt')).text
+            self.assertIn('https://reader.example:8443/mcp', sh_full)
+            self.assertNotIn('https://operationsmanagement.tools', sh_full)
 
 
 if __name__ == '__main__':

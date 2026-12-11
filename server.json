@@ -1,0 +1,50 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "tools.operationsmanagement/aom-handbook",
+  "title": "AOM Handbook",
+  "description": "Read-only handbook of 53 operations methods, flow models, and worked cases for managers & AI.",
+  "version": "0.33.2",
+  "websiteUrl": "https://operationsmanagement.tools/",
+  "repository": {
+    "url": "https://github.com/ansea09/ai-operations-manager",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://operationsmanagement.tools/assets/icon-512-light.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ],
+      "theme": "light"
+    },
+    {
+      "src": "https://operationsmanagement.tools/assets/icon-512-dark.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ],
+      "theme": "dark"
+    },
+    {
+      "src": "https://operationsmanagement.tools/favicon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "64x64"
+      ]
+    },
+    {
+      "src": "https://operationsmanagement.tools/assets/mark.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://operationsmanagement.tools/mcp"
+    }
+  ]
+}

@@ -13,6 +13,17 @@ from .web import icons
 
 MAX_INITIALIZE_INSTRUCTIONS_BYTES = 4096
 
+TOOL_TITLES = {
+    'get_corpus_status': 'Get Handbook Edition & Status',
+    'list_publications': 'List Available Publications',
+    'get_table_of_contents': 'Browse Table of Contents & Routes',
+    'search': 'Search Operations Methods & Situations',
+    'read_pattern': 'Read Action Pattern',
+    'read_section': 'Read Handbook Section or Unit',
+    'read_materials': 'Batch Read Complete Materials',
+    'backlinks': 'Find Method Relations & Backlinks',
+}
+
 DESCRIPTIONS = {
     'get_corpus_status': ('Set include_guide=true to receive OM.G05 at that snapshot; finish any startup.next_request. '
                           'Omit the argument for status only. ' + SCENARIO_ENTRY +
@@ -85,7 +96,7 @@ def make_mcp(library, *, public=False, contact_guidance=''):
         if name in ('read_section', 'read_pattern', 'read_materials'):
             description += (' When citing a passage, copy citation.url exactly. If absent, give the section ID'
                             ' and edition in plain text. Do not construct a web link from source_path.')
-        definitions.append(types.Tool(name=name, description=description + '\n\n' + ENTRY_FALLBACK,
+        definitions.append(types.Tool(name=name, title=TOOL_TITLES[name], description=description + '\n\n' + ENTRY_FALLBACK,
             input_schema=branch['properties']['arguments'],
             annotations=types.ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)))
 

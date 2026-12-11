@@ -1,7 +1,8 @@
 """Website HTML routes, static assets, and HTTP operational endpoints."""
 from html import escape
+import json
 from pathlib import Path
-from urllib.parse import quote, urlencode
+from urllib.parse import quote, urlencode, urlsplit
 
 from . import __version__, release_policy
 from .archives import archived_source
@@ -9,9 +10,10 @@ from .common import AOMError, sha256_bytes
 from .constraints import valid_identifier
 from .discovery import kind_label, profile_route, question_routes
 from .guidance import BOOTSTRAP
+from .mcp_adapter import TOOL_TITLES
 from .reading import ReadingView, external_url, material_label, unit_url
 from .scenarios import known_scenario_keys
-from .web import (ASSETS, BOOK, BRAND_NAME, CATALOG, DEFAULT_META_DESCRIPTION, HERO_MEDIA,
+from .web import (ASSETS, BOOK, BRAND_NAME, CATALOG, SERVER_CARD_PATH, WELL_KNOWN_SERVER_CARD_PATH, DEFAULT_META_DESCRIPTION, HERO_MEDIA,
                   ICON_64_PNG_BYTES, MARK_IMAGE, OG_CARD_PATH, PUBLIC_ORIGIN,
                   PRACTITIONER_RUBRICS, SCENARIOS, about_library, agent_spec_banner, ai_contrast_block,
                   at_a_glance_card, compact_privacy_strip, connect_url, edition_page, favicon_ico_bytes,
@@ -317,7 +319,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                         '</dd></dl>' + anchor(unit_url(target, publication, snapshot), 'Read ' + target) + '</details>')
         return content
 
-    def card_html(card, snapshot, *, level=2, snippet=None, method_fit=None, exact_sections=(), face=None):
+    def card_html(card, snapshot, *, level=2, snippet=None, method_fit=None, exact_sections=(), face=None, matching_section_url=None):
         uid = card['id']
         parent = unit_url(uid, card['publication'], snapshot)
         heading = anchor(parent, card['title'])
@@ -343,6 +345,8 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         description = snippet if snippet is not None else card.get('intended_use')
         if description:
             content += '<p>' + escape(description) + '</p>'
+        if matching_section_url:
+            content += '<p class="matching-section-link">' + anchor(matching_section_url, 'Read the matching section') + '</p>'
         topics = topic_links(card, snapshot)
         if not method_fit and card.get('applicability'):
             content += ('<details><summary>When this material is useful</summary><p>' +
@@ -590,35 +594,230 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             return public.origin_for_authority(request.headers['host'])
         return str(request.base_url).rstrip('/')
 
-    async def agent_guide(request):
-        origin = site_origin(request)
-        return PlainTextResponse(
-            '# Applied Operations Management Handbook (AOM)\n\n'
-            '> A read-only English handbook of operations management methods for managers and AI assistants.\n\n'
-            '## Connect\n\n'
-            f'- [MCP endpoint]({origin}/mcp): Connect with Streamable HTTP and no authentication.\n'
-            f'- [Setup guide]({origin}/connect): Instructions for 10 MCP clients (claude.ai, Claude Desktop, ChatGPT, Antigravity, Cursor, Gemini CLI, Claude Code CLI, Codex CLI, DeepSeek Harness, DeepSeek).\n'
-            + (f'- [{feedback.contact_label}]({origin}/feedback): See available contact options.\n' if feedback.enabled else '')
-            + '\nCall `get_corpus_status` with no arguments to verify the connection.\n\n' + BOOTSTRAP + '\n')
+    discovery_cors_headers = {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
+        'Access-Control-Allow-Headers': 'Accept, Content-Type, If-None-Match',
+        'Access-Control-Expose-Headers': 'ETag',
+        'Cache-Control': 'public, max-age=3600',
+    }
 
-    async def ai_catalog(request):
-        origin = site_origin(request)
+    def _if_none_match_matches(header_val: str | None, etag: str) -> bool:
+        if not header_val:
+            return False
+        for token in header_val.split(','):
+            cleaned = token.strip()
+            if cleaned == '*':
+                return True
+            if cleaned.startswith('W/'):
+                cleaned = cleaned[2:].strip()
+            if cleaned == etag:
+                return True
+        return False
+
+    def discovery_json_response(request: Request, payload: dict, media_type: str) -> Response:
+        if request.method == 'OPTIONS':
+            return Response(status_code=204, headers={**discovery_cors_headers, 'Allow': 'GET, HEAD, OPTIONS'})
+        raw = (json.dumps(payload, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
+        etag = '"' + sha256_bytes(raw)[:32] + '"'
+        headers = {**discovery_cors_headers, 'ETag': etag}
+        if _if_none_match_matches(request.headers.get('if-none-match'), etag):
+            return Response(status_code=304, headers=headers)
+        return Response(b'' if request.method == 'HEAD' else raw, status_code=200, media_type=media_type, headers=headers)
+
+    def build_server_card(origin: str) -> dict:
         card = {
             '$schema': 'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json',
             'name': 'tools.operationsmanagement/ai-operations-manager',
-            'title': 'Applied Operations Management Handbook', 'version': __version__,
-            'description': 'Read-only English handbook of operations management methods.',
+            'title': 'Applied Operations Management Handbook',
+            'version': __version__,
+            'description': 'Read-only handbook of 53 operations methods, flow models, and worked cases for managers & AI.',
+            'websiteUrl': origin + '/',
             'icons': icons(origin),
             'remotes': [{'type': 'streamable-http', 'url': origin + '/mcp'}],
         }
-        return JSONResponse({'specVersion': '0.9', 'entries': [{
-            'identifier': origin + '/mcp', 'type': 'application/mcp-server-card+json', 'data': card,
-        }]}, media_type='application/ai-catalog+json')
+        if official:
+            card['repository'] = {
+                'url': 'https://github.com/ansea09/ai-operations-manager',
+                'source': 'github',
+            }
+        return card
+
+    async def ai_catalog(request: Request):
+        origin = site_origin(request)
+        host_id = urlsplit(origin).hostname or 'operationsmanagement.tools'
+        payload = {
+            'specVersion': '1.0',
+            'entries': [{
+                'identifier': f'urn:air:{host_id}:mcp:ai-operations-manager',
+                'type': 'application/mcp-server-card+json',
+                'data': build_server_card(origin),
+            }],
+        }
+        return discovery_json_response(request, payload, 'application/ai-catalog+json')
+
+    async def mcp_server_card(request: Request):
+        origin = site_origin(request)
+        return discovery_json_response(request, build_server_card(origin), 'application/mcp-server-card+json')
+
+    _TOOL_SUMMARIES = (
+        ('get_corpus_status', 'Verify active edition snapshot, completeness counts, and startup guidance (`include_guide=true` loads `OM.G05`).'),
+        ('list_publications', 'List publications available in the active handbook edition (`AOM.Library`).'),
+        ('get_table_of_contents', 'Inspect compact unit cards, domain profiles, diagnostic routes (`route="OM.G04"`), and 35 scenario prompts.'),
+        ('search', 'Search methods, models, and cases by English keywords, unit IDs, or operational situation descriptions.'),
+        ('read_pattern', 'Read a complete operational action pattern (`OM.P01`–`OM.P20`) pinned to `expected_snapshot`.'),
+        ('read_section', 'Read any full unit (`OM.C*`, `OM.G*`, `OM.M*`, `OM.P*`, `OM.T*`) or anchored subsection range.'),
+        ('read_materials', 'Batch-read 1–16 complete handbook units within a bounded byte budget (`max_bytes`).'),
+        ('backlinks', 'Trace incoming and outgoing authored method dependencies, prerequisites, and boundary relations.'),
+    )
+
+    async def agent_guide(request: Request):
+        origin = site_origin(request)
+        lines = [
+            '# Applied Operations Management Handbook (AOM)',
+            '',
+            '> An open, zero-data, read-only English handbook and remote Model Context Protocol (MCP) server of 53 practical operations methods, calculation models, and worked cases (plus 4 AI routing specifications; 57 materials total) and 35 guided operational scenarios for managers, delivery leads, and AI agents.',
+            '',
+            '## Connect & Machine Discovery',
+            '',
+            f'- [MCP endpoint]({origin}/mcp): Connect via Streamable HTTP (`streamable-http`) with no authentication, API key, or account.',
+            f'- [MCP Server Card]({origin}{SERVER_CARD_PATH}): SEP-2127 pre-connection server card (`tools.operationsmanagement/ai-operations-manager`).',
+            f'- [AI Catalog]({origin}{CATALOG}): Domain-level AI catalog (`application/ai-catalog+json`).',
+            f'- [Setup guide]({origin}/connect): Copy-paste configuration for 10 MCP clients (claude.ai, Claude Desktop, ChatGPT, Antigravity, Cursor, Gemini CLI, Claude Code CLI, Codex CLI, DeepSeek Harness, DeepSeek).',
+            f'- [Complete LLM & Agent Index]({origin}/llms-full.txt): Full catalog of all 53 practitioner chapters, 35 scenario prompts, and 8 MCP tools.',
+            f'- [Handbook Catalogue]({origin}/catalogue): Browse all 53 practitioner methods, models, guides, trade-offs, and worked cases.',
+            f'- [Software Operations Profile]({origin}/software-operations): Dedicated entry point for IT PMs, Delivery Leads, Tech Leads, Product Ops, and PMO.',
+            f'- [Privacy Guarantee]({origin}/privacy): Zero personal data processing, zero cookies, zero request-body logging (`CC-BY-4.0` / `MIT`).',
+        ]
+        if feedback.enabled:
+            lines.append(f'- [{feedback.contact_label}]({origin}/feedback): See available contact options.')
+        lines.extend([
+            '',
+            'Call `get_corpus_status` with no arguments to verify the connection.',
+            '',
+            BOOTSTRAP,
+            '',
+            '## MCP Tools (8 Read-Only Primitives)',
+            '',
+        ])
+        for tool_name, summary in _TOOL_SUMMARIES:
+            lines.append(f'- `{tool_name}` — **{TOOL_TITLES[tool_name]}**: {summary}')
+        lines.extend([
+            '',
+            '## Operational Domains & Problems Covered',
+            '',
+            '- **Flow, Bottlenecks & Sprint Capacity**: Event-ledger flow reconstruction (`OM.P02`, `OM.C02`), constraint & bottleneck diagnosis (`OM.P03`), work-entry readiness / full-kit preparation (`OM.P04`), shared-resource scheduling & DBR buffers (`OM.P05`), expedite displacement rules (`OM.P07`), and deterministic vs probabilistic commitments (`OM.P06`).',
+            '- **Handoffs, KPIs & Software Delivery (DORA)**: Orphaned work & unaccepted handoff recovery (`OM.P12`), decision-bound KPI contracts preventing Goodhart gaming (`OM.P20`), five-metric DORA & AI-assisted pipeline reconciliation (`OM.G18`, `OM.C04`), software project & product portfolios (`OM.G09`, `OM.G13`, `OM.G14`, `OM.P19`).',
+            '- **Six Physical & Service Operating Profiles**: Software & IT Operations (`OM.G09`), Manufacturing & Shop-Floor Release (`OM.G10`), Marketplace Fulfillment, Pickup & Reverse Logistics (`OM.G11`), Maintenance & Field Service MRO (`OM.G12`), Scheduled & Walk-In Service (`OM.G15`), and Administrative Case & Transaction Operations (`OM.G16`).',
+            '',
+        ])
+        return PlainTextResponse('\n'.join(lines), headers={'Cache-Control': 'public, max-age=3600'})
+
+    async def agent_guide_full(request: Request):
+        origin = site_origin(request)
+        snapshot = None
+        toc_sections = []
+        scenarios_list = []
+        try:
+            status_res = await invoke('get_corpus_status', {})
+            if status_res.get('status') == 'ok':
+                snapshot = status_res['snapshot']
+                toc_res = await invoke('get_table_of_contents', {'publication': 'AOM.Library', 'expected_snapshot': snapshot})
+                if toc_res.get('status') == 'ok':
+                    toc_sections = toc_res['data'].get('sections', [])
+                scen_cat = await load_scenarios_catalog(snapshot)
+                if scen_cat:
+                    scenarios_list = scen_cat.get('scenarios', [])
+        except Exception:
+            snapshot = None
+
+        faces = load_unit_human_faces()
+        lines = [
+            '# Applied Operations Management Handbook (AOM) — Full Agent & LLM Reference',
+            '',
+            f'> Server `tools.operationsmanagement/ai-operations-manager` v{__version__}'
+            + (f' · Active snapshot `{snapshot}`' if snapshot else '')
+            + '. Read-only Streamable HTTP MCP server (`CC-BY-4.0` corpus, `MIT` code) with zero authentication and zero personal data collection.',
+            '',
+            '## Discovery & Connection Endpoints',
+            '',
+            f'- MCP Streamable HTTP endpoint: `{origin}/mcp`',
+            f'- MCP Server Card (SEP-2127): `{origin}{SERVER_CARD_PATH}` and `{origin}{WELL_KNOWN_SERVER_CARD_PATH}`',
+            f'- AI Catalog (v1.0): `{origin}{CATALOG}`',
+            f'- Concise LLM index: `{origin}/llms.txt`',
+            f'- XML Sitemap: `{origin}/sitemap.xml`',
+            f'- Interactive Client Setup (10 MCP clients): `{origin}/connect`',
+            f'- Privacy Guarantee: `{origin}/privacy`',
+        ]
+        if feedback.enabled:
+            lines.append(f'- {feedback.contact_label}: `{origin}/feedback`')
+
+        lines.extend(['', '## 1. MCP Tools (8 Read-Only Primitives)', ''])
+        for tool_name, summary in _TOOL_SUMMARIES:
+            lines.append(f'- `{tool_name}` (**{TOOL_TITLES[tool_name]}**, `readOnlyHint=true`, `idempotentHint=true`): {summary}')
+
+        if scenarios_list:
+            lines.extend(['', f'## 2. Guided Operational Scenarios ({len(scenarios_list)} MCP Prompts)', ''])
+            for scen in scenarios_list:
+                sid = scen['id']
+                hf = scen.get('human_face', {})
+                rec = ', '.join(scen.get('recommended_units', ()))
+                lines.append(
+                    f"- [{hf.get('title', sid)}]({origin}/connect?scenario={sid}) "
+                    f"(`scenario={sid}`, MCP prompt `{scen.get('mcp_prompt_name', 'aom-' + sid)}`, units: `{rec}`): "
+                    f"{hf.get('summary', '')} Deliverable: {hf.get('deliverable_badge', '')}."
+                )
+
+        if toc_sections:
+            practitioner = [r for r in toc_sections if faces.get(r['id'], {}).get('audience') != 'agent_spec']
+            agent_specs = [r for r in toc_sections if faces.get(r['id'], {}).get('audience') == 'agent_spec']
+            kind_groups = (
+                ('case', 'Worked Cases'),
+                ('pattern', 'Action Patterns'),
+                ('model', 'Calculation & Cause Models'),
+                ('guide', 'Industry & Domain Guides'),
+                ('tradeoff', 'Trade-off Comparisons'),
+            )
+            lines.extend(['', f'## 3. Practitioner Handbook Chapters ({len(practitioner)} Materials)', ''])
+            for kind_key, group_title in kind_groups:
+                items = [r for r in practitioner if r.get('kind') == kind_key]
+                if not items:
+                    continue
+                lines.extend([f'### {group_title} ({len(items)})', ''])
+                for row in items:
+                    uid = row['id']
+                    face = faces.get(uid, {})
+                    when_txt = face.get('when_you_need_this') or row.get('intended_use', '')
+                    what_txt = face.get('what_you_get', '')
+                    detail = f' When you need this: {when_txt}' if when_txt else ''
+                    if what_txt:
+                        detail += f' What you get: {what_txt}'
+                    lines.append(f"- [{row['title']} ({uid})]({origin}/unit/{uid}):{detail}")
+                lines.append('')
+
+            if agent_specs:
+                lines.extend([f'## 4. Internal AI Routing Specifications ({len(agent_specs)} Units)', ''])
+                for row in agent_specs:
+                    uid = row['id']
+                    lines.append(f"- `{uid}` — {row['title']}: {row.get('intended_use', '')}")
+                lines.append('')
+
+        return PlainTextResponse('\n'.join(lines), headers={'Cache-Control': 'public, max-age=3600'})
 
     def preferred_publication(publications):
         return next((row for row in publications if row['id'] == 'AOM.Library'), publications[0])
 
     async def catalogue_entry(request):
+        if request.url.path == '/catalogue' and not request.query_params:
+            for _ in range(2):
+                result = await invoke('list_publications', {})
+                if result['status'] != 'ok':
+                    return await error(result)
+                pub = preferred_publication(result['data']['publications'])
+                response = await _render_contents(request, pub['id'], result['snapshot'])
+                if response.status_code != 409:
+                    return response
+            return await page('Edition changed', '<p>The edition changed during this request. Reopen the catalogue.</p>', status=503)
         snapshot = request.query_params.get('snapshot')
         result = await invoke('list_publications', {'expected_snapshot': snapshot} if snapshot else {})
         if result['status'] != 'ok':
@@ -674,17 +873,17 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         for kind, heading in [('guide', 'Software guides'), ('pattern', 'Shared AOM methods')]:
             entries = [entry for entry in data['decision_entries'] if entry['kind'] == kind]
             if entries:
-                content += '<section><h2>' + heading + '</h2><div class="profiles">'
+                content += '<section class="home-section"><h2>' + heading + '</h2><div class="profiles">'
                 for entry in entries:
                     target = entry['request']['arguments']['section']
                     content += ('<article><h3>' + anchor(unit_url(target, publication, snapshot), entry['label']) +
                                 '</h3><p>' + escape(entry['result']) + '</p></article>')
                 content += '</div></section>'
-        content += ('<p>Stop when the recipient can act. Read any method you apply in full.</p>' +
-                    anchor(source, 'Open the decision overview in this edition') +
-                    '<h2>Complete guides</h2>' + full_profile_link(profile, snapshot) +
+        content += ('<section class="home-section"><p>Stop when the recipient can act. Read any method you apply in full.</p>'
+                    '<p>' + anchor(source, 'Open the decision overview in this edition') + '</p></section>'
+                    '<section class="home-section"><h2>Complete guides</h2>' + full_profile_link(profile, snapshot) +
                     search_suggestions(profile.get('subprofiles', ()), snapshot) +
-                    '<p>' + anchor(catalogue, 'Browse all AOM materials') + '</p>')
+                    '<p>' + anchor(catalogue, 'Browse all AOM materials') + '</p></section>')
         return await page('Software Operations', content, snapshot, section='catalogue', catalogue=catalogue, unit_count=len(toc['data']['sections']), canonical_path='/software-operations', request=request)
 
     def handbook_card_html(card, face, snapshot, *, level=3):
@@ -846,7 +1045,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                 '<div class="entries entries--two">' + quick_cards + '</div></section>'
             )
         content += compact_privacy_strip(official=official)
-        content += '<p class="hint"><a href="/llms.txt">Connection details for agents</a></p>'
+        content += '<p class="hint"><a href="/llms.txt">Connection details for agents</a> · <a href="/llms-full.txt">Full agent index</a></p>'
         home_base = canonical_base(request)
         home_ld = {
             '@context': 'https://schema.org',
@@ -872,8 +1071,9 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                           description=home_desc, canonical_path='/', json_ld=home_ld, request=request)
 
     async def contents(request: Request):
-        pub = request.path_params['publication']
-        requested_snapshot = request.query_params.get('snapshot', '')
+        return await _render_contents(request, request.path_params['publication'], request.query_params.get('snapshot', ''))
+
+    async def _render_contents(request: Request, pub: str, requested_snapshot: str):
         result = await invoke('get_table_of_contents', {'publication': pub, 'expected_snapshot': requested_snapshot})
         if result['status'] != 'ok':
             if result['error']['code'] == 'snapshot_mismatch':
@@ -1242,10 +1442,10 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         else:
             unit_desc = card.get('intended_use') or DEFAULT_META_DESCRIPTION
         unit_canon = ('/unit/' + quote(card['id'] if (not selected or 'through' in args) else args['section'], safe=':._-')
-                      if args['publication'] == 'AOM.Library' else '')
-        unit_robots = 'noindex, follow' if 'through' in args else ''
+                      if (args['publication'] == 'AOM.Library' and not is_agent_spec) else '')
+        unit_robots = 'noindex, follow' if ('through' in args or is_agent_spec) else ''
         unit_ld = None
-        if not selected and args['publication'] == 'AOM.Library':
+        if not selected and not is_agent_spec and args['publication'] == 'AOM.Library':
             u_base = canonical_base(request)
             unit_ld = {
                 '@context': 'https://schema.org',
@@ -1401,11 +1601,12 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             matching = row.get('matching_section')
             exact = ([matching, *row.get('other_matching_sections', [])]
                      if matching and 'request' in matching else [])
+            matching_url = (unit_url(matching.get('section', matching.get('id', '')), row['citation']['publication'], snapshot)
+                            if (matching and not exact) else None)
             content += card_html(row['unit'], snapshot, snippet=row['snippet'],
                                  method_fit=row.get('method_fit'), exact_sections=exact,
-                                 face=search_faces.get(row['unit']['id']))
-            if matching and not exact:
-                content += '<p>' + anchor(unit_url(matching.get('section', matching.get('id', '')), row['citation']['publication'], snapshot), 'Read the matching section') + '</p>'
+                                 face=search_faces.get(row['unit']['id']),
+                                 matching_section_url=matching_url)
         if exact_first:
             content += search_recovery(data, snapshot)
         if not rejected and not selected and not data['results']:
@@ -1421,7 +1622,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             parameters = {'q': args['query'], 'cursor': cursor, 'snapshot': snapshot,
                           'detail_level': args['detail_level'], 'limit': args['limit']}
             parameters.update({name: args[name] for name in ('publication', 'kind', 'topic') if name in args})
-            content += anchor('/search?' + urlencode(parameters), 'Next page')
+            content += '<p class="search-pagination">' + anchor('/search?' + urlencode(parameters), 'Next page') + '</p>'
         return await page('Search', content, snapshot, status=400 if rejected else 200, search_form='',
                     catalogue=contents_url(publication, snapshot), section='catalogue',
                     corpus_status=search_corpus_status,
@@ -1644,7 +1845,8 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             'channels.</p>')
 
     async def privacy(request):
-        return await page('Privacy Guarantee — No Personal Data Processing', privacy_text, snapshot=None, canonical_path='/privacy', description='Zero-data privacy guarantee for Applied Operations Management Handbook: no accounts, cookies, analytics trackers, or request logs across web and MCP.', request=request)
+        wrapped_privacy = '<article class="info-page privacy-page">' + privacy_text + '</article>'
+        return await page('Privacy Guarantee — No Personal Data Processing', wrapped_privacy, snapshot=None, canonical_path='/privacy', description='Zero-data privacy guarantee for Applied Operations Management Handbook: no accounts, cookies, analytics trackers, or request logs across web and MCP.', request=request)
 
     async def contact(request):
         material = None
@@ -1706,7 +1908,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         Route('/', home), Route('/introduction', home), Route('/catalogue', catalogue_entry), Route('/assets/{name}', asset),
         Route('/favicon.ico', root_asset), Route('/favicon.png', root_asset),
         Route('/apple-touch-icon.png', root_asset), Route('/robots.txt', robots_txt), Route('/sitemap.xml', sitemap_xml),
-        Route('/llms.txt', agent_guide), Route(catalog_path, ai_catalog),
+        Route('/llms.txt', agent_guide), Route('/llms-full.txt', agent_guide_full), Route(catalog_path, ai_catalog, methods=['GET', 'HEAD', 'OPTIONS']), Route(SERVER_CARD_PATH, mcp_server_card, methods=['GET', 'HEAD', 'OPTIONS']), Route(WELL_KNOWN_SERVER_CARD_PATH, mcp_server_card, methods=['GET', 'HEAD', 'OPTIONS']),
         Route('/publication/{publication}', contents), Route('/unit/{unit}', unit),
         Route('/software-operations', software_operations),
         Route('/search', search), Route('/status', status), Route('/healthz', health),
