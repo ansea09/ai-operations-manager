@@ -6,14 +6,13 @@ Markdown is presentation, never an independent edition or executable content.
 from __future__ import annotations
 
 from html import escape
-import posixpath
-from urllib.parse import quote, unquote, urlencode, urlsplit
+from urllib.parse import quote, urlencode, urlsplit
 
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
 from .diagnostic import FIELDS as ROUTE_FIELDS
-from .navigation import parse_sections, prose_start
+from .navigation import parse_sections, prose_start, source_target
 
 
 def unit_url(uid, publication, snapshot=None, through=None):
@@ -101,22 +100,7 @@ class ReadingView:
         self.source_path = card.get('citation', {}).get('source_path')
 
     def target(self, destination):
-        """Resolve only a source-relative path that is in this edition's catalogue."""
-        if not self.source_path or not isinstance(destination, str):
-            return None
-        if any(ord(char) < 32 for char in destination) or '\\' in destination:
-            return None
-        try:
-            parsed = urlsplit(destination)
-        except ValueError:
-            return None
-        if parsed.scheme or parsed.netloc or parsed.path.startswith('/') or parsed.query:
-            return None
-        path = (posixpath.normpath(posixpath.join(posixpath.dirname(self.source_path),
-                                                unquote(parsed.path)))
-                if parsed.path else self.source_path)
-        row = self.paths.get(path)
-        return (row, unquote(parsed.fragment)) if row else None
+        return source_target(self.source_path, self.paths, destination)
 
     def resolve(self, destination):
         external = external_url(destination)

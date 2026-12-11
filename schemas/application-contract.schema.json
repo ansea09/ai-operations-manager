@@ -371,6 +371,9 @@
         "reading_context": {
           "$ref": "#/$defs/reading_context"
         },
+        "related_methods": {
+          "$ref": "#/$defs/related_methods"
+        },
         "metadata_request": {
           "$ref": "#/$defs/metadata_request"
         }
@@ -1027,6 +1030,9 @@
                       "items": {
                         "$ref": "#/$defs/diagnostic_route_summary"
                       }
+                    },
+                    "related_methods": {
+                      "$ref": "#/$defs/related_methods"
                     },
                     "situation_entries": {
                       "$ref": "#/$defs/reader_choice_menu"
@@ -1794,6 +1800,25 @@
         "line_end"
       ],
       "additionalProperties": false
+    },
+    "related_methods": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Optional, snapshot-bound reads from authored continuations or links in the selected source. Check the authored conditions or linked context before following a request.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {"enum": ["continuation", "source_link"]},
+          "label": {"type": "string", "minLength": 1},
+          "source_line": {"type": "integer", "minimum": 1},
+          "condition": {"type": "string", "minLength": 1},
+          "result": {"type": "string", "minLength": 1},
+          "reuse_or_stop": {"type": "string", "minLength": 1},
+          "request": {"$ref": "#/$defs/section_read_request"}
+        },
+        "required": ["kind", "label", "request"],
+        "additionalProperties": false
+      }
     },
     "reading_context": {
       "type": "object",

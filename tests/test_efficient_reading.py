@@ -497,6 +497,73 @@ class PublicEfficientReadingTests(unittest.IsolatedAsyncioTestCase):
         activate(cls.store, cls.snapshot, None)
         cls.library = Library(cls.store, public_origin='https://efficient.example')
 
+    def test_related_methods_from_authored_conditions_and_source_links(self):
+        args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}
+
+        def call(tool, **extra):
+            request = {'tool': tool, 'arguments': {**args, **extra}}
+            response = self.library.call(request)
+            self.assertEqual('ok', response['status'])
+            return response['data']
+
+        def to(section, data):
+            return next(r for r in data['related_methods'] if r['request']['arguments']['section'] == section)
+
+        pattern = self.library.call({'tool': 'read_pattern', 'arguments': {
+            'pattern_id': 'OM.P03', 'expected_snapshot': self.snapshot}})['data']
+        p03 = to('OM.P10', pattern)
+        self.assertEqual('continuation', p03['kind'])
+        self.assertEqual('A material unresolved intervention effect warrants an authorized distinguishing trial.',
+                         p03['condition'])
+        self.assertEqual({'tool': 'read_section', 'arguments': {**args, 'section': 'OM.P10'}}, p03['request'])
+        target = self.library.call(p03['request'])['data']
+        self.assertTrue(target['complete'])
+        self.assertEqual(0, target['offset'])
+        self.assertEqual('OM.P10', target['id'])
+
+        route = call('read_section', section='OM.G18:decision-routes-and-reopen')
+        self.assertEqual(141, to('OM.P10', route)['source_line'])
+        self.assertEqual('source_link', to('OM.P10', route)['kind'])
+        self.assertEqual('OM.G09:release-decision', to('OM.G09:release-decision', route)['request']['arguments']['section'])
+        self.assertNotIn('related_methods', call('read_section', section='OM.G18', limit=200))
+        self.assertEqual(p03, to('OM.P10', call('get_table_of_contents', unit='OM.P03')))
+
+        batch = call('read_materials', units=['OM.G18', 'OM.P20'], max_bytes=65536)
+        self.assertTrue(batch['complete'])
+        self.assertEqual('source_link', to('OM.P10', batch['items'][0]['data'])['kind'])
+        p20 = to('OM.P10', batch['items'][1]['data'])
+        self.assertEqual('continuation', p20['kind'])
+        self.assertIn('bounded comparison', p20['condition'])
+        self.assertEqual('OM.P10', self.library.call(p20['request'])['data']['id'])
+        schema = json.loads((ROOT / 'schemas/application-contract.schema.json').read_text())
+        self.assertEqual([], validate(batch, schema['$defs']['read_materials_data'], schema))
+
+    def test_related_methods_require_admitted_destinations_and_real_links(self):
+        _, handle = self.library._admitted_handle()
+        source = handle.units['OM.G18']
+        path = handle.entries['OM.P10']['path'].rsplit('/', 1)[-1]
+        body = f"""---
+path: '[Metadata](../patterns/{path})'
+---
+
+~~~markdown
+[Fenced example](../patterns/{path})
+~~~
+
+Leave `[Code](../patterns/{path})` and ![Image](../patterns/{path}) inert.
+[Missing](../patterns/{path}#OM.P10:missing)
+[Wrong parent](../patterns/{path}#OM.G09:release-decision)
+[Not admitted](../patterns/withdrawn.md)
+[External](https://example.org/{path})
+[Admitted route](../patterns/{path})
+"""
+        routes = self.library._related_methods(source, body, handle, self.snapshot)
+        self.assertEqual(['Admitted route'], [r['label'] for r in routes])
+        pin = routes[0]['request']
+        self.assertEqual('OM.P10', self.library.call(pin)['data']['id'])
+        pin['arguments']['expected_snapshot'] = '0' * 64
+        self.assertEqual('snapshot_mismatch', self.library.call(pin)['error']['code'])
+
     def test_all_public_toc_sections_offer_pinned_requests_within_response_bound(self):
         args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}
 
