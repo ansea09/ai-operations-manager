@@ -1,8 +1,8 @@
 ---
 id: OM.P10
 kind: pattern
-title: Admit an Expedite and Account for Displacement
-version: 0.3.0
+title: Decide What Can Wait When Urgent Work Comes In
+version: 0.3.1
 language: en
 updated: 2026-12-11
 author: Anna Lubenchenko
@@ -13,11 +13,11 @@ distribution: public
 topics:
   - commitments-forecasting
   - service-portfolio
-intended_use: Resolve an urgent work claim under the applicable rule while accounting for actual capability, displaced work, recovery and affected commitments.
-receiving_result: "An urgency decision tells the responder what can proceed or must wait. The person responsible for any displaced promise can see what needs recovery or renegotiation."
+intended_use: Decide whether a new urgent task should go first, what the team can do in time, and how to pick up any work it interrupts.
+receiving_result: "The person doing the work knows what to do next. Anyone responsible for a job that moves knows when it can resume and which promise may need to change."
 applicability:
-  - Further delay can change a named consequence and a faster response competes with current work.
-  - Repeated urgent claims or conflicting priority rules make the effective resource choice unclear.
+  - A request marked urgent competes with work already booked or under way, and waiting may have a real consequence.
+  - The team has already switched tasks, or repeated rush requests leave it unclear whose work can go first.
 source_refs:
   - id: AOM-OPERATING-GUIDES
     description: AOM draws on the operating guides listed in the bibliography. The examples are constructed.
@@ -30,124 +30,114 @@ source_refs:
 relations:
   - type: uses_model
     target: OM.M06
-    note: Tracing the prior slot and feasible recovery shows whether the urgent request displaced an existing commitment.
+    note: Compare the original schedule with what happened to see whether moving one job forward cost another its slot.
   - type: requires_result
     target: OM.P08
-    note: Check the common resource and affected operations when expedited work changes the sequence.
-    condition: "The expedited response changes shared windows and feasibility or displacement is materially unresolved."
-    result: "A checked response and recovery sequence, or a precise bound or gap, covering competing operations and protected work."
-    reuse_or_stop: "Reuse sufficient current feasibility; independently authorized executable protection does not wait for ordinary backlog analysis."
+    note: Check who or what the jobs share and when each job can actually run.
+    condition: The jobs compete for the same time, and it is unclear whether the urgent response and the return to other work both fit.
+    result: A workable sequence that preserves protected work, or an account of what can fit and what is still unknown.
+    reuse_or_stop: Use an existing schedule if it settles the question. Carry out any protective action that is already authorized and feasible.
   - type: continues_with
     target: OM.P09
-    note: Reconcile the forecast and effective service terms for displaced work.
-    condition: "The urgent disposition changes the feasible outlook for an existing service commitment."
-    result: "The admitted response, displaced work, recovery sequence and affected existing promise."
-    reuse_or_stop: "Stop without a new promise decision when existing terms remain supported; notification alone does not revise an agreement."
+    note: Take a change in the forecast to the person who can revise the promise.
+    condition: Moving the urgent job forward changes when the team expects to deliver on an existing commitment.
+    result: The proposed or actual response, the job that loses time, when it can recover and what was originally promised.
+    reuse_or_stop: If the team can still meet the agreed terms, it can keep them. A revised promise takes effect under the applicable agreement.
   - type: requires_result
     target: OM.P14
-    note: Recover unrepresented work and its origin where that changes the admission decision.
-    condition: "The urgency or displacement decision depends on consequential work omitted from the current account."
-    result: "A bounded reconciliation of omitted work, its origin, existing accounting and affected resource demand."
-    reuse_or_stop: "Reuse an adequate work account; omission alone does not establish urgency or require a full time-accounting exercise."
+    note: Bring missing work into the picture if it could change which job goes first.
+    condition: Work missing from the schedule could change the decision about urgency or which job would lose its slot.
+    result: What was left out, how it arose, where it may already have been counted and whose time it needs.
+    reuse_or_stop: Use the existing account if it is adequate. An omission alone gives no reason to jump the queue or audit everyone's time.
   - type: continues_with
     target: OM.P16
-    note: "Use the protected return window to resume displaced work."
-    condition: "A displaced obligation has an available return window but its next action or prior state is uncertain."
-    result: "The interrupted case and version, the return window and its remaining obligation."
-    reuse_or_stop: "Perform a known authorized next step directly. Count resumption when that step actually takes place."
+    note: Help the person returning to an interrupted job recover their next step.
+    condition: Time is available to resume, but the person doing the work is unsure where they left off or what to do next.
+    result: The interrupted job and its version, the time available and what is still owed.
+    reuse_or_stop: If the next step is clear and authorized, take it. Record the restart when the work actually resumes.
 ---
 
-# OM.P10 — Admit an Expedite and Account for Displacement
+# OM.P10 — Decide What Can Wait When Urgent Work Comes In
 
 <a id="OM.P10:use"></a>
-## Use this when
+## A new task just landed. What happens to the work already under way?
 
-Tracing the prior slot and feasible recovery shows whether the urgent request displaced an existing commitment. [Read the causal model](../models/OM.M06-expedites-displacement-and-commitment-churn.md).
+Suppose a customer moves tomorrow’s meeting to this morning and asks for a revised quote. The analyst who can prepare it is halfway through a report due today. Does the customer need the new figures to make a decision in the meeting, or would an update this afternoon still help? If the quote has to come first, can a colleague with pricing access handle it, or will the report have to wait?
 
-An incident lead, queue owner or service owner must decide whether an urgent request should take precedence, what can actually start and what existing work will lose its window. Return an immediate authorized response or a bounded admission recommendation, with displacement, recovery and commitment consequences.
+If the new task is already at the top of the queue, check whether anyone has actually switched to it. If they have, find out what they stopped, where they left off and who is waiting for it.
 
-Urgency means that further delay can change a specified consequence for this decision. It is not established by message frequency, seniority, age or an “urgent” label alone. Unplanned work can be an omitted necessary activity, new external demand or new knowledge within admitted work; those origins affect the later remedy but do not by themselves authorize immediate execution.
+An incident may already meet the conditions for an immediate protective response. If the person on duty has the authority, skills, access and time to act safely, they can act right away under that rule. The team can work out what to reschedule while the responder acts. If you’re advising the team, get the relevant facts to the person who can act while there’s still time.
 
 <a id="OM.P10:inputs"></a>
-## Minimum inputs and actual capability
+## Find out what waiting would cost
 
-- The exact case/result, current evidence, consequence of delay, last useful response time and applicable urgency or protective-response rule. Recover the rule and decision authority already in force.
-- The smallest effective response: inputs, access, permissions, required competence, duration basis, equipment and uninterrupted or interruptible window. If capability is absent, urgency alone does not create it.
-- Current work sharing those resources, its checkpoint/restart conditions, WIP position, commitments and protected service. Include support, coordination, recovery and acceptance load, not only the urgent task's execution time.
-- The actual holders of admission, priority, WIP, technical/release and commitment authority relevant to this action; one participant may hold several, but do not assume they coincide.
-- A receiving role and route for the decision and notifications, including what constitutes receipt or agreement when the governing terms require them.
+Start with the request, the current schedule and any agreement already in force. Ask only for information that could change the decision.
 
-Use current sufficient records and the existing rule. Ask only for a gap that could change the response; ordinary backlog analysis must not delay a protective action already authorized and executable under its own conditions.
+| Question | What to look for |
+| --- | --- |
+| What gets worse if we wait? | Name the consequence, who faces it and the latest time a response would still help. Work back from that time. Allow for reaching the right person, getting access, doing the work, checking the result and getting word to whoever needs it. |
+| What is the smallest response that would help in time? | Ask someone qualified to judge what will work. Check who can do it, what inputs and equipment they need, and whether they have enough time without interruption if the work requires it. Immediate containment may buy time for a repair. |
+| Who else has a claim on that time? | Check the job in progress, the next booking, any protected service or on-call cover, and the people needed to review or accept the result. Include time to hand work over and pick it up again. |
+| Who can make each decision? | Check who can change the queue, authorize an exception to a work-in-progress (WIP) limit, approve the technical action or release, and revise a promise to a customer. One person may hold several of these powers. |
+
+The age of a request, the seniority of the person asking and the number of reminders tell you little about what another hour will cost. An unplanned task might be a new request, work left out of the plan, or something the team discovered while doing a job it had already taken on. If omitted work could change today’s choice, [check what the schedule leaves out](OM.P14-discover-and-account-for-invisible-work.md). If the useful window has already closed, find out what remedy is still possible.
 
 <a id="OM.P10:procedure"></a>
-## Procedure
+## Choose what goes first
 
-1. **Identify the trigger and remaining useful window.** Establish the case state, evidence and what delay can change. Work backward through detection, decision/routing, access, execution and verification/communication. An old request can remain less urgent than a new one whose recovery opportunity expires. If the window has already closed, state that fact and identify any remaining remedy.
-2. **Apply existing protective authority directly.** When the rule's trigger, scope and execution conditions hold, the authorized response may proceed without fresh ordinary backlog permission. Record the rule and actual disposition. If the assignment is advisory, return that disposition to the authorized performer; the method itself does not grant the agent execution access. Preserve the evidence and remaining duties while further diagnosis continues.
-3. **Separate the decisions that the trigger does not settle.** Establish whether the response is admitted, ready to start and permitted, and whether a priority or promise change needs another authority. An emergency rule may explicitly authorize an exception; use only its actual scope. Urgency does not silently repeal WIP, readiness, release or protected-condition rules. Return an unavailable authority or input to its holder while continuing independently permitted protection.
-4. **Find the smallest feasible effective response.** Compare the current queue position, immediate containment, a suitable available alternative performer, safe interruption and later completion as applicable. Use qualified technical/specialist results for the response's effectiveness. Confirm the available skill and common resource windows. A substitute without the necessary capability is not an option, and a response that finishes after the useful window is not made timely by raising its priority.
-5. **Account for displaced work and recovery.** Identify the exact work, resource and slot lost, the safe checkpoint, remaining work, restart/revalidation and next feasible continuation. Pausing a case need not return its WIP permit; apply the chosen boundary. Include coordination and affected shared-resource neighbours. Do not assume a one-hour urgent job causes exactly one hour of delay or that later free time restores a missed earlier acceptance window.
-6. **Make the priority disposition under the actual rule.** Admit, retain ordinary order, defer, decline the request or seek a specified decision. Explain the consequence and comparison. Preserve protected classes and other governing constraints; do not invent one universal score for unlike consequences. If the rule already delegates the choice to a practitioner, use that authority instead of adding an unnecessary manager approval.
-7. **Reconcile affected commitments separately.** Show the existing terms, changed feasible outlook and supported alternatives to the holder who can revise them. A proposed date remains a proposal until the governing agreement or rule makes it effective. Record required notification and receipt; a sent message or changed field is not accepted renegotiation. Keep the previous obligation and its current risk visible in the meantime.
-8. **Observe the response and restore an explicit continuation.** Record the actual start/result, remaining incident work, safe resumed state and acceptance when those events occur. If the response restores service but leaves repair or verification outstanding, retain that work and its demand. Review early enough for another useful action. Close only the decision or work whose completion evidence exists.
-9. **Investigate repetition only when it changes control.** For repeated conflicts, compare a few actual choices with declared priority, standing service obligations, resource assignments and evaluation rules. The resulting product may be a proposal for cover, protected windows, changed assignments or revised service terms. A lawful protective exception does not establish sabotage, and a changed priority label without a changed resource arrangement supplies no capacity.
+1. **Compare the options that can actually work.** Can the task wait for its usual turn? Is a qualified person free, or is there time set aside for just this kind of request? Check what cover would remain if you used it. If someone must switch tasks, find the earliest point where they can safely stop what they’re doing. When several jobs need the same person or equipment, [check their windows together](OM.P08-protect-shared-capacity-and-control-release.md).
+2. **Make the decision within the authority you have.** Move the new task ahead, keep it in the queue, defer it until a named condition is met, or decline it. A team lead might accept a fix and put it first while the engineer still needs access and approval to release it. Tell whoever can provide the missing input or permission exactly what is needed and by when. An emergency rule can authorize a particular exception. Its other limits still apply. If the rule delegates the choice to the person doing the work, they can make it. If it leaves competing priorities unresolved, tell the decision owner what would happen if each job had to wait.
+3. **Give any interrupted work a way back.** Identify the job and slot it will lose. Find out what must be saved before stopping, how much work is left, what must be checked again, when the team can finish, and when the recipient can review it. A paused job may still count against the WIP limit. If you’re reconstructing a switch that already happened, [compare the original booking with the actual sequence](../models/OM.M06-expedites-displacement-and-commitment-churn.md) before attributing a delay to the urgent task.
+4. **Deal with any promise that is now at risk.** Give the person responsible for it the original terms, the revised forecast and the options still open. Notify the affected recipient in time to act and confirm receipt if the agreement requires it. If a new date is needed, [take the options to whoever can revise the commitment](OM.P09-reconcile-scope-forecast-and-promise.md). The agreement determines what makes a change effective. Until then, the original promise stands.
 
 <a id="OM.P10:result"></a>
-## Return and sufficient short path
+## Tell people where that leaves their work
 
-Return **case and consequence → effective rule/authority → response with available inputs and capability → admitted/held disposition → displaced work and recovery sequence → commitment/notification consequence → next observation or unresolved decision**. The immediate receiver is the person able to enact the response; the promise holder receives any separate service decision. An existing incident or queue record is sufficient if it carries these facts.
+The person doing the urgent work needs to know what to do now, under whose authority and by when. The person whose job moves needs to know where to stop, who will pick it up and when. Whoever is responsible for the promise needs to know whether the team can still keep it. An entry in the existing incident or queue record is enough. If a qualified person is free, the work is ready and the rule already authorizes it, record what happened and carry on.
 
-When a current rule, a suitable available slot and ready inputs settle the case without displacement, apply that short path and record the result. Do not create a comparison dossier merely because the request uses the word urgent. If a missing input prevents the intended action, return the specific blocker and independently feasible protection, rather than treating “urgent” as readiness.
-
-**Constructed investigation.** An analyst's incident investigation is interrupted for an urgent response. Reserving Tuesday 10:00 gives the analyst a return window. It establishes no resumed investigation. If the next action was lost, use the checkpoint and [OM.P16](OM.P16-select-a-method-and-prepare-the-next-step.md#OM.P16:resume-short) to recover the last applicable finding and the remaining question. Record the actual restart when the analyst performs the next authorized check.
+Suppose an analyst puts an investigation aside to respond to an incident. Booking Tuesday at 10:00 gives the analyst time to return. The investigation resumes when the analyst actually performs the next authorized check. If they’ve lost their place, [recover the next step](OM.P16-select-a-method-and-prepare-the-next-step.md#OM.P16:resume-short) from the case version, the last finding that still holds and the question left open.
 
 <a id="OM.P10:constructed-example-response-now-promise-decision-separately"></a>
-## Constructed example: response now, promise decision separately
+## How a 45-minute response can delay acceptance by 75 minutes
 
-At 10:00 an incident meets an existing rule authorizing a qualified specialist to perform a protected response that must finish by 11:00. The specialist is available through 14:00 and has current access. The supplied response method takes 45 minutes including its required verification. Current work A is safely interruptible but needs 15 minutes to checkpoint and 15 minutes to resume; two hours of productive work remain. Its original plan was 10:00–12:00 followed by recipient acceptance at 12:00–12:15.
+**Worked example.** At 10:00 a specialist has two hours left on a customer job. The team and customer have agreed on sign-off by 12:15. The customer has set aside 12:00–12:15 to review the work. An incident comes in. The standing rule authorizes this specialist to respond, and the response must be complete by 11:00. The specialist has access and is available until 14:00. The response takes 45 minutes, including verification.
 
-The authorized WIP rule allows two in-boundary episodes; A is the only one currently inside and remains counted while paused. The incident can use the available second permit. The standing incident authority covers the priority response, but not unilateral revision of A's customer promise. All times below are supplied scenario inputs, not general switching constants.
+The WIP limit is two jobs. The customer job still occupies one slot while it is paused. The second slot is free for the incident. In this example the specialist needs 15 minutes to leave the customer job at a safe stopping point and another 15 to pick it up again.
 
-| Operation | Required window and effect |
-|---|---|
-| Preserve A's continuation state | 10:00–10:15; A remains in WIP |
-| Execute and verify urgent response | 10:15–11:00; meets the rule's useful window under the supplied duration |
-| Resume A | 11:00–11:15; restore the saved state and required context |
-| Finish A's remaining productive work | 11:15–13:15 |
-| Accept A | 13:15–13:30, if the supplied alternative acceptance slot is confirmed |
+| Time | What the specialist and customer can do |
+| --- | --- |
+| 10:00–10:15 | Save the customer job at a point where it is safe to stop. |
+| 10:15–11:00 | Respond to the incident and verify the result. |
+| 11:00–11:15 | Restore the saved work and check that it is safe to continue. |
+| 11:15–13:15 | Finish the two hours of customer work. |
+| 13:15–13:30 | The customer can check and accept the result **if this slot is available and confirmed**. |
 
-The urgent execution is 45 minutes, while checkpoint and restart add 30 minutes. A's accepted-result outlook moves from 12:15 to 13:30, a 75-minute difference, conditional on that acceptance slot. The service owner must account for any other work claiming the slot and notify the affected recipient under the service rule. A proposed 13:30 promise does not replace 12:15 until the authorized revision takes effect. The protected response need not wait for this ordinary promise negotiation.
+The incident takes 45 minutes. Stopping and restarting add 30. Acceptance could now finish at 13:30, **75 minutes later** than the agreed 12:15. The service owner checks for other claims on the later slot and contacts the customer. The incident rule allows the specialist to act immediately. The 12:15 commitment stands until a new time takes effect under the service agreement.
 
-A third ready request arriving during the incident has no available permit. It waits or uses a separately authorized exception; pausing A did not remove A from the controlled population. When the incident reaches the rule's release event, update WIP from that actual event, not from the estimated 11:00 finish.
+A third job arriving while both places are occupied must wait unless a separate exception applies. A place opens when the incident reaches the release point defined by the WIP rule. The estimate of 11:00 is a forecast of when that might happen.
 
-**Changed condition — no safe interruption:** A's remaining operation is noninterruptible until 12:00. The table no longer supplies an effective response by 11:00. Inspect an actually qualified alternative, an independently permitted containment action or the relevant emergency exception/authority immediately. Do not pretend that a higher priority makes the specialist free or silently waive the operation's protection.
-
-**Changed condition — existing delegated authority:** the same response is covered by a practitioner’s standing authority, a free slot and current inputs, with no competing work. Proceed under that rule; asking an additional manager to approve it would add delay without resolving a missing decision.
+Change one fact. If the customer job cannot be interrupted safely before 12:00, this specialist cannot finish the incident response by 11:00. Look immediately for another qualified responder, an authorized containment action or a decision under the applicable emergency rule. If instead a qualified responder is already free and authorized, the incident can go ahead without moving the customer job or seeking another approval.
 
 <a id="OM.P10:counterexample-apparent-urgency-and-conflicting-priorities"></a>
-## Counterexample: apparent urgency and conflicting priorities
+## When the new task can wait
 
-A request is called urgent because it was omitted from a planning document. Its supplied evidence shows no consequence of waiting until tomorrow, and no governing rule requires an immediate response. Another ready item already holds a valid near-term service commitment. Keep the ordinary admission comparison; omission is a reason to repair the work account, not sufficient grounds to displace the commitment.
+A task was left off yesterday’s plan. Someone marks it urgent when they spot the omission. It can wait until tomorrow without affecting the outcome, and no rule calls for action today. Another customer already has the slot. Keep that booking and give the omitted task its normal place in the queue.
 
-If repeated actual choices contradict the declared project priority, inspect the competing service duties and assignments before inferring motivation. The result can confirm that authorized incident coverage explains the choices. If the rules truly demand the same person's simultaneous exclusive use, return that conflict and concrete feasible alternatives to the relevant authority; do not promise both.
+If rush requests repeatedly override a stated priority, trace a few actual decisions. Check the service duties, who was assigned to cover them and what people are held accountable for. The person who seemed to ignore the project may have been the designated incident responder. If two rules genuinely require the same person at the same time, show both obligations and the feasible alternatives to whoever can resolve the conflict. Use those cases when deciding whether extra cover, protected time or different service terms would help.
 
 <a id="OM.P10:costs-stopping-and-reopening"></a>
-## Costs, stopping and reopening
+## Follow up while there’s still time to act
 
-Expedites consume response, switching, restoration and coordination effort and can invalidate neighbouring arrangements. Estimate those effects only as far as they can change the decision; do not impose an arbitrary percentage for “unplanned work.” Permanent reserve and cover require their own evidence and service choice.
+Set the next check early enough to change course. If you were asked for a decision, your part can end once the people responsible know what to do or which decision is still open. If you also own the response, check its actual result before closing it. Service may be back while a repair, verification or required investigation is still open. Leave each outstanding job with someone who can act on it. Follow the interrupted job through its actual restart and acceptance if those are part of your responsibility.
 
-Stop when the immediate decision is supported and the response/remaining continuation has a usable owner or explicit unresolved authority. If the assigned work includes execution, inspect its actual result before claiming completion. A restored service is not evidence that the underlying cause was removed, and a completed urgent action does not erase displaced obligations.
-
-Reopen on a changed consequence, lost input/access, resource conflict, failed remedy, remaining work, new acceptance window or changed governing terms. Route an adverse observation immediately when waiting for the scheduled review would lose the remaining response opportunity.
+Revisit the decision if the consequence of waiting changes, access or a shared slot is lost, the response fails, or a new acceptance window or agreement becomes available. If waiting for the scheduled check would use up the last chance to act, alert the decision holder now. Use actual cases to estimate the cost of interruption before setting aside a permanent allowance for urgent work.
 
 <a id="OM.P10:grounds"></a>
-## Grounds and checks
+## Sources
 
-OPS.7 and OPS.13, by Anatoly Levenchuk, were read in full through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, source commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. This method adapts their consequence, authority, response-timing and commitment distinctions. The displacement calculation is constructed, and no actual incident or customer agreement is asserted. FPF attribution follows its [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
-
-Development cases must vary existing protective authority, actual capability, WIP/interruption conditions and the authority to revise displaced promises.
+This AOM method draws on Anatoly Levenchuk’s OPS.7 for the consequences of delay and the distinction between changing priority and changing a commitment. OPS.13 supplies the guidance on choosing a feasible response and checking early enough to act. The two sources are pinned to FPF Library snapshot `20261125T054841Z-7b084255babf17c2`. The examples and times are constructed for this pattern. [OPS.7 §§4.1–4.7 and 5.1](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L1968-L2170) · [OPS.13 §§4.4–4.5](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4413-L4639)
 
 <a id="OM.P10:attribution"></a>
-## Attribution and source scope
+## Attribution
 
-Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md). FPF sources are by Anatoly Levenchuk, FPF Library, under CC BY 4.0. This AOM adaptation adds operating instructions, explanations and constructed examples under the stated limits; it does not reproduce or implement every source method.
+Anna Lubenchenko wrote the AOM method. The FPF source contributions are by Anatoly Levenchuk. Both are available under CC BY 4.0. [AOM bibliography](../../bibliography.md) · [Creative Commons licence](https://creativecommons.org/licenses/by/4.0/) · [FPF licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md)

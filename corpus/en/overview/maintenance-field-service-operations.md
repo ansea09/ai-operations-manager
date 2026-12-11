@@ -221,7 +221,7 @@ For a rare, consequential or unfamiliar intervention, a proportionate rehearsal 
 <a id="OM.G12:protection"></a>
 ## Which provision protects planned work and urgent response?
 
-Maintain the required response capability alongside planned interventions. A roster with unused hours can still have no qualified person within reach of the site. A callout agreement can still depend on dispatch, travel, permission or equipment. When urgent work arrives, apply the actual priority and authority, identify displaced maintenance or service, and recompute the affected promises. Use an existing authorized protective response when it settles the action; broader planning need not delay it. [P10, Admit an Expedite and Account for Displacement](../patterns/OM.P10-admit-an-expedite-and-account-for-displacement.md)
+Maintain the required response capability alongside planned interventions. A roster with unused hours can still have no qualified person within reach of the site. A callout agreement can still depend on dispatch, travel, permission or equipment. When urgent work arrives, apply the actual priority and authority, identify displaced maintenance or service, and recompute the affected promises. Use an existing authorized protective response when it settles the action; broader planning need not delay it. [P10, Decide What Can Wait When Urgent Work Comes In](../patterns/OM.P10-admit-an-expedite-and-account-for-displacement.md)
 
 | Provision | Protected event and practical limit |
 |---|---|

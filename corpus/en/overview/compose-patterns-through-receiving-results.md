@@ -182,7 +182,7 @@ Which promised job lost a qualified slot when urgent work moved forward, and cou
 Compare the sequence before the request with the feasible sequence after it. A reserve that can actually do the job may preserve both promises. A shared breakdown may have made both orders late already. Keep separately the documented slot change, the forecast it supports and any new promise that an authorized person actually made. If a protective response is already due, use its applicable rule and record what still needs recovery.
 
 - The open question is whether a priority change caused another order to lose its place. Read [OM.M06](../models/OM.M06-expedites-displacement-and-commitment-churn.md). A before-and-after sequence identifying the affected order, its recovery window and the evidence for any later escalation.
-- Someone must decide whether and how to admit this urgent work. Read [OM.P10](../patterns/OM.P10-admit-an-expedite-and-account-for-displacement.md). An urgency decision under the applicable rule, with qualified provision, displacement, recovery and any promise that needs attention.
+- An urgent task has arrived and someone must decide which job goes first. Read [OM.P10](../patterns/OM.P10-admit-an-expedite-and-account-for-displacement.md). A decision on what can start now, when any interrupted job can resume and who needs to act if a promise is at risk.
 
 If the remaining decision is what date to tell a recipient, continue to [the delivery promise](#OM.G04:delivery-promise).
 

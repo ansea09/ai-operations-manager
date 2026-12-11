@@ -442,21 +442,21 @@
     },
     {
       "path": "corpus/en/contracts/pattern-situations.json",
-      "bytes": 75806,
-      "sha256": "5b00ec6cf72f0cd75fe37dfbbe6715824f211143657e912b46dd12823840f1b9",
+      "bytes": 76565,
+      "sha256": "4b1aa5d8749f05fbda2f99d00f43fe9807f196d79b115426ac8f4bf34ba95aa5",
       "license": "MIT"
     },
     {
-      "bytes": 95129,
+      "bytes": 95121,
       "license": "MIT",
       "path": "corpus/en/contracts/search-entry-terms.json",
-      "sha256": "3993c079ad0bed397f97c6d9db9892a0d0d5942f40f19fa5f70c9fdc7f6f0342"
+      "sha256": "10ce0bce766e1f750bbc8a4764b028e04a69fbde2c81e764d1657efc2e3debd0"
     },
     {
-      "bytes": 29091,
+      "bytes": 29045,
       "license": "MIT",
       "path": "corpus/en/contracts/unit-human-faces.json",
-      "sha256": "492f1ec3ca84f8c8622d9838d9bb9a7345d61825b825869709455d83e60805db"
+      "sha256": "ef25db3894263f05cbc3e3b6fd611b4020e8159ab1a87485a61ed72808352256"
     },
     {
       "path": "corpus/en/models/OM.M01-incomplete-preparation-and-rework-load.md",
@@ -490,8 +490,8 @@
     },
     {
       "path": "corpus/en/models/OM.M06-expedites-displacement-and-commitment-churn.md",
-      "bytes": 6376,
-      "sha256": "fccd2531c09c3fba85a273a5ccf54d666151876ba0366a540fc049d6e842c3bd",
+      "bytes": 6405,
+      "sha256": "1c5be705df1fd6ff15b948f375fdf008ea2959779284f0a41e0c0aea0d18cc25",
       "license": "CC-BY-4.0"
     },
     {
@@ -543,10 +543,10 @@
       "license": "CC-BY-4.0"
     },
     {
-      "bytes": 65869,
+      "bytes": 65861,
       "license": "CC-BY-4.0",
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md",
-      "sha256": "b4fc6c472b6ce66106a50e18e9103cdbbdaf4935b44d3eb469d71ba4e2749469"
+      "sha256": "8738d1163e880c2e42a364f6834745a96a75ae4cd586f54ac8f8ce2fb984c340"
     },
     {
       "bytes": 7504,
@@ -556,7 +556,7 @@
     },
     {
       "path": "corpus/en/overview/maintenance-field-service-operations.md",
-      "sha256": "daf7b8b9a2ca986c2e259b284ac9c4fa2c400f9a09992ea37d9c1d9b418244bd",
+      "sha256": "445d823de2a7a07c6b95f0220a880a0be99cbf887a9f0123532bf05803a9557b",
       "bytes": 62839,
       "license": "CC-BY-4.0"
     },
@@ -564,7 +564,7 @@
       "bytes": 29986,
       "license": "CC-BY-4.0",
       "path": "corpus/en/overview/manufacturing-operations.md",
-      "sha256": "a3ddec82582977001f9a43f7d3c0cf0ba6020beae5c4327b4776bf21a34e3e16"
+      "sha256": "c78cdb70bb2fccdef56f7e915142bcc01a4e7a2a304f23e4a42686ca0a279026"
     },
     {
       "bytes": 46382,
@@ -586,7 +586,7 @@
     },
     {
       "path": "corpus/en/overview/scheduled-walk-in-service-operations.md",
-      "sha256": "bcab2aa84729dbe128b39accfc52e05e30048a6b1b79b5d67f1cd4db02f75621",
+      "sha256": "3dfdea160c09f24c4efb2211b06a82b5e255e98404aef542b0f972190f1f714e",
       "bytes": 40988,
       "license": "CC-BY-4.0"
     },
@@ -611,7 +611,7 @@
     {
       "path": "corpus/en/overview/software-project-organizations.md",
       "bytes": 15108,
-      "sha256": "87d3bc47bbdc1e837a44e1d9e6fea8c30b35c6077f2320b37c22e0197906876e",
+      "sha256": "ac604df2fcefa568922edd97c9fba68d5efa39652048a7f986b1dc5ae8eef9fa",
       "license": "CC-BY-4.0"
     },
     {
@@ -675,10 +675,10 @@
       "sha256": "9e7bdeb6f9c5ed6c07393cb1de1ef1cf9d05ea5de21b5e04f84c8729d2efdee0"
     },
     {
-      "bytes": 17941,
+      "bytes": 15461,
       "license": "CC-BY-4.0",
       "path": "corpus/en/patterns/OM.P10-admit-an-expedite-and-account-for-displacement.md",
-      "sha256": "dbb7a6c3f2c53b5f31e7b6733f767761bcbd963693c83f8a95066f1afe8bbeef"
+      "sha256": "ccbe93d455a6e86fe65cfb9f037cab34d0881633ccba1d3fa51396c8000ec3e1"
     },
     {
       "path": "corpus/en/patterns/OM.P11-verify-acceptance-and-closure.md",
@@ -887,7 +887,7 @@
     {
       "path": "docs/trials/second-prerelease-patterns.md",
       "bytes": 14405,
-      "sha256": "4f688f61fcd955a91a4b079a98078122e7501919ffc7494f170fe5deb3c1eb28",
+      "sha256": "b1e43121cef25a05ac275ee66d7d1995438632bf4b7c21fb0e61f0d678327f2f",
       "license": "CC-BY-4.0"
     },
     {
@@ -1107,10 +1107,10 @@
       "license": "MIT"
     },
     {
-      "bytes": 188166,
+      "bytes": 188183,
       "license": "MIT",
       "path": "selections/public.json",
-      "sha256": "f7dbff75b9a151596bd45612f69309876d6bfb33456d1d67eb5f985b96d3d4b4"
+      "sha256": "7b39d43deb9c7fea824d940c1dd7f3da933ca119c0a72447ff669071d960492d"
     },
     {
       "path": "selections/withdrawn-source-digests.json",
@@ -1378,8 +1378,8 @@
     },
     {
       "path": "tests/test_situation_patterns.py",
-      "bytes": 20344,
-      "sha256": "e081297ea2fdff9219aedbe89dcdfb1d874d1b2fc299267734821307868a158f",
+      "bytes": 20852,
+      "sha256": "89a4e7a2c70c3903124dd0290460c0cdf0eebf2c72f606f342002d3b134d1835",
       "license": "MIT"
     },
     {
@@ -1395,5 +1395,5 @@
       "sha256": "611ab45e3bf799f04da7612cfd4955347ca5e1b3fc98471beaffdf15a65cb099"
     }
   ],
-  "content_id": "5336f95600d2802fc46b0a8254b8979fd83923379a8899bf1edd099b373ffdb9"
+  "content_id": "c9dd778c9206c9de0e4b21f0c38ba2875658a9808a647d2f1133c8ff5d3108e6"
 }

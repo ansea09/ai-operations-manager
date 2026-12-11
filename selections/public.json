@@ -402,7 +402,7 @@
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
     },
     {
-      "expected_body_sha256": "b4fc6c472b6ce66106a50e18e9103cdbbdaf4935b44d3eb469d71ba4e2749469",
+      "expected_body_sha256": "8738d1163e880c2e42a364f6834745a96a75ae4cd586f54ac8f8ce2fb984c340",
       "metadata": {
         "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.\nSomeone needs to describe a problem before choosing a remedy or deciding what to investigate.\nA reader describes a delivery delay, displaced commitment or repeat contact and needs to distinguish possible explanations.\nA reader needs English software search entry points for a work request, build failure or QA handoff.",
         "author": "Anna Lubenchenko",
@@ -751,7 +751,7 @@
       "path": "corpus/en/overview/software-operations.md"
     },
     {
-      "expected_body_sha256": "a3ddec82582977001f9a43f7d3c0cf0ba6020beae5c4327b4776bf21a34e3e16",
+      "expected_body_sha256": "c78cdb70bb2fccdef56f7e915142bcc01a4e7a2a304f23e4a42686ca0a279026",
       "metadata": {
         "applicability": "A production planner, supervisor or sales coordinator needs to release an order, recover lost good output or confirm a delivery.\nProduct families share components, qualified labour, equipment, transport or downstream acceptance windows.",
         "author": "Anna Lubenchenko",
@@ -893,7 +893,7 @@
       "path": "corpus/en/overview/marketplace-fulfillment.md"
     },
     {
-      "expected_body_sha256": "daf7b8b9a2ca986c2e259b284ac9c4fa2c400f9a09992ea37d9c1d9b418244bd",
+      "expected_body_sha256": "445d823de2a7a07c6b95f0220a880a0be99cbf887a9f0123532bf05803a9557b",
       "metadata": {
         "applicability": "A maintenance planner, service coordinator or asset operator must maintain or restore a physical asset in its actual operating context.\nPlanned and corrective work share technicians, spares, tools, site access, travel or permissible intervention windows, in the field or a service depot.",
         "author": "Anna Lubenchenko",
@@ -994,7 +994,7 @@
       "path": "corpus/en/overview/maintenance-field-service-operations.md"
     },
     {
-      "expected_body_sha256": "87d3bc47bbdc1e837a44e1d9e6fea8c30b35c6077f2320b37c22e0197906876e",
+      "expected_body_sha256": "ac604df2fcefa568922edd97c9fba68d5efa39652048a7f986b1dc5ae8eef9fa",
       "metadata": {
         "applicability": "A customer, sponsor or receiving service needs a defined software result under proposed or agreed conditions.\nSeveral commitments compete for the same qualified person, supplier or acceptance window.",
         "author": "Anna Lubenchenko",
@@ -1092,7 +1092,7 @@
       "path": "corpus/en/overview/software-product-organizations.md"
     },
     {
-      "expected_body_sha256": "bcab2aa84729dbe128b39accfc52e05e30048a6b1b79b5d67f1cd4db02f75621",
+      "expected_body_sha256": "3dfdea160c09f24c4efb2211b06a82b5e255e98404aef542b0f972190f1f714e",
       "metadata": {
         "applicability": "A service coordinator combines appointments, walk-ins, late arrivals, cancellations or repeat visits with time-bound customer participation.\nBooking capacity, actual attendance, service readiness and delivery of the promised result require different operating decisions.",
         "author": "Anna Lubenchenko",
@@ -1608,7 +1608,7 @@
       "path": "corpus/en/models/OM.M05-records-acceptance-and-metric-distortion.md"
     },
     {
-      "expected_body_sha256": "fccd2531c09c3fba85a273a5ccf54d666151876ba0366a540fc049d6e842c3bd",
+      "expected_body_sha256": "1c5be705df1fd6ff15b948f375fdf008ea2959779284f0a41e0c0aea0d18cc25",
       "metadata": {
         "applicability": "After urgent jobs move forward, other customers lose slots or promises change repeatedly.\nA planner must distinguish genuine displacement from an unused qualified reserve, independent disruptions or a change in urgency labels.",
         "author": "Anna Lubenchenko",
@@ -2537,55 +2537,55 @@
       "path": "corpus/en/patterns/OM.P09-reconcile-scope-forecast-and-promise.md"
     },
     {
-      "expected_body_sha256": "dbb7a6c3f2c53b5f31e7b6733f767761bcbd963693c83f8a95066f1afe8bbeef",
+      "expected_body_sha256": "ccbe93d455a6e86fe65cfb9f037cab34d0881633ccba1d3fa51396c8000ec3e1",
       "metadata": {
-        "applicability": "Further delay can change a named consequence and a faster response competes with current work.\nRepeated urgent claims or conflicting priority rules make the effective resource choice unclear.",
+        "applicability": "A request marked urgent competes with work already booked or under way, and waiting may have a real consequence.\nThe team has already switched tasks, or repeated rush requests leave it unclear whose work can go first.",
         "author": "Anna Lubenchenko",
         "distribution": "public",
         "editorial_status": "published",
         "id": "OM.P10",
-        "intended_use": "Resolve an urgent work claim under the applicable rule while accounting for actual capability, displaced work, recovery and affected commitments.",
+        "intended_use": "Decide whether a new urgent task should go first, what the team can do in time, and how to pick up any work it interrupts.",
         "kind": "pattern",
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
-        "receiving_result": "An urgency decision tells the responder what can proceed or must wait. The person responsible for any displaced promise can see what needs recovery or renegotiation.",
+        "receiving_result": "The person doing the work knows what to do next. Anyone responsible for a job that moves knows when it can resume and which promise may need to change.",
         "relations": [
           {
-            "note": "Tracing the prior slot and feasible recovery shows whether the urgent request displaced an existing commitment.",
+            "note": "Compare the original schedule with what happened to see whether moving one job forward cost another its slot.",
             "relation_type": "uses_model",
             "target": "OM.M06"
           },
           {
-            "condition": "The expedited response changes shared windows and feasibility or displacement is materially unresolved.",
-            "note": "Check the common resource and affected operations when expedited work changes the sequence.",
+            "condition": "The jobs compete for the same time, and it is unclear whether the urgent response and the return to other work both fit.",
+            "note": "Check who or what the jobs share and when each job can actually run.",
             "relation_type": "requires_result",
-            "result": "A checked response and recovery sequence, or a precise bound or gap, covering competing operations and protected work.",
-            "reuse_or_stop": "Reuse sufficient current feasibility; independently authorized executable protection does not wait for ordinary backlog analysis.",
+            "result": "A workable sequence that preserves protected work, or an account of what can fit and what is still unknown.",
+            "reuse_or_stop": "Use an existing schedule if it settles the question. Carry out any protective action that is already authorized and feasible.",
             "target": "OM.P08"
           },
           {
-            "condition": "The urgent disposition changes the feasible outlook for an existing service commitment.",
-            "note": "Reconcile the forecast and effective service terms for displaced work.",
+            "condition": "Moving the urgent job forward changes when the team expects to deliver on an existing commitment.",
+            "note": "Take a change in the forecast to the person who can revise the promise.",
             "relation_type": "continues_with",
-            "result": "The admitted response, displaced work, recovery sequence and affected existing promise.",
-            "reuse_or_stop": "Stop without a new promise decision when existing terms remain supported; notification alone does not revise an agreement.",
+            "result": "The proposed or actual response, the job that loses time, when it can recover and what was originally promised.",
+            "reuse_or_stop": "If the team can still meet the agreed terms, it can keep them. A revised promise takes effect under the applicable agreement.",
             "target": "OM.P09"
           },
           {
-            "condition": "The urgency or displacement decision depends on consequential work omitted from the current account.",
-            "note": "Recover unrepresented work and its origin where that changes the admission decision.",
+            "condition": "Work missing from the schedule could change the decision about urgency or which job would lose its slot.",
+            "note": "Bring missing work into the picture if it could change which job goes first.",
             "relation_type": "requires_result",
-            "result": "A bounded reconciliation of omitted work, its origin, existing accounting and affected resource demand.",
-            "reuse_or_stop": "Reuse an adequate work account; omission alone does not establish urgency or require a full time-accounting exercise.",
+            "result": "What was left out, how it arose, where it may already have been counted and whose time it needs.",
+            "reuse_or_stop": "Use the existing account if it is adequate. An omission alone gives no reason to jump the queue or audit everyone's time.",
             "target": "OM.P14"
           },
           {
-            "condition": "A displaced obligation has an available return window but its next action or prior state is uncertain.",
-            "note": "Use the protected return window to resume displaced work.",
+            "condition": "Time is available to resume, but the person doing the work is unsure where they left off or what to do next.",
+            "note": "Help the person returning to an interrupted job recover their next step.",
             "relation_type": "continues_with",
-            "result": "The interrupted case and version, the return window and its remaining obligation.",
-            "reuse_or_stop": "Perform a known authorized next step directly. Count resumption when that step actually takes place.",
+            "result": "The interrupted job and its version, the time available and what is still owed.",
+            "reuse_or_stop": "If the next step is clear and authorized, take it. Record the restart when the work actually resumes.",
             "target": "OM.P16"
           }
         ],
@@ -2594,12 +2594,12 @@
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L1968-L2170",
           "https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L4413-L4639"
         ],
-        "title": "Admit an Expedite and Account for Displacement",
+        "title": "Decide What Can Wait When Urgent Work Comes In",
         "topics": [
           "commitments-forecasting",
           "service-portfolio"
         ],
-        "unit_version": "0.3.0",
+        "unit_version": "0.3.1",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P10-admit-an-expedite-and-account-for-displacement.md"

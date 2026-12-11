@@ -1,7 +1,7 @@
 {
   "format_version": "aom-unit-human-faces-v1",
   "publication": "AOM.Library",
-  "source_snapshot": "e2c705abe153292e2c60f1533ec67ca68db905f4e1099607ce2cefad30b98a78",
+  "source_snapshot": "6a81964253f7885352a31e394835d1a7c41265943acfdb543bbdc7807c34fa61",
   "units": {
     "OM.C01": {
       "audience": "practitioner",
@@ -358,9 +358,9 @@
     "OM.P10": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
-      "reading_minutes": 12,
-      "when_you_need_this": "An urgent escalation lands mid-week and demands immediate work from people already booked on committed customer deliverables.",
-      "what_you_get": "An expedite admission protocol that verifies urgency, names which promise slips, plans recovery, and notifies affected owners upfront.",
+      "reading_minutes": 8,
+      "when_you_need_this": "An urgent task comes in while the team is working on something it has already promised.",
+      "what_you_get": "A decision about which job goes first, a way back into any interrupted work, and a clear account of which promises are at risk.",
       "paired_scenario_id": "plan-sprint"
     },
     "OM.P11": {

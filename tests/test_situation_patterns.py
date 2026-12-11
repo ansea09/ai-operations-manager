@@ -93,6 +93,14 @@ class SituationTests(unittest.TestCase):
                     self.assertEqual({'section': uid, 'publication': 'AOM.Library',
                                       'expected_snapshot': self.snapshot}, args)
 
+    def test_new_urgent_task_finds_the_priority_decision(self):
+        for query in ('What do we do when a new urgent task comes in?',
+                      'Добавили новую срочную задачу. Что делать?'):
+            with self.subTest(query=query):
+                first = self.suggestions(query)['candidates'][0]
+                self.assertEqual('OM.P10', first['unit'])
+                self.assertEqual(self.snapshot, first['request']['arguments']['expected_snapshot'])
+
     def test_exact_id_title_and_section_bypass_situation_search(self):
         for uid, entry in self.entries.items():
             for query in (uid, entry['metadata']['title']):

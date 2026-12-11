@@ -1028,12 +1028,12 @@
     },
     "OM.P10": {
       "kind": "pattern",
-      "fit_sha256": "7fbb4b5f32df7b8a5ab97576b65902bdfd19553708a0e8809086397ff33c34c1",
-      "en_terms": "admit expedite account displacement urgent rush order skip queue postpone bump other commitments",
-      "ru_terms": "допустить срочный заказ вне очереди оценить вытеснение кого придется сдвинуть или отложить",
+      "fit_sha256": "987ff3e45e22d7d41a5b8589cc68bf235b33ee519b3c6cb3225719e4a14a8611",
+      "en_terms": "admit expedite account displacement urgent rush order skip queue postpone bump other commitments new urgent task comes in what can wait interrupted work resume",
+      "ru_terms": "допустить срочный заказ вне очереди оценить вытеснение кого придется сдвинуть или отложить добавили новую срочную задачу что может подождать",
       "focus": {
-        "en": "decide what an urgent job would displace",
-        "ru": "решить, какую работу сдвинет срочный заказ"
+        "en": "decide which job goes first and how to get back to any interrupted work",
+        "ru": "решить, что взять первым и как вернуться к прерванной работе"
       },
       "rules": [
         [
@@ -1086,6 +1086,32 @@
             "заявк*",
             "обязательств*",
             "обещан*"
+          ]
+        ],
+        [
+          [
+            "urgent",
+            "rush",
+            "срочн*"
+          ],
+          [
+            "task*",
+            "job*",
+            "request*",
+            "order*",
+            "задач*",
+            "заявк*",
+            "заказ*"
+          ],
+          [
+            "came in",
+            "comes in",
+            "just landed",
+            "arrived",
+            "added",
+            "добавил*",
+            "поступил*",
+            "появил*"
           ]
         ]
       ],

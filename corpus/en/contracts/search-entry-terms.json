@@ -1704,8 +1704,8 @@
         },
         {
           "unit": "OM.P10",
-          "when": "Someone must decide whether and how to admit this urgent work.",
-          "work_product": "An urgency decision under the applicable rule, with qualified provision, displacement, recovery and any promise that needs attention."
+          "when": "An urgent task has arrived and someone must decide which job goes first.",
+          "work_product": "A decision on what can start now, when any interrupted job can resume and who needs to act if a promise is at risk."
         }
       ]
     },
