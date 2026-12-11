@@ -2537,7 +2537,7 @@
       "path": "corpus/en/patterns/OM.P09-reconcile-scope-forecast-and-promise.md"
     },
     {
-      "expected_body_sha256": "ccbe93d455a6e86fe65cfb9f037cab34d0881633ccba1d3fa51396c8000ec3e1",
+      "expected_body_sha256": "25761817e1d2e6f423dfbe2356a267d08fb8d1d57eee70dc29bd73442e7d39e7",
       "metadata": {
         "applicability": "A request marked urgent competes with work already booked or under way, and waiting may have a real consequence.\nThe team has already switched tasks, or repeated rush requests leave it unclear whose work can go first.",
         "author": "Anna Lubenchenko",

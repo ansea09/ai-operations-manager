@@ -83,7 +83,7 @@ Start with the request, the current schedule and any agreement already in force.
 The age of a request, the seniority of the person asking and the number of reminders tell you little about what another hour will cost. An unplanned task might be a new request, work left out of the plan, or something the team discovered while doing a job it had already taken on. If omitted work could change today’s choice, [check what the schedule leaves out](OM.P14-discover-and-account-for-invisible-work.md). If the useful window has already closed, find out what remedy is still possible.
 
 <a id="OM.P10:procedure"></a>
-## Choose what goes first
+## Should you expedite the new task?
 
 1. **Compare the options that can actually work.** Can the task wait for its usual turn? Is a qualified person free, or is there time set aside for just this kind of request? Check what cover would remain if you used it. If someone must switch tasks, find the earliest point where they can safely stop what they’re doing. When several jobs need the same person or equipment, [check their windows together](OM.P08-protect-shared-capacity-and-control-release.md).
 2. **Make the decision within the authority you have.** Move the new task ahead, keep it in the queue, defer it until a named condition is met, or decline it. A team lead might accept a fix and put it first while the engineer still needs access and approval to release it. Tell whoever can provide the missing input or permission exactly what is needed and by when. An emergency rule can authorize a particular exception. Its other limits still apply. If the rule delegates the choice to the person doing the work, they can make it. If it leaves competing priorities unresolved, tell the decision owner what would happen if each job had to wait.
@@ -139,5 +139,7 @@ This AOM method draws on Anatoly Levenchuk’s OPS.7 for the consequences of del
 
 <a id="OM.P10:attribution"></a>
 ## Attribution
+
+This method previously appeared as *Admit an Expedite and Account for Displacement*.
 
 Anna Lubenchenko wrote the AOM method. The FPF source contributions are by Anatoly Levenchuk. Both are available under CC BY 4.0. [AOM bibliography](../../bibliography.md) · [Creative Commons licence](https://creativecommons.org/licenses/by/4.0/) · [FPF licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md)

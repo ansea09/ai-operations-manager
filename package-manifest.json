@@ -456,7 +456,7 @@
       "bytes": 29045,
       "license": "MIT",
       "path": "corpus/en/contracts/unit-human-faces.json",
-      "sha256": "ef25db3894263f05cbc3e3b6fd611b4020e8159ab1a87485a61ed72808352256"
+      "sha256": "4be7ff702afb4f0a5639dc42aaf508c52092622a9a142e3fe7d127b39a8ff5ed"
     },
     {
       "path": "corpus/en/models/OM.M01-incomplete-preparation-and-rework-load.md",
@@ -675,10 +675,10 @@
       "sha256": "9e7bdeb6f9c5ed6c07393cb1de1ef1cf9d05ea5de21b5e04f84c8729d2efdee0"
     },
     {
-      "bytes": 15461,
+      "bytes": 15558,
       "license": "CC-BY-4.0",
       "path": "corpus/en/patterns/OM.P10-admit-an-expedite-and-account-for-displacement.md",
-      "sha256": "ccbe93d455a6e86fe65cfb9f037cab34d0881633ccba1d3fa51396c8000ec3e1"
+      "sha256": "25761817e1d2e6f423dfbe2356a267d08fb8d1d57eee70dc29bd73442e7d39e7"
     },
     {
       "path": "corpus/en/patterns/OM.P11-verify-acceptance-and-closure.md",
@@ -1110,7 +1110,7 @@
       "bytes": 188183,
       "license": "MIT",
       "path": "selections/public.json",
-      "sha256": "7b39d43deb9c7fea824d940c1dd7f3da933ca119c0a72447ff669071d960492d"
+      "sha256": "5549560dda60d3491acfcbfa2021fb889d3134c2ebb6ff8ec28328e635d1b71d"
     },
     {
       "path": "selections/withdrawn-source-digests.json",
@@ -1395,5 +1395,5 @@
       "sha256": "611ab45e3bf799f04da7612cfd4955347ca5e1b3fc98471beaffdf15a65cb099"
     }
   ],
-  "content_id": "c9dd778c9206c9de0e4b21f0c38ba2875658a9808a647d2f1133c8ff5d3108e6"
+  "content_id": "2007635624ca9cfd9e263c14146a3099d624ec692dffea2f6773dbec1c3441bb"
 }
