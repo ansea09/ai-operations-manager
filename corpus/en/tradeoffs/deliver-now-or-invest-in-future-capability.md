@@ -31,13 +31,13 @@ source_refs:
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180
 relations:
   - type: continues_with
-    target: OM.P19
+    target: OM.P21
     note: Use the cross-case method when a local improvement or launch consumes another service's protection or future commitment window; reuse sufficient local arrangements.
     condition: "The local capability comparison exposes another service or future commitment that it cannot preserve by itself."
     result: "The local alternatives, shared provision and specific cross-case service, reserve or commitment conflict."
     reuse_or_stop: "Reuse sufficient local or integrated arrangements; stop without portfolio escalation when the comparison settles the choice."
   - type: requires_result
-    target: OM.P09
+    target: OM.P12
     note: Use a whole-period operating comparison when demand, expense steps or cash timing can change the choice.
     condition: "Demand, expense steps, avoided payments or cash timing can change the capability-work choice."
     result: "A whole-period comparison linking feasible alternatives to relevant economic quantities and dated payments."
@@ -46,13 +46,13 @@ relations:
     target: OM.M11
     note: Use the candidate scarce-expertise mechanism when comparing continued delivery, bounded investment and additional qualified provision; establish its applicability before relying on it.
   - type: requires_result
-    target: OM.P15
+    target: OM.P17
     note: Uses the consequential shared-resource and receiving-work account.
     condition: "The comparison depends on a consequential unresolved receiving-work or shared-resource connection."
     result: "An adequate receiving-work and shared-resource account for current delivery and capability work."
     reuse_or_stop: "Reuse the current adequate arrangement; recover only the connection that changes feasibility or consequence."
   - type: requires_result
-    target: OM.P17
+    target: OM.P19
     note: Use an adoption account when the proposed capacity gain depends on receiving practice.
     condition: "A claimed capability gain depends on receiving practice whose use or support conditions are unresolved."
     result: "A qualified adoption or support account bounding the proposed gain for the relevant practitioners and conditions."
@@ -75,7 +75,7 @@ Recover the actual shared calendar before treating alternatives as feasible. Do 
 
 In a constructed case, two specialists must work together on the core. A proposed refactoring also needs both. Reserving a trial therefore displaces their joint delivery window, unless different suitable provision is demonstrated. A currently required recovery action can justify deferral. Return the deferred improvement with a responsible review condition, rather than describing either all deferral as failure or all refactoring as guaranteed capacity gain.
 
-The decision note should state the expected mechanism, current alternative, required inputs and work, affected promises, authority, full transition and continuing burden, evidence to collect and stopping condition. Distinguish released hours, usable capacity and cash savings; one does not automatically establish the others. Use [OM.P09](../patterns/OM.P09-compare-service-and-fallback-options.md) for a common-period operating comparison and obtain a qualified financial or accounting result where that decision needs it.
+The decision note should state the expected mechanism, current alternative, required inputs and work, affected promises, authority, full transition and continuing burden, evidence to collect and stopping condition. Distinguish released hours, usable capacity and cash savings; one does not automatically establish the others. Use [OM.P12](../patterns/OM.P12-compare-service-and-fallback-options.md) for a common-period operating comparison and obtain a qualified financial or accounting result where that decision needs it.
 
 <a id="OM.T01:connect-released-hours-to-an-attainable-consequence"></a>
 ## Connect released hours to an attainable consequence
@@ -88,20 +88,20 @@ If instead ten externally purchased hours can be canceled at 50 each under the a
 
 An extra capacity block can make a larger output option less attractive than a smaller feasible one. Recompute the whole scenario when crossing that expense step or changing the limiting resource. Keep dated cash separate: a 500 setup payment today cannot be funded by a 900 receipt next month without available funds or authorized financing in time. Do not invent financing, recognition or tax rules from the operating calculation.
 
-Adequate current evidence can support retaining, stopping or preparing the capability change without another pilot. If its benefit depends on receiving use or unavailable support, leave that condition explicit and use [OM.P17](../patterns/OM.P17-establish-and-verify-practice-adoption.md) for the required bounded claim. A different support condition reopens that part; it does not erase independently supported evidence.
+Adequate current evidence can support retaining, stopping or preparing the capability change without another pilot. If its benefit depends on receiving use or unavailable support, leave that condition explicit and use [OM.P19](../patterns/OM.P19-establish-and-verify-practice-adoption.md) for the required bounded claim. A different support condition reopens that part; it does not erase independently supported evidence.
 
 <a id="OM.T01:protect-the-provision-used-for-preparation-and-later-service"></a>
 ## Protect the provision used for preparation and later service
 
 An apparently unused interval can be productive slack, availability reserved for catch-up or incident response, or genuinely uncommitted qualified provision. Establish its actual purpose and terms before assigning preparation, training or improvement. A quiet period does not show that its protection was unnecessary. Where borrowing is permitted, include recall detection, safe hand-back and the protected response window; otherwise retain the reservation.
 
-Preparation should produce a usable input for a named next operation at the time it needs it. Count access, specialist consultation, review and subsequent maintenance. Check which version or assumption could make the result stale before use. A short clarification can use a short path; a prototype or substantial inquiry needs its own bounded product and resource allowance. [OM.P04](../patterns/OM.P04-prepare-and-admit-work-proportionately.md) prepares this admission without requiring every eventual uncertainty to be settled before work starts.
+Preparation should produce a usable input for a named next operation at the time it needs it. Count access, specialist consultation, review and subsequent maintenance. Check which version or assumption could make the result stale before use. A short clarification can use a short path; a prototype or substantial inquiry needs its own bounded product and resource allowance. [OM.P07](../patterns/OM.P07-prepare-and-admit-work-proportionately.md) prepares this admission without requiring every eventual uncertainty to be settled before work starts.
 
 When comparing a release with capability work, extend the account through consequential operating periods. A release may add support to the very specialist whose future development time the portfolio assumes. A handoff may remove some of that load only after training, observed qualification and accepted responsibility, while retaining recurring review. Count those transition and continuing demands separately. Also inspect support retired by the release; a new feature does not necessarily add net load.
 
 In the [constructed portfolio case](../cases/OM.C03-portfolio-starts-and-operating-load.md), a six-hour new run duty reduces twenty available build hours to fourteen. A later qualified transfer retaining two specialist review hours leaves eighteen. Four hours of initial joint training nevertheless consume current provision and do not repair an already accepted deadline. When an independent qualified contributor is available now without that training or review demand, the earlier deficit no longer applies. These are supplied scenario differences, not effects established by a course or staffing title.
 
-Compare the actual alternatives over the relevant periods: keep current service, prepare a bounded transfer, add qualified provision, retire a superseded duty, or revise a commitment under its authority. Keep the receiving service and protection intact while comparing financial consequences through P09. A future benefit can justify an investment, but its proposed schedule and uncertainty must remain visible to the owner of the displaced present result. [OM.P19](../patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md) returns that cross-case choice when one local comparison cannot settle it.
+Compare the actual alternatives over the relevant periods: keep current service, prepare a bounded transfer, add qualified provision, retire a superseded duty, or revise a commitment under its authority. Keep the receiving service and protection intact while comparing financial consequences through P12. A future benefit can justify an investment, but its proposed schedule and uncertainty must remain visible to the owner of the displaced present result. [OM.P21](../patterns/OM.P21-reconcile-portfolio-starts-buffers-and-operating-commitments.md) returns that cross-case choice when one local comparison cannot settle it.
 
 OPS.11.1 supplies shared-resource reconciliation and comparison of an operating arrangement; this authored choice aid does not replace financial appraisal. Source: Anatoly Levenchuk, FPF Library, MCP snapshot `20261125T054841Z-7b084255babf17c2`, pinned above; [licensing](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
 

@@ -24,7 +24,7 @@ from aom.snapshot import PUBLIC_SCOPE, PUBLIC_SCOPES, PUBLIC_SELECTION_VERSION, 
 
 # A presentation-only server patch can serve the same cited library edition.
 PUBLICATION = {'id':'AOM.Library','title':BOOK_TITLE,
-               'version':'0.33.2','language':'en'}
+               'version':'0.34.0','language':'en'}
 
 
 def parse_metadata(raw):

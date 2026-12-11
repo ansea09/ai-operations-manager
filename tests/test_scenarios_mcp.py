@@ -209,7 +209,7 @@ class ScenariosAndMCPPromptsTests(unittest.IsolatedAsyncioTestCase):
             sub_store = Path(tmp) / 'sub_store'
             full_sel = json.loads((sub_src / 'selections/public.json').read_text(encoding='utf-8'))
             subset_sel = dict(full_sel)
-            kept_ids = {'OM.G05', 'OM.P14'}
+            kept_ids = {'OM.G05', 'OM.P16'}
             subset_sel['units'] = [u for u in full_sel['units'] if u['metadata']['id'] in kept_ids]
             subset_sel['unavailable_entries'] = [
                 {
@@ -250,7 +250,7 @@ class ScenariosAndMCPPromptsTests(unittest.IsolatedAsyncioTestCase):
             shutil.copytree(ROOT, pops_src, ignore=shutil.ignore_patterns('.git', '__pycache__'))
             pops_store = Path(tmp) / 'pops_store'
             pops_sel = dict(full_sel)
-            kept_pops = {'OM.G14', 'OM.P08', 'OM.C03'}
+            kept_pops = {'OM.G14', 'OM.P11', 'OM.C03'}
             pops_sel['units'] = [u for u in full_sel['units'] if u['metadata']['id'] in kept_pops]
             pops_sel['unavailable_entries'] = [
                 {
@@ -449,7 +449,7 @@ class ScenariosV2AndHumanFacesGateTests(unittest.TestCase):
 
         face_errors, face_count = CONTRACTS_CHECK.check_unit_human_faces(ROOT)
         self.assertEqual([], face_errors)
-        self.assertEqual(57, face_count)
+        self.assertEqual(59, face_count)
 
         # G-05: aom/scenarios.py must never reference unit-human-faces.json
         scenarios_src = (ROOT / 'aom/scenarios.py').read_text(encoding='utf-8')
@@ -461,7 +461,7 @@ class ScenariosV2AndHumanFacesGateTests(unittest.TestCase):
             shutil.copytree(ROOT / 'selections', fake_root / 'selections')
             faces_path = fake_root / 'corpus/en/contracts/unit-human-faces.json'
             faces = json.loads(faces_path.read_text(encoding='utf-8'))
-            faces['units']['OM.P01']['what_you_get'] += ' Uses read_materials and detail_level.'
+            faces['units']['OM.P03']['what_you_get'] += ' Uses read_materials and detail_level.'
             faces_path.write_text(json.dumps(faces), encoding='utf-8')
             leaked_errors, _ = CONTRACTS_CHECK.check_unit_human_faces(fake_root)
             self.assertTrue(any('banlist' in err for err in leaked_errors), leaked_errors)

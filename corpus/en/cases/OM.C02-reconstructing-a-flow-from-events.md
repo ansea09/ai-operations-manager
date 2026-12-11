@@ -25,7 +25,7 @@ source_refs:
     description: Operations Management Principles Framework, OPS.15.1, especially sections 4.3-4.5; finite interval construction and the difference between departures and successful output.
 relations:
   - type: illustrates
-    target: OM.P02
+    target: OM.P04
     note: Reconstruct case populations and interval contributions from events under an explicit clock.
   - type: illustrates
     target: OM.M05
@@ -34,7 +34,7 @@ relations:
     target: OM.G03
     note: The same events support cumulative, completed and open-work views with different questions.
   - type: shows_boundary
-    target: OM.P06
+    target: OM.P09
     note: An exact historical quantity does not determine the unfinished case's remaining time or a delivery probability.
 ---
 
@@ -60,7 +60,7 @@ A case is in WIP when `entry <= t < acceptance`. The snapshot is taken just afte
 | 5 | C | Accepted | Yes |
 | 10 | A | Accepted | No; this is a later observation used only for the subsequent account |
 
-At hour 5 the analyst must not use A's later acceptance. A is known to have remained open from hour 0 through the cutoff. Later, at hour 10, the account can be extended with its actual acceptance event. [OM.P02](../patterns/OM.P02-qualify-the-evidence.md) keeps those two evidence states separate.
+At hour 5 the analyst must not use A's later acceptance. A is known to have remained open from hour 0 through the cutoff. Later, at hour 10, the account can be extended with its actual acceptance event. [OM.P04](../patterns/OM.P04-qualify-the-evidence.md) keeps those two evidence states separate.
 
 <a id="OM.C02:answer-the-hour-5-question"></a>
 ## Answer the hour-5 question
@@ -92,7 +92,7 @@ Return this scoped answer:
 
 > The completed mean of one hour describes B and C. At hour 5, A remains open with age five hours; WIP is one and the observed five-hour mean WIP is 1.4. Its remaining time is not established. For a service decision, recover A's next required operation, readiness, blocker if any, receiving window and feasible response. Use those results to construct a supported scenario or forecast, and retain the actual promise under its terms.
 
-The useful continuation may be direct work under [OM.P05](../patterns/OM.P05-protect-shared-capacity-and-control-release.md), recovery of an unaccepted continuation under [OM.P12](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md), or a forecast through [OM.P06](../patterns/OM.P06-reconcile-scope-forecast-and-promise.md). None is chosen solely because A is the oldest case. A single chart does not establish a bottleneck or authorize an expedite.
+The useful continuation may be direct work under [OM.P08](../patterns/OM.P08-protect-shared-capacity-and-control-release.md), recovery of an unaccepted continuation under [OM.P15](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md), or a forecast through [OM.P09](../patterns/OM.P09-reconcile-scope-forecast-and-promise.md). None is chosen solely because A is the oldest case. A single chart does not establish a bottleneck or authorize an expedite.
 
 <a id="OM.C02:extend-the-account-after-a-is-accepted"></a>
 ## Extend the account after A is accepted

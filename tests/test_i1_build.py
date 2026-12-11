@@ -106,7 +106,7 @@ class BuildTests(unittest.TestCase):
 
     def test_non_fixture_corpus_and_forged_admission_are_rejected(self):
         original = self.selection()
-        for key, value in [("id", "OM.P01"), ("distribution", "approved_for_distribution"), ("validation_refs", ["passed"]), ("language", "ru")]:
+        for key, value in [("id", "OM.P03"), ("distribution", "approved_for_distribution"), ("validation_refs", ["passed"]), ("language", "ru")]:
             selected = deepcopy(original); selected["units"][0]["metadata"][key] = value; self.save(selected)
             self.assert_build_rejected()
 

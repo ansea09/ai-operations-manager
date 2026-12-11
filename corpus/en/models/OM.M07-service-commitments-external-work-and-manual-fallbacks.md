@@ -18,16 +18,16 @@ applicability:
   - A provider reports success but the promised service may still depend on a partner, customer or manual step.
 source_refs:
   - id: AOM-PUBLIC-CORPUS
-    description: G09 distinguishes the commercial promise from a technical release. P09 compares ways to provide service. The refund example is an AOM construction.
+    description: G09 distinguishes the commercial promise from a technical release. P12 compares ways to provide service. The refund example is an AOM construction.
 relations:
   - type: explains
-    target: OM.P09
+    target: OM.P12
     note: The obligation and receiving deadline determine whether a manual alternative delivers the same service.
   - type: explains
-    target: OM.P08
+    target: OM.P11
     note: Evidence from an intermediary may stop short of the event the customer was promised.
   - type: shows_boundary
-    target: OM.P12
+    target: OM.P15
     note: A partner can accept the next action without yet delivering the agreed result.
 ---
 
@@ -56,4 +56,4 @@ If the manual route involves a service fee, record when the provider earns it, h
 
 Give the owner a transaction timeline ending at the last supported event. Add the recipient’s remaining need, who must act next and by when. For a temporary route state the feasible volume, staff time, permission, handling of failures, cash dates and when to return to normal service.
 
-Use [OM.P09](../patterns/OM.P09-compare-service-and-fallback-options.md) to compare manual cover, a narrower offer, customer participation or postponement where those options are allowed. Existing obligations remain in force until an authorized change. Use [OM.P12](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md) for unclear responsibility or [OM.P08](../patterns/OM.P08-verify-acceptance-and-closure.md) for an unresolved acceptance decision. Stop when the promised event is evidenced or the remaining obligation has a clear next action. If a disputed term determines what is owed, obtain an authoritative interpretation before claiming fulfilment.
+Use [OM.P12](../patterns/OM.P12-compare-service-and-fallback-options.md) to compare manual cover, a narrower offer, customer participation or postponement where those options are allowed. Existing obligations remain in force until an authorized change. Use [OM.P15](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md) for unclear responsibility or [OM.P11](../patterns/OM.P11-verify-acceptance-and-closure.md) for an unresolved acceptance decision. Stop when the promised event is evidenced or the remaining obligation has a clear next action. If a disputed term determines what is owed, obtain an authoritative interpretation before claiming fulfilment.

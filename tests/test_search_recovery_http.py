@@ -90,8 +90,8 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
         schema = json.loads((ROOT / 'schemas/application-contract.schema.json').read_bytes())
         async with self.session() as client, self.web() as web:
             for query, expected in (
-                    ('Работу передали, но непонятно кто принял.', ['OM.P12']),
-                    ('Which date can we promise for delivery?', ['OM.P06']),
+                    ('Работу передали, но непонятно кто принял.', ['OM.P15']),
+                    ('Which date can we promise for delivery?', ['OM.P09']),
                     ('Заявка зависла', []), ('Какая завтра погода?', [])):
                 with self.subTest(query=query):
                     response = await client.call_tool('search', {'query': query, 'kind': 'pattern'})
@@ -175,7 +175,7 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
     async def test_proposed_report_change_links_to_use_check_in_the_same_edition(self):
         from tests.test_information_hosting import ReaderHTML
         start = 'OM.G04:start-proposed-change'
-        target = 'OM.P16:project-report'
+        target = 'OM.P18:project-report'
         args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}
         async with self.session() as client, self.web() as web:
             source = self.payload(await client.call_tool('read_section', {**args, 'section': start}))
@@ -200,9 +200,9 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                 ('Did the release reach the users?', ['OM.G09:identify-the-result']),
                 ('Should we delay a roadmap feature to fix repeated customer complaints?',
                  ['OM.G14:product-investment', 'OM.G04:problem-repeat-contact']),
-                ('Should we keep this reporting ritual or retire it?', ['OM.P16:project-report']),
-                ('Should we stop a recurring report?', ['OM.P16:project-report']),
-                ('Can we simplify the regular report?', ['OM.P16:project-report']),
+                ('Should we keep this reporting ritual or retire it?', ['OM.P18:project-report']),
+                ('Should we stop a recurring report?', ['OM.P18:project-report']),
+                ('Can we simplify the regular report?', ['OM.P18:project-report']),
                 ('Should we interrupt planned work for an incident?', ['OM.G09:incident-priority']),
                 ('Should we interrupt planned work to respond to an operating signal?',
                  ['OM.G09:incident-priority']),
@@ -358,7 +358,7 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(200, response.status_code)
             page = SearchHTML(response.text)
             self.assertTrue(page.cards)
-            self.assertNotIn('OM.P14', page.cards)
+            self.assertNotIn('OM.P16', page.cards)
             self.assertLess(response.text.index('Choose a next search step'), response.text.index('<article'))
             self.assertIn('completion evidence', response.text)
             self.assertIn('acceptance condition', response.text)
@@ -502,9 +502,11 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(expected, row['method_fit'])
 
             handoffs = (await search('QA result handoff', limit=3))['results']
-            compact = next(row for row in handoffs if row['id'] == 'OM.P12')
-            self.assertEqual('OM.P11', compact['method_fit']['continuation']['target'])
-            full, = (await search('OM.P12', detail_level='full'))['results']
+            compact = next(row for row in handoffs if row['id'] == 'OM.P15')
+            self.assertNotIn('continuation', compact['method_fit'])
+            single, = (await search('OM.P14'))['results']
+            self.assertEqual('OM.P15', single['method_fit']['continuation']['target'])
+            full, = (await search('OM.P15', detail_level='full'))['results']
             self.assertEqual(compact['method_fit'], full['method_fit'])
             guide, = (await search('OM.G04'))['results']
             self.assertNotIn('method_fit', guide)

@@ -3,8 +3,8 @@
   "clarifications": [
     {
       "units": [
-        "OM.P01",
-        "OM.P08"
+        "OM.P03",
+        "OM.P11"
       ],
       "phrases": [
         "что считать готовым",
@@ -20,8 +20,8 @@
     },
     {
       "units": [
-        "OM.P03",
-        "OM.P12"
+        "OM.P06",
+        "OM.P15"
       ],
       "phrases": [
         "заявка зависла",
@@ -47,8 +47,8 @@
     },
     {
       "units": [
-        "OM.P11",
-        "OM.P12"
+        "OM.P14",
+        "OM.P15"
       ],
       "phrases": [
         "работа потерялась",
@@ -435,8 +435,88 @@
     },
     "OM.P01": {
       "kind": "pattern",
-      "fit_sha256": "d6fe4b2d985eba5561e4f863b1dfaa83fcd1e0350a244c7a9e70774693469ac2",
-      "en_terms": "frame accepted result agree deliverable criteria before work starts recipient acceptance conditions",
+      "fit_sha256": "40e8520629b58b6dbde5cb7a32deea1f3c2ba122494727ab643477c4e276cc32",
+      "en_terms": "recover test original intent purpose competing readings request initial goal decision",
+      "ru_terms": "восстановить проверить исходное намерение цель смысл просьбы замысел разные трактовки решения",
+      "focus": {
+        "en": "test which purpose the request served",
+        "ru": "проверить исходную цель просьбы"
+      },
+      "rules": [
+        [
+          [
+            "initial intent",
+            "original intent",
+            "original purpose",
+            "исходное намерение",
+            "исходную цель",
+            "исходный замысел",
+            "два смысла"
+          ],
+          [
+            "recover",
+            "test",
+            "request",
+            "просьбы",
+            "запроса",
+            "уточнить",
+            "проверить",
+            "восстановить"
+          ]
+        ]
+      ]
+    },
+    "OM.P02": {
+      "kind": "pattern",
+      "fit_sha256": "2d2b0edaecc8eb37a472949dd14f909446ce2cd9499699cb3264b18a8ece2674",
+      "en_terms": "ground qualify work request underlying problem justification proposed feature dashboard needed",
+      "ru_terms": "проверить основание запроса зачем новая функция экран отчет какую проблему решает кому нужно",
+      "focus": {
+        "en": "check what justifies the request",
+        "ru": "проверить основание запроса"
+      },
+      "rules": [
+        [
+          [
+            "requested",
+            "request",
+            "dashboard",
+            "new feature",
+            "proposed tool",
+            "просит",
+            "просят",
+            "запрос*",
+            "новый экран",
+            "нов* отчет*",
+            "нов* функц*"
+          ],
+          [
+            "why we need",
+            "why do we need",
+            "what problem",
+            "which problem",
+            "a problem worth",
+            "worth solving",
+            "needed",
+            "underlying problem",
+            "purpose",
+            "who needs",
+            "зачем",
+            "какую проблему",
+            "есть ли проблема",
+            "для чего",
+            "кому это нужно",
+            "нужен ли",
+            "основан*",
+            "обоснов*"
+          ]
+        ]
+      ]
+    },
+    "OM.P03": {
+      "kind": "pattern",
+      "fit_sha256": "84a6a3087fcb30b3c82e427bda51c87e94e8292787984cc72e8530c8028278e0",
+      "en_terms": "frame agreed result agree deliverable criteria before work starts recipient acceptance conditions",
       "ru_terms": "согласовать принимаемый результат критерии готовности приемки с заказчиком до начала работы",
       "focus": {
         "en": "agree what the recipient will accept",
@@ -472,9 +552,9 @@
         ]
       ]
     },
-    "OM.P02": {
+    "OM.P04": {
       "kind": "pattern",
-      "fit_sha256": "83dfb6bf6cbb1d9304787345928e16c8bf8b3a29210b8dc0fc9ecadba1a1b517",
+      "fit_sha256": "1fce01623ddcf8ff30ad0cb4b6fb2be11d38a36f9a8a20bc882d33583e800423",
       "en_terms": "qualify evidence conflicting reports inconsistent metrics data records trust measurement decision basis lead time cycle time throughput median percentile flow metrics event log customers write call back again after ticket closed incident collider sample censored intake finite batch bounds",
       "ru_terms": "проверить достоверность данных расхождение цифр в отчетах противоречивые показатели метрики чему верить время выполнения время цикла пропускная способность медиана перцентиль метрики потока журнал событий клиенты снова пишут звонят обращаются после закрытия тикета заявки ошибка коллайдера выборка инцидентов цензурированный спрос границы партии",
       "focus": {
@@ -561,7 +641,40 @@
         ]
       ]
     },
-    "OM.P03": {
+    "OM.P05": {
+      "kind": "pattern",
+      "fit_sha256": "e28632de99fb801e4983313e961eb6460f66270718f877e9833c9eff29223072",
+      "en_terms": "support claim justify conclusion premises argument counterexample reasoning assumptions",
+      "ru_terms": "обосновать тезис проверить аргумент посылки ход вывода контрпример пределы применимости",
+      "focus": {
+        "en": "show how the premises support the claim",
+        "ru": "показать, как посылки обосновывают тезис"
+      },
+      "rules": [
+        [
+          [
+            "claim",
+            "conclusion",
+            "argument",
+            "вывод",
+            "тезис",
+            "аргумент"
+          ],
+          [
+            "justify",
+            "substantiate",
+            "premises",
+            "counterexample",
+            "support the claim",
+            "посылки",
+            "посылок",
+            "контрпример",
+            "обосновать"
+          ]
+        ]
+      ]
+    },
+    "OM.P06": {
       "kind": "pattern",
       "fit_sha256": "1507dbfc71809d63ea6b72d66cd9c0729a55ac93fc5f04087bc0b0df8ee098b9",
       "en_terms": "discriminate operating constraint bottleneck cause of delay late shipments waiting queue diagnosis outage resolved specialist returned vacation absence backlog stays high does not shrink drain persistence amplification shifting bottleneck first result deadline",
@@ -692,7 +805,7 @@
         ]
       ]
     },
-    "OM.P04": {
+    "OM.P07": {
       "kind": "pattern",
       "fit_sha256": "1cb1774098fb0dab4134b752b7cff20b8b97a119ffd01962fa35dd4755168182",
       "en_terms": "prepare admit work proportionately readiness check missing inputs approvals specification before starting",
@@ -749,7 +862,7 @@
         ]
       ]
     },
-    "OM.P05": {
+    "OM.P08": {
       "kind": "pattern",
       "fit_sha256": "252fdc7bca9161c1c70fcd376527e11e493984f215aab2ca3bb087b4df764f22",
       "en_terms": "protect shared capacity control release WIP limit queues shared equipment reserve time unplanned incidents batch size transfer batch release cadence drum buffer rope bottleneck buffer throttling",
@@ -823,7 +936,7 @@
         ]
       ]
     },
-    "OM.P06": {
+    "OM.P09": {
       "kind": "pattern",
       "fit_sha256": "ad1431be688d09d5ade6fdca11da49e52fb07efda03d1588b788927bb6d2222b",
       "en_terms": "reconcile scope forecast promise reliable delivery date deadline remaining work dependencies high sprint velocity story points completed features still miss release delivery date slip",
@@ -913,14 +1026,14 @@
         "прогноз* погод*"
       ]
     },
-    "OM.P07": {
+    "OM.P10": {
       "kind": "pattern",
-      "fit_sha256": "7fbb4b5f32df7b8a5ab97576b65902bdfd19553708a0e8809086397ff33c34c1",
-      "en_terms": "admit expedite account displacement urgent rush order skip queue postpone bump other commitments",
-      "ru_terms": "допустить срочный заказ вне очереди оценить вытеснение кого придется сдвинуть или отложить",
+      "fit_sha256": "987ff3e45e22d7d41a5b8589cc68bf235b33ee519b3c6cb3225719e4a14a8611",
+      "en_terms": "admit expedite account displacement urgent rush order skip queue postpone bump other commitments new urgent task comes in what can wait interrupted work resume",
+      "ru_terms": "допустить срочный заказ вне очереди оценить вытеснение кого придется сдвинуть или отложить добавили новую срочную задачу что может подождать",
       "focus": {
-        "en": "decide what an urgent job would displace",
-        "ru": "решить, какую работу сдвинет срочный заказ"
+        "en": "decide which job goes first and how to get back to any interrupted work",
+        "ru": "решить, что взять первым и как вернуться к прерванной работе"
       },
       "rules": [
         [
@@ -974,6 +1087,32 @@
             "обязательств*",
             "обещан*"
           ]
+        ],
+        [
+          [
+            "urgent",
+            "rush",
+            "срочн*"
+          ],
+          [
+            "task*",
+            "job*",
+            "request*",
+            "order*",
+            "задач*",
+            "заявк*",
+            "заказ*"
+          ],
+          [
+            "came in",
+            "comes in",
+            "just landed",
+            "arrived",
+            "added",
+            "добавил*",
+            "поступил*",
+            "появил*"
+          ]
         ]
       ],
       "exclude": [
@@ -982,7 +1121,7 @@
         "не срочн*"
       ]
     },
-    "OM.P08": {
+    "OM.P11": {
       "kind": "pattern",
       "fit_sha256": "29cd7182d35928ea33a7e13073c2b4aa2c6ce5a16c189232d160560e4d16336a",
       "en_terms": "verify acceptance closure partial delivery signed off close obligations remaining open items definition of done sign-off gate passed release closure",
@@ -1024,7 +1163,7 @@
         ]
       ]
     },
-    "OM.P09": {
+    "OM.P12": {
       "kind": "pattern",
       "fit_sha256": "6cf6bf2c1535fb5607bf64d8d5b46443b5354875290ccfeb3f3e7b63d012b22e",
       "en_terms": "compare service fallback options partial delivery defer alternative supplier outsource",
@@ -1080,7 +1219,7 @@
         ]
       ]
     },
-    "OM.P10": {
+    "OM.P13": {
       "kind": "pattern",
       "fit_sha256": "d18e9920ee2d1dca83a995f35a51a08eb9191f65babc59db212f4d941dfcd29b",
       "en_terms": "test practice change decide what to keep pilot trial experiment evaluate effect retain revert",
@@ -1124,7 +1263,7 @@
         ]
       ]
     },
-    "OM.P11": {
+    "OM.P14": {
       "kind": "pattern",
       "fit_sha256": "2c3a79a91e0da69239c35c60a2a89208d45713fadfd3d585422ba686c342f457",
       "en_terms": "discover account invisible work untracked effort unlogged hours support calls missing from timesheet",
@@ -1257,7 +1396,7 @@
         "already included"
       ]
     },
-    "OM.P12": {
+    "OM.P15": {
       "kind": "pattern",
       "fit_sha256": "cdf7f25c9a4ad605032ad53f2c6306d2fde89c5edffe5397298c2b89aa274ab3",
       "en_terms": "reconcile handoffs recover orphaned work ticket passed on unclear owner nobody accepted confirmation",
@@ -1373,54 +1512,7 @@
         "согласованный срок"
       ]
     },
-    "OM.P13": {
-      "kind": "pattern",
-      "fit_sha256": "981bd68d81efcde59f6ca867a11311b383174db0a90f47a340d5bf89bbe93789",
-      "en_terms": "ground qualify work request underlying problem justification proposed feature dashboard needed",
-      "ru_terms": "проверить основание запроса зачем новая функция экран отчет какую проблему решает кому нужно",
-      "focus": {
-        "en": "check what justifies the request",
-        "ru": "проверить основание запроса"
-      },
-      "rules": [
-        [
-          [
-            "requested",
-            "request",
-            "dashboard",
-            "new feature",
-            "proposed tool",
-            "просит",
-            "просят",
-            "запрос*",
-            "новый экран",
-            "нов* отчет*",
-            "нов* функц*"
-          ],
-          [
-            "why we need",
-            "why do we need",
-            "what problem",
-            "which problem",
-            "a problem worth",
-            "worth solving",
-            "needed",
-            "underlying problem",
-            "purpose",
-            "who needs",
-            "зачем",
-            "какую проблему",
-            "есть ли проблема",
-            "для чего",
-            "кому это нужно",
-            "нужен ли",
-            "основан*",
-            "обоснов*"
-          ]
-        ]
-      ]
-    },
-    "OM.P14": {
+    "OM.P16": {
       "kind": "pattern",
       "fit_sha256": "a279e1b108b7da01aecc47409fddff6d298451e28c22bc25dbd464ce958bb7ee",
       "en_terms": "select method prepare next step choose approach operating task work request",
@@ -1473,7 +1565,7 @@
         ]
       ]
     },
-    "OM.P15": {
+    "OM.P17": {
       "kind": "pattern",
       "fit_sha256": "1ef99b6a1f2abecd58f463593d4eeef253513f0c29c8ad1296b0b37d61b9cd8c",
       "en_terms": "reconstruct operating arrangement map process end to end across departments customer delivery path workflow pipeline production line release flow value stream process map",
@@ -1517,7 +1609,7 @@
         ]
       ]
     },
-    "OM.P16": {
+    "OM.P18": {
       "kind": "pattern",
       "fit_sha256": "1eff37354c853b9ec54366c74f580733cab5ad65b25fd713de1af03dd78029e2",
       "en_terms": "trace work product actual use who reads uses report deliverable decisions after handover customers contact write call back again after ticket closed resolved result did not work in use",
@@ -1589,7 +1681,7 @@
         ]
       ]
     },
-    "OM.P17": {
+    "OM.P19": {
       "kind": "pattern",
       "fit_sha256": "2e388b8bc2847af5395567d3b2e63a4128dd30dbef0dcf20cf6c3810505c87c6",
       "en_terms": "establish verify practice adoption training rollout new procedure employees actually follow in shifts",
@@ -1631,7 +1723,7 @@
         ]
       ]
     },
-    "OM.P18": {
+    "OM.P20": {
       "kind": "pattern",
       "fit_sha256": "e9184e36b6541e7636e47313c6603d898a8e69ce9a52b0031dd285e007a603fd",
       "en_terms": "interpret operating signals choose response incident alert threshold pause resume stop process period review quarterly monthly performance regime change policy pin diverging tradeoff collider",
@@ -1712,7 +1804,7 @@
         ]
       ]
     },
-    "OM.P19": {
+    "OM.P21": {
       "kind": "pattern",
       "fit_sha256": "6db4e32c5f4c2999baeec6833316eea3579ade5af4320cd4f34a6e704851d3b0",
       "en_terms": "reconcile portfolio starts buffers operating commitments add new project same booked specialists",
@@ -1763,7 +1855,7 @@
         ]
       ]
     },
-    "OM.P20": {
+    "OM.P22": {
       "kind": "pattern",
       "fit_sha256": "800c5dbf2e732ebe0a479675285fc8f89710a40f03ab218dbfe7ab701120c31b",
       "en_terms": "choose operating indicators targets comparisons select metrics kpi okr sla slo dashboard measurement contract tethered indicator policy pin flow efficiency proxy gaming",

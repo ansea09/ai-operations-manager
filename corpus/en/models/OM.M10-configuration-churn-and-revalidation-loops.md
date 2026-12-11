@@ -22,10 +22,10 @@ source_refs:
     url: https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L3886-L4180
 relations:
   - type: explains
-    target: OM.P15
+    target: OM.P17
     note: Supplies a return-loop hypothesis when reconstructing an integration or release route.
   - type: shows_boundary
-    target: OM.P08
+    target: OM.P11
     note: A verification result concerns its subject and configuration; applicability to a changed candidate needs grounds.
 ---
 
@@ -93,7 +93,7 @@ After a change, observe candidate updates, affected returns, accepted results, d
 <a id="OM.M10:useful-return-stopping-and-recheck"></a>
 ## Useful return, stopping and recheck
 
-Return **receiving result → candidate/attempt correspondence → supported return mechanism or exact gap → retained and affected evidence → serious alternative → bounded arrangement or next check → costs, authority and acceptance limits**. [OM.P15](../patterns/OM.P15-reconstruct-the-operating-arrangement.md) reconstructs the route and shared resources; [OM.P14](../patterns/OM.P14-select-a-method-and-prepare-the-next-step.md) prepares the next product. Open [OM.P08](../patterns/OM.P08-verify-acceptance-and-closure.md) if the change leaves a decision about acceptance or closure open for this version.
+Return **receiving result → candidate/attempt correspondence → supported return mechanism or exact gap → retained and affected evidence → serious alternative → bounded arrangement or next check → costs, authority and acceptance limits**. [OM.P17](../patterns/OM.P17-reconstruct-the-operating-arrangement.md) reconstructs the route and shared resources; [OM.P16](../patterns/OM.P16-select-a-method-and-prepare-the-next-step.md) prepares the next product. Open [OM.P11](../patterns/OM.P11-verify-acceptance-and-closure.md) if the change leaves a decision about acceptance or closure open for this version.
 
 Stop when the selected return or decision is adequately explained and its next action is justified. Reopen the affected conclusion when a component, configuration, required behavior, evidence rule, environment or receiving obligation changes. An unchanged adjacent component need not be investigated again without a consequential dependency.
 

@@ -29,41 +29,41 @@ class ReadingTests(unittest.TestCase):
         self.cards = [
             {'id': 'OM.G04', 'title': 'Compose methods', 'publication': 'AOM.Library',
              'source_path': 'corpus/en/overview/compose.md'},
-            {'id': 'OM.P13', 'title': 'Ground and Qualify a Work Request', 'publication': 'AOM.Library',
+            {'id': 'OM.P02', 'title': 'Ground and Qualify a Work Request', 'publication': 'AOM.Library',
              'source_path': 'corpus/en/patterns/request.md'},
         ]
         card = dict(self.cards[0], citation={'source_path': self.cards[0]['source_path']})
-        self.view = ReadingView(card, self.cards, self.snapshot, {'OM.P13': {
-            'OM.P13:procedure': {'id': 'OM.P13:procedure', 'title': 'Procedure'}}})
+        self.view = ReadingView(card, self.cards, self.snapshot, {'OM.P02': {
+            'OM.P02:procedure': {'id': 'OM.P02:procedure', 'title': 'Procedure'}}})
 
     def test_render_headings_lists_tables_and_hide_only_address_metadata(self):
         text = ('---\nid: OM.G04\n---\n# Guide\n\n<a id="OM.G04:questions"></a>\n'
                 '## Questions\n\n- First\n- Second\n\n| Question | Method |\n|---|---|\n'
-                '| What work? | [P13](../patterns/request.md) |\n')
+                '| What work? | [P02](../patterns/request.md) |\n')
         rendered, index = self.view.render(text)
         tree = Elements(rendered)
         for tag in ('h1', 'h2', 'ul', 'li', 'table', 'th', 'td'):
             self.assertIn(tag, tree.tags)
         self.assertNotIn('id: OM.G04', rendered)
         self.assertNotIn('&lt;a id=', rendered)
-        self.assertIn('Ground and Qualify a Work Request (OM.P13)', rendered)
+        self.assertIn('Ground and Qualify a Work Request (OM.P02)', rendered)
         self.assertIn('Links from this text', index)
         self.assertIn('<a id="OM.G04:questions"></a>', text)
 
     def test_safe_source_links_use_verified_paths_sections_and_snapshot(self):
-        text = ('[known](../patterns/request.md#OM.P13:procedure) '
-                '[unknown](../patterns/request.md#OM.P13:invented) '
+        text = ('[known](../patterns/request.md#OM.P02:procedure) '
+                '[unknown](../patterns/request.md#OM.P02:invented) '
                 '[plain slug](../patterns/request.md#procedure) '
                 '[escape](../../../../private.md) [query](../patterns/request.md?snapshot=bad) '
                 '[absolute](/mcp) [network](//evil.example/path)')
         rendered, _ = self.view.render(text)
         links = Elements(rendered).links
         self.assertEqual(1, len(links))
-        self.assertEqual('/unit/OM.P13:procedure', urlsplit(links[0]).path)
+        self.assertEqual('/unit/OM.P02:procedure', urlsplit(links[0]).path)
         for url in links:
             self.assertEqual('', urlsplit(url).netloc)
             self.assertEqual([self.snapshot], parse_qs(urlsplit(url).query)['snapshot'])
-        self.assertEqual({'OM.P13'}, self.view.linked_section_units(text))
+        self.assertEqual({'OM.P02'}, self.view.linked_section_units(text))
 
     def test_source_html_unsafe_urls_and_images_are_inert(self):
         text = ('<script>alert(1)</script>\n\n<svg onload="alert(2)"></svg>\n\n'

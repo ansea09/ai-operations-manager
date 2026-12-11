@@ -29,16 +29,16 @@ source_refs:
     description: Daniel Vacanti and Will Seele, Flow Metrics for Scrum Teams, Leanpub edition dated 10 August 2022; chapters 1, 4, 7, 9 and 10, boundaries, aging work, chart interpretation and workflow records.
 relations:
   - type: explains
-    target: OM.P02
+    target: OM.P04
     note: Supplies candidate mechanisms to test through evidence qualification and event reconstruction.
   - type: shows_boundary
     target: OM.M13
     note: A changed observation can arise without any incentive effect; recover actual consequences before adding that explanation.
   - type: explains
-    target: OM.P12
+    target: OM.P15
     note: Recorded dispatch can conceal a necessary continuation with no accepted responsibility.
   - type: explains
-    target: OM.P18
+    target: OM.P20
     note: A changed metric may require repair of the account rather than intervention in the operation.
 ---
 
@@ -78,7 +78,7 @@ The relevant record can be a small table or an existing account. The model does 
 
 **Recovery changes the completion cohort.** When an old case finally completes, its long residence enters the sample. Completed cycle time rises even though that case no longer waits. The increase is real for the new completion cohort, but interpreting it as a worsening of the current service mechanism requires more evidence.
 
-**Dispatch is mistaken for accepted responsibility.** A sender marks a handoff complete, while no receiver or standing service rule has accepted the necessary next action. The downstream result waits outside an effectively managed queue. This can cause actual delay, not merely a misleading report. A late acknowledgement, a valid standing queue obligation, deliberate deferral, an unready input or unavailable capacity can produce similar records; [OM.P12](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md) distinguishes them.
+**Dispatch is mistaken for accepted responsibility.** A sender marks a handoff complete, while no receiver or standing service rule has accepted the necessary next action. The downstream result waits outside an effectively managed queue. This can cause actual delay, not merely a misleading report. A late acknowledgement, a valid standing queue obligation, deliberate deferral, an unready input or unavailable capacity can produce similar records; [OM.P15](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md) distinguishes them.
 
 The first five mechanisms primarily concern observation and interpretation. They can influence real work if a decision based on the metric changes admission, priorities, staffing or acceptance. That further causal link must be reconstructed; it does not follow from an incorrect chart alone.
 
@@ -86,7 +86,7 @@ The first five mechanisms primarily concern observation and interpretation. They
 ## Test the explanation before changing the operation
 
 1. **Name the disputed implication.** Identify the reported value and the stronger conclusion being drawn from it: accepted output, faster customer service, released capacity or process improvement. Keep a valid narrower statement intact.
-2. **Follow original subjects to the receiving event.** Reconcile case IDs, product versions, actual events and acceptance terms across closed, open, returned and cancelled records. Use [OM.P02](../patterns/OM.P02-qualify-the-evidence.md) to recover occurrence versus recording time, observation coverage and partial intervals.
+2. **Follow original subjects to the receiving event.** Reconcile case IDs, product versions, actual events and acceptance terms across closed, open, returned and cancelled records. Use [OM.P04](../patterns/OM.P04-qualify-the-evidence.md) to recover occurrence versus recording time, observation coverage and partial intervals.
 3. **Recalculate the comparable account.** Hold the recipient boundary and population rule constant where comparison requires it. Show changed units or cohorts explicitly. Count shared work once for its resource question while retaining its distinct contributions to results. Pair completed-duration observations with open ages when unfinished work affects the decision.
 4. **Compare the explanations that change the action.** A repaired boundary or duplicated export can settle a reporting discrepancy. A claim of real process deterioration, deliberate selection or unaccepted responsibility needs additional discriminating evidence. Obtain only that missing contribution; a comprehensive causal study is unnecessary when the corrected account already settles the receiving question.
 5. **Choose the supported response.** Correct or relabel the report within authority, recover matching acceptance evidence, arrange the necessary continuation, or investigate a genuine operating change. Preserve the original obligation and independent protective requirements. If a proposed metric-based priority change is unsupported, make that limitation explicit without canceling a known required response.
@@ -107,7 +107,7 @@ The service measures continuous elapsed time from admission to accepted completi
 
 Adding that case gives `[1, 2, 3, 100]`, whose mean is 26.5 days. One previously waiting recipient has obtained the result, while the completed-duration mean has worsened. The numbers establish both statements. They do not prove an improvement in the entire service, absence of other aging work, or a newly slower process.
 
-Return a corrected interpretation: “The completion cohort now includes one old case. Preserve its 100-day residence, report the remaining open population and its age, and check the alleged slowdown against comparable cases before changing the dispatch rule.” If the next decision concerns another old case, identify its actual blocker and feasible response through [OM.P18](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md); the old mean does not determine its remaining duration.
+Return a corrected interpretation: “The completion cohort now includes one old case. Preserve its 100-day residence, report the remaining open population and its age, and check the alleged slowdown against comparable cases before changing the dispatch rule.” If the next decision concerns another old case, identify its actual blocker and feasible response through [OM.P20](../patterns/OM.P20-interpret-operating-signals-and-choose-a-response.md); the old mean does not determine its remaining duration.
 
 **Changed condition — a real deterioration is also present.** Suppose comparable new arrivals now wait for an unavailable acceptance service. Recovery of the old case still explains part of the reported mean, but it does not explain away the new failure. Preserve the sufficient evidence for the service response and investigate the changed availability. Two mechanisms can coexist.
 

@@ -22,10 +22,10 @@ source_refs:
   - id: FPF-OPERATING-DIAGNOSIS-9d38fbf
 relations:
   - type: explains
-    target: OM.P07
+    target: OM.P10
     note: The original and revised sequences show who gains a slot and which service or protection pays for it.
   - type: explains
-    target: OM.P06
+    target: OM.P09
     note: A missed recovery window can change a forecast and leave a separate commitment decision with the person who can make it.
   - type: shows_boundary
     target: OM.M03
@@ -62,6 +62,6 @@ Change one condition. An additional eligible position is free at 11:00 for U und
 
 For today’s service, return both sequences with the named job, lost or retained slot, earliest supported receipt, remaining protection and decision owner where known. Compare a genuine reserve, a different capable route, a changed sequence with explicit recovery, or retaining ordinary priority if the urgency rule permits. Verify the consequential inputs and transfer costs. Do not silently cancel a service commitment.
 
-For repeated priority changes, compare similar periods or cohorts on urgent demand, reasons for admission, displaced orders, recoveries and actual on-time receipt. Include still-open orders and any protected work pushed outside the comparison. A subsequent improvement might follow lower demand or different provision. To estimate the effect of a new admission rule, specify the alternative rule, population, period and shared resources that could affect both groups. If an existing record already settles the next decision, use it. If the earlier schedule or actual displacement cannot be recovered, give a conditional plan and identify the missing observation. [Admit an Expedite](../patterns/OM.P07-admit-an-expedite-and-account-for-displacement.md) · [Reconcile Scope, Forecast and Promise](../patterns/OM.P06-reconcile-scope-forecast-and-promise.md) · [Test a Practice Change](../patterns/OM.P10-test-a-practice-change-and-decide-what-to-keep.md)
+For repeated priority changes, compare similar periods or cohorts on urgent demand, reasons for admission, displaced orders, recoveries and actual on-time receipt. Include still-open orders and any protected work pushed outside the comparison. A subsequent improvement might follow lower demand or different provision. To estimate the effect of a new admission rule, specify the alternative rule, population, period and shared resources that could affect both groups. If an existing record already settles the next decision, use it. If the earlier schedule or actual displacement cannot be recovered, give a conditional plan and identify the missing observation. [Decide what can wait when urgent work comes in](../patterns/OM.P10-admit-an-expedite-and-account-for-displacement.md) · [Reconcile Scope, Forecast and Promise](../patterns/OM.P09-reconcile-scope-forecast-and-promise.md) · [Test a Practice Change](../patterns/OM.P13-test-a-practice-change-and-decide-what-to-keep.md)
 
 The schedules are AOM constructions. [Operating diagnosis and causal-use sources](../../bibliography.md#OM.G08:FPF-OPERATING-DIAGNOSIS-9d38fbf)

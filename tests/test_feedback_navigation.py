@@ -88,7 +88,7 @@ class ContactTests(unittest.IsolatedAsyncioTestCase):
             app = create_app(store, public=PublicHosting(ORIGIN, burst=1000, rate_per_second=1000))
             async with httpx2.AsyncClient(transport=httpx2.ASGITransport(app=app), base_url=ORIGIN) as web:
                 for section, kind in (('OM.C02', 'case'), ('OM.C02:answer-the-hour-5-question', 'case'),
-                                      ('OM.M05', 'model'), ('OM.G09', 'guide'), ('OM.P12', 'method'), ('OM.P08', 'method'),
+                                      ('OM.M05', 'model'), ('OM.G09', 'guide'), ('OM.P15', 'method'), ('OM.P11', 'method'),
                                       ('OM.T01', 'trade-off')):
                     with self.subTest(section=section):
                         uid = section.split(':')[0]
@@ -191,7 +191,7 @@ class ContactTests(unittest.IsolatedAsyncioTestCase):
                             self.assertEqual('ok', guide_body['status'])
                             self.assertTrue(guide_body['data']['complete'])
                             self.assertIn('OM.G05:ask-the-author', guide_body['data']['text'])
-                    for path in ('/', '/about', '/unit/OM.P14'):
+                    for path in ('/', '/about', '/unit/OM.P16'):
                         params = {'publication': 'AOM.Library', 'snapshot': snapshot} if path.startswith('/unit/') else {}
                         response = await web.get(path, params=params)
                         self.assertEqual(200, response.status_code)

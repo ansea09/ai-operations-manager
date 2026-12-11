@@ -20,7 +20,7 @@ from scripts.check_engineering_contracts import validate, schema_support
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTION = ROOT / "selections/public.json"
-REVISION = "aom-0.33.2-design-contract-seo-catalogue-p07"
+REVISION = "aom-second-technical-prerelease-patterns"
 SPEC = importlib.util.spec_from_file_location("prepare_public_selection_for_tests", ROOT / "scripts/prepare_public_selection.py")
 PREPARE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PREPARE)
@@ -48,19 +48,55 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
     def read(self, uid):
         return self.call("read_section", publication="AOM.Library", section=uid, expected_snapshot=self.snapshot)
 
+    def test_reissued_pattern_numbers_resolve_by_edition(self):
+        old_snapshot = "3db98d5e61c6a1ef90590bb360a84d0fbe38d9234c8968b49baa6a145c65ac52"
+        archive = json.loads((ROOT / "selections/citation-archive.json").read_bytes())
+        old_units = archive["editions"][old_snapshot]["units"]
+        new_for_old = (3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 2, 16, 17, 18, 19, 20, 21, 22)
+        current = {row["metadata"]["id"]: row["path"] for row in self.selection["units"]}
+        for old_number, new_number in enumerate(new_for_old, 1):
+            old_id, new_id = f"OM.P{old_number:02}", f"OM.P{new_number:02}"
+            with self.subTest(old=old_id, current=new_id):
+                cited_path = archive["sources"][old_units[old_id]]["path"]
+                old_slug = Path(cited_path).name.removeprefix(old_id + "-")
+                new_slug = old_slug.replace("frame-the-accepted-result", "frame-the-agreed-result")
+                self.assertEqual(new_id + "-" + new_slug, Path(current[new_id]).name)
+                read = self.call("read_pattern", pattern_id=new_id, expected_snapshot=self.snapshot)
+                self.assertEqual("ok", read["status"])
+                self.assertEqual(self.original[new_id], read["data"]["text"].encode("utf-8"))
+        for uid, title in (("OM.P01", "Recover and Test the Initial Intent"), ("OM.P05", "Support the Claim")):
+            read = self.call("read_pattern", pattern_id=uid, expected_snapshot=self.snapshot)
+            self.assertEqual("ok", read["status"])
+            self.assertIn(f"# {uid} — {title}", read["data"]["text"])
+
+    def test_prerelease_continuations_reach_the_intended_methods(self):
+        rows = {r["metadata"]["id"]: r["metadata"]["relations"] for r in self.selection["units"]
+                if r["metadata"]["kind"] == "pattern"}
+        edges = {(uid, row["target"]) for uid, relations in rows.items() for row in relations
+                 if row["relation_type"] == "continues_with"}
+        expected = {("OM.P20", "OM.P06"), ("OM.P16", "OM.P04"), ("OM.P05", "OM.P12"),
+                    ("OM.P05", "OM.P11"), ("OM.P05", "OM.P04"), ("OM.P11", "OM.P03"),
+                    ("OM.P11", "OM.P04"), ("OM.P04", "OM.P20")}
+        self.assertTrue(expected <= edges, expected - edges)
+        for anchor in ("OM.P04:objection-short", "OM.P16:resume-short"):
+            self.assertEqual("ok", self.read(anchor)["status"], anchor)
+        for candidate in ("examine-a-material-objection", "resume-unfinished-work"):
+            self.assertTrue((ROOT / "docs" / "trials" / f"{candidate}.md").is_file())
+            self.assertFalse(any(candidate in unit["path"] for unit in self.selection["units"]))
+
     def test_public_navigation_responses_conform_to_the_application_schema(self):
         schema = json.loads((ROOT/'schemas/application-contract.schema.json').read_text())
         self.assertEqual([], schema_support(schema))
         library = Library(self.store, public_origin='https://library.example')
         common = dict(publication='AOM.Library', expected_snapshot=self.snapshot)
-        sections = library.call({'tool':'get_table_of_contents', 'arguments':dict(common, unit='OM.P13')})['data']['sections']
+        sections = library.call({'tool':'get_table_of_contents', 'arguments':dict(common, unit='OM.P02')})['data']['sections']
         requests = [
             ('get_table_of_contents', common),
-            ('get_table_of_contents', dict(common, unit='OM.P13')),
+            ('get_table_of_contents', dict(common, unit='OM.P02')),
             ('read_section', dict(common, section=sections[0]['id'], through=sections[1]['id'])),
             ('search', dict(query='handoff', expected_snapshot=self.snapshot)),
             ('search', dict(query='promised date', expected_snapshot=self.snapshot)),
-            ('backlinks', dict(id='OM.P13', expected_snapshot=self.snapshot))]
+            ('backlinks', dict(id='OM.P02', expected_snapshot=self.snapshot))]
         for tool, arguments in requests:
             with self.subTest(tool=tool, unit=arguments.get('unit')):
                 request = {'tool':tool, 'arguments':arguments}
@@ -148,13 +184,13 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                     self.assertIn(after, update)
         for section, query in [
             ("OM.G09:portfolio-dependencies", "Что делать, пока зависимость не готова?"),
-            ("OM.P19:enter-only-for-the-unresolved-cross-case-question",
+            ("OM.P21:enter-only-for-the-unresolved-cross-case-question",
              "Запустить ещё один проект общей командой?"),
             ("OM.G13:requirement-change", "Клиент попросил ещё один формат файла."),
             ("OM.G13:requirement-change", "После демо изменился объём?"),
             ("OM.G09:architecture-transition", "Как откатить миграцию, если формат события поменялся?"),
             ("OM.G13:replan-delivery", "Поставка задерживается. Что обещать заказчику?"),
-            ("OM.P19:enter-only-for-the-unresolved-cross-case-question",
+            ("OM.P21:enter-only-for-the-unresolved-cross-case-question",
              "Потянем проект с теми же разработчиками?"),
         ]:
             with self.subTest(query=query):
@@ -259,7 +295,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
         # Their authored IDs also remain individually addressable in the catalogue.
         authored = {ref for raw in self.original.values()
                     for ref in re.findall(r"^  - id: (.+)$", raw.decode('utf-8').split('---', 2)[1], re.M)}
-        self.assertEqual(82, len(authored))
+        self.assertEqual(89, len(authored))
         for reference in authored:
             self.assertEqual('ok', self.read('OM.G08:' + reference)['status'], reference)
 
@@ -270,7 +306,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
             "OM.G03:age-at-checkpoints": ("bits-age", [39, 62, 63, 64, 65]),
             "OM.G09:portfolio-dependencies": ("bits-dependencies", [54, 55, 56]),
             "OM.G09:critical-chain-software": ("bits-critical-chain", [49, 50]),
-            "OM.P12:escalation-return": ("bits-escalation", [13, 67, 68, 69]),
+            "OM.P15:escalation-return": ("bits-escalation", [13, 67, 68, 69]),
         }
         book = "OM.G08:TENDON-STANDING-ON-BITS-2022"
         self.assertIn("978-99957-44-17-5", self.read(book)["data"]["text"])
@@ -336,8 +372,8 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                                  ids(topic=topic, kind='pattern'))
 
     def test_all_published_bodies_read_in_full_without_rewriting_frontmatter_or_status(self):
-        self.assertEqual(57, len(self.selection["units"]))
-        self.assertEqual(57, len(self.manifest["units"]))
+        self.assertEqual(59, len(self.selection["units"]))
+        self.assertEqual(59, len(self.manifest["units"]))
         self.assertEqual("authored_public_library_v1", self.manifest["content_identity"]["scope"])
         for unit in self.selection["units"]:
             meta = unit["metadata"]
@@ -389,7 +425,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
 
     def test_result_patterns_and_causal_models_are_readable_from_the_question_guide(self):
         self.assertEqual([], self.selection["unavailable_entries"])
-        for uid in ("OM.M01", "OM.M04", "OM.M07", "OM.M08", "OM.P01", "OM.P08"):
+        for uid in ("OM.M01", "OM.M04", "OM.M07", "OM.M08", "OM.P03", "OM.P11"):
             with self.subTest(uid=uid):
                 self.assertIn(f"[{uid}](", self.original["OM.G04"].decode())
                 item = self.read(uid)["data"]
@@ -397,20 +433,20 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                 self.assertTrue(item["complete"])
         self.assertEqual("not_found", self.read("OM.UNKNOWN")["error"]["code"])
 
-    def test_handoff_query_retrieves_p12_and_related_complete_bodies(self):
-        # This input is the authored P12 teaching example, not an observed enterprise incident.
+    def test_handoff_query_retrieves_the_handoff_method_and_related_complete_bodies(self):
+        # This input is the authored P15 teaching example, not an observed enterprise incident.
         trial_input = ("A developer completes a component and posts a review link. "
                        "The named team confirms receipt but has not accepted the review. "
                        "The applicable handoff rule requires an accepted reviewer or an owned review queue.")
         self.assertIn("handoff", trial_input)
         result = self.call("search", query="handoff", kind="pattern", limit=5)
         self.assertEqual("ok", result["status"], result)
-        self.assertIn("OM.P12", [r["id"] for r in result["data"]["results"]])
-        p12 = self.read("OM.P12")
+        self.assertIn("OM.P15", [r["id"] for r in result["data"]["results"]])
+        p12 = self.read("OM.P15")
         self.assertIn("## Constructed example: a review request with no accepted owner", p12["data"]["text"])
         self.assertIn("neither is established", p12["data"]["text"])
-        relations = next(u["relations"] for u in self.manifest["units"] if u["id"] == "OM.P12")
-        self.assertEqual({"OM.P11", "OM.P15"}, {r["target"] for r in relations})
+        relations = next(u["relations"] for u in self.manifest["units"] if u["id"] == "OM.P15")
+        self.assertEqual({"OM.P14", "OM.P16", "OM.P17"}, {r["target"] for r in relations})
         for relation in relations:
             self.assertTrue(all(relation[k] for k in ("condition", "result", "reuse_or_stop")))
             response = self.read(relation["target"])
@@ -421,7 +457,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
     def test_current_source_revision_and_metadata_mapping_are_explicit(self):
         self.assertEqual([{"id": "AOM.Library", "revision": REVISION}], self.selection["source_revisions"])
         self.assertEqual([{"id": "AOM.Library", "title": "Applied Operations Management Handbook",
-                           "version": "0.33.2", "language": "en"}], self.selection["publications"])
+                           "version": "0.34.0", "language": "en"}], self.selection["publications"])
         for unit in self.selection["units"]:
             with self.subTest(id=unit["metadata"]["id"]):
                 self.assertTrue(unit["path"].startswith("corpus/en/") or (unit["metadata"]["id"] == "OM.G08" and unit["path"] == "corpus/bibliography.md"))
@@ -436,7 +472,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
 @unittest.skipUnless(HAS_YAML, "Optional PyYAML authoring dependency is not installed")
 class PublicSelectionPreparationTests(unittest.TestCase):
     def setUp(self):
-        self.p12 = next(u for u in json.loads(SELECTION.read_text())["units"] if u["metadata"]["id"] == "OM.P12")
+        self.p12 = next(u for u in json.loads(SELECTION.read_text())["units"] if u["metadata"]["id"] == "OM.P15")
         self.raw = (ROOT / self.p12["path"]).read_bytes()
 
     def test_regeneration_is_byte_stable(self):
@@ -445,21 +481,21 @@ class PublicSelectionPreparationTests(unittest.TestCase):
         self.assertEqual(generated, PREPARE.prepare_selection(ROOT, REVISION, all_units=True))
 
     def test_explicit_subset_keeps_known_missing_and_unselected_distinct(self):
-        selection = PREPARE.prepare_selection(ROOT, REVISION, ids=["OM.P12", "OM.P11", "OM.P15"])
-        self.assertEqual(["OM.P11", "OM.P12", "OM.P15"], [u["metadata"]["id"] for u in selection["units"]])
+        selection = PREPARE.prepare_selection(ROOT, REVISION, ids=["OM.P15", "OM.P14", "OM.P17"])
+        self.assertEqual(["OM.P14", "OM.P15", "OM.P17"], [u["metadata"]["id"] for u in selection["units"]])
         absent = {u["id"]: u for u in selection["unavailable_entries"]}
-        self.assertEqual("unavailable", absent["OM.P13"]["status"])
-        self.assertEqual("unavailable", absent["OM.P08"]["status"])
+        self.assertEqual("unavailable", absent["OM.P02"]["status"])
+        self.assertEqual("unavailable", absent["OM.P11"]["status"])
         self.assertEqual("guide", absent["OM.G04"]["kind"])
 
     def test_missing_selection_duplicate_ids_and_missing_body_are_rejected(self):
-        for kwargs in ({}, {"all_units": True, "ids": ["OM.P12"]},
-                       {"ids": ["OM.P12", "OM.P12"]}, {"ids": ["OM.P98"]}):
+        for kwargs in ({}, {"all_units": True, "ids": ["OM.P15"]},
+                       {"ids": ["OM.P15", "OM.P15"]}, {"ids": ["OM.P98"]}):
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                 PREPARE.prepare_selection(ROOT, REVISION, **kwargs)
 
     def test_duplicate_yaml_keys_are_rejected_at_all_depths(self):
-        mutations = [self.raw.replace(b"id: OM.P12", b"id: OM.P12\nid: OM.P12", 1),
+        mutations = [self.raw.replace(b"id: OM.P15", b"id: OM.P15\nid: OM.P15", 1),
                      self.raw.replace(b"  - type: continues_with", b"  - type: continues_with\n    type: continues_with", 1)]
         for raw in mutations:
             with self.subTest(raw=raw[:50]), self.assertRaisesRegex(ValueError, "Duplicate YAML key"):
@@ -492,7 +528,7 @@ class PublicSelectionPreparationTests(unittest.TestCase):
                 PREPARE.parse_metadata(raw)
 
     def test_safe_loader_rejects_executable_yaml_tags(self):
-        raw = self.raw.replace(b"id: OM.P12", b"id: !!python/object/apply:os.getcwd []", 1)
+        raw = self.raw.replace(b"id: OM.P15", b"id: !!python/object/apply:os.getcwd []", 1)
         with self.assertRaisesRegex(ValueError, "Unsupported or malformed YAML"):
             PREPARE.parse_metadata(raw)
 
@@ -501,6 +537,6 @@ class PublicSelectionPreparationTests(unittest.TestCase):
                    "--source-root", str(ROOT), "--source-revision", REVISION,
                    "--output", str(ROOT / self.p12["path"])]
         self.assertEqual(2, subprocess.run(command, capture_output=True).returncode)
-        rejected = subprocess.run(command + ["--ids", "OM.P12"], capture_output=True)
+        rejected = subprocess.run(command + ["--ids", "OM.P15"], capture_output=True)
         self.assertEqual(1, rejected.returncode)
         self.assertEqual(self.raw, (ROOT / self.p12["path"]).read_bytes())

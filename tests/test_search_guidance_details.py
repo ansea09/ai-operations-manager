@@ -66,9 +66,9 @@ class SearchGuidanceHelperTests(unittest.TestCase):
                 recovery = self.recover(query, empty=True, rejected=rejected, sections=set())
                 self.assertEqual([], recovery["suggestions"])
                 self.assertEqual([], recovery["entry_terms"])
-        available = {"OM.P14:result"}
+        available = {"OM.P16:result"}
         recovery = self.recover("parent task completion evidence", sections=available)
-        self.assertEqual(["OM.P14:result"], recovery["entry_terms"][0]["source_sections"])
+        self.assertEqual(["OM.P16:result"], recovery["entry_terms"][0]["source_sections"])
         self.assertFalse(any(row["kind"] == "question_route" for row in recovery["suggestions"]))
 
     def test_profile_notice_preserves_the_other_search_choices(self):
@@ -178,14 +178,14 @@ class SearchGuidanceLibraryTests(unittest.TestCase):
         self.assertEqual("ok", response["status"], response)
         data = response["data"]
         self.assertTrue(data["results"])
-        self.assertNotIn("OM.P14", {row["id"] for row in data["results"]})
+        self.assertNotIn("OM.P16", {row["id"] for row in data["results"]})
         self.assertEqual(query, data["recovery"]["effective_query"])
         choices = {row["query"]: row["request"] for row in data["recovery"]["suggestions"]
                    if row["kind"] == "english_query"}
         self.assertEqual({"completion evidence", "acceptance condition"}, set(choices))
         completion = self.library.call(choices["completion evidence"])
         self.assertEqual("ok", completion["status"], completion)
-        self.assertIn("OM.P14", {row["id"] for row in completion["data"]["results"]})
+        self.assertIn("OM.P16", {row["id"] for row in completion["data"]["results"]})
 
     def test_new_vocabulary_source_sections_are_available_in_the_public_snapshot(self):
         dictionary = json.loads(DICTIONARY_PATH.read_text())
