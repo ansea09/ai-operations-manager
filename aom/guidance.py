@@ -30,6 +30,18 @@ PARTIAL_STARTUP = (
     'before claiming a complete reading. OM.G05 supplies the workflow.'
 )
 
+PARTIAL_MATERIALS = (
+    'Client retrieval guidance (not source text): Follow data.next_request to continue this reading.'
+)
+
+
+def material_response(snapshot, data):
+    response = {'tool': 'read_materials', 'status': 'ok', 'snapshot': snapshot, 'data': data}
+    if data['next_request'] is not None:
+        response['client_guidance'] = PARTIAL_MATERIALS
+    return response
+
+
 UNAVAILABLE_STARTUP = (
     'Inspect the startup item error: the usage guide was not delivered. Report that limit and '
     'use the available catalogue; do not claim the guide was read.'

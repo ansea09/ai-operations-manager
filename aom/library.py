@@ -22,12 +22,13 @@ import weakref
 
 from . import __version__
 from .admission import serving_policy
-from .common import AOMError, canonical_bytes, sha256_bytes
+from .common import AOMError, canonical_bytes, response_json, sha256_bytes
 from .constraints import (IDENTIFIER, SECTION_IDENTIFIER, valid_topic, QUERY_LIMIT,
                           TOKEN_LIMIT, QUERY_INPUT_LIMIT, query_limit_details)
 from .snapshot import PUBLIC_SCOPE, PUBLIC_SCOPES, read_unit, verify_index, verify_snapshot
 from .search import SectionLookup, make_snippet, quorum_terms, quorum_threshold, search_phrase_query, search_terms
 from .situations import situation_suggestions
+from .guidance import material_response
 from .discovery import (browse_questions, discovery_sources, kind_label, profile_filter_context, profile_route, question_routes, recovery_needed, search_recovery,
                         situation_entries, software_subprofiles, SOFTWARE_OVERVIEW, software_decisions,
                         work_question_match, work_question_routes)
@@ -461,6 +462,8 @@ class Library:
                     error["filter_context"] = context
                 return {"tool": tool, "status": "error", "snapshot": snapshot, "error": error}
             data = self._dispatch(tool, args, snapshot, directory, handle, position)
+            if tool == 'read_materials':
+                return material_response(snapshot, deepcopy(data))
             if (tool == 'read_section' and args['publication'] == 'AOM.Library'
                     and args['section'] == SOFTWARE_OVERVIEW and policy['discover']
                     and not args.get('through') and not data['offset'] and data['complete']):
@@ -621,10 +624,14 @@ class Library:
                                        ('target', 'condition', 'result', 'reuse_or_stop')}
         return fit
 
-    def _section_entry(self, section, text, unit, handle, snapshot):
-        return {key: section[key] for key in ('id', 'key', 'title', 'level', 'parent_unit')} | {
+    def _section_entry(self, section, text, unit, handle, snapshot, *, include_request=False):
+        entry = {key: section[key] for key in ('id', 'key', 'title', 'level', 'parent_unit')} | {
             'citation': self._citation(unit, handle, snapshot, section=section['id'],
                                       span=source_range(text, section['start'], section['end']))}
+        if include_request:
+            entry['request'] = {'tool': 'read_section', 'arguments': {
+                'publication': unit['publication'], 'section': section['id'], 'expected_snapshot': snapshot}}
+        return entry
 
     def _routes(self, directory, guide, handle):
         text = self._text(directory, guide)
@@ -687,8 +694,7 @@ class Library:
         if index >= len(selected['units']):
             _invalid('Invalid material continuation position.')
         if wrap is None:
-            wrap = lambda data: {'tool': 'read_materials', 'status': 'ok',
-                                 'snapshot': snapshot, 'data': data}
+            wrap = lambda data: material_response(snapshot, data)
 
         def page(items, following):
             next_request = None
@@ -700,7 +706,7 @@ class Library:
                     'next_request': next_request}
 
         def fits(items, following):
-            return len(json.dumps(wrap(page(items, following)), ensure_ascii=False).encode('utf-8')) <= budget
+            return len(response_json(wrap(page(items, following))).encode('utf-8')) <= budget
 
         items = []
         while index < len(selected['units']):
@@ -857,7 +863,7 @@ class Library:
                 catalogue = self._catalogue(directory, handle, snapshot)
                 result = {'publication': publication, 'detail_level': 'full',
                         'unit': self._card(unit, handle, snapshot, catalogue),
-                        'sections': [self._section_entry(section, text, unit, handle, snapshot)
+                        'sections': [self._section_entry(section, text, unit, handle, snapshot, include_request=True)
                                      for section in parse_sections(text, uid)]}
                 guide = units.get('OM.G04')
                 if guide and guide['publication'] == publication:
@@ -1167,12 +1173,8 @@ class Library:
             if fit:
                 result['method_fit'] = fit
             if uid in exact:
-                matches = []
-                for section in exact[uid]:
-                    entry = self._section_entry(section, text, unit, handle, snapshot)
-                    entry["request"] = {"tool": "read_section", "arguments": {
-                        "publication": unit["publication"], "section": section["id"], "expected_snapshot": snapshot}}
-                    matches.append(entry)
+                matches = [self._section_entry(section, text, unit, handle, snapshot, include_request=True)
+                           for section in exact[uid]]
                 result["matching_section"] = matches[0]
                 if len(matches) > 1:
                     result["other_matching_sections"] = matches[1:]
