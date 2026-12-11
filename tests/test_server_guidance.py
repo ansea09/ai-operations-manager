@@ -272,6 +272,39 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 self.assertTrue(tool.annotations.read_only_hint)
             self.assertEqual('ok',self.data(await client.call_tool('read_section',self.args()))['status'])
 
+    async def test_clients_can_preserve_optional_related_method_requests(self):
+        async with self.session() as (client, initialized):
+            tools = (await client.list_tools()).tools
+            toc = next(tool for tool in tools if tool.name == 'get_table_of_contents')
+            self.assertIn('data.related_methods', toc.description)
+            self.assertIn('Publication menus may include', toc.description)
+            for name, guidance in (('initialize', initialized.instructions),
+                                   ('get_table_of_contents', toc.description)):
+                with self.subTest(surface=name):
+                    for term in ('selecting fields', 'related_methods', 'link context or authored condition',
+                                 'complete request', 'publication', 'expected_snapshot'):
+                        self.assertIn(term, guidance)
+                    self.assertRegex(guidance, r'Follow a related-method request only if it applies\b')
+                    self.assertRegex(guidance, r'\bnext_request continues the selected reading\b')
+                    self.assertNotRegex(guidance, r'(?i)\b(?:follow|read|execute)\s+(?:all|every)\s+related')
+
+            public = self.data(await client.call_tool('get_table_of_contents', {
+                'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}))
+            self.assertEqual('ok', public['status'])
+            self.assertTrue(public['data']['situation_entries'])
+            self.assertEqual(35, len(public['data']['scenarios']))
+
+        subset = self.root / 'subset'
+        snapshot = build(ROOT / 'examples/i1/s1', Path('selection.json'), subset)['snapshot']
+        activate(subset, snapshot, None)
+        async with self.session(create_app(subset), 'http://localhost:8765') as (client, _):
+            example = self.data(await client.call_tool('get_table_of_contents', {
+                'publication': 'FIX.LIBRARY', 'expected_snapshot': snapshot}))
+            self.assertEqual('ok', example['status'])
+            self.assertTrue(example['data']['sections'])
+            self.assertNotIn('situation_entries', example['data'])
+            self.assertNotIn('scenarios', example['data'])
+
     async def test_three_first_use_choices_are_discoverable_without_skills(self):
         async with self.session() as (client, initialized):
             discovered = await client.list_tools()
