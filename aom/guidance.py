@@ -31,8 +31,8 @@ PARTIAL_STARTUP = (
 )
 
 RELATED_METHOD_PROJECTION = (
-    'When selecting fields or shortening a response, preserve the link context or authored condition '
-    'and the complete request, including publication and expected_snapshot, for each related_methods entry you consider. '
+    'When selecting fields or shortening a response, keep the link context or authored condition '
+    'and complete request (publication, expected_snapshot) of any related_methods entry you consider. '
     'Follow a related-method request only if it applies. A read_materials next_request continues the selected reading.'
 )
 

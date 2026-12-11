@@ -29,17 +29,24 @@ DESCRIPTIONS = {
                           'Omit the argument for status only. ' + SCENARIO_ENTRY +
                           ' Identify the edition, source revisions and coverage.'),
     'list_publications': 'List publications available for discovery in this edition.',
-    'get_table_of_contents': 'Discover compact cards, publication-wide subject and type counts and separate domain profiles. For Software Operations, overview opens a short menu with pinned decision_entries. Subprofiles show a decision question, guide title and pinned read of the full guide. Type case means a worked example. G05 helps prepare a case review. G16 covers administrative cases. Publication contents may offer data.situation_entries for a reader to choose an observation or proposed change and open its pinned section, and data.scenarios for admitted scenarios with pinned requests. Supply unit for full metadata and pinned read_section requests for its sections. route="OM.G04" returns diagnostic questions; a returned route ID gives conditions and optional reading requests. routes batches 1–8 unique anchored route IDs with individual outcomes, bounded to 128 KiB; split an oversized request. unit, route and routes are mutually exclusive. Keep expected_snapshot. Omitted details are not absent sources or relations; route conditions are not case findings.',
+    'get_table_of_contents': (
+        'Browse cards, subject/type counts and profiles. Software overview offers pinned decision_entries. '
+        'Subprofiles show the question, guide title and pinned full read. case means worked example. '
+        'G05 covers case review. G16 covers administrative cases. Publication menus include '
+        'data.situation_entries and pinned data.scenarios. '
+        'Use unit for full metadata, pinned section reads and available data.related_methods. '
+        'Use route="OM.G04" for diagnostic questions, then its route ID for conditions and optional reads. '
+        'routes batches 1–8 unique anchored IDs (128 KiB max) with separate outcomes. Split oversized batches. '
+        'unit, route and routes are mutually exclusive. Keep expected_snapshot. '
+        'Omitted sources or relations may exist. Route conditions are not findings. '
+        + RELATED_METHOD_PROJECTION
+    ),
     'search': 'Use query (not q) for an ID, heading or English search (stemmed AND with quorum fallback); optional publication filters one publication. Open matching_section.request for an exact hit; compare other_matching_sections for repeated headings. data.total_matches counts materials. For an English or Russian situation, inspect data.situation_suggestions separately: when status is clarify, ask its question if unanswered; check each candidate’s kind and when, and open its pinned request. Also inspect data.question_routes, method_fit.when and method_fit.work_product, and read the complete material before use. situation_entries and browse_questions offer optional pinned reads. Limits: 512 chars, 32 terms (4096 intake). Send only general operational terms without personal data or internal records. See error.recovery on rejection, data.recovery after no matches, and data.filter_context for profile filters. Type case means worked example. Use detail_level="full" for metadata.',
     'read_pattern': 'Read a pattern by pattern_id at expected_snapshot (pattern IDs only, e.g. OM.P12; for guide/model/case/tradeoff IDs or ID:section subsections, call read_section directly or follow error.next_request). detail_level defaults to compact (canonical text, compact metadata, metadata_request); pass detail_level="full" for detailed metadata. Omit limit and offset for the full body; otherwise assemble portions using next_offset. Use read_materials for several selected complete units.',
     'read_section': 'Read publication and section at expected_snapshot; optional through selects an inclusive range within one unit. detail_level defaults to compact (canonical text, compact metadata, metadata_request); pass detail_level="full" for detailed metadata. Omit limit and offset for all selected text; otherwise assemble portions using next_offset. A complete section is not a complete unit. Use read_materials for selected complete units.',
     'read_materials': 'Read 1–16 unique full unit IDs in one publication at expected_snapshot. detail_level defaults to compact; full adds detailed metadata without changing canonical text. max_bytes bounds application JSON (4096–131072; default 32768). Inspect each item status, assemble text portions, and follow the exact next_request until complete. Keep snapshot, units, level and budget unchanged with cursor. Read only needed units; complete delivery is not proof of reading or application.',
     'backlinks': 'Find incoming mentions and authored relations, plus outgoing authored connections. Retain their condition, receiving result and reuse or stop boundary.',
 }
-
-DESCRIPTIONS['get_table_of_contents'] += (
-    ' A unit response can include data.related_methods. ' + RELATED_METHOD_PROJECTION
-)
 
 for _reader in ('read_pattern', 'read_section', 'read_materials'):
     DESCRIPTIONS[_reader] += (
