@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from aom.admission import policy_record, record_disposition
 from aom.build import build
-from aom.common import sha256_bytes
+from aom.common import response_json, sha256_bytes
 from aom.editorial import EDITORIAL_GUIDANCE
 from aom.library import Library
 from aom.snapshot import AUTHORED_SELECTION_VERSION
@@ -57,7 +57,7 @@ The scope is unchanged; the relevant evidence can be reused.
 
 
 def response_bytes(response):
-    return len(json.dumps(response, ensure_ascii=False).encode('utf-8'))
+    return len(response_json(response).encode('utf-8'))
 
 
 class EfficientReadingTests(unittest.TestCase):
@@ -145,7 +145,9 @@ class EfficientReadingTests(unittest.TestCase):
                     self.assertEqual(len(texts[item['id']]), body['next_offset'])
             if data['complete']:
                 self.assertIsNone(data['next_request'])
+                self.assertNotIn('client_guidance', response)
                 return texts, completed, pages
+            self.assertIn('data.next_request', response['client_guidance'])
             request = data['next_request']
             self.assertEqual('read_materials', request['tool'])
             self.assertEqual(self.snapshot, request['arguments']['expected_snapshot'])
@@ -495,6 +497,37 @@ class PublicEfficientReadingTests(unittest.IsolatedAsyncioTestCase):
         activate(cls.store, cls.snapshot, None)
         cls.library = Library(cls.store, public_origin='https://efficient.example')
 
+    def test_all_public_toc_sections_offer_pinned_requests_within_response_bound(self):
+        args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}
+
+        def toc(**extra):
+            response = self.library.call({'tool': 'get_table_of_contents', 'arguments': {**args, **extra}})
+            self.assertLessEqual(response_bytes(response), 131072)
+            return response
+
+        publication = toc()
+        self.assertEqual('ok', publication['status'])
+        self.assertEqual(57, len(publication['data']['sections']))
+        seen = set()
+        for card in publication['data']['sections']:
+            response = toc(unit=card['id'])
+            self.assertEqual('ok', response['status'])
+            for section in response['data']['sections']:
+                self.assertEqual({'tool': 'read_section', 'arguments': {**args, 'section': section['id']}},
+                                 section['request'])
+                seen.add(section['id'])
+        self.assertEqual(634, len(seen))
+
+        sections = toc(unit='OM.G09')['data']['sections']
+        release = next(section for section in sections if section['id'] == 'OM.G09:release-decision')
+        delivered = self.library.call(release['request'])
+        self.assertEqual('ok', delivered['status'])
+        self.assertEqual(release['citation'], delivered['data']['citation'])
+        missing = self.library.call({'tool': 'read_section', 'arguments': {
+            **args, 'section': 'OM.G09:absent-from-this-edition'}})
+        self.assertEqual('not_found', missing['error']['code'])
+        self.assertEqual('not_found', toc(unit='OM.Z99')['error']['code'])
+
     def test_public_startup_delivers_canonical_guide_in_single_call(self):
         response = self.library.call({'tool': 'get_corpus_status', 'arguments': {'include_guide': True}})
         self.assertEqual('ok', response['status'], response)
@@ -624,15 +657,39 @@ class PublicEfficientReadingTests(unittest.IsolatedAsyncioTestCase):
                         self.assertNotIn('client_guidance', started_body)
                         self.assertEqual(EDITORIAL_GUIDANCE, started_body['editorial_guidance'])
                         arguments = {'publication': 'AOM.Library', 'units': ['OM.G05'],
-                                     'expected_snapshot': self.snapshot, 'max_bytes': 32768}
+                                     'expected_snapshot': self.snapshot, 'max_bytes': 65536}
                         result = await client.call_tool('read_materials', arguments)
                         self.assertFalse(result.is_error)
                         self.assertIsNone(result.structured_content)
                         self.assertEqual(1, len(result.content))
-                        self.assertLessEqual(len(result.content[0].text.encode('utf-8')), 32768)
+                        self.assertLessEqual(len(result.content[0].text.encode('utf-8')), 65536)
                         result_body = json.loads(result.content[0].text)
                         self.assertEqual('compact', result_body['data']['detail_level'])
                         self.assertEqual('OM.G05', result_body['data']['items'][0]['id'])
+                        self.assertNotIn('client_guidance', result_body)
+                        request = {**arguments, 'units': ['OM.G09'], 'max_bytes': 8192}
+                        text, next_offset = '', 0
+                        while request:
+                            response = await client.call_tool('read_materials', request)
+                            self.assertFalse(response.is_error)
+                            wire = response.content[0].text
+                            self.assertLessEqual(len(wire.encode('utf-8')), 8192)
+                            body = json.loads(wire)
+                            page = body['data']['items'][0]['data']
+                            self.assertEqual(next_offset, page['offset'])
+                            text += page['text']
+                            next_offset = page['next_offset']
+                            if body['data']['complete']:
+                                self.assertNotIn('client_guidance', body)
+                                self.assertEqual(page['selection_sha256'], sha256_bytes(text.encode('utf-8')))
+                                self.assertIsNone(body['data']['next_request'])
+                                break
+                            self.assertIn('data.next_request', body['client_guidance'])
+                            following = body['data']['next_request']
+                            self.assertEqual('read_materials', following['tool'])
+                            self.assertEqual(self.snapshot, following['arguments']['expected_snapshot'])
+                            self.assertGreater(next_offset, page['offset'])
+                            request = following['arguments']
 
 
 if __name__ == '__main__':

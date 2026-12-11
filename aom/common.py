@@ -29,5 +29,12 @@ def canonical_bytes(value) -> bytes:
                       separators=(",", ":"), allow_nan=False).encode("utf-8")
 
 
+def response_json(response: dict) -> str:
+    if response.get('tool') == 'read_materials' and 'client_guidance' in response:
+        # Leave room for both the continuation guidance and the material text.
+        return json.dumps(response, ensure_ascii=False, separators=(',', ':'))
+    return json.dumps(response, ensure_ascii=False)
+
+
 def sha256_bytes(value: bytes) -> str:
     return hashlib.sha256(value).hexdigest()

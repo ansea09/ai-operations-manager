@@ -60,7 +60,10 @@ class EditorialGuidanceTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(1, len(response.content))
         self.assertEqual('text', response.content[0].type)
         self.assertEqual(expected['status'] != 'ok', response.is_error)
-        self.assertNotIn('client_guidance', expected)
+        if expected['tool'] == 'read_materials' and expected.get('data', {}).get('next_request'):
+            self.assertIn('data.next_request', expected['client_guidance'])
+        else:
+            self.assertNotIn('client_guidance', expected)
         self.assertNotIn('editorial_guidance', expected)
         expected_envelope = dict(expected)
         hint = response_guidance(expected)
