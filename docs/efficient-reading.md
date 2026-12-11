@@ -39,7 +39,7 @@ This is a request shape for two known candidate methods, not a recommendation to
   "tool": "read_materials",
   "arguments": {
     "publication": "AOM.Library",
-    "units": ["OM.P12", "OM.P13"],
+    "units": ["OM.P15", "OM.P02"],
     "expected_snapshot": "<snapshot returned by status>",
     "detail_level": "compact",
     "max_bytes": 32768

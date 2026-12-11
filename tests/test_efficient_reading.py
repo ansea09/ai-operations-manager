@@ -510,38 +510,38 @@ class PublicEfficientReadingTests(unittest.IsolatedAsyncioTestCase):
             return next(r for r in data['related_methods'] if r['request']['arguments']['section'] == section)
 
         pattern = self.library.call({'tool': 'read_pattern', 'arguments': {
-            'pattern_id': 'OM.P03', 'expected_snapshot': self.snapshot}})['data']
-        p03 = to('OM.P10', pattern)
-        self.assertEqual('continuation', p03['kind'])
+            'pattern_id': 'OM.P06', 'expected_snapshot': self.snapshot}})['data']
+        from_constraint = to('OM.P13', pattern)
+        self.assertEqual('continuation', from_constraint['kind'])
         self.assertEqual('A material unresolved intervention effect warrants an authorized distinguishing trial.',
-                         p03['condition'])
-        self.assertEqual({'tool': 'read_section', 'arguments': {**args, 'section': 'OM.P10'}}, p03['request'])
-        target = self.library.call(p03['request'])['data']
+                         from_constraint['condition'])
+        self.assertEqual({'tool': 'read_section', 'arguments': {**args, 'section': 'OM.P13'}}, from_constraint['request'])
+        target = self.library.call(from_constraint['request'])['data']
         self.assertTrue(target['complete'])
         self.assertEqual(0, target['offset'])
-        self.assertEqual('OM.P10', target['id'])
+        self.assertEqual('OM.P13', target['id'])
 
         route = call('read_section', section='OM.G18:decision-routes-and-reopen')
-        self.assertEqual(141, to('OM.P10', route)['source_line'])
-        self.assertEqual('source_link', to('OM.P10', route)['kind'])
+        self.assertEqual(141, to('OM.P13', route)['source_line'])
+        self.assertEqual('source_link', to('OM.P13', route)['kind'])
         self.assertEqual('OM.G09:release-decision', to('OM.G09:release-decision', route)['request']['arguments']['section'])
         self.assertNotIn('related_methods', call('read_section', section='OM.G18', limit=200))
-        self.assertEqual(p03, to('OM.P10', call('get_table_of_contents', unit='OM.P03')))
+        self.assertEqual(from_constraint, to('OM.P13', call('get_table_of_contents', unit='OM.P06')))
 
-        batch = call('read_materials', units=['OM.G18', 'OM.P20'], max_bytes=65536)
+        batch = call('read_materials', units=['OM.G18', 'OM.P22'], max_bytes=65536)
         self.assertTrue(batch['complete'])
-        self.assertEqual('source_link', to('OM.P10', batch['items'][0]['data'])['kind'])
-        p20 = to('OM.P10', batch['items'][1]['data'])
-        self.assertEqual('continuation', p20['kind'])
-        self.assertIn('bounded comparison', p20['condition'])
-        self.assertEqual('OM.P10', self.library.call(p20['request'])['data']['id'])
+        self.assertEqual('source_link', to('OM.P13', batch['items'][0]['data'])['kind'])
+        from_indicators = to('OM.P13', batch['items'][1]['data'])
+        self.assertEqual('continuation', from_indicators['kind'])
+        self.assertIn('bounded comparison', from_indicators['condition'])
+        self.assertEqual('OM.P13', self.library.call(from_indicators['request'])['data']['id'])
         schema = json.loads((ROOT / 'schemas/application-contract.schema.json').read_text())
         self.assertEqual([], validate(batch, schema['$defs']['read_materials_data'], schema))
 
     def test_related_methods_require_admitted_destinations_and_real_links(self):
         _, handle = self.library._admitted_handle()
         source = handle.units['OM.G18']
-        path = handle.entries['OM.P10']['path'].rsplit('/', 1)[-1]
+        path = handle.entries['OM.P13']['path'].rsplit('/', 1)[-1]
         body = f"""---
 path: '[Metadata](../patterns/{path})'
 ---
@@ -551,7 +551,7 @@ path: '[Metadata](../patterns/{path})'
 ~~~
 
 Leave `[Code](../patterns/{path})` and ![Image](../patterns/{path}) inert.
-[Missing](../patterns/{path}#OM.P10:missing)
+[Missing](../patterns/{path}#OM.P13:missing)
 [Wrong parent](../patterns/{path}#OM.G09:release-decision)
 [Not admitted](../patterns/withdrawn.md)
 [External](https://example.org/{path})
@@ -560,7 +560,7 @@ Leave `[Code](../patterns/{path})` and ![Image](../patterns/{path}) inert.
         routes = self.library._related_methods(source, body, handle, self.snapshot)
         self.assertEqual(['Admitted route'], [r['label'] for r in routes])
         pin = routes[0]['request']
-        self.assertEqual('OM.P10', self.library.call(pin)['data']['id'])
+        self.assertEqual('OM.P13', self.library.call(pin)['data']['id'])
         pin['arguments']['expected_snapshot'] = '0' * 64
         self.assertEqual('snapshot_mismatch', self.library.call(pin)['error']['code'])
 
@@ -574,7 +574,7 @@ Leave `[Code](../patterns/{path})` and ![Image](../patterns/{path}) inert.
 
         publication = toc()
         self.assertEqual('ok', publication['status'])
-        self.assertEqual(57, len(publication['data']['sections']))
+        self.assertEqual(59, len(publication['data']['sections']))
         seen = set()
         for card in publication['data']['sections']:
             response = toc(unit=card['id'])
@@ -583,7 +583,7 @@ Leave `[Code](../patterns/{path})` and ![Image](../patterns/{path}) inert.
                 self.assertEqual({'tool': 'read_section', 'arguments': {**args, 'section': section['id']}},
                                  section['request'])
                 seen.add(section['id'])
-        self.assertEqual(634, len(seen))
+        self.assertEqual(655, len(seen))
 
         sections = toc(unit='OM.G09')['data']['sections']
         release = next(section for section in sections if section['id'] == 'OM.G09:release-decision')
@@ -650,11 +650,11 @@ Leave `[Code](../patterns/{path})` and ![Image](../patterns/{path}) inert.
             'list_publications': {**pinned, 'limit': 1},
             'get_table_of_contents': {**pinned, 'publication': 'AOM.Library'},
             'search': {**pinned, 'query': 'work request', 'detail_level': 'compact'},
-            'read_pattern': {**pinned, 'pattern_id': 'OM.P13', 'detail_level': 'compact'},
+            'read_pattern': {**pinned, 'pattern_id': 'OM.P02', 'detail_level': 'compact'},
             'read_section': {**pinned, 'publication': 'AOM.Library', 'section': 'OM.G05'},
             'read_materials': {**pinned, 'publication': 'AOM.Library', 'units': ['OM.G05'],
                                'detail_level': 'compact', 'max_bytes': 4096},
-            'backlinks': {**pinned, 'id': 'OM.P13'},
+            'backlinks': {**pinned, 'id': 'OM.P02'},
         }
         origin = 'https://efficient.example'
         app = create_app(self.store, public=PublicHosting(origin, burst=1000, rate_per_second=1000))

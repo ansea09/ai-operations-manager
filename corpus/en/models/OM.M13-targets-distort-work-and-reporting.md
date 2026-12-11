@@ -30,7 +30,7 @@ source_refs:
     description: See the bibliography for the sources used in this model. The examples are constructed.
 relations:
   - type: explains
-    target: OM.P18
+    target: OM.P20
     note: Supplies a candidate explanation when the observed population or report changes under a target or allocation rule.
   - type: shows_boundary
     target: OM.M12
@@ -117,7 +117,7 @@ If bad-news reports become earlier after a governance change, qualify what chang
 <a id="OM.M13:usable-return-burden-and-short-path"></a>
 ## Usable return, burden and short path
 
-Return **number/event → purpose and population → actual decision holder and consequence → observed work or recording change → supported mechanism and serious rival → independent check → retained rule or proposed bounded change → receiving owner and review condition**. Keep facts, participant accounts and hypotheses distinguishable. [OM.P18](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md) provides the procedure when the discrepancy changes an operating response.
+Return **number/event → purpose and population → actual decision holder and consequence → observed work or recording change → supported mechanism and serious rival → independent check → retained rule or proposed bounded change → receiving owner and review condition**. Keep facts, participant accounts and hypotheses distinguishable. [OM.P20](../patterns/OM.P20-interpret-operating-signals-and-choose-a-response.md) provides the procedure when the discrepancy changes an operating response.
 
 Compare the full burden of changing governance: preparing forecasts, reviewing permissions, reconciling reports, maintaining parallel meanings, training decision holders, transition work and displaced service. Keep lawful and agreed resource limits, acceptance criteria and independent protections in force. A lower administrative burden is not sufficient if the alternative loses a necessary allocation or service decision. Conversely, creating several new reporting systems is unnecessary when one record can preserve distinct meanings and rights.
 

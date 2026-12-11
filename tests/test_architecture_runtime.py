@@ -304,15 +304,15 @@ class PublicRuntimeBudgetTests(unittest.TestCase):
         self.assertFalse(any(p.name == "index.sqlite" for p in all_reads))
 
         _, _, default_reads = observe_reads(
-            lambda: self._call(library, "read_pattern", pattern_id="OM.P05", expected_snapshot=self.snapshot)
+            lambda: self._call(library, "read_pattern", pattern_id="OM.P08", expected_snapshot=self.snapshot)
         )
         self.assertEqual(0, default_reads.count("OM.G08"))
-        self.assertEqual(["OM.P05"], default_reads)
+        self.assertEqual(["OM.P08"], default_reads)
 
         def warm_sequence():
             self._call(library, "get_corpus_status")
-            self._call(library, "read_pattern", pattern_id="OM.P05", expected_snapshot=self.snapshot, detail_level="full")
-            self._call(library, "read_pattern", pattern_id="OM.P05", expected_snapshot=self.snapshot, limit=7, detail_level="full")
+            self._call(library, "read_pattern", pattern_id="OM.P08", expected_snapshot=self.snapshot, detail_level="full")
+            self._call(library, "read_pattern", pattern_id="OM.P08", expected_snapshot=self.snapshot, limit=7, detail_level="full")
             return self._call(library, "search", query="throughput", limit=2, detail_level="compact")["data"]
 
         _, _, first_reads = observe_reads(warm_sequence)
@@ -322,7 +322,7 @@ class PublicRuntimeBudgetTests(unittest.TestCase):
         repeat_page, _, repeat_reads = observe_reads(warm_sequence)
         repeat_ids = [item["id"] for item in repeat_page["results"]]
         self.assertEqual(0, repeat_reads.count("OM.G08"))
-        self.assertEqual(["OM.P05", "OM.P05"] + repeat_ids, repeat_reads)
+        self.assertEqual(["OM.P08", "OM.P08"] + repeat_ids, repeat_reads)
 
         with patch("aom.search.unicodedata.normalize", wraps=unicodedata.normalize) as norm_spy:
             broad_page, _, broad_reads = observe_reads(
@@ -373,10 +373,10 @@ class PublicRuntimeBudgetTests(unittest.TestCase):
             restored_reads.append(path)
             return original(path)
 
-        self._call(library, "backlinks", id="OM.P05", expected_snapshot=self.snapshot)
+        self._call(library, "backlinks", id="OM.P08", expected_snapshot=self.snapshot)
         with patch.object(Path, "read_bytes", tracked_restored):
-            restored = self._call(library, "backlinks", id="OM.P05", expected_snapshot=self.snapshot)
-        self.assertEqual(indexed_responses["OM.P05"], restored)
+            restored = self._call(library, "backlinks", id="OM.P08", expected_snapshot=self.snapshot)
+        self.assertEqual(indexed_responses["OM.P08"], restored)
         self.assertEqual([], [p.stem for p in restored_reads if p.parent.name == "content"])
 
 

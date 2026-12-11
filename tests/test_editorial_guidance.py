@@ -151,10 +151,10 @@ class EditorialGuidanceTests(unittest.IsolatedAsyncioTestCase):
             'list_publications': pinned,
             'get_table_of_contents': {**pinned, 'publication': 'AOM.Library'},
             'search': {**pinned, 'query': 'work request'},
-            'read_pattern': {**pinned, 'pattern_id': 'OM.P13'},
+            'read_pattern': {**pinned, 'pattern_id': 'OM.P02'},
             'read_section': {**pinned, 'publication': 'AOM.Library', 'section': 'OM.G05'},
             'read_materials': {**pinned, 'publication': 'AOM.Library', 'units': ['OM.G05']},
-            'backlinks': {**pinned, 'id': 'OM.P13'},
+            'backlinks': {**pinned, 'id': 'OM.P02'},
         }
         async with self.session() as (client, _):
             discovered = (await client.list_tools()).tools

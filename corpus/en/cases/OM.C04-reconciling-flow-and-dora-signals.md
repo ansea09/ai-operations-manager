@@ -33,22 +33,22 @@ relations:
     target: OM.G18
     note: Applies the five-metric DORA model, clock-boundary qualification, batching math and client-niche checks to one constructed software pipeline.
   - type: illustrates
-    target: OM.P20
+    target: OM.P22
     note: Replaces vanity commit counts and truncated platform charts with a decision-bound indicator contract, minute/hour clocks and a PolicyPin.
   - type: illustrates
-    target: OM.P02
+    target: OM.P04
     note: Reconstructs full Change Lead Time from first branch commit, separates batch-holding wait, accounts for zero-deploy days and keeps Ready-for-Release items in open flow.
   - type: illustrates
-    target: OM.P18
+    target: OM.P20
     note: Interprets the post-gate trade-off between eliminated transport failures and longer batch wait alongside avoidable loss in a constrained client niche.
   - type: shows_boundary
-    target: OM.P05
+    target: OM.P08
     note: Single-concurrency deployment serialization protects release verification without turning cached checks into a DBR prepared-work buffer.
 ---
 
 # OM.C04 — Reconciling Flow and DORA Signals in a Batched Software Pipeline
 
-This is a constructed teaching case. Every timestamp, deployment batch, tracker record and client-niche limit below is a supplied assumption licensed under CC BY 4.0; no private or enterprise records are used. It shows how an engineering lead can reconcile conflicting flow and DORA signals using [OM.G18](../overview/software-delivery-telemetry.md), [OM.P20](../patterns/OM.P20-choose-operating-indicators-targets-and-comparisons.md), [OM.P02](../patterns/OM.P02-qualify-the-evidence.md), [OM.P18](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md) and [OM.P05](../patterns/OM.P05-protect-shared-capacity-and-control-release.md).
+This is a constructed teaching case. Every timestamp, deployment batch, tracker record and client-niche limit below is a supplied assumption licensed under CC BY 4.0; no private or enterprise records are used. It shows how an engineering lead can reconcile conflicting flow and DORA signals using [OM.G18](../overview/software-delivery-telemetry.md), [OM.P22](../patterns/OM.P22-choose-operating-indicators-targets-and-comparisons.md), [OM.P04](../patterns/OM.P04-qualify-the-evidence.md), [OM.P20](../patterns/OM.P20-interpret-operating-signals-and-choose-a-response.md) and [OM.P08](../patterns/OM.P08-protect-shared-capacity-and-control-release.md).
 
 <a id="OM.C04:scenario-and-decision-question"></a>
 ## Scenario and decision question
@@ -85,15 +85,15 @@ Additional open work at the Friday `24:00 UTC` cutoff:
 <a id="OM.C04:step-by-step-reconciliation"></a>
 ## Step-by-step reconciliation across AOM methods
 
-1. **Qualify the clocks, populations and batch medians ([OM.P02](../patterns/OM.P02-qualify-the-evidence.md), [OM.G18](../overview/software-delivery-telemetry.md)):**
-   - **Calendar-day collapse:** inclusive calendar days report `"1 day"` for all six shipped items, masking a `2.6×` spread (`50` vs `130` minutes). Minute-level clocks are required ([OM.P20](../patterns/OM.P20-choose-operating-indicators-targets-and-comparisons.md)).
+1. **Qualify the clocks, populations and batch medians ([OM.P04](../patterns/OM.P04-qualify-the-evidence.md), [OM.G18](../overview/software-delivery-telemetry.md)):**
+   - **Calendar-day collapse:** inclusive calendar days report `"1 day"` for all six shipped items, masking a `2.6×` spread (`50` vs `130` minutes). Minute-level clocks are required ([OM.P22](../patterns/OM.P22-choose-operating-indicators-targets-and-comparisons.md)).
    - **Platform `CLT` truncation and non-additive medians:** the platform widget started its clock at `merged_at`, reporting `P50(Merge → Live) = (20 + 95) / 2 = 57.5` minutes. Meanwhile `P50(First Commit → Merge) = (25 + 30) / 2 = 27.5` minutes (`PR6`'s large AI-generated diff took `90` minutes in review). Adding the two stage medians gives `27.5 + 57.5 = 85` minutes, whereas true per-change `P50(First Commit → Live)` across `[50, 55, 100, 120, 120, 130]` is **`(100 + 120) / 2 = 110` minutes**. Fast PRs (`PR1`, `PR3`, `PR5`) waited `95–115` minutes for a batch window, so stage medians do not add.
    - **Zero-deploy days in `DF`:** dividing `3` deployments by `3` active days falsely reported `1.0/day`. Across the full `5`-day window (including `2` `zero_days`), channel `DF` is **`3 / 5 = 0.6` deployments/day** (`6` shipped changes = `1.2` changes/day).
    - **Unshipped and paused `WIP`:** overlapping the development exit with release-queue intake keeps `W7` (`36h`) and `W8` (`28h`) in open `WIP` rather than `"Done"`, and keeps `W9` (`50h` total age, `30h` blocked in `reason log`) visible. True shipped throughput is `6` changes, not `8`.
-2. **Designate indicator roles, non-Scrum unit rules and `PolicyPin` ([OM.P20](../patterns/OM.P20-choose-operating-indicators-targets-and-comparisons.md)):**
+2. **Designate indicator roles, non-Scrum unit rules and `PolicyPin` ([OM.P22](../patterns/OM.P22-choose-operating-indicators-targets-and-comparisons.md)):**
    - Because the team runs Kanban rather than Scrum, the flow unit is the `DoW`-defined `Service Change` (`W1`–`W9`) from intake to verified audience availability—not a Scrum `PBI` or developer subtask.
    - `gate-v2` on Monday `00:00 UTC` is a **`PolicyPin`**: pre-Monday (`45`-minute median `CLT`, `20%` `CFR`) and post-Monday (`110`-minute median `CLT` under 2-day batching) belong to different operating regimes and are never averaged together.
-3. **Interpret the regime trade-off and niche loss inside tolerance ([OM.P18](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md#OM.P18:variant-review-period-performance-and-regime-changes), [OM.P05](../patterns/OM.P05-protect-shared-capacity-and-control-release.md)):**
+3. **Interpret the regime trade-off and niche loss inside tolerance ([OM.P20](../patterns/OM.P20-interpret-operating-signals-and-choose-a-response.md#OM.P20:variant-review-period-performance-and-regime-changes), [OM.P08](../patterns/OM.P08-protect-shared-capacity-and-control-release.md)):**
    - **Immediate protection:** `D3`'s `11 KiB` payload caused a real user-facing failure in the `Handheld Scanner v2` niche despite `HTTP 200` transport health (`avoidable loss inside formal transport tolerance`). Trigger immediate remediation for that niche rather than pointing to `"0% platform CFR"`.
    - **Trade-off diagnosis:** `CLT` rose from `45` to `110` minutes not because the automated check itself took an hour (the `WIP = 1` gate runs in `10` minutes and reuses cached check results on unchanged builds per [OM.M10](../models/OM.M10-configuration-churn-and-revalidation-loops.md)—which is check reuse, not a DBR prepared-work buffer), but because changes waited up to two days for manual batch release (`PR1`, `PR3`, `PR5`) and `W7`–`W8` waited over the weekend.
 
@@ -145,7 +145,7 @@ Expected output is `55/2 115/2 85 110 3/5 2/5 45`.
 
 The engineering lead brings a one-page operating note to Monday's review:
 - **Established facts (`gate-v2` window):** `6` changes reached production (`W7`, `W8` remain unshipped in `Ready for Release`; `W9` remains in `WIP` on hold at `50h` age); true `CLT P50` is `110` minutes (not `57.5` minutes or `"1 day"`), driven by batch-holding wait (`15–115` minutes) and one oversized `90`-minute AI PR review (`PR6`); `D3` broke `Handheld Scanner v2` (`8 KiB` payload limit), requiring `45` minutes `FDRT` and `2/5` (`40%`) `DRR`.
-- **Supported actions:** (1) add an `8 KiB` contract check for the `Handheld Scanner v2` niche to the automated pre-deploy suite (`OM.P20` paired niche protection); (2) fix the tracker board so `Done` requires verified production availability and `On Hold` stays in `WIP` with a `reason log` (`OM.P02`); (3) run a bounded two-week trial under [OM.P10](../patterns/OM.P10-test-a-practice-change-and-decide-what-to-keep.md) testing smaller AI PR slices and daily deployment windows so `W7`–`W8` do not wait across multiple days.
+- **Supported actions:** (1) add an `8 KiB` contract check for the `Handheld Scanner v2` niche to the automated pre-deploy suite (`OM.P22` paired niche protection); (2) fix the tracker board so `Done` requires verified production availability and `On Hold` stays in `WIP` with a `reason log` (`OM.P04`); (3) run a bounded two-week trial under [OM.P13](../patterns/OM.P13-test-a-practice-change-and-decide-what-to-keep.md) testing smaller AI PR slices and daily deployment windows so `W7`–`W8` do not wait across multiple days.
 - **Lowers when / Reopen if:** confidence lowers if unlinked hotfixes bypass the deployment log or if commit timestamps lack timezone normalization; reopen the `PolicyPin` baseline whenever batch cadence, PR size rules or mandatory niche checks change.
 
 <a id="OM.C04:attribution"></a>

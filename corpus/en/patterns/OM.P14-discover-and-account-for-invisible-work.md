@@ -1,5 +1,5 @@
 ---
-id: OM.P11
+id: OM.P14
 kind: pattern
 title: Discover and Account for Invisible Work
 version: 0.3.9
@@ -26,28 +26,28 @@ source_refs:
     url: https://github.com/ailev/FPF/blob/6888fbeafda36109c23755ae3bf8869c82d9cfc0/DPFs/Management%20DPF%20Suite/OPERATIONS-MANAGEMENT-PRINCIPLES-FRAMEWORK.md?plain=1#L5057-L5265
 relations:
   - type: continues_with
-    target: OM.P12
-    note: Use P12 when the material question is unclaimed continuation across a handoff.
+    target: OM.P15
+    note: Use P15 when the material question is unclaimed continuation across a handoff.
     condition: "The work reconciliation identifies a necessary continuation without established responsibility."
     result: "The identified work or request, its supported necessity, transfer evidence and specific unclaimed continuation."
     reuse_or_stop: "Reuse established queue ownership; stop when the actual receiving rule already assigns the continuation."
   - type: requires_result
-    target: OM.P16
+    target: OM.P18
     note: Use only when the observed receiving work needs reconstruction.
     condition: "The invisible-work account depends on unresolved actual use or adaptation of a supplied product."
     result: "A bounded observed receiving episode, adaptations and supported extra work with evidence limits."
     reuse_or_stop: "Reuse adequate use evidence; commission observation only when the missing contribution changes the operating account."
   - type: requires_result
-    target: OM.P17
+    target: OM.P19
     note: Use only when the practice-support contribution needs qualification.
     condition: "Accounting for practice-support work requires a qualification of the receiving capability or support claim."
     result: "A bounded practice-use and support account for the relevant population, cases, time and conditions."
     reuse_or_stop: "Reuse an adequate support account; do not require a new adoption programme for an already supported work contribution."
 ---
 
-# OM.P11 — Discover and Account for Invisible Work
+# OM.P14 — Discover and Account for Invisible Work
 
-<a id="OM.P11:use"></a>
+<a id="OM.P14:use"></a>
 ## Use this when
 
 People have less usable time than the plan assumes, a necessary tool or environment changes without appearing in the work account, or useful completed work disappears from a report of product deliveries. The question is which consequential work is missing, what evidence establishes it, and how its inclusion changes a particular operating decision.
@@ -56,7 +56,7 @@ Invisible means absent from the representation used for that decision. The same 
 
 The first useful result is a bounded reconciliation: previously represented work, newly established work, necessary but unstarted work, unresolved candidates, and the consequences for the receiving plan or assessment. Complete enterprise-wide time accounting is not a prerequisite.
 
-<a id="OM.P11:mechanism"></a>
+<a id="OM.P14:mechanism"></a>
 ## Mechanism and alternatives
 
 Unrepresented work can consume the same resource windows assigned to visible deliveries. A plan that ignores it can overstate available capacity. A report counting only product tickets can also omit a useful enabling result, such as a repaired test runner or an improved developer tool.
@@ -65,7 +65,7 @@ Tool improvement may support a present delivery, maintain continuing service or 
 
 Serious alternatives include work already included in an estimate, duplicate records of one occurrence, an automated change requiring little human attention, activity outside the selected boundary, and a proposed improvement that was never performed. Distinguish these when they could change the capacity or value conclusion.
 
-<a id="OM.P11:inputs"></a>
+<a id="OM.P14:inputs"></a>
 ## Minimum inputs
 
 - The receiving decision, operating boundary and observation window.
@@ -75,7 +75,7 @@ Serious alternatives include work already included in an estimate, duplicate rec
 
 A commit establishes a recorded repository change. It does not by itself establish human effort, the complete work episode, a benefit or an authorization. Use short participant walkthroughs or other evidence when those distinctions matter. Restrict collection to the work question; a general employee-activity inventory is unnecessary.
 
-<a id="OM.P11:procedure"></a>
+<a id="OM.P14:procedure"></a>
 ## Procedure
 
 1. **Fix the account to repair.** Name the decision, period and inclusion rule. Ask whether the concern is actual resource use, remaining demand, a missing enabling result or the basis of a progress claim. Retain the original recipient and outcome boundary.
@@ -86,7 +86,7 @@ A commit establishes a recorded repository change. It does not by itself establi
 6. **Repair the decision at the smallest sufficient granularity.** Choose an existing work item, a bounded enabling item, a shared support allocation or an explicit observation gap. For recurring work, decide whether its ongoing load needs a resource allowance; its size requires a basis. Obtain the responsible decision about funding, priority, continuation, reassignment or stopping when needed. Recording work does not itself authorize new starts.
 7. **Check the consequence and stop.** Reconcile the account without duplicates. State how the new information changes the plan, capacity assessment or interpretation, and what remains unchanged or unresolved. Stop once the receiving decision has a sufficient account; do not require a ticket for every small action.
 
-<a id="OM.P11:result"></a>
+<a id="OM.P14:result"></a>
 ## Return and dispositions
 
 For each material item return its identity or provisional description, purpose, status, evidence, window, resource contribution or uncertainty, existing accounting link, disposition and affected decision. The output can be a short table:
@@ -99,9 +99,9 @@ For each material item return its identity or provisional description, purpose, 
 | Possible, unverified | Name the observation that would change the decision, or preserve a bounded conclusion |
 | Outside the selected boundary | Explain the exclusion; inspect another account only if its decision needs the contribution |
 
-If a discovered result or request has no supported continuation, pass that specific question to [OM.P12](OM.P12-reconcile-handoffs-and-recover-orphaned-work.md). Use [OM.P05](OM.P05-protect-shared-capacity-and-control-release.md) for joint capacity, [OM.P06](OM.P06-reconcile-scope-forecast-and-promise.md) for a revised promise and [OM.P10](OM.P10-test-a-practice-change-and-decide-what-to-keep.md) for testing an improvement. These are authored methods; their presence does not establish a performed check.
+If a discovered result or request has no supported continuation, pass that specific question to [OM.P15](OM.P15-reconcile-handoffs-and-recover-orphaned-work.md). Use [OM.P08](OM.P08-protect-shared-capacity-and-control-release.md) for joint capacity, [OM.P09](OM.P09-reconcile-scope-forecast-and-promise.md) for a revised promise and [OM.P13](OM.P13-test-a-practice-change-and-decide-what-to-keep.md) for testing an improvement. These are authored methods; their presence does not establish a performed check.
 
-<a id="OM.P11:constructed-example-repairing-a-developer-tool"></a>
+<a id="OM.P14:constructed-example-repairing-a-developer-tool"></a>
 ## Constructed example: repairing a developer tool
 
 A developer repairs a local test-data generator needed for a feature's acceptance checks. The repository change, a successful relevant check and the developer's account establish the repair and its purpose. The product board contains only the feature. Before claiming missing load, the practitioner checks the feature estimate and support allocation.
@@ -112,32 +112,32 @@ If neither covers the necessary repair, the account adds that enabling work and 
 
 **Another boundary:** an automated dependency update created the repository change. Recover the human review and maintenance contribution if needed; do not infer a developer workday from the commit.
 
-<a id="OM.P11:receiving-use-and-practice-support"></a>
+<a id="OM.P14:receiving-use-and-practice-support"></a>
 ## Receiving use and practice support
 
 Include work that makes another person's use possible when it matters to the selected account: observing use, adapting a test procedure to a supported rig, coaching a contributor through a first change, and maintaining an agreed practice. Establish occurrence and resource contribution in the same way as other work; an invitation to a walkthrough does not prove it happened.
 
 In a constructed case, the plan budgets only writing a procedure. A recorded joint trial shows that its author and receiving engineer also worked together on setup and execution. Reconcile those demands against both people's existing allocations. If the trial was already included in the estimate, expose the contribution without adding it again. A future improvement to procedure quality remains conditional.
 
-Use [OM.P16](OM.P16-trace-a-work-product-into-actual-use.md) when actual use or adaptation is the unresolved question, and [OM.P17](OM.P17-establish-and-verify-practice-adoption.md) when support for receiving practice matters. Their possible value does not authorize a new observation programme. A jointly required pair consumes both participants' common window; it is not two independent units of service provision. [OM.M11](../models/OM.M11-scarce-expertise-and-deferred-capability-work.md) describes the possible longer-term dependence when this same provision is needed to improve capability.
+Use [OM.P18](OM.P18-trace-a-work-product-into-actual-use.md) when actual use or adaptation is the unresolved question, and [OM.P19](OM.P19-establish-and-verify-practice-adoption.md) when support for receiving practice matters. Their possible value does not authorize a new observation programme. A jointly required pair consumes both participants' common window; it is not two independent units of service provision. [OM.M11](../models/OM.M11-scarce-expertise-and-deferred-capability-work.md) describes the possible longer-term dependence when this same provision is needed to improve capability.
 
-<a id="OM.P11:recover-the-origin-of-unplanned-demand"></a>
+<a id="OM.P14:recover-the-origin-of-unplanned-demand"></a>
 ## Recover the origin of unplanned demand
 
 When the origin changes the response, establish what was known at the planning decision and what became known later. A necessary review omitted from the selected account, a new external request and a new technical requirement discovered during admitted work can all consume the same ten hours while calling for different decisions. The first may need an accounting or preparation repair; the second needs an admission and displacement decision; the third may change the remaining work, method and promise. These distinctions can overlap: a late-recorded external request can also be absent from a plan.
 
-Record only the consequential origin, time known, current necessity, performed/remaining status, existing accounting link and affected commitment. Do not label every discovery a planning failure or infer urgency from the word unplanned. An estimate that already covers the review needs no extra ten-hour demand. A new requirement does not automatically authorize a start or make deferral impossible. Use [OM.G02](../concepts/classify-work-for-a-decision.md) for distinctions that change the decision and [OM.P07](OM.P07-admit-an-expedite-and-account-for-displacement.md) when a time-critical exception actually applies.
+Record only the consequential origin, time known, current necessity, performed/remaining status, existing accounting link and affected commitment. Do not label every discovery a planning failure or infer urgency from the word unplanned. An estimate that already covers the review needs no extra ten-hour demand. A new requirement does not automatically authorize a start or make deferral impossible. Use [OM.G02](../concepts/classify-work-for-a-decision.md) for distinctions that change the decision and [OM.P10](OM.P10-admit-an-expedite-and-account-for-displacement.md) when a time-critical exception actually applies.
 
-An allowance for recurring unknown work needs the relevant observed population, uncertainty and operating purpose. A fixed percentage from a book is not that basis. If stopping or moving discovered work is proposed, preserve its receiving, protection and recovery uses, the disposition of any accepted obligation, transition work and the window actually released. [OM.P14](OM.P14-select-a-method-and-prepare-the-next-step.md) prepares that choice; recording a proposed removal does not release capacity.
+An allowance for recurring unknown work needs the relevant observed population, uncertainty and operating purpose. A fixed percentage from a book is not that basis. If stopping or moving discovered work is proposed, preserve its receiving, protection and recovery uses, the disposition of any accepted obligation, transition work and the window actually released. [OM.P16](OM.P16-select-a-method-and-prepare-the-next-step.md) prepares that choice; recording a proposed removal does not release capacity.
 
-<a id="OM.P11:trade-offs-stopping-and-recheck"></a>
+<a id="OM.P14:trade-offs-stopping-and-recheck"></a>
 ## Trade-offs, stopping and recheck
 
 More observation costs attention. Prefer a bounded walkthrough tied to an actual decision over continuous detailed tracking with no receiving use. Making work visible can require changing priorities or reducing the promised product scope; it does not create extra capacity. Stopping an enabling activity may remove a necessary operating condition, so identify that dependency before recommending removal.
 
 Reopen when the work mix, estimate boundary, resource arrangement or tool-support obligation changes, or when evidence changes the claimed purpose or occurrence. A bounded reconciliation does not establish the percentage of invisible work across the enterprise or an individual's productivity.
 
-<a id="OM.P11:grounds"></a>
+<a id="OM.P14:grounds"></a>
 ## Checks and grounds
 
 Representative boundary cases for this method distinguish necessary enabling tooling, work already covered in an existing account, necessary work not yet started, and an activity trace insufficient to establish actual effort. Each condition changes the supported conclusion.
@@ -146,7 +146,7 @@ The event/record, shared-occurrence and observation-boundary distinctions reuse 
 
 Version 0.2.0 added the application above and links to related methods.
 
-<a id="OM.P11:attribution"></a>
+<a id="OM.P14:attribution"></a>
 ## Attribution and source scope
 
 Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md). FPF sources are by Anatoly Levenchuk, FPF Library, under CC BY 4.0. This AOM adaptation adds operating instructions, explanations and constructed examples under the stated limits; it does not reproduce or implement every source method.

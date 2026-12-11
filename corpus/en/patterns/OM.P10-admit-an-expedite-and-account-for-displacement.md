@@ -1,10 +1,10 @@
 ---
-id: OM.P07
+id: OM.P10
 kind: pattern
 title: Admit an Expedite and Account for Displacement
-version: 0.2.2
+version: 0.3.0
 language: en
-updated: 2026-12-02
+updated: 2026-12-11
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -32,28 +32,34 @@ relations:
     target: OM.M06
     note: Tracing the prior slot and feasible recovery shows whether the urgent request displaced an existing commitment.
   - type: requires_result
-    target: OM.P05
+    target: OM.P08
     note: Check the common resource and affected operations when expedited work changes the sequence.
     condition: "The expedited response changes shared windows and feasibility or displacement is materially unresolved."
     result: "A checked response and recovery sequence, or a precise bound or gap, covering competing operations and protected work."
     reuse_or_stop: "Reuse sufficient current feasibility; independently authorized executable protection does not wait for ordinary backlog analysis."
   - type: continues_with
-    target: OM.P06
+    target: OM.P09
     note: Reconcile the forecast and effective service terms for displaced work.
     condition: "The urgent disposition changes the feasible outlook for an existing service commitment."
     result: "The admitted response, displaced work, recovery sequence and affected existing promise."
     reuse_or_stop: "Stop without a new promise decision when existing terms remain supported; notification alone does not revise an agreement."
   - type: requires_result
-    target: OM.P11
+    target: OM.P14
     note: Recover unrepresented work and its origin where that changes the admission decision.
     condition: "The urgency or displacement decision depends on consequential work omitted from the current account."
     result: "A bounded reconciliation of omitted work, its origin, existing accounting and affected resource demand."
     reuse_or_stop: "Reuse an adequate work account; omission alone does not establish urgency or require a full time-accounting exercise."
+  - type: continues_with
+    target: OM.P16
+    note: "Use the protected return window to resume displaced work."
+    condition: "A displaced obligation has an available return window but its next action or prior state is uncertain."
+    result: "The interrupted case and version, the return window and its remaining obligation."
+    reuse_or_stop: "Perform a known authorized next step directly. Count resumption when that step actually takes place."
 ---
 
-# OM.P07 — Admit an Expedite and Account for Displacement
+# OM.P10 — Admit an Expedite and Account for Displacement
 
-<a id="OM.P07:use"></a>
+<a id="OM.P10:use"></a>
 ## Use this when
 
 Tracing the prior slot and feasible recovery shows whether the urgent request displaced an existing commitment. [Read the causal model](../models/OM.M06-expedites-displacement-and-commitment-churn.md).
@@ -62,7 +68,7 @@ An incident lead, queue owner or service owner must decide whether an urgent req
 
 Urgency means that further delay can change a specified consequence for this decision. It is not established by message frequency, seniority, age or an “urgent” label alone. Unplanned work can be an omitted necessary activity, new external demand or new knowledge within admitted work; those origins affect the later remedy but do not by themselves authorize immediate execution.
 
-<a id="OM.P07:inputs"></a>
+<a id="OM.P10:inputs"></a>
 ## Minimum inputs and actual capability
 
 - The exact case/result, current evidence, consequence of delay, last useful response time and applicable urgency or protective-response rule. Recover the rule and decision authority already in force.
@@ -73,7 +79,7 @@ Urgency means that further delay can change a specified consequence for this dec
 
 Use current sufficient records and the existing rule. Ask only for a gap that could change the response; ordinary backlog analysis must not delay a protective action already authorized and executable under its own conditions.
 
-<a id="OM.P07:procedure"></a>
+<a id="OM.P10:procedure"></a>
 ## Procedure
 
 1. **Identify the trigger and remaining useful window.** Establish the case state, evidence and what delay can change. Work backward through detection, decision/routing, access, execution and verification/communication. An old request can remain less urgent than a new one whose recovery opportunity expires. If the window has already closed, state that fact and identify any remaining remedy.
@@ -86,14 +92,16 @@ Use current sufficient records and the existing rule. Ask only for a gap that co
 8. **Observe the response and restore an explicit continuation.** Record the actual start/result, remaining incident work, safe resumed state and acceptance when those events occur. If the response restores service but leaves repair or verification outstanding, retain that work and its demand. Review early enough for another useful action. Close only the decision or work whose completion evidence exists.
 9. **Investigate repetition only when it changes control.** For repeated conflicts, compare a few actual choices with declared priority, standing service obligations, resource assignments and evaluation rules. The resulting product may be a proposal for cover, protected windows, changed assignments or revised service terms. A lawful protective exception does not establish sabotage, and a changed priority label without a changed resource arrangement supplies no capacity.
 
-<a id="OM.P07:result"></a>
+<a id="OM.P10:result"></a>
 ## Return and sufficient short path
 
 Return **case and consequence → effective rule/authority → response with available inputs and capability → admitted/held disposition → displaced work and recovery sequence → commitment/notification consequence → next observation or unresolved decision**. The immediate receiver is the person able to enact the response; the promise holder receives any separate service decision. An existing incident or queue record is sufficient if it carries these facts.
 
 When a current rule, a suitable available slot and ready inputs settle the case without displacement, apply that short path and record the result. Do not create a comparison dossier merely because the request uses the word urgent. If a missing input prevents the intended action, return the specific blocker and independently feasible protection, rather than treating “urgent” as readiness.
 
-<a id="OM.P07:constructed-example-response-now-promise-decision-separately"></a>
+**Constructed investigation.** An analyst's incident investigation is interrupted for an urgent response. Reserving Tuesday 10:00 gives the analyst a return window. It establishes no resumed investigation. If the next action was lost, use the checkpoint and [OM.P16](OM.P16-select-a-method-and-prepare-the-next-step.md#OM.P16:resume-short) to recover the last applicable finding and the remaining question. Record the actual restart when the analyst performs the next authorized check.
+
+<a id="OM.P10:constructed-example-response-now-promise-decision-separately"></a>
 ## Constructed example: response now, promise decision separately
 
 At 10:00 an incident meets an existing rule authorizing a qualified specialist to perform a protected response that must finish by 11:00. The specialist is available through 14:00 and has current access. The supplied response method takes 45 minutes including its required verification. Current work A is safely interruptible but needs 15 minutes to checkpoint and 15 minutes to resume; two hours of productive work remain. Its original plan was 10:00–12:00 followed by recipient acceptance at 12:00–12:15.
@@ -116,14 +124,14 @@ A third ready request arriving during the incident has no available permit. It w
 
 **Changed condition — existing delegated authority:** the same response is covered by a practitioner’s standing authority, a free slot and current inputs, with no competing work. Proceed under that rule; asking an additional manager to approve it would add delay without resolving a missing decision.
 
-<a id="OM.P07:counterexample-apparent-urgency-and-conflicting-priorities"></a>
+<a id="OM.P10:counterexample-apparent-urgency-and-conflicting-priorities"></a>
 ## Counterexample: apparent urgency and conflicting priorities
 
 A request is called urgent because it was omitted from a planning document. Its supplied evidence shows no consequence of waiting until tomorrow, and no governing rule requires an immediate response. Another ready item already holds a valid near-term service commitment. Keep the ordinary admission comparison; omission is a reason to repair the work account, not sufficient grounds to displace the commitment.
 
 If repeated actual choices contradict the declared project priority, inspect the competing service duties and assignments before inferring motivation. The result can confirm that authorized incident coverage explains the choices. If the rules truly demand the same person's simultaneous exclusive use, return that conflict and concrete feasible alternatives to the relevant authority; do not promise both.
 
-<a id="OM.P07:costs-stopping-and-reopening"></a>
+<a id="OM.P10:costs-stopping-and-reopening"></a>
 ## Costs, stopping and reopening
 
 Expedites consume response, switching, restoration and coordination effort and can invalidate neighbouring arrangements. Estimate those effects only as far as they can change the decision; do not impose an arbitrary percentage for “unplanned work.” Permanent reserve and cover require their own evidence and service choice.
@@ -132,14 +140,14 @@ Stop when the immediate decision is supported and the response/remaining continu
 
 Reopen on a changed consequence, lost input/access, resource conflict, failed remedy, remaining work, new acceptance window or changed governing terms. Route an adverse observation immediately when waiting for the scheduled review would lose the remaining response opportunity.
 
-<a id="OM.P07:grounds"></a>
+<a id="OM.P10:grounds"></a>
 ## Grounds and checks
 
 OPS.7 and OPS.13, by Anatoly Levenchuk, were read in full through MCP FPF Tools at snapshot `20261125T054841Z-7b084255babf17c2`, source commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`. This method adapts their consequence, authority, response-timing and commitment distinctions. The displacement calculation is constructed, and no actual incident or customer agreement is asserted. FPF attribution follows its [licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
 
 Development cases must vary existing protective authority, actual capability, WIP/interruption conditions and the authority to revise displaced promises.
 
-<a id="OM.P07:attribution"></a>
+<a id="OM.P10:attribution"></a>
 ## Attribution and source scope
 
 Authored AOM text: Anna Lubenchenko, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source contributions and limits are identified in the [public bibliography](../../bibliography.md). FPF sources are by Anatoly Levenchuk, FPF Library, under CC BY 4.0. This AOM adaptation adds operating instructions, explanations and constructed examples under the stated limits; it does not reproduce or implement every source method.

@@ -5,8 +5,8 @@
   "execution_status": "not_an_execution_engine",
   "contracts": [
     {
-      "source": "OM.P18",
-      "target": "OM.P12",
+      "source": "OM.P20",
+      "target": "OM.P15",
       "trigger": "A required continuation remains unclaimed under the actual receiving rule.",
       "source_result": "Identified case/version, obligation, queue rule and transfer evidence.",
       "target_input": "Required continuation and evidence on each side of handoff.",
@@ -17,15 +17,15 @@
       "counterexample": "An owned queue with a missing personal acknowledgement does not establish an orphan.",
       "new_burden": "Count only the preparation, execution, receiving review and displaced work actually required by this continuation.",
       "metadata_edge": {
-        "source": "OM.P18",
+        "source": "OM.P20",
         "type": "continues_with",
-        "target": "OM.P12"
+        "target": "OM.P15"
       },
       "direction": "source_result_to_target_input"
     },
     {
-      "source": "OM.P18",
-      "target": "OM.P05",
+      "source": "OM.P20",
+      "target": "OM.P08",
       "trigger": "Ready operations compete for the same qualified window.",
       "source_result": "Operations, readiness, common resource, calendars and protected results.",
       "target_input": "Finite operations and resource/receiving conditions for a feasibility check.",
@@ -36,15 +36,15 @@
       "counterexample": "Elapsed autonomous time is not automatically exclusive human occupation.",
       "new_burden": "Count only the preparation, execution, receiving review and displaced work actually required by this continuation.",
       "metadata_edge": {
-        "source": "OM.P18",
+        "source": "OM.P20",
         "type": "continues_with",
-        "target": "OM.P05"
+        "target": "OM.P08"
       },
       "direction": "source_result_to_target_input"
     },
     {
-      "source": "OM.P18",
-      "target": "OM.P06",
+      "source": "OM.P20",
+      "target": "OM.P09",
       "trigger": "Current evidence changes the support for an accepted promise.",
       "source_result": "Named scope, clock, evidence/model and current promise.",
       "target_input": "Qualified scope and forecast basis, actual agreement and authority.",
@@ -55,15 +55,15 @@
       "counterexample": "A notification alone does not revise an agreement.",
       "new_burden": "Count only the preparation, execution, receiving review and displaced work actually required by this continuation.",
       "metadata_edge": {
-        "source": "OM.P18",
+        "source": "OM.P20",
         "type": "continues_with",
-        "target": "OM.P06"
+        "target": "OM.P09"
       },
       "direction": "source_result_to_target_input"
     },
     {
-      "source": "OM.P18",
-      "target": "OM.P02",
+      "source": "OM.P20",
+      "target": "OM.P04",
       "trigger": "Observation meaning or coverage materially affects the conclusion.",
       "source_result": "Raw observation, source/time, proposed meaning and exact affected claim.",
       "target_input": "Claim, source and attainable discriminating evidence.",
@@ -74,15 +74,15 @@
       "counterexample": "A repaired recording error does not demonstrate a physical improvement.",
       "new_burden": "Count only the preparation, execution, receiving review and displaced work actually required by this continuation.",
       "metadata_edge": {
-        "source": "OM.P18",
+        "source": "OM.P20",
         "type": "continues_with",
-        "target": "OM.P02"
+        "target": "OM.P04"
       },
       "direction": "source_result_to_target_input"
     },
     {
-      "source": "OM.P14",
-      "target": "OM.P04",
+      "source": "OM.P16",
+      "target": "OM.P07",
       "trigger": "A suitable next method and product are selected but operational readiness needs checking.",
       "source_result": "Method, input needs, work product, receiver/use and protected conditions.",
       "target_input": "Bounded operation, capability/access, resource and receiving needs.",
@@ -93,15 +93,15 @@
       "counterexample": "A named performer in prose is not an allocated qualified window.",
       "new_burden": "Count only the preparation, execution, receiving review and displaced work actually required by this continuation.",
       "metadata_edge": {
-        "source": "OM.P04",
+        "source": "OM.P07",
         "type": "requires_result",
-        "target": "OM.P14"
+        "target": "OM.P16"
       },
       "direction": "target_result_to_source_input"
     },
     {
-      "source": "OM.P05",
-      "target": "OM.P19",
+      "source": "OM.P08",
+      "target": "OM.P21",
       "trigger": "Local feasible arrangements are incompatible across accepted work or service horizons.",
       "source_result": "Adequate local routes, schedules, resource identities and specific conflict.",
       "target_input": "Conflicting cases/services, commitments, windows, reserves and alternatives.",
@@ -112,15 +112,15 @@
       "counterexample": "A single sufficient local check does not require portfolio escalation.",
       "new_burden": "Count only the preparation, execution, receiving review and displaced work actually required by this continuation.",
       "metadata_edge": {
-        "source": "OM.P05",
+        "source": "OM.P08",
         "type": "continues_with",
-        "target": "OM.P19"
+        "target": "OM.P21"
       },
       "direction": "source_result_to_target_input"
     },
     {
-      "source": "OM.P20",
-      "target": "OM.P02",
+      "source": "OM.P22",
+      "target": "OM.P04",
       "trigger": "The proposed indicator depends on existing records whose coverage, timestamps, definitions or exclusions are unverified.",
       "source_result": "Named decision, measurand, counted unit, clock, boundary events and required coverage.",
       "target_input": "Claim, source records and attainable discriminating evidence.",
@@ -131,15 +131,15 @@
       "counterexample": "A clean indicator specification does not establish that historical tracker exports actually captured the declared boundary.",
       "new_burden": "Count only the extraction, reconciliation and verification work actually required by this continuation.",
       "metadata_edge": {
-        "source": "OM.P20",
+        "source": "OM.P22",
         "type": "continues_with",
-        "target": "OM.P02"
+        "target": "OM.P04"
       },
       "direction": "source_result_to_target_input"
     },
     {
-      "source": "OM.P20",
-      "target": "OM.P18",
+      "source": "OM.P22",
+      "target": "OM.P20",
       "trigger": "Observed period results, alerts or post-change trade-offs now require interpretation and a supported response.",
       "source_result": "Indicator contract, declared roles, paired counter-measures, comparison basis and active policy pin.",
       "target_input": "Qualified period observations, active regime boundaries and governing response policy.",
@@ -150,15 +150,15 @@
       "counterexample": "Choosing a metric contract does not itself evaluate the current period or authorize an intervention.",
       "new_burden": "Count only the review and follow-up work actually required by this continuation.",
       "metadata_edge": {
-        "source": "OM.P20",
+        "source": "OM.P22",
         "type": "continues_with",
-        "target": "OM.P18"
+        "target": "OM.P20"
       },
       "direction": "source_result_to_target_input"
     },
     {
-      "source": "OM.P20",
-      "target": "OM.P10",
+      "source": "OM.P22",
+      "target": "OM.P13",
       "trigger": "A stable but unsatisfactory outcome or a proposed workflow change requires a bounded comparison under protected conditions.",
       "source_result": "Principal recipient outcome, paired counter-measures, policy-pin boundary and practically meaningful difference.",
       "target_input": "Candidate practice change, comparison unit, principal result and protection rules.",
@@ -169,15 +169,15 @@
       "counterexample": "Defining a target or dashboard does not establish that a proposed workflow change will achieve it.",
       "new_burden": "Count only the trial, support and verification burden actually required by this continuation.",
       "metadata_edge": {
-        "source": "OM.P20",
+        "source": "OM.P22",
         "type": "continues_with",
-        "target": "OM.P10"
+        "target": "OM.P13"
       },
       "direction": "source_result_to_target_input"
     },
     {
-      "source": "OM.P18",
-      "target": "OM.P10",
+      "source": "OM.P20",
+      "target": "OM.P13",
       "trigger": "The period review shows chronic inability to meet requirements or needs a bounded comparison of a policy or method change.",
       "source_result": "Qualified period baseline, policy-pin boundary, diverging trade-offs and protected conditions.",
       "target_input": "Named candidate change, current evidence, comparison rules and protections.",
@@ -188,15 +188,15 @@
       "counterexample": "A single period fluctuation inside ordinary variation does not justify launching a practice-change trial.",
       "new_burden": "Count only the preparation, trial and review work actually required by this continuation.",
       "metadata_edge": {
-        "source": "OM.P18",
+        "source": "OM.P20",
         "type": "continues_with",
-        "target": "OM.P10"
+        "target": "OM.P13"
       },
       "direction": "source_result_to_target_input"
     },
     {
-      "source": "OM.P18",
-      "target": "OM.P20",
+      "source": "OM.P20",
+      "target": "OM.P22",
       "trigger": "The review reveals that current indicators hide recipient harm, omit handoff waiting or conflate targets with forecasts or gates.",
       "source_result": "Observed indicator blind spot, affected decision and protected quality left unmeasured.",
       "target_input": "Operating decisions, recipients, mandatory protections and available event sources.",
@@ -207,7 +207,159 @@
       "counterexample": "An unfavorable period result under a valid indicator is not by itself a reason to change the metric.",
       "new_burden": "Count only the indicator redesign and baseline-pinning work actually required by this continuation.",
       "metadata_edge": {
-        "source": "OM.P18",
+        "source": "OM.P20",
+        "type": "continues_with",
+        "target": "OM.P22"
+      },
+      "direction": "source_result_to_target_input"
+    },
+    {
+      "source": "OM.P20",
+      "target": "OM.P06",
+      "trigger": "A material signal has been established and competing mechanisms call for different changes.",
+      "source_result": "The observed boundary and period, competing explanations and the decision each would change.",
+      "target_input": "Which of the observed mechanisms explains the current bound?",
+      "preserved_conditions": "Keep the period, observed boundary and protection rule.",
+      "remaining_question": "Which of the observed mechanisms explains the current bound?",
+      "receiver_use": "The owner can check the competing mechanisms against the work.",
+      "stop_or_reuse": "Ordinary variation may warrant observation alone. Apply any independently required protection immediately.",
+      "counterexample": "Ordinary variation alone does not establish a constraint.",
+      "new_burden": "Count the work of this check or response only when its condition is met.",
+      "metadata_edge": {
+        "source": "OM.P20",
+        "type": "continues_with",
+        "target": "OM.P06"
+      },
+      "direction": "source_result_to_target_input"
+    },
+    {
+      "source": "OM.P16",
+      "target": "OM.P04",
+      "trigger": "On return from a pause, the outcome of the earlier instruction remains unknown.",
+      "source_result": "The original instruction ID, subject or object, expected change, relevant version or recipient and execution source.",
+      "target_input": "Did this particular instruction execute?",
+      "preserved_conditions": "Keep the original instruction ID, subject, expected change and present permission.",
+      "remaining_question": "Did this particular instruction execute?",
+      "receiver_use": "The performer can check the remainder, repeat with current authority, or assign reconciliation.",
+      "stop_or_reuse": "Reuse matching confirmation. Check the remainder after execution. Repeat only after confirmed nonexecution with current authority, then verify. Assign reconciliation and defer a repeat while unknown.",
+      "counterexample": "An empty log which is still receiving entries cannot establish nonexecution.",
+      "new_burden": "Count the work of this check or response only when its condition is met.",
+      "metadata_edge": {
+        "source": "OM.P16",
+        "type": "continues_with",
+        "target": "OM.P04"
+      },
+      "direction": "source_result_to_target_input"
+    },
+    {
+      "source": "OM.P05",
+      "target": "OM.P12",
+      "trigger": "The conclusion removes a service option or makes its feasibility or admissibility conditional, and a choice remains.",
+      "source_result": "The argument, its assumptions, its scope and the affected options.",
+      "target_input": "Which permitted service options remain feasible?",
+      "preserved_conditions": "Keep the argument, its assumptions and scope of application.",
+      "remaining_question": "Which permitted service options remain feasible?",
+      "receiver_use": "The service owner compares the remaining feasible options.",
+      "stop_or_reuse": "Deliver the conclusion directly to the decision holder if no comparison remains.",
+      "counterexample": "An argument about pilot accounts cannot establish rollout to every branch.",
+      "new_burden": "Count the work of this check or response only when its condition is met.",
+      "metadata_edge": {
+        "source": "OM.P05",
+        "type": "continues_with",
+        "target": "OM.P12"
+      },
+      "direction": "source_result_to_target_input"
+    },
+    {
+      "source": "OM.P05",
+      "target": "OM.P11",
+      "trigger": "The proof itself is an agreed deliverable or the applicable acceptance criterion requires it.",
+      "source_result": "The offered version, the argument, its assumptions and the boundary of its conclusion.",
+      "target_input": "Does this version of the argument meet the agreed acceptance criterion?",
+      "preserved_conditions": "Keep the offered version, assumptions and applicable acceptance terms.",
+      "remaining_question": "Does this version of the argument meet the agreed acceptance criterion?",
+      "receiver_use": "The authorized holder decides on the agreed proof.",
+      "stop_or_reuse": "The authorized recipient applies the agreed criterion. An ordinary working conclusion can go straight to its recipient.",
+      "counterexample": "An opinion requested for an ordinary decision needs no acceptance verdict.",
+      "new_burden": "Count the work of this check or response only when its condition is met.",
+      "metadata_edge": {
+        "source": "OM.P05",
+        "type": "continues_with",
+        "target": "OM.P11"
+      },
+      "direction": "source_result_to_target_input"
+    },
+    {
+      "source": "OM.P05",
+      "target": "OM.P04",
+      "trigger": "A reviewer disputes a particular part of an existing claim and the answer could change a recipient's decision.",
+      "source_result": "The claim version, disputed premise or step, the objection and its consequence for the decision.",
+      "target_input": "Does the objection change the conclusion on which this decision depends?",
+      "preserved_conditions": "Keep the version, disputed step, grounds of the objection and decision at stake.",
+      "remaining_question": "Does the objection change the conclusion on which this decision depends?",
+      "receiver_use": "The author or commissioning owner receives a scoped opinion or an open question with an owner.",
+      "stop_or_reuse": "Use an applicable earlier finding. The decision holder who commissioned the opinion can receive it directly.",
+      "counterexample": "A valid objection to one mode does not defeat evidence about the other modes.",
+      "new_burden": "Count the work of this check or response only when its condition is met.",
+      "metadata_edge": {
+        "source": "OM.P05",
+        "type": "continues_with",
+        "target": "OM.P04"
+      },
+      "direction": "source_result_to_target_input"
+    },
+    {
+      "source": "OM.P11",
+      "target": "OM.P03",
+      "trigger": "The applicable criterion or the authority to accept the offered version is disputed.",
+      "source_result": "The delivered version, its agreement, disputed term and the moment at which the rule requires authority.",
+      "target_input": "Which criterion applies to this version and who holds authority at the specified moment?",
+      "preserved_conditions": "Preserve the agreement for the submitted version and the time fixed by the appointment rule.",
+      "remaining_question": "Which criterion applies to this version and who holds authority at the specified moment?",
+      "receiver_use": "The accepting party can use the proper criterion and authority.",
+      "stop_or_reuse": "Use the existing rule when it settles the question. Agree separately which versions a revised criterion covers.",
+      "counterexample": "A new holder can judge the same version under the earlier criterion.",
+      "new_burden": "Count the work of this check or response only when its condition is met.",
+      "metadata_edge": {
+        "source": "OM.P11",
+        "type": "continues_with",
+        "target": "OM.P03"
+      },
+      "direction": "source_result_to_target_input"
+    },
+    {
+      "source": "OM.P11",
+      "target": "OM.P04",
+      "trigger": "Records about the same candidate disagree or a dependency that supplied the finding has changed.",
+      "source_result": "The version, criterion, disputed observation and affected dependency.",
+      "target_input": "What does the disputed record establish for this acceptance decision?",
+      "preserved_conditions": "Retain unaffected findings and identify the version and changed dependency.",
+      "remaining_question": "What does the disputed record establish for this acceptance decision?",
+      "receiver_use": "The holder receives a finding on the affected part.",
+      "stop_or_reuse": "Reuse all still-applicable findings. Return the supported conclusion on the disputed part to the accepting party.",
+      "counterexample": "A parser change in one mode does not invalidate the other mode tests.",
+      "new_burden": "Count the work of this check or response only when its condition is met.",
+      "metadata_edge": {
+        "source": "OM.P11",
+        "type": "continues_with",
+        "target": "OM.P04"
+      },
+      "direction": "source_result_to_target_input"
+    },
+    {
+      "source": "OM.P04",
+      "target": "OM.P20",
+      "trigger": "A verified fact within the rule's scope activates an independent protective duty.",
+      "source_result": "The fact, affected version or group, applicable rule and protective action due now.",
+      "target_input": "Which protective response is now due?",
+      "preserved_conditions": "Preserve the triggering fact, its scope and the governing rule.",
+      "remaining_question": "Which protective response is now due?",
+      "receiver_use": "The authorized responder acts immediately and assigns any separately required investigation.",
+      "stop_or_reuse": "Act on adequate evidence at once. Continue inquiry only for a remaining decision or separate duty.",
+      "counterexample": "A later answer to an optional question cannot postpone protection.",
+      "new_burden": "Count the work of this check or response only when its condition is met.",
+      "metadata_edge": {
+        "source": "OM.P04",
         "type": "continues_with",
         "target": "OM.P20"
       },

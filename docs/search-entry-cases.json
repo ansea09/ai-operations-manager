@@ -5,76 +5,76 @@
     {
       "query": "CI build failure",
       "kind": "pattern",
-      "expected_candidate": "OM.P13",
+      "expected_candidate": "OM.P02",
       "within_first": 3
     },
     {
       "query": "UI label change",
       "kind": "pattern",
-      "expected_candidate": "OM.P13",
+      "expected_candidate": "OM.P02",
       "within_first": 3
     },
     {
       "query": "integration contract",
       "kind": "pattern",
-      "expected_candidate": "OM.P13",
+      "expected_candidate": "OM.P02",
       "within_first": 3
     },
     {
       "query": "QA result handoff",
       "kind": "pattern",
-      "expected_candidate": "OM.P12",
+      "expected_candidate": "OM.P15",
       "within_first": 3
     },
     {
       "query": "build failure",
       "kind": "pattern",
-      "expected_candidate": "OM.P13",
+      "expected_candidate": "OM.P02",
       "within_first": 3
     },
     {
       "query": "label change",
       "kind": "pattern",
-      "expected_candidate": "OM.P13",
+      "expected_candidate": "OM.P02",
       "within_first": 3
     },
     {
       "query": "contract acceptance",
       "kind": "pattern",
-      "expected_candidate": "OM.P13",
+      "expected_candidate": "OM.P02",
       "within_first": 3
     },
     {
       "query": "QA handoff",
       "kind": "pattern",
-      "expected_candidate": "OM.P12",
+      "expected_candidate": "OM.P15",
       "within_first": 3
     },
     {
       "query": "pipeline timeout",
       "kind": "pattern",
-      "expected_candidate": "OM.P13",
+      "expected_candidate": "OM.P02",
       "within_first": 3,
       "reformulation": "work request"
     },
     {
       "query": "copy correction",
       "kind": "pattern",
-      "expected_candidate": "OM.P13",
+      "expected_candidate": "OM.P02",
       "within_first": 3,
       "reformulation": "task framing"
     },
     {
       "query": "API retry agreement",
       "kind": "pattern",
-      "expected_candidate": "OM.P14",
+      "expected_candidate": "OM.P16",
       "within_first": 3,
       "reformulation": "method selection"
     },
     {
       "query": "test signoff return",
       "kind": "pattern",
-      "expected_candidate": "OM.P12",
+      "expected_candidate": "OM.P15",
       "within_first": 3,
       "reformulation": "handoff"
     },

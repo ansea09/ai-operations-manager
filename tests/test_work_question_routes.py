@@ -23,7 +23,7 @@ class WorkingQuestionTests(unittest.TestCase):
         return work_question_routes(query, self.sections, SNAPSHOT, units=self.units, **kwargs)
 
     def test_report_decisions_and_live_incidents_have_separate_routes(self):
-        report = "OM.P16:project-report"
+        report = "OM.P18:project-report"
         incident = "OM.G09:incident-priority"
         for query, expected in [
             ("Should we stop a recurring report?", report),
@@ -42,9 +42,9 @@ class WorkingQuestionTests(unittest.TestCase):
                 if expected == incident:
                     self.assertIn("mandatory incident response now", route["check"])
                     choice, signal = route["choices"]
-                    self.assertEqual("OM.P09", choice["unit"])
+                    self.assertEqual("OM.P12", choice["unit"])
                     self.assertIn("rules leave a choice", choice["when"])
-                    self.assertEqual("OM.P18", signal["unit"])
+                    self.assertEqual("OM.P20", signal["unit"])
                     self.assertIn("unclear", signal["when"])
                 if expected == report:
                     self.assertIn("reporting obligation", route["check"])
@@ -66,7 +66,7 @@ class WorkingQuestionTests(unittest.TestCase):
         release = "OM.G09:identify-the-result"
         feature = "OM.G14:product-investment"
         contact = "OM.G04:problem-repeat-contact"
-        report = "OM.P16:project-report"
+        report = "OM.P18:project-report"
         for card in self.cards:
             if card["section"] in {release, feature, contact, report}:
                 with self.subTest(label=card["question"]):
@@ -99,23 +99,23 @@ class WorkingQuestionTests(unittest.TestCase):
 
     def test_manager_wording_leads_to_a_conditional_method_and_work_product(self):
         for query, first, other in [
-            ("Sales wants to know when we can ship the release.", "OM.P06", "OM.P02"),
-            ("Is the existing timeline realistic with our new scope?", "OM.P06", "OM.P02"),
-            ("Do our timesheets capture the upkeep of the test environment?", "OM.P11", "OM.T01"),
-            ("The request for another report is ambiguous.", "OM.P13", "OM.P14"),
-            ("Help us describe the problem before choosing a solution.", "OM.P13", "OM.P02"),
-            ("I'm not sure where to begin with this situation.", "OM.P13", "OM.P02"),
-            ("A sponsor asked for a feature; who would actually use it?", "OM.P13", "OM.P14"),
-            ("promised date", "OM.P06", "OM.P02"),
-            ("Can we still promise Friday?", "OM.P06", "OM.P02"),
-            ("Do we have enough people to ship next week?", "OM.P06", "OM.P02"),
-            ("Where did the developers' time go?", "OM.P11", "OM.T01"),
-            ("What was the effort of maintaining the build system?", "OM.P11", "OM.T01"),
-            ("untracked work", "OM.P11", "OM.T01"),
-            ("What problem is this request supposed to solve?", "OM.P13", "OM.P14"),
-            ("Who will use the result of this ticket?", "OM.P13", "OM.P14"),
-            ("waiting for approval", "OM.P12", "OM.P03"),
-            ("Who owns the review queue now that the package was submitted?", "OM.P12", "OM.P03"),
+            ("Sales wants to know when we can ship the release.", "OM.P09", "OM.P04"),
+            ("Is the existing timeline realistic with our new scope?", "OM.P09", "OM.P04"),
+            ("Do our timesheets capture the upkeep of the test environment?", "OM.P14", "OM.T01"),
+            ("The request for another report is ambiguous.", "OM.P02", "OM.P16"),
+            ("Help us describe the problem before choosing a solution.", "OM.P02", "OM.P04"),
+            ("I'm not sure where to begin with this situation.", "OM.P02", "OM.P04"),
+            ("A sponsor asked for a feature; who would actually use it?", "OM.P02", "OM.P16"),
+            ("promised date", "OM.P09", "OM.P04"),
+            ("Can we still promise Friday?", "OM.P09", "OM.P04"),
+            ("Do we have enough people to ship next week?", "OM.P09", "OM.P04"),
+            ("Where did the developers' time go?", "OM.P14", "OM.T01"),
+            ("What was the effort of maintaining the build system?", "OM.P14", "OM.T01"),
+            ("untracked work", "OM.P14", "OM.T01"),
+            ("What problem is this request supposed to solve?", "OM.P02", "OM.P16"),
+            ("Who will use the result of this ticket?", "OM.P02", "OM.P16"),
+            ("waiting for approval", "OM.P15", "OM.P06"),
+            ("Who owns the review queue now that the package was submitted?", "OM.P15", "OM.P06"),
         ]:
             with self.subTest(query=query):
                 self.assertTrue(work_question_match(query))
@@ -140,7 +140,7 @@ class WorkingQuestionTests(unittest.TestCase):
                 self.assertEqual("OM.G04:diagnostic-assess-waiting", route["section"])
                 self.assertIn("accepted responsibility for this version", route["question"])
                 self.assertIn("due", route["check"])
-                self.assertEqual(["OM.P12"], [choice["unit"] for choice in route["choices"]])
+                self.assertEqual(["OM.P15"], [choice["unit"] for choice in route["choices"]])
         route, = self.routes("I handed it over for approval. Who owns the next step?")
         self.assertEqual("OM.G04:approval-wait", route["section"])
 
@@ -150,7 +150,7 @@ class WorkingQuestionTests(unittest.TestCase):
                       "How do I parse an HTTP request to fix this issue?",
                       "What is the release date of this guide?", "Where can I log in to the tool?", "what problem does the HTTP request solve",
                       "developer tooling command reference", "time zones in the build pipeline",
-                      "Friday", "approval", "work request", "OM.P12", "UUID timestamp conversion",
+                      "Friday", "approval", "work request", "OM.P15", "UUID timestamp conversion",
                       "Where do I start learning Python?", "Describe the problem in my algebra homework."):
             with self.subTest(query=query):
                 self.assertFalse(work_question_match(query))
@@ -158,14 +158,14 @@ class WorkingQuestionTests(unittest.TestCase):
 
     def test_problem_routes_preserve_competing_explanations_and_the_forecast_question(self):
         cases = [
-            ("Customers are waiting longer even though everyone is busy", "problem-late-orders", ["OM.M02", "OM.P03"]),
-            ("All our people are fully booked and customer deliveries are late", "problem-late-orders", ["OM.M02", "OM.P03"]),
-            ("Can taking an urgent order displace earlier commitments?", "problem-expedite-displacement", ["OM.M06", "OM.P07"]),
-            ("We close more tickets but customers still call back", "problem-repeat-contact", ["OM.M05", "OM.P02", "OM.P16"]),
-            ("A customer called back after support marked the case resolved", "problem-repeat-contact", ["OM.M05", "OM.P02", "OM.P16"]),
-            ("Outage resolved last week but our queue backlog does not shrink", "problem-persistent-backlog", ["OM.P03", "OM.M02"]),
+            ("Customers are waiting longer even though everyone is busy", "problem-late-orders", ["OM.M02", "OM.P06"]),
+            ("All our people are fully booked and customer deliveries are late", "problem-late-orders", ["OM.M02", "OM.P06"]),
+            ("Can taking an urgent order displace earlier commitments?", "problem-expedite-displacement", ["OM.M06", "OM.P10"]),
+            ("We close more tickets but customers still call back", "problem-repeat-contact", ["OM.M05", "OM.P04", "OM.P18"]),
+            ("A customer called back after support marked the case resolved", "problem-repeat-contact", ["OM.M05", "OM.P04", "OM.P18"]),
+            ("Outage resolved last week but our queue backlog does not shrink", "problem-persistent-backlog", ["OM.P06", "OM.M02"]),
             ("AI coding is faster but release lead time increased across the team", "problem-ai-local-speedup", ["OM.M08", "OM.G18", "OM.C04"]),
-            ("Our local metric improved after borrowing shared capacity from platform", "problem-borrowed-metric-gain", ["OM.P18", "OM.M05", "OM.M03"]),
+            ("Our local metric improved after borrowing shared capacity from platform", "problem-borrowed-metric-gain", ["OM.P20", "OM.M05", "OM.M03"]),
         ]
         for query, slug, expected in cases:
             with self.subTest(query=query):
@@ -179,7 +179,7 @@ class WorkingQuestionTests(unittest.TestCase):
             with self.subTest(query=query):
                 self.assertFalse(any("problem-" in r["section"] for r in self.routes(query)))
         filtered = self.routes("Customers still call back after we close tickets", kind="pattern")
-        self.assertEqual(["OM.P02", "OM.P16"], [c["unit"] for c in filtered[0]["choices"]])
+        self.assertEqual(["OM.P04", "OM.P18"], [c["unit"] for c in filtered[0]["choices"]])
 
     def test_missing_units_sections_and_active_filters_bound_the_options(self):
         query = "untracked work"
@@ -189,7 +189,7 @@ class WorkingQuestionTests(unittest.TestCase):
         one = work_question_routes(query, self.sections, SNAPSHOT, units={"OM.T01": selected})
         self.assertEqual(["OM.T01"], [c["unit"] for c in one[0]["choices"]])
         self.assertEqual(selected["title"], one[0]["choices"][0]["title"])
-        self.assertEqual(["OM.P11"], [c["unit"] for c in self.routes(query, kind="pattern")[0]["choices"]])
+        self.assertEqual(["OM.P14"], [c["unit"] for c in self.routes(query, kind="pattern")[0]["choices"]])
         self.assertEqual([], self.routes(query, topic="software-operations", kind="pattern"))
         self.assertLessEqual(len(self.routes("untracked work, waiting for approval and a promised date")), 2)
 
@@ -204,7 +204,7 @@ class WorkingQuestionTests(unittest.TestCase):
             "publication": "AOM.Library", "section": detail, "expected_snapshot": SNAPSHOT}}
         self.assertEqual({"label": "Decide whether to follow up now", "request": expected_request},
                          card["decision_guide"])
-        self.assertEqual(["OM.P12", "OM.P03"], [choice["unit"] for choice in card["choices"]])
+        self.assertEqual(["OM.P15", "OM.P06"], [choice["unit"] for choice in card["choices"]])
         self.assertIn("keep the existing arrangement", card["check"])
         guide_only = {"OM.G04": self.units["OM.G04"]}
         guide_card, = work_question_routes(query, sections, SNAPSHOT, units=guide_only, kind="guide")

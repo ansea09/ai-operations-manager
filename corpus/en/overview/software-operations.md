@@ -52,19 +52,19 @@ relations:
     target: OM.G07
     note: Identifies the flow unit, configuration and evidence needed to distinguish runs, packages and available releases.
   - type: explains
-    target: OM.P13
+    target: OM.P02
     note: Identifies the software result and receiving decision that a work request needs to support.
   - type: explains
-    target: OM.P12
+    target: OM.P15
     note: Distinguishes responsibility for the next operation from technical completion and service acceptance.
   - type: explains
     target: OM.M10
     note: Connects a change of component or configuration with the checks whose conclusions depend on it.
   - type: explains
-    target: OM.P19
+    target: OM.P21
     note: Places project starts and release demand alongside continuing service obligations on shared resources.
   - type: explains
-    target: OM.P05
+    target: OM.P08
     note: Selects and checks deadline margin, eligible prepared work and usable qualified capacity for software delivery and continuing service.
   - type: explains
     target: OM.G18
@@ -105,9 +105,9 @@ Separate delivery and investment decisions. Count shared work once.
 
 **Shared AOM methods**
 
-- [Can we start another project with committed people?](../patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md) Show displaced work and authority.
-- [Can recovery and planned work share people?](../patterns/OM.P05-protect-shared-capacity-and-control-release.md) Show feasible windows and cover.
-- [Did anyone accept the handoff?](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md) Check responsibility and due action.
+- [Can we start another project with committed people?](../patterns/OM.P21-reconcile-portfolio-starts-buffers-and-operating-commitments.md) Show displaced work and authority.
+- [Can recovery and planned work share people?](../patterns/OM.P08-protect-shared-capacity-and-control-release.md) Show feasible windows and cover.
+- [Did anyone accept the handoff?](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md) Check responsibility and due action.
 
 Read applied methods in full. [Other questions](#OM.G09:choose-the-method)
 
@@ -181,7 +181,7 @@ Check what starts and ends each clock before combining the records.
 
 **Changed condition.** Both teams can now identify acceptance events. Match each event to the same kind of deliverable and a comparable start. Retain open items at the cutoff, cancellations, returns and differences in work mix. If only a subset can be compared, name that subset, the omitted population and the decision the comparison can inform. Missing timestamps stay unknown. When changes ship in batches, separate batch-holding wait from deployment time, do not add stage medians across different counting units, and split series where mandatory release gates changed. Give PMO the mapping and a worked record it can reproduce.
 
-[Qualify the evidence](../patterns/OM.P02-qualify-the-evidence.md) · [Check for metric distortion](../models/OM.M05-records-acceptance-and-metric-distortion.md) · [Assess a practice change](software-product-organizations.md#OM.G14:product-operations)
+[Qualify the evidence](../patterns/OM.P04-qualify-the-evidence.md) · [Check for metric distortion](../models/OM.M05-records-acceptance-and-metric-distortion.md) · [Assess a practice change](software-product-organizations.md#OM.G14:product-operations)
 
 <a id="OM.G09:identify-the-result"></a>
 ## Identify the software result and who can accept it
@@ -192,7 +192,7 @@ A successful deployment and a flag enabled for a pilot group justify different s
 
 **When to continue**
 
-Deployment, rollout or access records leave a gap that matters to the answer. Read [OM.P02](../patterns/OM.P02-qualify-the-evidence.md) to establish which claim each record supports.
+Deployment, rollout or access records leave a gap that matters to the answer. Read [OM.P04](../patterns/OM.P04-qualify-the-evidence.md) to establish which claim each record supports.
 
 **What the recipient gets**
 
@@ -237,10 +237,10 @@ For future releases, compare a coordinated cutover with a named coordinator and 
 
 **Record two decisions separately**
 
-- For this release, record the outstanding action, who may decide and who can perform it, the remaining conditions and how to check the customer result. For the intended customer and order, verify that the displayed date agrees with Delivery's calculation. Check the agreed acceptance conditions with [OM.P08](../patterns/OM.P08-verify-acceptance-and-closure.md).
+- For this release, record the outstanding action, who may decide and who can perform it, the remaining conditions and how to check the customer result. For the intended customer and order, verify that the displayed date agrees with Delivery's calculation. Check the agreed acceptance conditions with [OM.P11](../patterns/OM.P11-verify-acceptance-and-closure.md).
 - For recurring work, record the proposed change or the reason to keep the rule, its scope, who may approve it and when to reconsider it. Compare waiting time, customer results and work shifted to other teams. If a specialist helps with the cutover, identify which commitment would move and who will support the service afterward. Check that the specialist is available for both demands.
 
-One release can explain one wait. Before generalizing, use [OM.P15](../patterns/OM.P15-reconstruct-the-operating-arrangement.md) to trace comparable releases, including ones that went ahead without the manager. Conditions can coexist. Restoring access still leaves any required approval and compatibility checks in force.
+One release can explain one wait. Before generalizing, use [OM.P17](../patterns/OM.P17-reconstruct-the-operating-arrangement.md) to trace comparable releases, including ones that went ahead without the manager. Conditions can coexist. Restoring access still leaves any required approval and compatibility checks in force.
 
 The questions about repeated review and shared specialists draw on [Hannan, Müller and Robinson](../../bibliography.md#OM.G08:CIO-TAMEFLOW-2014). The release scenarios and proposed rule are AOM examples.
 
@@ -251,7 +251,7 @@ Start with the decision and its recipient. A delivery manager looking up all iss
 
 When a team asks how small its tickets should be, find the next decision the current description leaves open. A separately tracked part can earn its place through an independently checkable result, a handoff, a dependency or a learning decision. A checklist may be enough for steps one person can already coordinate. Keep integration, outstanding questions and the original waiting time visible. Use the [boundary decision](../concepts/classify-work-for-a-decision.md#OM.G02:choose-work-item-boundaries) and [decomposition method](../concepts/classify-work-for-a-decision.md#OM.G02:decompose-work-for-the-next-decision) to work out what to keep together.
 
-When the recipient asks for a number such as “releases delivered”, use [P02, Qualify the Evidence](../patterns/OM.P02-qualify-the-evidence.md). Read the full method and use it to name the subject, counted event, audience, interval and evidence for the number going into the report. If the audience or completion rule is undecided, show how the answer changes with the rule and give the report owner the decision to settle. For example, an installation log can establish a successful run while an access check is still needed to count that site as served.
+When the recipient asks for a number such as “releases delivered”, use [P04, Qualify the Evidence](../patterns/OM.P04-qualify-the-evidence.md). Read the full method and use it to name the subject, counted event, audience, interval and evidence for the number going into the report. If the audience or completion rule is undecided, show how the answer changes with the rule and give the report owner the decision to settle. For example, an installation log can establish a successful run while an access check is still needed to count that site as served.
 
 For a progress report, say what travels through the chosen boundary and which entry and exit events count. Track a work item through coordination, an identified package through checks, and a usable release through availability to its audience. One release item may cover two candidate packages and three test runs. An audience availability claim requires its own observation. Read [flow units](../concepts/operations-concepts-and-distinctions.md#OM.G07:flow-unit-work-item-and-work-product) and [release candidates](../concepts/operations-concepts-and-distinctions.md#OM.G07:software-configuration-and-release-candidate) for identity and evidence. After a split, use the [forecasting and counting guidance](../concepts/classify-work-for-a-decision.md#OM.G02:forecast-and-count-after-decomposition) before carrying a historical service level expectation into the new population.
 
@@ -272,7 +272,7 @@ Match accepted items to the original plan and each agreed revision at the same c
 
 All three reports retain 6/8 for the original selection. Call that share **commitment reliability** only if it measures a commitment under the team's rule. Replanning a forecast leaves any customer promise in force until the authorized parties change it. Suppose the Sprint Goal was to let a dispatcher reschedule a pickup. Check whether the dispatcher could do so by Friday. Even 100% of a revised list leaves that question open if H contained the only way to reschedule.
 
-If the dashboard calls a ratio **focus factor**, ask for its numerator, denominator, unit and period. For example, 60 hours spent on planned work out of 80 available hours measures allocation (75%). The same percentage of accepted items above answers a different question. [Reconcile the forecast and promise](../patterns/OM.P06-reconcile-scope-forecast-and-promise.md) if a delivery is at risk. [Account for displacement](../patterns/OM.P07-admit-an-expedite-and-account-for-displacement.md) if the urgent work changed another recipient's outlook. When a team explicitly uses Scrum and wants flow metrics or probabilistic sprint forecasts—or needs to choose a flow unit outside Scrum without assuming Product Backlog Items—use [Software Delivery & Service Telemetry](software-delivery-telemetry.md#OM.G18:flow-units-scrum-boundary-and-batching).
+If the dashboard calls a ratio **focus factor**, ask for its numerator, denominator, unit and period. For example, 60 hours spent on planned work out of 80 available hours measures allocation (75%). The same percentage of accepted items above answers a different question. [Reconcile the forecast and promise](../patterns/OM.P09-reconcile-scope-forecast-and-promise.md) if a delivery is at risk. [Account for displacement](../patterns/OM.P10-admit-an-expedite-and-account-for-displacement.md) if the urgent work changed another recipient's outlook. When a team explicitly uses Scrum and wants flow metrics or probabilistic sprint forecasts—or needs to choose a flow unit outside Scrum without assuming Product Backlog Items—use [Software Delivery & Service Telemetry](software-delivery-telemetry.md#OM.G18:flow-units-scrum-boundary-and-batching).
 
 <a id="OM.G09:release-quality"></a>
 ## Do fewer bugs mean better quality?
@@ -292,7 +292,7 @@ The share tells us when defects were found. It gives a typo and a blocked paymen
 
 For a broader assessment, agree which user outcomes matter. Check, for example, how often users could complete a payment and how severe the failures were. Compare change size, risk, usage and detection effort. If several later defects affected the same user action, inspect whether a representative check would have caught them. A serious incident can require an immediate response under the existing rule.
 
-**Change one condition.** If the later figures cover only two days of user access, label them provisional. Compare both releases through day two if records allow, or return at day 14. Keep the confirmed incidents visible. [Qualify the evidence](../patterns/OM.P02-qualify-the-evidence.md) and [interpret the signal](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md) before attributing a change to the team or process.
+**Change one condition.** If the later figures cover only two days of user access, label them provisional. Compare both releases through day two if records allow, or return at day 14. Keep the confirmed incidents visible. [Qualify the evidence](../patterns/OM.P04-qualify-the-evidence.md) and [interpret the signal](../patterns/OM.P20-interpret-operating-signals-and-choose-a-response.md) before attributing a change to the team or process.
 
 <a id="OM.G09:check-action-and-agreement"></a>
 ## What can start, and what has been agreed?
@@ -312,7 +312,7 @@ Carry the open decision into the work product and its completion criteria. If tw
 
 **When to continue**
 
-The team still needs to choose how to test whether work can start. Use [OM.P14](../patterns/OM.P14-select-a-method-and-prepare-the-next-step.md) to prepare the next step.
+The team still needs to choose how to test whether work can start. Use [OM.P16](../patterns/OM.P16-select-a-method-and-prepare-the-next-step.md) to prepare the next step.
 
 **What the recipient gets**
 
@@ -345,7 +345,7 @@ If a response plan or service agreement requires immediate action, start it or a
 
 **When to check the signal**
 
-A signal has arrived and it is unclear what happened or whether it calls for intervention. Use [OM.P18](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md) to check its meaning while any required response proceeds.
+A signal has arrived and it is unclear what happened or whether it calls for intervention. Use [OM.P20](../patterns/OM.P20-interpret-operating-signals-and-choose-a-response.md) to check its meaning while any required response proceeds.
 
 **What the responder gets**
 
@@ -353,7 +353,7 @@ A note for the responder with the observed event, affected users, what remains u
 
 **When to continue**
 
-The response rules leave a choice between a workaround and diverting someone from planned work. Use [OM.P09](../patterns/OM.P09-compare-service-and-fallback-options.md) to compare both options through the next service deadline. Check that the workaround is permitted, that someone can deliver it in time and that the recipient can use the result. Estimate which promised work would move if the same specialist handles recovery. If the required response already settles staffing, report the effect on planned work and stop.
+The response rules leave a choice between a workaround and diverting someone from planned work. Use [OM.P12](../patterns/OM.P12-compare-service-and-fallback-options.md) to compare both options through the next service deadline. Check that the workaround is permitted, that someone can deliver it in time and that the recipient can use the result. Estimate which promised work would move if the same specialist handles recovery. If the required response already settles staffing, report the effect on planned work and stop.
 
 **What the recipient gets**
 
@@ -368,7 +368,7 @@ For future on-call cover, [check the capacity to reserve](#OM.G09:buffers). If r
 
 **When to continue**
 
-Recovery and planned work may need the same qualified capacity. Use [OM.P05](../patterns/OM.P05-protect-shared-capacity-and-control-release.md) to compare feasible arrangements.
+Recovery and planned work may need the same qualified capacity. Use [OM.P08](../patterns/OM.P08-protect-shared-capacity-and-control-release.md) to compare feasible arrangements.
 
 **What the recipient gets**
 
@@ -376,7 +376,7 @@ A proposal for the service owner showing cover by window, the workload it can ab
 
 Record any proposed percentage as a scenario for comparison. Before allocating hours, replay recent calls against next week’s rota. For each call, mark the arrival, the response deadline, the time and skills needed, and who could respond if the first engineer were busy. A quiet week can still contain two calls in the same hour. Keep the current cover in place while the service owner checks any gaps.
 
-A release date, a ready backlog and an on-call rota do not describe the same provision. Start with the result at risk: an accepted release for a specified audience, a constrained verification window, or restoration of a client's service. Identify the buffer even when the team has only an informal habit of preparing early or keeping a qualified colleague available. Use [P05](../patterns/OM.P05-protect-shared-capacity-and-control-release.md#OM.P05:choose-buffer-protection) for the shared method and its operating rule.
+A release date, a ready backlog and an on-call rota do not describe the same provision. Start with the result at risk: an accepted release for a specified audience, a constrained verification window, or restoration of a client's service. Identify the buffer even when the team has only an informal habit of preparing early or keeping a qualified colleague available. Use [P08](../patterns/OM.P08-protect-shared-capacity-and-control-release.md#OM.P08:choose-buffer-protection) for the shared method and its operating rule.
 
 | Protection | Software application | Decision it supports |
 |---|---|---|
@@ -399,7 +399,7 @@ In a two-level Drum–Buffer–Rope (DBR) arrangement, specify the smallest pack
 
 | Observed event | Release decision |
 | --- | --- |
-| The constrained operation takes an eligible item from waiting into processing. | Apply the [item replenishment rule in P05](../patterns/OM.P05-protect-shared-capacity-and-control-release.md#OM.P05:choose-buffer-protection). Check the eligible supply left against its target. If it falls below target and the start conditions hold, release the next prepared item from the front package into the team's process. Record its later arrival at the constrained operation separately. |
+| The constrained operation takes an eligible item from waiting into processing. | Apply the [item replenishment rule in P08](../patterns/OM.P08-protect-shared-capacity-and-control-release.md#OM.P08:choose-buffer-protection). Check the eligible supply left against its target. If it falls below target and the start conditions hold, release the next prepared item from the front package into the team's process. Record its later arrival at the constrained operation separately. |
 | The constrained team takes **its last outstanding item from the front package into the team's process**. | The front package leaves the queue before that team. Move the queued packages forward. The vacant slot at the back signals that the portfolio may admit the next prepared package into the overall flow. Check its inputs, system work-in-process limit and available capacity before recording an actual admission. |
 
 Suppose team B has four items in the front package and another team still owes a deployment. A pull at B's constrained verification step leaves the supply below target. B admits its third item at the team entrance. The package stays at the front. When B admits its fourth item after a later pull, one package slot opens even though B still has work in process and deployment is outstanding. If the next package lacks access, hold it at the entrance. A repeated notification or the later completion of B's fourth item frees no second slot. The recipient's acceptance and the remaining time margin belong to the delivery promise. [Standing on Bits, pp. 17, 34–36, 38](../../bibliography.md#OM.G08:bits-release)
@@ -411,14 +411,14 @@ Name the recipient's result and due date. Look back at comparable completed pass
 
 For work in progress, follow **the same package and team** across successive readings. Suppose B advances from 40% to 70% of its package scope while its share of delivery margin consumed rises from 65% to 68%. C advances from 40% to 45% while its margin use rises from 50% to 80%. Investigate C first. If C is waiting for one customer's test data, help obtain them and check whether C resumes.
 
-If C can now sustain only 2 items per week, its ten items would take 5 weeks, longer than B's four. Before moving the pacing point, trace late handoffs to the recipient, check whether the change persists and whether relieving C would improve the result. If those checks support C as the new constraint, reconsider where to replenish eligible work and sequence the remaining packages against C's capacity and existing commitments. [Constraint diagnosis in P03](../patterns/OM.P03-discriminate-the-operating-constraint.md#OM.P03:procedure) · [Standing on Bits, pp. 44–46, 48](../../bibliography.md#OM.G08:bits-constraint)
+If C can now sustain only 2 items per week, its ten items would take 5 weeks, longer than B's four. Before moving the pacing point, trace late handoffs to the recipient, check whether the change persists and whether relieving C would improve the result. If those checks support C as the new constraint, reconsider where to replenish eligible work and sequence the remaining packages against C's capacity and existing commitments. [Constraint diagnosis in P06](../patterns/OM.P06-discriminate-the-operating-constraint.md#OM.P06:procedure) · [Standing on Bits, pp. 44–46, 48](../../bibliography.md#OM.G08:bits-constraint)
 
 <a id="OM.G09:critical-chain-software"></a>
 ### Which package comes first when software feeds a critical-chain project?
 
 When software feeds a shared project milestone, use the agreed Critical Chain Project Management (CCPM) plan to order the software packages. The team releases individual items when their inputs, capacity and pull conditions permit. For a Friday test on a physical stand, identify the compatible build, the person who can verify it, and the latest handover the test team can use. A higher-margin feature later in the queue may use a genuinely spare slot. Moving it ahead on the same reviewer requires checking what happens to the test.
 
-If the reviewer can deliver the build only after the stand window, take the feasible handover time to the project owner. Compare securing review capacity, agreeing a smaller testable scope and booking another stand window. The person authorised to change the joint commitment confirms any change with the affected teams. Once the window or scope changes, update the package order and test the individual starts again. [Portfolio commitments in P19](../patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md) · [Standing on Bits, pp. 49–50](../../bibliography.md#OM.G08:bits-critical-chain)
+If the reviewer can deliver the build only after the stand window, take the feasible handover time to the project owner. Compare securing review capacity, agreeing a smaller testable scope and booking another stand window. The person authorised to change the joint commitment confirms any change with the affected teams. Once the window or scope changes, update the package order and test the individual starts again. [Portfolio commitments in P21](../patterns/OM.P21-reconcile-portfolio-starts-buffers-and-operating-commitments.md) · [Standing on Bits, pp. 49–50](../../bibliography.md#OM.G08:bits-critical-chain)
 
 <a id="OM.G09:choose-the-method"></a>
 ## Choose the method by the decision due now
@@ -429,15 +429,15 @@ If the unresolved choice concerns the request's grounds, next action, receiving 
 
 | What the manager needs to decide | What to check and what to return |
 | --- | --- |
-| **[What problem are we solving, and what can start?](compose-patterns-through-receiving-results.md#OM.G04:request-purpose)** | When the receiving decision or intended behaviour is unclear, use [P13](../patterns/OM.P13-ground-and-qualify-a-work-request.md) to obtain the clarification that changes the work. With the purpose established, [P14](../patterns/OM.P14-select-a-method-and-prepare-the-next-step.md) prepares a method, inputs, next action, work product and recipient. Use [P04](../patterns/OM.P04-prepare-and-admit-work-proportionately.md) if permission and readiness to start remain open. |
-| **[What should the team track, split or count?](#OM.G09:choose-what-to-track)** | Distinguish a version grouping, a coordinated release work item, a software configuration or release candidate and a counted delivery event. Use [G02](../concepts/classify-work-for-a-decision.md#OM.G02:version-group-release-item-and-release-type) for boundaries and splitting, [G07](../concepts/operations-concepts-and-distinctions.md#OM.G07:software-configuration-and-release-candidate) for flow units and release candidates, and [P02](../patterns/OM.P02-qualify-the-evidence.md) for delivery counts. |
-| **[Can we promise this release or admit another project?](compose-patterns-through-receiving-results.md#OM.G04:delivery-promise)** | Identify remaining work, the shared reviewer or environment, protected support time and the actual calendar. Distinguish selection for the plan, admission to a staffed slot and observed start. [P05](../patterns/OM.P05-protect-shared-capacity-and-control-release.md) compares feasible sequences and identifies what a new start would displace. [P06](../patterns/OM.P06-reconcile-scope-forecast-and-promise.md) returns a forecast with its scope and assumptions to the person who can make or revise the promise. Use [P19](../patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md) when several initiatives draw on the same service or recovery provision. |
-| **What is delaying delivery?** | Reconstruct one request through its actual operations and waiting periods. [P03](../patterns/OM.P03-discriminate-the-operating-constraint.md) tests competing explanations. If the clue is a chart or status count, use [P02](../patterns/OM.P02-qualify-the-evidence.md) to check the unit, entry and exit events, and clock before using it to change staffing or admission. Compare an open item's age with [time from the same start to the current checkpoint](../concepts/read-flow-charts-and-test-the-explanation.md#OM.G03:age-at-checkpoints). If a blocker went beyond the team, [trace the decision back to resumed work](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md#OM.P12:escalation-return). |
-| **Why does a displayed count move in the wrong direction?** | Use the [counter check](#OM.G09:check-counter-meaning) to compare the named quantity and the work remaining against the same events. Include the distinguishing step in the investigation prepared with [P14](../patterns/OM.P14-select-a-method-and-prepare-the-next-step.md). |
-| **[Did the work reach its next owner?](compose-patterns-through-receiving-results.md#OM.G04:approval-wait)** | With [P12](../patterns/OM.P12-reconcile-handoffs-and-recover-orphaned-work.md), trace sending, receipt, the rule assigning responsibility and the next required operation. A staffed queue may already own the continuation. If it is unclaimed, identify the actual receiving route and retain the original waiting time. |
-| **[Where did engineering time go?](compose-patterns-through-receiving-results.md#OM.G04:unaccounted-work)** | With [P11](../patterns/OM.P11-discover-and-account-for-invisible-work.md), trace tooling, environment repair, support or review to the work it enabled. Reconcile time already charged elsewhere. If an investment competes with today's service, [T01](../tradeoffs/deliver-now-or-invest-in-future-capability.md) compares present protection, transition cost and the conditions under which the capability can free usable time. |
+| **[What problem are we solving, and what can start?](compose-patterns-through-receiving-results.md#OM.G04:request-purpose)** | When the receiving decision or intended behaviour is unclear, use [P02](../patterns/OM.P02-ground-and-qualify-a-work-request.md) to obtain the clarification that changes the work. With the purpose established, [P16](../patterns/OM.P16-select-a-method-and-prepare-the-next-step.md) prepares a method, inputs, next action, work product and recipient. Use [P07](../patterns/OM.P07-prepare-and-admit-work-proportionately.md) if permission and readiness to start remain open. |
+| **[What should the team track, split or count?](#OM.G09:choose-what-to-track)** | Distinguish a version grouping, a coordinated release work item, a software configuration or release candidate and a counted delivery event. Use [G02](../concepts/classify-work-for-a-decision.md#OM.G02:version-group-release-item-and-release-type) for boundaries and splitting, [G07](../concepts/operations-concepts-and-distinctions.md#OM.G07:software-configuration-and-release-candidate) for flow units and release candidates, and [P04](../patterns/OM.P04-qualify-the-evidence.md) for delivery counts. |
+| **[Can we promise this release or admit another project?](compose-patterns-through-receiving-results.md#OM.G04:delivery-promise)** | Identify remaining work, the shared reviewer or environment, protected support time and the actual calendar. Distinguish selection for the plan, admission to a staffed slot and observed start. [P08](../patterns/OM.P08-protect-shared-capacity-and-control-release.md) compares feasible sequences and identifies what a new start would displace. [P09](../patterns/OM.P09-reconcile-scope-forecast-and-promise.md) returns a forecast with its scope and assumptions to the person who can make or revise the promise. Use [P21](../patterns/OM.P21-reconcile-portfolio-starts-buffers-and-operating-commitments.md) when several initiatives draw on the same service or recovery provision. |
+| **What is delaying delivery?** | Reconstruct one request through its actual operations and waiting periods. [P06](../patterns/OM.P06-discriminate-the-operating-constraint.md) tests competing explanations. If the clue is a chart or status count, use [P04](../patterns/OM.P04-qualify-the-evidence.md) to check the unit, entry and exit events, and clock before using it to change staffing or admission. Compare an open item's age with [time from the same start to the current checkpoint](../concepts/read-flow-charts-and-test-the-explanation.md#OM.G03:age-at-checkpoints). If a blocker went beyond the team, [trace the decision back to resumed work](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md#OM.P15:escalation-return). |
+| **Why does a displayed count move in the wrong direction?** | Use the [counter check](#OM.G09:check-counter-meaning) to compare the named quantity and the work remaining against the same events. Include the distinguishing step in the investigation prepared with [P16](../patterns/OM.P16-select-a-method-and-prepare-the-next-step.md). |
+| **[Did the work reach its next owner?](compose-patterns-through-receiving-results.md#OM.G04:approval-wait)** | With [P15](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md), trace sending, receipt, the rule assigning responsibility and the next required operation. A staffed queue may already own the continuation. If it is unclaimed, identify the actual receiving route and retain the original waiting time. |
+| **[Where did engineering time go?](compose-patterns-through-receiving-results.md#OM.G04:unaccounted-work)** | With [P14](../patterns/OM.P14-discover-and-account-for-invisible-work.md), trace tooling, environment repair, support or review to the work it enabled. Reconcile time already charged elsewhere. If an investment competes with today's service, [T01](../tradeoffs/deliver-now-or-invest-in-future-capability.md) compares present protection, transition cost and the conditions under which the capability can free usable time. |
 | **Can QA evidence support this release?** | Identify the build or candidate, affected interfaces, environment, tested criteria and intended audience. [M10](../models/OM.M10-configuration-churn-and-revalidation-loops.md) explains how a changed dependency can invalidate a previous check. Reuse the checks that still apply and hand the specific uncovered condition to its existing recipient. |
-| **How should we respond to a production signal?** | Establish the affected users, episode and service obligation. Use the agreed protection procedure within the responder’s authority. Confirm restoration for the affected users. If rollback is proposed, ask the engineering owner which code, stored data and external effects the procedure can actually restore. [P09](../patterns/OM.P09-compare-service-and-fallback-options.md) compares fallback coverage and recovery conditions. [P18](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md) tests what the signal supports and what observation would justify further change. Account for displaced delivery work if response consumes shared capacity. |
+| **How should we respond to a production signal?** | Establish the affected users, episode and service obligation. Use the agreed protection procedure within the responder’s authority. Confirm restoration for the affected users. If rollback is proposed, ask the engineering owner which code, stored data and external effects the procedure can actually restore. [P12](../patterns/OM.P12-compare-service-and-fallback-options.md) compares fallback coverage and recovery conditions. [P20](../patterns/OM.P20-interpret-operating-signals-and-choose-a-response.md) tests what the signal supports and what observation would justify further change. Account for displaced delivery work if response consumes shared capacity. |
 
 <a id="OM.G09:check-counter-meaning"></a>
 ## Which quantity is the counter showing?
@@ -466,7 +466,7 @@ Once a discrepancy has been located and corrected, verify the intended quantity 
 
 **Constructed example.** A delivery manager is asked whether a new data export is available to all customers. The acceptance record identifies a tested build, and the deployment log places that build in production. The rollout record enables the feature only for pilot accounts. The manager can report the accepted build and identify the audience with access. General availability remains open. Send the rollout owner the audience condition and the existing deployment evidence. If the promise covered only the pilot, the same evidence can support closure once the pilot acceptance criteria are met. A claim that the export reduced support effort still needs evidence from use.
 
-For a report of a failed export, the next useful product may be smaller still. Use P14 to prepare a bounded investigation. Give the engineer one affected episode, the relevant build and the observation that would distinguish an access restriction from a processing failure. If that evidence already sits in an owned investigation, use it there. The manager's answer should make clear what is established, who can act now and which change would require revisiting the decision.
+For a report of a failed export, the next useful product may be smaller still. Use P16 to prepare a bounded investigation. Give the engineer one affected episode, the relevant build and the observation that would distinguish an access restriction from a processing failure. If that evidence already sits in an owned investigation, use it there. The manager's answer should make clear what is established, who can act now and which change would require revisiting the decision.
 
 <a id="OM.G09:attribution"></a>
 ## Attribution and source scope

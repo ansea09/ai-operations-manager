@@ -76,7 +76,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('0.33.2', init.server_info.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
-            self.assertEqual({'available_units': 57, 'required_units': 57}, status['completeness'])
+            self.assertEqual({'available_units': 59, 'required_units': 59}, status['completeness'])
             self.assertNotIn('validation', status)
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
             self.assertEqual([{'id': 'AOM.Library', 'title': 'Applied Operations Management Handbook',
@@ -88,7 +88,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
             contents = self.data(await client.call_tool('get_table_of_contents', {
                 'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}))['data']['sections']
-            self.assertEqual(57, len(contents))
+            self.assertEqual(59, len(contents))
             for unit in contents:
                 result = self.data(await client.call_tool('read_section', {
                     'publication': 'AOM.Library', 'section': unit['id'],
@@ -102,8 +102,8 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_search_and_read_result_patterns_and_causal_models_without_skills(self):
         queries = {
-            'What counts as done?': 'OM.P01',
-            'Can we accept this result and close the work?': 'OM.P08',
+            'What counts as done?': 'OM.P03',
+            'Can we accept this result and close the work?': 'OM.P11',
             'rework': 'OM.M01',
             'missing scope': 'OM.M04',
             'manual fallback': 'OM.M07',
@@ -163,7 +163,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn('OM.G05 is a router only', surface)
                 self.assertLess(surface.index('OM.G05 is a router only'),
                                 surface.index('return it populated with known case facts'))
-                for required_ref in ('OM.P14', 'OM.P03', 'OM.G04:start-proposed-change',
+                for required_ref in ('OM.P16', 'OM.P06', 'OM.G04:start-proposed-change',
                                      'OM.G09:release-decision', 'OM.G07',
                                      'get_table_of_contents(unit="OM.G09")',
                                      'route="OM.G04"', 'See data.situation_entries.'):
@@ -181,7 +181,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
 
             plan_work = self.data(await client.call_tool('read_section', {
                 **args, 'section': 'OM.G05:plan-work'}))['data']['text']
-            self.assertIn('first read the complete method `OM.P14`', plan_work)
+            self.assertIn('first read the complete method `OM.P16`', plan_work)
             self.assertIn('without stopping to ask about connecting a calendar or task tracker', plan_work)
 
             profile_section = self.data(await client.call_tool('read_section', {
@@ -198,7 +198,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 **args, 'section': 'OM.G05:choose-a-supported-continuation'}))['data']['text']
             self.assertIn('must first read [Check a proposed change]', continuation)
             self.assertIn('OM.G04:start-proposed-change', continuation)
-            self.assertIn('immediately read the complete method `OM.P03`', continuation)
+            self.assertIn('immediately read the complete method `OM.P06`', continuation)
             self.assertIn('do not block its reading with a scale-of-improvement question', continuation)
 
     async def test_follow_the_unexplained_outcome_to_a_decision_about_checking(self):
@@ -212,8 +212,8 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 return result['data']['text']
 
             entry = await read('OM.G04:start-observation')
-            generation = 'OM.P03:unexplained-outcome'
-            value = 'OM.P14:value-of-a-check'
+            generation = 'OM.P06:unexplained-outcome'
+            value = 'OM.P16:value-of-a-check'
             self.assertIn(generation, entry)
             self.assertIn(value, entry)
             compare = await read(generation)
@@ -317,12 +317,12 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             # A user needs to know who owns the next operation after a handoff.
             meta_request = profile['metadata_request']
             profile_meta = self.data(await client.call_tool(meta_request['tool'], meta_request['arguments']))['data']
-            route = next(link for link in profile_meta['unit']['relations'] if link['target'] == 'OM.P12')
+            route = next(link for link in profile_meta['unit']['relations'] if link['target'] == 'OM.P15')
             self.assertIn(route['target'], profile['text'].split('---', 2)[-1])
             handoff = self.data(await client.call_tool('read_pattern', {
                 'pattern_id': route['target'], 'expected_snapshot': snapshot}))['data']
             self.assertTrue(handoff['complete'])
-            self.assertEqual('OM.P12', handoff['unit']['id'])
+            self.assertEqual('OM.P15', handoff['unit']['id'])
 
     async def test_software_subprofiles_are_optional_pinned_reads_under_the_domain(self):
         async with self.session() as (client, init):
@@ -382,7 +382,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 'OM.G09:technical-debt', 'OM.G09:compare-teams',
                 'OM.G09:portfolio-dependencies', 'OM.G09:identify-the-result',
                 'OM.G09:incident-priority', 'OM.G09:buffers', 'OM.G09:team-decision-rights',
-                'OM.P19', 'OM.P05', 'OM.P12'}, {e['request']['arguments']['section'] for e in entries})
+                'OM.P21', 'OM.P08', 'OM.P15'}, {e['request']['arguments']['section'] for e in entries})
             partial = self.data(await client.call_tool(req['tool'], {**req['arguments'], 'limit': 50}))
             self.assertNotIn('decision_entries', partial['data'])
             home = ReaderHTML()
@@ -487,11 +487,11 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             method_table = self.data(await client.call_tool('read_section', {
                 **args, 'section': 'OM.G09:choose-the-method'}))['data']
             self.assertIn('#' + entry + ')', method_table['text'])
-            self.assertIn('../patterns/OM.P02-qualify-the-evidence.md', guide['text'])
+            self.assertIn('../patterns/OM.P04-qualify-the-evidence.md', guide['text'])
             evidence = self.data(await client.call_tool('read_pattern', {
-                'pattern_id': 'OM.P02', 'expected_snapshot': self.snapshot}))['data']
+                'pattern_id': 'OM.P04', 'expected_snapshot': self.snapshot}))['data']
             self.assertTrue(evidence['complete'])
-            self.assertEqual('OM.P02', evidence['id'])
+            self.assertEqual('OM.P04', evidence['id'])
             targets = {
                 'OM.G02:choose-work-item-boundaries',
                 'OM.G02:decompose-work-for-the-next-decision',
@@ -665,7 +665,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn('general operational terms without personal data', result['client_guidance'])
                 self.assertNotIn(query,result['client_guidance'])
             result = await client.call_tool('search',dict(query='work request',kind='pattern',expected_snapshot=self.snapshot))
-            self.assertIn('OM.P13',[x['id'] for x in self.data(result)['data']['results']]); self.assertEqual(1,len(result.content))
+            self.assertIn('OM.P02',[x['id'] for x in self.data(result)['data']['results']]); self.assertEqual(1,len(result.content))
             invalid = await client.call_tool('search',dict(query='work request',kind='invalid'))
             self.assertTrue(invalid.is_error); self.assertEqual(1,len(invalid.content))
     async def test_partial_guide_reassembles_canonical_text(self):
@@ -716,7 +716,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
         async with self.session() as (client, _):
             for uid, snapshot, code in (('OM.UNKNOWN', self.snapshot, 'not_found'),
                                         ('OM.C02', '0' * 64, 'snapshot_mismatch'),
-                                        ('OM.P12', self.snapshot, None)):
+                                        ('OM.P15', self.snapshot, None)):
                 with self.subTest(uid=uid):
                     reply = await client.call_tool('read_pattern', {'pattern_id': uid, 'expected_snapshot': snapshot})
                     self.assertEqual(code is not None, reply.is_error)

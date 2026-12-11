@@ -31,16 +31,16 @@ source_refs:
     description: Operations Management Principles Framework, OPS.15.1; compatible quantities, event populations and cut observation windows.
 relations:
   - type: requires_result
-    target: OM.P02
+    target: OM.P04
     note: Use an adequate existing measurement account or qualify consequential event and population meanings.
     condition: "A consequential chart interpretation depends on unresolved event meanings, population, clock or coverage."
     result: "A qualified measurement account for the chart subject, events, population and observation window."
     reuse_or_stop: "Reuse an adequate current account; obtain only the missing measurement basis and retain independently supported quantities."
   - type: explains
-    target: OM.P03
+    target: OM.P06
     note: Chart patterns identify candidate questions, while discriminating evidence supports a constraint diagnosis.
   - type: explains
-    target: OM.P18
+    target: OM.P20
     note: Connect a supported observation to the actual protection, investigation or response policy.
   - type: shows_boundary
     target: OM.M12
@@ -59,7 +59,7 @@ Start from the existing adequate view. If a few events or a known resource windo
 <a id="OM.G03:select-the-view-for-the-question"></a>
 ## Select the view for the question
 
-Before interpreting a consequential shape, recover the counted subject, entry and exit events, clock, population, as-of time or observation window, and known coverage gaps. [OM.P02](../patterns/OM.P02-qualify-the-evidence.md) supplies that account when it is missing. A change to any of these can change the chart even if service behavior is unchanged.
+Before interpreting a consequential shape, recover the counted subject, entry and exit events, clock, population, as-of time or observation window, and known coverage gaps. [OM.P04](../patterns/OM.P04-qualify-the-evidence.md) supplies that account when it is missing. A change to any of these can change the chart even if service behavior is unchanged.
 
 | View | Construct it from | Useful question and limit |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ Multi-stage charts need particular care when work returns. Count visits or prese
 2. **Identify the receiving consequence.** Determine whether a particular promise, acceptance, protected service or operating choice is affected. Apply an already required protective response when its condition is directly established; a chart is not an additional permission gate.
 3. **Keep the explanations that change the response.** A downstream resource shortage, an unready input, a batch rule and delayed recording can produce similar pictures but require different actions. Do not list remote alternatives that cannot affect the current decision.
 4. **Choose the smallest discriminating check.** Inspect actual versus recorded times, a ready-work event, the relevant resource window, a subgroup or the initial cohort. Reuse adequate evidence instead of collecting a second dashboard.
-5. **Return the supported conclusion and continuation.** Use [OM.P03](../patterns/OM.P03-discriminate-the-operating-constraint.md) for a still-open limiting-mechanism question and [OM.P18](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md) for the applicable response. State remaining uncertainty, displaced work and when a later observation could change the decision.
+5. **Return the supported conclusion and continuation.** Use [OM.P06](../patterns/OM.P06-discriminate-the-operating-constraint.md) for a still-open limiting-mechanism question and [OM.P20](../patterns/OM.P20-interpret-operating-signals-and-choose-a-response.md) for the applicable response. State remaining uncertainty, displaced work and when a later observation could change the decision.
 
 <a id="OM.G03:patterns-worth-checking"></a>
 ## Patterns worth checking
@@ -134,11 +134,11 @@ The entry-time curve has one step. The receiving account shows four separate acc
 
 The sequences `[1, 1, 4, 4]` and `[1, 4, 1, 4]` have the same duration frequencies and mean. Their time order differs. This small example does not prove a shift in either process; it shows why a histogram alone cannot answer a question about when behavior changed. Retain time order or a relevant regime label when that distinction matters.
 
-A historical percentile line describes the selected sample under a stated quantile convention. With ties or a small sample, the observed proportion at or below that value may differ from the nominal label. Record sample membership, size and the convention when the value is consequential. Extending the line into the future requires a suitable forecasting basis; extending it to an already-old open item requires an adequate conditional account. [OM.P06](../patterns/OM.P06-reconcile-scope-forecast-and-promise.md) retains those limits.
+A historical percentile line describes the selected sample under a stated quantile convention. With ties or a small sample, the observed proportion at or below that value may differ from the nominal label. Record sample membership, size and the convention when the value is consequential. Extending the line into the future requires a suitable forecasting basis; extending it to an already-old open item requires an adequate conditional account. [OM.P09](../patterns/OM.P09-reconcile-scope-forecast-and-promise.md) retains those limits.
 
 In an aging view, a historical completed-duration line is a reference for review, not remaining time or an automatic priority instruction. A case's current blocker, acceptance window and useful available response can make a younger case more urgent. A local service target can be useful even without historical data, but it has no empirical probability merely because a chart labels it “85%.”
 
-A service requirement and a process-monitoring limit also have different meanings. Do not draw ordinary mean-plus-sigma lines on an unqualified series and call them assurance. Do not conclude that all control charts are invalid because durations are skewed. Use an applicable monitoring design and response rule through [OM.P18](../patterns/OM.P18-interpret-operating-signals-and-choose-a-response.md); [OM.M12](../models/OM.M12-tampering-amplifies-process-variation.md) addresses disturbance from unsupported repeated adjustment.
+A service requirement and a process-monitoring limit also have different meanings. Do not draw ordinary mean-plus-sigma lines on an unqualified series and call them assurance. Do not conclude that all control charts are invalid because durations are skewed. Use an applicable monitoring design and response rule through [OM.P20](../patterns/OM.P20-interpret-operating-signals-and-choose-a-response.md); [OM.M12](../models/OM.M12-tampering-amplifies-process-variation.md) addresses disturbance from unsupported repeated adjustment.
 
 <a id="OM.G03:age-at-checkpoints"></a>
 ## Compare age from one start to the exit of each stage

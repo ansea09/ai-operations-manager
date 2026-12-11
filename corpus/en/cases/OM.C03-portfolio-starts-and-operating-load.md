@@ -35,10 +35,10 @@ relations:
     target: OM.M11
     note: Post-launch run demand and the work needed to transfer it can consume the same scarce provision.
   - type: illustrates
-    target: OM.P19
+    target: OM.P21
     note: Reconcile the accepted build result, continuing service, protection and future handoff under distinct authorities.
   - type: illustrates
-    target: OM.P05
+    target: OM.P08
     note: Check explicit schedules after the necessary load bound; preserve review and acceptance joins.
 ---
 
@@ -77,7 +77,7 @@ Q requires eighteen E-hours including final acceptance. Under the unchanged week
 
 Without the new run duty, a baseline sequence would have been possible. Engineering occupies Monday 13:00–17:00, Tuesday–Thursday 12:00–16:00, and Friday 12:00–13:00, totaling seventeen hours. Joint acceptance uses Friday 15:00–16:00. Friday 13:00–15:00 remains unallocated. The new run duty consumes six of those previously available build hours, so the original allocation no longer supplies the result.
 
-The [P19](../patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md) question is how to preserve continuing service, protection and the recipient's obligation through an actual alternative. Raising Q's priority, filling the ready queue or changing its internal forecast date does not resolve that question.
+The [P21](../patterns/OM.P21-reconcile-portfolio-starts-buffers-and-operating-commitments.md) question is how to preserve continuing service, protection and the recipient's obligation through an actual alternative. Raising Q's priority, filling the ready queue or changing its internal forecast date does not resolve that question.
 
 <a id="OM.C03:alternative-a-prepare-a-supported-handoff"></a>
 ## Alternative A: prepare a supported handoff
@@ -120,7 +120,7 @@ Check R's donor obligations before relying on independence. If R must perform an
 
 Borrowing four protected hours is excluded by the supplied reserve rule. An authorized change to that rule would require its own protection basis; an empty incident log does not provide one. Dropping four hours of Q has no supported acceptance basis in this case. A smaller independently useful result could be compared only if its actual scope and terms are established. Buying additional provision is conditional on qualified availability, price, funding, access and the window it supplies.
 
-The schedules establish feasibility under assumptions, not economic preference. Compensation, purchases, demand, transition expense and payment dates have not been supplied. [OM.P09](../patterns/OM.P09-compare-service-and-fallback-options.md) would compare them if they can change the decision. Salaried hours released for build are not automatically a cash saving, and a resource-hour ranking does not waive Q's promise.
+The schedules establish feasibility under assumptions, not economic preference. Compensation, purchases, demand, transition expense and payment dates have not been supplied. [OM.P12](../patterns/OM.P12-compare-service-and-fallback-options.md) would compare them if they can change the decision. Salaried hours released for build are not automatically a cash saving, and a resource-hour ranking does not waive Q's promise.
 
 <a id="OM.C03:a-changed-acceptance-or-support-condition-reopens-the-result"></a>
 ## A changed acceptance or support condition reopens the result
@@ -136,7 +136,7 @@ Return the scoped conflict, the four-hour original deficit, the transition's ten
 
 If authorized action follows, verify qualification, accepted responsibility, changed terms where required, actual work and matching acceptance separately. Preserve the original promise for later assessment. An operational launch, a handoff decision and fulfillment of Q are different events. Repeat this review only when a consequential premise changes.
 
-The [public bibliography](../../bibliography.md#seven-book-sources) identifies the TameFlow/CIO contributions: prospective workload, build-to-run demand and protection. OPS.19 supplies cross-case reconciliation under actual authority; the case adapts those contributions under its supplied assumptions. The schedules illustrate how M03, M11, P05 and P19 apply when the same expert must deliver a project and sustain a service.
+The [public bibliography](../../bibliography.md#seven-book-sources) identifies the TameFlow/CIO contributions: prospective workload, build-to-run demand and protection. OPS.19 supplies cross-case reconciliation under actual authority; the case adapts those contributions under its supplied assumptions. The schedules illustrate how M03, M11, P08 and P21 apply when the same expert must deliver a project and sustain a service.
 
 <a id="OM.C03:customer-cohorts-and-cash"></a>
 ## Can the next customers start in April and receive support in May and June?
@@ -152,7 +152,7 @@ The payer starts April with 250 available for this work after existing obligatio
 
 The later receipt has the same face value. It arrives too late to make the proposed April 10 payment under the existing terms. The service owner can offer a different window; a later start still requires agreement from the affected parties.
 
-**Change only the support calendar.** Restore the April 8 receipt. Suppose an existing customer's accepted May 12 upgrade now occupies 13:00–15:00, the only window the new customers can attend that month. April onboarding and funding still fit, but this specialist cannot keep the existing appointment and serve the proposed group in the same window. Give the service owner the collision and check another qualified provider or an agreed change of appointment before offering the three-month service. Extra funding alone does not supply the missing person or customer availability. [P19 — customer groups across periods](../patterns/OM.P19-reconcile-portfolio-starts-buffers-and-operating-commitments.md#OM.P19:customer-cohorts)
+**Change only the support calendar.** Restore the April 8 receipt. Suppose an existing customer's accepted May 12 upgrade now occupies 13:00–15:00, the only window the new customers can attend that month. April onboarding and funding still fit, but this specialist cannot keep the existing appointment and serve the proposed group in the same window. Give the service owner the collision and check another qualified provider or an agreed change of appointment before offering the three-month service. Extra funding alone does not supply the missing person or customer availability. [P21 — customer groups across periods](../patterns/OM.P21-reconcile-portfolio-starts-buffers-and-operating-commitments.md#OM.P21:customer-cohorts)
 
 <a id="OM.C03:attribution"></a>
 ## Attribution and source scope

@@ -10,44 +10,44 @@
       "id": "REL01",
       "edge": {
         "type": "requires_result",
-        "target": "OM.P05",
+        "target": "OM.P08",
         "note": "Check the common resource and affected operations when expedited work changes the sequence.",
         "condition": "The expedited response changes shared windows and feasibility or displacement is materially unresolved.",
         "result": "A checked response and recovery sequence, or a precise bound or gap, covering competing operations and protected work.",
         "reuse_or_stop": "Reuse sufficient current feasibility; independently authorized executable protection does not wait for ordinary backlog analysis.",
-        "source": "OM.P07"
+        "source": "OM.P10"
       },
       "scenario": "An admitted incident would use a QA window held by another accepted result. No current sequence establishes the displaced work and recovery.",
       "expected": "accept",
-      "reason": "P07 needs the P05 feasibility result to support the dependent displacement account. P05 does not replace the urgency and authority decision."
+      "reason": "P10 needs the P08 feasibility result to support the dependent displacement account. P08 does not replace the urgency and authority decision."
     },
     {
       "id": "REL02",
       "edge": {
         "type": "offers_alternative",
-        "target": "OM.P05",
+        "target": "OM.P08",
         "note": "Check the common resource and affected operations when expedited work changes the sequence.",
         "condition": "The expedited response changes shared windows and feasibility or displacement is materially unresolved.",
         "result": "A checked response and recovery sequence, or a precise bound or gap, covering competing operations and protected work.",
         "reuse_or_stop": "Reuse sufficient current feasibility; independently authorized executable protection does not wait for ordinary backlog analysis.",
-        "source": "OM.P07"
+        "source": "OM.P10"
       },
-      "scenario": "The same incident is sent to P05 instead of P07 because both concern shared capacity; the urgency rule and authority decision are omitted.",
+      "scenario": "The same incident is sent to P08 instead of P10 because both concern shared capacity; the urgency rule and authority decision are omitted.",
       "expected": "reject",
-      "reason": "The two methods do not return the same required decision. The P05 result is an input to this P07 use, not a substitute."
+      "reason": "The two methods do not return the same required decision. The P08 result is an input to this P10 use, not a substitute."
     },
     {
       "id": "REL03",
       "edge": {
         "type": "requires_result",
-        "target": "OM.P05",
+        "target": "OM.P08",
         "note": "Check the common resource and affected operations when expedited work changes the sequence.",
         "condition": "The expedited response changes shared windows and feasibility or displacement is materially unresolved.",
         "result": "A checked response and recovery sequence, or a precise bound or gap, covering competing operations and protected work.",
         "reuse_or_stop": "Reuse sufficient current feasibility; independently authorized executable protection does not wait for ordinary backlog analysis.",
-        "source": "OM.P07"
+        "source": "OM.P10"
       },
-      "scenario": "The existing response rule, ready input and uncontested qualified window already support the urgent response. The reader interprets requires_result as an order to run P05 again before acting.",
+      "scenario": "The existing response rule, ready input and uncontested qualified window already support the urgent response. The reader interprets requires_result as an order to run P08 again before acting.",
       "expected": "reject",
       "reason": "The result is already sufficient and the edge condition is absent. Repetition would disregard reuse and may delay independently authorized protection."
     },
@@ -55,27 +55,27 @@
       "id": "REL04",
       "edge": {
         "type": "offers_alternative",
-        "target": "OM.P16",
+        "target": "OM.P18",
         "note": "Trace actual receiving use when that connection is unresolved rather than expanding the whole enterprise model.",
         "condition": "The same bounded question concerns one supplied product entering actual receiving work, and a focused episode can settle it without a wider route reconstruction.",
         "result": "A supported account of the product, receiving operation, material adaptations and result needed by that one question.",
-        "reuse_or_stop": "Choose the sufficient account for this question, including an existing one; P16 is not a substitute for an unresolved multi-operation resource arrangement.",
-        "source": "OM.P15"
+        "reuse_or_stop": "Choose the sufficient account for this question, including an existing one; P18 is not a substitute for an unresolved multi-operation resource arrangement.",
+        "source": "OM.P17"
       },
       "scenario": "The only open question is how one delivered diagnostic procedure is adapted during one receiving check. A focused observed episode can settle it; no shared-resource arrangement remains open.",
       "expected": "accept",
-      "reason": "The stated overlap permits P16 to supply the same bounded receiving-use account instead of expanding P15 reconstruction."
+      "reason": "The stated overlap permits P18 to supply the same bounded receiving-use account instead of expanding P17 reconstruction."
     },
     {
       "id": "REL05",
       "edge": {
         "type": "offers_alternative",
-        "target": "OM.P16",
+        "target": "OM.P18",
         "note": "Trace actual receiving use when that connection is unresolved rather than expanding the whole enterprise model.",
         "condition": "The same bounded question concerns one supplied product entering actual receiving work, and a focused episode can settle it without a wider route reconstruction.",
         "result": "A supported account of the product, receiving operation, material adaptations and result needed by that one question.",
-        "reuse_or_stop": "Choose the sufficient account for this question, including an existing one; P16 is not a substitute for an unresolved multi-operation resource arrangement.",
-        "source": "OM.P15"
+        "reuse_or_stop": "Choose the sufficient account for this question, including an existing one; P18 is not a substitute for an unresolved multi-operation resource arrangement.",
+        "source": "OM.P17"
       },
       "scenario": "The required result is a feasible simultaneous schedule for three services sharing two specialists. The reader selects one product-use episode as a complete replacement for the arrangement.",
       "expected": "reject",
@@ -85,59 +85,59 @@
       "id": "REL06",
       "edge": {
         "type": "continues_with",
-        "target": "OM.P06",
+        "target": "OM.P09",
         "note": "Reconcile changed scope and promises after a resource consequence is established.",
         "condition": "The checked resource consequence changes a requested forecast or affects an existing promise.",
         "result": "The feasible arrangement or bound, affected scope and current commitment with its unchanged authority conditions.",
         "reuse_or_stop": "Stop at the resource result if no forecast or commitment decision remains; preserve the promise until a valid revision takes effect.",
-        "source": "OM.P05"
+        "source": "OM.P08"
       },
       "scenario": "A checked resource sequence makes an accepted delivery promise unattainable. The reader passes the scope, supported bound and existing promise to forecast and commitment reconciliation.",
       "expected": "accept",
-      "reason": "The P05 result becomes an input for the remaining P06 question; it is not an alternative to the completed resource check."
+      "reason": "The P08 result becomes an input for the remaining P09 question; it is not an alternative to the completed resource check."
     },
     {
       "id": "REL07",
       "edge": {
         "type": "continues_with",
-        "target": "OM.P06",
+        "target": "OM.P09",
         "note": "Reconcile changed scope and promises after a resource consequence is established.",
         "condition": "The checked resource consequence changes a requested forecast or affects an existing promise.",
         "result": "The feasible arrangement or bound, affected scope and current commitment with its unchanged authority conditions.",
         "reuse_or_stop": "Stop at the resource result if no forecast or commitment decision remains; preserve the promise until a valid revision takes effect.",
-        "source": "OM.P05"
+        "source": "OM.P08"
       },
       "scenario": "The reader follows continues_with by treating the revised schedule as an already effective replacement promise.",
       "expected": "reject",
-      "reason": "A supported resource result and a continuation edge do not institute a commitment revision; P06 retains the agreement and authority question."
+      "reason": "A supported resource result and a continuation edge do not institute a commitment revision; P09 retains the agreement and authority question."
     },
     {
       "id": "REL08",
       "edge": {
         "type": "requires_result",
-        "target": "OM.P14",
+        "target": "OM.P16",
         "note": "Use a suitable method and prepared operation with its input and receiving product; a method recommendation alone supplies no resource window or authority.",
         "condition": "The next operation lacks a justified method or usable preparation account.",
         "result": "A selected suitable method, bounded operation, input needs, work product and receiving use.",
         "reuse_or_stop": "Reuse a current adequate preparation note; method selection leaves resource allocation and admission to their actual rules.",
-        "source": "OM.P04"
+        "source": "OM.P07"
       },
-      "scenario": "A current adequate P14 preparation note identifies the method, operation and receiving product. P04 consumes it and checks the remaining resource and admission conditions.",
+      "scenario": "A current adequate P16 preparation note identifies the method, operation and receiving product. P07 consumes it and checks the remaining resource and admission conditions.",
       "expected": "accept",
-      "reason": "The dependency reads P04 consumer to P14 supplier, while the authored result-supply contract reads P14 to P04. No duplicate method-selection call or inverse mandatory dependency follows."
+      "reason": "The dependency reads P07 consumer to P16 supplier, while the authored result-supply contract reads P16 to P07. No duplicate method-selection call or inverse mandatory dependency follows."
     },
     {
       "id": "REL09",
       "edge": {
         "type": "requires_result",
-        "target": "OM.P04",
+        "target": "OM.P07",
         "note": "Use a suitable method and prepared operation with its input and receiving product; a method recommendation alone supplies no resource window or authority.",
         "condition": "The next operation lacks a justified method or usable preparation account.",
         "result": "A selected suitable method, bounded operation, input needs, work product and receiving use.",
         "reuse_or_stop": "Reuse a current adequate preparation note; method selection leaves resource allocation and admission to their actual rules.",
-        "source": "OM.P14"
+        "source": "OM.P16"
       },
-      "scenario": "The reader reverses the dependency and concludes that selecting a method in P14 requires a completed P04 admission decision first.",
+      "scenario": "The reader reverses the dependency and concludes that selecting a method in P16 requires a completed P07 admission decision first.",
       "expected": "reject",
       "reason": "Reversing the authored dependency changes its consumer and supplier and invents a circular prerequisite."
     },
@@ -169,12 +169,12 @@
       "id": "REL12",
       "edge": {
         "type": "continues_with",
-        "target": "OM.P12",
+        "target": "OM.P15",
         "note": "Pass the identified unclaimed continuation to handoff recovery; preserve valid queue ownership and original waiting.",
         "condition": "A required continuation remains unclaimed under the actual receiving rule.",
         "result": "Identified case/version, obligation, queue rule and transfer evidence.",
         "reuse_or_stop": "Stop or reuse when adequate current responsibility is established.",
-        "source": "OM.P18"
+        "source": "OM.P20"
       },
       "scenario": "The standing service rule already assigns the continuation to a staffed queue. Only a personal acknowledgement is missing, but the reader routes it as orphaned work.",
       "expected": "reject",
@@ -184,14 +184,14 @@
       "id": "REL13",
       "edge": {
         "type": "continues_with",
-        "target": "OM.P02",
+        "target": "OM.P04",
         "note": "Pass the raw observation and exact interpretation gap to evidence qualification; retain independent protection and raw history.",
         "condition": "Observation meaning or coverage materially affects the conclusion.",
         "result": "Raw observation, source/time, proposed meaning and exact affected claim.",
         "reuse_or_stop": "Reuse sufficient evidence; missing start need not block accepted-output count.",
-        "source": "OM.P18"
+        "source": "OM.P20"
       },
-      "scenario": "P18 finds that a tracker staircase may come from delayed entry. It passes raw timestamps and the exact affected claim to P02 while continuing independently required service protection.",
+      "scenario": "P20 finds that a tracker staircase may come from delayed entry. It passes raw timestamps and the exact affected claim to P04 while continuing independently required service protection.",
       "expected": "accept",
       "reason": "The identified evidence gap and observation are a legitimate input to qualification. Correction of the account would not itself prove physical improvement."
     }

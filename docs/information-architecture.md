@@ -18,7 +18,7 @@ To check selection, give fresh clients the same proposed integration twice, vary
 
 ## One publication, several ways to enter
 
-`AOM.Library` remains the publication. Its 57 readable materials comprise 20 patterns, 13 causal models, 18 guides, four cases and two trade-off accounts. Existing unit IDs continue to identify the same contributions.
+`AOM.Library` remains the publication. Its 59 readable materials comprise 22 patterns, 13 causal models, 18 guides, four cases and two trade-off accounts. The [edition concordance](trials/second-prerelease-patterns.md) maps the 20 retained methods to their numbers in the review edition. Numbered release histories below use their own editions.
 
 | Entry | Contribution |
 | --- | --- |
@@ -59,11 +59,11 @@ Readers who want to describe a problem before choosing a solution can also find 
 
 ## Deciding whether an approval needs a reminder
 
-The approval question in search has a direct link to the waiting decision before its method choices. MCP clients can follow the optional `data.question_routes[].decision_guide.request` at the returned snapshot. The short approval page also explains the three possible actions. Confirm responsibility if receipt is unclear, keep the agreement while its conditions hold and the next action is still ahead, or check whether a due action has already happened and follow up if it remains outstanding. P12 helps reconcile an unresolved handoff. P03 applies when the team also needs to explain a delay.
+The approval question in search has a direct link to the waiting decision before its method choices. MCP clients can follow the optional `data.question_routes[].decision_guide.request` at the returned snapshot. The short approval page also explains the three possible actions. Confirm responsibility if receipt is unclear, keep the agreement while its conditions hold and the next action is still ahead, or check whether a due action has already happened and follow up if it remains outstanding. P15 helps reconcile an unresolved handoff. P06 applies when the team also needs to explain a delay.
 
 ### Choosing a method in search
 
-Each pattern hit in the current edition shows when to consider the method and what its recipient can do with the resulting work product. For example, P12 fits a handoff whose next responsible step cannot be established. Its handoff account tells the teams who has the next action for that version, or records what they still need to find out. They can stop once the handoff is accounted for and there is no gap in the work account. If the reconciliation uncovers consequential work missing from that account, P11 helps the planner account for it.
+Each pattern hit in the current edition shows when to consider the method and what its recipient can do with the resulting work product. For example, P15 fits a handoff whose next responsible step cannot be established. Its handoff account tells the teams who has the next action for that version, or records what they still need to find out. They can stop once the handoff is accounted for and there is no gap in the work account. If the reconciliation uncovers consequential work missing from that account, P14 helps the planner account for it.
 
 In compact and full MCP search results, `method_fit.when` carries the pattern's authored applicability and `method_fit.work_product` carries its authored `receiving_result`. Compare the conditions with the facts of the case, then open the method that supplies the needed result. The citation identifies the method and edition. A search match alone supplies no case evidence.
 
@@ -89,7 +89,7 @@ An edition-pinned web citation whose snapshot is no longer active keeps its edit
 
 ## Choosing a material by situation
 
-On the first page of a free search, the website and MCP can offer up to three distinct materials across any admitted kind (`pattern`, `model`, `guide`, `case`, `tradeoff`). For example, a question about completed work omitted from a report can lead to OM.P11. If work was handed over and responsibility is unclear, OM.P12 may be appropriate. A request described only as stuck needs a question about acceptance and timing before either a delay or missing responsibility can be inferred.
+On the first page of a free search, the website and MCP can offer up to three distinct materials across any admitted kind (`pattern`, `model`, `guide`, `case`, `tradeoff`). For example, a question about completed work omitted from a report can lead to OM.P14. If work was handed over and responsibility is unclear, OM.P15 may be appropriate. A request described only as stuck needs a question about acceptance and timing before either a delay or missing responsibility can be inferred.
 
 In MCP, `data.situation_suggestions` is separate from `results`, `total_matches`, `next_cursor` and the existing navigation aids. Each candidate carries an explicit `kind`, `unit`, `title`, `when`, optional `work_product` and pinned `request` (`read_section`). Read its `status` as follows.
 
@@ -123,7 +123,7 @@ Source references with public URLs retain those destinations. A `source:ID` can 
 
 ## Addresses and reading boundaries
 
-Unit IDs retain their existing meaning. Authored anchors immediately before Markdown headings give important sections stable addresses of the form `OM.P13:section-name`. The address is written in the source; moving a section or changing its heading does not require renaming it. Contributors preserve existing anchors or provide a deliberate alias when an address still refers to the same contribution.
+For earlier pattern numbers, resolve the citation in its original snapshot. The edition concordance identifies the corresponding current method. Authored anchors immediately before Markdown headings give important sections stable addresses of the form `OM.P02:section-name`. The address is written in the source; moving a section or changing its heading does not require renaming it. Contributors preserve existing anchors or provide a deliberate alias when an address still refers to the same contribution.
 
 **Share current material** gives the reader a link such as `/unit/OM.C02`. It opens the case in the edition available for discovery when the recipient follows the link. A link with only the material ID follows that ID across discoverable publications, even if the material moves. Share links generated for materials outside `AOM.Library` include their publication ID. **Cite this edition** gives the reader a citation with the material title, ID, unit version, publication and a link pinned to the displayed snapshot. Both actions preserve the section or range being read. Public installations use their configured public origin for these links, including when accessed through a hostname alias.
 
@@ -244,7 +244,7 @@ These grounds do not require another Suite, embeddings or duplicate publications
 
 ## Scheduled and walk-in service profile
 
-G15 adds the `scheduled-walk-in-service` profile topic for decisions requiring customer and provider participation in a usable time window. It distinguishes the service case, booking, arrival, readiness, operation and promised result. Its entry routes lead to P04/P05/P06/P07/P12/P02 and the shared-capacity account, preserving existing method IDs and the other profiles. G04, G05, the reader, bootstrap guidance and search recovery point to the same canonical guide.
+G15 adds the `scheduled-walk-in-service` profile topic for decisions requiring customer and provider participation in a usable time window. It distinguishes the service case, booking, arrival, readiness, operation and promised result. Its entry routes lead to P07/P08/P09/P10/P15/P04 and the shared-capacity account, preserving existing method IDs and the other profiles. G04, G05, the reader, bootstrap guidance and search recovery point to the same canonical guide.
 
 This topic locates G15; it does not claim that every applicable method has that tag. Profile-filter context offers the complete guide and an explicit query retry without the topic. The entry dictionary adds bounded English and Russian appointment/walk-in wording; suggestions never rewrite or execute the query. Generic service wording and asset-restoration questions retain their other routes.
 
