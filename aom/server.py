@@ -10,7 +10,6 @@ from pathlib import Path
 from .common import AOMError
 from .library import Library
 from .mcp_adapter import DESCRIPTIONS, _bound_sdk_diagnostics, _inline_schema, make_mcp, run_stdio
-from .web import CATALOG
 
 MANAGED_ORIGINS = ('https://operationsmanagement.tools', 'https://ai-operations-manager-e6nn.onrender.com')
 
@@ -49,7 +48,7 @@ def create_app(store, *, public=None, ready_snapshot=None):
     import anyio
     from .snapshot import PUBLIC_SCOPE
     from .feedback_routes import FeedbackRoutes
-    from .hosting import PublicHosting, PublicBoundary
+    from .hosting import CATALOG, PUBLIC_DISCOVERY_PATHS, PublicHosting, PublicBoundary
     from .web_routes import build_web_routes
     if public is not None and not isinstance(public, PublicHosting):
         raise AOMError('invalid_argument', 'Unsupported public hosting configuration.')
@@ -128,7 +127,9 @@ def create_app(store, *, public=None, ready_snapshot=None):
                 from urllib.parse import urlsplit
                 headers = dict(scope.get('headers', []))
                 origin = headers.get(b'origin')
-                if origin and public is None:
+                if origin and public is None and not (
+                    path in PUBLIC_DISCOVERY_PATHS and method in ('GET', 'HEAD', 'OPTIONS')
+                ):
                     try:
                         parsed = urlsplit(origin.decode('ascii'))
                         valid = parsed.scheme == 'http' and parsed.hostname in {'localhost', '127.0.0.1', '::1'}

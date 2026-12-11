@@ -20,7 +20,7 @@ from scripts.check_engineering_contracts import validate, schema_support
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTION = ROOT / "selections/public.json"
-REVISION = "aom-0.33.1-english-only-web-fixes"
+REVISION = "aom-0.33.2-design-contract-seo-catalogue-p07"
 SPEC = importlib.util.spec_from_file_location("prepare_public_selection_for_tests", ROOT / "scripts/prepare_public_selection.py")
 PREPARE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PREPARE)
@@ -420,8 +420,8 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
 
     def test_current_source_revision_and_metadata_mapping_are_explicit(self):
         self.assertEqual([{"id": "AOM.Library", "revision": REVISION}], self.selection["source_revisions"])
-        self.assertEqual([{"id": "AOM.Library", "title": "AI Operations Manager",
-                           "version": "0.33.1", "language": "en"}], self.selection["publications"])
+        self.assertEqual([{"id": "AOM.Library", "title": "Applied Operations Management Handbook",
+                           "version": "0.33.2", "language": "en"}], self.selection["publications"])
         for unit in self.selection["units"]:
             with self.subTest(id=unit["metadata"]["id"]):
                 self.assertTrue(unit["path"].startswith("corpus/en/") or (unit["metadata"]["id"] == "OM.G08" and unit["path"] == "corpus/bibliography.md"))

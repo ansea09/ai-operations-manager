@@ -1,6 +1,6 @@
 # Applied Operations Management Handbook (AOM)
 
-**Server 0.33.1 · Library edition 0.33.1.** An open, zero-data handbook of 53 practical operations methods, calculation models, and worked cases (plus 4 AI routing specifications; 57 materials total), with an English corpus, a small HTML reader, and Model Context Protocol (MCP) access. Connect it to Claude, ChatGPT, Antigravity, Cursor, Gemini CLI, Codex CLI, or DeepSeek in 60 seconds so your AI catches unaccepted handoffs, gamed KPIs, and scope traps—or read directly in your browser. Normal library operations use no LLM, model API key, or enterprise connector.
+**Server 0.33.2 · Library edition 0.33.2.** An open, zero-data handbook of 53 practical operations methods, calculation models, and worked cases (plus 4 AI routing specifications; 57 materials total), with an English corpus, a small HTML reader, and Model Context Protocol (MCP) access. Connect it to Claude, ChatGPT, Antigravity, Cursor, Gemini CLI, Codex CLI, or DeepSeek in 60 seconds so your AI catches unaccepted handoffs, gamed KPIs, and scope traps—or read directly in your browser. Normal library operations use no LLM, model API key, or enterprise connector.
 
 Have a question about a decision or how to apply a method? [Ask the author](https://operationsmanagement.tools/feedback) for a free reply by email within 14 calendar days of receipt. You can ask your AI assistant to help write the question in your language, edit it and send it yourself. Use the [GitHub issue chooser](https://github.com/ansea09/ai-operations-manager/issues/new/choose) if you want a public discussion.
 
@@ -111,24 +111,34 @@ Configure the same command and arguments in your client with the package root as
 
 ## Connect and use the server
 
-Open `https://operationsmanagement.tools/` to read the library, or connect a remote HTTP MCP client to `https://operationsmanagement.tools/mcp`. Choose **No sign-in** if the client asks (no account, API key, or local npm bridge is required). Use the server key `"operations-management"` in configuration files. An agent starting from the homepage can follow the `ai-catalog` link to the Server Card and use the URL in `remotes`. For first use, call `get_corpus_status` with `include_guide: true` to obtain status and a bounded reading of [Using AI Operations Manager (OM.G05)](corpus/en/overview/using-ai-operations-manager.md).
+Open `https://operationsmanagement.tools/` to read the library, or connect a remote HTTP MCP client to `https://operationsmanagement.tools/mcp`. Choose **No sign-in** if the client asks (no account, API key, or local npm bridge is required). Use the server key `aom-handbook` in new configuration files. Existing connections using `operations-management` keep the same MCP URL. An agent starting from the homepage can follow the `ai-catalog` link to the Server Card and use the URL in `remotes`. For first use, call `get_corpus_status` with `include_guide: true` to obtain status and a bounded reading of [Using AI Operations Manager (OM.G05)](corpus/en/overview/using-ai-operations-manager.md).
 
 The service is also available at its [Render MCP address](https://ai-operations-manager-e6nn.onrender.com/mcp). Both public addresses serve the same library.
 
 ### Supported AI clients (`10` ready setups on `/connect`)
 
-| Client | Native remote HTTP setup (`No sign-in`, server key `operations-management`) |
+| Client | Native remote HTTP setup (`No sign-in`, server key `aom-handbook`) |
 | --- | --- |
-| **claude.ai** | Open `Plugins -> Add -> Add custom connector`, name it `Applied Operations Management Handbook`, paste `https://operationsmanagement.tools/mcp`, choose `No sign-in`, and select `Add`. |
+| **claude.ai** | Open `Plugins -> Add -> Add custom connector`, name it `AOM Handbook`, paste `https://operationsmanagement.tools/mcp`, choose `No sign-in`, and select `Add`. |
 | **Claude Desktop** | Open `Settings -> Connectors -> Add custom connector`, paste `https://operationsmanagement.tools/mcp`, choose `No sign-in`, and select `Add`. |
 | **ChatGPT** | Enable Developer Mode in `Settings -> Apps & Connectors`, add a new MCP server with no authentication, and paste `https://operationsmanagement.tools/mcp`. |
-| **Antigravity** | Add `{"mcpServers": {"operations-management": {"url": "https://operationsmanagement.tools/mcp"}}}` to `~/.gemini/config/mcp_config.json` (then check **MCP Servers** in Antigravity). |
-| **Cursor** | Add `{"mcpServers": {"operations-management": {"url": "https://operationsmanagement.tools/mcp"}}}` to `.cursor/mcp.json`. |
-| **Gemini CLI** | Run `gemini mcp add --transport http operations-management https://operationsmanagement.tools/mcp` (or set `"httpUrl"` in `~/.gemini/settings.json`). |
-| **Claude Code CLI** | Run `claude mcp add --transport http operations-management https://operationsmanagement.tools/mcp`. |
-| **Codex CLI** | Run `codex mcp add operations-management --url https://operationsmanagement.tools/mcp`. |
-| **DeepSeek Harness** | Add the `@deepseek-ai/dsh-mcp-client` plugin block to `cordis.yml` or `cordis.patch.yml` with `serverName: operations-management`, `transport: streamable-http`, and `url: https://operationsmanagement.tools/mcp` (no auth headers needed). |
+| **Antigravity** | Add `{"mcpServers": {"aom-handbook": {"url": "https://operationsmanagement.tools/mcp"}}}` to `~/.gemini/config/mcp_config.json` (then check **MCP Servers** in Antigravity). |
+| **Cursor** | Add `{"mcpServers": {"aom-handbook": {"url": "https://operationsmanagement.tools/mcp"}}}` to `.cursor/mcp.json`. |
+| **Gemini CLI** | Run `gemini mcp add --transport http aom-handbook https://operationsmanagement.tools/mcp` (or set `"httpUrl"` in `~/.gemini/settings.json`). |
+| **Claude Code CLI** | Run `claude mcp add --transport http aom-handbook https://operationsmanagement.tools/mcp`. |
+| **Codex CLI** | Run `codex mcp add aom-handbook --url https://operationsmanagement.tools/mcp`. |
+| **DeepSeek Harness** | Add the `@deepseek-ai/dsh-mcp-client` plugin block to `cordis.yml` or `cordis.patch.yml` with `serverName: aom-handbook`, `transport: streamable-http`, and `url: https://operationsmanagement.tools/mcp` (no auth headers needed). |
 | **DeepSeek** | Use DeepSeek via DeepSeek Harness, any MCP desktop/IDE client configured with your DeepSeek API key and the remote connection URL `https://operationsmanagement.tools/mcp`, or paste a scenario prompt directly into `chat.deepseek.com`. |
+
+### AI agent discovery, registries, and LLM indexes
+
+To make the server discoverable by MCP clients, registries, domain scanners, and LLM crawlers before and after connection, AOM exposes standardized machine metadata alongside its web reader:
+
+- **Titled, read-only MCP tools (`tools/list`):** All eight MCP tools declare concise human-readable `title` fields alongside `ToolAnnotations` (`readOnlyHint=true`, `destructiveHint=false`, `idempotentHint=true`, `openWorldHint=false`).
+- **Registry manifests:** [server.json](server.json) conforms to the Official MCP Registry `2025-12-11` schema (`tools.operationsmanagement/aom-handbook`, `streamable-http` remote), and [glama.json](glama.json) records repository maintainer ownership for Glama directory indexing.
+- **SEP-2127 Server Cards & AI Catalog v1.0:** Pre-connection Server Cards (`application/mcp-server-card+json`) are served at `/mcp/server-card` and `/.well-known/mcp/server-card.json`, and advertised inline in `/.well-known/ai-catalog.json` (`application/ai-catalog+json`, `specVersion: "1.0"`, `urn:air:<hostname>:mcp:aom-handbook`) with `Cache-Control: public, max-age=3600`, `ETag`, and `304 Not Modified` revalidation. Self-hosted instances emit their own configured `origin` without referencing official hosting URLs.
+- **LLM & agent Markdown indexes:** `/llms.txt` provides a concise overview of connection endpoints, all eight MCP tools, and the six operating profiles; `/llms-full.txt` provides the complete English index of all 8 tools, 35 guided scenario prompts, and 53 practitioner chapters.
+- **Web reader & design-system contract:** Bare `GET /catalogue` serves `200 OK` directly at its canonical URL, internal routing specifications (`OM.G04`, `OM.G05`, `OM.G08`, `OM.G17`) emit `noindex, follow` without `TechArticle` JSON-LD, scenario `plan-sprint` includes `OM.P07`, and [AGENTS.md](AGENTS.md) plus `tests/test_web_onboarding.py` enforce a closed `:root` token, light/dark parity, `WCAG AAA >= 7.0:1` contrast, and `>= 44px` interactive-target contract.
 
 The startup guide in `data.startup` uses the same top-level `snapshot` as status. Inspect its item status and follow any exact `next_request` until all guide portions have been assembled and read. The combined application JSON is bounded to 32,768 bytes. A missing guide does not make status fail; report the startup item error. For a software delivery or IT operations decision, open the known section directly, or follow the software profile’s `overview` request for `OM.G09:software-subprofiles`. Its `data.decision_entries` provide the same questions and expected results as the website’s `/software-operations` page. Follow the relevant pinned request, recover context that could change the answer and read any method you apply in full. Startup does not load G09 or the whole library automatically. For a general operating question, follow G05 to the relevant methods.
 
@@ -155,6 +165,8 @@ For intermittent network failures, see [MCP client resilience](docs/client-resil
 Follow the [deployment guide](docs/deployment.md) for the selected managed Render service; a Linux VPS is documented as a portability fallback. Both use one English library: a website for people, `/connect` for connection information, `/mcp` for remote HTTP MCP clients, `/status` for the source edition and `/healthz` for readiness. This arrangement takes the public reading model of [fpf.tools](https://fpf.tools/connect) as a reference; AI Operations Manager is an independent project.
 
 The explicit public profile admits only licensed public-library snapshots on every reading request. It checks the configured HTTPS authority and browser Origin, limits request size, slow body receipt, concurrent work and aggregate request rate, and exposes no administrative HTTP commands. It does not require OAuth or an API key because all served material is public. Infrastructure administration still requires the operator's normal credentials.
+
+**Security note — Cross-origin CORS isolation for discovery endpoints:** `PublicBoundary` (`aom/hosting.py`) and `LocalBoundary` (`aom/server.py`) permit cross-origin browser requests carrying an `Origin` header (`Access-Control-Allow-Origin: *`) **strictly** for read-only `GET`, `HEAD`, and `OPTIONS` requests on the three public discovery metadata paths (`/.well-known/ai-catalog.json`, `/mcp/server-card`, and `/.well-known/mcp/server-card.json`), as required by SEP-2127 for browser-based pre-connection discovery. The `/mcp` JSON-RPC/SSE transport endpoint and all other routes emit no CORS headers and continue to reject untrusted cross-origin `Origin` headers with `403 Origin is not allowed.`.
 
 For a Render installation, choose the region, capacity and domains for that installation. Configure the public origin and any additional hostnames before starting the service.
 

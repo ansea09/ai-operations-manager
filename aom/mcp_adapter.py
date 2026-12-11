@@ -4,14 +4,25 @@ from pathlib import Path
 
 from . import __version__
 from .archives import archived_source
+from .branding import MCP_DISPLAY_NAME, icons
 from .common import AOMError
 from .editorial import EDITORIAL_GUIDANCE, EDITORIAL_GUIDANCE_BRIEF
 from .guidance import BOOTSTRAP, ENTRY_FALLBACK, SCENARIO_ENTRY, response_guidance
 from .library import Library
 from .scenarios import VALID_PROMPT_MODES
-from .web import icons
 
 MAX_INITIALIZE_INSTRUCTIONS_BYTES = 4096
+
+TOOL_TITLES = {
+    'get_corpus_status': 'Get Handbook Edition & Status',
+    'list_publications': 'List Available Publications',
+    'get_table_of_contents': 'Browse Table of Contents & Routes',
+    'search': 'Search Operations Methods & Situations',
+    'read_pattern': 'Read Action Pattern',
+    'read_section': 'Read Handbook Section or Unit',
+    'read_materials': 'Batch Read Complete Materials',
+    'backlinks': 'Find Method Relations & Backlinks',
+}
 
 DESCRIPTIONS = {
     'get_corpus_status': ('Set include_guide=true to receive OM.G05 at that snapshot; finish any startup.next_request. '
@@ -85,7 +96,7 @@ def make_mcp(library, *, public=False, contact_guidance=''):
         if name in ('read_section', 'read_pattern', 'read_materials'):
             description += (' When citing a passage, copy citation.url exactly. If absent, give the section ID'
                             ' and edition in plain text. Do not construct a web link from source_path.')
-        definitions.append(types.Tool(name=name, description=description + '\n\n' + ENTRY_FALLBACK,
+        definitions.append(types.Tool(name=name, title=TOOL_TITLES[name], description=description + '\n\n' + ENTRY_FALLBACK,
             input_schema=branch['properties']['arguments'],
             annotations=types.ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)))
 
@@ -190,8 +201,7 @@ def make_mcp(library, *, public=False, contact_guidance=''):
         except ValidationError:
             raise MCPError(types.INVALID_PARAMS, 'Invalid request parameters') from None
 
-    server = Server('AI Operations Manager', version=__version__,
-                    title='Applied Operations Management Handbook (AOM)',
+    server = Server(MCP_DISPLAY_NAME, version=__version__, title=MCP_DISPLAY_NAME,
                     website_url=library.public_origin,
                     icons=[types.Icon(**item) for item in icons(library.public_origin)],
                     instructions='Use for operational decisions, including what to tell a recipient, whether work is complete, and what to verify before acting. ' + mode + ' No installed skill is required. ' + BOOTSTRAP

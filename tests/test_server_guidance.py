@@ -1,3 +1,4 @@
+from aom.mcp_adapter import TOOL_TITLES
 """No-skill protocol checks; delivery is distinct from model behavior."""
 from contextlib import asynccontextmanager
 import importlib.util
@@ -51,8 +52,8 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
         return json.loads(response.content[0].text)
     async def test_http_bootstrap_complete_read_without_skills(self):
         async with self.session() as (client,init):
-            self.assertEqual('AI Operations Manager', init.server_info.name)
-            self.assertEqual('Applied Operations Management Handbook (AOM)', init.server_info.title)
+            self.assertEqual('AOM Handbook', init.server_info.name)
+            self.assertEqual('AOM Handbook', init.server_info.title)
             self.assertIn('OM.G05', init.instructions)
             self.assertIn('return it populated with known case facts', init.instructions)
             self.assertIn('Suggest one next step unprompted', init.instructions)
@@ -72,16 +73,18 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
     async def test_publication_labels_and_application_status(self):
         async with self.session() as (client, init):
             self.assertNotRegex(init.instructions.lower(), r"\b(?:draft|preview)\b")
-            self.assertEqual('0.33.1', init.server_info.version)
+            self.assertEqual('0.33.2', init.server_info.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
             self.assertEqual({'available_units': 57, 'required_units': 57}, status['completeness'])
             self.assertNotIn('validation', status)
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
-            self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
-                              'version': '0.33.1', 'language': 'en'}], pubs)
+            self.assertEqual([{'id': 'AOM.Library', 'title': 'Applied Operations Management Handbook',
+                              'version': '0.33.2', 'language': 'en'}], pubs)
             tools = await client.list_tools()
             for tool in tools.tools:
+                self.assertEqual(TOOL_TITLES[tool.name], tool.title)
+                self.assertNotRegex(tool.title.lower(), r"\b(?:draft|preview)\b")
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
             contents = self.data(await client.call_tool('get_table_of_contents', {
                 'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}))['data']['sections']

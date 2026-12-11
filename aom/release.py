@@ -28,9 +28,9 @@ RESTORE_FORMAT = 'aom-local-restoration-v1'
 MODULES = frozenset({'__init__', '__main__', 'common', 'constraints', 'profiles',
                      'snapshot', 'build', 'library', 'navigation', 'search', 'situations', 'scenarios', 'guidance', 'editorial',
                      'store', 'admission', 'policy_document', 'release_policy', 'release', 'server', 'mcp_adapter', 'web_routes',
-                     'hosting', 'discovery', 'reading', 'diagnostic', 'web', 'feedback_routes', 'archives'})
+                     'hosting', 'discovery', 'reading', 'diagnostic', 'web', 'feedback_routes', 'archives', 'branding'})
 # Include newer optional helpers without rejecting valid older archives.
-REQUIRED_MODULES = MODULES - {'policy_document', 'release_policy', 'server', 'mcp_adapter', 'web_routes', 'search', 'situations', 'scenarios', 'guidance', 'editorial', 'navigation', 'hosting', 'discovery', 'reading', 'diagnostic', 'web', 'feedback_routes', 'archives'}
+REQUIRED_MODULES = MODULES - {'policy_document', 'release_policy', 'server', 'mcp_adapter', 'web_routes', 'search', 'situations', 'scenarios', 'guidance', 'editorial', 'navigation', 'hosting', 'discovery', 'reading', 'diagnostic', 'web', 'feedback_routes', 'archives', 'branding'}
 REQUIRED_WEB_RESOURCES = (
     'aom/assets/library.css',
     'aom/assets/mark.svg',
@@ -38,6 +38,7 @@ REQUIRED_WEB_RESOURCES = (
 )
 MODULE_RESOURCES = {'discovery': ('corpus/en/contracts/search-entry-terms.json',),
                     'situations': ('corpus/en/contracts/pattern-situations.json',),
+                    'branding': ('aom/assets/mark.svg',),
                     'scenarios': ('corpus/en/contracts/onboarding-scenarios.json',),
                     'web': (
                         'aom/assets/library.css',

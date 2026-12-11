@@ -17,6 +17,10 @@ BODY_LIMIT = 65536
 URI_LIMIT = 8192
 HEADER_LIMIT = 16384
 MAX_PUBLIC_ORIGINS = 8
+CATALOG = '/.well-known/ai-catalog.json'
+SERVER_CARD_PATH = '/mcp/server-card'
+WELL_KNOWN_SERVER_CARD_PATH = '/.well-known/mcp/server-card.json'
+PUBLIC_DISCOVERY_PATHS = frozenset({CATALOG, SERVER_CARD_PATH, WELL_KNOWN_SERVER_CARD_PATH})
 STATIC_ASSET_PATHS = frozenset({
     '/assets/library.css',
     '/assets/connect.js',
@@ -186,9 +190,15 @@ class PublicBoundary:
             if len(host_values) != 1 or host_values[0].decode('ascii').lower() not in self.settings.authorities:
                 await reject('Host is not allowed.', 400)
                 return
-            if len(origins) > 1 or (origins and origins[0].decode('ascii') not in self.settings.origins):
+            is_discovery_cors = (
+                scope['path'] in PUBLIC_DISCOVERY_PATHS
+                and scope['method'] in ('GET', 'HEAD', 'OPTIONS')
+            )
+            if len(origins) > 1 or (origins and not is_discovery_cors and origins[0].decode('ascii') not in self.settings.origins):
                 await reject('Origin is not allowed.', 403)
                 return
+            if origins and is_discovery_cors:
+                origins[0].decode('ascii')
             if len(lengths) > 1 or (lengths and not re.fullmatch(rb'[0-9]{1,10}', lengths[0])):
                 await reject('Invalid request length.', 400)
                 return

@@ -23,6 +23,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from aom.admission import FLAGS
+from aom.branding import MCP_DISPLAY_NAME
 from aom.common import AOMError, canonical_bytes, sha256_bytes
 from aom.policy_document import _unique, parse_policy
 from scripts.build_release import build_release
@@ -202,7 +203,9 @@ def served_identity(origin):
                     reply = await client.call_tool('get_corpus_status', {})
                     value = (json.loads(reply.content[0].text, object_pairs_hook=_unique)
                              if getattr(reply, 'content', None) else reply.structured_content)
-                    if (reply.is_error or server.name != 'AI Operations Manager' or value.get('status') != 'ok'
+                    known_name = (server.name == 'AI Operations Manager'
+                                  or server.name == server.title == MCP_DISPLAY_NAME)
+                    if (reply.is_error or not known_name or value.get('status') != 'ok'
                             or value.get('tool') != 'get_corpus_status'
                             or not DIGEST.fullmatch(value.get('snapshot', ''))
                             or value.get('data', {}).get('server_version') != server.version):

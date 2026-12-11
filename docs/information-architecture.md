@@ -258,15 +258,23 @@ G04, G05, startup instructions, the catalogue, profile reader and connection pag
 
 ## Handbook onboarding, 35 scenarios, and 10 AI clients in 0.33.0
 
-The public reader presents the **Applied Operations Management Handbook (AOM)** while preserving the canonical publication identifier `AOM.Library` and MCP `serverInfo.name` (`AI Operations Manager`). Its 57 published materials are organized for human readers into 53 practitioner chapters and 4 internal AI routing specifications (`OM.G04`, `OM.G05`, `OM.G08`, `OM.G17`).
+The public reader presents the **Applied Operations Management Handbook (AOM)** with the canonical publication identifier `AOM.Library`. MCP reports `AOM Handbook` as both the server name and title. Its 57 published materials are organized for human readers into 53 practitioner chapters and 4 internal AI routing specifications (`OM.G04`, `OM.G05`, `OM.G08`, `OM.G17`).
 
 Onboarding exposes **35 zero-text scenarios** with triple parity across the website, MCP `prompts/list`, and `get_table_of_contents` (`data.scenarios`):
 - `5` core tasks (`kind: "core"`),
 - `15` software and IT role scenarios (`kind: "role"`), also isolated on `/software-operations`, and
 - `15` non-IT industry scenarios (`kind: "industry"`) across Manufacturing (`OM.G10`), Marketplace Fulfillment & Pickup (`OM.G11`), Maintenance & Field Service (`OM.G12`), Scheduled & Walk-in Service (`OM.G15`), and Case & Transaction Operations (`OM.G16`).
 
-`/connect` provides native remote HTTP MCP setup tabs (no sign-in, no local npm bridge, shared server key `"operations-management"`) for **10 AI clients**: `claude.ai`, `Claude Desktop`, `ChatGPT`, `Antigravity`, `Cursor`, `Gemini CLI`, `Claude Code CLI`, `Codex CLI`, `DeepSeek Harness`, and `DeepSeek`.
+`/connect` provides native remote HTTP MCP setup tabs (no sign-in, no local npm bridge, server key `aom-handbook` in new examples) for **10 AI clients**: `claude.ai`, `Claude Desktop`, `ChatGPT`, `Antigravity`, `Cursor`, `Gemini CLI`, `Claude Code CLI`, `Codex CLI`, `DeepSeek Harness`, and `DeepSeek`.
 
 ## English-only web surface, SEO, and print clarity in 0.33.1
 
 The public web surface (`HTML`, `CSS`, `/search`, and the `35` visible web prompt templates) is strictly English-only (`0` Cyrillic UI strings or `lang="ru"` branches) while the MCP `search` tool retains its bilingual English/Russian situation dictionary for local AI chats. Pages expose canonical URLs, `OpenGraph` / `Twitter` metadata with `/assets/og-card.png`, `JSON-LD` (`WebSite` and `TechArticle`), `/robots.txt` (`Disallow: /search`), and `/sitemap.xml` (indexing the 53 practitioner chapters, 35 scenarios, and public service routes while omitting the 4 internal `agent_spec` units). Reading views strip duplicate inner `<h1>` headings, preserve section anchor IDs (`h2–h6`), and include `@media print` and mobile-bounded TOC styles.
+
+## Swiss design-system contract, SEP-2127 agent discovery, evergreen `/catalogue`, and `plan-sprint` `OM.P07` in 0.33.2
+
+Web presentation enforces a closed single-tier `:root` design-token contract (`AGENTS.md` and `tests/test_web_onboarding.py`) covering a 6-step modular type scale, strict three-font roles (`Source Serif 4`, `Atkinson Hyperlegible Next`, `IBM Plex Mono`), full light/dark visual token parity, `WCAG AAA >= 7.0:1` text contrast across `--paper`, `--sheet`, and `--wash`, `>= 44px` (`2.75rem`) interactive targets, and unified `--space-section` vertical rhythm across `/`, `/catalogue`, `/software-operations`, `/search`, and `/privacy`. Bare `GET /catalogue` serves `200 OK` directly without a `303` redirect loop, internal `agent_spec` pages (`OM.G04`, `OM.G05`, `OM.G08`, `OM.G17`) emit `noindex, follow` without `canonical` or `TechArticle` JSON-LD, and scenario `plan-sprint` includes `OM.P07` (`81920` B budget).
+
+The desktop header keeps the wordmark, search and navigation in one row above `72rem`. Below that threshold navigation can wrap, and at `48rem` the search moves into a disclosure. At `30rem` the links use two columns, with the second column reserving space for the Connect your AI button. Interactive links use underline or background changes for hover and an outline for keyboard focus. System colors and print use dedicated media rules in `aom/assets/library.css`.
+
+For AI-agent indexing and directory discovery, all 8 MCP tools expose human-readable `title` fields alongside read-only `ToolAnnotations`, the repository ships validated `server.json` (Official MCP Registry `2025-12-11` schema) and `glama.json` manifests, and HTTP discovery serves CORS- and `ETag`-enabled SEP-2127 Server Cards at `/mcp/server-card` and `/.well-known/mcp/server-card.json` alongside AI Catalog v1.0 (`/.well-known/ai-catalog.json`), `/llms.txt`, and the full catalog index `/llms-full.txt`.
