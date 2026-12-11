@@ -30,6 +30,12 @@ PARTIAL_STARTUP = (
     'before claiming a complete reading. OM.G05 supplies the workflow.'
 )
 
+RELATED_METHOD_PROJECTION = (
+    'When selecting fields or shortening a response, keep the link context or authored condition '
+    'and complete request (publication, expected_snapshot) of any related_methods entry you consider. '
+    'Follow a related-method request only if it applies. A read_materials next_request continues the selected reading.'
+)
+
 PARTIAL_MATERIALS = (
     'Client retrieval guidance (not source text): Follow data.next_request to continue this reading.'
 )

@@ -255,10 +255,10 @@
       "license": "MIT"
     },
     {
-      "bytes": 7569,
+      "bytes": 7925,
       "license": "MIT",
       "path": "aom/guidance.py",
-      "sha256": "10fb2f3f4968c9d9d0d8051af56249dd911e97288e0b9f74ed61495e9843989a"
+      "sha256": "6aef0205bbe0713bc02215ef6c1b06220dd2d0eacdfa76dfd78ae7e013a43426"
     },
     {
       "bytes": 10726,
@@ -273,10 +273,10 @@
       "sha256": "635d8ba6b61bc77e691a2d5d156c925ac5ca2893eb74814ed48e8beff96d2cb7"
     },
     {
-      "bytes": 14562,
+      "bytes": 14498,
       "license": "MIT",
       "path": "aom/mcp_adapter.py",
-      "sha256": "7b7f44a994712cccd46fdfac3858a1d3edb79ae9369a880f6f7a049989cec8b2"
+      "sha256": "7282fbfb06afb7b470b1279beac4b731c8068ce8feab0cc049c474aceea9243a"
     },
     {
       "bytes": 9488,
@@ -1371,10 +1371,10 @@
       "license": "MIT"
     },
     {
-      "bytes": 58333,
+      "bytes": 60547,
       "license": "MIT",
       "path": "tests/test_server_guidance.py",
-      "sha256": "1f21b740fcb36eae244500ddc706975c0bde4de5c2b51e8779b2824bd9f09f3d"
+      "sha256": "056e0685570e922f4996ebfa4e66a7f6b5dc8d9aa61450200cfa385b6fec8505"
     },
     {
       "path": "tests/test_situation_patterns.py",
@@ -1395,5 +1395,5 @@
       "sha256": "611ab45e3bf799f04da7612cfd4955347ca5e1b3fc98471beaffdf15a65cb099"
     }
   ],
-  "content_id": "2007635624ca9cfd9e263c14146a3099d624ec692dffea2f6773dbec1c3441bb"
+  "content_id": "d573d1bffa588e9dfe155348316a16019a189b14fb0b38a70d7e26a597793e53"
 }
