@@ -1712,7 +1712,7 @@ code { overflow-wrap: anywhere; }
 @media (max-width: 30rem) {
   .top-nav {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) minmax(max-content, 1fr);
     justify-items: start;
   }
   .search-row { flex-direction: column; }

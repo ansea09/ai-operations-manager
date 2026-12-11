@@ -6,18 +6,20 @@ from urllib.parse import quote, urlencode, urlsplit
 
 from . import __version__, release_policy
 from .archives import archived_source
+from .branding import ICON_64_PNG_BYTES, MCP_DISPLAY_NAME, MCP_REGISTRY_NAME, MCP_SLUG, icons
 from .common import AOMError, sha256_bytes
 from .constraints import valid_identifier
 from .discovery import kind_label, profile_route, question_routes
 from .guidance import BOOTSTRAP
+from .hosting import CATALOG, SERVER_CARD_PATH, WELL_KNOWN_SERVER_CARD_PATH
 from .mcp_adapter import TOOL_TITLES
 from .reading import ReadingView, external_url, material_label, unit_url
 from .scenarios import known_scenario_keys
-from .web import (ASSETS, BOOK, BRAND_NAME, CATALOG, SERVER_CARD_PATH, WELL_KNOWN_SERVER_CARD_PATH, DEFAULT_META_DESCRIPTION, HERO_MEDIA,
-                  ICON_64_PNG_BYTES, MARK_IMAGE, OG_CARD_PATH, PUBLIC_ORIGIN,
+from .web import (ASSETS, BOOK, BRAND_NAME, DEFAULT_META_DESCRIPTION, HERO_MEDIA,
+                  MARK_IMAGE, OG_CARD_PATH, PUBLIC_ORIGIN,
                   PRACTITIONER_RUBRICS, SCENARIOS, about_library, agent_spec_banner, ai_contrast_block,
                   at_a_glance_card, compact_privacy_strip, connect_url, edition_page, favicon_ico_bytes,
-                  first_question, genre_badge, home_introduction, icons, layout,
+                  first_question, genre_badge, home_introduction, layout,
                   load_unit_human_faces, privacy_note, scenario_showcase, search_box)
 
 
@@ -628,8 +630,8 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
     def build_server_card(origin: str) -> dict:
         card = {
             '$schema': 'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json',
-            'name': 'tools.operationsmanagement/ai-operations-manager',
-            'title': 'Applied Operations Management Handbook',
+            'name': MCP_REGISTRY_NAME,
+            'title': MCP_DISPLAY_NAME,
             'version': __version__,
             'description': 'Read-only handbook of 53 operations methods, flow models, and worked cases for managers & AI.',
             'websiteUrl': origin + '/',
@@ -649,7 +651,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         payload = {
             'specVersion': '1.0',
             'entries': [{
-                'identifier': f'urn:air:{host_id}:mcp:ai-operations-manager',
+                'identifier': f'urn:air:{host_id}:mcp:{MCP_SLUG}',
                 'type': 'application/mcp-server-card+json',
                 'data': build_server_card(origin),
             }],
@@ -681,7 +683,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             '## Connect & Machine Discovery',
             '',
             f'- [MCP endpoint]({origin}/mcp): Connect via Streamable HTTP (`streamable-http`) with no authentication, API key, or account.',
-            f'- [MCP Server Card]({origin}{SERVER_CARD_PATH}): SEP-2127 pre-connection server card (`tools.operationsmanagement/ai-operations-manager`).',
+            f'- [MCP Server Card]({origin}{SERVER_CARD_PATH}): SEP-2127 pre-connection server card (`{MCP_REGISTRY_NAME}`).',
             f'- [AI Catalog]({origin}{CATALOG}): Domain-level AI catalog (`application/ai-catalog+json`).',
             f'- [Setup guide]({origin}/connect): Copy-paste configuration for 10 MCP clients (claude.ai, Claude Desktop, ChatGPT, Antigravity, Cursor, Gemini CLI, Claude Code CLI, Codex CLI, DeepSeek Harness, DeepSeek).',
             f'- [Complete LLM & Agent Index]({origin}/llms-full.txt): Full catalog of all 53 practitioner chapters, 35 scenario prompts, and 8 MCP tools.',
@@ -735,7 +737,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         lines = [
             '# Applied Operations Management Handbook (AOM) — Full Agent & LLM Reference',
             '',
-            f'> Server `tools.operationsmanagement/ai-operations-manager` v{__version__}'
+            f'> Server `{MCP_REGISTRY_NAME}` v{__version__}'
             + (f' · Active snapshot `{snapshot}`' if snapshot else '')
             + '. Read-only Streamable HTTP MCP server (`CC-BY-4.0` corpus, `MIT` code) with zero authentication and zero personal data collection.',
             '',

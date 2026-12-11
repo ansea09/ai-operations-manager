@@ -111,23 +111,23 @@ Configure the same command and arguments in your client with the package root as
 
 ## Connect and use the server
 
-Open `https://operationsmanagement.tools/` to read the library, or connect a remote HTTP MCP client to `https://operationsmanagement.tools/mcp`. Choose **No sign-in** if the client asks (no account, API key, or local npm bridge is required). Use the server key `"operations-management"` in configuration files. An agent starting from the homepage can follow the `ai-catalog` link to the Server Card and use the URL in `remotes`. For first use, call `get_corpus_status` with `include_guide: true` to obtain status and a bounded reading of [Using AI Operations Manager (OM.G05)](corpus/en/overview/using-ai-operations-manager.md).
+Open `https://operationsmanagement.tools/` to read the library, or connect a remote HTTP MCP client to `https://operationsmanagement.tools/mcp`. Choose **No sign-in** if the client asks (no account, API key, or local npm bridge is required). Use the server key `aom-handbook` in new configuration files. Existing connections using `operations-management` keep the same MCP URL. An agent starting from the homepage can follow the `ai-catalog` link to the Server Card and use the URL in `remotes`. For first use, call `get_corpus_status` with `include_guide: true` to obtain status and a bounded reading of [Using AI Operations Manager (OM.G05)](corpus/en/overview/using-ai-operations-manager.md).
 
 The service is also available at its [Render MCP address](https://ai-operations-manager-e6nn.onrender.com/mcp). Both public addresses serve the same library.
 
 ### Supported AI clients (`10` ready setups on `/connect`)
 
-| Client | Native remote HTTP setup (`No sign-in`, server key `operations-management`) |
+| Client | Native remote HTTP setup (`No sign-in`, server key `aom-handbook`) |
 | --- | --- |
-| **claude.ai** | Open `Plugins -> Add -> Add custom connector`, name it `Applied Operations Management Handbook`, paste `https://operationsmanagement.tools/mcp`, choose `No sign-in`, and select `Add`. |
+| **claude.ai** | Open `Plugins -> Add -> Add custom connector`, name it `AOM Handbook`, paste `https://operationsmanagement.tools/mcp`, choose `No sign-in`, and select `Add`. |
 | **Claude Desktop** | Open `Settings -> Connectors -> Add custom connector`, paste `https://operationsmanagement.tools/mcp`, choose `No sign-in`, and select `Add`. |
 | **ChatGPT** | Enable Developer Mode in `Settings -> Apps & Connectors`, add a new MCP server with no authentication, and paste `https://operationsmanagement.tools/mcp`. |
-| **Antigravity** | Add `{"mcpServers": {"operations-management": {"url": "https://operationsmanagement.tools/mcp"}}}` to `~/.gemini/config/mcp_config.json` (then check **MCP Servers** in Antigravity). |
-| **Cursor** | Add `{"mcpServers": {"operations-management": {"url": "https://operationsmanagement.tools/mcp"}}}` to `.cursor/mcp.json`. |
-| **Gemini CLI** | Run `gemini mcp add --transport http operations-management https://operationsmanagement.tools/mcp` (or set `"httpUrl"` in `~/.gemini/settings.json`). |
-| **Claude Code CLI** | Run `claude mcp add --transport http operations-management https://operationsmanagement.tools/mcp`. |
-| **Codex CLI** | Run `codex mcp add operations-management --url https://operationsmanagement.tools/mcp`. |
-| **DeepSeek Harness** | Add the `@deepseek-ai/dsh-mcp-client` plugin block to `cordis.yml` or `cordis.patch.yml` with `serverName: operations-management`, `transport: streamable-http`, and `url: https://operationsmanagement.tools/mcp` (no auth headers needed). |
+| **Antigravity** | Add `{"mcpServers": {"aom-handbook": {"url": "https://operationsmanagement.tools/mcp"}}}` to `~/.gemini/config/mcp_config.json` (then check **MCP Servers** in Antigravity). |
+| **Cursor** | Add `{"mcpServers": {"aom-handbook": {"url": "https://operationsmanagement.tools/mcp"}}}` to `.cursor/mcp.json`. |
+| **Gemini CLI** | Run `gemini mcp add --transport http aom-handbook https://operationsmanagement.tools/mcp` (or set `"httpUrl"` in `~/.gemini/settings.json`). |
+| **Claude Code CLI** | Run `claude mcp add --transport http aom-handbook https://operationsmanagement.tools/mcp`. |
+| **Codex CLI** | Run `codex mcp add aom-handbook --url https://operationsmanagement.tools/mcp`. |
+| **DeepSeek Harness** | Add the `@deepseek-ai/dsh-mcp-client` plugin block to `cordis.yml` or `cordis.patch.yml` with `serverName: aom-handbook`, `transport: streamable-http`, and `url: https://operationsmanagement.tools/mcp` (no auth headers needed). |
 | **DeepSeek** | Use DeepSeek via DeepSeek Harness, any MCP desktop/IDE client configured with your DeepSeek API key and the remote connection URL `https://operationsmanagement.tools/mcp`, or paste a scenario prompt directly into `chat.deepseek.com`. |
 
 ### AI agent discovery, registries, and LLM indexes
@@ -135,8 +135,8 @@ The service is also available at its [Render MCP address](https://ai-operations-
 To make the server discoverable by MCP clients, registries, domain scanners, and LLM crawlers before and after connection, AOM exposes standardized machine metadata alongside its web reader:
 
 - **Titled, read-only MCP tools (`tools/list`):** All eight MCP tools declare concise human-readable `title` fields alongside `ToolAnnotations` (`readOnlyHint=true`, `destructiveHint=false`, `idempotentHint=true`, `openWorldHint=false`).
-- **Registry manifests:** [server.json](server.json) conforms to the Official MCP Registry `2025-12-11` schema (`tools.operationsmanagement/ai-operations-manager`, `streamable-http` remote), and [glama.json](glama.json) records repository maintainer ownership for Glama directory indexing.
-- **SEP-2127 Server Cards & AI Catalog v1.0:** Pre-connection Server Cards (`application/mcp-server-card+json`) are served at `/mcp/server-card` and `/.well-known/mcp/server-card.json`, and advertised inline in `/.well-known/ai-catalog.json` (`application/ai-catalog+json`, `specVersion: "1.0"`, `urn:air:<hostname>:mcp:ai-operations-manager`) with `Cache-Control: public, max-age=3600`, `ETag`, and `304 Not Modified` revalidation. Self-hosted instances emit their own configured `origin` without referencing official hosting URLs.
+- **Registry manifests:** [server.json](server.json) conforms to the Official MCP Registry `2025-12-11` schema (`tools.operationsmanagement/aom-handbook`, `streamable-http` remote), and [glama.json](glama.json) records repository maintainer ownership for Glama directory indexing.
+- **SEP-2127 Server Cards & AI Catalog v1.0:** Pre-connection Server Cards (`application/mcp-server-card+json`) are served at `/mcp/server-card` and `/.well-known/mcp/server-card.json`, and advertised inline in `/.well-known/ai-catalog.json` (`application/ai-catalog+json`, `specVersion: "1.0"`, `urn:air:<hostname>:mcp:aom-handbook`) with `Cache-Control: public, max-age=3600`, `ETag`, and `304 Not Modified` revalidation. Self-hosted instances emit their own configured `origin` without referencing official hosting URLs.
 - **LLM & agent Markdown indexes:** `/llms.txt` provides a concise overview of connection endpoints, all eight MCP tools, and the six operating profiles; `/llms-full.txt` provides the complete English index of all 8 tools, 35 guided scenario prompts, and 53 practitioner chapters.
 - **Web reader & design-system contract:** Bare `GET /catalogue` serves `200 OK` directly at its canonical URL, internal routing specifications (`OM.G04`, `OM.G05`, `OM.G08`, `OM.G17`) emit `noindex, follow` without `TechArticle` JSON-LD, scenario `plan-sprint` includes `OM.P07`, and [AGENTS.md](AGENTS.md) plus `tests/test_web_onboarding.py` enforce a closed `:root` token, light/dark parity, `WCAG AAA >= 7.0:1` contrast, and `>= 44px` interactive-target contract.
 

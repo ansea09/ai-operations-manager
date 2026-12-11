@@ -420,7 +420,7 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
 
     def test_current_source_revision_and_metadata_mapping_are_explicit(self):
         self.assertEqual([{"id": "AOM.Library", "revision": REVISION}], self.selection["source_revisions"])
-        self.assertEqual([{"id": "AOM.Library", "title": "AI Operations Manager",
+        self.assertEqual([{"id": "AOM.Library", "title": "Applied Operations Management Handbook",
                            "version": "0.33.2", "language": "en"}], self.selection["publications"])
         for unit in self.selection["units"]:
             with self.subTest(id=unit["metadata"]["id"]):

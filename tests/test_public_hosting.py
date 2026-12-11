@@ -131,10 +131,16 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                 transport = streamable_http_client(self.settings.origin + '/mcp', http_client=http)
                 async with Client(transport, mode=mode, read_timeout_seconds=5) as client:
                     self.assertEqual(protocol, client.protocol_version)
-                    self.assertEqual('AI Operations Manager', client.server_info.name)
+                    self.assertEqual('AOM Handbook', client.server_info.name)
+                    self.assertEqual('AOM Handbook', client.server_info.title)
                     tools = await client.list_tools()
                     self.assertEqual(8, len(tools.tools))
                     self.assertTrue(all(tool.annotations.read_only_hint for tool in tools.tools))
+                    handoff = self.payload(await client.call_tool('search', {'query': 'передача задач'}))
+                    self.assertEqual(0, handoff['data']['total_matches'])
+                    suggestions = handoff['data']['situation_suggestions']
+                    self.assertEqual('suggested', suggestions['status'])
+                    self.assertEqual('OM.P12', suggestions['candidates'][0]['unit'])
                     result = await client.call_tool('search', {'query': 'Работу передали, непонятно кто принял.'})
                     self.assertFalse(result.is_error)
                     body = self.payload(result)

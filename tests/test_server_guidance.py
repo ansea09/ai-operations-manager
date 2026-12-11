@@ -52,8 +52,8 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
         return json.loads(response.content[0].text)
     async def test_http_bootstrap_complete_read_without_skills(self):
         async with self.session() as (client,init):
-            self.assertEqual('AI Operations Manager', init.server_info.name)
-            self.assertEqual('Applied Operations Management Handbook (AOM)', init.server_info.title)
+            self.assertEqual('AOM Handbook', init.server_info.name)
+            self.assertEqual('AOM Handbook', init.server_info.title)
             self.assertIn('OM.G05', init.instructions)
             self.assertIn('return it populated with known case facts', init.instructions)
             self.assertIn('Suggest one next step unprompted', init.instructions)
@@ -79,7 +79,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual({'available_units': 57, 'required_units': 57}, status['completeness'])
             self.assertNotIn('validation', status)
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
-            self.assertEqual([{'id': 'AOM.Library', 'title': 'AI Operations Manager',
+            self.assertEqual([{'id': 'AOM.Library', 'title': 'Applied Operations Management Handbook',
                               'version': '0.33.2', 'language': 'en'}], pubs)
             tools = await client.list_tools()
             for tool in tools.tools:

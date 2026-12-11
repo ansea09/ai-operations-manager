@@ -17,11 +17,10 @@ BODY_LIMIT = 65536
 URI_LIMIT = 8192
 HEADER_LIMIT = 16384
 MAX_PUBLIC_ORIGINS = 8
-PUBLIC_DISCOVERY_PATHS = frozenset({
-    '/.well-known/ai-catalog.json',
-    '/mcp/server-card',
-    '/.well-known/mcp/server-card.json',
-})
+CATALOG = '/.well-known/ai-catalog.json'
+SERVER_CARD_PATH = '/mcp/server-card'
+WELL_KNOWN_SERVER_CARD_PATH = '/.well-known/mcp/server-card.json'
+PUBLIC_DISCOVERY_PATHS = frozenset({CATALOG, SERVER_CARD_PATH, WELL_KNOWN_SERVER_CARD_PATH})
 STATIC_ASSET_PATHS = frozenset({
     '/assets/library.css',
     '/assets/connect.js',

@@ -4,12 +4,12 @@ from pathlib import Path
 
 from . import __version__
 from .archives import archived_source
+from .branding import MCP_DISPLAY_NAME, icons
 from .common import AOMError
 from .editorial import EDITORIAL_GUIDANCE, EDITORIAL_GUIDANCE_BRIEF
 from .guidance import BOOTSTRAP, ENTRY_FALLBACK, SCENARIO_ENTRY, response_guidance
 from .library import Library
 from .scenarios import VALID_PROMPT_MODES
-from .web import icons
 
 MAX_INITIALIZE_INSTRUCTIONS_BYTES = 4096
 
@@ -201,8 +201,7 @@ def make_mcp(library, *, public=False, contact_guidance=''):
         except ValidationError:
             raise MCPError(types.INVALID_PARAMS, 'Invalid request parameters') from None
 
-    server = Server('AI Operations Manager', version=__version__,
-                    title='Applied Operations Management Handbook (AOM)',
+    server = Server(MCP_DISPLAY_NAME, version=__version__, title=MCP_DISPLAY_NAME,
                     website_url=library.public_origin,
                     icons=[types.Icon(**item) for item in icons(library.public_origin)],
                     instructions='Use for operational decisions, including what to tell a recipient, whether work is complete, and what to verify before acting. ' + mode + ' No installed skill is required. ' + BOOTSTRAP

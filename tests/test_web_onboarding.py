@@ -76,8 +76,8 @@ class WebOnboardingTests(unittest.TestCase):
                 self.assertIn('<fieldset class="tab-group"><legend>Choose MCP client</legend>', html)
                 self.assertIn('<fieldset class="tab-group"><legend>Choose prompt mode</legend>', html)
                 self.assertIn('<details class="scenario-picker"', html)
-                self.assertIn('operations-management', html)
-                self.assertIn('gemini mcp add --transport http operations-management ', html)
+                self.assertIn('aom-handbook', html)
+                self.assertIn('gemini mcp add --transport http aom-handbook ', html)
                 self.assertIn('@deepseek-ai/dsh-mcp-client', html)
                 self.assertIn('transport: streamable-http', html)
                 self.assertNotIn('Streamable HTTP', html)
@@ -135,9 +135,9 @@ class WebOnboardingTests(unittest.TestCase):
         )
         rendered = layout('Connect', body, 'a' * 64, public=True, section='connect', official=False)
         self.assertIn(self_hosted, rendered)
-        self.assertIn('codex mcp add operations-management --url ' + self_hosted, rendered)
-        self.assertIn('claude mcp add --transport http operations-management ' + self_hosted, rendered)
-        self.assertIn('gemini mcp add --transport http operations-management ' + self_hosted, rendered)
+        self.assertIn('codex mcp add aom-handbook --url ' + self_hosted, rendered)
+        self.assertIn('claude mcp add --transport http aom-handbook ' + self_hosted, rendered)
+        self.assertIn('gemini mcp add --transport http aom-handbook ' + self_hosted, rendered)
         self.assertIn('url: ' + self_hosted, rendered)
         self.assertIn('&quot;url&quot;: &quot;' + self_hosted + '&quot;', rendered)
         self.assertNotIn(PUBLIC_MCP_URL, rendered)
@@ -643,8 +643,8 @@ class WebOnboardingTests(unittest.TestCase):
             'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json',
             server_manifest['$schema'],
         )
-        self.assertEqual('tools.operationsmanagement/ai-operations-manager', server_manifest['name'])
-        self.assertEqual('Applied Operations Management Handbook', server_manifest['title'])
+        self.assertEqual('tools.operationsmanagement/aom-handbook', server_manifest['name'])
+        self.assertEqual('AOM Handbook', server_manifest['title'])
         self.assertEqual(aom.__version__, server_manifest['version'])
         self.assertTrue(1 <= len(server_manifest['description']) <= 100)
         self.assertEqual('https://operationsmanagement.tools/', server_manifest['websiteUrl'])
@@ -689,7 +689,7 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             connect = await web.get('/connect')
             self.assertEqual(200, connect.status_code)
             self.assertIn('https://reader.example:8443/mcp', connect.text)
-            self.assertIn('codex mcp add operations-management --url https://reader.example:8443/mcp', connect.text)
+            self.assertIn('codex mcp add aom-handbook --url https://reader.example:8443/mcp', connect.text)
             self.assertNotIn(PUBLIC_MCP_URL, connect.text)
             self.assertIn('This Applied Operations Management Handbook (AOM) instance does not request', connect.text)
 
@@ -707,7 +707,7 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             connect = await web.get('/connect')
             self.assertEqual(200, connect.status_code)
             self.assertIn('operationsmanagement.tools</strong> and its author', connect.text)
-            self.assertIn('codex mcp add operations-management --url ' + PUBLIC_MCP_URL, connect.text)
+            self.assertIn('codex mcp add aom-handbook --url ' + PUBLIC_MCP_URL, connect.text)
 
     async def test_g04_human_html_surfaces_have_zero_internal_protocol_leaks(self):
         banlist = re.compile(
@@ -765,8 +765,8 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             ai_cat = await web.get('/.well-known/ai-catalog.json')
             self.assertEqual(200, ai_cat.status_code)
             card = ai_cat.json()['entries'][0]['data']
-            self.assertEqual('tools.operationsmanagement/ai-operations-manager', card['name'])
-            self.assertEqual('Applied Operations Management Handbook', card['title'])
+            self.assertEqual('tools.operationsmanagement/aom-handbook', card['name'])
+            self.assertEqual('AOM Handbook', card['title'])
             llms = await web.get('/llms.txt')
             self.assertTrue(llms.text.startswith('# Applied Operations Management Handbook (AOM)'))
 
@@ -801,10 +801,10 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
                 self.assertNotIn('Search 57 methods', page_res.text)
             self.assertEqual(1, len(re.findall(r'<input id="server-address"', conn.text)))
             self.assertEqual(10, len(re.findall(r'<input class="tab-input" type="radio" name="mcp-client" id="client-[a-z0-9-]+"', conn.text)))
-            self.assertIn('&quot;operations-management&quot;', conn.text)
-            self.assertIn('claude mcp add --transport http operations-management ', conn.text)
-            self.assertIn('gemini mcp add --transport http operations-management ', conn.text)
-            self.assertIn('codex mcp add operations-management --url ', conn.text)
+            self.assertIn('&quot;aom-handbook&quot;', conn.text)
+            self.assertIn('claude mcp add --transport http aom-handbook ', conn.text)
+            self.assertIn('gemini mcp add --transport http aom-handbook ', conn.text)
+            self.assertIn('codex mcp add aom-handbook --url ', conn.text)
             self.assertIn('@deepseek-ai/dsh-mcp-client', conn.text)
             self.assertIn('transport: streamable-http', conn.text)
             self.assertNotIn('npx -y', conn.text)
@@ -946,8 +946,19 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             cat_json = cat_res.json()
             self.assertEqual('1.0', cat_json['specVersion'])
             entry = cat_json['entries'][0]
-            self.assertEqual('urn:air:operationsmanagement.tools:mcp:ai-operations-manager', entry['identifier'])
+            self.assertEqual('urn:air:operationsmanagement.tools:mcp:aom-handbook', entry['identifier'])
             self.assertEqual('application/mcp-server-card+json', entry['type'])
+
+            catalog_cached = await web.get(
+                '/.well-known/ai-catalog.json',
+                headers={'If-None-Match': cat_res.headers['etag'], 'Origin': 'https://claude.ai'},
+            )
+            self.assertEqual(304, catalog_cached.status_code)
+            self.assertEqual(b'', catalog_cached.content)
+
+            registry = json.loads((ROOT / 'server.json').read_text(encoding='utf-8'))
+            for key in ('name', 'title', 'version', 'description', 'websiteUrl', 'repository', 'remotes'):
+                self.assertEqual(registry[key], entry['data'][key], key)
 
             for card_path in ('/mcp/server-card', '/.well-known/mcp/server-card.json'):
                 with self.subTest(card_path=card_path):
@@ -1004,7 +1015,7 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             base_url='https://reader.example:8443',
         ) as sh_web:
             sh_cat = (await sh_web.get('/.well-known/ai-catalog.json')).json()
-            self.assertEqual('urn:air:reader.example:mcp:ai-operations-manager', sh_cat['entries'][0]['identifier'])
+            self.assertEqual('urn:air:reader.example:mcp:aom-handbook', sh_cat['entries'][0]['identifier'])
             sh_card = (await sh_web.get('/mcp/server-card')).json()
             self.assertEqual('https://reader.example:8443/mcp', sh_card['remotes'][0]['url'])
             self.assertNotIn('repository', sh_card)
