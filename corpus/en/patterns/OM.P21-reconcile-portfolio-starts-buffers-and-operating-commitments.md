@@ -2,12 +2,12 @@
 id: OM.P21
 kind: pattern
 title: Reconcile Portfolio Starts, Buffers and Operating Commitments
-version: 0.1.11
+version: 0.1.12
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-02
+updated: 2026-12-12
 editorial_status: published
 distribution: public
 topics:
@@ -150,6 +150,8 @@ For each feasible schedule, show the payer's available funds when a required pay
 The decision holder should be able to use one short account:
 
 > **Choice and conflict:** the proposed local action and the wider result it threatens. **Basis:** the simultaneous work, future load, current terms and protected conditions used. **Alternatives:** the checked arrangements and where each moves burden. **Return:** the supported reconfiguration, bounded continuation, refusal or unresolved decision, with its authority and next useful action. **Review:** the changed condition that could reopen this result.
+
+For a choice among starts, name who is authorized to select the starts. If that is unclear, say where to check the assignment or who can confirm it. If an existing promise would have to move, identify the person authorized to revise that promise as a separate decision.
 
 A known incompatibility across every permitted arrangement supports infeasibility or a justified refusal; show the excluding bound or argument. Missing information supports an unresolved return, not proof of impossibility. For an existing obligation, a hold or refusal still needs any applicable notice, remedy or authorized revision. A new request can be declined under the actual standing terms without inventing an unaccepted obligation.
 

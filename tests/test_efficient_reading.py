@@ -521,6 +521,18 @@ class PublicEfficientReadingTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(0, target['offset'])
         self.assertEqual('OM.P13', target['id'])
 
+        authority_section = 'OM.G16:parties-and-authority'
+        objection = call('read_section', section='OM.P04:objection-short')
+        authority = to(authority_section, objection)
+        self.assertEqual('source_link', authority['kind'])
+        self.assertEqual({'tool': 'read_section', 'arguments': {**args, 'section': authority_section}},
+                         authority['request'])
+        authority_read = self.library.call(authority['request'])['data']
+        self.assertEqual(authority_section, authority_read['id'])
+        self.assertTrue(authority_read['complete'])
+        full_evidence = call('read_materials', units=['OM.P04'], max_bytes=131072)['items'][0]['data']
+        self.assertEqual(authority, to(authority_section, full_evidence))
+
         route = call('read_section', section='OM.G18:decision-routes-and-reopen')
         self.assertEqual(141, to('OM.P13', route)['source_line'])
         self.assertEqual('source_link', to('OM.P13', route)['kind'])

@@ -2,9 +2,9 @@
 id: OM.P04
 kind: pattern
 title: Qualify the Evidence
-version: 0.3.0
+version: 0.3.1
 language: en
-updated: 2026-12-11
+updated: 2026-12-12
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -134,6 +134,8 @@ A reviewer can start here with an existing claim, including one received from [O
 | An inference | Give the author the accepted premises and a counterexample or missing step. A flag enabled for pilot accounts supports a claim about those accounts. One disabled account outside the pilot refutes a claim about every account while leaving the pilot finding intact. |
 | The applicable rule | Send its wording, disputed boundary and case to the competent holder of the rule. For example, confirming a representative's document leaves open which changes its mandate covers. |
 | A choice the rule leaves open | Send the admissible options and their consequences to the decision owner. |
+
+For a dispute about selecting administrative cases under a rule, identify who may revise the rule and who may accept the list produced under it. Use [the transaction profile’s authority check](../overview/case-transaction-operations.md#OM.G16:parties-and-authority) when either assignment needs to be established.
 
 The author can correct, narrow, withdraw or retain the affected conclusion with reasons. Return the reviewer's finding on this version, the part that still applies and the owner of any open question. If the decision owner commissioned the review, give them the finding directly. When acceptance requires expert review, pass the finding and its limits to the authorized recipient in [OM.P11](OM.P11-verify-acceptance-and-closure.md).
 
