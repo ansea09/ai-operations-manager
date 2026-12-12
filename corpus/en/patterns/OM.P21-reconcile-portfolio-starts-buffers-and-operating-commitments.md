@@ -15,7 +15,7 @@ topics:
   - flow-capacity
   - commitments-forecasting
 intended_use: Resolve a bounded conflict among starts, continuing service, shared provision, reserves and accepted results across cases or horizons.
-receiving_result: "A comparison of feasible plans and their effects on existing commitments shows what can start or wait, who can authorize the starts, and which decision is still open."
+receiving_result: "A comparison of feasible plans and their effects on existing commitments lets the decision holder choose what to start, hold or decline, or identify what still prevents a choice."
 applicability:
   - Individually reasonable admission, service, improvement or financial decisions cannot coexist under the same resource and protection conditions.
   - New releases create future operating demand or a proposed reallocation moves burden to another commitment or recipient.
@@ -79,7 +79,7 @@ Starting now could displace work or protection another recipient relies on. When
 
 **What the recipient gets**
 
-Options showing what can start now or later and what each option displaces.
+Options for the portfolio owner showing what can start now or later, what each option displaces and who can agree to the change.
 
 **Who decides what can start?** Name the role authorized to choose the starts. If the assignment is unclear, give the recipient a concrete way to resolve it. For example, check the current portfolio decision rule or ask the person responsible for allocating the shared capacity who is authorized to decide. If a service promise would have to move, separately name who can revise that promise.
 
