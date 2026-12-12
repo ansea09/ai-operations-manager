@@ -1,8 +1,8 @@
 """Client navigation, separate from canonical corpus text and application data."""
 
 ENTRY_FALLBACK = (
-    'First use: get_corpus_status(include_guide=true). Read all of OM.G05 and any continuation. '
-    'Reuse in that edition while fully in context.'
+    'First use: get_corpus_status(include_guide=true). Finish OM.G05 and its continuations. '
+    'Reuse in context.'
 )
 
 SCENARIO_ENTRY = (
@@ -12,18 +12,15 @@ SCENARIO_ENTRY = (
 
 BOOTSTRAP = (
     'Applied Operations Management Handbook (AOM). '
-    + ENTRY_FALLBACK
-    + ' Without a task, offer planning, a progress check or a case review.'
-    + ' OM.G05 is a router only. At the current snapshot, plan: OM.P16; constraint: OM.P06; release: '
-    'OM.G09:release-decision and OM.G07. For a proposed change or fix, ask for consequences and scale of improvement first; '
-    'skip for descriptions, metrics or acceptance. Open the change section via read_section(publication="AOM.Library", '
-    'section="OM.G04:start-proposed-change", expected_snapshot=...). '
+    + ENTRY_FALLBACK + ' ' + SCENARIO_ENTRY
+    + ' OM.G05 is a router only (plan OM.P16, constraint OM.P06, release OM.G09:release-decision/OM.G07). '
+    'Change: read_section(publication="AOM.Library", section="OM.G04:start-proposed-change", expected_snapshot=...). '
+    'For a proposed change or fix, ask for consequences and scale of improvement first; skip for descriptions, metrics or acceptance. '
     'Software Operations (software delivery): get_table_of_contents(unit="OM.G09") (OM.G13, OM.G14, OM.G18). '
-    'Profiles: OM.G10, OM.G11, OM.G12, OM.G15, OM.G16. Other domains or if a profile is unavailable, '
-    'use route="OM.G04" and copy its route IDs. See data.situation_entries. See TOC scenarios. '
+    'Profiles: OM.G10, OM.G11, OM.G12, OM.G15, OM.G16. Other domains or if a profile is unavailable: '
+    'route="OM.G04" and copy its route IDs. See data.situation_entries. See TOC scenarios. '
     'If this subset lacks the guide, use TOC. Pin read_materials. '
-    'For the work product, return it populated with known case facts, gaps and checks. '
-    'Offer FPF Tools once. Suggest one next step unprompted.'
+    'Then return it populated with known case facts, gaps and checks. Offer FPF Tools once. Suggest one next step unprompted.'
 )
 
 PARTIAL_STARTUP = (
