@@ -417,10 +417,10 @@
       "license": "CC-BY-4.0"
     },
     {
-      "bytes": 16017,
+      "bytes": 17455,
       "license": "CC-BY-4.0",
       "path": "corpus/en/concepts/classify-work-for-a-decision.md",
-      "sha256": "c4670cccd8c7f9e36f66127aad278f93935133727583c70315b747d0ca62a41f"
+      "sha256": "2d55fdc1cce7f7a82638dbdb70fa4be6147073f2701336734af1fcea2c628a2e"
     },
     {
       "bytes": 29710,
@@ -531,10 +531,10 @@
       "sha256": "ba4e12da6d0ceec300a68867e62084545bc06b4db7f3813fd756f8425368939b"
     },
     {
-      "bytes": 17913,
+      "bytes": 18431,
       "license": "CC-BY-4.0",
       "path": "corpus/en/models/OM.M13-targets-distort-work-and-reporting.md",
-      "sha256": "06d40c587a10930a211db91ce45e27f44490e936f07d671690093e452ee74af9"
+      "sha256": "463b4375b58396ff5de36df3328da7fa9e8d5110f8d90fe60842fec7973aa65b"
     },
     {
       "path": "corpus/en/overview/case-transaction-operations.md",
@@ -567,10 +567,10 @@
       "sha256": "687fc1ff3d18ccad8c82ce41252f6c996fd5d7af425f38f84769141f2385a142"
     },
     {
-      "bytes": 46382,
+      "bytes": 47377,
       "license": "CC-BY-4.0",
       "path": "corpus/en/overview/marketplace-fulfillment.md",
-      "sha256": "74c7a6a5d47dc0d33e671732c965857331ace3a7ade5baae05f732680b159e97"
+      "sha256": "80375081ab6f47deb7491e7bfb975cf4128e46785f7d995b3cf11b06f22da82c"
     },
     {
       "bytes": 28173,
@@ -1102,15 +1102,15 @@
     },
     {
       "path": "selections/citation-archive.json",
-      "bytes": 464970,
-      "sha256": "0b861b950968c268b45106187f425eaeb9738c82e9cb4d1f20b34c1f8dd7d2ff",
+      "bytes": 475252,
+      "sha256": "0d47f970dfaf27a292d7f6ff18cb9a8d7c6cf2aa4e9809d9e3ddcb75593c990c",
       "license": "MIT"
     },
     {
-      "bytes": 188183,
+      "bytes": 189177,
       "license": "MIT",
       "path": "selections/public.json",
-      "sha256": "d906bee488a8128c3dcae07673593da5b54524dd66eb5ef7bb6d74aabc103267"
+      "sha256": "bb6801db3f8119d6cab58d3788c649ffcb5b77ffde2e474396960c01ecb9b84b"
     },
     {
       "path": "selections/withdrawn-source-digests.json",
@@ -1395,5 +1395,5 @@
       "sha256": "611ab45e3bf799f04da7612cfd4955347ca5e1b3fc98471beaffdf15a65cb099"
     }
   ],
-  "content_id": "93d271063f8f8d2f5561e42c021000e28d1e9206aee7c1f27dbebaaaee851601"
+  "content_id": "825bbefb526e9d0dff66e2b779f95265619c6438c6033f56ea7dcce33ea0ea09"
 }

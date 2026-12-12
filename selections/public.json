@@ -301,7 +301,7 @@
       "path": "corpus/en/overview/from-team-work-to-recipient-use.md"
     },
     {
-      "expected_body_sha256": "c4670cccd8c7f9e36f66127aad278f93935133727583c70315b747d0ca62a41f",
+      "expected_body_sha256": "2d55fdc1cce7f7a82638dbdb70fa4be6147073f2701336734af1fcea2c628a2e",
       "metadata": {
         "applicability": "A mixed intake needs a usable classification.\nSomeone needs to coordinate a shared result, identify a useful next part or interpret a change in completion counts.\nNew tracker fields are proposed without a defined receiving decision.",
         "author": "Anna Lubenchenko",
@@ -323,6 +323,14 @@
             "note": "The intended decision selects a useful distinction and its evidence.",
             "relation_type": "explains",
             "target": "OM.P16"
+          },
+          {
+            "condition": "A proposed work distinction is meant to change a route, allocation, forecast or other operating decision, and its practical effect is still uncertain.",
+            "note": "Test the effect of using a proposed classification before making it routine.",
+            "relation_type": "continues_with",
+            "result": "The proposed distinction, the decision it is intended to change, and the recipient result and current comparison that would reveal a useful effect.",
+            "reuse_or_stop": "Use comparable evidence already available. Test only a distinction whose effect could change what the decision holder keeps, simplifies or stops.",
+            "target": "OM.P13"
           }
         ],
         "source_refs": [
@@ -336,7 +344,7 @@
           "work-requests",
           "flow-capacity"
         ],
-        "unit_version": "0.3.2",
+        "unit_version": "0.3.3",
         "validation_refs": []
       },
       "path": "corpus/en/concepts/classify-work-for-a-decision.md"
@@ -812,7 +820,7 @@
       "path": "corpus/en/overview/manufacturing-operations.md"
     },
     {
-      "expected_body_sha256": "74c7a6a5d47dc0d33e671732c965857331ace3a7ade5baae05f732680b159e97",
+      "expected_body_sha256": "80375081ab6f47deb7491e7bfb975cf4128e46785f7d995b3cf11b06f22da82c",
       "metadata": {
         "applicability": "A marketplace, fulfillment provider or parcel network operates logistics as a service to sellers, buyers or merchants.\nA decision spans seller supply, inventory placement, warehouses, distribution or sortation centers, transport, pickup points, home delivery or reverse logistics.",
         "author": "Anna Lubenchenko",
@@ -825,6 +833,11 @@
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
         "relations": [
+          {
+            "note": "Check whether a temporary manual fallback shifts reconciliation, exception handling or continuing service load onto another role or queue.",
+            "relation_type": "uses_model",
+            "target": "OM.M08"
+          },
           {
             "note": "Compare complete fulfillment and recovery arrangements, including customer effort, partner terms, payment dates and displaced promises.",
             "relation_type": "explains",
@@ -887,7 +900,7 @@
         "topics": [
           "marketplace-fulfillment"
         ],
-        "unit_version": "0.3.0",
+        "unit_version": "0.3.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/marketplace-fulfillment.md"
@@ -1906,7 +1919,7 @@
       "path": "corpus/en/models/OM.M12-tampering-amplifies-process-variation.md"
     },
     {
-      "expected_body_sha256": "06d40c587a10930a211db91ce45e27f44490e936f07d671690093e452ee74af9",
+      "expected_body_sha256": "463b4375b58396ff5de36df3328da7fa9e8d5110f8d90fe60842fec7973aa65b",
       "metadata": {
         "applicability": "The same number is used to express an expectation, set a performance demand and authorize resources, with potentially conflicting consequences.\nA metric improves while the recipient's result, case selection, resource use or reporting behavior changes in a way the aggregate does not explain.",
         "author": "Anna Lubenchenko",
@@ -1942,7 +1955,7 @@
           "service-portfolio",
           "commitments-forecasting"
         ],
-        "unit_version": "0.2.6",
+        "unit_version": "0.2.7",
         "validation_refs": []
       },
       "path": "corpus/en/models/OM.M13-targets-distort-work-and-reporting.md"
