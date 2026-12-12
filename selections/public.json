@@ -301,7 +301,7 @@
       "path": "corpus/en/overview/from-team-work-to-recipient-use.md"
     },
     {
-      "expected_body_sha256": "2d55fdc1cce7f7a82638dbdb70fa4be6147073f2701336734af1fcea2c628a2e",
+      "expected_body_sha256": "ae40638238f1c76518127fafdb29cda1d3dfa2fb3ba37101f532cbe2f0ad4ae3",
       "metadata": {
         "applicability": "A mixed intake needs a usable classification.\nSomeone needs to coordinate a shared result, identify a useful next part or interpret a change in completion counts.\nNew tracker fields are proposed without a defined receiving decision.",
         "author": "Anna Lubenchenko",
@@ -344,7 +344,7 @@
           "work-requests",
           "flow-capacity"
         ],
-        "unit_version": "0.3.3",
+        "unit_version": "0.3.4",
         "validation_refs": []
       },
       "path": "corpus/en/concepts/classify-work-for-a-decision.md"
@@ -1919,7 +1919,7 @@
       "path": "corpus/en/models/OM.M12-tampering-amplifies-process-variation.md"
     },
     {
-      "expected_body_sha256": "463b4375b58396ff5de36df3328da7fa9e8d5110f8d90fe60842fec7973aa65b",
+      "expected_body_sha256": "7c468ebfdaf32e962b92eb28f852068e39b9a1cb0d8465ebaacbf8c23b73e33d",
       "metadata": {
         "applicability": "The same number is used to express an expectation, set a performance demand and authorize resources, with potentially conflicting consequences.\nA metric improves while the recipient's result, case selection, resource use or reporting behavior changes in a way the aggregate does not explain.",
         "author": "Anna Lubenchenko",
@@ -1955,7 +1955,7 @@
           "service-portfolio",
           "commitments-forecasting"
         ],
-        "unit_version": "0.2.7",
+        "unit_version": "0.2.8",
         "validation_refs": []
       },
       "path": "corpus/en/models/OM.M13-targets-distort-work-and-reporting.md"
