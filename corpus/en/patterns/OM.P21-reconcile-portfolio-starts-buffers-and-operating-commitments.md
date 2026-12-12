@@ -2,7 +2,7 @@
 id: OM.P21
 kind: pattern
 title: Reconcile Portfolio Starts, Buffers and Operating Commitments
-version: 0.1.13
+version: 0.1.14
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -71,7 +71,7 @@ Return a short supported reconfiguration, bounded continuation, justified refusa
 <a id="OM.P21:enter-only-for-the-unresolved-cross-case-question"></a>
 ## Enter only for the unresolved cross-case question
 
-**Can we start another project with the people already committed?** Which promised work needs the same people in the same window? If both jobs fit and service and reserves stay covered, show the windows and stop.
+**Can we start another project with the people already committed?** Which promised work needs the same people in the same window? If both jobs fit and service and reserves stay covered, show the windows. Stop there if the question was only about capacity. If someone must choose which work starts, identify who can make that choice.
 
 **When to continue**
 
@@ -105,7 +105,9 @@ Build work, run/service work and capability work can overlap in time while remai
 4. **Keep the protections distinct and executable.** Recover each buffer or reserve's protected result, units, location, source of provision, replenishment/consumption events, size basis, usable response window and actual authority. A ready-work buffer protects a resource against missing input; a commitment time reserve protects a receiving event; reserved capacity protects an ability to respond. Budget is spendable only under its actual terms and cannot supply unavailable competence or an earlier window. Do not spend the same reserve independently in several alternatives or branches.
 5. **Construct materially different whole arrangements.** Compare the current arrangement with a changed start/order, bounded hold, qualified handoff, narrower agreed outcome, additional provision or a supported refusal where applicable. Preserve mandatory joins and recipient acceptance. For each arrangement identify the exact donor work or protection that loses a resource, and the receiving result expected to improve. A green donor dashboard does not establish spare qualified capacity.
 6. **Check feasibility, then compare consequences.** Use P08's necessary bounds and checked sequences for the actual windows, interruptions, predecessors and joint work. A failed ordering rules out that ordering; a violated necessary bound can rule out the whole requested combination within its assumptions. Include preparation, donor recovery, coordination and transition. Compare service, cash, quality, recovery and evidence on their own subjects. Use [OM.P12](OM.P12-compare-service-and-fallback-options.md) when whole-period economics, indivisible expense, demand or dated funding changes the choice. Do not average unlike consequences into an unsupported score or let a contribution-per-hour ranking decide accepted obligations.
-7. **Apply the authority that governs each change.** Identify who can allocate the window, borrow a reserve, change priority, release a product, accept a handoff and revise a promise. Use current delegated authority without a redundant approval layer. A coordinator's recommendation supplies none of another holder's missing decisions. Independently authorized protection can proceed under its own rule while the remaining conflict is resolved. Preserve existing obligations until their permitted revision takes effect.
+7. **Who decides which work starts?** Name the role authorized to choose among the feasible options. If that role is unclear, check the current portfolio rule or ask the person scheduling the specialists, “Who can decide which product gets this window?” Scheduling authority alone does not confer that choice. If a start would displace promised work, use the agreement to identify who can revise the promise and whose consent they need.
+   - **Constructed example.** Two products need the same specialist on Tuesday. After allowing for support and mentoring, only one can start. Under the rule in this example, the portfolio owner chooses which product starts and the team lead books the specialist. Starting both would displace a promised support visit. The service agreement allows the service owner to move the visit only with the customer's consent. Until a revised date takes effect, keep the visit and ask the portfolio owner which product to start.
+   - One person may hold several roles. Use existing delegations without adding approvals. A coordinator's recommendation cannot substitute for another holder's decision. Check who may borrow a reserve, change priority, release a product or accept a handoff when the option calls for it. Independently authorized protection can proceed while the remaining conflict is resolved. Preserve existing obligations until their permitted revision takes effect.
 8. **Return the disposition with an executable continuation.** State what may start, what remains held, what is preserved, the supported reason, affected recipients, remaining input or decision, and a useful review trigger. Where the task includes authorized execution, verify the actual event and receiving result before reporting it. A proposed reallocation is not implemented capacity; a revised forecast is not a revised agreement.
 
 <a id="OM.P21:read-future-workload-without-mistaking-it-for-readiness"></a>
@@ -151,7 +153,7 @@ For each feasible schedule, show the payer's available funds when a required pay
 
 The decision holder should be able to use one short account:
 
-> **Choice and conflict:** the proposed local action and the wider result it threatens. **Basis:** the simultaneous work, future load, current terms and protected conditions used. **Alternatives:** the checked arrangements and where each moves burden. **Return:** the supported reconfiguration, bounded continuation, refusal or unresolved decision. State who may authorize the starts or how to confirm that role. Include the next useful action. **Review:** the changed condition that could reopen this result.
+> **Choice and conflict:** the proposed local action and the wider result it threatens. **Basis:** the simultaneous work, future load, current terms and protected conditions used. **Alternatives:** the checked arrangements and where each moves burden. **Return:** the supported reconfiguration, bounded continuation, refusal or unresolved decision. Say who decides which work starts, who can allocate the time and, if a promise would change, who can authorize the revision. Include the next useful action. Where authority is unclear, leave the affected decision open and specify which rule to check or whom to ask. **Review:** the changed condition that could reopen this result.
 
 A known incompatibility across every permitted arrangement supports infeasibility or a justified refusal; show the excluding bound or argument. Missing information supports an unresolved return, not proof of impossibility. For an existing obligation, a hold or refusal still needs any applicable notice, remedy or authorized revision. A new request can be declined under the actual standing terms without inventing an unaccepted obligation.
 
