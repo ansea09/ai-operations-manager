@@ -447,10 +447,10 @@
       "license": "MIT"
     },
     {
-      "bytes": 95121,
+      "bytes": 95241,
       "license": "MIT",
       "path": "corpus/en/contracts/search-entry-terms.json",
-      "sha256": "10ce0bce766e1f750bbc8a4764b028e04a69fbde2c81e764d1657efc2e3debd0"
+      "sha256": "801d917ebe7c24051ada70b6715b58d2612a05f4b3f3689467b08ca43857b093"
     },
     {
       "bytes": 29045,
@@ -741,10 +741,10 @@
       "sha256": "079998f64e744f99b93c1e6d50ac31a6425a92985875b5bda44b753095607816"
     },
     {
-      "bytes": 23206,
+      "bytes": 24389,
       "license": "CC-BY-4.0",
       "path": "corpus/en/patterns/OM.P21-reconcile-portfolio-starts-buffers-and-operating-commitments.md",
-      "sha256": "1becab8c6cdcb9b9cf0261cba6c1a9f676716ca8237b683621cc67622a82a2e4"
+      "sha256": "e5bd53e1696b166dd2a2d165c343f66aa9902a27f8ea3dc4b26bc15330cde6f4"
     },
     {
       "bytes": 21418,
@@ -1110,7 +1110,7 @@
       "bytes": 189177,
       "license": "MIT",
       "path": "selections/public.json",
-      "sha256": "bf131598beb6a8e55299a3beaa122131cfebb3d76b7641f55862179130f60cbc"
+      "sha256": "cfe06a09d1a9f2aa0c06d62c9041fdca7bdea7b928245025cc8cdd5292cb4837"
     },
     {
       "path": "selections/withdrawn-source-digests.json",
@@ -1395,5 +1395,5 @@
       "sha256": "611ab45e3bf799f04da7612cfd4955347ca5e1b3fc98471beaffdf15a65cb099"
     }
   ],
-  "content_id": "d4d12705712257dc43797005f00fed8fd15385c03c32c30be4ae16af8280373d"
+  "content_id": "9f06fc54881b1a8f722a62d653af2d3b7726ad0f432f14c66b195dac0724ed82"
 }
