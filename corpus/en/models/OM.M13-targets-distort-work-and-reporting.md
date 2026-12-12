@@ -2,9 +2,9 @@
 id: OM.M13
 kind: model
 title: Targets Can Distort Work and Reporting
-version: 0.2.6
+version: 0.2.7
 language: en
-updated: 2026-12-02
+updated: 2026-12-12
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -80,6 +80,8 @@ An aggregate report may locate the discrepancy without settling its cause. Prese
 3. **Establish a plausible response path.** Look for a rule that makes the adaptation useful to the participant and a time-ordered trace of the predicted adaptation. These two checks make the hypothesis plausible; they do not prove that the rule caused the aggregate result. Retain a serious rival and any common changes that could explain both the rule and the result.
 4. **Discriminate only as far as the decision needs.** Reconcile migrated records when a data error is plausible; compare case eligibility before and after when selection changed; inspect a bounded set of original events when recording timing matters. Use an already adequate reconciliation before collecting new data. Seek stronger causal evidence only if a proposed intervention or claim depends on it.
 5. **Compare a feasible rule change with the relevant alternatives.** Possible responses include correcting the data, clarifying the outcome definition, preserving a justified rule, or separating forecast, target and resource decisions where a conflict is supported. Separation may allow a candid expectation without automatically changing a promise or spending permission. It does not itself establish forecast accuracy, remove resource constraints or cancel agreed obligations.
+
+If the inquiry leads to a decision about what to count, target or reward, use [OM.P22, Choose Operating Indicators, Targets and Comparisons](../patterns/OM.P22-choose-operating-indicators-targets-and-comparisons.md). Carry forward the actual use of the current measure, the independently verified receiving result and the observed ways the rule can shift the work or its record. Use those findings to define the counted event, comparison and paired checks before deciding what consequence to attach to the indicator.
 
 | Serious rival | Evidence that changes the interpretation |
 |---|---|

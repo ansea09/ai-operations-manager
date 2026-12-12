@@ -2,12 +2,12 @@
 id: OM.G11
 kind: guide
 title: Marketplace Fulfillment and Pickup Networks
-version: 0.3.0
+version: 0.3.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-02
+updated: 2026-12-12
 editorial_status: published
 distribution: public
 topics:
@@ -48,6 +48,9 @@ source_refs:
   - id: FPF-OPS-MARKETPLACE-9d38fbf
     description: OPS.10, OPS.12 and OPS.14 connect qualified provision and participant work with complete operating alternatives, changed payments and early funding.
 relations:
+  - type: uses_model
+    target: OM.M08
+    note: Check whether a temporary manual fallback shifts reconciliation, exception handling or continuing service load onto another role or queue.
   - type: explains
     target: OM.P12
     note: Compare complete fulfillment and recovery arrangements, including customer effort, partner terms, payment dates and displaced promises.
@@ -194,6 +197,8 @@ A change to one order line can require a change to a parcel, container or trip w
 A timeout or delayed message can leave an operation's outcome unknown. Recover the last verified business event and the affected order line, parcel or payment before deciding to repeat it. Check the receiver's record or other authoritative evidence and reconcile it with the sender's request and the physical state. Preserve event identity and distinguish the time work occurred from the time its report arrived. A repeated notification is not another delivery, stock receipt, charge or refund. If the operation did not occur and its ordinary retry conditions hold, it can be retried. If it occurred, repair the missing confirmation or representation; do not perform the business effect again. If its outcome remains unknown, use the available duplicate-prevention mechanism or hold that irreversible step while resolving the uncertainty. Continue unrelated work when its conditions are established. [P15](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md)
 
 A manual fallback must supply the actual service: eligible orders, authorized actions, staffed windows, a usable record, reconciliation and any refund or return continuation. Set its volume and duration from the provision available, including the work of running it alongside the usual route and handing back. Naming a person or declaring a manual launch does not establish capacity. An adequate existing fallback can be used within its conditions. If the missing evidence affects only an informational display and trusted operational evidence already settles the next action, repair the display without stopping the entire network.
+
+Before ending or extending the fallback, check whether the usual route can again complete the actual handover to the buyer. Reconcile each affected order line across both routes so a repeated confirmation cannot cause a duplicate issue, and verify that the receiving team can handle exceptions and the hand-back within its staffed windows. Use [OM.M08, Local Automation and Displaced Burden](../models/OM.M08-local-automation-and-displaced-burden.md) to trace any extra review, reconciliation or support work to the people and queues that will carry it. Name the role authorized to end or extend the fallback. If the role is unclear, check the current service or incident rule, or ask who owns that rule to confirm the authority. Set the next review against the permitted duration and available capacity.
 
 <a id="OM.G11:returns"></a>
 ## What does the reverse route owe the buyer and the seller?
