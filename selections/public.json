@@ -751,7 +751,7 @@
       "path": "corpus/en/overview/software-operations.md"
     },
     {
-      "expected_body_sha256": "c78cdb70bb2fccdef56f7e915142bcc01a4e7a2a304f23e4a42686ca0a279026",
+      "expected_body_sha256": "687fc1ff3d18ccad8c82ce41252f6c996fd5d7af425f38f84769141f2385a142",
       "metadata": {
         "applicability": "A production planner, supervisor or sales coordinator needs to release an order, recover lost good output or confirm a delivery.\nProduct families share components, qualified labour, equipment, transport or downstream acceptance windows.",
         "author": "Anna Lubenchenko",
@@ -806,7 +806,7 @@
         "topics": [
           "manufacturing-operations"
         ],
-        "unit_version": "0.1.4",
+        "unit_version": "0.1.5",
         "validation_refs": []
       },
       "path": "corpus/en/overview/manufacturing-operations.md"
@@ -1184,7 +1184,7 @@
       "path": "corpus/en/overview/scheduled-walk-in-service-operations.md"
     },
     {
-      "expected_body_sha256": "48f5b3af7f4325d541e7acbcb29c26dc97aec5892f3349aedb780e563e7f61fc",
+      "expected_body_sha256": "22d31988909bad4ab50d6ff8747eb4efbfa84a45edb001f28e0eefc721803956",
       "metadata": {
         "applicability": "Access requests, expense reimbursements, customer-record corrections, claims or similar cases require decisions and changes to administrative or account state.\nA queue or closed ticket leaves unclear what was decided, what actually changed, what the recipient can use or who must continue the work.",
         "author": "Anna Lubenchenko",
@@ -1266,7 +1266,7 @@
         "topics": [
           "case-transaction"
         ],
-        "unit_version": "0.1.0",
+        "unit_version": "0.1.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/case-transaction-operations.md"
