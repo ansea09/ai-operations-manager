@@ -30,16 +30,16 @@ DESCRIPTIONS = {
                           ' Identify the edition, source revisions and coverage.'),
     'list_publications': 'List publications available for discovery in this edition.',
     'get_table_of_contents': (
-        'Browse cards, subject/type counts and profiles. Software overview offers pinned decision_entries. '
-        'Subprofiles show the question, guide title and pinned full read. case means worked example. '
-        'G05 covers case review. G16 covers administrative cases. Publication menus may include '
+        'Browse cards, counts and profiles. The software overview offers pinned decision_entries. '
+        'Subprofile cards include pinned reads. Case means worked example. '
+        'Publication menus may include '
         'data.situation_entries and pinned data.scenarios. '
         'Use unit for full metadata, pinned section reads and available data.related_methods. '
         'Use route="OM.G04" for diagnostic questions, then copy a returned detail_request. '
         'For a section ID from data.situation_entries, follow its read_section request. '
         'routes batches 1–8 unique anchored IDs (128 KiB max) with separate outcomes. Split oversized batches. '
         'unit, route and routes are mutually exclusive. Keep expected_snapshot. '
-        'Omitted sources or relations may exist. Route conditions are not findings. '
+        'Check route conditions before applying them. '
         + RELATED_METHOD_PROJECTION
     ),
     'search': 'Use query (not q) for an ID, heading or English search (stemmed AND with quorum fallback); optional publication filters one publication. Open matching_section.request for an exact hit; compare other_matching_sections for repeated headings. data.total_matches counts materials. For an English or Russian situation, inspect data.situation_suggestions separately: when status is clarify, ask its question if unanswered; check each candidate’s kind and when, and open its pinned request. Also inspect data.question_routes, method_fit.when and method_fit.work_product, and read the complete material before use. situation_entries and browse_questions offer optional pinned reads. Limits: 512 chars, 32 terms (4096 intake). Send only general operational terms without personal data or internal records. See error.recovery on rejection, data.recovery after no matches, and data.filter_context for profile filters. Type case means worked example. Use detail_level="full" for metadata.',

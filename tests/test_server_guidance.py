@@ -161,7 +161,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn('See TOC scenarios.', surface)
                 self.assertIn('OM.G05 is a router only', surface)
                 self.assertLess(surface.index('OM.G05 is a router only'),
-                                surface.index('Return a first work product'))
+                                surface.index('return it populated with known case facts'))
                 self.assertIn('read_section(publication="AOM.Library", '
                               'section="OM.G04:start-proposed-change", expected_snapshot=...)', surface)
                 self.assertIn('copy its route IDs', surface)
