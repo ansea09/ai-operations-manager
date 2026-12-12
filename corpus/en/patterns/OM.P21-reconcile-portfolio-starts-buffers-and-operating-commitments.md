@@ -2,7 +2,7 @@
 id: OM.P21
 kind: pattern
 title: Reconcile Portfolio Starts, Buffers and Operating Commitments
-version: 0.1.12
+version: 0.1.13
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -15,7 +15,7 @@ topics:
   - flow-capacity
   - commitments-forecasting
 intended_use: Resolve a bounded conflict among starts, continuing service, shared provision, reserves and accepted results across cases or horizons.
-receiving_result: "A comparison of feasible plans and their effects on existing commitments lets the decision holder choose what to start, hold or decline, or identify what still prevents a choice."
+receiving_result: "A comparison of feasible plans and their effects on existing commitments shows what can start or wait, who can authorize the starts, and which decision is still open."
 applicability:
   - Individually reasonable admission, service, improvement or financial decisions cannot coexist under the same resource and protection conditions.
   - New releases create future operating demand or a proposed reallocation moves burden to another commitment or recipient.
@@ -79,7 +79,9 @@ Starting now could displace work or protection another recipient relies on. When
 
 **What the recipient gets**
 
-Options for the portfolio owner showing what can start now or later, what each option displaces and who can agree to the change.
+Options showing what can start now or later and what each option displaces.
+
+**Who decides what can start?** Name the role authorized to choose the starts. If the assignment is unclear, give the recipient a concrete way to resolve it. For example, check the current portfolio decision rule or ask the person responsible for allocating the shared capacity who is authorized to decide. If a service promise would have to move, separately name who can revise that promise.
 
 Use [OM.P08](OM.P08-protect-shared-capacity-and-control-release.md) when one current resource arrangement settles the question, P09 for one forecast/promise reconciliation, and P12 for a comparison their adequate results already support. Reuse a mature integrated account if it preserves the material conditions. Neither the word portfolio nor the number of projects requires a new master plan.
 
@@ -149,9 +151,7 @@ For each feasible schedule, show the payer's available funds when a required pay
 
 The decision holder should be able to use one short account:
 
-> **Choice and conflict:** the proposed local action and the wider result it threatens. **Basis:** the simultaneous work, future load, current terms and protected conditions used. **Alternatives:** the checked arrangements and where each moves burden. **Return:** the supported reconfiguration, bounded continuation, refusal or unresolved decision, with its authority and next useful action. **Review:** the changed condition that could reopen this result.
-
-For a choice among starts, name who is authorized to select the starts. If that is unclear, say where to check the assignment or who can confirm it. If an existing promise would have to move, identify the person authorized to revise that promise as a separate decision.
+> **Choice and conflict:** the proposed local action and the wider result it threatens. **Basis:** the simultaneous work, future load, current terms and protected conditions used. **Alternatives:** the checked arrangements and where each moves burden. **Return:** the supported reconfiguration, bounded continuation, refusal or unresolved decision. State who may authorize the starts or how to confirm that role. Include the next useful action. **Review:** the changed condition that could reopen this result.
 
 A known incompatibility across every permitted arrangement supports infeasibility or a justified refusal; show the excluding bound or argument. Missing information supports an unresolved return, not proof of impossibility. For an existing obligation, a hold or refusal still needs any applicable notice, remedy or authorized revision. A new request can be declined under the actual standing terms without inventing an unaccepted obligation.
 
