@@ -2,7 +2,7 @@
 id: OM.M13
 kind: model
 title: Targets Can Distort Work and Reporting
-version: 0.2.7
+version: 0.2.8
 language: en
 updated: 2026-12-12
 author: Anna Lubenchenko
@@ -78,10 +78,9 @@ An aggregate report may locate the discrepancy without settling its cause. Prese
 1. **Map the consequential use of the number.** For each disputed value, state its purpose, decision holder and actual consequence. Recover who can change the governing rule. A published promise to use forecasts for learning does not settle what a different resource owner does with them.
 2. **Reconstruct work independently of the score.** Follow original cases through the receiving result, including unfinished, rejected, transferred and returned cases where relevant. Compare recording changes with actual work. This prevents counting a split record or delayed entry as a new delivery or a capacity change.
 3. **Establish a plausible response path.** Look for a rule that makes the adaptation useful to the participant and a time-ordered trace of the predicted adaptation. These two checks make the hypothesis plausible; they do not prove that the rule caused the aggregate result. Retain a serious rival and any common changes that could explain both the rule and the result.
-4. **Discriminate only as far as the decision needs.** Reconcile migrated records when a data error is plausible; compare case eligibility before and after when selection changed; inspect a bounded set of original events when recording timing matters. Use an already adequate reconciliation before collecting new data. Seek stronger causal evidence only if a proposed intervention or claim depends on it.
-5. **Compare a feasible rule change with the relevant alternatives.** Possible responses include correcting the data, clarifying the outcome definition, preserving a justified rule, or separating forecast, target and resource decisions where a conflict is supported. Separation may allow a candid expectation without automatically changing a promise or spending permission. It does not itself establish forecast accuracy, remove resource constraints or cancel agreed obligations.
-
-If the inquiry leads to a decision about what to count, target or reward, use [OM.P22, Choose Operating Indicators, Targets and Comparisons](../patterns/OM.P22-choose-operating-indicators-targets-and-comparisons.md). Carry forward the actual use of the current measure, the independently verified receiving result and the observed ways the rule can shift the work or its record. Use those findings to define the counted event, comparison and paired checks before deciding what consequence to attach to the indicator.
+4. **Choose indicators for the test.** When the test requires deciding what to count, target or reward, read and apply [OM.P22, Choose Operating Indicators, Targets and Comparisons](../patterns/OM.P22-choose-operating-indicators-targets-and-comparisons.md) to define the event, comparison and paired checks. For example, before changing a bonus per closed ticket, test whether more tickets now close before the customer accepts the service. Use [OM.M05, Records, Acceptance and Metric Distortion](OM.M05-records-acceptance-and-metric-distortion.md) to compare closure times with independent evidence of when customers accepted the service. For comparable requests before and after the bonus began, check closure counts alongside the share of requests with confirmed acceptance and the share with repeat contacts about the same need. Allow equal follow-up time and distinguish missing evidence from refusal.
+5. **Discriminate only as far as the decision needs.** Reconcile migrated records when a data error is plausible; compare case eligibility before and after when selection changed; inspect a bounded set of original events when recording timing matters. Use an already adequate reconciliation before collecting new data. Seek stronger causal evidence only if a proposed intervention or claim depends on it.
+6. **Compare a feasible rule change with the relevant alternatives.** Possible responses include correcting the data, clarifying the outcome definition, preserving a justified rule, or separating forecast, target and resource decisions where a conflict is supported. Separation may allow a candid expectation without automatically changing a promise or spending permission. It does not itself establish forecast accuracy, remove resource constraints or cancel agreed obligations.
 
 | Serious rival | Evidence that changes the interpretation |
 |---|---|

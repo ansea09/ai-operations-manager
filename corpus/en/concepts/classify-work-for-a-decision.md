@@ -2,7 +2,7 @@
 id: OM.G02
 kind: guide
 title: Classify Work for a Decision
-version: 0.3.3
+version: 0.3.4
 language: en
 updated: 2026-12-12
 author: Anna Lubenchenko
@@ -128,6 +128,14 @@ The same ten hours outside an initial plan can have different continuations. A r
 ## Return and check
 
 Return the decision, the meaning of the selected classes or work-item boundaries, the action they support, and the condition for revision. Where the work is only partly decomposed, identify the remaining work and open questions that can change the decision. A small table can suffice. Recheck when the route, capabilities, commitments, counting policy or receiving use changes.
+
+**Constructed example.** A release team decides which checks to arrange as soon as it accepts a change to offline maps. Test each field separately.
+
+- **Purpose of the work.** A fix and a new feature need the same checks if both change the map format. The purpose label leaves this decision unchanged.
+- **What changes.** A format change calls for a compatibility test with older readers. A change to the wording of the map legend can skip that test.
+- **Who must coordinate.** If another team supplies the reader, agree on a joint test window at intake. If the release team controls both builds, it can schedule the test itself.
+
+On comparable requests, leave out one field at a time and repeat the decision. If omitting purpose preserves both the choice of checks and the crews' ability to open maps offline, drop it from the required fields for this decision. Compare time waiting at the handoff and total time from request to usable maps. Earlier booking may shorten the wait yet leave the release date unchanged if another dependency still sets the date.
 
 Version 0.2.0 adds origins of unplanned work only where they change the receiving decision. To size a capacity reserve, use observed demand for the work classes that affect the decision.
 
