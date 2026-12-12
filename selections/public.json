@@ -3218,7 +3218,7 @@
       "path": "corpus/en/patterns/OM.P20-interpret-operating-signals-and-choose-a-response.md"
     },
     {
-      "expected_body_sha256": "ad8464a0157294a016e2ecf6730a4dd89e7a2733dba4eb2a93835cf1b7677c08",
+      "expected_body_sha256": "1becab8c6cdcb9b9cf0261cba6c1a9f676716ca8237b683621cc67622a82a2e4",
       "metadata": {
         "applicability": "Individually reasonable admission, service, improvement or financial decisions cannot coexist under the same resource and protection conditions.\nNew releases create future operating demand or a proposed reallocation moves burden to another commitment or recipient.",
         "author": "Anna Lubenchenko",
@@ -3283,7 +3283,7 @@
           "flow-capacity",
           "commitments-forecasting"
         ],
-        "unit_version": "0.1.12",
+        "unit_version": "0.1.13",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P21-reconcile-portfolio-starts-buffers-and-operating-commitments.md"

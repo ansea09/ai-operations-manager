@@ -741,10 +741,10 @@
       "sha256": "079998f64e744f99b93c1e6d50ac31a6425a92985875b5bda44b753095607816"
     },
     {
-      "bytes": 23030,
+      "bytes": 23206,
       "license": "CC-BY-4.0",
       "path": "corpus/en/patterns/OM.P21-reconcile-portfolio-starts-buffers-and-operating-commitments.md",
-      "sha256": "ad8464a0157294a016e2ecf6730a4dd89e7a2733dba4eb2a93835cf1b7677c08"
+      "sha256": "1becab8c6cdcb9b9cf0261cba6c1a9f676716ca8237b683621cc67622a82a2e4"
     },
     {
       "bytes": 21418,
@@ -1110,7 +1110,7 @@
       "bytes": 188183,
       "license": "MIT",
       "path": "selections/public.json",
-      "sha256": "9219eef5cd0b06bc9ea4eafb0eca1b59276b1c56e194b3c9d554eda0d2a1e3ee"
+      "sha256": "d906bee488a8128c3dcae07673593da5b54524dd66eb5ef7bb6d74aabc103267"
     },
     {
       "path": "selections/withdrawn-source-digests.json",
@@ -1395,5 +1395,5 @@
       "sha256": "611ab45e3bf799f04da7612cfd4955347ca5e1b3fc98471beaffdf15a65cb099"
     }
   ],
-  "content_id": "7345831bcd5f3b00b59a6d65eacb5e54c5d279f6346e88a32cf9d9311cbd23b4"
+  "content_id": "93d271063f8f8d2f5561e42c021000e28d1e9206aee7c1f27dbebaaaee851601"
 }
