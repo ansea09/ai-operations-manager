@@ -2128,7 +2128,7 @@
       "path": "corpus/en/patterns/OM.P03-frame-the-agreed-result.md"
     },
     {
-      "expected_body_sha256": "68112bce50ef6eae4aadb5a9fcc02aef3fd5b690726ca71057864d753a212ac5",
+      "expected_body_sha256": "387784cdb5c71a1f8c0035563cfd0e36f0eb2ff4386b4ee5569845b5624a9bca",
       "metadata": {
         "applicability": "An operating decision depends on records whose meaning, coverage, timing or applicability is uncertain.\nTwo measurements disagree, or an apparently improved metric may reflect changed counting rather than changed service.\nSeveral findings cover different parts of one decision, or a reviewer challenges a claim the recipient is about to use.",
         "author": "Anna Lubenchenko",
@@ -2222,7 +2222,7 @@
           "flow-capacity",
           "commitments-forecasting"
         ],
-        "unit_version": "0.3.0",
+        "unit_version": "0.3.1",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P04-qualify-the-evidence.md"
@@ -3218,7 +3218,7 @@
       "path": "corpus/en/patterns/OM.P20-interpret-operating-signals-and-choose-a-response.md"
     },
     {
-      "expected_body_sha256": "bca67ff9cb10de57647af5badfc8c16cfb2606bf18ea96b19620e28cae70a8b9",
+      "expected_body_sha256": "ad8464a0157294a016e2ecf6730a4dd89e7a2733dba4eb2a93835cf1b7677c08",
       "metadata": {
         "applicability": "Individually reasonable admission, service, improvement or financial decisions cannot coexist under the same resource and protection conditions.\nNew releases create future operating demand or a proposed reallocation moves burden to another commitment or recipient.",
         "author": "Anna Lubenchenko",
@@ -3283,7 +3283,7 @@
           "flow-capacity",
           "commitments-forecasting"
         ],
-        "unit_version": "0.1.11",
+        "unit_version": "0.1.12",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P21-reconcile-portfolio-starts-buffers-and-operating-commitments.md"
