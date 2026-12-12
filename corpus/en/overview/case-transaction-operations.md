@@ -2,12 +2,12 @@
 id: OM.G16
 kind: guide
 title: Case and Transaction Operations
-version: 0.1.0
+version: 0.1.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-02
+updated: 2026-12-12
 editorial_status: published
 distribution: public
 topics:
@@ -82,6 +82,7 @@ The distinguishing feature is the result being produced, rather than the departm
 |---|---|
 | An expense was approved, but the employee has not received the reimbursement. | Follow the administrative case here through decision, payment instruction, execution and the agreed settlement evidence. |
 | An access request is marked complete, but the person cannot perform the permitted task. | Establish the authorized scope and actual access here. If the remaining problem is a software defect or incident, use G09 for that work while retaining the original access need. |
+| A reviewer disputes a selection rule or the result submitted under it. | Check [who may apply or change the rule and who may accept the submitted result](#OM.G16:parties-and-authority). |
 | A claim is refused and the requester disagrees. | Establish whether the agreed decision service was correctly performed, what explanation or review remains, and what further action is authorized. Refusal does not deliver the requested positive outcome. |
 | A technician's repair ticket is called a case. | Use G12 for restoration of the physical asset. A related reimbursement or entitlement decision can be a separate linked case here. |
 | A customer is waiting for a booked consultation. | Use G15 for joint availability and the service window. Use this profile for a consequential administrative decision before or after that service. |
@@ -131,6 +132,8 @@ Recover the effective rule or agreement, the covered subject and action, and any
 A permission, an obligation, available resources and completed work answer different questions. Permission to reimburse does not establish that reimbursement is owed; an obligation to pay does not establish that this operator may change the beneficiary. If two approvals are actually required together, one does not stand in for both. If the applicable delegation permits one authorized decision, do not add an unnecessary second gate.
 
 Forwarding work to another team or appointing a payment processor does not itself transfer the original party's obligation. Use the actual allocation or transfer rule and identify any retained duties. If the transfer has taken effect, reflect it rather than treating the original allocation as permanent. A changed forecast, a proposed settlement and a revised obligation also differ: preserve the obligation in force until the applicable change takes effect. [Obligations source](../../bibliography.md#OM.G08:GROMOV-TOLOLAEVA-OBLIGATIONS-2025)
+
+When a reviewer disputes a result, identify who must answer the objection, who may interpret or change the governing rule, and who can accept the actual result under the current rule. One person may hold more than one of these responsibilities if the rule gives them that authority. If the accepting responsibility is unknown, carry that specific question to the current rule holder.
 
 Keep contradictory instructions or disputed terms explicit. Establish the applicable precedence or obtain the particular authorized determination needed. Continue independent permitted work where its conditions hold. This profile does not decide a jurisdiction-specific entitlement, override a governing rule or infer a new duty from a persuasive message.
 

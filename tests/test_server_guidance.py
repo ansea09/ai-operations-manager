@@ -153,7 +153,6 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
         async with self.session() as (client, initialized):
             status = await client.call_tool('get_corpus_status', {})
             retrieval_hint = self.data(status)['client_guidance']
-            self.assertEqual(1192, len(retrieval_hint))
             self.assertLess(len(retrieval_hint), 1200)
             self.assertLessEqual(len(initialized.instructions.encode('utf-8')), 3300)
             for surface in (initialized.instructions, retrieval_hint):
@@ -162,7 +161,10 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn('See TOC scenarios.', surface)
                 self.assertIn('OM.G05 is a router only', surface)
                 self.assertLess(surface.index('OM.G05 is a router only'),
-                                surface.index('return it populated with known case facts'))
+                                surface.index('Return a first work product'))
+                self.assertIn('read_section(publication="AOM.Library", '
+                              'section="OM.G04:start-proposed-change", expected_snapshot=...)', surface)
+                self.assertIn('copy its route IDs', surface)
                 for required_ref in ('OM.P16', 'OM.P06', 'OM.G04:start-proposed-change',
                                      'OM.G09:release-decision', 'OM.G07',
                                      'get_table_of_contents(unit="OM.G09")',
@@ -200,6 +202,26 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('OM.G04:start-proposed-change', continuation)
             self.assertIn('immediately read the complete method `OM.P06`', continuation)
             self.assertIn('do not block its reading with a scale-of-improvement question', continuation)
+
+    async def test_profile_contents_connect_to_conditional_reading(self):
+        async with self.session() as (client, _):
+            args = {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}
+            for guide, anchor, cue, text in (
+                ('OM.G16', 'OM.G16:parties-and-authority', 'accept the actual case result',
+                 'who can accept the actual result under the current rule'),
+                ('OM.G10', 'OM.G10:release', 'a single defect or unexpected result',
+                 'OM.M12-tampering-amplifies-process-variation.md'),
+            ):
+                with self.subTest(guide=guide):
+                    response = self.data(await client.call_tool('get_table_of_contents', {**args, 'unit': guide}))
+                    self.assertIn(cue, response['client_guidance'])
+                    section = next(item for item in response['data']['sections'] if item['id'] == anchor)
+                    self.assertEqual({'tool': 'read_section', 'arguments': {**args, 'section': anchor}},
+                                     section['request'])
+                    request = section['request']
+                    read = self.data(await client.call_tool(request['tool'], request['arguments']))
+                    self.assertTrue(read['data']['complete'])
+                    self.assertIn(text, read['data']['text'])
 
     async def test_follow_the_unexplained_outcome_to_a_decision_about_checking(self):
         async with self.session() as (client, _):

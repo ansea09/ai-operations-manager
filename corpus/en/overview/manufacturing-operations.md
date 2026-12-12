@@ -2,12 +2,12 @@
 id: OM.G10
 kind: guide
 title: Manufacturing Operations
-version: 0.1.4
+version: 0.1.5
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-02
+updated: 2026-12-12
 editorial_status: published
 distribution: public
 topics:
@@ -85,6 +85,8 @@ Decide what happens to the card at the end. Returning it on completion releases 
 For a rush order, use an available, deliberately reserved slot or identify the order that will move back, its new completion forecast and the person authorised to accept the change. Record the bypass if someone releases it above the limit. If the waiting list continues to grow, compare incoming work with sustainable good output by family. Change the demand accepted, capacity, terms or mix with the responsible owner. Raising the limit can simply put the same wait on the shop floor. [P10, Decide What Can Wait When Urgent Work Comes In](../patterns/OM.P10-admit-an-expedite-and-account-for-displacement.md) · [P21, Reconcile Portfolio Starts, Buffers and Operating Commitments](../patterns/OM.P21-reconcile-portfolio-starts-buffers-and-operating-commitments.md)
 
 For a stable boundary over a representative interval, average WIP equals average exit rate multiplied by average time inside. Count the same unit on both sides. For example, including all serials that enter test in WIP while counting only passing serials as exits leaves scrap unaccounted for. Track scrapped units as exits for the material balance and accepted good units separately for service. For a simple repeatable line the bottleneck rate multiplied by the raw processing time gives the *critical WIP* of an ideal line without variability. Use that quantity as a reference. Select an operating limit using observed starvation, flow time, mix, variability and the service the line must provide.
+
+If a single rejected batch or unexpected result prompts a change to the usual release rule, handle any protection due for the affected batch under the quality rule. Before changing the next batches' normal release, compare similar shifts and check whether an operating condition changed. Repeated adjustments can add variation when the underlying condition is stable. Use [OM.M12, Reactive Adjustment Can Amplify Process Variation](../models/OM.M12-tampering-amplifies-process-variation.md) for that decision.
 
 <a id="OM.G10:kit"></a>
 ## How many can actually meet at the next operation?

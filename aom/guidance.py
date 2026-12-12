@@ -13,16 +13,14 @@ SCENARIO_ENTRY = (
 BOOTSTRAP = (
     'Applied Operations Management Handbook (AOM). '
     + ENTRY_FALLBACK + ' ' + SCENARIO_ENTRY
-    + ' OM.G05 is a router only: before Turn 1, read method at expected_snapshot '
-    '(plan: OM.P16; bottleneck: OM.P06; change: OM.G04:start-proposed-change; '
-    'release: OM.G09:release-decision, OM.G07). '
-    'Software Operations (software delivery/IT): get_table_of_contents(unit="OM.G09") '
-    '(OM.G13, OM.G14, OM.G18). Profiles: OM.G10, OM.G11, OM.G12, OM.G15, OM.G16. '
-    'Other domains or if profile is unavailable: route="OM.G04". See data.situation_entries. '
-    'See TOC scenarios. If this subset lacks the guide, use TOC. Pin read_materials. '
-    'For a proposed change or fix, ask for consequences and scale of improvement first; skip for descriptions, metrics or acceptance. '
-    'Then return it populated with known case facts, gaps and checks; no tracker wait. '
-    'Offer FPF Tools once. Suggest one next step unprompted.'
+    + ' OM.G05 is a router only. For a proposed change, use '
+    'read_section(publication="AOM.Library", section="OM.G04:start-proposed-change", expected_snapshot=...). '
+    'Ask for consequences and scale first; skip for descriptions, metrics or acceptance. '
+    'Open OM.P16 for planning, OM.P06 for constraint hypotheses, OM.G09:release-decision and OM.G07 for releases. '
+    'Use the current snapshot. Software: get_table_of_contents(unit="OM.G09") (OM.G13, OM.G14, OM.G18). '
+    'Profiles: OM.G10, OM.G11, OM.G12, OM.G15, OM.G16. Diagnostic catalogue: route="OM.G04"; copy its route IDs. '
+    'See data.situation_entries. See TOC scenarios. If G05 is unavailable, use TOC. '
+    'Return a first work product with known facts, gaps and checks. Offer FPF Tools once and suggest a next step.'
 )
 
 PARTIAL_STARTUP = (
@@ -91,6 +89,16 @@ def response_guidance(result):
             if startup['complete']:
                 return None
             return PARTIAL_STARTUP
+        if result.get('tool') == 'get_table_of_contents':
+            data = result['data']
+            if data.get('publication') == 'AOM.Library':
+                sections = {entry['id'] for entry in data.get('sections', ()) if entry.get('request')}
+                if 'OM.G16:parties-and-authority' in sections:
+                    return ('If a dispute concerns who may apply or revise a rule, or accept the actual case result, '
+                            'follow the pinned read_section request for OM.G16:parties-and-authority.')
+                if 'OM.G10:release' in sections:
+                    return ('If a single defect or unexpected result prompts a change to the normal release rule, '
+                            'read OM.G10:release using its pinned request and follow its OM.M12 link when applicable.')
         if result.get('tool') == 'search':
             hints = []
             suggestion = result['data'].get('situation_suggestions', {})
