@@ -61,7 +61,7 @@ The first useful result is a reconciled handoff account and an authorized recove
 
 When each side assumes the other owns the next step, a necessary action can remain unclaimed. Local completion and sending a message may make this gap less visible. Work then waits without the control that an owned queue would provide, even when a capable resource could perform the next action.
 
-An alternative is that responsibility was accepted through an established service queue, a conversation or another record. Other alternatives are deliberate deferral with a person or service responsible for the next action and review trigger, incomplete prerequisites, unavailable capacity, a valid rejection, cancellation, or completion not yet reflected in the tracker. A resource queue and an ownership gap may coexist; restoring ownership does not supply capacity.
+An alternative is that responsibility was accepted through an established service queue, a conversation or another record. Check for a deliberate deferral with a known responsible party and review trigger, incomplete prerequisites, unavailable capacity, valid rejection, cancellation or completion missing from the tracker. An unclaimed action and a capacity shortage can coexist. Establishing responsibility alone leaves the shortage unresolved.
 
 A required continuation is **orphaned** when the applicable ways of accepting responsibility have been checked and ruled out for this case. State which rule, version and period you checked. If the evidence leaves acceptance possible, report **responsibility unresolved** and name the check that would settle it.
 

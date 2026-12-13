@@ -595,7 +595,8 @@ Leave `[Code](../patterns/{path})` and ![Image](../patterns/{path}) inert.
                 self.assertEqual({'tool': 'read_section', 'arguments': {**args, 'section': section['id']}},
                                  section['request'])
                 seen.add(section['id'])
-        self.assertEqual(655, len(seen))
+        self.assertEqual(656, len(seen))
+        self.assertIn('OM.G07:operating-roles-and-work', seen)
 
         sections = toc(unit='OM.G09')['data']['sections']
         release = next(section for section in sections if section['id'] == 'OM.G09:release-decision')

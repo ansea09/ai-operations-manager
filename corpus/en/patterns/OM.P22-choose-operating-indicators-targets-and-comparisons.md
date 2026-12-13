@@ -130,7 +130,7 @@ Identify the available event sources, their recording timing and any known blind
 
 The result can be a compact one-page contract in an existing operating note:
 
-> **Decision, recipient and cadence → indicator contract (`definition + query + snapshot`, subject, overlapping boundaries, clock, `zero/unknown/on-hold` rules) → assigned role (signal / forecast / target / commitment / gate) → paired counter-measures and inside-tolerance check → active `PolicyPin` → `Lowers when / Reopen if` conditions.**
+> **Decision, recipient and cadence → indicator contract (`definition + query + snapshot`, subject, overlapping boundaries, clock, `zero/unknown/on-hold` rules) → each use, its decision maker and consequence (including any allocation or reward) → paired counter-measures and inside-tolerance check → active `PolicyPin` → `Lowers when / Reopen if` conditions.**
 
 For a narrow question (for example, whether an intake queue is growing faster than completions), a single tethered entry-versus-exit count with explicit cutoff and cancellation handling can settle the need without designing a full scorecard.
 

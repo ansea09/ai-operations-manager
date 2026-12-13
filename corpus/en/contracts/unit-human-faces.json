@@ -399,7 +399,7 @@
       "audience": "practitioner",
       "human_rubric": "action_patterns",
       "reading_minutes": 14,
-      "when_you_need_this": "One team says it handed work over. It is unclear who is responsible for the next action or why it is still waiting.",
+      "when_you_need_this": "One team says 'we handed it over,' but who is responsible for the next action and why it is waiting are still unclear.",
       "what_you_get": "Who is responsible for the next action, what remains uncertain and how to recover an unclaimed handoff if needed.",
       "paired_scenario_id": "dm-3"
     },

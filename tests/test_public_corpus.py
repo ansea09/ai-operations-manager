@@ -484,9 +484,13 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
         result = self.call("search", query="handoff", kind="pattern", limit=5)
         self.assertEqual("ok", result["status"], result)
         self.assertIn("OM.P15", [r["id"] for r in result["data"]["results"]])
-        p12 = self.read("OM.P15")
-        self.assertIn("## Constructed example: a review request with no accepted owner", p12["data"]["text"])
-        self.assertIn("neither is established", p12["data"]["text"])
+        handoff = self.read("OM.P15")
+        example = self.read("OM.P15:constructed-example-a-review-request-with-no-accepted-owner")
+        self.assertEqual("ok", example["status"])
+        heading = "## Constructed example: a review request with no one responsible for the next action"
+        self.assertIn(heading, handoff["data"]["text"])
+        self.assertIn(heading, example["data"]["text"])
+        self.assertIn("neither is established", example["data"]["text"])
         relations = next(u["relations"] for u in self.manifest["units"] if u["id"] == "OM.P15")
         self.assertEqual({"OM.P14", "OM.P16", "OM.P17"}, {r["target"] for r in relations})
         for relation in relations:

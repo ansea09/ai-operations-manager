@@ -48,13 +48,15 @@ Use this index when a word hides a distinction that can change the decision. Rec
 <a id="OM.G07:operating-roles-and-work"></a>
 ## Who does the work, who is responsible and who can decide?
 
-Start with the result someone needs, the boundary of the work and the decision due now. A request can lead to several tasks. A task can involve several operations, each with its own performer, inputs, method and usable window. An operation can produce a version of a work product, provide a service or maintain a condition. Identify the recipient and the intended use of each result that matters to the decision.
+Start with the result someone needs and the decision due now. A **task** is a bounded piece of work with an intended result. A **project** coordinates tasks to achieve a specified result within a defined scope. A task can also belong to a continuing service. An **operation** is a step such as comparing records or applying a correction. Identify its inputs, method, usable window and expected result.
+
+A **role** describes a function in this work. An **assignment** establishes who holds that role for which task, project or operation and for how long. Use the applicable agreement or standing rule to check the assignment. Establish capability, availability and authority to act separately.
 
 | Question | Name to use in this handbook | What establishes the answer? |
 | --- | --- | --- |
 | Who asked for the result? | **Requester** | The request and the scope in which that party acted. The **initiator** is the originator of the request or purpose. A requester may be acting for someone else. |
 | Who does this operation? | **Performer** | State the operation. A plan identifies a proposed performer, an assignment identifies the assigned performer, and evidence of execution identifies the actual performer. The three may differ. |
-| Who is responsible for the whole task? | **Task owner** | An assignment or standing rule covers the task through its agreed end, including any required follow-up. A tracker assignee may cover just one step. |
+| Who is responsible for the whole task? | **Task owner** | The assignment covers the task through its agreed end, including any required follow-up. A tracker assignee may cover just one step. |
 | Who is responsible for the project result? | **Project owner** | The applicable project mandate defines the result and the extent of responsibility. Check separately who can change scope, funding or a joint commitment. |
 | Who must continue this case now? | **Person or service responsible for the next action** | The applicable transfer rule and evidence for this case and version. A service can accept work into its queue before an individual performer or time slot is known. |
 | Who owes the result to another party? | **Party responsible for the agreed result** | The agreement and any effective transfer of obligations. A provider may engage a partner to perform the work while retaining its obligation. |
@@ -63,9 +65,9 @@ Start with the result someone needs, the boundary of the work and the decision d
 
 One participant can hold several roles. Name only those that affect the decision. State the scope and duration of an assignment when either matters. A change of performer can leave the task, its owner and the original waiting time intact. A change of owner requires evidence that responsibility transferred. Keep an unknown assignment open.
 
-**Example.** A service accepts an address correction. The task owner must see the correction through both registers. A performer with read access compares them today. Another performer may have to make the authorized write tomorrow. The recipient needs a correct address by noon. A match in both registers could already satisfy that condition if the agreement requires only the correct state. A promise to carry out and verify a specific change needs evidence of that action.
+**Example.** A service accepts an address correction. The task owner is responsible for both registers. One performer has read access and compares them at 09:00. Another may need to make an authorized correction before the recipient uses the address at noon. A match in both registers could already satisfy that condition if the agreement requires only the correct state. A promise to carry out and verify a specific change needs evidence of that action.
 
-A **rule** specifies what applies under stated conditions. An **event** is something that happened, such as a shift accepting a handoff. A **state** can hold over an interval, such as waiting for a write window. A **record** describes a claim about a rule, event or state. Its value as evidence depends on what the source can establish for this question. Check the applicable version, period and scope. For a measurement, also name the population, unit, clock and decision it informs. Use [P02](../patterns/OM.P02-ground-and-qualify-a-work-request.md) to settle the assignment, [P03](../patterns/OM.P03-frame-the-agreed-result.md) to agree the result and [P15](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md) to check a transfer.
+A **rule** specifies what applies under stated conditions. An **event** is something that happened, such as a shift accepting a handoff. A **state** can hold over an interval, such as waiting for a write window. A **record** captures what a person or system reported about a rule, event or state. Its value as evidence depends on what the source can establish for this question. Check the applicable version, period and scope. For a measurement, also name the population, unit, clock and decision it informs. Use [P02](../patterns/OM.P02-ground-and-qualify-a-work-request.md) to settle the assignment, [P03](../patterns/OM.P03-frame-the-agreed-result.md) to agree the result and [P15](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md) to check a transfer.
 
 <a id="OM.G07:operating-result-and-receiving-use"></a>
 ## Operating result and receiving use
