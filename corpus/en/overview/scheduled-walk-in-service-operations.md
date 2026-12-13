@@ -2,7 +2,7 @@
 id: OM.G15
 kind: guide
 title: Scheduled and Walk-in Service Operations
-version: 0.2.1
+version: 0.2.2
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -188,6 +188,10 @@ Protecting an accepted appointment also differs from holding an uncommitted wind
 Useful preparation can occupy reserve if its complete interruption and return preserve the selected service. Include detection, reaching a permissible stopping point, saving or transferring the work, releasing resources and restoring the protected setup. **Constructed response case:** a supplied anytime-call rule requires readiness within five minutes. Detection takes at most one minute, stopping and saving one, and restoration three, with no other waiting or resource conflict; the complete return fits. An auxiliary activity with a noninterruptible ten-minute phase cannot meet the same claim. Calling it low priority does not change its interruption behavior. The protected service must also have the capacity it needs after the return. [OPS.8.2](../../bibliography.md#OM.G08:FPF-OPS-SCHEDULED-SERVICE-9d38fbf)
 
 For recurring congestion, inspect arrivals and remaining work over the intervals that matter. Daily average demand and capacity can fit while all invitations or appointment blocks concentrate arrivals at one time. Compare externally variable walk-ins with peaks created by the booking or release policy. Possible responses include better preparation, changed appointment spacing, qualified pooling, protected capacity or revised promises. Each has conditions and costs; no single lever is mandatory.
+
+Compare the same hours on similar days. If ready walk-ins regularly wait or leave unserved while appointments fill every usable window, compare the current schedule with one that reserves time for walk-ins during those hours. Keep the reserve where it reduces waiting or lost visits while preserving booked starts, preparation and turnover. Check how long customers now wait for an appointment, too. If customers are waiting for documents or a qualified practitioner, check that constraint first.
+
+If suitable walk-in slots repeatedly go unused while requests for appointments go unmet, check for unrecorded turnaways and any other demand the reserve must cover. Consider opening some future slots for appointments if the remaining reserve can still cover that demand.
 
 Capacity and variability interact: continuously filling a variable service can leave no timely response to overruns and future commitments. Diagnose the relevant period and route before adding staff or demanding faster work. More people waiting does not itself increase the constrained service's output. A queue of ready customers can prevent starvation, but the customers' time and the obligation to serve them remain real. The replenishment of a ready queue and permission to admit a new case are separate decisions. [M03, Shared Capacity, Active Work and Waiting](../models/OM.M03-shared-capacity-active-work-and-waiting.md)
 
