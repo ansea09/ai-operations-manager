@@ -301,7 +301,7 @@
       "path": "corpus/en/overview/from-team-work-to-recipient-use.md"
     },
     {
-      "expected_body_sha256": "567fb34dcf3930ae9224fbc4c4317722bd3a8cc918da4dd56d4c33b9d7772974",
+      "expected_body_sha256": "47819f71df5479bf3a1a0b7b70e31250444052a75bfa3a683cc28ae93533367a",
       "metadata": {
         "applicability": "A mixed intake needs a usable classification.\nSomeone needs to coordinate a shared result, identify a useful next part or interpret a change in completion counts.\nNew tracker fields are proposed without a defined receiving decision.",
         "author": "Anna Lubenchenko",
@@ -344,7 +344,7 @@
           "work-requests",
           "flow-capacity"
         ],
-        "unit_version": "0.3.5",
+        "unit_version": "0.3.6",
         "validation_refs": []
       },
       "path": "corpus/en/concepts/classify-work-for-a-decision.md"
@@ -759,7 +759,7 @@
       "path": "corpus/en/overview/software-operations.md"
     },
     {
-      "expected_body_sha256": "b32827aa8ffd139536322583fbc461d4a32e5c149acdfff4c18f5a52864ee0a6",
+      "expected_body_sha256": "6e341876891b669dbfb402b65d2de1744249b8963142472ab5a0924a8a0c93e7",
       "metadata": {
         "applicability": "A production planner, supervisor or sales coordinator needs to release an order, recover lost good output or confirm a delivery.\nProduct families share components, qualified labour, equipment, transport or downstream acceptance windows.",
         "author": "Anna Lubenchenko",
@@ -814,7 +814,7 @@
         "topics": [
           "manufacturing-operations"
         ],
-        "unit_version": "0.1.6",
+        "unit_version": "0.1.7",
         "validation_refs": []
       },
       "path": "corpus/en/overview/manufacturing-operations.md"
@@ -1105,7 +1105,7 @@
       "path": "corpus/en/overview/software-product-organizations.md"
     },
     {
-      "expected_body_sha256": "dc5d76076f74c922eb87b58dc7c71e8cb5e63e871056fd2ae011621bcf9525df",
+      "expected_body_sha256": "1c8435d5c26d8919f0797ded9268bbebfcae76bd892ee3b875ddd05ad9302106",
       "metadata": {
         "applicability": "A service coordinator combines appointments, walk-ins, late arrivals, cancellations or repeat visits with time-bound customer participation.\nBooking capacity, actual attendance, service readiness and delivery of the promised result require different operating decisions.",
         "author": "Anna Lubenchenko",
@@ -1191,7 +1191,7 @@
         "topics": [
           "scheduled-walk-in-service"
         ],
-        "unit_version": "0.2.1",
+        "unit_version": "0.2.2",
         "validation_refs": []
       },
       "path": "corpus/en/overview/scheduled-walk-in-service-operations.md"
