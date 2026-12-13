@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "34f8bee56da6884c9710ab48cc8e3833130b402be5ace793e23119f6a44990bd"
+      "sha256": "66841705a83553800cbe2e38266ac33b337b246855a2c02d63f591e3ca64523f"
     }
   ],
   "publications": [
@@ -146,7 +146,7 @@
       "path": "corpus/en/cases/OM.C02-reconstructing-a-flow-from-events.md"
     },
     {
-      "expected_body_sha256": "edaa21df56087e7006d955be5b1948ae1ec5bfaccffd0c9908a3646ec154c6df",
+      "expected_body_sha256": "8e2e63bb6edf6847e6c75b874634b953b0513a144107ac8e5eb0ccfe0ddf57a2",
       "metadata": {
         "applicability": "New delivery creates continuing demand on the same specialist needed by accepted future build work.\nA proposed handoff or additional contributor changes both transition and continuing resource requirements.\nA customer group needs onboarding and continuing service across periods, with a payment due before or after the customer's advance.",
         "author": "Anna Lubenchenko",
@@ -191,13 +191,13 @@
           "practice-capability",
           "flow-capacity"
         ],
-        "unit_version": "0.1.5",
+        "unit_version": "0.1.6",
         "validation_refs": []
       },
       "path": "corpus/en/cases/OM.C03-portfolio-starts-and-operating-load.md"
     },
     {
-      "expected_body_sha256": "4e2c00322e0f9a4429c62184face186b874ee8fcd380e7b7e8dd2712e8fd7037",
+      "expected_body_sha256": "c238d504ee1b6bd9b9a30505712a3fd47e6b2143083cc32f2af82a074a9df8fa",
       "metadata": {
         "applicability": "A software team sees faster coding and zero transport deployment failures after adding an AI assistant and a batch verification gate, while end-to-end lead time grows and a client niche reports broken responses.\nBuilt-in platform DORA charts, tracker Ready-for-Release statuses and batched deployments produce conflicting claims about delivery speed and stability.",
         "author": "Anna Lubenchenko",
@@ -248,13 +248,13 @@
           "service-portfolio",
           "handoffs-acceptance"
         ],
-        "unit_version": "0.1.0",
+        "unit_version": "0.1.1",
         "validation_refs": []
       },
       "path": "corpus/en/cases/OM.C04-reconciling-flow-and-dora-signals.md"
     },
     {
-      "expected_body_sha256": "0676d3f609805b22379115603f9feed9b6fdccba65ce2ba868536235c1bee122",
+      "expected_body_sha256": "97a43945c62e9b76185cc531cdb73e8c2b52e9081db1935970d6bfdb52d823f7",
       "metadata": {
         "applicability": "A team names its tasks or documents but the result available to a recipient remains unclear.\nSeveral creation, delivery and use routes are being treated as one flow.",
         "author": "Anna Lubenchenko",
@@ -295,13 +295,13 @@
           "work-requests",
           "handoffs-acceptance"
         ],
-        "unit_version": "0.2.7",
+        "unit_version": "0.2.8",
         "validation_refs": []
       },
       "path": "corpus/en/overview/from-team-work-to-recipient-use.md"
     },
     {
-      "expected_body_sha256": "ae40638238f1c76518127fafdb29cda1d3dfa2fb3ba37101f532cbe2f0ad4ae3",
+      "expected_body_sha256": "567fb34dcf3930ae9224fbc4c4317722bd3a8cc918da4dd56d4c33b9d7772974",
       "metadata": {
         "applicability": "A mixed intake needs a usable classification.\nSomeone needs to coordinate a shared result, identify a useful next part or interpret a change in completion counts.\nNew tracker fields are proposed without a defined receiving decision.",
         "author": "Anna Lubenchenko",
@@ -329,7 +329,7 @@
             "note": "Test the effect of using a proposed classification before making it routine.",
             "relation_type": "continues_with",
             "result": "The proposed distinction, the decision it is intended to change, and the recipient result and current comparison that would reveal a useful effect.",
-            "reuse_or_stop": "Use comparable evidence already available. Test only a distinction whose effect could change what the decision holder keeps, simplifies or stops.",
+            "reuse_or_stop": "Use comparable evidence already available. Test only a distinction whose effect could change what the decision maker keeps, simplifies or stops.",
             "target": "OM.P13"
           }
         ],
@@ -344,7 +344,7 @@
           "work-requests",
           "flow-capacity"
         ],
-        "unit_version": "0.3.4",
+        "unit_version": "0.3.5",
         "validation_refs": []
       },
       "path": "corpus/en/concepts/classify-work-for-a-decision.md"
@@ -410,7 +410,7 @@
       "path": "corpus/en/concepts/read-flow-charts-and-test-the-explanation.md"
     },
     {
-      "expected_body_sha256": "8738d1163e880c2e42a364f6834745a96a75ae4cd586f54ac8f8ce2fb984c340",
+      "expected_body_sha256": "f736dd67478dc4c02a9a77056a30d6d1ec67af47f1fa964c65d6a9aa6b66e1c8",
       "metadata": {
         "applicability": "Several methods are relevant but their actual input and result dependencies are unclear.\nA new observation or result changes the appropriate continuation.\nSomeone needs to describe a problem before choosing a remedy or deciding what to investigate.\nA reader describes a delivery delay, displaced commitment or repeat contact and needs to distinguish possible explanations.\nA reader needs English software search entry points for a work request, build failure or QA handoff.",
         "author": "Anna Lubenchenko",
@@ -462,7 +462,7 @@
           "practice-capability",
           "service-portfolio"
         ],
-        "unit_version": "0.16.0",
+        "unit_version": "0.16.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
@@ -537,7 +537,7 @@
       "path": "corpus/en/overview/using-ai-operations-manager.md"
     },
     {
-      "expected_body_sha256": "5550872ba71e34a481f1afc7138ec3ef3bbed2770490d96560016d35f28e94f7",
+      "expected_body_sha256": "dec31de9007ec8b40899373ede7d4a728941f8bf95645c41222c344e7d42e04a",
       "metadata": {
         "applicability": "A reader needs to connect operating results, resources, commitments and improvement rather than optimize isolated tasks.\nA person or assistant needs an overview of how the library's models, methods, trade-offs and cases contribute to one operating question.",
         "author": "Anna Lubenchenko",
@@ -579,13 +579,13 @@
           "library-use",
           "service-portfolio"
         ],
-        "unit_version": "0.2.0",
+        "unit_version": "0.2.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/operations-management-purpose-and-architecture.md"
     },
     {
-      "expected_body_sha256": "025dfbd9481a68b72dfd04059019c7c617495adac6779655721542c771ed8ae1",
+      "expected_body_sha256": "317d33f8dcdc8c748253fc341c326b9bb061915919b9b24dafca15bfc9312b12",
       "metadata": {
         "applicability": "Similar labels conceal different subjects, quantities, events or obligations in an operating question.\nA reader needs a concept entry and its canonical AOM continuation without guessing a pattern title.",
         "author": "Anna Lubenchenko",
@@ -626,13 +626,13 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.2.4",
+        "unit_version": "0.3.0",
         "validation_refs": []
       },
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "34f8bee56da6884c9710ab48cc8e3833130b402be5ace793e23119f6a44990bd",
+      "expected_body_sha256": "66841705a83553800cbe2e38266ac33b337b246855a2c02d63f591e3ca64523f",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -663,13 +663,13 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.18.0",
+        "unit_version": "0.18.1",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"
     },
     {
-      "expected_body_sha256": "3e5fbfac771d22b7cc5bf8818ce29c7ee98ca3733c45ae958d42050f98219b0b",
+      "expected_body_sha256": "d3b4171e5d4705945183f60ad18d9e2a21e91c4ae933b751a61a21f1010d24e4",
       "metadata": {
         "applicability": "A Project Manager, Delivery Manager or Operations Manager in IT is making an operating decision about software work.\nAn IT architect is assessing compatibility during a transition, a Release Manager is deciding whether to expand exposure, or a CTO is deciding when to invest.\nThe case concerns software delivery, release acceptance or continuing IT service, regardless of the user's job title.",
         "author": "Anna Lubenchenko",
@@ -753,13 +753,13 @@
           "software-operations",
           "library-use"
         ],
-        "unit_version": "0.9.3",
+        "unit_version": "0.9.4",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-operations.md"
     },
     {
-      "expected_body_sha256": "687fc1ff3d18ccad8c82ce41252f6c996fd5d7af425f38f84769141f2385a142",
+      "expected_body_sha256": "b32827aa8ffd139536322583fbc461d4a32e5c149acdfff4c18f5a52864ee0a6",
       "metadata": {
         "applicability": "A production planner, supervisor or sales coordinator needs to release an order, recover lost good output or confirm a delivery.\nProduct families share components, qualified labour, equipment, transport or downstream acceptance windows.",
         "author": "Anna Lubenchenko",
@@ -814,13 +814,13 @@
         "topics": [
           "manufacturing-operations"
         ],
-        "unit_version": "0.1.5",
+        "unit_version": "0.1.6",
         "validation_refs": []
       },
       "path": "corpus/en/overview/manufacturing-operations.md"
     },
     {
-      "expected_body_sha256": "80375081ab6f47deb7491e7bfb975cf4128e46785f7d995b3cf11b06f22da82c",
+      "expected_body_sha256": "060b93c4414cc9fb75cdbe73c3847f855de9f0b40a3c9c170ea7f5a8447e4ab8",
       "metadata": {
         "applicability": "A marketplace, fulfillment provider or parcel network operates logistics as a service to sellers, buyers or merchants.\nA decision spans seller supply, inventory placement, warehouses, distribution or sortation centers, transport, pickup points, home delivery or reverse logistics.",
         "author": "Anna Lubenchenko",
@@ -900,13 +900,13 @@
         "topics": [
           "marketplace-fulfillment"
         ],
-        "unit_version": "0.3.1",
+        "unit_version": "0.3.2",
         "validation_refs": []
       },
       "path": "corpus/en/overview/marketplace-fulfillment.md"
     },
     {
-      "expected_body_sha256": "445d823de2a7a07c6b95f0220a880a0be99cbf887a9f0123532bf05803a9557b",
+      "expected_body_sha256": "5cfff9fd37ec2159a8a97f5957ff65ddba8149feced5cc8055cc00d5d6419c9e",
       "metadata": {
         "applicability": "A maintenance planner, service coordinator or asset operator must maintain or restore a physical asset in its actual operating context.\nPlanned and corrective work share technicians, spares, tools, site access, travel or permissible intervention windows, in the field or a service depot.",
         "author": "Anna Lubenchenko",
@@ -1001,13 +1001,13 @@
         "topics": [
           "maintenance-field-service"
         ],
-        "unit_version": "0.3.0",
+        "unit_version": "0.3.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/maintenance-field-service-operations.md"
     },
     {
-      "expected_body_sha256": "ac604df2fcefa568922edd97c9fba68d5efa39652048a7f986b1dc5ae8eef9fa",
+      "expected_body_sha256": "d855c02158423557a8faca107fc38c84c7abfe32f4b090c5ce77b8999dfae327",
       "metadata": {
         "applicability": "A customer, sponsor or receiving service needs a defined software result under proposed or agreed conditions.\nSeveral commitments compete for the same qualified person, supplier or acceptance window.",
         "author": "Anna Lubenchenko",
@@ -1050,13 +1050,13 @@
           "commitments-forecasting",
           "service-portfolio"
         ],
-        "unit_version": "0.3.0",
+        "unit_version": "0.3.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-project-organizations.md"
     },
     {
-      "expected_body_sha256": "ed20ad36bd959d733c175a036106631732167ed301cdd1fb9d6d277ccfd4ef54",
+      "expected_body_sha256": "cf17bbe5cf2743d334cf59db36175a03dcd6e55d60fb338ed7e94b0cc1b0cfd1",
       "metadata": {
         "applicability": "A product decision concerns adoption, customer terms or continuing service across a product's life.\nProduct teams use internal tools, coaching or common practices, and someone must decide whether to support, change or extend them.",
         "author": "Anna Lubenchenko",
@@ -1099,13 +1099,13 @@
           "practice-capability",
           "service-portfolio"
         ],
-        "unit_version": "0.3.0",
+        "unit_version": "0.3.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-product-organizations.md"
     },
     {
-      "expected_body_sha256": "3dfdea160c09f24c4efb2211b06a82b5e255e98404aef542b0f972190f1f714e",
+      "expected_body_sha256": "dc5d76076f74c922eb87b58dc7c71e8cb5e63e871056fd2ae011621bcf9525df",
       "metadata": {
         "applicability": "A service coordinator combines appointments, walk-ins, late arrivals, cancellations or repeat visits with time-bound customer participation.\nBooking capacity, actual attendance, service readiness and delivery of the promised result require different operating decisions.",
         "author": "Anna Lubenchenko",
@@ -1191,13 +1191,13 @@
         "topics": [
           "scheduled-walk-in-service"
         ],
-        "unit_version": "0.2.0",
+        "unit_version": "0.2.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/scheduled-walk-in-service-operations.md"
     },
     {
-      "expected_body_sha256": "22d31988909bad4ab50d6ff8747eb4efbfa84a45edb001f28e0eefc721803956",
+      "expected_body_sha256": "317fa7c0c21b9d33b24dd065750abefb6b94391ce2b84cad24761df1d62a0a11",
       "metadata": {
         "applicability": "Access requests, expense reimbursements, customer-record corrections, claims or similar cases require decisions and changes to administrative or account state.\nA queue or closed ticket leaves unclear what was decided, what actually changed, what the recipient can use or who must continue the work.",
         "author": "Anna Lubenchenko",
@@ -1279,13 +1279,13 @@
         "topics": [
           "case-transaction"
         ],
-        "unit_version": "0.1.1",
+        "unit_version": "0.1.2",
         "validation_refs": []
       },
       "path": "corpus/en/overview/case-transaction-operations.md"
     },
     {
-      "expected_body_sha256": "e1554c727e5ce486c80dfd6885724701e6cc4683a166fd2aea38d72e39314f6c",
+      "expected_body_sha256": "da9a3212dfac7f07f9b1db7148e634f18b61de99a4e259b7b292d69a4fe9e488",
       "metadata": {
         "applicability": "An assistant or client needs detailed rules for MCP startup continuations, catalogue navigation, section ranges or bounded read_materials bundles.\nA literal search returns zero hits, triggers a profile filter notice or reaches execution limits and needs bounded recovery.\nProblem framing, unit counting, cross-system mapping, capacity-cost decisions or practice redesign requires consulting FPF Tools.",
         "author": "Anna Lubenchenko",
@@ -1324,13 +1324,13 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.2.0",
+        "unit_version": "0.2.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/mcp-retrieval-and-fpf-reference.md"
     },
     {
-      "expected_body_sha256": "c1d2ea215bcf5d941a50b92eec00e503f3f4c9be3dc196e65e4b7f120a3e402b",
+      "expected_body_sha256": "f2ca2185bc1dafc46ab0c0eafffcd71074e30baa3012f84a196ea2a9d19e7bac",
       "metadata": {
         "applicability": "An engineering, delivery or platform lead is selecting, auditing or interpreting DORA delivery metrics, flow metrics or pipeline signals for a software team or service.\nBuilt-in Git/CI/tracker dashboards, Scrum vs Kanban counting rules or AI-assisted coding speed distort reported lead times, failure rates or recipient usability.",
         "author": "Anna Lubenchenko",
@@ -1387,13 +1387,13 @@
           "service-portfolio",
           "practice-capability"
         ],
-        "unit_version": "0.1.0",
+        "unit_version": "0.1.1",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-delivery-telemetry.md"
     },
     {
-      "expected_body_sha256": "8d616c46d8aa06d142f4d88cbcf437c460813cbe30fdfe6ff0a8115adaa3e3e7",
+      "expected_body_sha256": "0b51a0b3efb30ca3d0108f45cf0226991304fb5b1a3ac1e2b14b68cda3bb2e4d",
       "metadata": {
         "applicability": "Work returns for correction and someone proposes more preparation or review before every start.",
         "author": "Anna Lubenchenko",
@@ -1430,7 +1430,7 @@
           "work-requests",
           "flow-capacity"
         ],
-        "unit_version": "0.1.0",
+        "unit_version": "0.1.1",
         "validation_refs": []
       },
       "path": "corpus/en/models/OM.M01-incomplete-preparation-and-rework-load.md"
@@ -1570,7 +1570,7 @@
       "path": "corpus/en/models/OM.M04-missing-scope-and-false-forecast-confidence.md"
     },
     {
-      "expected_body_sha256": "406c0164b0d8f0d28813295b19acc927d4e565a91baad0e002d8d21816358231",
+      "expected_body_sha256": "6b6c7c153c6665cc14949396a91c23c42cbdd3aed3008231714b16ab1801781f",
       "metadata": {
         "applicability": "A closed record or completed local activity is being used as evidence of acceptance or service fulfillment.\nA metric changes after a new workflow, splitting rule, reporting procedure or recovery of old work.",
         "author": "Anna Lubenchenko",
@@ -1615,13 +1615,13 @@
           "flow-capacity",
           "handoffs-acceptance"
         ],
-        "unit_version": "0.1.4",
+        "unit_version": "0.1.5",
         "validation_refs": []
       },
       "path": "corpus/en/models/OM.M05-records-acceptance-and-metric-distortion.md"
     },
     {
-      "expected_body_sha256": "1c5be705df1fd6ff15b948f375fdf008ea2959779284f0a41e0c0aea0d18cc25",
+      "expected_body_sha256": "073e142bc75c21f72da2930720b600b8d014792c81c9a5126f785e575df157f5",
       "metadata": {
         "applicability": "After urgent jobs move forward, other customers lose slots or promises change repeatedly.\nA planner must distinguish genuine displacement from an unused qualified reserve, independent disruptions or a change in urgency labels.",
         "author": "Anna Lubenchenko",
@@ -1659,7 +1659,7 @@
           "flow-capacity",
           "service-portfolio"
         ],
-        "unit_version": "0.1.0",
+        "unit_version": "0.1.1",
         "validation_refs": []
       },
       "path": "corpus/en/models/OM.M06-expedites-displacement-and-commitment-churn.md"
@@ -1708,7 +1708,7 @@
       "path": "corpus/en/models/OM.M07-service-commitments-external-work-and-manual-fallbacks.md"
     },
     {
-      "expected_body_sha256": "4cb0d3e63e014e09bafc5946c32e2d9814ef615cac4088d51a90910f603a8727",
+      "expected_body_sha256": "fcda78bda68883b285964838d7ef03861bfefc2fd4d273ec7cff2fbbdfb1d252",
       "metadata": {
         "applicability": "A faster tool is credited with a saving while review, exceptions, upkeep or receiving work may have increased.",
         "author": "Anna Lubenchenko",
@@ -1722,7 +1722,7 @@
         "publication": "AOM.Library",
         "relations": [
           {
-            "note": "Work removed from the maker’s record may reappear as review, exception handling or tooling support.",
+            "note": "Work removed from the performer’s record may reappear as review, exception handling or tooling support.",
             "relation_type": "explains",
             "target": "OM.P14"
           },
@@ -1745,13 +1745,13 @@
           "practice-capability",
           "flow-capacity"
         ],
-        "unit_version": "0.1.0",
+        "unit_version": "0.1.1",
         "validation_refs": []
       },
       "path": "corpus/en/models/OM.M08-local-automation-and-displaced-burden.md"
     },
     {
-      "expected_body_sha256": "bc9ac90b3956d65955a452c3c8442df1c1ca9247ee67dc829da059bd6827b8c1",
+      "expected_body_sha256": "fa399dd5cf07ba7ba817db40ec36c7d0688176fbd43e6bfcc96baf98d5d58ff5",
       "metadata": {
         "applicability": "A procedure, test method, reusable tool or other enabling work product is transformed or adapted by its recipients.\nThe provider cannot explain whether the delivered version remains usable under the receiving conditions.",
         "author": "Anna Lubenchenko",
@@ -1785,7 +1785,7 @@
           "practice-capability",
           "handoffs-acceptance"
         ],
-        "unit_version": "0.1.6",
+        "unit_version": "0.1.7",
         "validation_refs": []
       },
       "path": "corpus/en/models/OM.M09-method-to-use-drift.md"
@@ -1878,7 +1878,7 @@
       "path": "corpus/en/models/OM.M11-scarce-expertise-and-deferred-capability-work.md"
     },
     {
-      "expected_body_sha256": "ba4e12da6d0ceec300a68867e62084545bc06b4db7f3813fd756f8425368939b",
+      "expected_body_sha256": "3ba8cab39b40531098b6b06ad92ccbc51f1922e14106c3d1175313d137433096",
       "metadata": {
         "applicability": "Each unfavorable observation triggers a change to priorities, assignments, quotas or settings without a suitable basis for distinguishing ordinary variation from change.\nA recurring process needs a response to observed variation while product, service and protective requirements remain applicable.",
         "author": "Anna Lubenchenko",
@@ -1913,13 +1913,13 @@
           "service-portfolio",
           "flow-capacity"
         ],
-        "unit_version": "0.1.6",
+        "unit_version": "0.1.7",
         "validation_refs": []
       },
       "path": "corpus/en/models/OM.M12-tampering-amplifies-process-variation.md"
     },
     {
-      "expected_body_sha256": "7c468ebfdaf32e962b92eb28f852068e39b9a1cb0d8465ebaacbf8c23b73e33d",
+      "expected_body_sha256": "3fbbb1725e23a66fc702c1e84bf16ad5042e532847a1f492ea1e081f57976192",
       "metadata": {
         "applicability": "The same number is used to express an expectation, set a performance demand and authorize resources, with potentially conflicting consequences.\nA metric improves while the recipient's result, case selection, resource use or reporting behavior changes in a way the aggregate does not explain.",
         "author": "Anna Lubenchenko",
@@ -1955,15 +1955,15 @@
           "service-portfolio",
           "commitments-forecasting"
         ],
-        "unit_version": "0.2.8",
+        "unit_version": "0.2.9",
         "validation_refs": []
       },
       "path": "corpus/en/models/OM.M13-targets-distort-work-and-reporting.md"
     },
     {
-      "expected_body_sha256": "3206b8533121599d3544ea9d9ba10a0864368adddfe1832d8ce88ed994b0ba56",
+      "expected_body_sha256": "d68e56a8b622d79572ae4f790c0e437ea4b6a3dafda1f455b8d201b3ab2b1fb8",
       "metadata": {
-        "applicability": "An artifact or action has been named, but people could use it to answer materially different questions.\nA proposed solution, a later clarification or a result already produced may have changed which question the worker is answering.",
+        "applicability": "An artifact or action has been named, but people could use it to answer materially different questions.\nA proposed solution, a later clarification or a result already produced may have changed which question the performer is answering.",
         "author": "Anna Lubenchenko",
         "distribution": "public",
         "editorial_status": "published",
@@ -1973,11 +1973,11 @@
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
-        "receiving_result": "The initiator and worker can use a confirmed purpose for the time it applies or identify the plausible readings still open and what each would change in the recipient's decision.",
+        "receiving_result": "The initiator and the performer can use a confirmed purpose for the time it applies or identify the plausible readings still open and what each would change in the recipient's decision.",
         "relations": [
           {
-            "condition": "The worker's contribution remains open under a confirmed purpose or under explicitly identified alternative purposes.",
-            "note": "Establish the contribution needed from this worker once the different purposes and their consequences are visible.",
+            "condition": "The performer's contribution remains open under a confirmed purpose or under explicitly identified alternative purposes.",
+            "note": "Establish the contribution needed from the performer once the different purposes and their consequences are visible.",
             "relation_type": "continues_with",
             "result": "The confirmed purpose and the time it applies, or the working hypotheses and the decision each would change, with the initiator's response when available.",
             "reuse_or_stop": "Use the existing assignment when it settles the contribution. While the purpose is open, a common authorized step can proceed and work that depends on the choice waits.",
@@ -2001,20 +2001,20 @@
         "topics": [
           "work-requests"
         ],
-        "unit_version": "0.1.0",
+        "unit_version": "0.1.1",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P01-recover-and-test-the-initial-intent.md"
     },
     {
-      "expected_body_sha256": "c08929b5c2f427931071c6e2a1408a4d64e1a125b3b6ee31f363937bbfbb4361",
+      "expected_body_sha256": "91714c174f91d0db0abee381005c45fb1c99dfa187a84dca902da52110f54444",
       "metadata": {
-        "applicability": "The intended use is known or explicitly conditional, but the worker’s contribution, its grounds or the extent of the assignment remains open.\nThe practitioner needs to distinguish a sound inquiry from a premature implementation request.",
+        "applicability": "The intended use is known or explicitly conditional, but the performer’s contribution, its grounds or the extent of the assignment remains open.\nThe practitioner needs to distinguish a sound inquiry from a premature implementation request.",
         "author": "Anna Lubenchenko",
         "distribution": "public",
         "editorial_status": "published",
         "id": "OM.P02",
-        "intended_use": "Establish which contribution the recipient needs for a decision, when it will be useful, and how far the available grounds and authority allow the worker to proceed.",
+        "intended_use": "Establish which contribution the recipient needs for a decision, when it will be useful, and how far the available grounds and authority allow the performer to proceed.",
         "kind": "pattern",
         "language": "en",
         "license": "CC-BY-4.0",
@@ -2063,7 +2063,7 @@
             "note": "Reconcile a revised assignment with an existing promise.",
             "relation_type": "continues_with",
             "result": "The old and proposed questions, affected promise, prior results and current forecast assumptions.",
-            "reuse_or_stop": "Keep existing terms until the authorized holder effects a change under the agreement.",
+            "reuse_or_stop": "Keep existing terms until the authorized decision maker effects a change under the agreement.",
             "target": "OM.P09"
           }
         ],
@@ -2076,13 +2076,13 @@
         "topics": [
           "work-requests"
         ],
-        "unit_version": "0.7.0",
+        "unit_version": "0.7.1",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P02-ground-and-qualify-a-work-request.md"
     },
     {
-      "expected_body_sha256": "94f3e70991a2bd1b44d0e704ea3a7f1093889d9c017dc50a7e72ec2b095dd29e",
+      "expected_body_sha256": "b8a16f65d181b34063f4138fab5c5e3f9e2bb05626f6fae50b6e1c4c5efb349f",
       "metadata": {
         "applicability": "The purpose and contribution are understood, but two parties could deliver or accept different results under the same request.\nA version has been offered and the reviewer needs to recover its agreed criteria or the basis of the accepting party's authority.",
         "author": "Anna Lubenchenko",
@@ -2094,7 +2094,7 @@
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
-        "receiving_result": "The maker and recipient can identify the agreed work or result, the criteria for its version, who can accept it and which proposed or open condition could still change the work.",
+        "receiving_result": "The performer and the recipient can identify the agreed work or result, the criteria for its version, who can accept it and which proposed or open condition could still change the work.",
         "relations": [
           {
             "note": "Check what falls outside the current plan but inside the promised result.",
@@ -2114,7 +2114,7 @@
             "note": "Judge an offered version against the conditions agreed for it.",
             "relation_type": "continues_with",
             "result": "The identified version and scope, agreed criteria, rule for full or partial acceptance and authority at the time the rule specifies.",
-            "reuse_or_stop": "Reuse an applicable recorded decision. If all the maker needs now is the agreement, the handoff ends here.",
+            "reuse_or_stop": "Reuse an applicable recorded decision. If all the performer needs now is the agreement, the handoff ends here.",
             "target": "OM.P11"
           },
           {
@@ -2135,13 +2135,13 @@
           "work-requests",
           "handoffs-acceptance"
         ],
-        "unit_version": "0.2.0",
+        "unit_version": "0.2.1",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P03-frame-the-agreed-result.md"
     },
     {
-      "expected_body_sha256": "387784cdb5c71a1f8c0035563cfd0e36f0eb2ff4386b4ee5569845b5624a9bca",
+      "expected_body_sha256": "df7dec20b79eeda56e628d804b19ed0de2e9c80a68d2aa5e2bd85ee0966c48e1",
       "metadata": {
         "applicability": "An operating decision depends on records whose meaning, coverage, timing or applicability is uncertain.\nTwo measurements disagree, or an apparently improved metric may reflect changed counting rather than changed service.\nSeveral findings cover different parts of one decision, or a reviewer challenges a claim the recipient is about to use.",
         "author": "Anna Lubenchenko",
@@ -2235,13 +2235,13 @@
           "flow-capacity",
           "commitments-forecasting"
         ],
-        "unit_version": "0.3.1",
+        "unit_version": "0.3.2",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P04-qualify-the-evidence.md"
     },
     {
-      "expected_body_sha256": "08cddee2c794da5c6ffa61d87862de44d3f675aa9231fd20673a32a36a6b5f4d",
+      "expected_body_sha256": "60bb15e9d55bb2490a882fcce171f4bf3b23c05bba21abc8e713a6a7b79cdfc5",
       "metadata": {
         "applicability": "Established facts need an inferential step before they can answer the recipient's question.\nA recipient needs to know how an assumption, a contrary case or a changed premise affects a conclusion already in use.",
         "author": "Anna Lubenchenko",
@@ -2256,7 +2256,7 @@
         "receiving_result": "The recipient can follow the argument from its premises to its conclusion, identify the assumptions and limits, and see what a contrary case would change in the decision.",
         "relations": [
           {
-            "condition": "The requester still needs to choose the worker's contribution.",
+            "condition": "The requester still needs to choose the performer's contribution.",
             "note": "Return to the request when the argument establishes that the same wording supports different assignments.",
             "relation_type": "continues_with",
             "result": "The claim, its grounds and the distinct consequence of each possible assignment.",
@@ -2268,7 +2268,7 @@
             "note": "A reviewer can open the short objection procedure directly from a completed claim.",
             "relation_type": "continues_with",
             "result": "The claim version, disputed premise or step, the objection and its consequence for the decision.",
-            "reuse_or_stop": "Use an applicable earlier finding. The decision holder who commissioned the opinion can receive it directly.",
+            "reuse_or_stop": "Use an applicable earlier finding. The decision maker who commissioned the opinion can receive it directly.",
             "target": "OM.P04"
           },
           {
@@ -2276,7 +2276,7 @@
             "note": "Compare service options using what the argument establishes about admissibility or feasibility.",
             "relation_type": "continues_with",
             "result": "The argument, its assumptions, its scope and the affected options.",
-            "reuse_or_stop": "Deliver the conclusion directly to the decision holder if no comparison remains.",
+            "reuse_or_stop": "Deliver the conclusion directly to the decision maker if no comparison remains.",
             "target": "OM.P12"
           },
           {
@@ -2284,7 +2284,7 @@
             "note": "Present the reasoning with the version on which an acceptance decision is due.",
             "relation_type": "continues_with",
             "result": "The offered version, the argument, its assumptions and the boundary of its conclusion.",
-            "reuse_or_stop": "The authorized recipient applies the agreed criterion. An ordinary working conclusion can go straight to its recipient.",
+            "reuse_or_stop": "The person authorized to accept the proof applies the agreed criterion. An ordinary working conclusion can go straight to its recipient.",
             "target": "OM.P11"
           }
         ],
@@ -2297,13 +2297,13 @@
           "handoffs-acceptance",
           "service-portfolio"
         ],
-        "unit_version": "0.1.0",
+        "unit_version": "0.1.1",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P05-support-the-claim.md"
     },
     {
-      "expected_body_sha256": "5138237eaaf7e899915d0c68977d35e1f1ca9053405ffde64a963762781c1980",
+      "expected_body_sha256": "4a351c8b1ac4e2adf5627bceb900acdea930b4fe5372dd35dec6a37a9b075939",
       "metadata": {
         "applicability": "A required result is delayed, unavailable or restricted and the explanation changes the operating response.\nA sufficient resource or dependency bound may settle the question without a new experiment.",
         "author": "Anna Lubenchenko",
@@ -2357,13 +2357,13 @@
         "topics": [
           "flow-capacity"
         ],
-        "unit_version": "0.5.0",
+        "unit_version": "0.5.1",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P06-discriminate-the-operating-constraint.md"
     },
     {
-      "expected_body_sha256": "bf26b6c239d717705d77949bc47251e92fa038ccbd24c73bb7fc37d242471688",
+      "expected_body_sha256": "a24860185a5fc7e0dbe87b6321dae123d8fc4f990f006f8774ef2850dabe16ec",
       "metadata": {
         "applicability": "A grounded request and suitable method need an operational readiness or start decision.\nPreparation, slicing or an inquiry could make the next result usable sooner without removing required outcome or protection conditions.",
         "author": "Anna Lubenchenko",
@@ -2420,13 +2420,13 @@
           "work-requests",
           "flow-capacity"
         ],
-        "unit_version": "0.2.0",
+        "unit_version": "0.2.1",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P07-prepare-and-admit-work-proportionately.md"
     },
     {
-      "expected_body_sha256": "9060ab732314e6c8c1b280f7390bb13f455698ff6d13ab4395e7835ea71cdf2d",
+      "expected_body_sha256": "35a714d8381017abf0e5957b236203d33596642d330c63b3d8e8c9b6ced0a355",
       "metadata": {
         "applicability": "Several works or services claim the same capability or resource window.\nA new start, return, batch policy or WIP change could alter what can be completed.",
         "author": "Anna Lubenchenko",
@@ -2488,13 +2488,13 @@
           "flow-capacity",
           "service-portfolio"
         ],
-        "unit_version": "0.3.0",
+        "unit_version": "0.3.1",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P08-protect-shared-capacity-and-control-release.md"
     },
     {
-      "expected_body_sha256": "9e7bdeb6f9c5ed6c07393cb1de1ef1cf9d05ea5de21b5e04f84c8729d2efdee0",
+      "expected_body_sha256": "aceaff6a26cd2bd5431b3ed53a07ad3a815c10d08d68f7b5432e7ce2531196fd",
       "metadata": {
         "applicability": "A proposed date or scope needs support from remaining work, calendars and a suitable history or scenario.\nAn existing promise is at risk because its scope, dependencies, available resources or forecasting basis changed.",
         "author": "Anna Lubenchenko",
@@ -2544,13 +2544,13 @@
           "commitments-forecasting",
           "flow-capacity"
         ],
-        "unit_version": "0.3.0",
+        "unit_version": "0.3.1",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P09-reconcile-scope-forecast-and-promise.md"
     },
     {
-      "expected_body_sha256": "25761817e1d2e6f423dfbe2356a267d08fb8d1d57eee70dc29bd73442e7d39e7",
+      "expected_body_sha256": "e42a295c7157095094ce29fc03d4670c85f29c3c27ba14ce62127b45b0d137f8",
       "metadata": {
         "applicability": "A request marked urgent competes with work already booked or under way, and waiting may have a real consequence.\nThe team has already switched tasks, or repeated rush requests leave it unclear whose work can go first.",
         "author": "Anna Lubenchenko",
@@ -2562,7 +2562,7 @@
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
-        "receiving_result": "The person doing the work knows what to do next. Anyone responsible for a job that moves knows when it can resume and which promise may need to change.",
+        "receiving_result": "The performer knows what to do next. For a displaced task, the task owner gets the return window or the missing condition and the promise that may need to change.",
         "relations": [
           {
             "note": "Compare the original schedule with what happened to see whether moving one job forward cost another its slot.",
@@ -2594,7 +2594,7 @@
             "target": "OM.P14"
           },
           {
-            "condition": "Time is available to resume, but the person doing the work is unsure where they left off or what to do next.",
+            "condition": "Time is available to resume, but the performer is unsure where they left off or what to do next.",
             "note": "Help the person returning to an interrupted job recover their next step.",
             "relation_type": "continues_with",
             "result": "The interrupted job and its version, the time available and what is still owed.",
@@ -2612,13 +2612,13 @@
           "commitments-forecasting",
           "service-portfolio"
         ],
-        "unit_version": "0.3.1",
+        "unit_version": "0.3.2",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P10-admit-an-expedite-and-account-for-displacement.md"
     },
     {
-      "expected_body_sha256": "456fd296712caffb705b53432dbf6fafebdd885a0ed41a75d0b3858273b22770",
+      "expected_body_sha256": "ac843783c81706ec8e4adba246ed1c2db6595aeca37d8571ff5fa11891576614",
       "metadata": {
         "applicability": "A result is reported complete and someone needs to know which version and scope are accepted or still open.",
         "author": "Anna Lubenchenko",
@@ -2630,7 +2630,7 @@
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
-        "receiving_result": "The decision owner gets a closure note naming the accepted scope, matching evidence, open obligations and the next authorized action.",
+        "receiving_result": "The decision maker gets a closure note naming the accepted scope, matching evidence, open obligations and the next authorized action.",
         "relations": [
           {
             "note": "Distinguish the recorded completion event from the event required by the agreement.",
@@ -2682,13 +2682,13 @@
         "topics": [
           "handoffs-acceptance"
         ],
-        "unit_version": "0.2.0",
+        "unit_version": "0.2.1",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P11-verify-acceptance-and-closure.md"
     },
     {
-      "expected_body_sha256": "c6748d4fe681ad52d2f3526ebb273ab6a4233d3def84ae33502f125ccb1f3012",
+      "expected_body_sha256": "0c1406f634ee570b67664af9325e5cac477478bb0be0a9a14c57efe0691d0ae3",
       "metadata": {
         "applicability": "Earlier service, added capacity, reduced scope, deferral or another provider must be compared under current obligations.\nReleased hours, contribution per hour or a positive eventual cash result are being used to justify an operating choice.",
         "author": "Anna Lubenchenko",
@@ -2734,13 +2734,13 @@
           "service-portfolio",
           "practice-capability"
         ],
-        "unit_version": "0.2.0",
+        "unit_version": "0.2.1",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P12-compare-service-and-fallback-options.md"
     },
     {
-      "expected_body_sha256": "5da1e9ed3cea148963b504a8727f1298bac7dbbb89424ff8d53da90dd6dbdc87",
+      "expected_body_sha256": "11b8ab541985652dc6b43e9bce833bc41092d4bbf8ebe40f2fa925cadfc7b1aa",
       "metadata": {
         "applicability": "A proposed change needs a bounded comparison with current practice and a decision about its intended use.\nA favorable pilot is being treated as proof of cause, independent practice or readiness for wider deployment.",
         "author": "Anna Lubenchenko",
@@ -2787,13 +2787,13 @@
         "topics": [
           "practice-capability"
         ],
-        "unit_version": "0.1.8",
+        "unit_version": "0.1.9",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P13-test-a-practice-change-and-decide-what-to-keep.md"
     },
     {
-      "expected_body_sha256": "8a11251f51128082e9ac1da3fe8016f82317c85fc078f70ace32053a673df8b7",
+      "expected_body_sha256": "05e67b026e2031f8ce04375d539e864580e409fc72d3bfc8c8e06247bb511294",
       "metadata": {
         "applicability": "A plan, tracker or outcome report omits work that may affect the receiving decision.\nThe practitioner can inspect relevant work evidence and clarify its meaning with participants.",
         "author": "Anna Lubenchenko",
@@ -2842,13 +2842,13 @@
           "flow-capacity",
           "work-requests"
         ],
-        "unit_version": "0.3.9",
+        "unit_version": "0.3.10",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P14-discover-and-account-for-invisible-work.md"
     },
     {
-      "expected_body_sha256": "ef71b2b50dc34c0a2b614a35e2e1a9517f16c31993632cbda1688d47e7e1dd2b",
+      "expected_body_sha256": "4d52e41c4bfc0c13be7eeeaac955719ac8e31f6e2f978bb09011c55eedfa7b61",
       "metadata": {
         "applicability": "A request, completed contribution or expected acceptance has no reliable account of its next responsible step.\nThe practitioner can inspect the applicable handoff rule and evidence from the sending and receiving sides.",
         "author": "Anna Lubenchenko",
@@ -2879,10 +2879,10 @@
             "target": "OM.P17"
           },
           {
-            "condition": "Responsibility for the remaining work is established but the new performer lacks the grounds to continue.",
+            "condition": "The person or service responsible for the next action is established, but the method or grounds for continuing remain open.",
             "note": "Recover the next step after a handoff has been accepted.",
             "relation_type": "continues_with",
-            "result": "The accepted case, responsible performer, available window, version and outstanding action.",
+            "result": "Case and version, outstanding action, person or service responsible under the receiving rule, and any confirmed performer and usable window. Mark unknowns explicitly.",
             "reuse_or_stop": "Use a known authorized action directly. Check the authority for execution when only reconciliation is permitted.",
             "target": "OM.P16"
           }
@@ -2896,13 +2896,13 @@
         "topics": [
           "handoffs-acceptance"
         ],
-        "unit_version": "0.5.0",
+        "unit_version": "0.5.1",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md"
     },
     {
-      "expected_body_sha256": "6655464162cbe19ba09949f352c1c89b63b3046a7067a0f0334b7abcdc305a6f",
+      "expected_body_sha256": "619822c3407ece723d928d80e238b92eec4452ec23cbf01650370423f635ef1d",
       "metadata": {
         "applicability": "A sufficiently grounded request leaves the method or actionable next step unresolved.\nSeveral approaches, an existing result or a conditional continuation may serve the current decision.",
         "author": "Anna Lubenchenko",
@@ -2945,7 +2945,7 @@
             "note": "Reconcile a previously issued instruction before considering a repeat.",
             "relation_type": "continues_with",
             "result": "The original instruction ID, subject or object, expected change, relevant version or recipient and execution source.",
-            "reuse_or_stop": "Reuse matching confirmation. Check the remainder after execution. Repeat only after confirmed nonexecution with current authority, then verify. Assign reconciliation and defer a repeat while unknown.",
+            "reuse_or_stop": "Reuse matching confirmation. If executed, check what remains due. Repeat only after confirmed nonexecution, while the action is still owed and current authority covers it. Verify the result. If execution is unknown, seek reconciliation and defer a repeat.",
             "target": "OM.P04"
           }
         ],
@@ -2960,13 +2960,13 @@
           "work-requests",
           "practice-capability"
         ],
-        "unit_version": "0.7.0",
+        "unit_version": "0.7.1",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P16-select-a-method-and-prepare-the-next-step.md"
     },
     {
-      "expected_body_sha256": "6319dce17db6f387c2391e24ca5fe0e4035ceb8cb74f287a01f0a260ca5fd356",
+      "expected_body_sha256": "cbb8434a1ec4e0b0f0476153ee66113766e078544eaa0a6a7b8eab9bc2e37ee2",
       "metadata": {
         "applicability": "A team can describe its tasks but cannot connect them to a recipient's usable result or continuing service.\nAccounts, diagrams, tracker records or actual episodes disagree about a consequential route, resource or completion condition.",
         "author": "Anna Lubenchenko",
@@ -3014,13 +3014,13 @@
           "handoffs-acceptance",
           "service-portfolio"
         ],
-        "unit_version": "0.3.10",
+        "unit_version": "0.3.11",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P17-reconstruct-the-operating-arrangement.md"
     },
     {
-      "expected_body_sha256": "4572def3f0289b84f80637a8904de589e4f2813d68152a7019b160bde15636a9",
+      "expected_body_sha256": "759fdc414c33dba584b87ea5e15776c840925f5184c02b9770e3729f4a2dfc62",
       "metadata": {
         "applicability": "A product has been delivered or accepted but its use and adaptations remain consequentially unclear.\nRepeated downstream repair or inconsistent versions may arise between the supplied product and the conditions of use.",
         "author": "Anna Lubenchenko",
@@ -3065,13 +3065,13 @@
           "handoffs-acceptance",
           "practice-capability"
         ],
-        "unit_version": "0.1.9",
+        "unit_version": "0.1.10",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P18-trace-a-work-product-into-actual-use.md"
     },
     {
-      "expected_body_sha256": "956921f641e4bb7e32382945f8b473c350ce15dfa9451a5a6492fef54c6ffa78",
+      "expected_body_sha256": "86029560a29e64296e2c89bf922db5a31a471ce6dcef9309675b3f080790606b",
       "metadata": {
         "applicability": "A procedure, training session or rollout is being treated as evidence that a working practice is in use.\nA receiving team needs support, continuation or a narrower practice claim after handover, changed conditions or a failed eligible case.",
         "author": "Anna Lubenchenko",
@@ -3117,13 +3117,13 @@
           "practice-capability",
           "handoffs-acceptance"
         ],
-        "unit_version": "0.2.8",
+        "unit_version": "0.2.9",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P19-establish-and-verify-practice-adoption.md"
     },
     {
-      "expected_body_sha256": "079998f64e744f99b93c1e6d50ac31a6425a92985875b5bda44b753095607816",
+      "expected_body_sha256": "323a329c162e0765fd2441dcdedbd730b88b345ca945ac05c07a04994c9321fe",
       "metadata": {
         "applicability": "A defect, target miss, monitoring signal, service loss or incident needs interpretation and a possible operating response.\nA team is running a calm periodic performance review without an incident, or needs to interpret diverging indicators after a policy or regime change.\nA team may be treating process stability, output acceptance, restored service and prevention as one status.",
         "author": "Anna Lubenchenko",
@@ -3225,13 +3225,13 @@
           "service-portfolio",
           "flow-capacity"
         ],
-        "unit_version": "0.3.0",
+        "unit_version": "0.3.1",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P20-interpret-operating-signals-and-choose-a-response.md"
     },
     {
-      "expected_body_sha256": "e5bd53e1696b166dd2a2d165c343f66aa9902a27f8ea3dc4b26bc15330cde6f4",
+      "expected_body_sha256": "d4b109a25e87fcb649805463b33c46dd3d6a18898bc878408b7c2c2f5292312d",
       "metadata": {
         "applicability": "Individually reasonable admission, service, improvement or financial decisions cannot coexist under the same resource and protection conditions.\nNew releases create future operating demand or a proposed reallocation moves burden to another commitment or recipient.",
         "author": "Anna Lubenchenko",
@@ -3243,7 +3243,7 @@
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
-        "receiving_result": "A comparison of feasible plans and their effects on existing commitments lets the decision holder choose what to start, hold or decline, or identify what still prevents a choice.",
+        "receiving_result": "A comparison of feasible plans and their effects on existing commitments lets the decision maker choose what to start, hold or decline, or identify what still prevents a choice.",
         "relations": [
           {
             "condition": "The cross-case choice depends on unresolved common-resource feasibility, reserve terms or displacement.",
@@ -3296,13 +3296,13 @@
           "flow-capacity",
           "commitments-forecasting"
         ],
-        "unit_version": "0.1.14",
+        "unit_version": "0.1.15",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P21-reconcile-portfolio-starts-buffers-and-operating-commitments.md"
     },
     {
-      "expected_body_sha256": "141f7e7d799318acb58331516cc4fda74b257aaf870b57a275e68ea36ce98adc",
+      "expected_body_sha256": "14df1540ce976f2d8215672023712392d2cc0cc7bd7c7df9fb4a38387446f67c",
       "metadata": {
         "applicability": "An operating owner or team needs to choose, rebuild or audit a set of operating metrics, KPIs, OKRs, SLAs or dashboards for a service, line or pilot.\nExisting measures reward local scores while harming recipient outcomes, hiding waiting across handoffs or confusing targets with forecasts and commitments.",
         "author": "Anna Lubenchenko",
@@ -3314,7 +3314,7 @@
         "language": "en",
         "license": "CC-BY-4.0",
         "publication": "AOM.Library",
-        "receiving_result": "An indicator contract names the decision and recipient each measure serves, its reproducible definition and clock, its role (signal, forecast, target, commitment or gate), paired protections against proxy distortion and the policy-pin conditions that reopen comparison.",
+        "receiving_result": "An indicator contract names each decision and recipient the measure serves, its reproducible definition and clock, the role it plays in each decision, paired protections against proxy distortion and the policy-pin conditions that reopen comparison.",
         "relations": [
           {
             "note": "Check whether a proposed target, ranking or score-based incentive will distort work selection or reporting rather than improve service.",
@@ -3369,7 +3369,7 @@
           "flow-capacity",
           "commitments-forecasting"
         ],
-        "unit_version": "0.2.0",
+        "unit_version": "0.2.1",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P22-choose-operating-indicators-targets-and-comparisons.md"
@@ -3445,7 +3445,7 @@
       "path": "corpus/en/tradeoffs/deliver-now-or-invest-in-future-capability.md"
     },
     {
-      "expected_body_sha256": "e883096bf673d75ae9f84cddf47a0960eed7aa04b622bae197f2a9d0195c5b4a",
+      "expected_body_sha256": "d6cce1b6099118bb6cef10058236709bc36fff7bc64ab4addf61855ac6693874",
       "metadata": {
         "applicability": "Oversight consumes scarce attention while local changes can affect shared systems or obligations.",
         "author": "Anna Lubenchenko",
@@ -3481,7 +3481,7 @@
           "practice-capability",
           "handoffs-acceptance"
         ],
-        "unit_version": "0.2.6",
+        "unit_version": "0.2.7",
         "validation_refs": []
       },
       "path": "corpus/en/tradeoffs/local-autonomy-or-shared-oversight.md"
