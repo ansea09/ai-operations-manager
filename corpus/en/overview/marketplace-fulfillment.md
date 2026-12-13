@@ -2,12 +2,12 @@
 id: OM.G11
 kind: guide
 title: Marketplace Fulfillment and Pickup Networks
-version: 0.3.1
+version: 0.3.2
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-12
+updated: 2026-12-13
 editorial_status: published
 distribution: public
 topics:
@@ -194,7 +194,7 @@ A change to one order line can require a change to a parcel, container or trip w
 <a id="OM.G11:uncertain-outcome"></a>
 ## What can continue when an acknowledgment is missing?
 
-A timeout or delayed message can leave an operation's outcome unknown. Recover the last verified business event and the affected order line, parcel or payment before deciding to repeat it. Check the receiver's record or other authoritative evidence and reconcile it with the sender's request and the physical state. Preserve event identity and distinguish the time work occurred from the time its report arrived. A repeated notification is not another delivery, stock receipt, charge or refund. If the operation did not occur and its ordinary retry conditions hold, it can be retried. If it occurred, repair the missing confirmation or representation; do not perform the business effect again. If its outcome remains unknown, use the available duplicate-prevention mechanism or hold that irreversible step while resolving the uncertainty. Continue unrelated work when its conditions are established. [P15](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md)
+A timeout or delayed message can leave an operation's outcome unknown. Recover the last verified business event and the affected order line, parcel or payment before deciding to repeat it. Check the recipient's record or other authoritative evidence and reconcile it with the sender's request and the physical state. Preserve event identity and distinguish the time work occurred from the time its report arrived. A repeated notification is not another delivery, stock receipt, charge or refund. If the operation did not occur and its ordinary retry conditions hold, it can be retried. If it occurred, repair the missing confirmation or representation; do not perform the business effect again. If its outcome remains unknown, use the available duplicate-prevention mechanism or hold that irreversible step while resolving the uncertainty. Continue unrelated work when its conditions are established. [P15](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md)
 
 A manual fallback must supply the actual service: eligible orders, authorized actions, staffed windows, a usable record, reconciliation and any refund or return continuation. Set its volume and duration from the provision available, including the work of running it alongside the usual route and handing back. Naming a person or declaring a manual launch does not establish capacity. An adequate existing fallback can be used within its conditions. If the missing evidence affects only an informational display and trusted operational evidence already settles the next action, repair the display without stopping the entire network.
 
@@ -251,7 +251,7 @@ For a regional stock or network redesign, include the transition as well as the 
 <a id="OM.G11:working-result"></a>
 ## What should the next participant receive?
 
-Return a usable decision or handoff for the actual question. For an exception, include the affected order lines and goods, original and effective service terms, last verified physical and business events, open conditions, and the next action that can still protect the result. Name the actual performer or decision holder when known; otherwise keep that assignment open rather than inventing an owner. Include the receiving party, the result it needs, how it can establish acceptance, and a meaningful update or reconsideration condition. For a choice, add the serious feasible alternatives and the service, customer-work, resource and dated-money differences that change the answer. Existing records can carry the details; a separate form is unnecessary when the recipient already has them.
+Return a usable decision or handoff for the actual question. For an exception, include the affected order lines and goods, original and effective service terms, last verified physical and business events, open conditions, and the next action that can still protect the result. Name the actual performer or decision maker when known; otherwise keep that assignment open rather than inventing an owner. Include the receiving party, the result it needs, how it can establish acceptance, and a meaningful update or reconsideration condition. For a choice, add the serious feasible alternatives and the service, customer-work, resource and dated-money differences that change the answer. Existing records can carry the details; a separate form is unnecessary when the recipient already has them.
 
 **Constructed short handoff.** A parcel is at the point, its receipt is confirmed, and a required external release remains unknown. The buyer has not collected it. The case note can state those facts, identify the actual release source and the party already assigned to obtain that result, and retain the buyer's promise and the next useful update time if known. It cannot report collection or successful release. Once the release is established and the remaining issue conditions hold, the point can proceed under its existing authority. A customer message, a changed tracker status and a completed physical handover retain their separate meanings.
 

@@ -2,9 +2,9 @@
 id: OM.P02
 kind: pattern
 title: Ground and Qualify a Work Request
-version: 0.7.0
+version: 0.7.1
 language: en
-updated: 2026-12-11
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -12,10 +12,10 @@ editorial_status: published
 distribution: public
 topics:
   - work-requests
-intended_use: Establish which contribution the recipient needs for a decision, when it will be useful, and how far the available grounds and authority allow the worker to proceed.
+intended_use: Establish which contribution the recipient needs for a decision, when it will be useful, and how far the available grounds and authority allow the performer to proceed.
 receiving_result: "A qualified request tells the team which next step the evidence supports, whether it can only investigate for now, and what clarification would change that decision."
 applicability:
-  - The intended use is known or explicitly conditional, but the worker’s contribution, its grounds or the extent of the assignment remains open.
+  - The intended use is known or explicitly conditional, but the performer’s contribution, its grounds or the extent of the assignment remains open.
   - The practitioner needs to distinguish a sound inquiry from a premature implementation request.
 source_refs:
   - id: FPF-OPERATING-DIAGNOSIS-9d38fbf
@@ -57,7 +57,7 @@ relations:
     note: "Reconcile a revised assignment with an existing promise."
     condition: "A change to the contribution would affect an accepted scope or date."
     result: "The old and proposed questions, affected promise, prior results and current forecast assumptions."
-    reuse_or_stop: "Keep existing terms until the authorized holder effects a change under the agreement."
+    reuse_or_stop: "Keep existing terms until the authorized decision maker effects a change under the agreement."
 ---
 
 # OM.P02 — Ground and Qualify a Work Request
@@ -95,7 +95,7 @@ If the request starts with a proposed fix, invite the user to describe one episo
 
 **Return a started inquiry record when the user asks what to find out.** Give the person who will clarify the request a copyable case note in this answer. Fill in the stated aim, the proposed means and the scope of any commitment. On the same note mark the unknown episode, intended user or decision where these matter, then say what observation would fill the gap. Questions for an interview can follow the note.
 
-For example, an accepted request proposes sending a notice before a delivery. A starting note could read: “Aim: let the receiving team prepare before the vehicle arrives. Proposed means: send a notice. Current commitment: the request was accepted for consideration. Open: which receiving decision needs advance notice, and how early? Review one arrival with the receiver to establish when that decision was made.” Use the request's actual wording to determine what was accepted.
+For example, an accepted request proposes sending a notice before a delivery. A starting note could read: “Aim: let the receiving team prepare before the vehicle arrives. Proposed means: send a notice. Current commitment: the request was accepted for consideration. Open: which receiving decision needs advance notice, and how early? Review one arrival with the recipient to establish when that decision was made.” Use the request's actual wording to determine what was accepted.
 
 1. **Recover the situation and decision.** Identify what is happening or proposed, to whom, within which boundary, and what decision this request is meant to support now. Preserve the original wording when its interpretation is contested. A general complaint can justify a bounded inquiry without establishing a company-wide diagnosis.
 2. **Separate the claims.** Distinguish observations, participant reports, causal explanations, desired outcomes and proposed means. Link material claims to their source and time. “QA is slow,” “missing tests cause delay” and “automate checks” are different claims. Unknown and contradicted are different states; repeated assertions do not resolve either.
@@ -117,7 +117,7 @@ Use a compact note, not a mandatory new form: **situation and basis → reason t
 | Sufficient for the named next step | The formulation supports that bounded continuation; proceed to method selection or reuse the existing method basis |
 | Sufficient for inquiry only | There is a worthwhile question and receiving decision, but no basis yet for the stronger implementation or causal claim |
 | Material clarification required | Name the precise missing or conflicting basis and an attainable clarification that could change the choice |
-| Reframe or reconsider | A consequential premise is contradicted, the proposed means has no established purpose, or no worthwhile continuation is supported; route any change to an existing obligation to its responsible decision holder |
+| Reframe or reconsider | A consequential premise is contradicted, the proposed means has no established purpose, or no worthwhile continuation is supported; route any change to an existing obligation to the decision maker authorized to change it |
 
 These findings do not admit work, allocate resources, cancel a commitment or claim the intended result has been obtained. When result or acceptance framing remains open, use the receiving-use account in [OM.G01](../overview/from-team-work-to-recipient-use.md) and the work-product distinctions in [OM.G07](../concepts/operations-concepts-and-distinctions.md); OM.P04 qualifies evidence; OM.P07 handles operational readiness and admission. Use [OM.P15](OM.P15-reconcile-handoffs-and-recover-orphaned-work.md) when an existing necessary continuation may already be unclaimed, rather than assuming that naming a future recipient repairs it.
 
@@ -150,7 +150,7 @@ These are conditional entry points. The [software search guide in G04](../overvi
 <a id="OM.P02:constructed-example-introduce-automated-tests"></a>
 ## Constructed example: “introduce automated tests”
 
-A request prescribes automated tests and has an owner, estimate and checklist. It supplies no account of the repeated checks, their consequences or who will use the resulting capability. Those fields do not establish the problem. Return the specific gap: which checking burden or quality risk is being addressed, what supports that account, and what decision the evidence should inform. Do not invent a measured bottleneck or reject automation in principle.
+A request prescribes automated tests and lists a task owner, an estimate and a checklist. It supplies no account of the repeated checks, their consequences or who will use the resulting capability. Those fields do not establish the problem. Check which task the [task owner](../concepts/operations-concepts-and-distinctions.md#OM.G07:operating-roles-and-work) is responsible for and who will perform the proposed checks. Return the specific gap: which checking burden or quality risk is being addressed, what supports that account, and what decision the evidence should inform. Do not invent a measured bottleneck or reject automation in principle.
 
 **Changed condition:** representative records and the service owner's account establish repeated manual checks, but their causes and the suitable intervention remain unresolved. The owner needs a choice between a small automation trial, better input preparation and retaining the current method. The request can be sufficient for comparison. A usable first product is an evidence-backed options note with burden, assumptions and limits; it need not already contain a proven implementation solution.
 
@@ -174,9 +174,9 @@ When the grounds have changed, compare continuing, stopping, deferring, delegati
 
 Return the concrete disposition with its grounds, affected recipients and promises, preserved results and useful findings, required transition or hand-back, remaining obligations and condition for reconsideration. Until the required change takes effect, the existing obligation remains. Retain what actually occurred and its costs; a useful negative research finding can justify stopping implementation without making the inquiry wasted work.
 
-In a constructed example, the recipient confirms that a weekly report no longer informs a decision and no applicable control depends on it. If the responsible holder can stop it under current authority, the supported result is cessation with any necessary record preservation and notification route. If the same report supplies required evidence, that use must first be replaced or the obligation properly changed. Delegating it to another person does not remove its total burden. Use [OM.P16](OM.P16-select-a-method-and-prepare-the-next-step.md) to prepare the selected continuation or hand-back; compare consequential service and resource alternatives through [OM.P12](OM.P12-compare-service-and-fallback-options.md).
+In a constructed example, the recipient confirms that a weekly report no longer informs a decision and no applicable control depends on it. If the report owner can stop it under current authority, the supported result is cessation with any necessary record preservation and notification route. If the same report supplies required evidence, that use must first be replaced or the obligation properly changed. Delegating it to another person does not remove its total burden. Use [OM.P16](OM.P16-select-a-method-and-prepare-the-next-step.md) to prepare the selected continuation or hand-back; compare consequential service and resource alternatives through [OM.P12](OM.P12-compare-service-and-fallback-options.md).
 
-When a request changes, put the earlier question beside the proposed question and say why it changed. Identify findings that still apply and promises or recipients affected by the difference. The holder of the relevant authority can revise, transfer, defer or stop the earlier work within the terms that still bind it. Take a change to agreed criteria to [OM.P03](OM.P03-frame-the-agreed-result.md) and a change to a promise already made to [OM.P09](OM.P09-reconcile-scope-forecast-and-promise.md). Record what continues to be owed until the change takes effect.
+When a request changes, put the earlier question beside the proposed question and say why it changed. Identify findings that still apply and promises or recipients affected by the difference. The authorized decision maker can revise, transfer, defer or stop the earlier work within the terms that still bind it. Take a change to agreed criteria to [OM.P03](OM.P03-frame-the-agreed-result.md) and a change to a promise already made to [OM.P09](OM.P09-reconcile-scope-forecast-and-promise.md). Record what continues to be owed until the change takes effect.
 
 <a id="OM.P02:trade-offs-stopping-and-recheck"></a>
 ## Trade-offs, stopping and recheck

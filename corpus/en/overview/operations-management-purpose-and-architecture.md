@@ -2,12 +2,12 @@
 id: OM.G06
 kind: guide
 title: Operations Management — Purpose and Architecture
-version: 0.2.0
+version: 0.2.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-02
+updated: 2026-12-13
 editorial_status: published
 distribution: public
 topics:
@@ -53,7 +53,7 @@ An accepted description, a completed work episode, a result accepted by its next
 <a id="OM.G06:connect-the-whole-arrangement-through-actual-dependencies"></a>
 ## Connect the whole arrangement through actual dependencies
 
-Several teams can depend on the same specialist, test rig, access window or decision holder. Naming a person in three plans does not supply three independent calendars. Conversely, several tasks can share a purpose without competing for the same resource. An automated operation can occupy equipment while a person works elsewhere; a pair required together needs a joint window.
+Several teams can depend on the same specialist, test rig, access window or decision maker. Naming a person in three plans does not supply three independent calendars. Conversely, several tasks can share a purpose without competing for the same resource. An automated operation can occupy equipment while a person works elsewhere; a pair required together needs a joint window.
 
 Recover those identities and conditions only where they affect the decision. [P17](../patterns/OM.P17-reconstruct-the-operating-arrangement.md) supplies a sufficient operating account. [M03](../models/OM.M03-shared-capacity-active-work-and-waiting.md) explains how shared demand, reserved availability and future visits can conflict. [P08](../patterns/OM.P08-protect-shared-capacity-and-control-release.md) checks a release or sequence; [P21](../patterns/OM.P21-reconcile-portfolio-starts-buffers-and-operating-commitments.md) handles a consequential conflict across cases or operating periods that a local answer cannot settle.
 
@@ -62,7 +62,7 @@ A resource total can show that an arrangement is impossible under its assumption
 <a id="OM.G06:manage-trade-offs-under-protected-obligations"></a>
 ## Manage trade-offs under protected obligations
 
-A trade-off appears when improving one relevant characteristic changes another or consumes provision needed elsewhere. Identify the alternatives, affected recipients, shared resources, horizon and decision holder before ranking them. Preserve applicable obligations and protections as conditions of the choice; do not silently turn them into preferences that an attractive score can override.
+A trade-off appears when improving one relevant characteristic changes another or consumes provision needed elsewhere. Identify the alternatives, affected recipients, shared resources, horizon and decision maker before ranking them. Preserve applicable obligations and protections as conditions of the choice; do not silently turn them into preferences that an attractive score can override.
 
 | Operating choice | What must be compared | Useful contribution |
 | --- | --- | --- |
@@ -88,7 +88,7 @@ The models make recurring mechanisms inspectable: [readiness and waiting](../mod
 <a id="OM.G06:return-a-product-that-supports-the-next-use"></a>
 ## Return a product that supports the next use
 
-The next useful product should name the result it supplies, the recipient who uses it, its acceptance basis and any material condition that remains open. A reconstructed handoff account can establish that an owned queue already supplies responsibility. A schedule can establish a feasible order for specified windows. An options note can leave the implementation decision to its authorized holder. Each can be a complete result for its own question.
+The next useful product should name the result it supplies, the recipient who uses it, its acceptance basis and any material condition that remains open. A reconstructed handoff account can establish that an owned queue already supplies responsibility. A schedule can establish a feasible order for specified windows. An options note can leave the implementation decision to the authorized decision maker. Each can be a complete result for its own question.
 
 When the current request is adequate but the approach remains open, [P16](../patterns/OM.P16-select-a-method-and-prepare-the-next-step.md) selects and prepares the next step. [P07](../patterns/OM.P07-prepare-and-admit-work-proportionately.md) checks proportionate readiness and admission. [P15](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md) reconciles required continuations and receiving responsibility. [P18](../patterns/OM.P18-trace-a-work-product-into-actual-use.md) follows a supplied product into actual use when delivery alone does not answer the question.
 

@@ -2,9 +2,9 @@
 id: OM.T02
 kind: tradeoff
 title: Local Autonomy or Shared Oversight
-version: 0.2.6
+version: 0.2.7
 language: en
-updated: 2026-12-02
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -49,11 +49,11 @@ In a constructed example, an isolated test-data generator can be changed under a
 <a id="OM.T02:establish-what-is-delegated"></a>
 ## Establish what is delegated
 
-Specify whether the receiver is to execute a known procedure, select a method within given limits, or obtain a result through inquiry and adaptation. Record which decisions are actually transferred, which constraints or professional methods remain binding and where consultation is needed. Competence to perform a supplied check does not itself establish competence to select or design it. Responsibility for an outcome cannot supply absent skill, time, tools or authority.
+Specify whether the incoming performer is to execute a known procedure, select a method within given limits, or obtain a result through inquiry and adaptation. Record which decisions are actually transferred, which constraints or professional methods remain binding and where consultation is needed. Competence to perform a supplied check does not itself establish competence to select or design it. Responsibility for an outcome cannot supply absent skill, time, tools or authority.
 
 Use relevant existing performance evidence before prescribing more supervision. For an unfamiliar operation, a worked example, guided practice and a first reviewable result may supply needed support. For an already qualified performer under unchanged conditions, existing authority and evidence can justify direct action without repeating training or adding approval. For a capable team entrusted to resolve a problem, imposing an ungrounded fixed feature or method can remove the very choice being delegated. Applicable mandatory methods remain constraints in every branch.
 
-The workable arrangement identifies the result or operation, independent decisions, necessary help, actual windows for both receiver and reviewer, acceptance of responsibility under the governing rule and escalation conditions. A manager's assignment does not demonstrate receiving agreement or create the reviewer's capacity. Use [OM.P16](../patterns/OM.P16-select-a-method-and-prepare-the-next-step.md) to prepare the handoff and [OM.P19](../patterns/OM.P19-establish-and-verify-practice-adoption.md) when the relevant capability or support claim needs qualification.
+The workable arrangement identifies the result or operation, independent decisions, necessary help, actual windows for both performer and reviewer, acceptance of responsibility under the governing rule and escalation conditions. A manager's assignment does not demonstrate receiving agreement or create the reviewer's capacity. Use [OM.P16](../patterns/OM.P16-select-a-method-and-prepare-the-next-step.md) to prepare the handoff and [OM.P19](../patterns/OM.P19-establish-and-verify-practice-adoption.md) when the relevant capability or support claim needs qualification.
 
 Compare the burden of oversight with the supported consequences it can prevent or reduce, including delays, repeated review and maintenance. Use historical cases or conditional scenarios where appropriate; the absence of failures does not measure prevented loss. Do not deliberately remove required protection to prove its value. A tabletop comparison or isolated trial may answer a narrower question when actual exposure is unjustified.
 

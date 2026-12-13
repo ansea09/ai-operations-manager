@@ -2,9 +2,9 @@
 id: OM.M12
 kind: model
 title: Reactive Adjustment Can Amplify Process Variation
-version: 0.1.6
+version: 0.1.7
 language: en
-updated: 2026-12-02
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -92,7 +92,7 @@ To investigate a real operation, obtain the following minimum inputs, or name th
 
 A recurring validation service has an established monitoring design for comparable cases under the same configuration. In this example the design is supplied as qualified; this document does not derive it. One day's duration exceeds the desired service time while remaining consistent with the monitored behavior. A proposed response is to move the reviewer to another lane and reverse the allocation whenever the next daily result disappoints. Records supplied for the illustration show that each reversal requires setup and interrupts unfinished reviews.
 
-The supported finding is that the proposed rule reacts to a target miss without evidence of a changed process, and that the reversals introduce identifiable work. Neither finding proves how much duration variance the rule would add. The useful return is to retain any required response to the late case, suspend the proposed automatic reversal within the decision holder's authority, and compare a deliberate improvement of the service with retaining its present arrangement. Because the established service behavior misses the required timeliness often enough to matter under the supplied agreement, “stable” cannot be the acceptance decision. The comparison must include setup saved, review work displaced, implementation and follow-up effort, and the service requirement that still needs to be met.
+The supported finding is that the proposed rule reacts to a target miss without evidence of a changed process, and that the reversals introduce identifiable work. Neither finding proves how much duration variance the rule would add. The useful return is to retain any required response to the late case, suspend the proposed automatic reversal within the decision maker's authority, and compare a deliberate improvement of the service with retaining its present arrangement. Because the established service behavior misses the required timeliness often enough to matter under the supplied agreement, “stable” cannot be the acceptance decision. The comparison must include setup saved, review work displaced, implementation and follow-up effort, and the service requirement that still needs to be met.
 
 **Changed condition:** a new deployment makes a required validation dependency unavailable. The failure is directly observed, and the existing incident rule authorizes restoring the previous working configuration. Apply that response without waiting for a chart signal. Verify the actual dependency and affected service before restart; investigate recurrence separately when needed. The earlier account of ordinary variation does not explain away this new condition.
 

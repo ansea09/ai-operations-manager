@@ -2,12 +2,12 @@
 id: OM.G13
 kind: guide
 title: "Project Organizations: Project & Program Delivery"
-version: 0.3.0
+version: 0.3.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-03
+updated: 2026-12-13
 editorial_status: published
 distribution: public
 topics:
@@ -44,7 +44,7 @@ A customer asks, “Can you give us this integration by the end of the month?”
 <a id="OM.G13:commitment"></a>
 ## What can we promise, and what has already been agreed?
 
-Recover the applicable agreement or proposal. Identify the receiving party, scope, date, audience and acceptance event. Check who can approve a commitment or change it. A project manager can prepare options within their remit. An account note documenting customer interest gives neither side authority to promise a release or claim a payment.
+Recover the applicable agreement or proposal. Identify the receiving party, scope, date, audience and acceptance event. Check who can approve a commitment or change it. A project manager can prepare options within their remit. Where a project owner is responsible for the overall result, check which decisions the project mandate reserves to another party. An account note documenting customer interest gives neither side authority to promise a release or claim a payment.
 
 **Constructed example.** An integration would let a customer's receiving system import a delivered file. Read the [commercial basis for the integration](software-operations.md#OM.G09:commercial-basis). If the current subscription includes it, identify the service and acceptance terms already owed. If a separately signed order buys it, recover its milestone, acceptance criteria and payment trigger. If sales expects it to help a renewal, keep that expectation conditional and use [the product investment question](software-product-organizations.md#OM.G14:product-investment). The same feature title can describe all three cases.
 
@@ -87,7 +87,7 @@ Work back from the shared result to the last usable handover for each required i
 
 **Changed condition.** The branch accepts a checked file for the trial. Confirm its contents, arrival and the trial result. Check whether opening itself requires the live exchange and who will reconcile later transfers. Even a successful opening leaves the programme's intended benefit to be observed.
 
-The Portfolio Manager faces a different choice if the branch needs a specialist already promised elsewhere. Suppose the specialist has 12 hours this week, including 4 reserved for service. Two proposed starts need 5 and 6 hours. Without shared work they need 11 hours against 8 available. If both estimates include the same 3-hour component, the total falls to 8 hours. Check the actual sequence and review windows. Give the decision holder feasible starts or deferrals with the displaced work, support after launch and funding dates.
+The Portfolio Manager faces a different choice if the branch needs a specialist already promised elsewhere. Suppose the specialist has 12 hours this week, including 4 reserved for service. Two proposed starts need 5 and 6 hours. Without shared work they need 11 hours against 8 available. If both estimates include the same 3-hour component, the total falls to 8 hours. Check the actual sequence and review windows. Give the decision maker feasible starts or deferrals with the displaced work, support after launch and funding dates.
 
 [Compare portfolio starts](../patterns/OM.P21-reconcile-portfolio-starts-buffers-and-operating-commitments.md) · [Revisit the delivery promise](#OM.G13:replan-delivery)
 
@@ -115,14 +115,14 @@ Link T12 and the new email task to revision 2. Check whether the team can build,
 <a id="OM.G13:protect-the-window"></a>
 ## Expedite this delivery or keep the specialist's window?
 
-Place the urgent work, previously accepted work and protected service coverage on the same calendar. Check who can actually use the window, what has to finish first and which acceptance event would move. If an agreed service already needs the only qualified specialist then, raising another ticket's priority leaves that conflict intact. Give the holder of the relevant authority a feasible alternative and name the affected recipient. [Decide What Can Wait When Urgent Work Comes In](../patterns/OM.P10-admit-an-expedite-and-account-for-displacement.md)
+Place the urgent work, previously accepted work and protected service coverage on the same calendar. Check who can actually use the window, what has to finish first and which acceptance event would move. If an agreed service already needs the only qualified specialist then, raising another ticket's priority leaves that conflict intact. Give the authorized decision maker a feasible alternative and name the affected recipient. [Decide What Can Wait When Urgent Work Comes In](../patterns/OM.P10-admit-an-expedite-and-account-for-displacement.md)
 
-**Constructed example.** A supplier offers a Friday verification slot that can be held until Tuesday noon. A customer's test input may arrive on Monday. Compare booking now, holding the slot under the supplier's terms, or taking a later slot. Identify any payment due before customer acceptance, whether cancellation avoids it, the consequence of the slot going unused and which commitment loses the specialist in each option. If the input is already usable and preserving Friday's service requires the specialist elsewhere, look for a qualified alternative or take the conflict to the decision holder. Across projects, include post-launch support and common engineering work once. [Compare Service and Fallback Options](../patterns/OM.P12-compare-service-and-fallback-options.md) · [Reconcile Portfolio Starts, Buffers and Operating Commitments](../patterns/OM.P21-reconcile-portfolio-starts-buffers-and-operating-commitments.md)
+**Constructed example.** A supplier offers a Friday verification slot that can be held until Tuesday noon. A customer's test input may arrive on Monday. Compare booking now, holding the slot under the supplier's terms, or taking a later slot. Identify any payment due before customer acceptance, whether cancellation avoids it, the consequence of the slot going unused and which commitment loses the specialist in each option. If the input is already usable and preserving Friday's service requires the specialist elsewhere, look for a qualified alternative or take the conflict to the decision maker. Across projects, include post-launch support and common engineering work once. [Compare Service and Fallback Options](../patterns/OM.P12-compare-service-and-fallback-options.md) · [Reconcile Portfolio Starts, Buffers and Operating Commitments](../patterns/OM.P21-reconcile-portfolio-starts-buffers-and-operating-commitments.md)
 
 <a id="OM.G13:information-before-commitment"></a>
 ## Can a trial change the decision before the commitment?
 
-Ask which observation would lead the decision holder to take a different option, when they will have it, and what delay, trial work or reservation fee that entails. In the Friday-slot example, a Monday trial could establish whether the customer's sample imports successfully. If it passes before Tuesday noon, the holder can confirm the slot subject to remaining access and staffing. If it exposes an incompatible format, the team can return the sample for correction and release the hold under its terms. If the result arrives on Wednesday, it can inform the next verification attempt. For Tuesday's decision, compare the available reservation, staged commitment and later slot using the evidence already in hand. [Check information before committing](../patterns/OM.P12-compare-service-and-fallback-options.md#OM.P12:information-before-commitment)
+Ask which observation would lead the decision maker to take a different option, when they will have it, and what delay, trial work or reservation fee that entails. In the Friday-slot example, a Monday trial could establish whether the customer's sample imports successfully. If it passes before Tuesday noon, the decision maker can confirm the slot subject to remaining access and staffing. If it exposes an incompatible format, the team can return the sample for correction and release the hold under its terms. If the result arrives on Wednesday, it can inform the next verification attempt. For Tuesday's decision, compare the available reservation, staged commitment and later slot using the evidence already in hand. [Check information before committing](../patterns/OM.P12-compare-service-and-fallback-options.md#OM.P12:information-before-commitment)
 
 Record the choice or recommendation, who may act on it, the supporting conditions, and when to stop spending or reopen the decision. Use a check only when its result can change a consequential action in time. A team can also be deciding whether to make the integration standard for a customer segment. Protect the signed delivery and prepare the [separate product decision](software-product-organizations.md#OM.G14:product-investment), counting shared work and any shared sale once. For a release, incident or other service question that can already be answered directly, return to [Software Operations](software-operations.md#OM.G09:choose-the-method).
 

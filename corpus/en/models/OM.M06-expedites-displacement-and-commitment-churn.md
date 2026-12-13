@@ -2,9 +2,9 @@
 id: OM.M06
 kind: model
 title: Expedites, Displacement and Commitment Churn
-version: 0.1.0
+version: 0.1.1
 language: en
-updated: 2026-12-02
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -60,7 +60,7 @@ Change one condition. An additional eligible position is free at 11:00 for U und
 <a id="OM.M06:choose-response"></a>
 ## Which decision follows from the explanation?
 
-For today’s service, return both sequences with the named job, lost or retained slot, earliest supported receipt, remaining protection and decision owner where known. Compare a genuine reserve, a different capable route, a changed sequence with explicit recovery, or retaining ordinary priority if the urgency rule permits. Verify the consequential inputs and transfer costs. Do not silently cancel a service commitment.
+For today’s service, return both sequences with the named job, lost or retained slot, earliest supported receipt, remaining protection and decision maker where known. Compare a genuine reserve, a different capable route, a changed sequence with explicit recovery, or retaining ordinary priority if the urgency rule permits. Verify the consequential inputs and transfer costs. Do not silently cancel a service commitment.
 
 For repeated priority changes, compare similar periods or cohorts on urgent demand, reasons for admission, displaced orders, recoveries and actual on-time receipt. Include still-open orders and any protected work pushed outside the comparison. A subsequent improvement might follow lower demand or different provision. To estimate the effect of a new admission rule, specify the alternative rule, population, period and shared resources that could affect both groups. If an existing record already settles the next decision, use it. If the earlier schedule or actual displacement cannot be recovered, give a conditional plan and identify the missing observation. [Decide what can wait when urgent work comes in](../patterns/OM.P10-admit-an-expedite-and-account-for-displacement.md) · [Reconcile Scope, Forecast and Promise](../patterns/OM.P09-reconcile-scope-forecast-and-promise.md) · [Test a Practice Change](../patterns/OM.P13-test-a-practice-change-and-decide-what-to-keep.md)
 

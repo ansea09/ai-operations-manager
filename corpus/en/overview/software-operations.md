@@ -2,12 +2,12 @@
 id: OM.G09
 kind: guide
 title: Software Operations
-version: 0.9.3
+version: 0.9.4
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-06
+updated: 2026-12-13
 editorial_status: published
 distribution: public
 topics:
@@ -120,7 +120,7 @@ Read applied methods in full. [Other questions](#OM.G09:choose-the-method)
 | --- | --- |
 | The current subscription already includes the integration by an agreed date. | Give delivery the scope, date, receiving test and ongoing support owed under the existing terms. Include the delivery in the operating plan. Attribute a separate fee only if an additional charge has a basis. |
 | The customer signed an add-on order with separate acceptance and payment terms. | Identify the order, the acceptance evidence and the actual invoicing and payment dates. Model the incremental receipts, changed costs and capacity over the same period. An invoice issued and cash collected are different events. |
-| The customer says the integration would influence renewal. | Give the product decision holder the renewal hypothesis, evidence from the person making that choice and a bounded way to test it. Keep the possible receipt conditional. A sales estimate alone establishes neither a delivery promise nor a renewal. |
+| The customer says the integration would influence renewal. | Give the product decision maker the renewal hypothesis, evidence from the person making that choice and a bounded way to test it. Keep the possible receipt conditional. A sales estimate alone establishes neither a delivery promise nor a renewal. |
 
 If the agreement is unavailable, preserve the reported request and ask for the clause, order or confirmation from the person authorized to bind the parties. Delivery to one customer does not settle whether to offer the integration to a segment. Compare adoption, future support and funding across cohorts before widening it. [Decision and economic sources](../../bibliography.md#OM.G08:software-decision-subprofiles)
 
@@ -168,7 +168,7 @@ Compare the next delivery with a limited repair and a full transition over the s
 
 **Constructed example.** The only integration specialist would spend two weeks replacing a shared component. The platform team expects fewer manual checks. The CTO needs evidence of which checks would disappear, what that would enable, who would maintain both versions and which customer commitment would move. Ask the architect for the [compatible transition options](#OM.G09:architecture-transition) and the cost of keeping the current design. Faster checks alone establish neither a higher delivery rate nor a lower payment.
 
-**Changed condition.** The organisation requires supported versions, and support for the current component ends before the next delivery. Keeping it unchanged beyond that date is outside the rule. Compare the remaining compliant paths, funding dates, staffing and how to preserve service. If none is shown feasible, give the decision holder the gap and latest useful decision time. Record what would trigger a review.
+**Changed condition.** The organisation requires supported versions, and support for the current component ends before the next delivery. Keeping it unchanged beyond that date is outside the rule. Compare the remaining compliant paths, funding dates, staffing and how to preserve service. If none is shown feasible, give the decision maker the gap and latest useful decision time. Record what would trigger a review.
 
 [Deliver now or invest in future capability](../tradeoffs/deliver-now-or-invest-in-future-capability.md) · [Scarce expertise](../models/OM.M11-scarce-expertise-and-deferred-capability-work.md)
 
@@ -297,7 +297,7 @@ For a broader assessment, agree which user outcomes matter. Check, for example, 
 <a id="OM.G09:check-action-and-agreement"></a>
 ## What can start, and what has been agreed?
 
-Before calling work blocked, identify the action or decision that depends on the outstanding condition and the point when it must be met. A condition for accepting a release may leave room for reversible preparation in parallel. Use the evidence already available, check that the preparation has its own inputs, permission and capacity, and name the work product someone can use. If the missing condition applies to the first step itself, that step waits. State what the team can prepare now under a named assumption, including a reversible change and its tests when feasible. Identify what must wait and which evidence the decision owner needs at that later point. Introduce a prerequisite only when the source or a real dependency makes it necessary.
+Before calling work blocked, identify the action or decision that depends on the outstanding condition and the point when it must be met. A condition for accepting a release may leave room for reversible preparation in parallel. Use the evidence already available, check that the preparation has its own inputs, permission and capacity, and name the work product someone can use. If the missing condition applies to the first step itself, that step waits. State what the team can prepare now under a named assumption, including a reversible change and its tests when feasible. Identify what must wait and which evidence the decision maker needs at that later point. Introduce a prerequisite only when the source or a real dependency makes it necessary.
 
 **Constructed example.** A sketch shows a printable timetable alongside a stop map. The customer’s pilot lead will decide whether the two must be accepted together. While that question is open, a designer with time and access to the approved sample timetable can use it to produce a PDF proof for the lead. A trial on the station printer has a different start condition. If the printer is reserved for ticketing, the trial waits for an available slot.
 
@@ -418,7 +418,7 @@ If C can now sustain only 2 items per week, its ten items would take 5 weeks, lo
 
 When software feeds a shared project milestone, use the agreed Critical Chain Project Management (CCPM) plan to order the software packages. The team releases individual items when their inputs, capacity and pull conditions permit. For a Friday test on a physical stand, identify the compatible build, the person who can verify it, and the latest handover the test team can use. A higher-margin feature later in the queue may use a genuinely spare slot. Moving it ahead on the same reviewer requires checking what happens to the test.
 
-If the reviewer can deliver the build only after the stand window, take the feasible handover time to the project owner. Compare securing review capacity, agreeing a smaller testable scope and booking another stand window. The person authorised to change the joint commitment confirms any change with the affected teams. Once the window or scope changes, update the package order and test the individual starts again. [Portfolio commitments in P21](../patterns/OM.P21-reconcile-portfolio-starts-buffers-and-operating-commitments.md) · [Standing on Bits, pp. 49–50](../../bibliography.md#OM.G08:bits-critical-chain)
+If the reviewer can deliver the build only after the stand window, give the [project owner](../concepts/operations-concepts-and-distinctions.md#OM.G07:operating-roles-and-work) the earliest feasible handover time. The task owner for the build checks what remains to be done and who can perform it. Compare securing review capacity, agreeing a smaller testable scope and booking another stand window. The person authorised to change the joint commitment confirms any change with the affected teams. Once the window or scope changes, update the package order and test the individual starts again. [Portfolio commitments in P21](../patterns/OM.P21-reconcile-portfolio-starts-buffers-and-operating-commitments.md) · [Standing on Bits, pp. 49–50](../../bibliography.md#OM.G08:bits-critical-chain)
 
 <a id="OM.G09:choose-the-method"></a>
 ## Choose the method by the decision due now

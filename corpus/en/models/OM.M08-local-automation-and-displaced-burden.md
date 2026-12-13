@@ -2,9 +2,9 @@
 id: OM.M08
 kind: model
 title: Local Automation and Displaced Burden
-version: 0.1.0
+version: 0.1.1
 language: en
-updated: 2026-12-03
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -22,7 +22,7 @@ source_refs:
 relations:
   - type: explains
     target: OM.P14
-    note: Work removed from the maker’s record may reappear as review, exception handling or tooling support.
+    note: Work removed from the performer’s record may reappear as review, exception handling or tooling support.
   - type: explains
     target: OM.P13
     note: Compare the current and proposed practice over a common workload and quality threshold.

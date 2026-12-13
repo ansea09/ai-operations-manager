@@ -2,12 +2,12 @@
 id: OM.G15
 kind: guide
 title: Scheduled and Walk-in Service Operations
-version: 0.2.0
+version: 0.2.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-02
+updated: 2026-12-13
 editorial_status: published
 distribution: public
 topics:
@@ -237,7 +237,7 @@ Return a first usable result for the question, using the facts already available
 |---|---|
 | Can this visit start? | P07: the named service, readiness conditions, usable window, start decision and the exact missing contribution, if any. |
 | Can we serve the walk-in without losing the next booking? | P08: an interval schedule through turnover, protected event, displaced work and supported alternatives. |
-| What can we promise after a cancellation or delay? | P09: the current terms, supported offer or revision, unresolved conditions, actual decision holder and next useful update. |
+| What can we promise after a cancellation or delay? | P09: the current terms, supported offer or revision, unresolved conditions, actual decision maker and next useful update. |
 | What remains after cancellation, transfer or a guarantee claim? | P09 and P15: affected parties, effective terms, released window, service or money still due, responsible recipient and the event that will fulfill or change each remaining duty. |
 | Who acts after the consultation? | P15: the case, promised result, completed contribution, next receiving responsibility and handoff evidence. |
 | Why are customers waiting despite apparent free capacity? | P17 and M03: the relevant service route and shared windows, competing explanations, and the observation that would distinguish them. |

@@ -2,9 +2,9 @@
 id: OM.M13
 kind: model
 title: Targets Can Distort Work and Reporting
-version: 0.2.8
+version: 0.2.9
 language: en
-updated: 2026-12-12
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -44,11 +44,11 @@ Use this causal model to investigate how a target changes an operating choice or
 <a id="OM.M13:question"></a>
 ## Question and boundary
 
-A forecast states what is expected under stated conditions. A target expresses a desired outcome. Resource allocation permits particular spending, people or capacity to be used. A commitment creates an accepted obligation. A reward or sanction attaches a consequence to a result or reported value. One number can serve several of these purposes, but the purposes and decision rights still differ.
+A forecast states what is expected under stated conditions. A target expresses a desired outcome. Resource allocation permits particular spending, people or capacity to be used. A commitment creates an accepted obligation. A reward or sanction attaches a consequence to a result or reported value. One number can serve several of these purposes. Name each decision, who can make it and what consequence follows, as in [OM.P22](../patterns/OM.P22-choose-operating-indicators-targets-and-comparisons.md#OM.P22:roles-table).
 
 Use this model when those uses may conflict. An accurate forecast can become costly to report if it automatically tightens the target or reduces needed provision. A closing metric can affect case selection if only closed records receive credit. The question is what the actual governing rule makes consequential and whether that consequence explains a supported change in work or observation.
 
-Bound the inquiry to the affected service, decision holder, population, configuration and period. Do not infer dishonesty from a miss, a clustering of values near a threshold or a discrepancy between two reports. A recording error, migration defect, changed case mix or genuine improvement can produce the same aggregate pattern.
+Bound the inquiry to the affected service, decision maker, population, configuration and period. Do not infer dishonesty from a miss, a clustering of values near a threshold or a discrepancy between two reports. A recording error, migration defect, changed case mix or genuine improvement can produce the same aggregate pattern.
 
 <a id="OM.M13:mechanism-and-evidence-needed"></a>
 ## Mechanism and evidence needed
@@ -75,7 +75,7 @@ An aggregate report may locate the discrepancy without settling its cause. Prese
 <a id="OM.M13:test-the-mechanism-and-choose-a-response"></a>
 ## Test the mechanism and choose a response
 
-1. **Map the consequential use of the number.** For each disputed value, state its purpose, decision holder and actual consequence. Recover who can change the governing rule. A published promise to use forecasts for learning does not settle what a different resource owner does with them.
+1. **Map the consequential use of the number.** For each disputed value, state its purpose, decision maker and actual consequence. Recover who can change the governing rule. A published promise to use forecasts for learning does not settle what a different resource owner does with them.
 2. **Reconstruct work independently of the score.** Follow original cases through the receiving result, including unfinished, rejected, transferred and returned cases where relevant. Compare recording changes with actual work. This prevents counting a split record or delayed entry as a new delivery or a capacity change.
 3. **Establish a plausible response path.** Look for a rule that makes the adaptation useful to the participant and a time-ordered trace of the predicted adaptation. These two checks make the hypothesis plausible; they do not prove that the rule caused the aggregate result. Retain a serious rival and any common changes that could explain both the rule and the result.
 4. **Choose indicators for the test.** When the test requires deciding what to count, target or reward, read and apply [OM.P22, Choose Operating Indicators, Targets and Comparisons](../patterns/OM.P22-choose-operating-indicators-targets-and-comparisons.md) to define the event, comparison and paired checks. For example, before changing a bonus per closed ticket, test whether more tickets now close before the customer accepts the service. Use [OM.M05, Records, Acceptance and Metric Distortion](OM.M05-records-acceptance-and-metric-distortion.md) to compare closure times with independent evidence of when customers accepted the service. For comparable requests before and after the bonus began, check closure counts alongside the share of requests with confirmed acceptance and the share with repeat contacts about the same need. Allow equal follow-up time and distinguish missing evidence from refusal.
@@ -100,7 +100,7 @@ The usable return identifies the allocation rule, its owner, deferred commitment
 
 **Changed condition:** the same report discrepancy appears after migration to a new tracker, but there is no allocation link and the original event records show the same accepted cases. The migration duplicated some closed records and dropped others from the denominator. Repair and reconcile the dataset. The discrepancy does not support an incentive-induced work change or an allegation against the participants.
 
-**Changed authority:** the written separation between forecast and allocation stays in place, but a new resource decision holder starts using the forecast as an automatic ceiling. Recheck actual consequences and affected reporting behavior. The document's continued existence does not establish that the separation remains effective; it also does not invalidate unrelated receiving-result evidence.
+**Changed authority:** the written separation between forecast and allocation stays in place, but a new resource decision maker starts using the forecast as an automatic ceiling. Recheck actual consequences and affected reporting behavior. The document's continued existence does not establish that the separation remains effective; it also does not invalidate unrelated receiving-result evidence.
 
 <a id="OM.M13:variant-consequential-deadlines-and-delayed-bad-news"></a>
 ## Variant: consequential deadlines and delayed bad news
@@ -118,11 +118,11 @@ If bad-news reports become earlier after a governance change, qualify what chang
 <a id="OM.M13:usable-return-burden-and-short-path"></a>
 ## Usable return, burden and short path
 
-Return **number/event → purpose and population → actual decision holder and consequence → observed work or recording change → supported mechanism and serious rival → independent check → retained rule or proposed bounded change → receiving owner and review condition**. Keep facts, participant accounts and hypotheses distinguishable. [OM.P20](../patterns/OM.P20-interpret-operating-signals-and-choose-a-response.md) provides the procedure when the discrepancy changes an operating response.
+Return **number/event → purpose and population → actual decision maker and consequence → observed work or recording change → supported mechanism and serious rival → independent check → retained rule or proposed bounded change → decision maker and review condition**. Keep facts, participant accounts and hypotheses distinguishable. [OM.P20](../patterns/OM.P20-interpret-operating-signals-and-choose-a-response.md) provides the procedure when the discrepancy changes an operating response.
 
-Compare the full burden of changing governance: preparing forecasts, reviewing permissions, reconciling reports, maintaining parallel meanings, training decision holders, transition work and displaced service. Keep lawful and agreed resource limits, acceptance criteria and independent protections in force. A lower administrative burden is not sufficient if the alternative loses a necessary allocation or service decision. Conversely, creating several new reporting systems is unnecessary when one record can preserve distinct meanings and rights.
+Compare the full burden of changing governance: preparing forecasts, reviewing permissions, reconciling reports, maintaining parallel meanings, training decision makers, transition work and displaced service. Keep lawful and agreed resource limits, acceptance criteria and independent protections in force. A lower administrative burden is not sufficient if the alternative loses a necessary allocation or service decision. Conversely, creating several new reporting systems is unnecessary when one record can preserve distinct meanings and rights.
 
-The ordinary short path is to reuse a current purpose-and-consequence map and an adequate event reconciliation. If they establish an ordinary error, correct that error without redesigning incentives. Stop when the current decision has a supported account and action or a precise missing input. Reopen affected claims after a changed decision holder, reward or allocation rule, metric definition, population, recording system or accepted commitment.
+The ordinary short path is to reuse a current purpose-and-consequence map and an adequate event reconciliation. If they establish an ordinary error, correct that error without redesigning incentives. Stop when the current decision has a supported account and action or a precise missing input. Reopen affected claims after a changed decision maker, reward or allocation rule, metric definition, population, recording system or accepted commitment.
 
 <a id="OM.M13:grounds"></a>
 ## Sources and scope of the explanation

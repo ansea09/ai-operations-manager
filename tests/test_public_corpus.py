@@ -69,6 +69,48 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
             self.assertEqual("ok", read["status"])
             self.assertIn(f"# {uid} — {title}", read["data"]["text"])
 
+    def test_operating_roles_survive_the_request_and_handoff_routes(self):
+        roles = self.read("OM.G07:operating-roles-and-work")
+        self.assertEqual("ok", roles["status"], roles)
+        for term in ("performer", "task owner", "project owner", "recipient", "decision maker"):
+            self.assertIn(f"**{term}**", roles["data"]["text"].casefold())
+
+        faces = json.loads((ROOT / "corpus/en/contracts/unit-human-faces.json").read_text())["units"]
+        # Check the same contribution where P03 sends the reader back to P02.
+        # Search terms, software workers and historical section IDs are not role claims.
+        for uid in ("OM.P01", "OM.P02", "OM.P03", "OM.P04", "OM.P05", "OM.P16"):
+            with self.subTest(unit=uid):
+                text = self.original[uid].decode().casefold()
+                self.assertIn("performer", text)
+                for view in (text, faces[uid]["when_you_need_this"], faces[uid]["what_you_get"]):
+                    self.assertNotRegex(view.casefold(), r"\b(?<!decision )(?:doer|worker|maker|builder)s?\b")
+
+        patterns = [u["metadata"] for u in self.selection["units"] if u["metadata"]["kind"] == "pattern"]
+        for meta in patterns:
+            with self.subTest(unit=meta["id"]):
+                body = self.original[meta["id"]].decode()
+                self.assertNotRegex(body, r"(?i)\bdecision[ -](?:holder|owner)s?\b")
+        handoff = next(r for m in patterns if m["id"] == "OM.P15"
+                       for r in m["relations"] if r["target"] == "OM.P16")
+        self.assertIn("person or service", handoff["result"])
+        self.assertIn("any confirmed performer", handoff["result"])
+        self.assertIn("unknown", handoff["result"])
+
+    def test_retry_conditions_survive_independent_fields(self):
+        contracts = json.loads((ROOT / "corpus/contracts/pattern-continuations.json").read_text())
+        route = next(c for c in contracts["contracts"]
+                     if (c["source"], c["target"]) == ("OM.P16", "OM.P04"))
+        meta = next(u["metadata"] for u in self.selection["units"] if u["metadata"]["id"] == "OM.P16")
+        edge = next(r for r in meta["relations"] if r["target"] == "OM.P04")
+        self.assertEqual(edge["reuse_or_stop"], route["stop_or_reuse"])
+        for field in ("receiver_use", "stop_or_reuse"):
+            with self.subTest(field=field):
+                sentence = next(s for s in route[field].split(".") if "Repeat only" in s)
+                self.assertIn("confirmed nonexecution", sentence)
+                self.assertIn("still owed", sentence)
+                self.assertIn("authoriz" if field == "receiver_use" else "current authority", sentence)
+                self.assertIn("defer a repeat", route[field])
+
     def test_prerelease_continuations_reach_the_intended_methods(self):
         rows = {r["metadata"]["id"]: r["metadata"]["relations"] for r in self.selection["units"]
                 if r["metadata"]["kind"] == "pattern"}

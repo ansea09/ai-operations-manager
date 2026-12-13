@@ -2,9 +2,9 @@
 id: OM.P14
 kind: pattern
 title: Discover and Account for Invisible Work
-version: 0.3.9
+version: 0.3.10
 language: en
-updated: 2026-12-05
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -80,10 +80,10 @@ A commit establishes a recorded repository change. It does not by itself establi
 
 1. **Fix the account to repair.** Name the decision, period and inclusion rule. Ask whether the concern is actual resource use, remaining demand, a missing enabling result or the basis of a progress claim. Retain the original recipient and outcome boundary.
 2. **Reconstruct a few consequential episodes.** Start from an actual change, support request, blocked delivery or necessary next result. Follow what participants had to do: repair a tool, prepare data, recover an environment, clarify a contract, coordinate a dependency, review, repeat a check or maintain a shared component. Searching only existing open tracker cards cannot reveal all work absent from the tracker.
-3. **Establish the work and its status.** Recover purpose, performer or responsible service, occurrence window, result, evidence and the resource contribution the decision needs. Separate an established occurrence from a reported occurrence, an unverified candidate and necessary unstarted work. Keep unknown duration unknown or bounded; do not infer it from the time between commits.
+3. **Establish the work and its status.** Identify the purpose, result, timing, evidence and resources that matter to the decision. For work already done, identify the actual performer where known. For work still needed, name the person or service responsible and any assigned performer. Leave missing assignments open. Separate an established occurrence from a reported occurrence, an unverified candidate and necessary unstarted work. Keep unknown duration unknown or bounded; do not infer it from the time between commits.
 4. **Reconcile with existing representations.** Check whether the episode is already inside a feature estimate, support allocation, shared service or another record. Count the same resource occurrence once while retaining its contributions to several results. Keep distinct genuine demands even if their labels match. Separate observed past use from remaining demand; do not add elapsed effort again to an estimate that already includes it.
 5. **Classify the purpose without presuming its worth.** Identify current delivery, enabling/maintenance work, improvement of tools or methods, correction, coordination, or another supported purpose. Ask which result or continuing condition needs it and who can judge that result. Useful enabling work is not automatically avoidable overhead; an improvement proposal is not automatically valuable.
-6. **Repair the decision at the smallest sufficient granularity.** Choose an existing work item, a bounded enabling item, a shared support allocation or an explicit observation gap. For recurring work, decide whether its ongoing load needs a resource allowance; its size requires a basis. Obtain the responsible decision about funding, priority, continuation, reassignment or stopping when needed. Recording work does not itself authorize new starts.
+6. **Repair the decision at the smallest sufficient granularity.** Choose an existing work item, a bounded enabling item, a shared support allocation or an explicit observation gap. For recurring work, decide whether its ongoing load needs a resource allowance; its size requires a basis. Ask the decision maker about funding, priority, continuation, reassignment or stopping when needed. Recording work does not itself authorize new starts.
 7. **Check the consequence and stop.** Reconcile the account without duplicates. State how the new information changes the plan, capacity assessment or interpretation, and what remains unchanged or unresolved. Stop once the receiving decision has a sufficient account; do not require a ticket for every small action.
 
 <a id="OM.P14:result"></a>

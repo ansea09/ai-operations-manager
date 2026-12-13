@@ -2,12 +2,12 @@
 id: OM.P21
 kind: pattern
 title: Reconcile Portfolio Starts, Buffers and Operating Commitments
-version: 0.1.14
+version: 0.1.15
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-12
+updated: 2026-12-13
 editorial_status: published
 distribution: public
 topics:
@@ -15,7 +15,7 @@ topics:
   - flow-capacity
   - commitments-forecasting
 intended_use: Resolve a bounded conflict among starts, continuing service, shared provision, reserves and accepted results across cases or horizons.
-receiving_result: "A comparison of feasible plans and their effects on existing commitments lets the decision holder choose what to start, hold or decline, or identify what still prevents a choice."
+receiving_result: "A comparison of feasible plans and their effects on existing commitments lets the decision maker choose what to start, hold or decline, or identify what still prevents a choice."
 applicability:
   - Individually reasonable admission, service, improvement or financial decisions cannot coexist under the same resource and protection conditions.
   - New releases create future operating demand or a proposed reallocation moves burden to another commitment or recipient.
@@ -107,7 +107,7 @@ Build work, run/service work and capability work can overlap in time while remai
 6. **Check feasibility, then compare consequences.** Use P08's necessary bounds and checked sequences for the actual windows, interruptions, predecessors and joint work. A failed ordering rules out that ordering; a violated necessary bound can rule out the whole requested combination within its assumptions. Include preparation, donor recovery, coordination and transition. Compare service, cash, quality, recovery and evidence on their own subjects. Use [OM.P12](OM.P12-compare-service-and-fallback-options.md) when whole-period economics, indivisible expense, demand or dated funding changes the choice. Do not average unlike consequences into an unsupported score or let a contribution-per-hour ranking decide accepted obligations.
 7. **Who decides which work starts?** Name the role authorized to choose among the feasible options. If that role is unclear, check the current portfolio rule or ask the person scheduling the specialists, “Who can decide which product gets this window?” Scheduling authority alone does not confer that choice. If a start would displace promised work, use the agreement to identify who can revise the promise and whose consent they need.
    - **Constructed example.** Two products need the same specialist on Tuesday. After allowing for support and mentoring, only one can start. Under the rule in this example, the portfolio owner chooses which product starts and the team lead books the specialist. Starting both would displace a promised support visit. The service agreement allows the service owner to move the visit only with the customer's consent. Until a revised date takes effect, keep the visit and ask the portfolio owner which product to start.
-   - One person may hold several roles. Use existing delegations without adding approvals. A coordinator's recommendation cannot substitute for another holder's decision. Check who may borrow a reserve, change priority, release a product or accept a handoff when the option calls for it. Independently authorized protection can proceed while the remaining conflict is resolved. Preserve existing obligations until their permitted revision takes effect.
+   - One person may hold several roles. Use existing delegations without adding approvals. A coordinator's recommendation cannot settle a choice reserved to another decision maker. Check who may borrow a reserve, change priority, release a product or accept a handoff when the option calls for it. Independently authorized protection can proceed while the remaining conflict is resolved. Preserve existing obligations until their permitted revision takes effect.
 8. **Return the disposition with an executable continuation.** State what may start, what remains held, what is preserved, the supported reason, affected recipients, remaining input or decision, and a useful review trigger. Where the task includes authorized execution, verify the actual event and receiving result before reporting it. A proposed reallocation is not implemented capacity; a revised forecast is not a revised agreement.
 
 <a id="OM.P21:read-future-workload-without-mistaking-it-for-readiness"></a>
@@ -122,7 +122,7 @@ A compact account can use these positions:
 | Provision | Actual qualified resource, occupied or reserved windows and independent protection |
 | Receiving relation | Mandatory join, acceptance, support or other condition needed for the result |
 | Alternative | Changed start, sequence, allocation or scope; displaced work and transition |
-| Disposition | Supported choice or exact gap, actual holder, remaining obligation and review condition |
+| Disposition | Supported choice or exact gap, decision maker, remaining obligation and review condition |
 
 Only maintain detail that can affect the decision. Normalize within each resource and calendar before comparing demands. A count of projects or the longest average elapsed column does not establish how much qualified provision is required. Conditional future scenarios should remain distinct; do not silently sum mutually exclusive options as though all are committed, or ignore simultaneous obligations because they have different sponsors.
 
@@ -131,7 +131,7 @@ An analytical comparison horizon need not be a common deadline. Use a real integ
 For software packages, use the [team workload and progress example](../overview/software-operations.md#OM.G09:help-or-replan) to decide whether to help now or revise the portfolio. If a shared component or test window determines the sequence, check [what gates development and delivery](../overview/software-operations.md#OM.G09:portfolio-dependencies) and [when the agreed project plan sets package order](../overview/software-operations.md#OM.G09:critical-chain-software).
 
 <a id="OM.P21:reallocate-only-the-provision-the-receiver-can-use"></a>
-## Reallocate only the provision the receiver can use
+## Reallocate only the provision the recipient can use
 
 Check the donor's current and prospective work, skill, access, setup and hand-back before lending a person or window. Determine whether the receiving work requires joint help or permits independent execution. Include any retained supervision, specialist review and recovery of interrupted donor work. A transfer from a low-risk project can create a later acceptance conflict that its current color does not show.
 
@@ -146,12 +146,12 @@ Group customers only where their starting date, terms or service needs materiall
 
 When choosing the mix of paid work, contribution per hour on one scarce resource can help if there is attainable demand, the same resource limits both arrangements and the others can absorb the new load. A second scarce skill, a purchased capacity block or displaced sales can reverse that ranking. Compare the whole feasible plans over the same dates: sales less the costs that actually vary with those sales, changes in operating expense, and any additional investment. Preserve previously accepted orders when sequencing the selected work. The number of tickets closed does not establish sales. [Throughput Economics, scope of the ratio](../../bibliography.md#OM.G08:throughput-economics-2019)
 
-For each feasible schedule, show the payer's available funds when a required payment falls due. Include the terms and dates for receipts, the obligations those funds must already cover, and who can authorize a purchase or provide financing. If intake fits but a second month's support collides with an existing promise, return the schedule conflict to the service owner. If the calendar fits but an advance would arrive too late, return the dated shortfall to the funding decision holder. Reopen the affected option when provision, authority or terms change. See the [worked capacity and funding comparison](../cases/OM.C03-portfolio-starts-and-operating-load.md#OM.C03:customer-cohorts-and-cash) and [MA.8 on customer economics over time](https://fpf.tools/MA.8).
+For each feasible schedule, show the payer's available funds when a required payment falls due. Include the terms and dates for receipts, the obligations those funds must already cover, and who can authorize a purchase or provide financing. If intake fits but a second month's support collides with an existing promise, return the schedule conflict to the service owner. If the calendar fits but an advance would arrive too late, return the dated shortfall to the funding decision maker. Reopen the affected option when provision, authority or terms change. See the [worked capacity and funding comparison](../cases/OM.C03-portfolio-starts-and-operating-load.md#OM.C03:customer-cohorts-and-cash) and [MA.8 on customer economics over time](https://fpf.tools/MA.8).
 
 <a id="OM.P21:result"></a>
 ## Return and stopping boundary
 
-The decision holder should be able to use one short account:
+The decision maker should be able to use one short account:
 
 > **Choice and conflict:** the proposed local action and the wider result it threatens. **Basis:** the simultaneous work, future load, current terms and protected conditions used. **Alternatives:** the checked arrangements and where each moves burden. **Return:** the supported reconfiguration, bounded continuation, refusal or unresolved decision. Say who decides which work starts, who can allocate the time and, if a promise would change, who can authorize the revision. Include the next useful action. Where authority is unclear, leave the affected decision open and specify which rule to check or whom to ask. **Review:** the changed condition that could reopen this result.
 

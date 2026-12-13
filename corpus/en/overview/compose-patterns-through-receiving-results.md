@@ -2,9 +2,9 @@
 id: OM.G04
 kind: guide
 title: Compose Patterns through Receiving Results
-version: 0.16.0
+version: 0.16.1
 language: en
-updated: 2026-12-11
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -62,7 +62,7 @@ Which question is still open?
 | Question | What to do with the answer |
 | --- | --- |
 | What decision or purpose prompted this request? | [OM.P01](../patterns/OM.P01-recover-and-test-the-initial-intent.md) returns the confirmed purpose and when it applied, or the plausible readings and what each changes. |
-| What contribution does this recipient need from the worker, and by when? | [OM.P02](../patterns/OM.P02-ground-and-qualify-a-work-request.md) establishes the assignment, its grounds and how far the worker can proceed. |
+| What contribution does this recipient need from the performer, and by when? | [OM.P02](../patterns/OM.P02-ground-and-qualify-a-work-request.md) establishes the assignment, its grounds and how far the performer can proceed. |
 | What will the parties count as delivery? | [OM.P03](../patterns/OM.P03-frame-the-agreed-result.md) identifies the agreed result, criteria for the presented version, the accepting authority and outstanding terms. |
 
 Start at any of these questions. At any stage, use [OM.P04](../patterns/OM.P04-qualify-the-evidence.md) when the decision depends on what a record establishes. Use [OM.P05](../patterns/OM.P05-support-the-claim.md) when the recipient needs the author's reasoning from the premises to a conclusion. A sufficient current agreement, directly applicable record or already justified conclusion can settle its own question.
@@ -211,7 +211,7 @@ Keep one customer need separate from each contact or ticket. If an unresolved ne
 
 Separate what created the queue (`onset`), what keeps it from draining after normal capacity returns (`persistence` when arrivals match usable completions) and what makes it grow (`amplification` from rework or status returns).
 
-Removing the original disruption stops new onset, while zero net drain margin (`completions - arrivals = 0`) leaves the accumulated items waiting indefinitely. Check daily arrivals, rework returns and usable completions over the recovery window before assuming another hidden outage is active.
+With zero net drain margin (`completions - arrivals = 0`), the backlog stays the same size over the interval. The waiting items can change. If one new request arrives and the oldest leaves each day, two waiting requests can both leave within two days while the queue still contains two. Check arrivals, rework returns and usable completions to explain the size of the backlog. Check service order and individual ages to establish which requests are still waiting.
 
 - Someone must decide how to drain the remaining queue or distinguish continuing causes. Read [OM.P06](../patterns/OM.P06-discriminate-the-operating-constraint.md). A bounded queue-balance diagnosis separating onset, persistence and amplification, with the feasible drain or admission response.
 - Several readiness, window or variably arriving demands could explain why items still wait. Read [OM.M02](../models/OM.M02-readiness-variability-and-queueing.md). A timeline comparing item readiness, qualified windows and net drain capacity across the recovery interval.
@@ -223,7 +223,7 @@ Compare time saved in drafting or coding against added review queue wait, larger
 
 Faster generation at an unconstrained step can shift effort and waiting onto scarce reviewers, shared test environments or batched release gates, while showcased wins often select easier tasks. Track end-to-end elapsed time, review age and rework on comparable eligible work rather than generated volume.
 
-- Effort or waiting may have shifted from makers into review, exceptions or upkeep. Read [OM.M08](../models/OM.M08-local-automation-and-displaced-burden.md). A role-by-role comparison of total minutes, review queue impact and recurring upkeep per accepted result.
+- Effort or waiting may have shifted from performers to reviewers, exception handlers or maintainers. Read [OM.M08](../models/OM.M08-local-automation-and-displaced-burden.md). A role-by-role comparison of total minutes, review queue impact and recurring upkeep per accepted result.
 - Pipeline, DORA or tracker charts need qualification after an AI or release-gate change. Read [OM.G18](software-delivery-telemetry.md). A qualified software telemetry check separating coding speed from review wait, batch holding and deployment rework.
 - The team wants a worked ledger reconciling faster coding with longer release lead time. Read [OM.C04](../cases/OM.C04-reconciling-flow-and-dora-signals.md). A step-by-step case walkthrough separating truncated Git clocks, batch wait and downstream review bottlenecks.
 
@@ -243,7 +243,7 @@ An unagreed transfer of shared specialist hours can lift one queue's completion 
 
 What result was promised, to whom and on what authority? Check the latest scope, remaining work, capacity and calendar against the forecast used at the time.
 
-- The date still needs a forecast, a commitment decision or both. Read [OM.P09](../patterns/OM.P09-reconcile-scope-forecast-and-promise.md). A scoped forecast or bounded scenario, with assumptions and the commitment decision for the authorized recipient.
+- The date still needs a forecast, a commitment decision or both. Read [OM.P09](../patterns/OM.P09-reconcile-scope-forecast-and-promise.md). A scoped forecast or bounded scenario, with assumptions and the commitment decision for the authorized decision maker.
 - The immediate question is whether anyone accepted or changed an agreement. Read [OM.P04](../patterns/OM.P04-qualify-the-evidence.md). A qualified account of what the dated agreement or message establishes and what is still unknown.
 
 <a id="OM.G04:unaccounted-work"></a>
@@ -265,7 +265,7 @@ Check the initiating observation, the person who will use the result and existin
 <a id="OM.G04:approval-wait"></a>
 ### Who owns the next step while this work waits for approval?
 
-Check whether the receiving person or queue accepted this version and whether the agreed time or trigger for the next action has arrived. If responsibility is established and the action is not yet due, keep the existing arrangement while its conditions hold.
+Check whether a person or service accepted responsibility for the next action on this version. Has the agreed time or trigger arrived? If responsibility is established and the action is not yet due, keep the existing arrangement while its conditions hold.
 
 Should we follow up now or wait until the agreed review time? [Decide whether to follow up now](#OM.G04:diagnostic-assess-waiting).
 
@@ -362,7 +362,7 @@ Through MCP, request the compact directory with `get_table_of_contents(publicati
 | method_refs | OM.P15, OM.P16 |
 | example_section | OM.G04:contrast-assess-waiting |
 
-Unsure who accepted this version? Use [OM.P15](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md) to prepare a handoff inquiry. The message identifies the version and asks the receiving team to confirm responsibility for the next action.
+Unsure who is responsible for continuing work on this version? Use [OM.P15](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md) to prepare a handoff inquiry. The message identifies the version and asks the receiving team to confirm responsibility for the next action.
 
 <a id="OM.G04:contrast-ground-request"></a>
 ## Example: an empty description with or without sufficient grounds
@@ -427,7 +427,7 @@ What did the manager do that allowed the last release to proceed? Distinguish mi
 <a id="OM.G04:give-each-operational-connection-a-receiving-meaning"></a>
 ## Give each operational connection a receiving meaning
 
-An explanatory or bibliographic link can simply help understanding. When a link proposes a next operation, recover its **trigger, source result, target input, preserved conditions, remaining question, receiver/use and stop or reuse condition**. A required input may be known absent or not yet established; the dependency survives, while readiness differs. An optional alternative is not a prerequisite. Two methods can overlap or complement each other without either requiring the other's result.
+An explanatory or bibliographic link can simply help understanding. When a link proposes a next operation, recover its **trigger, source result, target input, preserved conditions, remaining question, recipient/use and stop or reuse condition**. A required input may be known absent or not yet established; the dependency survives, while readiness differs. An optional alternative is not a prerequisite. Two methods can overlap or complement each other without either requiring the other's result.
 
 The source result must name its subject/version, evidence and relevant time. The target input must match that result's actual content and qualification. Preserve the commitments, human/service protections, source limits and configuration conditions on which the continuation relies. Record any new preparation, execution, review or support burden. Knowing what would fit does not establish allocation, permission, accepted responsibility or performance.
 
@@ -450,7 +450,7 @@ An alternative must answer the same question. P18 can replace a wider P17 inquir
 
 The other types carry understanding: `explains` supplies an explanatory contribution; `illustrates` supplies an example; `shows_boundary` identifies a particular limit; `tests_hypothesis` connects a described inquiry to the candidate model it can discriminate. None of these types asserts a completed test or its outcome. Keep the note with the edge so that the contribution and limit remain recoverable.
 
-The continuation contracts always show result supply from producer to consumer. Their `metadata_edge` and `direction` identify how this relates to the unit metadata. Thus the P16-to-P07 contract exposes the result supply behind **P07 `requires_result` P16**. It does not add the reverse prerequisite or require a new P16 run. Independently authored edges can point both ways for different reasons; no symmetric or transitive edge follows automatically.
+The continuation contracts always show result supply from the method supplying the result to the method that uses it. Their `metadata_edge` and `direction` identify how this relates to the unit metadata. Thus the P16-to-P07 contract exposes the result supply behind **P07 `requires_result` P16**. It does not add the reverse prerequisite or require a new P16 run. Independently authored edges can point both ways for different reasons; no symmetric or transitive edge follows automatically.
 
 These relations describe possible uses of the material. Their conditions are not evaluated by the files, and a valid kind pair does not establish a true relation. Compare the actual result with the receiving procedure, preserve its evidence limits and governing obligations, and stop when the question is settled. A known absent result and an unresolved result both leave the dependent claim open while independently supported work can continue. The [constructed relation cases](../../contracts/relation-examples.json) give accepted and rejected uses for review; their expected answers are authored examples.
 
@@ -473,7 +473,7 @@ Change one condition and inspect the dependent route. If the first case is alrea
 <a id="OM.G04:review-a-composed-method-from-the-recipient-s-position"></a>
 ## Review a composed method from the recipient's position
 
-Start a development case with ordinary language and raw evidence, without the intended method title. Check whether the chosen operation can produce the result the receiver needs. After a material input changes, check whether the agent preserves valid prior results and revises the affected continuation. Trace the eventual work product and its acceptance basis; listing several correct pattern IDs is insufficient.
+Start a development case with ordinary language and raw evidence, without the intended method title. Check whether the chosen operation can produce the result the recipient needs. After a material input changes, check whether the agent preserves valid prior results and revises the affected continuation. Trace the eventual work product and its acceptance basis; listing several correct pattern IDs is insufficient.
 
 When assessing how a pattern works in practice, identify who used it, in which cases, what result the recipient obtained and under which conditions. Record counterexamples and alternative explanations for the observed outcome. A neutral explanatory model need not be discarded because it is not an intervention.
 

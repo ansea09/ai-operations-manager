@@ -2,12 +2,12 @@
 id: OM.P08
 kind: pattern
 title: Protect Shared Capacity and Control Release
-version: 0.3.0
+version: 0.3.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-11
+updated: 2026-12-13
 editorial_status: published
 distribution: public
 topics:
@@ -185,7 +185,7 @@ Use the following content only where it changes the control decision; an existin
 | Size basis | Replenishment path, demand/variation assumptions, resource calendar and protection sought; a local design, not a universal number |
 | Events | What actually consumes, replenishes or returns provision, with counting and readiness rules |
 | Observation | Current quantity, as-of time, coverage and the condition that makes the account stale |
-| Response | Trigger, available action, decision holder, detection/routing time and last useful response window |
+| Response | Trigger, available action, decision maker, detection/routing time and last useful response window |
 | Borrowing and recovery | Whether the rule permits another use, the work displaced, recall/hand-back conditions and evidence of restored protection |
 
 Replay the rule against an adequate normal sequence and a consequential adverse case. A ready-item count can be suitable for a similar mix; for unequal items inspect remaining demand on the actual resource. The same margin cannot be consumed independently by several predecessor branches. Replenishment that arrives after starvation or recovery that finishes after the acceptance window does not provide timely protection.
@@ -229,7 +229,7 @@ In a constructed case, local assistance requires one specialist-hour plus fiftee
 
 Schedule maintenance and workload estimates have a cost. Use only the resolution that can alter the next start or promise, while preserving material windows, identities and protections. An elaborate optimal schedule can become obsolete before use; a checked adequate one may be sufficient.
 
-Stop at the feasible continuation, established impossibility or exact remaining gap needed by the decision owner. Scheduling authority does not automatically include changing a WIP cap, acceptance rule, protected condition or client promise. Already authorized protective response remains available under its own rule, with its resource consequences recorded.
+Stop at the feasible continuation, established impossibility or exact remaining gap needed by the decision maker. Scheduling authority does not automatically include changing a WIP cap, acceptance rule, protected condition or client promise. Already authorized protective response remains available under its own rule, with its resource consequences recorded.
 
 Reopen affected operations and shared-resource neighbours when a duration basis, ready time, return, capability, calendar, interruption rule, mix, batch arrangement or acceptance event changes. Preserve useful unaffected results. Observe the original waiting population as well as internal flow, so an apparent improvement is not merely a moved boundary.
 

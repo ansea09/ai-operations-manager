@@ -2,9 +2,9 @@
 id: OM.P05
 kind: pattern
 title: Support the Claim
-version: 0.1.0
+version: 0.1.1
 language: en
-updated: 2026-12-11
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -27,7 +27,7 @@ relations:
   - type: continues_with
     target: OM.P02
     note: Return to the request when the argument establishes that the same wording supports different assignments.
-    condition: The requester still needs to choose the worker's contribution.
+    condition: The requester still needs to choose the performer's contribution.
     result: The claim, its grounds and the distinct consequence of each possible assignment.
     reuse_or_stop: If the assignment is clear, deliver the argument directly to the person who needs it.
   - type: continues_with
@@ -35,19 +35,19 @@ relations:
     note: A reviewer can open the short objection procedure directly from a completed claim.
     condition: A reviewer disputes a particular part of an existing claim and the answer could change a recipient's decision.
     result: The claim version, disputed premise or step, the objection and its consequence for the decision.
-    reuse_or_stop: Use an applicable earlier finding. The decision holder who commissioned the opinion can receive it directly.
+    reuse_or_stop: Use an applicable earlier finding. The decision maker who commissioned the opinion can receive it directly.
   - type: continues_with
     target: OM.P12
     note: Compare service options using what the argument establishes about admissibility or feasibility.
     condition: The conclusion removes a service option or makes its feasibility or admissibility conditional, and a choice remains.
     result: The argument, its assumptions, its scope and the affected options.
-    reuse_or_stop: Deliver the conclusion directly to the decision holder if no comparison remains.
+    reuse_or_stop: Deliver the conclusion directly to the decision maker if no comparison remains.
   - type: continues_with
     target: OM.P11
     note: Present the reasoning with the version on which an acceptance decision is due.
     condition: The proof itself is an agreed deliverable or the applicable acceptance criterion requires it.
     result: The offered version, the argument, its assumptions and the boundary of its conclusion.
-    reuse_or_stop: The authorized recipient applies the agreed criterion. An ordinary working conclusion can go straight to its recipient.
+    reuse_or_stop: The person authorized to accept the proof applies the agreed criterion. An ordinary working conclusion can go straight to its recipient.
 ---
 
 # OM.P05 — Support the Claim
@@ -55,7 +55,7 @@ relations:
 <a id="OM.P05:use"></a>
 ## What would the recipient have to take on trust?
 
-A source may establish exactly what was recorded. A worker who concludes that a service can cover another group, or that a cheaper check will give the same answer, owes the recipient the step from those facts to that conclusion. Use this method whenever that step matters. Begin with premises that are already established. If one applicable record directly answers the question, deliver that answer with its scope. Use [Qualify the Evidence](OM.P04-qualify-the-evidence.md) when what the record establishes is itself disputed.
+A source may establish exactly what was recorded. An author who concludes that a service can cover another group, or that a cheaper check will give the same answer, owes the recipient the step from those facts to that conclusion. Use this method whenever that step matters. Begin with premises that are already established. If one applicable record directly answers the question, deliver that answer with its scope. Use [Qualify the Evidence](OM.P04-qualify-the-evidence.md) when what the record establishes is itself disputed.
 
 <a id="OM.P05:procedure"></a>
 ## Build the argument around the decision
@@ -77,11 +77,11 @@ Consider a cheaper offer of two per department. In one snapshot, the first four 
 <a id="OM.P05:handoff"></a>
 ## Who needs the conclusion?
 
-For a working decision, deliver the conclusion, premises, assumptions and their implications to its owner. If the argument changes which service options remain feasible or admissible, take those consequences into [Compare Service and Fallback Options](OM.P12-compare-service-and-fallback-options.md). If the proof itself was promised or an acceptance criterion requires it, present its particular version to the authorized acceptor in [Verify Acceptance and Closure](OM.P11-verify-acceptance-and-closure.md).
+For a working decision, deliver the conclusion, premises, assumptions and their implications to the decision maker. If the argument changes which service options remain feasible or admissible, take those consequences into [Compare Service and Fallback Options](OM.P12-compare-service-and-fallback-options.md). If the proof itself was promised or an acceptance criterion requires it, present its particular version to the person authorized to accept it in [Verify Acceptance and Closure](OM.P11-verify-acceptance-and-closure.md).
 
 An argument can also reveal a choice in the assignment. Suppose an operator followed a routing rule that sends a request to Sales and only Service can execute it. The rule was followed and the request still needed forwarding. The requester can now decide whether to commission a compliance check, an examination of the routing rule, or both. Pass that distinction to [Ground and Qualify a Work Request](OM.P02-ground-and-qualify-a-work-request.md) if the contribution is still open.
 
-A reviewer can start with a claim written by someone else. For a material objection, identify the version, the disputed premise or inferential step, and what would change for the recipient. Open the [short objection procedure](OM.P04-qualify-the-evidence.md#OM.P04:objection-short) with that information. For example, a rollout record establishes that export is enabled for pilot accounts. An account outside the pilot where export is disabled refutes a claim of coverage for all accounts. The author can retain the pilot finding, withdraw the wider claim and return the disposition to the decision holder who requested it.
+A reviewer can start with a claim written by someone else. For a material objection, identify the version, the disputed premise or inferential step, and what would change for the recipient. Open the [short objection procedure](OM.P04-qualify-the-evidence.md#OM.P04:objection-short) with that information. For example, a rollout record establishes that export is enabled for pilot accounts. An account outside the pilot where export is disabled refutes a claim of coverage for all accounts. The author can retain the pilot finding, withdraw the wider claim and return the disposition to the decision maker who requested it.
 
 <a id="OM.P05:attribution"></a>
 ## Source

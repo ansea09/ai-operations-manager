@@ -2,12 +2,12 @@
 id: OM.C03
 kind: case
 title: Portfolio Build, Run and Protected Capacity
-version: 0.1.5
+version: 0.1.6
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-02
+updated: 2026-12-13
 editorial_status: published
 distribution: public
 topics:
@@ -59,10 +59,10 @@ The other supplied facts are:
 | Existing run service | Sixteen E-hours: Monday 09:00–13:00 and Tuesday–Friday 09:00–12:00 |
 | Protected reserve | Tuesday–Friday 16:00–17:00, four E-hours in total, unavailable to discretionary build or training under the supplied rule; its protected response is feasible in these windows |
 | Previous build availability | Monday 13:00–17:00 and Tuesday–Friday 12:00–16:00: twenty E-hours |
-| Package Q | Seventeen E-hours of engineering, validly interruptible at the stated block boundaries with no extra setup under the supplied method, followed by one hour of joint acceptance with receiver O |
+| Package Q | Seventeen E-hours of engineering, validly interruptible at the stated block boundaries with no extra setup under the supplied method, followed by one hour of joint acceptance with recipient O |
 | Acceptance | O is available Friday 15:00–16:00; all other acceptance inputs and permissions are supplied; earlier independent completion of a child does not replace this event |
 | New run obligation after launch | Six additional recurring E-hours: Tuesday, Wednesday and Thursday 12:00–14:00; it is distinct from the existing sixteen hours and must continue from this week |
-| Authority | Existing and new run service, reserve and Q's accepted terms remain in force. The portfolio owner cannot unilaterally cancel them. Relevant holders can consider a qualified handoff or a revised agreement; neither is already performed |
+| Authority | Existing and new run service, reserve and Q's accepted terms remain in force. The portfolio owner cannot unilaterally cancel them. The decision makers for those commitments can consider a qualified handoff or a revised agreement; neither is already performed |
 
 The forty-hour total is an effective calendar assumption for this teaching example, not a universal working-week or utilization target. The four-hour reserve is supplied by this scenario's policy, not recommended as ten percent for other operations. No overtime or absent qualified substitute is added implicitly.
 
@@ -88,7 +88,7 @@ The training can use Monday 13:00–15:00 and Friday 12:00–14:00. R has matchi
 
 `40 − 16 existing run − 6 new run − 4 reserve − 4 training = 10 build hours`.
 
-The transition therefore cannot preserve Q's original deadline with E alone. Starting training may be a reasonable future-capability choice, but requires an actual disposition for Q and any other affected work. A possible agreement to accept Q next week is a proposal until the relevant holder and recipient establish it. If they cannot revise the promise, this handoff branch remains insufficient for the present obligation; another current remedy is still needed.
+The transition therefore cannot preserve Q's original deadline with E alone. Starting training may be a reasonable future-capability choice, but requires an actual disposition for Q and any other affected work. A possible agreement to accept Q next week is a proposal until the authorized decision maker and the recipient establish it. If they cannot revise the promise, this handoff branch remains insufficient for the present obligation; another current remedy is still needed.
 
 Suppose that the qualification result, access and receiving responsibility are subsequently established for R, and that Q is validly moved to an otherwise identically provisioned later week. In this changed scenario R performs the new run duty Tuesday–Thursday 12:00–14:00. The supported method also retains two hours of joint E–R review each week, Tuesday and Wednesday 14:00–15:00. R has all eight required hours, without displacing another service. This review is additional to R's six service hours and is counted on both calendars.
 
@@ -109,7 +109,7 @@ This is a feasible continuing arrangement for the supplied later week. It is not
 <a id="OM.C03:alternative-b-independent-qualified-provision-is-already-available"></a>
 ## Alternative B: independent qualified provision is already available
 
-Change one premise: R already has supported competence, access and accepted responsibility for the six-hour run duty, with the Tuesday–Thursday 12:00–14:00 windows independently available. The method requires no E training, review or continuing supervision for this scope. The service holder can make the handoff effective before Tuesday under the existing rule.
+Change one premise: R already has supported competence, access and accepted responsibility for the six-hour run duty, with the Tuesday–Thursday 12:00–14:00 windows independently available. The method requires no E training, review or continuing supervision for this scope. The service owner can make the handoff effective before Tuesday under the existing rule.
 
 Under these explicit conditions the new run duty consumes R's provision rather than E's. E retains the baseline twenty-hour build availability, and the baseline seventeen-hour engineering sequence plus Friday 15:00–16:00 acceptance fits the original week. This is a positive supported option. It must not be rejected merely because a previous handoff scenario required training.
 
@@ -132,7 +132,7 @@ If the new launch instead retires an old six-hour service duty using the same re
 <a id="OM.C03:receiving-product-and-follow-through"></a>
 ## Receiving product and follow-through
 
-Return the scoped conflict, the four-hour original deficit, the transition's ten-hour build limit, the later qualified-handoff witness, and the independently qualified current alternative. Name each missing qualification, handoff or promise decision and what may already proceed under current authority. The service holder receives the handoff proposal; the commitment holder receives the changed outlook and remedy options; the resource owner receives the actual schedules and protected windows.
+Return the scoped conflict, the four-hour original deficit, the transition's ten-hour build limit, the later qualified-handoff witness, and the independently qualified current alternative. Name each missing qualification, handoff or promise decision and what may already proceed under current authority. The service owner receives the handoff proposal. The decision maker authorized to revise the commitment receives the changed outlook and remedy options; the resource owner receives the actual schedules and protected windows.
 
 If authorized action follows, verify qualification, accepted responsibility, changed terms where required, actual work and matching acceptance separately. Preserve the original promise for later assessment. An operational launch, a handoff decision and fulfillment of Q are different events. Repeat this review only when a consequential premise changes.
 

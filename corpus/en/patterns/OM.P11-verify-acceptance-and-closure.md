@@ -2,9 +2,9 @@
 id: OM.P11
 kind: pattern
 title: Verify Acceptance and Closure
-version: 0.2.0
+version: 0.2.1
 language: en
-updated: 2026-12-11
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -18,7 +18,7 @@ applicability:
 source_refs:
   - id: AOM-PUBLIC-CORPUS
     description: M05 and M10 distinguish recorded events from acceptance and preserve evidence for unchanged scope. P15 and P18 address responsibility and actual use. The depot example is an AOM construction.
-receiving_result: The decision owner gets a closure note naming the accepted scope, matching evidence, open obligations and the next authorized action.
+receiving_result: The decision maker gets a closure note naming the accepted scope, matching evidence, open obligations and the next authorized action.
 relations:
   - type: uses_model
     target: OM.M05
@@ -95,4 +95,4 @@ If the record confirms timely access and the supervisor accepts South revision 3
 <a id="OM.P11:handoff"></a>
 ## What belongs in the closure note?
 
-The decision owner gets a closure note naming the accepted scope, matching evidence, open obligations and the next authorized action. If responsibility for that action is uncertain, use [OM.P15](OM.P15-reconcile-handoffs-and-recover-orphaned-work.md). If actual use matters beyond acceptance, use [OM.P18](OM.P18-trace-a-work-product-into-actual-use.md). Stop when the recipient can act on the supported disposition.
+The decision maker gets a closure note naming the accepted scope, matching evidence, open obligations and the next authorized action. If responsibility for that action is uncertain, use [OM.P15](OM.P15-reconcile-handoffs-and-recover-orphaned-work.md). If actual use matters beyond acceptance, use [OM.P18](OM.P18-trace-a-work-product-into-actual-use.md). Stop when the recipient can act on the supported disposition.

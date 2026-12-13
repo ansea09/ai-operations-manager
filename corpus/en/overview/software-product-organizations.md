@@ -2,12 +2,12 @@
 id: OM.G14
 kind: guide
 title: "Product Organizations: Product Management & Product Operations"
-version: 0.3.0
+version: 0.3.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-03
+updated: 2026-12-13
 editorial_status: published
 distribution: public
 topics:
@@ -65,7 +65,7 @@ Identify the users, the work the change would enable and the observable result f
 
 Customers who joined under the same offer at a similar time may have comparable onboarding and support needs. Separate groups where contract terms, age or usage change the work. Put each group's onboarding, migrations, renewals, support and retirement obligations on the operating calendar. Place the payments due alongside the obligations on their actual dates. An offer announced to new customers leaves earlier entitlements in place until the applicable terms change.
 
-Compare admitting the new group now with a smaller or later launch. Check the shared specialist during the peak, cash available before the first receipt and the service earlier customers can still receive. Give the decision holder the feasible launch terms, the resource or funding decision that remains and the condition that would make another option preferable. [Portfolio reconciliation](../patterns/OM.P21-reconcile-portfolio-starts-buffers-and-operating-commitments.md) · [Worked cohort and cash comparison](../cases/OM.C03-portfolio-starts-and-operating-load.md#OM.C03:customer-cohorts-and-cash)
+Compare admitting the new group now with a smaller or later launch. Check the shared specialist during the peak, cash available before the first receipt and the service earlier customers can still receive. Give the decision maker the feasible launch terms, the resource or funding decision that remains and the condition that would make another option preferable. [Portfolio reconciliation](../patterns/OM.P21-reconcile-portfolio-starts-buffers-and-operating-commitments.md) · [Worked cohort and cash comparison](../cases/OM.C03-portfolio-starts-and-operating-load.md#OM.C03:customer-cohorts-and-cash)
 
 <a id="OM.G14:product-operations"></a>
 ## Product Operations & Enablement: where does the team's practice break down?
@@ -91,7 +91,7 @@ Suppose four comparable requests completed this path in the four weeks before th
 
 Check one unfamiliar request that requires a different decision while preserving the AI tools, references and access ordinary PMs will have. Observe what the PM recognises and does before any coaching prompt and what engineering can decide. If only coached participants succeed, budget qualified coaching for a supported rollout or adjust the learning task and check again. If the same missing context recurs across experienced users, repair the tool or access and recheck that part. Compare cohorts by starting capability, work mix, support and observation period. Recheck after an interval if the decision depends on retained use.
 
-Return a recommendation to the rollout decision holder. They could extend to teams with comparable conditions when engineering receives a usable result and support fits the actual budget, narrow the rollout to a supported group, repair the failing step, or stop further investment. Record what would reverse that choice and when it can be reviewed. Trace any claimed financial benefit to an attainable use of released capacity, an avoidable payment or a supported transaction. For a product-wide service or release question, the [general Software Operations guide](software-operations.md#OM.G09:choose-the-method) remains available. [Test a Practice Change](../patterns/OM.P13-test-a-practice-change-and-decide-what-to-keep.md) · [Verify Practice Adoption](../patterns/OM.P19-establish-and-verify-practice-adoption.md)
+Return a recommendation to the rollout decision maker. They could extend to teams with comparable conditions when engineering receives a usable result and support fits the actual budget, narrow the rollout to a supported group, repair the failing step, or stop further investment. Record what would reverse that choice and when it can be reviewed. Trace any claimed financial benefit to an attainable use of released capacity, an avoidable payment or a supported transaction. For a product-wide service or release question, the [general Software Operations guide](software-operations.md#OM.G09:choose-the-method) remains available. [Test a Practice Change](../patterns/OM.P13-test-a-practice-change-and-decide-what-to-keep.md) · [Verify Practice Adoption](../patterns/OM.P19-establish-and-verify-practice-adoption.md)
 
 <a id="OM.G14:assistant-action"></a>
 ## Can the assistant publish the weekly customer update?

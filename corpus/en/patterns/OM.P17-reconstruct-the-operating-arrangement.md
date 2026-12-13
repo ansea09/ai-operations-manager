@@ -2,9 +2,9 @@
 id: OM.P17
 kind: pattern
 title: Reconstruct the Operating Arrangement
-version: 0.3.10
+version: 0.3.11
 language: en
-updated: 2026-12-05
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -58,7 +58,7 @@ Start with one named decision, result and interval. The first useful product is 
 <a id="OM.P17:mechanism"></a>
 ## Mechanism and alternatives
 
-A local account can hide a shared specialist, an external prerequisite, a return for correction or the final receiver's acceptance. Combining such accounts can then overstate capacity or treat local completion as delivery. The discrepancy may instead be only a difference in presentation: two views can answer different questions without either being false. Resolve the discrepancy that changes the current decision.
+A local account can hide a shared specialist, an external prerequisite, a return for correction or the final recipient's acceptance. Combining such accounts can then overstate capacity or treat local completion as delivery. The discrepancy may instead be only a difference in presentation: two views can answer different questions without either being false. Resolve the discrepancy that changes the current decision.
 
 Keep the stream of customer cases distinct from work that creates or changes their tools. Releasing a reusable component can enable many later cases; it is not a new performance of that development work for each customer case. A product class, its released version, deployed instances and the recipient's use have different boundaries. Follow the connection needed now and leave an immaterial distant business effect unresolved.
 
@@ -135,7 +135,7 @@ Reopen the affected account after a changed receiving condition, route, resource
 <a id="OM.P17:grounds"></a>
 ## Checks and grounds
 
-OPS.11.1 by Anatoly Levenchuk, FPF Library, supplies receiving-result construction, route/resource distinctions, shared-participant reconciliation, sufficient detail and conditional comparison. A.3.2.DE supplies the description-use discipline: expose operations, inputs, reasons and stops needed by the receiver. Their complete bodies were read through MCP FPF Tools in snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`; pinned sources appear above. See the [source licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
+OPS.11.1 by Anatoly Levenchuk, FPF Library, supplies receiving-result construction, route/resource distinctions, shared-participant reconciliation, sufficient detail and conditional comparison. A.3.2.DE supplies the description-use discipline: expose operations, inputs, reasons and stops needed by the recipient. Their complete bodies were read through MCP FPF Tools in snapshot `20261125T054841Z-7b084255babf17c2`, commit `423f9d3fef92bafec7b092b910e8ce056a0f607d`; pinned sources appear above. See the [source licensing notice](https://github.com/ailev/FPF/blob/423f9d3fef92bafec7b092b910e8ce056a0f607d/LICENSING.md).
 
 The reconstruction procedure and example are an authored application, not a claim to implement all OPS.11.1 dependencies. Evaluation scenarios must test reconstruction from raw accounts, shared resources, legitimate compact reuse and a materially changed receiving condition.
 

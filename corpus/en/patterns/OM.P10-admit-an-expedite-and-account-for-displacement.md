@@ -2,9 +2,9 @@
 id: OM.P10
 kind: pattern
 title: Decide What Can Wait When Urgent Work Comes In
-version: 0.3.1
+version: 0.3.2
 language: en
-updated: 2026-12-11
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -14,7 +14,7 @@ topics:
   - commitments-forecasting
   - service-portfolio
 intended_use: Decide whether a new urgent task should go first, what the team can do in time, and how to pick up any work it interrupts.
-receiving_result: "The person doing the work knows what to do next. Anyone responsible for a job that moves knows when it can resume and which promise may need to change."
+receiving_result: "The performer knows what to do next. For a displaced task, the task owner gets the return window or the missing condition and the promise that may need to change."
 applicability:
   - A request marked urgent competes with work already booked or under way, and waiting may have a real consequence.
   - The team has already switched tasks, or repeated rush requests leave it unclear whose work can go first.
@@ -52,7 +52,7 @@ relations:
   - type: continues_with
     target: OM.P16
     note: Help the person returning to an interrupted job recover their next step.
-    condition: Time is available to resume, but the person doing the work is unsure where they left off or what to do next.
+    condition: Time is available to resume, but the performer is unsure where they left off or what to do next.
     result: The interrupted job and its version, the time available and what is still owed.
     reuse_or_stop: If the next step is clear and authorized, take it. Record the restart when the work actually resumes.
 ---
@@ -86,7 +86,7 @@ The age of a request, the seniority of the person asking and the number of remin
 ## Should you expedite the new task?
 
 1. **Compare the options that can actually work.** Can the task wait for its usual turn? Is a qualified person free, or is there time set aside for just this kind of request? Check what cover would remain if you used it. If someone must switch tasks, find the earliest point where they can safely stop what they’re doing. When several jobs need the same person or equipment, [check their windows together](OM.P08-protect-shared-capacity-and-control-release.md).
-2. **Make the decision within the authority you have.** Move the new task ahead, keep it in the queue, defer it until a named condition is met, or decline it. A team lead might accept a fix and put it first while the engineer still needs access and approval to release it. Tell whoever can provide the missing input or permission exactly what is needed and by when. An emergency rule can authorize a particular exception. Its other limits still apply. If the rule delegates the choice to the person doing the work, they can make it. If it leaves competing priorities unresolved, tell the decision owner what would happen if each job had to wait.
+2. **Make the decision within the authority you have.** Move the new task ahead, keep it in the queue, defer it until a named condition is met, or decline it. A team lead might accept a fix and put it first while the engineer still needs access and approval to release it. Tell whoever can provide the missing input or permission exactly what is needed and by when. An emergency rule can authorize a particular exception. Its other limits still apply. If the rule delegates the choice to the performer, they can make it. If it leaves competing priorities unresolved, tell the decision maker what would happen if each job had to wait.
 3. **Give any interrupted work a way back.** Identify the job and slot it will lose. Find out what must be saved before stopping, how much work is left, what must be checked again, when the team can finish, and when the recipient can review it. A paused job may still count against the WIP limit. If you’re reconstructing a switch that already happened, [compare the original booking with the actual sequence](../models/OM.M06-expedites-displacement-and-commitment-churn.md) before attributing a delay to the urgent task.
 4. **Deal with any promise that is now at risk.** Give the person responsible for it the original terms, the revised forecast and the options still open. Notify the affected recipient in time to act and confirm receipt if the agreement requires it. If a new date is needed, [take the options to whoever can revise the commitment](OM.P09-reconcile-scope-forecast-and-promise.md). The agreement determines what makes a change effective. Until then, the original promise stands.
 
@@ -100,7 +100,7 @@ Suppose an analyst puts an investigation aside to respond to an incident. Bookin
 <a id="OM.P10:constructed-example-response-now-promise-decision-separately"></a>
 ## How a 45-minute response can delay acceptance by 75 minutes
 
-**Worked example.** At 10:00 a specialist has two hours left on a customer job. The team and customer have agreed on sign-off by 12:15. The customer has set aside 12:00–12:15 to review the work. An incident comes in. The standing rule authorizes this specialist to respond, and the response must be complete by 11:00. The specialist has access and is available until 14:00. The response takes 45 minutes, including verification.
+**Worked example.** At 10:00 a specialist has two hours left on a customer job. The specialist is the performer. The service owner is also the task owner for this customer job and remains responsible during any interruption. The team and customer have agreed on sign-off by 12:15. The customer has set aside 12:00–12:15 to review the work. An incident comes in. The standing rule authorizes this specialist to respond, and the response must be complete by 11:00. The specialist has access and is available until 14:00. The response takes 45 minutes, including verification.
 
 The WIP limit is two jobs. The customer job still occupies one slot while it is paused. The second slot is free for the incident. In this example the specialist needs 15 minutes to leave the customer job at a safe stopping point and another 15 to pick it up again.
 
@@ -112,7 +112,7 @@ The WIP limit is two jobs. The customer job still occupies one slot while it is 
 | 11:15–13:15 | Finish the two hours of customer work. |
 | 13:15–13:30 | The customer can check and accept the result **if this slot is available and confirmed**. |
 
-The incident takes 45 minutes. Stopping and restarting add 30. Acceptance could now finish at 13:30, **75 minutes later** than the agreed 12:15. The service owner checks for other claims on the later slot and contacts the customer. The incident rule allows the specialist to act immediately. The 12:15 commitment stands until a new time takes effect under the service agreement.
+The incident takes 45 minutes. Stopping and restarting add 30. Acceptance could now finish at 13:30, **75 minutes later** than the agreed 12:15. As task owner, the service owner checks for other claims on the later slot and contacts the customer. The incident rule allows the specialist to act immediately. The 12:15 commitment stands until a new time takes effect under the service agreement.
 
 A third job arriving while both places are occupied must wait unless a separate exception applies. A place opens when the incident reaches the release point defined by the WIP rule. The estimate of 11:00 is a forecast of when that might happen.
 
@@ -130,7 +130,7 @@ If rush requests repeatedly override a stated priority, trace a few actual decis
 
 Set the next check early enough to change course. If you were asked for a decision, your part can end once the people responsible know what to do or which decision is still open. If you also own the response, check its actual result before closing it. Service may be back while a repair, verification or required investigation is still open. Leave each outstanding job with someone who can act on it. Follow the interrupted job through its actual restart and acceptance if those are part of your responsibility.
 
-Revisit the decision if the consequence of waiting changes, access or a shared slot is lost, the response fails, or a new acceptance window or agreement becomes available. If waiting for the scheduled check would use up the last chance to act, alert the decision holder now. Use actual cases to estimate the cost of interruption before setting aside a permanent allowance for urgent work.
+Revisit the decision if the consequence of waiting changes, access or a shared slot is lost, the response fails, or a new acceptance window or agreement becomes available. If waiting for the scheduled check would use up the last chance to act, alert the decision maker now. Use actual cases to estimate the cost of interruption before setting aside a permanent allowance for urgent work.
 
 <a id="OM.P10:grounds"></a>
 ## Sources

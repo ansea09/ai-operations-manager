@@ -2,9 +2,9 @@
 id: OM.M05
 kind: model
 title: Records, Acceptance and Metric Distortion
-version: 0.1.4
+version: 0.1.5
 language: en
-updated: 2026-11-30
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -68,7 +68,7 @@ The relevant record can be a small table or an existing account. The model does 
 <a id="OM.M05:mechanisms-and-their-implications"></a>
 ## Mechanisms and their implications
 
-**A recorded state substitutes for a different event.** A worker finishes a check and closes its record; a report treats that closure as acceptance of the whole release. Required integration or review remains unfinished. The count now overstates the required result. The closure can be accurate for the local activity while the stronger interpretation is wrong.
+**A recorded state substitutes for a different event.** A performer finishes a check and closes its record; a report treats that closure as acceptance of the whole release. Required integration or review remains unfinished. The count now overstates the required result. The closure can be accurate for the local activity while the stronger interpretation is wrong.
 
 **The measurement boundary moves.** A team starts its cycle-time clock at a later admission step or resets it when a case returns. Reported internal duration falls while the same customer waits from the original request. A genuine reduction in interference can also make service faster; distinguish that mechanism from merely relocating the measured interval.
 
@@ -78,7 +78,7 @@ The relevant record can be a small table or an existing account. The model does 
 
 **Recovery changes the completion cohort.** When an old case finally completes, its long residence enters the sample. Completed cycle time rises even though that case no longer waits. The increase is real for the new completion cohort, but interpreting it as a worsening of the current service mechanism requires more evidence.
 
-**Dispatch is mistaken for accepted responsibility.** A sender marks a handoff complete, while no receiver or standing service rule has accepted the necessary next action. The downstream result waits outside an effectively managed queue. This can cause actual delay, not merely a misleading report. A late acknowledgement, a valid standing queue obligation, deliberate deferral, an unready input or unavailable capacity can produce similar records; [OM.P15](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md) distinguishes them.
+**Dispatch is mistaken for accepted responsibility.** A sender marks a handoff complete, while no recipient or standing service rule has accepted the necessary next action. The downstream result waits outside an effectively managed queue. This can cause actual delay, not merely a misleading report. A late acknowledgement, a valid standing queue obligation, deliberate deferral, an unready input or unavailable capacity can produce similar records; [OM.P15](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md) distinguishes them.
 
 The first five mechanisms primarily concern observation and interpretation. They can influence real work if a decision based on the metric changes admission, priorities, staffing or acceptance. That further causal link must be reconstructed; it does not follow from an incorrect chart alone.
 
@@ -98,7 +98,7 @@ The first five mechanisms primarily concern observation and interpretation. They
 | A real method or capacity change improved service | Comparable receiving boundaries and populations show improvement, with a supported change in work or provision |
 | The completion mix changed without worsening service | Original open cases, their ages and their eventual acceptance explain the shifted completed cohort |
 | A target changed selection or recording behavior | The actual target consequence and a time-ordered adaptation support that additional path; use OM.M13 |
-| Responsibility was already accepted by a standing queue rule | The rule applies to this input and receiver, even though a manual acknowledgement is absent |
+| Responsibility was already accepted by a standing queue rule | The rule applies to this input and recipient, even though a manual acknowledgement is absent |
 
 <a id="OM.M05:constructed-case-an-apparent-slowdown-during-recovery"></a>
 ## Constructed case: an apparent slowdown during recovery

@@ -2,9 +2,9 @@
 id: OM.P04
 kind: pattern
 title: Qualify the Evidence
-version: 0.3.1
+version: 0.3.2
 language: en
-updated: 2026-12-12
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -121,7 +121,7 @@ For each condition that could change the decision, identify the record and the p
 
 **Constructed case example.** An address correction was ordered in two registers. The first has confirmed execution. For the second, match the original instruction ID, person and intended new address against the execution source. An execution record showing the correction was applied establishes that outcome. Check the remaining obligation and closure conditions. Definitive non-execution allows a still-required repeat under current authority, followed by a result check. An acknowledgment of receipt, a timeout or an empty log with a reporting delay leaves execution open. Give the discrepancy to a named reconciler and defer a repeat.
 
-Give an established finding back to the person who needs it. When it changes the worker’s assignment or supports only inquiry, take the bounded fact and remaining gap to [OM.P02](OM.P02-ground-and-qualify-a-work-request.md). When it changes the deliverable the parties can agree to, take it to [OM.P03](OM.P03-frame-the-agreed-result.md). If an accepting party asked about a disputed record for a known criterion, return the finding for that version to [OM.P11](OM.P11-verify-acceptance-and-closure.md). One applicable record can settle the decision directly.
+Give an established finding back to the person who needs it. When it changes the performer’s assignment or supports only inquiry, take the bounded fact and remaining gap to [OM.P02](OM.P02-ground-and-qualify-a-work-request.md). When it changes the deliverable the parties can agree to, take it to [OM.P03](OM.P03-frame-the-agreed-result.md). If an accepting party asked about a disputed record for a known criterion, return the finding for that version to [OM.P11](OM.P11-verify-acceptance-and-closure.md). One applicable record can settle the decision directly.
 
 <a id="OM.P04:objection-short"></a>
 ## Resolve a material objection
@@ -132,12 +132,12 @@ A reviewer can start here with an existing claim, including one received from [O
 | --- | --- |
 | A fact | Find the observation that would distinguish the two accounts. Reuse a matching record if it already answers the question. |
 | An inference | Give the author the accepted premises and a counterexample or missing step. A flag enabled for pilot accounts supports a claim about those accounts. One disabled account outside the pilot refutes a claim about every account while leaving the pilot finding intact. |
-| The applicable rule | Send its wording, disputed boundary and case to the competent holder of the rule. For example, confirming a representative's document leaves open which changes its mandate covers. |
-| A choice the rule leaves open | Send the admissible options and their consequences to the decision owner. |
+| The applicable rule | Send its wording, disputed boundary and case to the person authorized to interpret the rule. For example, confirming a representative's document leaves open which changes its mandate covers. |
+| A choice the rule leaves open | Send the admissible options and their consequences to the decision maker. |
 
 For a dispute about selecting administrative cases under a rule, identify who may revise the rule and who may accept the list produced under it. Use [the transaction profile’s authority check](../overview/case-transaction-operations.md#OM.G16:parties-and-authority) when either assignment needs to be established.
 
-The author can correct, narrow, withdraw or retain the affected conclusion with reasons. Return the reviewer's finding on this version, the part that still applies and the owner of any open question. If the decision owner commissioned the review, give them the finding directly. When acceptance requires expert review, pass the finding and its limits to the authorized recipient in [OM.P11](OM.P11-verify-acceptance-and-closure.md).
+The author can correct, narrow, withdraw or retain the affected conclusion with reasons. Return the reviewer's finding on this version, the part that still applies and who will resolve any open question. If the decision maker commissioned the review, give them the finding directly. When acceptance requires expert review, pass the finding and its limits to the person authorized to accept the result in [OM.P11](OM.P11-verify-acceptance-and-closure.md).
 
 <a id="OM.P04:claim-reach-and-selection-traps"></a>
 ## Match claim reach and screen for selection traps
@@ -199,13 +199,13 @@ Resource use requires another construction. For one resource's occupied fraction
 <a id="OM.P04:aggregate-and-select-the-useful-view"></a>
 ### Aggregate and select the useful view
 
-Construct a throughput series over the declared calendar. Assign zero only when coverage establishes no eligible accepted output; mark an unobserved period unknown. A completed-residence distribution uses its declared completion cohort. An aging list contains the still-open population at the specified as-of time. Return both when a completed-only account could conceal waiting relevant to the decision.
+Construct an accepted throughput series over the declared calendar. Assign zero only when coverage establishes no eligible accepted output. Mark an unobserved period unknown. A cancellation can contribute to the departure rate while accepted throughput remains zero. A completed-residence distribution uses its declared completion cohort. An aging list contains the still-open population at the specified as-of time. Return both when a completed-only account could conceal waiting relevant to the decision.
 
 A cumulative entry/exit view can reconstruct WIP under the balance above. A multi-stage cumulative flow diagram needs a consistent route, transition meaning and treatment of returns. Repeated crossings are visits, not automatically new cases. If a changing workflow cannot support the chosen cumulative construction, report the relevant event or population series under its actual meaning rather than repairing the picture by deleting events. [OM.G03](../concepts/read-flow-charts-and-test-the-explanation.md) develops interpretation only when the chart helps the question.
 
 For a common fixed population over an empty-to-empty interval, its population-time area equals the sum of all departed episodes' residence times. With departures present, mean population equals departure rate multiplied by their mean residence. The rate is accepted-output throughput only if every departure is a qualifying acceptance. On an arbitrary cut window, completed residence times generally omit initially present or unfinished exposure; do not force the completed-only shortcut to equal the window average. Zero departures give no completed mean, rather than a mean of zero. [OM.C02](../cases/OM.C02-reconstructing-a-flow-from-events.md) works this calculation and its changed conditions.
 
-When several work items or pull requests are grouped into one batched release, keep batch-holding wait visible: record the clock from both the earliest and the latest included item separately from the duration of deploying the batch itself. Do not add stage medians (P50) across consecutive segments (`P50(A) + P50(B)` does not equal `P50(A + B)`), especially when the counted unit changes from individual items to releases. If a mandatory gate, review or smoke check was added or changed mid-period, split the historical series at that rule change instead of combining two operating regimes into one summary.
+When several work items or pull requests are grouped into one batched release, keep batch-holding wait visible: record the clock from both the earliest and the latest included item separately from the duration of deploying the batch itself. Do not add stage medians (P50) across consecutive segments (`P50(A) + P50(B)` need not equal `P50(A + B)`), especially when the counted unit changes from individual items to releases. If a mandatory gate, review or smoke check was added or changed mid-period, split the historical series at that rule change instead of combining two operating regimes into one summary.
 
 <a id="OM.P04:result"></a>
 ## Return and ordinary short path
@@ -221,7 +221,7 @@ For a routine acceptance question with matching current evidence, verify the app
 
 **A record is late.** A tracker says a check finished at 18:00. The matching instrument record establishes successful completion for the required candidate at 15:00, while 18:00 is the entry time. Use 15:00 for the established work event and retain the recording delay. This does not establish customer acceptance if a later review is required. If the instrument record concerns another candidate, it no longer resolves this claim.
 
-**A missing time does not erase an output.** A complete acceptance extract establishes three qualifying results during Monday, but their start times were not collected. Monday's throughput is three under that acceptance rule. Their cycle times remain unresolved. Requiring starts before reporting the known count would discard useful evidence without improving it.
+**A missing time does not erase an output.** A complete acceptance extract establishes three qualifying results during Monday, but their start times were not collected. Monday's accepted output is three results, an accepted throughput of three per day for that day. Their cycle times remain unresolved. Requiring starts before reporting the known count would discard useful evidence without improving it.
 
 **An interval settles one question.** Work began at hour 2, was still underway at hour 6 and is known completed by hour 9. Its duration is greater than four and at most seven hours under these observations. A seven-hour duration limit is met; a five-hour limit remains unresolved. An exact endpoint matters only if the receiving decision needs it. Do not choose the midpoint and call it observed.
 

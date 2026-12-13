@@ -2,9 +2,9 @@
 id: OM.P09
 kind: pattern
 title: Reconcile Scope, Forecast and Promise
-version: 0.3.0
+version: 0.3.1
 language: en
-updated: 2026-12-11
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -79,13 +79,13 @@ Keep three statements separate. A target says what the parties want. A forecast 
 6. **Calculate reproducibly.** Retain the normalized series, calendar, data window/as-of, scope, sampling unit, dependence assumptions, horizon, implementation, and results. For simulation also retain seed, number of draws, quantile convention and any unfinished paths at the horizon. For fixed horizon H, calculate the mass `P(K >= k)` for “at least k.” For fixed N, use the first period cumulative output reaches N. A high percentile of output is not a high-confidence minimum output. Do not discard trials that have not completed or report them as finishing at the horizon.
 7. **Check prediction quality within available evidence.** At historical cutoffs use only information then available, forecast the later interval and compare with its observed outcome under the same acceptance/calendar rule. Report the number and horizons of checks, misses, coverage limits and regime differences. If the model/window was chosen using those outcomes, they are development evidence; use separate later windows before claiming independent calibration. Overlapping windows are not independent replications. More simulation draws reduce simulation error, not historical uncertainty or model bias.
 8. **Inspect aging work where it changes the result.** Show still-open items and their waiting origin, relevant age, known blocker and next available response. A percentile of completed durations is not an unchanged probability for an item already older than much of that sample. Do not subtract age from an old service expectation and retain its claimed probability. Choose an adequate conditional model or a bounded case review; old age alone does not authorize an expedite.
-9. **Prepare or make the service decision under its authority.** Present feasible options: preserve, narrow, move the date, supply an available resource, refuse the new request or resolve a specific missing result. Include effects on existing recipients and required conditions/actions. If the holder already has authority under standing terms, no new ceremonial approval is required. If agreement is required, the forecast and recommendation remain proposals until that agreement is established; an internal replan does not release the earlier obligation.
+9. **Prepare or make the service decision under its authority.** Present feasible options: preserve, narrow, move the date, supply an available resource, refuse the new request or resolve a specific missing result. Include effects on existing recipients and required conditions/actions. If the decision maker already has authority under standing terms, no new ceremonial approval is required. If agreement is required, the forecast and recommendation remain proposals until that agreement is established; an internal replan does not release the earlier obligation.
 10. **Set an actionable review condition.** Work backward from the last useful response time, including detection, routing/decision, resource availability and recovery/acceptance. Recompute only affected forecasts when the basis changes. If no remaining response can preserve the promise, return that consequence and supported alternatives now instead of scheduling a review after the useful window.
 
 <a id="OM.P09:result"></a>
 ## Return and sufficient short path
 
-Give the decision holder **required scope and accepted-result boundary → current terms → source series or bounded schedule → calculation and model conditions → forecast/scenario and calibration limits → feasible service options → authorized disposition or outstanding decision → review condition**. The data and settings can be an attachment to the existing service record; a new reporting system is optional.
+Give the decision maker **required scope and accepted-result boundary → current terms → source series or bounded schedule → calculation and model conditions → forecast/scenario and calibration limits → feasible service options → authorized disposition or outstanding decision → review condition**. The data and settings can be an attachment to the existing service record; a new reporting system is optional.
 
 For a known small job fitting an already supported service arrangement, confirm its scope, slot and governing terms and stop. For insufficient data, a supported deterministic alternative or explicit unresolved answer is a complete result for the bounded inquiry. “Unknown” is preferable to a fabricated probability.
 
@@ -121,7 +121,7 @@ for horizon in (2, 3):
 
 At two days the total-output counts for `K = 0, 1, 2, 3, 4` are `1, 4, 6, 4, 1`, among 16 equally weighted paths. Thus the toy-model mass for at least two is `11/16 = 68.75%`, and for at least one is `15/16 = 93.75%`. At three business days, ending Tuesday 1 December, at least two occurs in `57/64 = 89.0625%` of paths. These are exact consequences of the stated resampling model, not measured probabilities of the real future.
 
-The service owner receives this illustrative calculation with its weak historical basis and can request a more defensible history/model or use an independently supported resource scenario. It supplies no actual customer commitment. In a real case, an authorized holder would compare the supported options with the service terms and consequences, then agree the chosen scope/date and conditions through the existing commitment relation.
+The service owner receives this illustrative calculation with its weak historical basis and can request a more defensible history/model or use an independently supported resource scenario. It supplies no actual customer commitment. In a real case, an authorized decision maker would compare the supported options with the service terms and consequences, then agree the chosen scope/date and conditions through the existing commitment relation.
 
 **Changed condition — unknown coverage:** if Monday's extract is missing, its count is unknown. The four-value calculation is no longer supported. If Monday is merely removed, `[1, 2, 1]` gives a two-day total of at least two in every resampling path, illustrating the distortion; that conditional model is not evidence that the omitted day had positive output.
 

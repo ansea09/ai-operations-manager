@@ -2,9 +2,9 @@
 id: OM.P13
 kind: pattern
 title: Test a Practice Change and Decide What to Keep
-version: 0.1.8
+version: 0.1.9
 language: en
-updated: 2026-12-02
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -62,7 +62,7 @@ Compare retaining current practice, changing one condition, accepting a bounded 
 <a id="OM.P13:inputs"></a>
 ## Minimum inputs
 
-- The named practice or candidate account, edition, operating use, decision holder and current alternative.
+- The named practice or candidate account, edition, operating use, decision maker and current alternative.
 - The requested claim: actual occurrence, usability, fit, burden, causal effect, retention or another bounded result.
 - Current evidence with its population, conditions, observation window, failures and missing observations.
 - For new work: feasible participants and resources, permitted scope, support, continuing commitments, protection, fallback and stop conditions.

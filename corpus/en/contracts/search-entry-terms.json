@@ -1,6 +1,6 @@
 {
   "schema_version": "aom-search-entry-terms-v1",
-  "dictionary_version": "1.20.1",
+  "dictionary_version": "1.20.2",
   "definition": "An entry term is a reader's wording that can lead to an authored operating question. It is a discovery aid, not a synonym assertion, diagnosis, or instruction to apply a method.",
   "maintenance_rule": "An editor adds or changes an entry only with an observed wording problem, an available authored source section, an ordinary example, a boundary example, and a regression check. Keep the list small; review terminology with changes to its source sections. Do not add private case text.",
   "matching_rule": "Match complete case-insensitive word sequences in the original query. Show at most two matching entries and two short English queries per entry. Working questions use the listed English word forms. A question matches an explicit phrase or one clue from each group in a rule, in any order. A single ambiguous symptom is insufficient. Exclusions apply to the whole question. Never change the submitted query automatically.",
@@ -1929,7 +1929,7 @@
         {
           "unit": "OM.P09",
           "when": "The date still needs a forecast, a commitment decision or both.",
-          "work_product": "A scoped forecast or bounded scenario, with assumptions and the commitment decision for the authorized recipient."
+          "work_product": "A scoped forecast or bounded scenario, with assumptions and the commitment decision for the authorized decision maker."
         },
         {
           "unit": "OM.P04",
@@ -2420,7 +2420,7 @@
     {
       "section": "OM.G04:approval-wait",
       "question": "Who owns the next step while this work waits for approval?",
-      "check": "Check whether the receiving person or queue accepted this version and whether the agreed time or trigger for the next action has arrived. If responsibility is established and the action is not yet due, keep the existing arrangement while its conditions hold.",
+      "check": "Check whether a person or service accepted responsibility for the next action on this version. Has the agreed time or trigger arrived? If responsibility is established and the action is not yet due, keep the existing arrangement while its conditions hold.",
       "decision_guide": {
         "label": "Decide whether to follow up now",
         "section": "OM.G04:diagnostic-assess-waiting"
@@ -2628,7 +2628,7 @@
       "choices": [
         {
           "unit": "OM.P15",
-          "when": "Unsure who accepted this version?",
+          "when": "Unsure who is responsible for continuing work on this version?",
           "work_product": "The message identifies the version and asks the receiving team to confirm responsibility for the next action."
         }
       ]
@@ -2775,7 +2775,7 @@
       "choices": [
         {
           "unit": "OM.M08",
-          "when": "Effort or waiting may have shifted from makers into review, exceptions or upkeep.",
+          "when": "Effort or waiting may have shifted from performers to reviewers, exception handlers or maintainers.",
           "work_product": "A role-by-role comparison of total minutes, review queue impact and recurring upkeep per accepted result."
         },
         {
@@ -3000,7 +3000,7 @@
         "OM.G04:software-search-entry-points",
         "OM.G09:choose-the-method"
       ],
-      "ordinary_example": "A completed review has no identified receiver for the next required action.",
+      "ordinary_example": "A completed review has no identified person or service responsible for the next action.",
       "boundary_example": "Completed work is already in an owned queue under an agreed continuation policy."
     },
     {
@@ -3155,7 +3155,7 @@
         "OM.G04:software-search-entry-points",
         "OM.G09:choose-the-method"
       ],
-      "ordinary_example": "A completed test result does not identify the next required action or its receiver.",
+      "ordinary_example": "A completed test result does not identify the next required action or who is responsible for it.",
       "boundary_example": "A quality signal needs interpretation before anyone chooses an intervention."
     },
     {

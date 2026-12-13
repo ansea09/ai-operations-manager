@@ -2,9 +2,9 @@
 id: OM.P12
 kind: pattern
 title: Compare Service and Fallback Options
-version: 0.2.0
+version: 0.2.1
 language: en
-updated: 2026-12-11
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -49,7 +49,7 @@ relations:
 <a id="OM.P12:use"></a>
 ## Use this when
 
-A service owner must choose between continuing, accelerating, narrowing, deferring or changing how a result is supplied. A cheaper local operation may leave total payments unchanged; a profitable new order may displace a current promise; an earlier result may need money before the customer pays. The useful return is a comparison the actual decision holder can use, with each option's service, feasibility, burden, money and conditions visible.
+A service owner must choose between continuing, accelerating, narrowing, deferring or changing how a result is supplied. A cheaper local operation may leave total payments unchanged; a profitable new order may displace a current promise; an earlier result may need money before the customer pays. The useful return is a comparison the actual decision maker can use, with each option's service, feasibility, burden, money and conditions visible.
 
 Use a short comparison when the relevant differences are already known. A whole-period resource and economic account is needed when alternatives compete for the same provision, change expense blocks or affect one another's demand. Existing adequate schedule, financial and service results can supply those answers without being recreated here.
 
@@ -63,7 +63,7 @@ Compare the actual current arrangement with serious attainable alternatives. The
 <a id="OM.P12:inputs"></a>
 ## Minimum inputs
 
-- The receiving result, acceptance and service conditions, decision holder, operation boundary and common comparison period.
+- The receiving result, acceptance and service conditions, decision maker, operation boundary and common comparison period.
 - Current accepted work, continuing support, necessary protection, unfinished work and material consequences after the period.
 - For each option: actual demand or its stated uncertainty, route, resource windows, competent provision, transition/recovery work and displaced results.
 - Payment and receipt conditions, avoidability, expense blocks, dates and available funding when money affects the choice.
@@ -85,13 +85,13 @@ An unknown input can leave a bounded option conditional. Do not invent demand, p
 <a id="OM.P12:information-before-commitment"></a>
 ## Can a check change the decision before the offer expires?
 
-Identify the last point at which the decision holder can still choose differently. Give them the actions available today, the specific observation a check could supply, and what they could do after each result, including an inconclusive one. Compare acting now with waiting for that observation. Include the check's cost, the service or specialist time it consumes and any option that expires during the wait. If every result leads to the same action, or the result will arrive after commitment, stop the inquiry for this decision. It can still inform a later purchase or rollout.
+Identify the last point at which the decision maker can still choose differently. Give them the actions available today, the specific observation a check could supply, and what they could do after each result, including an inconclusive one. Compare acting now with waiting for that observation. Include the check's cost, the service or specialist time it consumes and any option that expires during the wait. If every result leads to the same action, or the result will arrive after commitment, stop the inquiry for this decision. It can still inform a later purchase or rollout.
 
-**Constructed example.** A verification provider offers a slot until Friday noon. Booking it commits the buyer to a nonrefundable charge. A Thursday replay using an existing test window can establish whether the current service meets the customer's acceptance condition. If it passes, decline the offered slot; if it fails, the authorized buyer can book the slot while it is available. If the replay is inconclusive, use the agreed service fallback or return the unresolved exposure to the decision holder before noon. Compare the replay's burden and delay with what could actually be avoided or protected. If the identical replay first reports on Monday, decide on Friday using the evidence then available, or secure different terms before relying on the replay.
+**Constructed example.** A verification provider offers a slot until Friday noon. Booking it commits the buyer to a nonrefundable charge. A Thursday replay using an existing test window can establish whether the current service meets the customer's acceptance condition. If it passes, decline the offered slot; if it fails, the authorized buyer can book the slot while it is available. If the replay is inconclusive, use the agreed service fallback or return the unresolved exposure to the decision maker before noon. Compare the replay's burden and delay with what could actually be avoided or protected. If the identical replay first reports on Monday, decide on Friday using the evidence then available, or secure different terms before relying on the replay.
 
 When the option is to hold a **free specialist window** for a possible later request, first remove the hours already promised or protected for incident response. Compare the attainable result from the request in hand with what holding the remaining window preserves, when that window expires, and what happens if no other request appears. If the likelihood of later demand is unknown, show which demand or value would reverse the choice and leave its likelihood open. The portfolio owner's preference for a future request cannot free an already committed window. [PSDA.9 — test which assumptions change the choice](https://fpf.tools/PSDA.9)
 
-**Constructed options.** A service owner can offer a pilot-only release or enable export across both branches. The argument from [OM.P05](OM.P05-support-the-claim.md) establishes that the flag reaches pilot accounts only, under the current configuration. Remove an all-accounts offer that assumes this flag enables everyone. Keep the pilot and the staffed fallback in the comparison, with their capacity and receiving conditions. Evidence of a separately configured rollout for the second branch reopens only that option. If the owner asked solely whether today's flag reaches the second branch, send the conclusion directly.
+**Constructed options.** A service owner can offer a pilot-only release or enable export across both branches. The counterexample in [OM.P05](OM.P05-support-the-claim.md) rules out a claim that every account already has access. For this comparison the complete rollout record also shows that the current flag enables only pilot accounts, all in the first branch. Remove an all-accounts offer that relies on this flag alone. Keep the pilot and the staffed fallback in the comparison, with their capacity and receiving conditions. Evidence of a separately configured rollout for the second branch reopens that option. Without a mapping from accounts to branches, leave branch coverage open.
 
 <a id="OM.P12:result"></a>
 ## Return and short path
@@ -119,7 +119,7 @@ Keeping only the current base remains available at 3,000. Both purchases raise t
 
 Suppose 1,000 is available on day 1 after current obligations have been funded, with no further receipts before day 30. The 13-service option needs 780 on day 10, so its additional cash sequence is 1,000 → 220 → 2,820 after receiving 2,600. Its net cash change is 1,820. The engineering-only option already lacks 800 for its day-1 block payment; the two-block option lacks 1,400 on that date. Their later input payments of 960 and 1,200 also need timely funding. Day-30 receipts cannot fund the earlier payments. A favorable final period result grants neither cash nor spending permission.
 
-**Changed demand or commitment:** if the customer has already been promised all 20 services this month, the 13-service option is not an admissible replacement until the actual decision holders agree to change that promise. Show the funded service alternative or the unresolved conflict. If a purchased block is already paid and noncancelable, retain its expense in the whole-period account but compare the remaining future changes from the new baseline.
+**Changed demand or commitment:** if the customer has already been promised all 20 services this month, the 13-service option is not an admissible replacement until the actual decision makers agree to change that promise. Show the funded service alternative or the unresolved conflict. If a purchased block is already paid and noncancelable, retain its expense in the whole-period account but compare the remaining future changes from the new baseline.
 
 **Changed labor terms:** reducing ten salaried hours while salary is unchanged confirms no payroll cash saving. Reducing ten externally purchased hours at 50 each saves 500 only if those hours can actually be canceled under the supplied terms, no minimum block remains payable and required service/replacement work is still covered. The labor label alone establishes neither answer.
 

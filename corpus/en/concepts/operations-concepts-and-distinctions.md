@@ -2,12 +2,12 @@
 id: OM.G07
 kind: guide
 title: Operations Concepts and Distinctions
-version: 0.2.4
+version: 0.3.0
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-05
+updated: 2026-12-13
 editorial_status: published
 distribution: public
 topics:
@@ -45,6 +45,28 @@ relations:
 
 Use this index when a word hides a distinction that can change the decision. Recover what the word refers to in the present operation, then read the linked method for its procedure and conditions. The definitions organize AOM usage; they do not replace a service's actual agreement, measurement rule or authority. The [purpose and architecture guide](../overview/operations-management-purpose-and-architecture.md) connects the terms into the work of an operations manager.
 
+<a id="OM.G07:operating-roles-and-work"></a>
+## Who does the work, who is responsible and who can decide?
+
+Start with the result someone needs, the boundary of the work and the decision due now. A request can lead to several tasks. A task can involve several operations, each with its own performer, inputs, method and usable window. An operation can produce a version of a work product, provide a service or maintain a condition. Identify the recipient and the intended use of each result that matters to the decision.
+
+| Question | Name to use in this handbook | What establishes the answer? |
+| --- | --- | --- |
+| Who asked for the result? | **Requester** | The request and the scope in which that party acted. The **initiator** is the originator of the request or purpose. A requester may be acting for someone else. |
+| Who does this operation? | **Performer** | State the operation. A plan identifies a proposed performer, an assignment identifies the assigned performer, and evidence of execution identifies the actual performer. The three may differ. |
+| Who is responsible for the whole task? | **Task owner** | An assignment or standing rule covers the task through its agreed end, including any required follow-up. A tracker assignee may cover just one step. |
+| Who is responsible for the project result? | **Project owner** | The applicable project mandate defines the result and the extent of responsibility. Check separately who can change scope, funding or a joint commitment. |
+| Who must continue this case now? | **Person or service responsible for the next action** | The applicable transfer rule and evidence for this case and version. A service can accept work into its queue before an individual performer or time slot is known. |
+| Who owes the result to another party? | **Party responsible for the agreed result** | The agreement and any effective transfer of obligations. A provider may engage a partner to perform the work while retaining its obligation. |
+| Who needs to use the result? | **Recipient** | Identify the particular result, use and time. A customer, payer, requester or beneficiary may have another role in the same case. |
+| Who can make this choice? | **Decision maker** | Identify the decision and the rule conferring authority at the relevant time. For acceptance, name the person authorized to accept that version or the standing rule that settles it. A reviewer supplies a judgment within the review scope. |
+
+One participant can hold several roles. Name only those that affect the decision. State the scope and duration of an assignment when either matters. A change of performer can leave the task, its owner and the original waiting time intact. A change of owner requires evidence that responsibility transferred. Keep an unknown assignment open.
+
+**Example.** A service accepts an address correction. The task owner must see the correction through both registers. A performer with read access compares them today. Another performer may have to make the authorized write tomorrow. The recipient needs a correct address by noon. A match in both registers could already satisfy that condition if the agreement requires only the correct state. A promise to carry out and verify a specific change needs evidence of that action.
+
+A **rule** specifies what applies under stated conditions. An **event** is something that happened, such as a shift accepting a handoff. A **state** can hold over an interval, such as waiting for a write window. A **record** describes a claim about a rule, event or state. Its value as evidence depends on what the source can establish for this question. Check the applicable version, period and scope. For a measurement, also name the population, unit, clock and decision it informs. Use [P02](../patterns/OM.P02-ground-and-qualify-a-work-request.md) to settle the assignment, [P03](../patterns/OM.P03-frame-the-agreed-result.md) to agree the result and [P15](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md) to check a transfer.
+
 <a id="OM.G07:operating-result-and-receiving-use"></a>
 ## Operating result and receiving use
 
@@ -62,7 +84,7 @@ A request may require several items and a final join. Counting both the parent r
 <a id="OM.G07:work-product-and-acceptance-basis"></a>
 ## Work product and acceptance basis
 
-A **work product** is something the work produces or changes for a recipient's use. A test report, an executable package and a set of sample data each qualify. Each has its own identity and check for suitability. Its **acceptance basis** states the conditions under which the specified recipient can accept that result. A description of an intended product, a produced version and an accepted version remain distinguishable.
+A **work product** is something the work produces or changes for a recipient's use. A test report, an executable package and a set of sample data each qualify. Each has its own identity and check for suitability. Its **acceptance basis** states the criteria and authority for accepting that version. The person who can accept it may differ from the recipient who will use it. A description of an intended product, a produced version and an accepted version remain distinguishable.
 
 Define the immediate product at a useful boundary. An inquiry can validly return a supported uncertainty or negative finding; it need not produce the implementation that the inquiry was meant to inform. Use [P16](../patterns/OM.P16-select-a-method-and-prepare-the-next-step.md) to prepare the product and [P15](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md) to reconcile its receiving transition.
 
@@ -120,7 +142,7 @@ Elapsed days do not establish person-hours. Completed-case durations omit still-
 <a id="OM.G07:throughput-and-accepted-output"></a>
 ## Throughput and accepted output
 
-In a flow account, **throughput** is an exit rate for a declared population and interval. **Accepted output** counts results meeting the selected receiving completion condition. If cancellation also removes an item from the open population, total departures and accepted output differ. In an economic comparison, a monetary contribution uses its own definition and costs; it cannot be substituted for a work-item count.
+In a flow account, **throughput** is an exit rate for a declared population and interval. The **departure rate** counts all exits per unit of time. **Accepted output** counts results meeting the selected receiving completion condition. **Accepted throughput** divides that count by the duration of the observation window. If cancellation also removes an item from the open population, total departures and accepted output differ. In an economic comparison, a monetary contribution uses its own definition and costs; it cannot be substituted for a work-item count.
 
 Retain units, populations and event meanings when combining quantities. [P04](../patterns/OM.P04-qualify-the-evidence.md) and [C02](../cases/OM.C02-reconstructing-a-flow-from-events.md) develop flow accounting; [P12](../patterns/OM.P12-compare-service-and-fallback-options.md) develops a common-period operating comparison.
 
@@ -149,7 +171,7 @@ Why does Steve Tendon call the DBR buffer a **time buffer**? On his board, work 
 
 The TameFlow **MOVE buffer** protects a different event: delivery of the target scope by the agreed date. Its consumption is read against progress toward delivery. Both buffers can operate in the same flow. A fully supplied constraint can still miss a handoff; a MOVE warning can arise while the constraint has ample input. [Follow a DBR pull from the board to replenishment](../patterns/OM.P08-protect-shared-capacity-and-control-release.md#OM.P08:choose-buffer-protection).
 
-The label **resource buffer** is ambiguous across methods and local practice. Establish whether it means held capacity, prepared input or a resource-readiness signal. A signal requesting an executor's presence and the executor's actual availability are different things. Use **capacity reserve** when the intended meaning is usable reserved capacity.
+The label **resource buffer** is ambiguous across methods and local practice. Establish whether it means held capacity, prepared input or a resource-readiness signal. A request for the performer to attend leaves their actual availability open. Use **capacity reserve** when the intended meaning is usable reserved capacity.
 
 Name what is protected, when a signal requires action, who may act and whether other work may borrow the provision with a feasible recall. A quiet interval does not show that protection is unnecessary. The same time margin, stock or resource window cannot independently cover simultaneous competing claims. Use [P08](../patterns/OM.P08-protect-shared-capacity-and-control-release.md#OM.P08:choose-buffer-protection) to choose the combination, [P20](../patterns/OM.P20-interpret-operating-signals-and-choose-a-response.md) to interpret a signal and [T01](../tradeoffs/deliver-now-or-invest-in-future-capability.md) for a protection-versus-investment choice. Do not transfer a buffer color, fixed percentage or model formula between different purposes without its conditions.
 
@@ -158,7 +180,7 @@ Name what is protected, when a signal requires action, who may act and whether o
 
 A **forecast** is a supported statement about a future result under its data, model and assumptions. A **target** states a desired characteristic or outcome. A **commitment** establishes an obligation under the applicable agreement and authority. A revised forecast can require a commitment decision; it does not itself change the agreement.
 
-Keep count, date, calendar and confidence questions explicit. Preserve the actual holder's authority to promise, revise or decline. [P09](../patterns/OM.P09-reconcile-scope-forecast-and-promise.md) connects scope, forecast and promise; [P22](../patterns/OM.P22-choose-operating-indicators-targets-and-comparisons.md) separates all five roles of an operating number (orientation signal, forecast, target, commitment and release/safety gate) and records policy-pin boundaries; [M13](../models/OM.M13-targets-distort-work-and-reporting.md) examines how targets and responses can affect work and reporting.
+Keep count, date, calendar and confidence questions explicit. Identify the decision maker authorized to promise, revise or decline. [P09](../patterns/OM.P09-reconcile-scope-forecast-and-promise.md) connects scope, forecast and promise; [P22](../patterns/OM.P22-choose-operating-indicators-targets-and-comparisons.md) distinguishes five uses of a measure in operating decisions (orientation signal, forecast, target, commitment and release/safety gate) and records policy-pin boundaries; [M13](../models/OM.M13-targets-distort-work-and-reporting.md) examines other uses such as resource allocation and rewards. Record each use separately when the same value informs several decisions.
 
 <a id="OM.G07:lead-time-and-elapsed-clock-boundaries"></a>
 ## Lead time and elapsed clock boundaries
@@ -166,8 +188,8 @@ Keep count, date, calendar and confidence questions explicit. Preserve the actua
 The label **lead time** hides three different operating clocks that cannot substitute for one another:
 
 - **Customer or service lead time** measures elapsed time from a customer's request or order to delivery of the recipient-usable result, including intake, waiting, processing, handoffs and release.
-- **Change lead time** (in software delivery, often called DORA Lead Time for Changes) measures elapsed time from an engineered change entering version control (first commit) to running in production; built-in platform dashboards frequently truncate it to post-merge deployment time alone.
-- **Quoted or planning lead time** is a fixed commercial promise or ERP/scheduling parameter used to plan orders and promises, not an observed flow duration.
+- **Change lead time** (in software delivery, often called DORA Lead Time for Changes) runs from the first commit for a change to that change running in production. For a branch, this handbook uses its first non-merge commit for the change. A post-merge clock omits earlier work. Measure any further interval to verified recipient availability separately.
+- **Quoted lead time** is the interval stated to a customer. Check the terms to see whether it is a commitment. **Planning lead time** is a scheduling parameter. Either can differ from the observed duration.
 
 By contrast, **cycle time** measures residence between declared internal start and finish boundaries. Always state the start event, end event, counted unit and clock resolution (`minutes/hours` versus `inclusive calendar days`) before comparing lead times across stages or teams. Continue with [P04](../patterns/OM.P04-qualify-the-evidence.md), [P22](../patterns/OM.P22-choose-operating-indicators-targets-and-comparisons.md) or [G09](../overview/software-operations.md).
 
@@ -191,14 +213,14 @@ Name the operation being admitted, its resources and its receiving result. A new
 <a id="OM.G07:handoff-responsibility-and-result-acceptance"></a>
 ## Handoff, responsibility and result acceptance
 
-A **handoff** changes which participant or service is expected to continue specified work under an actual transfer rule. **Accepted responsibility** establishes ownership of that continuation. **Result acceptance** establishes that a stated result and version satisfy the receiving basis. Sending, receiving, starting, completing and accepting can be distinct events, even when one established transaction proves several together.
+A **handoff** changes which participant or service is expected to continue specified work under an actual transfer rule. **Accepted responsibility** identifies the person or service responsible for that continuation under the rule. Check the performer, capacity and permission for the operation separately. **Result acceptance** establishes that a stated result and version satisfy the receiving basis. Sending, receiving, starting, completing and accepting can be distinct events, even when one established transaction proves several together.
 
 An owned service queue can supply responsibility without a personal acknowledgement. A test result accepted for one version does not establish final acceptance of every later release. [P15](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md) reconciles the events; [P18](../patterns/OM.P18-trace-a-work-product-into-actual-use.md) follows the product into use.
 
 <a id="OM.G07:invisible-work-and-orphaned-work"></a>
 ## Invisible work and orphaned work
 
-**Invisible work** is necessary or performed work absent from the selected operating representation. It may already be included in an estimate or performed under an adequate arrangement. **Orphaned work** is a required continuation for which the applicable rule and checked evidence do not establish responsibility, within the finding's scope.
+**Invisible work** is necessary or performed work absent from the selected operating representation. It may already be included in an estimate or performed under an adequate arrangement. **Orphaned work** is a required continuation that remains unclaimed after the applicable ways of accepting responsibility have been checked and ruled out for the case. If the evidence cannot settle whether a person or service accepted it, report **responsibility unresolved** and identify the missing check.
 
 Expose a contribution without double counting its load. An empty assignee or missing message leaves responsibility unresolved until the actual queue or transfer rule is checked. [P14](../patterns/OM.P14-discover-and-account-for-invisible-work.md) repairs the account of work; [P15](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md) reconciles the continuation. Their questions can coexist but need not have the same answer.
 

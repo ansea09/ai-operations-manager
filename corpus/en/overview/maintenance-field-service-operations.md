@@ -2,12 +2,12 @@
 id: OM.G12
 kind: guide
 title: Maintenance and Field Service Operations
-version: 0.3.0
+version: 0.3.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-02
+updated: 2026-12-13
 editorial_status: published
 distribution: public
 topics:
@@ -271,7 +271,7 @@ When a recurring dispatch, replenishment or release rule gives a worse result, i
 
 **Constructed qualification case:** a plan treats three inspectors as interchangeable, but only one is qualified for the installed revision that requires the final check. Orders followed the dispatch rule and demand stayed within its planned range. Correct the eligibility and shared-window account; blaming dispatch discipline or assuming three usable inspectors does not address this mismatch. If the three inspectors are actually eligible and a supported lasting demand increase changes the needed load, reconsider the affected resource and service parameters instead.
 
-Match the response to that finding: restore adequate execution, address a specific model or evidence error, make a bounded temporary adjustment for a temporary change, or revise the affected provision and rule for a sustained change. Preserve existing commitments, authorized urgent responses and the actual holder of any change decision. Compare a proposed practice change through P13 when that further question is live; a fresh experiment is unnecessary for a correction already established by sufficient evidence. Return the discrepancy, its supported explanation or open rival, the affected choice and the observation or event that would reopen it. [P20, Interpret Operating Signals and Choose a Response](../patterns/OM.P20-interpret-operating-signals-and-choose-a-response.md) · [P13, Test a Practice Change and Decide What to Keep](../patterns/OM.P13-test-a-practice-change-and-decide-what-to-keep.md) · [Operations Science Applied: operating rules](../../bibliography.md#OM.G08:Operations-Science-Applied-2026)
+Match the response to that finding: restore adequate execution, address a specific model or evidence error, make a bounded temporary adjustment for a temporary change, or revise the affected provision and rule for a sustained change. Preserve existing commitments, authorized urgent responses and the decision maker for any change. Compare a proposed practice change through P13 when that further question is live; a fresh experiment is unnecessary for a correction already established by sufficient evidence. Return the discrepancy, its supported explanation or open rival, the affected choice and the observation or event that would reopen it. [P20, Interpret Operating Signals and Choose a Response](../patterns/OM.P20-interpret-operating-signals-and-choose-a-response.md) · [P13, Test a Practice Change and Decide What to Keep](../patterns/OM.P13-test-a-practice-change-and-decide-what-to-keep.md) · [Operations Science Applied: operating rules](../../bibliography.md#OM.G08:Operations-Science-Applied-2026)
 
 <a id="OM.G12:measures"></a>
 ## Which service measure would change the decision?

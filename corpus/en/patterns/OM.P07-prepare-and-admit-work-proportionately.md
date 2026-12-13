@@ -2,12 +2,12 @@
 id: OM.P07
 kind: pattern
 title: Prepare and Admit Work Proportionately
-version: 0.2.0
+version: 0.2.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-11
+updated: 2026-12-13
 editorial_status: published
 distribution: public
 topics:
@@ -71,10 +71,10 @@ For a familiar small repair, ready inputs, a suitable available window and an ap
 1. **State the exact admission question.** Identify the case, version, next operation, intended product and receiving use. Separate selection of an option, an accepted commitment, admission into a controlled population and actual start. Establish which of these the current authority can decide.
 2. **Reuse sufficient grounds and method.** Confirm the purpose and suitable way of obtaining the next product. Use [OM.P02](OM.P02-ground-and-qualify-a-work-request.md) or [OM.P16](OM.P16-select-a-method-and-prepare-the-next-step.md) only for a gap that can change the decision. An inquiry may legitimately begin with an unknown solution; it still needs a useful question, applicable method and bounded receiving product.
 3. **Check the inputs required at this point.** Recover configuration, information, material, permissions, environments and external contributions. For each consequential dependency identify when it is needed and what establishes availability then. Do not require every eventual input before a genuinely independent earlier operation, or call an operation ready when its indispensable input is unknown or known absent. A forecasted arrival remains a condition until the required availability is established.
-4. **Check actual provision and protected work.** Include preparation, execution, review, support and any necessary operator return in the same qualified calendars. Preserve reservations for recovery, service and human conditions. Use [OM.P08](OM.P08-protect-shared-capacity-and-control-release.md) for the missing feasibility result. A free WIP permit, a nominal owner and unused budget cannot substitute for a usable window.
+4. **Check actual provision and protected work.** Include preparation, execution, review, support and any necessary operator return in the same qualified calendars. Preserve reservations for recovery, service and human conditions. Use [OM.P08](OM.P08-protect-shared-capacity-and-control-release.md) for the missing feasibility result. A free WIP permit, a named task owner and unused budget cannot substitute for a usable window.
 5. **Resolve the receiving boundary.** Specify what establishes completion of this operation, who or what uses its product, and the applicable transfer or acceptance rule. Preserve mandatory integration and final acceptance for the larger outcome. The next recipient can accept a bounded discrepancy account without accepting the untested product to which it refers.
 6. **Choose the smallest sufficient preparation or slice.** Compare direct start, targeted preparation, a smaller usable step, a separate inquiry, deferral or a qualified alternative. Apply the branches below when they can change the decision. Include their full burden and avoid additional decomposition that creates no earlier useful result.
-7. **Apply the actual admission and exception rule.** Record the controlled boundary, eligibility, permit or workload effect, current inputs/provision, responsible holder and disposition. Use standing delegated authority when it suffices. If an unresolved condition prevents an unconditional start, name the dependent operation and permitted independent work. A request for a missing input does not establish that it has been supplied.
+7. **Apply the actual admission and exception rule.** Record the controlled boundary, eligibility, permit or workload effect, inputs and available resources, decision maker and disposition. Use standing delegated authority when it suffices. If an unresolved condition prevents an unconditional start, name the dependent operation and permitted independent work. A request for a missing input does not establish that it has been supplied.
 8. **Verify the next event and retain the continuation.** On execution, preserve actual start, result/version, required checks and transfer evidence. Preparation completion does not establish later acceptance or benefit. Keep remaining work, original waiting origin, current obligation and the condition that would stop, recall or reopen the operation.
 
 **Constructed case example.** The next step selected in [OM.P16](OM.P16-select-a-method-and-prepare-the-next-step.md) is to resolve an address discrepancy across two registers. The duty operator may read both records now. Writing the new address requires the representative's authority to be confirmed under the applicable rule. Admit the comparison for this operator and window, return the discrepancy and hold the write for that confirmation. If confirmation arrives, check the remaining conditions for the write.

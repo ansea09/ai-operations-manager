@@ -2,9 +2,9 @@
 id: OM.P06
 kind: pattern
 title: Discriminate the Operating Constraint
-version: 0.5.0
+version: 0.5.1
 language: en
-updated: 2026-12-11
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -59,7 +59,7 @@ relations:
 
 Comparing ready work with qualified windows and receipt separates a capacity shortfall from input or posting delays. [Read the causal model](../models/OM.M02-readiness-variability-and-queueing.md).
 
-An operating result is missing, late or smaller than required, and someone must decide what to change. The recipient may be a service owner deciding which arrangement to fund, a queue owner deciding what to prepare, or a practitioner choosing the next inspection. Return an explanation whose scope matches that decision and, when requested, a supported response with its resource and authority conditions.
+An operating result is missing, late or smaller than required, and someone must decide what to change. The recipient of the diagnosis may also be the decision maker, for example a service owner deciding which arrangement to fund, a queue owner deciding what to prepare, or a practitioner choosing the next inspection. Return an explanation whose scope matches that decision and, when requested, a supported response with its resource and authority conditions.
 
 “Testing is the bottleneck” is too broad if it refers only to a queue label. The delay could involve ready work exceeding usable testing time, an unavailable input, returns, a release batch or a downstream acceptance window. These mechanisms can require different actions. Conversely, a direct bound can already establish the deficit: additional hypotheses are useful only when they could change the answer.
 
@@ -78,7 +78,7 @@ Missing evidence should name a particular unresolved question. It does not estab
 ## Procedure
 
 1. **State the question before naming the constraint.** Write the result, population/configuration, interval and comparison. Distinguish “what explains the observed delay?” from “what change could deliver this result by the required time?” and “what would have happened without the change?” Separate what started a backlog (`onset`), what keeps it from draining after the trigger ends (`persistence`) and what makes it grow (`amplification`), and state whether the decision concerns the deadline for a first accepted result or sustained accepted output over a period. A historical explanation does not by itself answer the intervention or counterfactual question.
-2. **Locate the lost result in actual events.** Establish what was ready, when the relevant resource could act, what advanced, what returned and what the recipient accepted. Separate active occupation, autonomous processing, external waiting, waiting for a batch and waiting for a required companion input. This prevents hiring for a queue whose next operation could not start with another person either.
+2. **Locate the lost result in actual events.** Establish what was ready, when the relevant resource could act, what advanced, what returned and which results met the applicable acceptance rule. Separate active occupation, autonomous processing, external waiting, waiting for a batch and waiting for a required companion input. This prevents hiring for a queue whose next operation could not start with another person either.
 3. **Apply a sufficient bound first where available.** Compare known necessary demand with usable resource windows or the latest required input/acceptance time. A violated necessary condition can rule out a proposed result under the stated conditions. Passing it only means that this bound does not rule the result out; construct a feasible sequence when order and joint availability matter. Keep this local conclusion within its result and interval.
 4. **Retain serious rivals where the question remains open.** For each live explanation state the mechanism, evidence that fits it, a plausible competing account and what observation would distinguish them. Compare at least fit with the observed sequence and compatibility with actual resource/readiness conditions; a familiar label or a large queue alone is insufficient. Do not invent rivals merely to fill a table when direct evidence settles the decision.
 5. **Choose the smallest useful discrimination.** Specify the required observation or calculation, its input, performer capability, product, receiving decision and total burden. Include access, preparation, participant time and review. Prefer existing adequate evidence, a short reconstruction or a necessary bound when it supplies the answer. Choose a trial only when its attainable result could change the response and its execution can be authorized without violating protected work. If all available observations would look the same under the rivals, collecting more of those observations does not resolve them.

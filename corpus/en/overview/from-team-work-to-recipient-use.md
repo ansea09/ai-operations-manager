@@ -2,9 +2,9 @@
 id: OM.G01
 kind: guide
 title: From Team Work to Recipient Use
-version: 0.2.7
+version: 0.2.8
 language: en
-updated: 2026-12-02
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -64,7 +64,7 @@ A team says, “We publish test procedures.” A receiving engineer must determi
 
 If an existing accepted procedure and current use evidence already settle that question, reuse them. If the concern instead is staffing simultaneous checks, use [OM.P17](../patterns/OM.P17-reconstruct-the-operating-arrangement.md) to recover shared resources. The same product supports different questions; the question selects the necessary detail.
 
-An operating account can expose a missing engineering judgment, customer decision or organizational authority. Obtain that contribution from its competent holder. The account itself supplies none of those powers or specialist conclusions.
+An operating account can expose a missing engineering judgment, customer decision or organizational authority. Ask the qualified specialist for the judgment and the authorized decision maker for the choice. The account itself supplies none of those powers or specialist conclusions.
 
 <a id="OM.G01:separate-the-supplied-object-its-description-and-the-work-episode"></a>
 ## Separate the supplied object, its description and the work episode

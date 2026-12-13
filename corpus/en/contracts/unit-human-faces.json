@@ -64,7 +64,7 @@
       "human_rubric": "ai_agent_rules",
       "reading_minutes": 44,
       "when_you_need_this": "Used automatically by connected AI assistants to qualify operational symptoms and link one method's output to the next valid step.",
-      "what_you_get": "Internal diagnostic routing tree, disambiguation questions, and continuation conditions executed by the AI assistant.",
+      "what_you_get": "Questions for choosing a method, checking what its result supports and deciding when to stop.",
       "paired_scenario_id": null
     },
     "OM.G05": {
@@ -88,7 +88,7 @@
       "human_rubric": "industry_guides",
       "reading_minutes": 22,
       "when_you_need_this": "Meetings stall because colleagues use words like 'done,' 'capacity,' 'lead time,' 'SLA,' or 'target' to mean completely different things.",
-      "what_you_get": "A decision-focused glossary that unpacks overloaded operational terms and points directly to the chapter that resolves each ambiguity.",
+      "what_you_get": "A guide to who performs, owns, receives and accepts work, how to identify the result and how to count it.",
       "paired_scenario_id": "prep-meeting"
     },
     "OM.G08": {
@@ -208,7 +208,7 @@
       "human_rubric": "calculation_models",
       "reading_minutes": 3,
       "when_you_need_this": "A forecast looks confident based on tickets currently in the board, but omits migration, security sign-off, training, or client data setup.",
-      "what_you_get": "A scope-completeness check showing why forecasting only tracked tasks produces systematically false delivery confidence.",
+      "what_you_get": "A check of what the forecast covers, what still separates it from the promised result and where uncertainty remains.",
       "paired_scenario_id": "pm-1"
     },
     "OM.M05": {
@@ -224,7 +224,7 @@
       "human_rubric": "calculation_models",
       "reading_minutes": 4,
       "when_you_need_this": "Frequent 'urgent' executive drop-ins push planned work aside, causing cascading missed dates across commitments that nobody explicitly rescheduled.",
-      "what_you_get": "A displacement model tracing which committed slot an expedite consumed, whether buffer absorbed it, and whose deadline must now be renegotiated.",
+      "what_you_get": "A comparison of the original and urgent sequences, showing whether a job loses its slot and which promises, if any, need attention.",
       "paired_scenario_id": "plan-sprint"
     },
     "OM.M07": {
@@ -295,16 +295,16 @@
       "audience": "practitioner",
       "human_rubric": "action_patterns",
       "reading_minutes": 17,
-      "when_you_need_this": "A goal is known or conditional, and the recipient still needs to identify the worker’s contribution and how far it can proceed.",
-      "what_you_get": "A request-qualification brief separating observed facts, assumed causes, and requested solutions so you commit only to a justified next step.",
+      "when_you_need_this": "A goal is known or conditional, but the performer’s contribution or permission to proceed is unclear.",
+      "what_you_get": "The contribution the recipient needs from the performer, the grounds for proceeding and any limit on what can start.",
       "paired_scenario_id": "pops-2"
     },
     "OM.P03": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
       "reading_minutes": 4,
-      "when_you_need_this": "You are about to sign off a SOW, spec, or sprint goal where 'done' could mean completely different things to the builder and the client.",
-      "what_you_get": "The agreed result, criteria for the version, the appointment rule for full or partial acceptance and any terms the parties still need to settle.",
+      "when_you_need_this": "The performer and the recipient may understand a requirement differently, or it is unclear who can accept the result.",
+      "what_you_get": "An agreed or proposed result, the criteria for its version, who can accept it and any terms still open.",
       "paired_scenario_id": "pm-1"
     },
     "OM.P04": {
@@ -312,7 +312,7 @@
       "human_rubric": "action_patterns",
       "reading_minutes": 17,
       "when_you_need_this": "Two dashboards disagree, a vendor claims '85% done,' or a flaky CI signal makes it unclear whether delivery actually improved or degraded.",
-      "what_you_get": "A reproducible evidence audit showing what the current records prove, what they hide, and the single sharpest check to close the gap.",
+      "what_you_get": "What the records support, what can only be bounded and which missing evidence could change the decision.",
       "paired_scenario_id": "pm-2"
     },
     "OM.P05": {
@@ -328,7 +328,7 @@
       "human_rubric": "action_patterns",
       "reading_minutes": 16,
       "when_you_need_this": "Delivery is slow and opinions split between hiring more people, fixing requirements, cutting WIP, or automating tests.",
-      "what_you_get": "A step-by-step constraint diagnosis that isolates the true limiting factor and picks the smallest test or action that moves end-to-end output.",
+      "what_you_get": "The conditions limiting the result, a capacity bound or a check that could distinguish the remaining explanations.",
       "paired_scenario_id": "dm-1"
     },
     "OM.P07": {
@@ -336,7 +336,7 @@
       "human_rubric": "action_patterns",
       "reading_minutes": 13,
       "when_you_need_this": "A request or release candidate is pushing to start today, even though key inputs, environment checks, or rollback authority are still missing.",
-      "what_you_get": "A proportionate start-or-hold decision checklist separating a safe preparatory slice from premature full admission into active work.",
+      "what_you_get": "A decision or proposal about which operation can start, what preparation would help and what still prevents a start.",
       "paired_scenario_id": "tl-1"
     },
     "OM.P08": {
@@ -344,15 +344,15 @@
       "human_rubric": "action_patterns",
       "reading_minutes": 25,
       "when_you_need_this": "Multiple projects, bug fixes, and reviews flood one shared team, creating thrashing, half-finished tickets, and missed sprint promises.",
-      "what_you_get": "A practical work-release rule and shared-capacity schedule that reserves space for returns and urgent support without starving commitments.",
+      "what_you_get": "A feasible schedule and release rule, or the limit or missing check that explains why a fit cannot yet be shown.",
       "paired_scenario_id": "plan-sprint"
     },
     "OM.P09": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
       "reading_minutes": 15,
-      "when_you_need_this": "A client or executive asks 'when will this be ready?' or adds mid-stream scope, and you refuse to invent a fake date from wishful averages.",
-      "what_you_get": "A defensible date range or scope trade-off backed by remaining work, real calendars, and explicit conditions ready to send to stakeholders.",
+      "when_you_need_this": "A recipient asks when work will be ready, or the scope, capacity or evidence behind a delivery promise has changed.",
+      "what_you_get": "A forecast, a bounded scenario or a specific evidence gap for deciding what can be offered under the current terms.",
       "paired_scenario_id": "answer-in-progress"
     },
     "OM.P10": {
@@ -360,7 +360,7 @@
       "human_rubric": "action_patterns",
       "reading_minutes": 8,
       "when_you_need_this": "An urgent task comes in while the team is working on something it has already promised.",
-      "what_you_get": "A decision about which job goes first, a way back into any interrupted work, and a clear account of which promises are at risk.",
+      "what_you_get": "Which job should go first, how the performer can resume interrupted work and which promise the task owner needs to check.",
       "paired_scenario_id": "plan-sprint"
     },
     "OM.P11": {
@@ -368,7 +368,7 @@
       "human_rubric": "action_patterns",
       "reading_minutes": 5,
       "when_you_need_this": "A feature was deployed or a milestone marked complete, and you need to verify whether contractual obligations and cohort migrations are truly closed.",
-      "what_you_get": "A closure verification checklist separating technical deployment from formal recipient acceptance and tracking any remaining open obligations.",
+      "what_you_get": "Which obligations can close under the applicable acceptance rule, what remains open and which action is authorized next.",
       "paired_scenario_id": "pops-3"
     },
     "OM.P12": {
@@ -376,7 +376,7 @@
       "human_rubric": "action_patterns",
       "reading_minutes": 13,
       "when_you_need_this": "You must choose between custom engineering, a manual workaround, an external vendor, or deferring a request under tight cash and staff limits.",
-      "what_you_get": "An apples-to-apples option table comparing real cash impact, shared specialist load, transition effort, and fallback risk over one period.",
+      "what_you_get": "A comparison of feasible options over the same period, including service, resources, costs, obligations and fallback conditions.",
       "paired_scenario_id": "pops-2"
     },
     "OM.P13": {
@@ -384,7 +384,7 @@
       "human_rubric": "action_patterns",
       "reading_minutes": 12,
       "when_you_need_this": "Someone wants to roll out a new process, AI tool, or retro action item company-wide based on enthusiasm or a tiny sheltered pilot.",
-      "what_you_get": "A bounded trial design with clear baseline comparisons, safety guardrails, and explicit stop/keep/revise rules before scaling.",
+      "what_you_get": "A decision to keep, revise or stop a change within a stated scope, or the evidence still needed to decide.",
       "paired_scenario_id": "dm-2"
     },
     "OM.P14": {
@@ -392,15 +392,15 @@
       "human_rubric": "action_patterns",
       "reading_minutes": 12,
       "when_you_need_this": "Engineers spend half their week on untracked environment fixes, ad-hoc Slack help, and glue work that never appears on the sprint board.",
-      "what_you_get": "An invisible-work audit that surfaces hidden enabling load without punishing helpful work or double-counting capacity.",
+      "what_you_get": "An account of required or performed work, what was already counted and what to add or check without double counting.",
       "paired_scenario_id": "pops-1"
     },
     "OM.P15": {
       "audience": "practitioner",
       "human_rubric": "action_patterns",
       "reading_minutes": 14,
-      "when_you_need_this": "One team says 'we handed it over,' the next team has not actually accepted ownership, and critical work sits orphaned between silos.",
-      "what_you_get": "A 1-page cross-team handoff agreement separating 'sent,' 'received,' 'ownership accepted,' and 'final result signed off.'",
+      "when_you_need_this": "One team says it handed work over. It is unclear who is responsible for the next action or why it is still waiting.",
+      "what_you_get": "Who is responsible for the next action, what remains uncertain and how to recover an unclaimed handoff if needed.",
       "paired_scenario_id": "dm-3"
     },
     "OM.P16": {
@@ -408,7 +408,7 @@
       "human_rubric": "action_patterns",
       "reading_minutes": 20,
       "when_you_need_this": "Your day or week is overloaded with competing asks and you need to pick the right approach and define one concrete next deliverable.",
-      "what_you_get": "A focused next-step plan naming the exact output, recipient, time window, required inputs, and what is explicitly deferred.",
+      "what_you_get": "A method and a useful next step, with the intended result, recipient, inputs, usable window and any unresolved conditions.",
       "paired_scenario_id": "plan-day"
     },
     "OM.P17": {
@@ -416,7 +416,7 @@
       "human_rubric": "action_patterns",
       "reading_minutes": 13,
       "when_you_need_this": "Org charts and process wiki pages say one thing, while real tickets, shared specialists, and approvals follow a completely different path.",
-      "what_you_get": "A factual operating-flow map reconstructing real steps, handoffs, rework loops, and shared bottlenecks sufficient to make a decision.",
+      "what_you_get": "How work reaches its recipient, including the handoffs, shared resources and acceptance conditions that matter and any links still uncertain.",
       "paired_scenario_id": "diagnose-case"
     },
     "OM.P18": {
@@ -424,7 +424,7 @@
       "human_rubric": "action_patterns",
       "reading_minutes": 10,
       "when_you_need_this": "Your team produces reports, internal tools, or deliverables, and you suspect recipients either ignore them or spend hours reformatting them.",
-      "what_you_get": "A recipient-use audit revealing which artifacts drive real decisions, which require hidden rework, and which meetings or reports to cut.",
+      "what_you_get": "Evidence of how the recipient used or adapted a product, what is still unknown and who can decide whether to change it.",
       "paired_scenario_id": "pops-1"
     },
     "OM.P19": {
@@ -432,7 +432,7 @@
       "human_rubric": "action_patterns",
       "reading_minutes": 14,
       "when_you_need_this": "A training session ran or a new engineering standard was announced, and leadership assumes teams actually use it under deadline pressure.",
-      "what_you_get": "A practice-adoption check distinguishing 'rule announced' from 'used with coaching' and 'sustained independently in real work.'",
+      "what_you_get": "Which use of a practice is supported by evidence, under what conditions, with what help and for how long.",
       "paired_scenario_id": "pmo-3"
     },
     "OM.P20": {
@@ -440,7 +440,7 @@
       "human_rubric": "action_patterns",
       "reading_minutes": 21,
       "when_you_need_this": "An alert fired, an SLA missed, or metrics diverged in a weekly review, and you must decide whether to act immediately, investigate, or hold steady.",
-      "what_you_get": "A signal-response protocol separating immediate customer containment from root-cause checks and preventing knee-jerk process tampering.",
+      "what_you_get": "What the signal establishes, the response the applicable rule permits and what to check before restarting or changing the process.",
       "paired_scenario_id": "dm-2"
     },
     "OM.P21": {
@@ -448,7 +448,7 @@
       "human_rubric": "action_patterns",
       "reading_minutes": 16,
       "when_you_need_this": "Five individually 'approved' quarterly initiatives collide on the same platform team, test environment, or operational support budget.",
-      "what_you_get": "A portfolio reconciliation table sequencing starts, protecting live service buffers, and surfacing explicit trade-offs for leadership.",
+      "what_you_get": "Which starts fit existing commitments and shared capacity, which must wait and what still prevents a decision.",
       "paired_scenario_id": "pmo-2"
     },
     "OM.P22": {
@@ -456,7 +456,7 @@
       "human_rubric": "action_patterns",
       "reading_minutes": 15,
       "when_you_need_this": "You are designing or auditing KPIs, OKRs, or SLAs and want metrics that guide decisions instead of encouraging teams to game the numbers.",
-      "what_you_get": "A complete metric specification pairing each indicator with clear start/stop rules, allowed decision role, and an anti-gaming counter-metric.",
+      "what_you_get": "A reproducible measure for each decision, its uses, the checks against distortion and the changes that require a fresh comparison.",
       "paired_scenario_id": "pmo-1"
     },
     "OM.T01": {

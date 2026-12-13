@@ -2,9 +2,9 @@
 id: OM.G02
 kind: guide
 title: Classify Work for a Decision
-version: 0.3.4
+version: 0.3.5
 language: en
-updated: 2026-12-12
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -39,7 +39,7 @@ relations:
     note: Test the effect of using a proposed classification before making it routine.
     condition: "A proposed work distinction is meant to change a route, allocation, forecast or other operating decision, and its practical effect is still uncertain."
     result: "The proposed distinction, the decision it is intended to change, and the recipient result and current comparison that would reveal a useful effect."
-    reuse_or_stop: "Use comparable evidence already available. Test only a distinction whose effect could change what the decision holder keeps, simplifies or stops."
+    reuse_or_stop: "Use comparable evidence already available. Test only a distinction whose effect could change what the decision maker keeps, simplifies or stops."
 ---
 
 # Classify Work for a Decision
@@ -107,7 +107,7 @@ Use an origin distinction when it changes the next operating decision. A common 
 |---|---|---|
 | Necessary supporting work was absent from the representation | Whether it was already required and known, and whether its effort was already included elsewhere | Repair scope, preparation or resource accounting without counting it twice |
 | New external demand arrived | The request and arrival event, actual necessity and service rule, current commitments and permission | Admit, defer, decline or reconsider competing work under the applicable authority |
-| New knowledge or a material condition arose within accepted work | What changed, when it became knowable, the affected remaining work and receiving result | Revise the method, remaining scope, provision or promise through its decision holder |
+| New knowledge or a material condition arose within accepted work | What changed, when it became knowable, the affected remaining work and receiving result | Revise the method, remaining scope, provision or promise through its decision maker |
 
 These are useful origins, not a mandatory mutually exclusive taxonomy. A late-recorded external request can also have been missing from a particular plan. Keep the dimensions separate when both matter: what was known at planning, why work is necessary now, whether an applicable rule makes it urgent, whether it has started, where its load is already counted and which commitment is affected. “Unplanned” alone grants no permission to start and does not establish that the work was unforeseeable or cannot be stopped.
 

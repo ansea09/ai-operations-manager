@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "0.1.1",
+  "version": "0.1.2",
   "editorial_status": "published",
   "distribution": "public",
   "execution_status": "not_an_execution_engine",
@@ -113,7 +113,7 @@
         "tradeoff"
       ],
       "operational": true,
-      "use_rule": "Read producer to consumer. Check that the actual result fits the receiving input and limits. A qualified existing result may supply the input without reapplying the source; stop when no receiving question remains."
+      "use_rule": "Follow the result from the supplying method to the method that uses it. Check that the actual result fits the receiving input and limits. A qualified existing result may supply the input without reapplying the source; stop when no receiving question remains."
     },
     "offers_alternative": {
       "source_to_target": "Under the stated condition, the target can replace the source for the same bounded receiving question and result.",

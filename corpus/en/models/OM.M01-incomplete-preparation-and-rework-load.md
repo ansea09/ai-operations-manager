@@ -2,9 +2,9 @@
 id: OM.M01
 kind: model
 title: Incomplete Preparation and Rework Load
-version: 0.1.0
+version: 0.1.1
 language: en
-updated: 2026-12-03
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -38,7 +38,7 @@ A team starts with an unresolved choice. Later a reviewer discovers that the ver
 <a id="OM.M01:return"></a>
 ## Why did this job come back for rework?
 
-Start with one return. Put the request and the version available at the start beside the rejected version, the reason for return and the earliest dated source of the missing condition. Ask the recipient what they needed to do. Ask the maker whether the proposed method could produce that result with the inputs and skills available then.
+Start with one return. Put the request and the version available at the start beside the rejected version, the reason for return and the earliest dated source of the missing condition. Ask the recipient what they needed to do. Ask the performer whether the proposed method could produce that result with the inputs and skills available then.
 
 | Possible explanation | Fact to look for | What it changes |
 | --- | --- | --- |

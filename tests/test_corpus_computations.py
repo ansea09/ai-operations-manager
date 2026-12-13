@@ -249,6 +249,11 @@ class CaseComputationsTests(unittest.TestCase):
         active_days = len({day for _, _, _, _, day in rows})
         self.assertEqual(['D1', 'D2', 'D3'], planned_deploys)
         self.assertEqual(3, active_days)
+        original, repair = text.split("**Original five-day window", 1)[1].split("**If the two repair deployments", 1)
+        self.assertIn(f"`{min(merge_to_live)}` to `{max(merge_to_live)}` minutes", original)
+        self.assertIn("recovery time unknown", original)
+        self.assertIn("D5", repair)
+        self.assertIn("DRR = 2/5", repair)
 
         window_days = 5
         self.assertIn('five-day, `120`-hour', text)

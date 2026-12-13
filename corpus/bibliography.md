@@ -2,14 +2,14 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.18.0
+version: 0.18.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
-updated: 2026-12-11
+updated: 2026-12-13
 topics:
   - library-use
 intended_use: Resolve an AOM source identifier to its author, edition, contribution and public source locator while preserving attribution and the source's scope.
@@ -449,7 +449,7 @@ A reference written as `source:<ID>` resolves to the section `OM.G08:<ID>`. Book
 <a id="OM.G08:SOURCE-SOFTWARE-OPERATIONS-PROFILE"></a>
 ### Software Operations profile and domain patterns
 
-Anna Lubenchenko’s Software Operations guide connects software demand, change, release and receiver acceptance. It follows a result across work items, reconciles claims made in different tools and distinguishes accepted delivery from an outcome that still needs an observer.
+Anna Lubenchenko’s Software Operations guide connects software demand, change, release and recipient acceptance. It follows a result across work items, reconciles claims made in different tools and distinguishes accepted delivery from an outcome that still needs an observer.
 
 For G09, AOM selected the decisions an IT project, delivery or operations manager can act on, wrote the routes and examples in English and linked each route to an existing AOM method. The routes use AOM questions about task formulation, handoff, acceptance and flow. Examples in G09 are constructed.
 

@@ -2,9 +2,9 @@
 id: OM.P16
 kind: pattern
 title: Select a Method and Prepare the Next Step
-version: 0.7.0
+version: 0.7.1
 language: en
-updated: 2026-12-11
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -51,7 +51,7 @@ relations:
     note: "Reconcile a previously issued instruction before considering a repeat."
     condition: "On return from a pause, the outcome of the earlier instruction remains unknown."
     result: "The original instruction ID, subject or object, expected change, relevant version or recipient and execution source."
-    reuse_or_stop: "Reuse matching confirmation. Check the remainder after execution. Repeat only after confirmed nonexecution with current authority, then verify. Assign reconciliation and defer a repeat while unknown."
+    reuse_or_stop: "Reuse matching confirmation. If executed, check what remains due. Repeat only after confirmed nonexecution, while the action is still owed and current authority covers it. Verify the result. If execution is unknown, seek reconciliation and defer a repeat."
 ---
 
 # OM.P16 — Select a Method and Prepare the Next Step
@@ -110,7 +110,7 @@ Return **current question → selected approach and inspected grounds → seriou
 | Reframe, choose another approach or defer | A candidate fails a condition, the request needs repair, or no new use warrants its burden; preserve existing commitments and the condition for reconsideration |
 | Stop or delegate current work | The selected disposition has its actual authority, preserved results and hand-back or accepted receiving responsibility; a recommendation alone changes none of them |
 
-The output should let a performer explain what to do next and let a receiver explain what will be usable. An unresolved recipient is a visible limit, not a reason to invent one. A nominal owner is not a resource allocation. A future acceptance criterion is not an acceptance event.
+The output should let a performer explain what to do next and let a recipient explain what will be usable. An unresolved recipient is a visible limit, not a reason to invent one. Naming the task owner does not reserve time for a performer. A future acceptance criterion is not an acceptance event.
 
 <a id="OM.P16:constructed-example-selecting-the-next-check"></a>
 ## Constructed example: selecting the next check
@@ -125,7 +125,7 @@ A concrete preparation note for this constructed case can be brief:
 |---|---|
 | Input and action | For the selected release, relate each recorded return to the input version, reported reason and relevant check; mark missing evidence and compare the live explanations |
 | Capability and product | A practitioner able to interpret those records produces a bounded evidence table and an options note, separating observations, hypotheses and unresolved questions |
-| Receiver and next use | The service owner uses the note to choose a preparation change, a narrow trial, continued practice or a specific further check |
+| Recipient and next use | The service owner uses the note to choose a preparation change, a narrow trial, continued practice or a specific further check |
 | Acceptance and transfer | Submit the versioned note through the agreed review route if one exists; otherwise confirm that route. The note is adequate when its material claims are traceable, rivals and limits are explicit, and it supports the named choice or explains exactly what still prevents it |
 | Readiness and stop | Confirm the practitioner's window and receiving arrangement through admission. Stop at the supported bounded finding or the agreed effort/protection limit; do not manufacture a preferred cause |
 
@@ -162,13 +162,13 @@ After recovery, make a separate decision about investigating. If tomorrow's pick
 <a id="OM.P16:resume-short"></a>
 ## How to resume after a pause
 
-Identify the remaining obligation, who can continue it and the usable window. After displacement use the return window from [OM.P10](OM.P10-admit-an-expedite-and-account-for-displacement.md). After transfer use the receiving rule in [OM.P15](OM.P15-reconcile-handoffs-and-recover-orphaned-work.md) to establish that the new performer accepted responsibility. The same performer can resume directly. Recover the last version and applicable findings. Reopen the part that depends on a changed component. Perform a known, permitted next step directly. If permission for that operation is unresolved, check [OM.P07](OM.P07-prepare-and-admit-work-proportionately.md).
+Identify what is still owed. After displacement use the return window from [OM.P10](OM.P10-admit-an-expedite-and-account-for-displacement.md). After transfer use the receiving rule in [OM.P15](OM.P15-reconcile-handoffs-and-recover-orphaned-work.md) to identify the person or service responsible for the next action. A service queue may have accepted it before an individual was assigned. Check the performer, usable window and permission for the operation separately. If the same performer retains responsibility, no new handoff is needed. Recover the last version and applicable findings. Reopen the part that depends on a changed component. Perform a known, permitted next step directly. If permission for that operation is unresolved, check [OM.P07](OM.P07-prepare-and-admit-work-proportionately.md).
 
 When the outcome of an earlier instruction is uncertain, take its original ID, object and expected change to the execution source using [OM.P04](OM.P04-qualify-the-evidence.md). Match the build and group for a feature switch, or the person, register and new value for an address change. Acknowledgement of receipt or an empty, incomplete log leaves the outcome open.
 
 - **Executed.** Verify the remaining obligation and use [OM.P11](OM.P11-verify-acceptance-and-closure.md) if closure is due.
 - **Confirmed unexecuted.** If still owed and authorized, the performer can repeat the operation and verify its result.
-- **Unknown.** Preserve the confirmed portion, assign reconciliation to a named owner, state where or when they can obtain an answer and defer a repeat.
+- **Unknown.** Preserve the confirmed portion, identify who can reconcile the instruction and when or where they can obtain an answer. If responsibility is unclear, ask the appropriate service to settle it. Defer a repeat.
 
 Return to [OM.P02](OM.P02-ground-and-qualify-a-work-request.md) if the assignment itself has changed. Choose a method here only while the choice is open. A completed next step establishes that work resumed.
 
@@ -184,12 +184,12 @@ When delegation is selected, state what is being transferred:
 | Delegated scope | What the receiving basis must establish |
 |---|---|
 | Execute a known operation | The applicable procedure, inputs, competence to carry it out, required checks and conditions for seeking help |
-| Choose a method within stated boundaries | The receiver's actual right and ability to compare methods, the required result and constraints, and access to needed specialist support |
+| Choose a method within stated boundaries | The incoming performer's actual right and ability to compare methods, the required result and constraints, and access to needed specialist support |
 | Obtain a result through inquiry and adaptation | The receiving decision, scope for revising the approach, evidence and protection conditions, available provision and when commitments need reconsideration |
 
 A title, assignment or nominal ownership proves none of those capabilities or permissions. Use available performance evidence and agreed support; do not infer skill from job title or require repeated training when the relevant ability is already established. A beginner may need a worked case, guided practice and feedback. A capable team entrusted with the problem may choose its solution within the actual limits. A professional rule can require a particular procedure in either case.
 
-The handoff should make the first reviewable result, receiving agreement under the applicable rule, unresolved decisions, and grounds for retaining, reducing or increasing oversight explicit. Count both the receiver's work and the coach/reviewer's work in the same resource arrangement. Evidence of competent execution of a supplied method does not establish competence to choose or construct that method. [OM.P19](OM.P19-establish-and-verify-practice-adoption.md) can qualify the intended support or independence claim; [Local Autonomy or Shared Oversight](../tradeoffs/local-autonomy-or-shared-oversight.md) compares the oversight alternatives.
+The handoff should make the first reviewable result, receiving agreement under the applicable rule, unresolved decisions, and grounds for retaining, reducing or increasing oversight explicit. Count both the incoming performer's work and the coach/reviewer's work in the same resource arrangement. Evidence of competent execution of a supplied method does not establish competence to choose or construct that method. [OM.P19](OM.P19-establish-and-verify-practice-adoption.md) can qualify the intended support or independence claim; [Local Autonomy or Shared Oversight](../tradeoffs/local-autonomy-or-shared-oversight.md) compares the oversight alternatives.
 
 <a id="OM.P16:fit-the-next-result-to-a-usable-window"></a>
 ## Fit the next result to a usable window
@@ -203,7 +203,7 @@ For example, two separate 30-minute windows do not supply a required continuous 
 <a id="OM.P16:variant-slice-work-for-earlier-usable-feedback"></a>
 ## Variant: Slice Work for Earlier Usable Feedback
 
-When a whole result is too large for a useful feedback or resource window, compare a smaller accepted scenario, criterion, recipient use or testable assumption. Recover the original mandatory result first. For each candidate slice state **original outcome → earlier product → immediate receiver/use → acceptance evidence → still-required remainder → shared work and dependencies → usable window → next decision**. Include setup, verification, handoff and retained integration work. A smaller record alone does not create an earlier useful result.
+When a whole result is too large for a useful feedback or resource window, compare a smaller accepted scenario, criterion, recipient use or testable assumption. Recover the original mandatory result first. For each candidate slice state **original outcome → earlier product → immediate recipient/use → acceptance evidence → still-required remainder → shared work and dependencies → usable window → next decision**. Include setup, verification, handoff and retained integration work. A smaller record alone does not create an earlier useful result.
 
 An internal product can be sufficient: a verified discrepancy list may help QA choose the next check, and a negative prototype finding may settle a design decision. Neither needs invented independent revenue. Conversely, removing a mandatory security condition simply to finish a card does not produce the originally accepted result. Where two parts really are independently accepted, do not force them into one batch without a receiving need.
 

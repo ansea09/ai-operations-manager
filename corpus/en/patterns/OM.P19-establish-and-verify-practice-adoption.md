@@ -2,9 +2,9 @@
 id: OM.P19
 kind: pattern
 title: Establish and Verify Practice Adoption
-version: 0.2.8
+version: 0.2.9
 language: en
-updated: 2026-12-02
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -57,7 +57,7 @@ Here “adoption” is a convenient question label. Specify the claim actually n
 
 | Claim | What can establish it | What that evidence does not establish by itself |
 |---|---|---|
-| A practice was selected | A decision by the authorized holder for the named scope | Later enactment by every participant |
+| A practice was selected | A decision by the authorized decision maker for the named scope | Later enactment by every participant |
 | A description or tool is available | Access to the identified edition and needed means | Correct use in an eligible case |
 | Receiving use occurred | Evidence of the relevant actions under the intended support conditions | Independence, retention elsewhere or causal benefit |
 | Independent use occurred | Performance of the required choice and actions without the assistance excluded by that claim | Success after a different support change or in another population |
@@ -69,7 +69,7 @@ Keep a candidate practice provisional. A coherent description and a successful e
 <a id="OM.P19:mechanism"></a>
 ## Mechanism and alternatives
 
-A description can omit a judgment the receiver must make, or the receiver can lack access, competence, time, support or authority. Another explanation is that the practice no longer fits the task. Repeating training addresses only some of these conditions. [OM.M11](../models/OM.M11-scarce-expertise-and-deferred-capability-work.md) explains a possible feedback loop when the same experts must deliver current work and develop future capability.
+A description can omit a judgment the recipient must make, or the recipient can lack access, competence, time, support or authority. Another explanation is that the practice no longer fits the task. Repeating training addresses only some of these conditions. [OM.M11](../models/OM.M11-scarce-expertise-and-deferred-capability-work.md) explains a possible feedback loop when the same experts must deliver current work and develop future capability.
 
 Do not infer unwillingness or “sabotage” from non-use. Compare the explanations whose consequences change the support or scope decision. Existing evidence may support continued use in familiar cases even while a failure in another branch remains unresolved.
 
@@ -79,14 +79,14 @@ Do not infer unwillingness or “sabotage” from non-use. Compare the explanati
 - The identified practice or candidate account, relied-on description edition and intended operating use.
 - The practitioner population, eligible cases, interval and support conditions of the claim.
 - Evidence for the actual selection or receiving work, including relevant failures and missing observations.
-- For a proposed change: the decision holder, available participants, learning/support capacity, permissions and protected service conditions.
+- For a proposed change: the decision maker, available participants, learning/support capacity, permissions and protected service conditions.
 
 Do not invent a population boundary, independence requirement, review interval or authority. Resolve only the gaps that affect the requested claim or decision.
 
 <a id="OM.P19:procedure"></a>
 ## Procedure
 
-1. **Name the claim and its use.** State which people or teams, cases, period and practice variant the question concerns. Decide whether the receiver needs an account of current use, permission to extend use, a support decision or evidence of retention. Keep the effect on service as a separate question.
+1. **Name the claim and its use.** State which people or teams, cases, period and practice variant the question concerns. Decide whether the recipient needs an account of current use, permission to extend use, a support decision or evidence of retention. Keep the effect on service as a separate question.
 2. **Define what would count.** Use an adequate existing test when one fits. Otherwise express the required action or decision in a positive case and a discriminating failed case. For example, “recognizes a missing required input and returns the case to its owner” has a different test from “fills the readiness field.” Specify assistance allowed by the intended use; assisted work can satisfy an assisted-use claim.
 3. **Read the existing evidence.** Relate actual eligible performances, decisions and failures to that test. Separate access, attendance, recalled explanations, actions performed and outcomes. Distinguish a failed recording requirement from an unobserved operation; a missing log does not automatically show that the practice was omitted. State the coverage and selection limits of the inspected cases.
 4. **Locate the material receiving gap.** When a claim fails or remains uncertain, compare access, recognition of applicability, professional skill, support, resource windows, authority and method fit. Use actual participant accounts and episodes. An unclear description calls for a better explanation; a competent person with no eligible window needs an allocation decision. A changed task may require a different practice instead of further repetition.
@@ -129,7 +129,7 @@ In a constructed case, a transition requires a text field saying that evidence w
 <a id="OM.P19:change-support-according-to-the-delegated-scope"></a>
 ## Change support according to the delegated scope
 
-Separate executing a known procedure from choosing a method or resolving a new problem. Evidence of the first does not establish the other two. In recurring work, a supported handoff can begin with a worked case and joint review, then reduce discretionary review when actual eligible performances support the intended independence and the decision holder permits the change. There is no fixed number of repetitions or automatic step-down schedule. Preserve any required professional check and keep help available under the intended arrangement.
+Separate executing a known procedure from choosing a method or resolving a new problem. Evidence of the first does not establish the other two. In recurring work, a supported handoff can begin with a worked case and joint review, then reduce discretionary review when actual eligible performances support the intended independence and the decision maker permits the change. There is no fixed number of repetitions or automatic step-down schedule. Preserve any required professional check and keep help available under the intended arrangement.
 
 A practitioner already qualified for the exact task under unchanged conditions can take the corresponding short path; mandatory rehearsal adds no evidence merely by being repeated. Conversely, an unavailable coach or receiving owner is a support gap, not evidence of the practitioner's unwillingness. Count coaching and review alongside current service, and establish actual receiving responsibility under the applicable rule.
 

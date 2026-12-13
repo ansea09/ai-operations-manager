@@ -2,9 +2,9 @@
 id: OM.P22
 kind: pattern
 title: Choose Operating Indicators, Targets and Comparisons
-version: 0.2.0
+version: 0.2.1
 language: en
-updated: 2026-12-11
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -15,7 +15,7 @@ topics:
   - flow-capacity
   - commitments-forecasting
 intended_use: Design or revise a decision-bound set of operating indicators, measurement contracts, comparison baselines and target roles without turning proxies or generic benchmarks into distorting mandates.
-receiving_result: "An indicator contract names the decision and recipient each measure serves, its reproducible definition and clock, its role (signal, forecast, target, commitment or gate), paired protections against proxy distortion and the policy-pin conditions that reopen comparison."
+receiving_result: "An indicator contract names each decision and recipient the measure serves, its reproducible definition and clock, the role it plays in each decision, paired protections against proxy distortion and the policy-pin conditions that reopen comparison."
 applicability:
   - An operating owner or team needs to choose, rebuild or audit a set of operating metrics, KPIs, OKRs, SLAs or dashboards for a service, line or pilot.
   - Existing measures reward local scores while harming recipient outcomes, hiding waiting across handoffs or confusing targets with forecasts and commitments.
@@ -101,11 +101,11 @@ Identify the available event sources, their recording timing and any known blind
    - **clock resolution and calendar**: choose continuous elapsed intervals (`minutes` or `hours`) when work finishes within hours, rather than inclusive calendar days (`end_date - start_date + 1`) that collapse 95%+ of fast jobs into `1 day` and hide 30× differences;
    - **coverage and lifecycle rules**: preserve zero-activity periods separately from unobserved periods (`unknown != zero`), record unmatched or orphan records explicitly, keep unfinished work and cancellations visible instead of dropping them, and keep started work that is paused (`blocked` or `on hold`) inside `WIP` with its elapsed calendar age still running while recording pause duration and cause in a separate `reason log`;
    - **monitor verification**: verify that the measurement channel itself works by inspecting actual output payload and record counts, not merely whether a scheduled job returned a green wrapper status.
-3. **Assign one explicit role to each number and reject dogmatic thresholds.** Never reuse the same number silently as cue, forecast, target, promise and gate. Assign each quantity one of five roles:
+3. **Name each use of a number.** Identify the decision maker, decision and consequence for each use. A single value may serve several purposes. A forecast used to assign specialist time also affects resource allocation. Record both uses and check who can change each rule. The five uses below cover common operating decisions. Check for other consequences such as rewards or sanctions with [OM.M13](../models/OM.M13-targets-distort-work-and-reporting.md).
    - **Orientation signal:** contextual visibility for learning or triage; triggers inspection, never automatic punishment or intervention.
    - **Forecast:** a reproducible outlook from stated data and assumptions, with its coverage level chosen explicitly from the cost of being late or short. Keep the two probabilistic tails distinct: **date completion** asks `P(duration <= d)` for a single item or fixed scope, while **period output** asks `P(completed >= k)` over a time window, preserving unfinished work at the cutoff rather than conditioning only on closed cases.
    - **Target:** a desired system-level shift with an explicit comparison basis (prior baseline, comparable peer conditions or required capability). Never assign a shared-system target as an individual performance score when outcomes depend on upstream inputs, shared reviewers or external queues; see [OM.M13](../models/OM.M13-targets-distort-work-and-reporting.md).
-   - **External commitment:** an obligation promised to a recipient under actual authority, separated from the raw forecast by an explicit protective margin ([OM.P09](OM.P09-reconcile-scope-forecast-and-promise.md)).
+   - **External commitment:** an obligation to a recipient under terms agreed by authorized parties. Record any protective margin separately. An unprotected promise still binds under its terms ([OM.P09](OM.P09-reconcile-scope-forecast-and-promise.md)).
    - **Release or safety gate:** a pass/hold admission rule for a concrete item, lot or change ([OM.P11](OM.P11-verify-acceptance-and-closure.md)).
    - **Anti-dogmatic filter:** treat textbook or survey figures (such as `85%`, `10–30` observations, `WIP = 1`, fixed ratios or external industry maturity tiers) as local illustrations or descriptive survey slices, never as universal norms or mandatory targets. Do not use aggregate `Flow Efficiency = sum(active time) / sum(elapsed time)` as a proxy for duration quantiles or staff productivity: two queues with identical `50%` aggregate efficiency can have completely different `85th`-percentile durations (`6` vs `12` days) because averages hide tail dispersion and unlogged pauses.
 4. **Pair every output or speed indicator with protected qualities and check losses inside tolerance.** For each primary indicator, ask **what could get worse while this number looks better** (`E.13`). Pair throughput or speed with rework, returns, escaped defects, unfinished age and load shifted onto shared resources. Always report ratios alongside their absolute numerator and denominator. Even when a binary SLA or acceptance gate reads `100%` pass, inspect whether specific recipient groups or downstream operations still suffer avoidable loss within formal tolerance (Neave, ch. 11)—for example, deliveries arriving inside the contract window but clustering after the recipient's usable shift.
@@ -113,15 +113,15 @@ Identify the available event sources, their recording timing and any known blind
 6. **Qualify the records and hand off to periodic review.** Before trusting historical baselines, check raw records under [OM.P04](OM.P04-qualify-the-evidence.md). Once the contract is active, interpret period results and regime trade-offs under [OM.P20](OM.P20-interpret-operating-signals-and-choose-a-response.md#OM.P20:variant-review-period-performance-and-regime-changes), and test proposed method changes under [OM.P13](OM.P13-test-a-practice-change-and-decide-what-to-keep.md).
 
 <a id="OM.P22:roles-table"></a>
-## Five roles of an operating number
+## Five common uses of an operating number
 
 | Role | Decision it serves | Required companion | Misuse to prevent |
 | --- | --- | --- | --- |
 | Orientation signal | Spot where to look next | Definition, query, cutoff, coverage | Treating a cue as an automatic target or verdict |
 | Forecast | Estimate feasible date `P(tau <= d)` or count `P(K >= k)` | Sample window, unfinished tail, error-cost choice | Presenting one historical percentile as a promise or universal `85%` rule |
 | Target | Guide system improvement over a horizon | Comparison basis, paired counter-measures, feasible means | Turning shared-flow targets into individual rankings ([OM.M13](../models/OM.M13-targets-distort-work-and-reporting.md)) |
-| External commitment | State an obligation to a recipient | Protective margin and actual authority ([OM.P09](OM.P09-reconcile-scope-forecast-and-promise.md)) | Auto-revising promises from a raw forecast |
-| Release / safety gate | Admit or hold a concrete item or lot | Explicit criteria, evidence and override window ([OM.P11](OM.P11-verify-acceptance-and-closure.md)) | Inferring zero recipient harm from a `100%` binary pass rate |
+| External commitment | State an obligation to a recipient | Agreed terms, authority and any protective margin ([OM.P09](OM.P09-reconcile-scope-forecast-and-promise.md)) | Auto-revising promises from a raw forecast |
+| Release / safety gate | Admit or hold a concrete item or lot | Criteria, evidence and any permitted exception with its authority and expiry ([OM.P11](OM.P11-verify-acceptance-and-closure.md)) | Inferring zero recipient harm from a `100%` binary pass rate |
 
 **Constructed indicator pairings.** For a release team, compare review duration for changes eligible in the same week with the fraction of those changes that skipped a required review. Report the skip count over all changes requiring review, including those bypassed. State the review start and decision events and list still-open reviews and their ages at the cutoff. For a case desk, compare time to first substantive reply with the fraction of replied cases returning for the same reason within 14 days. Use replied cases with a complete 14-day follow-up as the denominator. Report newer cases awaiting follow-up and cases still awaiting a first reply separately. Keep the arrival cohort, clock and cutoffs fixed across the comparison.
 
@@ -151,9 +151,9 @@ Applying `OM.P22`:
 <a id="OM.P22:stopping-and-reopen"></a>
 ## Stopping, confidence limits and reopening
 
-Stop designing indicators once each active decision has a tethered measure, a clear role and paired protections. Adding more charts without a decision owner increases reporting load and invites post-hoc cherry-picking.
+Stop designing indicators once each active decision has a tethered measure, a clear role and paired protections. Adding more charts without a decision maker increases reporting load and invites post-hoc cherry-picking.
 
-- **Lowers when:** event timestamps lack reliable coverage or clock alignment; a proposed ratio is reported without its denominator or unfinished population; an indicator has no named decision or action holder; or an upstream/downstream handoff leaves an unmeasured holding zone.
+- **Lowers when:** event timestamps lack reliable coverage or clock alignment; a proposed ratio is reported without its denominator or unfinished population; an indicator has no identified decision maker or person responsible for acting; or an upstream/downstream handoff leaves an unmeasured holding zone.
 - **Reopen if:** a mandatory gate, admission rule, recording convention, clock resolution or unit granularity (`split/merge`) changes (`PolicyPin`); a paired counter-measure degrades while the primary score improves; or a recipient subgroup reports recurring harm despite `100%` formal SLA compliance.
 
 <a id="OM.P22:grounds"></a>

@@ -2,12 +2,12 @@
 id: OM.G18
 kind: guide
 title: "Software Delivery & Service Telemetry: Flow, DORA and Pipeline Signals"
-version: 0.1.0
+version: 0.1.1
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-06
+updated: 2026-12-13
 editorial_status: published
 distribution: public
 topics:
@@ -72,7 +72,7 @@ Modern DORA guidance (2024–2025) groups **five** delivery metrics into **Throu
 | Group and indicator | Grounded software definition and boundaries | Common trap to rule out |
 | --- | --- | --- |
 | **Throughput — Deployment Frequency (`DF`)** | Separate three distinct events: (a) **technical deployment** to production infrastructure, (b) **release batch shipment**, and (c) **verified recipient availability** (feature flag enabled, client compatibility confirmed and audience able to use the change; [OM.G09:identify-the-result](software-operations.md#OM.G09:identify-the-result)). Count over the full calendar window including **`active_days` and `zero_days`**. | Averaging deployments only across active deploy days, or counting silent infrastructure pushes as customer releases. |
-| **Throughput — Change Lead Time (`CLT`)** | Elapsed time from a change's **first non-merge commit** on its branch to running in production, decomposed across `First Commit → Review Open → Merge → Verification/Stage → Prod Live`, plus the post-deploy leg `Prod Live → Verified Recipient Availability`. Keep `DORA CLT` separate from **Customer/Service Lead Time** (from customer request) and **Quoted/SLA Lead Time** ([OM.G07](../concepts/operations-concepts-and-distinctions.md#OM.G07:lead-time-and-elapsed-clock-boundaries)). | Accepting built-in platform charts that start the clock at `merged_at` and discard coding and code-review queues. |
+| **Throughput — Change Lead Time (`CLT`)** | Elapsed time from a change's **first non-merge commit** on its branch to running in production, decomposed across `First Commit → Review Open → Merge → Verification/Stage → Prod Live`. Report `Prod Live → Verified Recipient Availability` separately for each relevant audience. A disabled feature flag can leave that second interval open after `CLT` is known. Keep `DORA CLT` separate from **Customer/Service Lead Time** (from customer request) and **Quoted/SLA Lead Time** ([OM.G07](../concepts/operations-concepts-and-distinctions.md#OM.G07:lead-time-and-elapsed-clock-boundaries)). | Accepting built-in platform charts that start the clock at `merged_at` and discard coding and code-review queues. |
 | **Throughput — Failed Deployment Recovery Time (`FDRT`)** | Elapsed time from the **onset of recipient-affecting degradation** (or trigger of a fail-closed runtime policy gate) caused by a deployment until **verified service restoration** for affected users. Replaces ambiguous general `MTTR`. | Measuring until a postmortem or incident ticket is administratively closed days later. |
 | **Instability — Change Fail Rate (`CFR`)** | Share of production deployments (`failed_deployments / total_production_deployments`, reported with both raw counts and ratio) that require a hotfix, rollback, forward patch or emergency intervention within an attribution window matched to the service's actual usage cycle (not a dogmatic `"14-day"` constant). | Mixing pre-release CI gate stops into `CFR`, confusing `CFR` with post-release `Bug Leakage` ([OM.G09:release-quality](software-operations.md#OM.G09:release-quality)), or hiding the denominator. |
 | **Instability — Deployment Rework Rate (`DRR`)** | Share of production deployments on the release channel consumed by **unplanned fixes, rollbacks and remediations** rather than planned delivery. Read `CFR` and `DRR` as a pair: one bad release (`1` failed deployment) that takes three emergency patch deployments to stabilize yields `DRR > CFR` and exposes how much release capacity rework absorbs. | Tracking only `CFR` and missing multi-patch remediation chains that starve planned releases. |
@@ -95,7 +95,7 @@ DORA telemetry observes only the **right side** of the delivery line (after vers
 
 **Batching in verification and release (`transfer batch` vs `process batch`):**
 - In QA and staging, separate the **transfer batch** (individual changes handed over for check) from the **process batch** (the bundle verified together under one shared environment setup or release run; [OM.P08](../patterns/OM.P08-protect-shared-capacity-and-control-release.md)).
-- When small pull requests merge continuously into a serialized `WIP = 1` release controller or scheduled deployment batch, **stage medians do not add** ([OM.P04](../patterns/OM.P04-qualify-the-evidence.md)): `P50(First Commit → Merge) + P50(Merge → Prod Live) != P50(First Commit → Prod Live)` because early merges accumulate batch-holding wait until the deployment window opens. Always compute end-to-end `CLT` per change from its own commit and deploy timestamps alongside the channel's `DF`.
+- When small pull requests merge continuously into a serialized `WIP = 1` release controller or scheduled deployment batch, early merges can wait longer than later ones. **Stage medians need not add up to the end-to-end median** ([OM.P04](../patterns/OM.P04-qualify-the-evidence.md)). Compute `CLT` for each change from its first non-merge commit to production, then take the median. Report the channel's `DF` separately.
 
 **Qualifying popular *Flow Framework* and *KMM* labels (`flow velocity`, `flow distribution`, `flow load`, `flow efficiency`):**
 - **Flow velocity** (`Throughput`) and **flow load** (`WIP`) are valid only under a stable unit definition and explicit `on-hold` rules.

@@ -2,9 +2,9 @@
 id: OM.P01
 kind: pattern
 title: Recover and Test the Initial Intent
-version: 0.1.0
+version: 0.1.1
 language: en
-updated: 2026-12-11
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -15,7 +15,7 @@ topics:
 intended_use: Establish what a request or a person's own initiative is meant to achieve when plausible readings would lead to different work.
 applicability:
   - An artifact or action has been named, but people could use it to answer materially different questions.
-  - A proposed solution, a later clarification or a result already produced may have changed which question the worker is answering.
+  - A proposed solution, a later clarification or a result already produced may have changed which question the performer is answering.
 source_refs:
   - id: FPF-B5PI-0ddb71c
     url: https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L53032-L53267
@@ -26,12 +26,12 @@ source_refs:
   - id: FPF-E170-0ddb71c
     url: https://github.com/ailev/FPF/blob/0ddb71c2e35f03633dfeccb6be32635bbc7c81ad/FPF-Spec.md?plain=1#L114295-L114860
     description: Select a way of describing the subject by the reader's question and the distinctions that can change the answer.
-receiving_result: The initiator and worker can use a confirmed purpose for the time it applies or identify the plausible readings still open and what each would change in the recipient's decision.
+receiving_result: The initiator and the performer can use a confirmed purpose for the time it applies or identify the plausible readings still open and what each would change in the recipient's decision.
 relations:
   - type: continues_with
     target: OM.P02
-    note: Establish the contribution needed from this worker once the different purposes and their consequences are visible.
-    condition: The worker's contribution remains open under a confirmed purpose or under explicitly identified alternative purposes.
+    note: Establish the contribution needed from the performer once the different purposes and their consequences are visible.
+    condition: The performer's contribution remains open under a confirmed purpose or under explicitly identified alternative purposes.
     result: The confirmed purpose and the time it applies, or the working hypotheses and the decision each would change, with the initiator's response when available.
     reuse_or_stop: Use the existing assignment when it settles the contribution. While the purpose is open, a common authorized step can proceed and work that depends on the choice waits.
   - type: continues_with
@@ -74,7 +74,7 @@ The analyst asks, “If the second branch cannot staff that support, what does t
 <a id="OM.P01:handoff"></a>
 ## What can proceed while the purpose is open?
 
-Pass on the confirmed purpose and its time, or each plausible reading with its consequence. Attribute a response to the initiator only if one was received. Where the worker's contribution remains open, qualify it conditionally for each reading. Work that depends on choosing between them waits. A step already authorized and useful under both can proceed.
+Pass on the confirmed purpose and its time, or each plausible reading with its consequence. Attribute a response to the initiator only if one was received. Where the performer's contribution remains open, qualify it conditionally for each reading. Work that depends on choosing between them waits. A step already authorized and useful under both can proceed.
 
 For example, “do what was agreed for the two registers” could refer to delivering a discrepancy list or correcting both registers. If checking the signed revision is already permitted, read it now. A signed list-only agreement settles that obligation. A later, authorized agreement to correct both registers changes what is owed. Check permission for each write before changing a record.
 

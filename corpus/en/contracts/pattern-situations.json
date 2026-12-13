@@ -41,8 +41,8 @@
         "ticket stuck"
       ],
       "question": {
-        "ru": "Кто подтвердил, что принял работу, и когда по договорённости нужно сделать следующий шаг?",
-        "en": "Who confirmed they took over the work, and when was the next action due?"
+        "ru": "Кто по действующему правилу отвечает за следующий шаг и когда его нужно сделать?",
+        "en": "Under the receiving rule, who is responsible for the next action and when is it due?"
       }
     },
     {
@@ -128,8 +128,8 @@
     "OM.G07": {
       "kind": "guide",
       "fit_sha256": "09493342b8aa881ecb8165ae70e186baf8b8050e9c190e4b1665a99db3dcde1e",
-      "en_terms": "operations concepts distinctions glossary terms work request work item performed work buffer reserve protected availability release candidate software configuration",
-      "ru_terms": "операционные понятия и различения словарь терминов запрос единица работы выполненная работа буфер резерв защищенная мощность релизная конфигурация"
+      "en_terms": "operations concepts distinctions glossary terms performer task owner project owner recipient decision maker work request work item performed work buffer reserve protected availability release candidate software configuration",
+      "ru_terms": "операционные понятия и различения словарь терминов исполнитель ответственный за задачу владелец проекта получатель решение запрос единица работы выполненная работа буфер резерв защищенная мощность релизная конфигурация"
     },
     "OM.G08": {
       "kind": "guide",
@@ -435,12 +435,12 @@
     },
     "OM.P01": {
       "kind": "pattern",
-      "fit_sha256": "40e8520629b58b6dbde5cb7a32deea1f3c2ba122494727ab643477c4e276cc32",
+      "fit_sha256": "c4cae99bf38c1327a208ca38a8ab9abae04e0be3f9e9beb7af60dd14a75773b9",
       "en_terms": "recover test original intent purpose competing readings request initial goal decision",
       "ru_terms": "восстановить проверить исходное намерение цель смысл просьбы замысел разные трактовки решения",
       "focus": {
-        "en": "test which purpose the request served",
-        "ru": "проверить исходную цель просьбы"
+        "en": "check the intended purpose of a request or initiative",
+        "ru": "проверить цель просьбы или инициативы"
       },
       "rules": [
         [
@@ -468,12 +468,12 @@
     },
     "OM.P02": {
       "kind": "pattern",
-      "fit_sha256": "2d2b0edaecc8eb37a472949dd14f909446ce2cd9499699cb3264b18a8ece2674",
+      "fit_sha256": "ffcde85c743745bee4116e2b5310fdc19c3a70afc7fa526bad3683c3d23c953f",
       "en_terms": "ground qualify work request underlying problem justification proposed feature dashboard needed",
       "ru_terms": "проверить основание запроса зачем новая функция экран отчет какую проблему решает кому нужно",
       "focus": {
-        "en": "check what justifies the request",
-        "ru": "проверить основание запроса"
+        "en": "clarify the performer's contribution and grounds for proceeding",
+        "ru": "уточнить вклад исполнителя и основания для следующего шага"
       },
       "rules": [
         [
@@ -515,12 +515,12 @@
     },
     "OM.P03": {
       "kind": "pattern",
-      "fit_sha256": "84a6a3087fcb30b3c82e427bda51c87e94e8292787984cc72e8530c8028278e0",
+      "fit_sha256": "d3c14ddef4cc694e90eea510e56a59a5032dbdf5bceb988471b8954dcfe5e7f0",
       "en_terms": "frame agreed result agree deliverable criteria before work starts recipient acceptance conditions",
       "ru_terms": "согласовать принимаемый результат критерии готовности приемки с заказчиком до начала работы",
       "focus": {
-        "en": "agree what the recipient will accept",
-        "ru": "согласовать, какой результат примет заказчик"
+        "en": "agree on the result the recipient needs and who can accept it",
+        "ru": "согласовать результат для получателя и определить, кто вправе его принять"
       },
       "rules": [
         [
@@ -558,8 +558,8 @@
       "en_terms": "qualify evidence conflicting reports inconsistent metrics data records trust measurement decision basis lead time cycle time throughput median percentile flow metrics event log customers write call back again after ticket closed incident collider sample censored intake finite batch bounds",
       "ru_terms": "проверить достоверность данных расхождение цифр в отчетах противоречивые показатели метрики чему верить время выполнения время цикла пропускная способность медиана перцентиль метрики потока журнал событий клиенты снова пишут звонят обращаются после закрытия тикета заявки ошибка коллайдера выборка инцидентов цензурированный спрос границы партии",
       "focus": {
-        "en": "check which records support the decision",
-        "ru": "сверить данные перед решением"
+        "en": "check what the evidence supports for this decision",
+        "ru": "проверить, какие выводы для решения подтверждают данные"
       },
       "rules": [
         [
@@ -680,8 +680,8 @@
       "en_terms": "discriminate operating constraint bottleneck cause of delay late shipments waiting queue diagnosis outage resolved specialist returned vacation absence backlog stays high does not shrink drain persistence amplification shifting bottleneck first result deadline",
       "ru_terms": "выявить операционное ограничение узкое место причина задержек опоздание поставок и отгрузок очередь задач не уменьшается не рассасывается хвост бэклог стоит после сбоя аварии специалист вышел вернулся из отпуска устранили причину узкое место",
       "focus": {
-        "en": "identify what causes the delay",
-        "ru": "выяснить причину задержки"
+        "en": "identify what limits the result or how to check it",
+        "ru": "выяснить, что ограничивает результат и как это проверить"
       },
       "rules": [
         [
@@ -811,8 +811,8 @@
       "en_terms": "prepare admit work proportionately readiness check missing inputs approvals specification before starting",
       "ru_terms": "проверить готовность к запуску полнота исходных данных согласований спецификации до взятия в работу",
       "focus": {
-        "en": "check whether work can start",
-        "ru": "проверить готовность к запуску"
+        "en": "check which work may start and under what conditions",
+        "ru": "проверить, какую работу можно начать и на каких условиях"
       },
       "rules": [
         [
@@ -868,8 +868,8 @@
       "en_terms": "protect shared capacity control release WIP limit queues shared equipment reserve time unplanned incidents batch size transfer batch release cadence drum buffer rope bottleneck buffer throttling",
       "ru_terms": "защитить общую мощность управлять запуском работы ограничение WIP очереди общий стенд резерв под инциденты размер партии партия передаточная партия буфер узкого места такт запуска ограничение потока",
       "focus": {
-        "en": "choose how much work to release",
-        "ru": "определить, сколько работы запускать"
+        "en": "check what fits shared capacity and how much work to release",
+        "ru": "проверить, на какую работу хватит общих ресурсов и сколько можно запустить"
       },
       "rules": [
         [
@@ -942,8 +942,8 @@
       "en_terms": "reconcile scope forecast promise reliable delivery date deadline remaining work dependencies high sprint velocity story points completed features still miss release delivery date slip",
       "ru_terms": "согласовать объем прогноз и обещанный срок поставки реалистичная дата завершения высокая скорость спринта велосити стори поинты закрываем задачи но срываем дату релиза срок поставки",
       "focus": {
-        "en": "reassess a delivery promise",
-        "ru": "уточнить, какой срок можно обещать"
+        "en": "reconcile the forecast, scope and delivery promise",
+        "ru": "сверить прогноз, объём работы и условия обещания"
       },
       "rules": [
         [
@@ -1028,7 +1028,7 @@
     },
     "OM.P10": {
       "kind": "pattern",
-      "fit_sha256": "987ff3e45e22d7d41a5b8589cc68bf235b33ee519b3c6cb3225719e4a14a8611",
+      "fit_sha256": "51fdace554268448c09fd2e99ef117384b8304f78f84089226040fb6a80ce205",
       "en_terms": "admit expedite account displacement urgent rush order skip queue postpone bump other commitments new urgent task comes in what can wait interrupted work resume",
       "ru_terms": "допустить срочный заказ вне очереди оценить вытеснение кого придется сдвинуть или отложить добавили новую срочную задачу что может подождать",
       "focus": {
@@ -1123,7 +1123,7 @@
     },
     "OM.P11": {
       "kind": "pattern",
-      "fit_sha256": "29cd7182d35928ea33a7e13073c2b4aa2c6ce5a16c189232d160560e4d16336a",
+      "fit_sha256": "6a8646c6825fb702f78d5ccbe299820b77a5035b63a1ea24548057354c990578",
       "en_terms": "verify acceptance closure partial delivery signed off close obligations remaining open items definition of done sign-off gate passed release closure",
       "ru_terms": "проверить приемку и закрытие обязательств частичная поставка подписанный акт что можно закрыть критерий готовности приемка релиза закрытие задачи гейт пройден",
       "focus": {
@@ -1169,8 +1169,8 @@
       "en_terms": "compare service fallback options partial delivery defer alternative supplier outsource",
       "ru_terms": "сравнить варианты исполнения заказа частичная поставка перенос другой поставщик аутсорсинг",
       "focus": {
-        "en": "compare ways to fulfil the order",
-        "ru": "сравнить варианты исполнения заказа"
+        "en": "compare service options and their consequences",
+        "ru": "сравнить варианты обслуживания и их последствия"
       },
       "rules": [
         [
@@ -1269,8 +1269,8 @@
       "en_terms": "discover account invisible work untracked effort unlogged hours support calls missing from timesheet",
       "ru_terms": "выявить и учесть невидимую работу неучтенные задачи часы звонки поддержки не попавшие в отчет и табель",
       "focus": {
-        "en": "check which work was counted",
-        "ru": "проверить, где учтена выполненная работа"
+        "en": "check which necessary or completed work is missing from the account",
+        "ru": "выяснить, какая необходимая или выполненная работа осталась без учёта"
       },
       "rules": [
         [
@@ -1402,8 +1402,8 @@
       "en_terms": "reconcile handoffs recover orphaned work ticket passed on unclear owner nobody accepted confirmation",
       "ru_terms": "разобрать передачи и вернуть потерянные задачи передали заявку непонятно кто принял нет ответственного",
       "focus": {
-        "en": "establish who took over the work",
-        "ru": "выяснить, кто принял работу"
+        "en": "establish who is responsible for the next action",
+        "ru": "выяснить, кто отвечает за продолжение работы"
       },
       "rules": [
         [
@@ -1518,8 +1518,8 @@
       "en_terms": "select method prepare next step choose approach operating task work request",
       "ru_terms": "выбрать подходящий метод и следующий шаг способ работы для операционной задачи",
       "focus": {
-        "en": "choose the next method",
-        "ru": "выбрать способ работы"
+        "en": "choose a method and prepare the next step",
+        "ru": "выбрать способ работы и подготовить следующий шаг"
       },
       "rules": [
         [
@@ -1571,8 +1571,8 @@
       "en_terms": "reconstruct operating arrangement map process end to end across departments customer delivery path workflow pipeline production line release flow value stream process map",
       "ru_terms": "восстановить операционное устройство проследить сквозной путь заявки через отделы до результата клиенту производственная производство линия релиз релизов конвейер пайплайн цепочка выпуска маршрут потока схема процесса",
       "focus": {
-        "en": "reconstruct the path to the customer result",
-        "ru": "восстановить путь до результата для клиента"
+        "en": "trace the work to the result the recipient needs",
+        "ru": "проследить путь работы до результата для получателя"
       },
       "rules": [
         [
@@ -1615,8 +1615,8 @@
       "en_terms": "trace work product actual use who reads uses report deliverable decisions after handover customers contact write call back again after ticket closed resolved result did not work in use",
       "ru_terms": "проследить фактическое использование результата кто читает и использует отчет дашборд после сдачи клиенты снова пишут звонят обращаются после закрытия тикета заявки проблема не решилась при использовании",
       "focus": {
-        "en": "find out how the delivered result is used",
-        "ru": "узнать, как используют готовый результат"
+        "en": "check how the recipient uses the delivered result",
+        "ru": "проверить, как получатель использует переданный результат"
       },
       "rules": [
         [
@@ -1687,8 +1687,8 @@
       "en_terms": "establish verify practice adoption training rollout new procedure employees actually follow in shifts",
       "ru_terms": "проверить приживаемость практики после обучения внедрения соблюдают ли сотрудники новый регламент в работе",
       "focus": {
-        "en": "check whether people use the practice",
-        "ru": "проверить, прижилась ли практика"
+        "en": "check how people use a practice and what support they need",
+        "ru": "проверить, как и с какой поддержкой применяют практику"
       },
       "rules": [
         [
@@ -1806,7 +1806,7 @@
     },
     "OM.P21": {
       "kind": "pattern",
-      "fit_sha256": "6db4e32c5f4c2999baeec6833316eea3579ade5af4320cd4f34a6e704851d3b0",
+      "fit_sha256": "0af75862b8c7cb7ad450878504010e65d5fa2c0af25b17bae0ec4719d27e1bb1",
       "en_terms": "reconcile portfolio starts buffers operating commitments add new project same booked specialists",
       "ru_terms": "согласовать запуск нового проекта в портфеле с прежними обязательствами и занятыми ключевыми специалистами",
       "focus": {
@@ -1857,12 +1857,12 @@
     },
     "OM.P22": {
       "kind": "pattern",
-      "fit_sha256": "800c5dbf2e732ebe0a479675285fc8f89710a40f03ab218dbfe7ab701120c31b",
+      "fit_sha256": "9a075394d81a2d016129ae1b5acd4c486f547224777690be852cfc998be2eb73",
       "en_terms": "choose operating indicators targets comparisons select metrics kpi okr sla slo dashboard measurement contract tethered indicator policy pin flow efficiency proxy gaming",
       "ru_terms": "выбрать настроить систему метрик показатели кпи цели таргеты дашборд контракт измерения эффективность потока прокси искажение политика сравнение",
       "focus": {
-        "en": "design or revise operating indicators, targets and measurement contracts",
-        "ru": "выбрать и настроить систему показателей, целей и контрактов измерения"
+        "en": "define indicators and how they inform each decision",
+        "ru": "определить показатели и их назначение в каждом решении"
       },
       "rules": [
         [

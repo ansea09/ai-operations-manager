@@ -2,9 +2,9 @@
 id: OM.M09
 kind: model
 title: Method-to-Use Drift
-version: 0.1.6
+version: 0.1.7
 language: en
-updated: 2026-12-02
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -35,7 +35,7 @@ relations:
 
 # OM.M09 — Method-to-Use Drift
 
-A team delivers a procedure, a tool or a method. What does the recipient have to do to make it work? Trace one use of the delivered version before deciding whether to repair it, support a local adaptation or leave a working arrangement in place.
+A provider supplies a procedure description, a tool or instructions for applying a method. What does the recipient have to do to make it work? Trace one use of the delivered version before deciding whether to repair it, support a local adaptation or leave a working arrangement in place.
 
 <a id="OM.M09:question"></a>
 ## Question and boundary
@@ -94,7 +94,7 @@ The episode establishes a mismatch and compensating work in this use. It does no
 
 Compare the repair at the point of the demonstrated gap: improve the common product, retain and maintain a receiving variant, correct the conversion, provide missing support, restore the right version, or keep the present arrangement. Count preparation, receiving adaptation, review, maintenance and feedback work across the affected participants. A local saving can increase another team's recurring burden. Preserve substantive quality requirements, protected service and existing authority.
 
-Return **product/version and receiving use → supported discrepancy or supported variation → observed work and remaining unknowns → candidate mechanism and serious alternative → justified next observation or repair → receiving owner/use and recheck condition**. Use [OM.P18](../patterns/OM.P18-trace-a-work-product-into-actual-use.md) for the walkthrough and [OM.P14](../patterns/OM.P14-discover-and-account-for-invisible-work.md) if consequential adaptation work is missing from the resource account. A missing handoff belongs with [OM.P15](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md); it is not established merely because the received product needs adaptation.
+Return **product/version and receiving use → supported discrepancy or supported variation → observed work and remaining unknowns → candidate mechanism and serious alternative → justified next observation or repair → recipient, intended use and recheck condition**. Use [OM.P18](../patterns/OM.P18-trace-a-work-product-into-actual-use.md) for the walkthrough and [OM.P14](../patterns/OM.P14-discover-and-account-for-invisible-work.md) if consequential adaptation work is missing from the resource account. A missing handoff belongs with [OM.P15](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md); it is not established merely because the received product needs adaptation.
 
 Stop when the supported account answers the receiving decision. Do not require observation of every user before making a bounded repair. Reopen affected claims after a changed product, receiving configuration, allowed variant, support arrangement or material new failure.
 

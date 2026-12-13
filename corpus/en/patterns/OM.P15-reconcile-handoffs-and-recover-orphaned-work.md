@@ -2,9 +2,9 @@
 id: OM.P15
 kind: pattern
 title: Reconcile Handoffs and Recover Orphaned Work
-version: 0.5.0
+version: 0.5.1
 language: en
-updated: 2026-12-11
+updated: 2026-12-13
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -40,8 +40,8 @@ relations:
   - type: continues_with
     target: OM.P16
     note: "Recover the next step after a handoff has been accepted."
-    condition: "Responsibility for the remaining work is established but the new performer lacks the grounds to continue."
-    result: "The accepted case, responsible performer, available window, version and outstanding action."
+    condition: "The person or service responsible for the next action is established, but the method or grounds for continuing remain open."
+    result: "Case and version, outstanding action, person or service responsible under the receiving rule, and any confirmed performer and usable window. Mark unknowns explicitly."
     reuse_or_stop: "Use a known authorized action directly. Check the authority for execution when only reconciliation is permitted."
 ---
 
@@ -61,9 +61,9 @@ The first useful result is a reconciled handoff account and an authorized recove
 
 When each side assumes the other owns the next step, a necessary action can remain unclaimed. Local completion and sending a message may make this gap less visible. Work then waits without the control that an owned queue would provide, even when a capable resource could perform the next action.
 
-An alternative is that responsibility was accepted through an established service queue, a conversation or another record. Other alternatives are deliberate deferral with a responsible owner and review trigger, incomplete prerequisites, unavailable capacity, a valid rejection, cancellation, or completion not yet reflected in the tracker. A resource queue and an ownership gap may coexist; restoring ownership does not supply capacity.
+An alternative is that responsibility was accepted through an established service queue, a conversation or another record. Other alternatives are deliberate deferral with a person or service responsible for the next action and review trigger, incomplete prerequisites, unavailable capacity, a valid rejection, cancellation, or completion not yet reflected in the tracker. A resource queue and an ownership gap may coexist; restoring ownership does not supply capacity.
 
-For this pattern, an orphaned continuation is a required next action for which the applicable arrangement and checked evidence do not establish a responsible continuation, with the scope of that finding stated. When the evidence is insufficient to distinguish an ownership gap from an unrecorded acceptance, return unresolved rather than confirmed loss.
+A required continuation is **orphaned** when the applicable ways of accepting responsibility have been checked and ruled out for this case. State which rule, version and period you checked. If the evidence leaves acceptance possible, report **responsibility unresolved** and name the check that would settle it.
 
 <a id="OM.P15:distinguish-the-events"></a>
 ## Distinguish the events
@@ -72,7 +72,7 @@ For this pattern, an orphaned continuation is a required next action for which t
 |---|---|---|
 | Offered or sent | A request or result was directed to a recipient | Receipt, eligibility or accepted responsibility |
 | Receipt acknowledged | The intended recipient or service received it | Commitment to perform the next action |
-| Responsibility accepted | Under the applicable rule, a person, role or service owns the specified next action | Start, completion or final-result acceptance |
+| Responsibility accepted | Under the applicable rule, a person or service is responsible for the specified next action | Individual assignment, capacity, permission to act, start, completion or final-result acceptance |
 | Action started | The specified action began, within the evidence's limits | Completion or conformity of its result |
 | Work completed | A particular contribution was completed | Acceptance by the next recipient or completion of the whole service |
 | Result accepted | The stated result/version met the applicable acceptance basis | Every later obligation or customer outcome |
@@ -93,7 +93,7 @@ For recurring blocks, compare similar episodes over a stated window. Check who c
 
 - The required result or outstanding commitment, affected case and original waiting origin.
 - The expected next action, relevant product/artifact version and the rule governing transfer or acceptance.
-- The sender's evidence and the receiver's account or reliable service evidence.
+- The sender's evidence and the receiving party's account or reliable service evidence.
 - Information needed to distinguish ownership, readiness, capacity and record quality.
 
 Do not derive the complete population only from active tickets. Reconcile relevant commitments, completed contributions awaiting use, review requests, support messages and owned queues at the selected boundary. Use the smallest scope that can answer the question; an uncovered part stays an evidence limit.
@@ -105,7 +105,7 @@ Do not derive the complete population only from active tickets. Reconcile releva
 2. **Recover the applicable transfer rule.** Determine whether responsibility follows explicit acceptance, delivery into an owned queue, an existing service arrangement or another supported rule. Separate being named in a message from holding that responsibility. Do not invent a requirement for explicit individual acknowledgement where the actual rule does not need one.
 3. **Reconcile both sides.** Recover what was sent, to whom, when, in which version, whether it was received and which next action was accepted. Distinguish event time from recording time. Search the agreed receiving queue or result record and ask participants only about the unresolved material point.
 4. **Account for each necessary branch.** When one contribution serves several recipients, preserve the required continuation for each. Repeated notifications do not create new work occurrences. One recipient's acceptance does not close another required branch. A rejection or return does not silently cancel the original customer commitment.
-5. **Classify the gap.** Distinguish an established unclaimed continuation, accepted waiting, ongoing work, an unrecorded but supported acceptance, completed work awaiting result acceptance, valid cancellation, and unresolved evidence. For accepted waiting, identify whether readiness, scheduling or capacity explains the next delay. A named owner alone does not prove that the next action is feasible.
+5. **Classify the gap.** Distinguish an established unclaimed continuation, accepted waiting, ongoing work, an unrecorded but supported acceptance, completed work awaiting result acceptance, valid cancellation, and unresolved evidence. For accepted waiting, identify whether readiness, scheduling or capacity explains the next delay. Naming a task owner alone does not prove that the next action is feasible.
 6. **Recover under the existing authority.** Propose the smallest repair: reconcile the record; resend the precise missing artifact; have the appropriate service accept or explicitly decline the next action; return incomplete inputs; or route an unresolved responsibility decision to its actual authority. Preserve prior work and history. Recheck artifact currency, other obligations and resource feasibility before recommending a restart. The diagnostic agent does not assign people or start work by naming them.
 7. **Verify the repair at its own boundary.** Confirm the applicable acceptance of responsibility and the supported next step, or preserve the explicit refusal/unresolved decision. If work later occurs, verify its result separately. Do not report sending a reminder as recovered flow, and do not reset waiting age when a new record is created.
 
@@ -120,17 +120,17 @@ For a confirmed unclaimed continuation, name the evidence and scope that establi
 
 Use [OM.P14](OM.P14-discover-and-account-for-invisible-work.md) when recovery reveals missing coordination or enabling work. Use [OM.P08](OM.P08-protect-shared-capacity-and-control-release.md) for capacity and [OM.P09](OM.P09-reconcile-scope-forecast-and-promise.md) for a changed promise. Use [OM.P07](OM.P07-prepare-and-admit-work-proportionately.md) for proportionate preparation and admission when that question remains open. Once responsibility is clear, stop if that settles the handoff. Open [OM.P11](OM.P11-verify-acceptance-and-closure.md) if the recipient still needs a decision on acceptance or closure.
 
-**Constructed handover.** The receiving shift accepts the remaining address correction under the case rule. Name that shift and the portion still owed. If it has lost the next step, hand the case and available window to [OM.P16](OM.P16-select-a-method-and-prepare-the-next-step.md#OM.P16:resume-short). A read-only operator can reconcile the two registers. An actual write needs the applicable authorization for that operator, subject and operation. Acceptance of the case establishes who is responsible for its continuation.
+**Constructed handover.** The receiving shift accepts the remaining address correction under the case rule. Name that shift and the portion still owed. If it has lost the next step, pass the case, the outstanding action and any confirmed performer and window to [OM.P16](OM.P16-select-a-method-and-prepare-the-next-step.md#OM.P16:resume-short). A read-only operator can reconcile the two registers. An actual write needs the applicable authorization for that operator, subject and operation. If the shift has no available performer yet, keep the accepted responsibility and identify the missing assignment or window.
 
 <a id="OM.P15:software-search-entry-points"></a>
 ## Software search entry points
 
-A **QA result handoff**, a review awaiting a receiver, or a task returned after testing can raise the question of who owns the required continuation. For a **QA handoff**, compare the tested version, result, receiving rule and any later return before classifying the gap. A closed test record does not by itself accept a release; a later return does not by itself invalidate the earlier check. Use P16 when the open question is which result can be reused or what additional check is warranted, and P15 when responsibility for that continuation needs reconciliation.
+A **QA result handoff**, a review awaiting assignment, or a task returned after testing can raise the question of who owns the required continuation. For a **QA handoff**, compare the tested version, result, receiving rule and any later return before classifying the gap. A closed test record does not by itself accept a release; a later return does not by itself invalidate the earlier check. Use P16 when the open question is which result can be reused or what additional check is warranted, and P15 when responsibility for that continuation needs reconciliation.
 
 An owned service queue can establish responsibility without a personal acknowledgement. Missing comments or an empty assignee leave evidence unresolved; they do not prove orphaned work. Use the [handoff procedure](#OM.P15:procedure) to check which situation applies. The [software search guide in G04](../overview/compose-patterns-through-receiving-results.md#OM.G04:software-search-entry-points) also provides alternative queries and scope limits.
 
 <a id="OM.P15:constructed-example-a-review-request-with-no-accepted-owner"></a>
-## Constructed example: a review request with no accepted owner
+## Constructed example: a review request with no one responsible for the next action
 
 A developer completes a component and posts a review link. The sender considers their handoff finished. The named team confirms receipt but says it was a consultation request, not work accepted into its review queue. The applicable process requires an accepted reviewer or delivery into the owned review queue; neither is established. The versioned review is necessary for the promised delivery.
 
@@ -154,7 +154,7 @@ Use [OM.P17](OM.P17-reconstruct-the-operating-arrangement.md) only if the receiv
 
 Before repairing a handoff from a conversation, distinguish a question, an idea, a request, a risk notice, an accepted promise and a performed decision under the applicable arrangement. “We may miss Friday” can establish a reported risk; it does not establish an authorized cancellation or a new due date. “Could we automate this?” does not by itself create an accepted implementation obligation. An existing service rule may give a message a stronger effect; recover that rule and its actual conditions instead of requiring a new ceremony.
 
-If work is stopped, delegated or narrowed, identify which responsibility remains, who can change the affected obligation, what product or partial result is transferred and what the receiver actually accepts. A recommendation to delegate is not acceptance of responsibility. Preserve the original case and waiting boundary until the governing rule supplies a different disposition. Reconcile a misleading record directly when adequate evidence settles the handoff.
+If work is stopped, delegated or narrowed, identify which responsibility remains, who can change the affected obligation, what product or partial result is transferred and what the receiving party actually accepts. A recommendation to delegate is not acceptance of responsibility. Preserve the original case and waiting boundary until the governing rule supplies a different disposition. Reconcile a misleading record directly when adequate evidence settles the handoff.
 
 <a id="OM.P15:trade-offs-stopping-and-recheck"></a>
 ## Trade-offs, stopping and recheck

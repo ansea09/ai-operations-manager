@@ -2,12 +2,12 @@
 id: OM.G16
 kind: guide
 title: Case and Transaction Operations
-version: 0.1.1
+version: 0.1.2
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-12
+updated: 2026-12-13
 editorial_status: published
 distribution: public
 topics:
@@ -133,7 +133,7 @@ A permission, an obligation, available resources and completed work answer diffe
 
 Forwarding work to another team or appointing a payment processor does not itself transfer the original party's obligation. Use the actual allocation or transfer rule and identify any retained duties. If the transfer has taken effect, reflect it rather than treating the original allocation as permanent. A changed forecast, a proposed settlement and a revised obligation also differ: preserve the obligation in force until the applicable change takes effect. [Obligations source](../../bibliography.md#OM.G08:GROMOV-TOLOLAEVA-OBLIGATIONS-2025)
 
-When a reviewer disputes a result, identify who must answer the objection, who may interpret or change the governing rule, and who can accept the actual result under the current rule. One person may hold more than one of these responsibilities if the rule gives them that authority. If the accepting responsibility is unknown, carry that specific question to the current rule holder.
+When a reviewer disputes a result, identify who must answer the objection, who may interpret or change the governing rule, and who can accept the actual result under the current rule. One person may hold more than one of these responsibilities if the rule gives them that authority. If the authority to accept is unclear, ask the person authorized to interpret the current rule.
 
 Keep contradictory instructions or disputed terms explicit. Establish the applicable precedence or obtain the particular authorized determination needed. Continue independent permitted work where its conditions hold. This profile does not decide a jurisdiction-specific entitlement, override a governing rule or infer a new duty from a persuasive message.
 
@@ -240,9 +240,9 @@ The following cases are independently constructed teaching examples. Their rules
 
 ### Approved reimbursement with an unknown execution outcome
 
-A 180-unit reimbursement is approved for the recorded beneficiary. The payment instruction timed out. The case is marked “paid,” but the operator has neither a settlement record nor evidence of nonexecution. The processor supports lookup by the original transaction reference; a confirmed unexecuted instruction may be retried under the existing approval, while a settled one must not be paid again.
+A 180-unit reimbursement is approved for the recorded beneficiary. The payment instruction timed out. The case is marked “paid,” but the operator has neither a settlement record nor evidence of nonexecution. The processor supports lookup by the original transaction reference; a confirmed unexecuted instruction may be retried if the reimbursement is still owed and the existing approval still covers it, while a settled one must not be paid again.
 
-Use P04 to establish the instruction's outcome, then P15 if a receiving operations team must reconcile it. The next step is the authorized lookup by reference. Its work product is a reconciliation that identifies the beneficiary, amount, outcome evidence and permitted continuation. If settled, use the agreed settlement and delivery evidence to determine completion. If unexecuted, retry under the existing rule and check the result. If still unknown, preserve that status and use the established investigation route. Neither the timeout nor the tracker label justifies a duplicate payment or a claim of completed reimbursement.
+Use P04 to establish the instruction's outcome, then P15 if a receiving operations team must reconcile it. The next step is the authorized lookup by reference. Its work product is a reconciliation that identifies the beneficiary, amount, outcome evidence and permitted continuation. If settled, use the agreed settlement and delivery evidence to determine completion. If confirmed unexecuted, check the remaining obligation and current authority before retrying. Verify the result of any retry. If still unknown, preserve that status and use the established investigation route. Neither the timeout nor the tracker label justifies a duplicate payment or a claim of completed reimbursement.
 
 ### A missing input for one decision does not stop every operation
 
