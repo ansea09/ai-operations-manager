@@ -2,7 +2,7 @@
 id: OM.G10
 kind: guide
 title: Manufacturing Operations
-version: 0.1.6
+version: 0.1.7
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
@@ -86,7 +86,9 @@ For a rush order, use an available, deliberately reserved slot or identify the o
 
 For a stable boundary over a representative interval, average WIP equals average exit rate multiplied by average time inside. Count the same unit on both sides. For example, including all serials that enter test in WIP while counting only passing serials as exits leaves scrap unaccounted for. Track scrapped units as exits for the material balance and accepted good units separately for service. For a simple repeatable line the bottleneck rate multiplied by the raw processing time gives the *critical WIP* of an ideal line without variability. Use that quantity as a reference. Select an operating limit using observed starvation, flow time, mix, variability and the service the line must provide.
 
-If a single rejected batch or unexpected result prompts a change to the usual release rule, handle any protection due for the affected batch under the quality rule. Before changing the next batches' normal release, compare similar shifts and check whether an operating condition changed. Repeated adjustments can add variation when the underlying condition is stable. Use [OM.M12, Reactive Adjustment Can Amplify Process Variation](../models/OM.M12-tampering-amplifies-process-variation.md) for that decision.
+First take any action the quality rule requires for the affected batch. Before changing the usual release rule or process setting in response to a single rejected batch or unexpected result, compare similar shifts and check whether an operating condition changed.
+
+If a disturbance has already passed, a correction for it can push the next batch away from target. That batch's result reflects both the adjustment and its own ordinary variation. Correcting each new deviation can amplify the swings even when operating conditions are stable. Trace each adjustment to the first result it could have affected, allowing for the process response time. Use [OM.M12, Reactive Adjustment Can Amplify Process Variation](../models/OM.M12-tampering-amplifies-process-variation.md) to check this explanation.
 
 <a id="OM.G10:kit"></a>
 ## How many can actually meet at the next operation?

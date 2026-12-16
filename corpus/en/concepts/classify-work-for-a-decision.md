@@ -2,7 +2,7 @@
 id: OM.G02
 kind: guide
 title: Classify Work for a Decision
-version: 0.3.5
+version: 0.3.6
 language: en
 updated: 2026-12-13
 author: Anna Lubenchenko
@@ -128,6 +128,10 @@ The same ten hours outside an initial plan can have different continuations. A r
 ## Return and check
 
 Return the decision, the meaning of the selected classes or work-item boundaries, the action they support, and the condition for revision. Where the work is only partly decomposed, identify the remaining work and open questions that can change the decision. A small table can suffice. Recheck when the route, capabilities, commitments, counting policy or receiving use changes.
+
+If the distinction is meant to shorten a handoff, identify the events that start and end the wait. Use the transfer rule and the evidence for each case. If they leave it unclear when the receiving person or service took responsibility for the next action, [reconcile the handoff](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md) before comparing waits. A service may accept a case into its queue well before a performer can start. Measure that later wait separately.
+
+Before comparing cases, [decide what evidence would justify keeping, simplifying or dropping the distinction](../patterns/OM.P13-test-a-practice-change-and-decide-what-to-keep.md) for this decision. Check what else changed at the same time. For example, if the team added a reviewer, compare cases with the same reviewer availability. If the effects cannot be separated, limit the conclusion to the combined change.
 
 **Constructed example.** A release team decides which checks to arrange as soon as it accepts a change to offline maps. Test each field separately.
 

@@ -417,10 +417,10 @@
       "license": "CC-BY-4.0"
     },
     {
-      "bytes": 18514,
+      "bytes": 19418,
       "license": "CC-BY-4.0",
       "path": "corpus/en/concepts/classify-work-for-a-decision.md",
-      "sha256": "567fb34dcf3930ae9224fbc4c4317722bd3a8cc918da4dd56d4c33b9d7772974"
+      "sha256": "47819f71df5479bf3a1a0b7b70e31250444052a75bfa3a683cc28ae93533367a"
     },
     {
       "bytes": 34641,
@@ -561,10 +561,10 @@
       "license": "CC-BY-4.0"
     },
     {
-      "bytes": 30530,
+      "bytes": 30817,
       "license": "CC-BY-4.0",
       "path": "corpus/en/overview/manufacturing-operations.md",
-      "sha256": "b32827aa8ffd139536322583fbc461d4a32e5c149acdfff4c18f5a52864ee0a6"
+      "sha256": "6e341876891b669dbfb402b65d2de1744249b8963142472ab5a0924a8a0c93e7"
     },
     {
       "bytes": 47377,
@@ -586,8 +586,8 @@
     },
     {
       "path": "corpus/en/overview/scheduled-walk-in-service-operations.md",
-      "sha256": "dc5d76076f74c922eb87b58dc7c71e8cb5e63e871056fd2ae011621bcf9525df",
-      "bytes": 40987,
+      "sha256": "1c8435d5c26d8919f0797ded9268bbebfcae76bd892ee3b875ddd05ad9302106",
+      "bytes": 41757,
       "license": "CC-BY-4.0"
     },
     {
@@ -1102,15 +1102,15 @@
     },
     {
       "path": "selections/citation-archive.json",
-      "bytes": 485559,
-      "sha256": "909261466124b31e166c2c878cee7cf3e7c7e180ea456875a954e3895391c9d1",
+      "bytes": 554449,
+      "sha256": "57591ae806e8f586834cc6154a2e4968cccfec5c7693ae8e242079fef318ac19",
       "license": "MIT"
     },
     {
       "bytes": 189367,
       "license": "MIT",
       "path": "selections/public.json",
-      "sha256": "6c3d872329a95e916fd60c564f0914d11e63f12cf426c1f533fb1a91545813e3"
+      "sha256": "5c1677ed733c5b760a2f72d3d8c553edbb4f120cfb48f4e77728a0d1a1799c24"
     },
     {
       "path": "selections/withdrawn-source-digests.json",
@@ -1395,5 +1395,5 @@
       "sha256": "611ab45e3bf799f04da7612cfd4955347ca5e1b3fc98471beaffdf15a65cb099"
     }
   ],
-  "content_id": "d608160c1f5ff7f956dbf33554b82197f01553a3498662e0f187f0d5e20aca9b"
+  "content_id": "927e3ebdd5a5d57ee649282348b31a9caeda431faaa9c2e080147a5d7d683b6f"
 }
