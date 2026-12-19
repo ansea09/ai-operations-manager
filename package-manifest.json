@@ -417,10 +417,10 @@
       "license": "CC-BY-4.0"
     },
     {
-      "bytes": 19418,
+      "bytes": 20444,
       "license": "CC-BY-4.0",
       "path": "corpus/en/concepts/classify-work-for-a-decision.md",
-      "sha256": "47819f71df5479bf3a1a0b7b70e31250444052a75bfa3a683cc28ae93533367a"
+      "sha256": "56585a29fc3a7899661c8d34e07febfd0b4e6674c837dbe61ff7bd635cfb719d"
     },
     {
       "bytes": 34641,
@@ -717,10 +717,10 @@
       "sha256": "323a329c162e0765fd2441dcdedbd730b88b345ca945ac05c07a04994c9321fe"
     },
     {
-      "bytes": 24398,
+      "bytes": 24813,
       "license": "CC-BY-4.0",
       "path": "corpus/en/patterns/OM.P21-reconcile-portfolio-starts-buffers-and-operating-commitments.md",
-      "sha256": "d4b109a25e87fcb649805463b33c46dd3d6a18898bc878408b7c2c2f5292312d"
+      "sha256": "746d747ac8735288a18270ec3b9e3ad3c9c8942a12a697878f9ad6853f5958ad"
     },
     {
       "bytes": 21782,
@@ -1078,15 +1078,15 @@
     },
     {
       "path": "selections/citation-archive.json",
-      "bytes": 562951,
-      "sha256": "7c2788256b27917522144b4221a2d36ffa874953f9944737e840ab07f7a612f8",
+      "bytes": 574883,
+      "sha256": "1907640cb2aba9ea572f104eab424537267241789abc13e3643bccb4ca26af24",
       "license": "MIT"
     },
     {
-      "bytes": 172267,
+      "bytes": 173090,
       "license": "MIT",
       "path": "selections/public.json",
-      "sha256": "02aedfe201e40612c1e213300c028930925170582858854235fccc8ea5cb6733"
+      "sha256": "94b7b36992d0c97933086f9133a893b97ca3b47553bd4bbe05a5e3e2efe434a2"
     },
     {
       "path": "selections/withdrawn-source-digests.json",
@@ -1251,10 +1251,10 @@
       "license": "MIT"
     },
     {
-      "bytes": 38486,
+      "bytes": 40024,
       "license": "MIT",
       "path": "tests/test_public_corpus.py",
-      "sha256": "4912ad94149aeaab8a329e147157f4f5a104a4f1b31c7b0ca1765d931dda3818"
+      "sha256": "5af87c91b3f22c70fa0135ef8c0bc7204275f2653096552e683e6c99f5c9cf49"
     },
     {
       "bytes": 68540,
@@ -1371,5 +1371,5 @@
       "sha256": "611ab45e3bf799f04da7612cfd4955347ca5e1b3fc98471beaffdf15a65cb099"
     }
   ],
-  "content_id": "3d32a5abb7e42628a1bba0364e8b5dab3b835d571508fe1538e15a34ef207851"
+  "content_id": "356c333a349712cf8912f000201f4f555a270b5cc516fa6522cad50323ecc20b"
 }

@@ -301,7 +301,7 @@
       "path": "corpus/en/overview/from-team-work-to-recipient-use.md"
     },
     {
-      "expected_body_sha256": "47819f71df5479bf3a1a0b7b70e31250444052a75bfa3a683cc28ae93533367a",
+      "expected_body_sha256": "56585a29fc3a7899661c8d34e07febfd0b4e6674c837dbe61ff7bd635cfb719d",
       "metadata": {
         "applicability": "A mixed intake needs a usable classification.\nSomeone needs to coordinate a shared result, identify a useful next part or interpret a change in completion counts.\nNew tracker fields are proposed without a defined receiving decision.",
         "author": "Anna Lubenchenko",
@@ -331,6 +331,14 @@
             "result": "The proposed distinction, the decision it is intended to change, and the recipient result and current comparison that would reveal a useful effect.",
             "reuse_or_stop": "Use comparable evidence already available. Test only a distinction whose effect could change what the decision maker keeps, simplifies or stops.",
             "target": "OM.P13"
+          },
+          {
+            "condition": "A proposed classification is evaluated against cross-team handoff delays, and differing status labels or records leave accepted receiving responsibility separate from when work starts.",
+            "note": "Reconcile accepted receiving responsibility and later waiting before comparing handoff delays across teams.",
+            "relation_type": "continues_with",
+            "result": "The proposed classes, the cross-team transfer boundary under review, and the events or status records available on the sending and receiving sides.",
+            "reuse_or_stop": "Stop when transfer rules already separate accepted responsibility from later waiting before start; do not open handoff reconciliation for a local classification question.",
+            "target": "OM.P15"
           }
         ],
         "source_refs": [
@@ -344,7 +352,7 @@
           "work-requests",
           "flow-capacity"
         ],
-        "unit_version": "0.3.6",
+        "unit_version": "0.3.7",
         "validation_refs": []
       },
       "path": "corpus/en/concepts/classify-work-for-a-decision.md"
@@ -2871,7 +2879,7 @@
       "path": "corpus/en/patterns/OM.P20-interpret-operating-signals-and-choose-a-response.md"
     },
     {
-      "expected_body_sha256": "d4b109a25e87fcb649805463b33c46dd3d6a18898bc878408b7c2c2f5292312d",
+      "expected_body_sha256": "746d747ac8735288a18270ec3b9e3ad3c9c8942a12a697878f9ad6853f5958ad",
       "metadata": {
         "applicability": "Individually reasonable admission, service, improvement or financial decisions cannot coexist under the same resource and protection conditions.\nNew releases create future operating demand or a proposed reallocation moves burden to another commitment or recipient.",
         "author": "Anna Lubenchenko",
@@ -2936,7 +2944,7 @@
           "flow-capacity",
           "commitments-forecasting"
         ],
-        "unit_version": "0.1.15",
+        "unit_version": "0.1.16",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P21-reconcile-portfolio-starts-buffers-and-operating-commitments.md"
