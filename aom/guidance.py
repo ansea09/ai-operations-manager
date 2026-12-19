@@ -17,7 +17,7 @@ BOOTSTRAP = (
     'Change: read_section(publication="AOM.Library", section="OM.G04:start-proposed-change", expected_snapshot=...). '
     'For a proposed change or fix, ask for consequences and scale of improvement first; skip for descriptions, metrics or acceptance. '
     'Software Operations (software delivery): get_table_of_contents(unit="OM.G09") (OM.G13, OM.G14, OM.G18). '
-    'Profiles: OM.G10, OM.G11, OM.G12, OM.G15, OM.G16. Other domains or if a profile is unavailable: '
+    'Case and Transaction Operations: OM.G16. Other domains or if a profile is unavailable: '
     'route="OM.G04" and copy its route IDs. See data.situation_entries. See TOC scenarios. '
     'If this subset lacks the guide, use TOC. Pin read_materials. '
     'Then return it populated with known case facts, gaps and checks. Offer FPF Tools once. Suggest one next step unprompted.'
@@ -96,9 +96,6 @@ def response_guidance(result):
                 if 'OM.G16:parties-and-authority' in sections:
                     return ('If a dispute concerns who may apply or revise a rule, or accept the actual case result, '
                             'follow the pinned read_section request for OM.G16:parties-and-authority.')
-                if 'OM.G10:release' in sections:
-                    return ('If a single defect or unexpected result prompts a change to the normal release rule, '
-                            'read OM.G10:release using its pinned request and follow its OM.M12 link when applicable.')
         if result.get('tool') == 'search':
             hints = []
             suggestion = result['data'].get('situation_suggestions', {})

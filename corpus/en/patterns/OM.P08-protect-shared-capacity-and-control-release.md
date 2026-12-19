@@ -169,7 +169,7 @@ TameFlow's **protective capacity** is additional capacity on nonconstraints that
 
 **Constructed time-versus-capacity check.** A result needs to be accepted by 16:00; baseline completion is 14:00, leaving two hours of time margin. A discovered fault needs one qualified hour plus fifteen minutes of verification. A qualified specialist available at 14:30 can finish the correction at 15:30 and verification at 15:45, provided the verifier and receiving window are available. If the specialist is available only at 16:00, the same two-hour margin provides no timely recovery. One reserved specialist-hour also cannot independently protect two simultaneous one-hour corrections. Recheck the shared sequence or obtain another qualified provision; changing the buffer label does not resolve that conflict.
 
-For domain applications, continue with [Software Operations](../overview/software-operations.md#OM.G09:buffers), [Manufacturing Operations](../overview/manufacturing-operations.md#OM.G10:buffers) or [Marketplace Fulfillment and Pickup Networks](../overview/marketplace-fulfillment.md#OM.G11:buffers).
+For software and IT service domain applications, continue with [Software Operations](../overview/software-operations.md#OM.G09:buffers).
 
 <a id="OM.P08:make-each-buffer-s-operating-rule-explicit"></a>
 ## Make each buffer's operating rule explicit

@@ -586,7 +586,7 @@ Leave `[Code](../patterns/{path})` and ![Image](../patterns/{path}) inert.
 
         publication = toc()
         self.assertEqual('ok', publication['status'])
-        self.assertEqual(59, len(publication['data']['sections']))
+        self.assertEqual(55, len(publication['data']['sections']))
         seen = set()
         for card in publication['data']['sections']:
             response = toc(unit=card['id'])
@@ -595,7 +595,7 @@ Leave `[Code](../patterns/{path})` and ![Image](../patterns/{path}) inert.
                 self.assertEqual({'tool': 'read_section', 'arguments': {**args, 'section': section['id']}},
                                  section['request'])
                 seen.add(section['id'])
-        self.assertEqual(656, len(seen))
+        self.assertEqual(598, len(seen))
         self.assertIn('OM.G07:operating-roles-and-work', seen)
 
         sections = toc(unit='OM.G09')['data']['sections']

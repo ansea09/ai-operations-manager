@@ -107,30 +107,6 @@
       "what_you_get": "A complete IT decision playbook covering scope commitments, version transitions, rollback authority, CI/review queues, and live service.",
       "paired_scenario_id": "tl-1"
     },
-    "OM.G10": {
-      "audience": "practitioner",
-      "human_rubric": "industry_guides",
-      "reading_minutes": 22,
-      "when_you_need_this": "You run a production floor or planning desk where shared machines, setups, batch sizes, kitting shortages, and rework threaten order dates.",
-      "what_you_get": "A shop-floor decision guide for order release, CONWIP caps, lot-pure kitting, scrap recovery, and realistic delivery promises.",
-      "paired_scenario_id": "mfg-1"
-    },
-    "OM.G11": {
-      "audience": "practitioner",
-      "human_rubric": "industry_guides",
-      "reading_minutes": 34,
-      "when_you_need_this": "You operate warehouses, sortation hubs, couriers, or pickup points where cutoff misses, storage overflow, and returns break delivery promises.",
-      "what_you_get": "A logistics and fulfillment playbook connecting seller intake, wave cutoffs, parcel custody handoffs, pickup shelf limits, and reverse flow.",
-      "paired_scenario_id": "ful-1"
-    },
-    "OM.G12": {
-      "audience": "practitioner",
-      "human_rubric": "industry_guides",
-      "reading_minutes": 46,
-      "when_you_need_this": "Planned preventive maintenance and urgent breakdowns compete for the same field technicians, spare parts, site access windows, and test gear.",
-      "what_you_get": "A maintenance and field-service playbook linking failure evidence, spares readiness, outage windows, and verified return to service.",
-      "paired_scenario_id": "mro-1"
-    },
     "OM.G13": {
       "audience": "practitioner",
       "human_rubric": "industry_guides",
@@ -146,14 +122,6 @@
       "when_you_need_this": "Your product teams drown in urgent sales escalations, heavy process rituals, or launches that neglect existing customer cohorts and support load.",
       "what_you_get": "A product-organization guide for triaging commercial requests, pruning reporting overhead, and verifying real post-launch adoption.",
       "paired_scenario_id": "pops-2"
-    },
-    "OM.G15": {
-      "audience": "practitioner",
-      "human_rubric": "industry_guides",
-      "reading_minutes": 30,
-      "when_you_need_this": "You manage a clinic, service desk, or inspection center balancing booked appointments, urgent walk-ins, late arrivals, and no-shows.",
-      "what_you_get": "A service-scheduling guide separating booking slots from real staff capacity, urgent triage buffers, and multi-visit completion.",
-      "paired_scenario_id": "svc-1"
     },
     "OM.G16": {
       "audience": "practitioner",
@@ -193,7 +161,7 @@
       "reading_minutes": 5,
       "when_you_need_this": "Everyone on the team is 100% busy, yet tasks sit waiting for days and you need to know whether batch size, arrival spikes, or missing inputs cause it.",
       "what_you_get": "A queueing model separating resource shortage, unready inputs, batching delay, and arrival variability so you pull the right lever.",
-      "paired_scenario_id": "svc-1"
+      "paired_scenario_id": "diagnose-case"
     },
     "OM.M03": {
       "audience": "practitioner",

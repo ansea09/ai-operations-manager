@@ -132,12 +132,6 @@ Open [Ground the requested work](#OM.G04:diagnostic-ground-request) when its use
 
 For IT project, delivery and operations management, begin with the [Software Operations profile (OM.G09)](software-operations.md). It connects the software change and the running service to the specific receiving decision. Use the general routes below when the work calls for a broader operating question or the profile is unavailable.
 
-For a production planner deciding which order can enter a cell, or a plant manager choosing a buffer, lot size or delivery date, open [Manufacturing Operations (OM.G10)](manufacturing-operations.md). G10 also covers the kit and receiving window at a production line. For a seller shipment, a missed hub departure, a saturated pickup point or a disputed return across a distribution network, start with [Marketplace Fulfillment and Pickup Networks (OM.G11)](marketplace-fulfillment.md).
-
-For a physical asset that needs diagnosis, planned maintenance or restoration, open [Maintenance & Field Service Operations (OM.G12)](maintenance-field-service-operations.md). It connects the required function to the feasible visit, intervention and evidence of restoration. Choose by the decision, so a dispatch software release still uses G09 and a production promise affected by downtime may also need G10. Follow the method that supplies the missing result.
-
-For an appointment, walk-in, late arrival or cancellation where the customer and provider must meet in a usable window, open [Scheduled & Walk-in Service Operations (OM.G15)](scheduled-walk-in-service-operations.md). It distinguishes booking, attendance, readiness and the promised result, then connects the immediate admission or service decision to the relevant method.
-
 For an administrative request, access decision, expense reimbursement, claim disposition or account correction, open [Case & Transaction Operations (OM.G16)](case-transaction-operations.md). It separates received information, sufficient evidence, authority, execution and the recipient’s usable result. Choose by that result; preparing a case review with colleagues remains a general usage scenario, not a reason to select this profile.
 
 Begin with the result the user needs and the consequential fact that remains open. The routes below connect familiar situations to questions the library can answer. Several routes may contribute to one result; choose the missing contribution and reuse a sufficient current account. The [purpose guide G06](operations-management-purpose-and-architecture.md) explains the whole operating practice, while the [concept index G07](../concepts/operations-concepts-and-distinctions.md) resolves terms whose meaning changes the route.
@@ -172,8 +166,6 @@ If eligible work waited through occupied windows, compare release, repeat demand
 - Several conditions could have produced the same wait. Read [OM.M02](../models/OM.M02-readiness-variability-and-queueing.md). A timeline showing readiness, usable windows and receipt, with the observation that would separate the remaining explanations.
 - A particular result missed a window and the planner needs a supported response. Read [OM.P06](../patterns/OM.P06-discriminate-the-operating-constraint.md). A bounded finding about the lost result, feasible responses or the smallest check that changes the decision.
 
-For a parcel, trace the collection promise across sites in [G11](marketplace-fulfillment.md#OM.G11:exceptions). For a restored asset, include qualification after repair in [G12](maintenance-field-service-operations.md#OM.G12:restoration-flow).
-
 <a id="OM.G04:problem-expedite-displacement"></a>
 ### Why does every urgent job seem to create another one?
 
@@ -203,8 +195,6 @@ Keep one customer need separate from each contact or ticket. If an unresolved ne
 - Closure counts and the recipient’s actual result appear to disagree. Read [OM.M05](../models/OM.M05-records-acceptance-and-metric-distortion.md). A reconciliation of what closed, what the recipient received and whether the counting rule changed.
 - The records leave the meaning or coverage of an event uncertain. Read [OM.P04](../patterns/OM.P04-qualify-the-evidence.md). A qualified statement of what the records establish and a named source for the missing fact.
 - The question is what happened when the recipient tried to use the result. Read [OM.P18](../patterns/OM.P18-trace-a-work-product-into-actual-use.md). An account of the receiving episode showing the outcome, remaining need and a justified continuation.
-
-[G12’s repeat-visit example](maintenance-field-service-operations.md#OM.G12:repeat-work) makes the same distinction for field service.
 
 <a id="OM.G04:problem-persistent-backlog"></a>
 ### Why does the backlog stay high after the outage or absence ended?

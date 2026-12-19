@@ -76,10 +76,10 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('0.34.0', init.server_info.version)
             status = self.data(await client.call_tool('get_corpus_status', {}))['data']
             self.assertNotRegex(json.dumps(status).lower(), r"draft|preview")
-            self.assertEqual({'available_units': 59, 'required_units': 59}, status['completeness'])
+            self.assertEqual({'available_units': 55, 'required_units': 55}, status['completeness'])
             self.assertNotIn('validation', status)
             pubs = self.data(await client.call_tool('list_publications', {}))['data']['publications']
-            self.assertEqual([{'id': 'AOM.Library', 'title': 'Applied Operations Management Handbook',
+            self.assertEqual([{'id': 'AOM.Library', 'title': 'Applied Operations Management Handbook for Knowledge Workers',
                               'version': '0.34.0', 'language': 'en'}], pubs)
             tools = await client.list_tools()
             for tool in tools.tools:
@@ -88,7 +88,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 self.assertNotRegex(tool.description.lower(), r"\b(?:draft|preview)\b")
             contents = self.data(await client.call_tool('get_table_of_contents', {
                 'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}))['data']['sections']
-            self.assertEqual(59, len(contents))
+            self.assertEqual(55, len(contents))
             for unit in contents:
                 result = self.data(await client.call_tool('read_section', {
                     'publication': 'AOM.Library', 'section': unit['id'],
@@ -209,8 +209,6 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             for guide, anchor, cue, text in (
                 ('OM.G16', 'OM.G16:parties-and-authority', 'accept the actual case result',
                  'who can accept the actual result under the current rule'),
-                ('OM.G10', 'OM.G10:release', 'a single defect or unexpected result',
-                 'OM.M12-tampering-amplifies-process-variation.md'),
             ):
                 with self.subTest(guide=guide):
                     response = self.data(await client.call_tool('get_table_of_contents', {**args, 'unit': guide}))
@@ -314,7 +312,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
                 'publication': 'AOM.Library', 'expected_snapshot': self.snapshot}))
             self.assertEqual('ok', public['status'])
             self.assertTrue(public['data']['situation_entries'])
-            self.assertEqual(35, len(public['data']['scenarios']))
+            self.assertEqual(23, len(public['data']['scenarios']))
 
         subset = self.root / 'subset'
         snapshot = build(ROOT / 'examples/i1/s1', Path('selection.json'), subset)['snapshot']
@@ -386,7 +384,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             schema = json.loads((ROOT / 'schemas/application-contract.schema.json').read_text())
             self.assertEqual([], validate(response, schema['$defs']['response'], schema))
             profiles = {row['id']: row for row in response['data']['profiles']}
-            self.assertEqual(len(profiles), 6)
+            self.assertEqual(len(profiles), 2)
             software = profiles.pop('software-operations')
             self.assertEqual(['What can we promise this customer?',
                               'Should we invest in a change for this customer group?',
@@ -837,7 +835,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual([], validate(toc, schema['$defs']['response'], schema))
             toc_scenarios = toc['data']['scenarios']
             toc_ids = {item['id'] for item in toc_scenarios}
-            self.assertEqual(35, len(toc_ids))
+            self.assertEqual(23, len(toc_ids))
 
             unit_toc = self.data(await client.call_tool('get_table_of_contents', {
                 'publication': 'AOM.Library', 'unit': 'OM.G09', 'expected_snapshot': self.snapshot}))
@@ -849,7 +847,7 @@ class ServerGuidanceTests(unittest.IsolatedAsyncioTestCase):
             prompts = (await client.list_prompts()).prompts
             mcp_ids = {p.name.removeprefix('aom-') for p in prompts}
             web_ids = {item['id'] for item in self.app.state.library.list_scenarios(self.snapshot)['scenarios']}
-            self.assertEqual(35, len(mcp_ids))
+            self.assertEqual(23, len(mcp_ids))
             self.assertEqual(web_ids, mcp_ids)
             self.assertEqual(mcp_ids, toc_ids)
 

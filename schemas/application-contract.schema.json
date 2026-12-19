@@ -2310,12 +2310,7 @@
         "topic": {
           "enum": [
             "software-operations",
-            "manufacturing-operations",
-            "marketplace-fulfillment",
-            "maintenance-field-service",
-            "scheduled-walk-in-service",
-            "case-transaction",
-            "plant-warehouse-operations"
+            "case-transaction"
           ]
         },
         "role": {

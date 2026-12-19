@@ -297,7 +297,7 @@ class WebOnboardingTests(unittest.TestCase):
                 self.assertIn(panel_sel, base_css)
 
         groups = load_scenarios()['groups']
-        self.assertEqual(11, len(groups))
+        self.assertEqual(7, len(groups))
         for group in groups:
             slug = group['slug']
             with self.subTest(group=slug):
@@ -320,10 +320,7 @@ class WebOnboardingTests(unittest.TestCase):
 
         import json
         faces = json.loads((ROOT / 'corpus/en/contracts/unit-human-faces.json').read_text(encoding='utf-8'))
-        self.assertEqual('mfg-1', faces['units']['OM.G10']['paired_scenario_id'])
-        self.assertEqual('ful-1', faces['units']['OM.G11']['paired_scenario_id'])
-        self.assertEqual('mro-1', faces['units']['OM.G12']['paired_scenario_id'])
-        self.assertEqual('svc-1', faces['units']['OM.G15']['paired_scenario_id'])
+        self.assertEqual('diagnose-case', faces['units']['OM.M02']['paired_scenario_id'])
         self.assertEqual('adm-1', faces['units']['OM.G16']['paired_scenario_id'])
         self.assertEqual('plan-sprint', faces['units']['OM.P10']['paired_scenario_id'])
 
@@ -347,7 +344,7 @@ class WebOnboardingTests(unittest.TestCase):
 
         # SEO, OpenGraph, Twitter Card, Canonical & JSON-LD layout contracts
         seo_html = layout(
-            'Connect to Applied Operations Management Handbook',
+            'Connect to Applied Operations Management Handbook for Knowledge Workers',
             '<p>Body</p>',
             'a' * 64,
             public=True,
@@ -359,8 +356,13 @@ class WebOnboardingTests(unittest.TestCase):
         )
         self.assertIn('<link rel="canonical" href="https://operationsmanagement.tools/connect">', seo_html)
         self.assertIn('<meta property="og:url" content="https://operationsmanagement.tools/connect">', seo_html)
-        self.assertIn('<meta property="og:title" content="Connect to Applied Operations Management Handbook">', seo_html)
-        self.assertNotIn('Applied Operations Management Handbook — Applied Operations Management Handbook', seo_html)
+        self.assertIn('<meta property="og:title" content="Connect to Applied Operations Management Handbook for Knowledge Workers">', seo_html)
+        self.assertNotIn(
+            'Applied Operations Management Handbook for Knowledge Workers — Applied Operations Management Handbook for Knowledge Workers',
+            seo_html,
+        )
+        self.assertIn('aria-label="Applied Operations Management Handbook for Knowledge Workers"', seo_html)
+        self.assertIn('<span class="brand-full" aria-hidden="true">Applied Operations Management Handbook</span>', seo_html)
         self.assertIn('<meta property="og:image" content="https://operationsmanagement.tools/assets/og-card.png">', seo_html)
         self.assertIn('<meta property="og:image:width" content="1200">', seo_html)
         self.assertIn('<meta property="og:image:height" content="630">', seo_html)
@@ -380,8 +382,8 @@ class WebOnboardingTests(unittest.TestCase):
         self.assertIn('\\u003csvg', xss_html)
 
         # Route anchor includes entry_section when distinct from recommended_units, and plan-sprint includes OM.P10
-        mfg_html = first_question('mfg-1', ['mfg-1'], '')
-        self.assertIn('AOM method route: scenario=mfg-1 (OM.G10:release, OM.P06, OM.P08)', mfg_html)
+        adm_html = first_question('adm-1', ['adm-1'], '')
+        self.assertIn('AOM method route: scenario=adm-1 (', adm_html)
         sprint_html = first_question('plan-sprint', ['plan-sprint'], '')
         self.assertIn('AOM method route: scenario=plan-sprint (OM.G09:sprint-scope, OM.P07, OM.P08, OM.P10)', sprint_html)
 
@@ -784,14 +786,16 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             # Home 4-screen & brand contracts
             home = await web.get('/')
             self.assertEqual(200, home.status_code)
-            self.assertIn('Applied Operations Management Handbook', home.text)
+            self.assertIn('Applied Operations Management <em>Handbook</em> for Knowledge Workers', home.text)
+            self.assertIn('<span class="brand-full" aria-hidden="true">Applied Operations Management Handbook</span>', home.text)
             self.assertIn('AOM Handbook', home.text)
             self.assertIn('Ordinary AI vs AI + AOM Handbook', home.text)
             self.assertIn('/connect?scenario=pm-2', home.text)
             self.assertIn('Core Tasks (5)', home.text)
             self.assertIn('data-count="5"', home.text)
             self.assertNotIn('no JavaScript required', home.text)
-            self.assertIn('Six operating profiles — beyond software teams', home.text)
+            self.assertIn('Two operating profiles', home.text)
+            self.assertNotIn('Six operating profiles', home.text)
             self.assertIn('Library edition 0.34.0', home.text)
 
             # Catalog metadata & llms.txt
@@ -801,22 +805,22 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual('tools.operationsmanagement/aom-handbook', card['name'])
             self.assertEqual('AOM Handbook', card['title'])
             llms = await web.get('/llms.txt')
-            self.assertTrue(llms.text.startswith('# Applied Operations Management Handbook (AOM)'))
+            self.assertTrue(llms.text.startswith('# Applied Operations Management Handbook for Knowledge Workers (AOM)'))
 
             # Bare evergreen /catalogue serves 200 OK directly (no 303 <-> canonical redirect loop)
             cat = await web.get('/catalogue')
             self.assertEqual(200, cat.status_code)
             self.assertIn('<link rel="canonical" href="https://operationsmanagement.tools/catalogue">', cat.text)
-            self.assertIn('For Managers &amp; Teams (55)', cat.text)
+            self.assertIn('For Managers &amp; Teams (51)', cat.text)
             self.assertIn('For AI Agents &amp; Integrators (4)', cat.text)
-            self.assertIn('59 materials in this edition: 55 for managers &amp; teams and 4 for AI agents &amp; integrators.', cat.text)
-            self.assertIn('<strong>55 practical methods, calculation models, and worked cases</strong> (plus 4 AI routing specs)', home.text)
-            self.assertIn('placeholder="Search 59 materials…"', home.text)
+            self.assertIn('55 materials in this edition: 51 for managers &amp; teams and 4 for AI agents &amp; integrators.', cat.text)
+            self.assertIn('<strong>51 practical methods, calculation models, and worked cases</strong> (plus 4 AI routing specs)', home.text)
+            self.assertIn('placeholder="Search 55 materials…"', home.text)
             for rubric_heading in (
                 'Start Here — Worked Examples <span class="rubric-count">(4)</span>',
                 'Action Patterns <span class="rubric-count">(22)</span>',
                 'Calculation &amp; Cause Models <span class="rubric-count">(13)</span>',
-                'Industry &amp; Domain Guides <span class="rubric-count">(14)</span>',
+                'Industry &amp; Domain Guides <span class="rubric-count">(10)</span>',
                 'Trade-off Comparisons <span class="rubric-count">(2)</span>',
             ):
                 self.assertIn(rubric_heading, cat.text)
@@ -829,9 +833,9 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             conn = await web.get('/connect?scenario=pm-1')
             self.assertEqual(200, conn.status_code)
             for page_res in (home, cat, intro, conn):
-                self.assertNotIn('59 practical methods', page_res.text)
-                self.assertNotIn('59 operational methods', page_res.text)
-                self.assertNotIn('Search 59 methods', page_res.text)
+                self.assertNotIn('55 practical methods', page_res.text)
+                self.assertNotIn('55 operational methods', page_res.text)
+                self.assertNotIn('Search 55 methods', page_res.text)
             self.assertEqual(1, len(re.findall(r'<input id="server-address"', conn.text)))
             self.assertEqual(10, len(re.findall(r'<input class="tab-input" type="radio" name="mcp-client" id="client-[a-z0-9-]+"', conn.text)))
             self.assertIn('&quot;aom-handbook&quot;', conn.text)
@@ -851,25 +855,24 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('<details class="scenario-picker"', conn.text)
             self.assertIn('<details id="connection-reference"', conn.text)
 
-            # Home dual showcases: distinct radio_name & heading_id without DOM collisions
+            # Home unified showcase: 7 tabs (Core + 5 IT roles + Back-Office & Cases) without second showcase
             self.assertIn('id="scenario-showcase-heading"', home.text)
-            self.assertIn('id="industry-showcase-heading"', home.text)
+            self.assertNotIn('id="industry-showcase-heading"', home.text)
             self.assertIn('name="scenario-role"', home.text)
-            self.assertIn('name="scenario-industry"', home.text)
+            self.assertNotIn('name="scenario-industry"', home.text)
             self.assertEqual(1, home.text.count('id="scenario-showcase-heading"'))
-            self.assertEqual(1, home.text.count('id="industry-showcase-heading"'))
-            self.assertIn('/connect?scenario=mfg-1', home.text)
+            self.assertIn('id="role-back-office"', home.text)
+            self.assertIn('Back-Office &amp; Cases (3)', home.text)
+            self.assertIn('/connect?scenario=adm-1', home.text)
             self.assertIn('/connect?scenario=adm-3', home.text)
 
-            # /software-operations isolation: IT roles only, zero industry groups or scenarios
+            # /software-operations isolation: 5 IT roles only, zero core or Back-Office groups/scenarios
             sw = await web.get('/software-operations?snapshot=' + self.snapshot)
             self.assertEqual(200, sw.status_code)
             for it_slug in ('it-pm', 'delivery-lead', 'tech-lead', 'product-ops', 'pmo'):
                 self.assertIn(f'id="role-{it_slug}"', sw.text)
-            for ind_slug in ('manufacturing', 'fulfillment', 'maintenance', 'scheduled-service', 'back-office'):
-                self.assertNotIn(f'id="role-{ind_slug}"', sw.text)
-            self.assertNotIn('/connect?scenario=mfg-1', sw.text)
-            self.assertNotIn('/connect?scenario=ful-1', sw.text)
+            for excluded_slug in ('core', 'back-office'):
+                self.assertNotIn(f'id="role-{excluded_slug}"', sw.text)
             self.assertNotIn('/connect?scenario=adm-1', sw.text)
             self.assertNotIn('name="scenario-industry"', sw.text)
 
@@ -899,7 +902,7 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
 
             # Audit regressions: single <h1> on practitioner units, active nav on /unit, open Working questions on /search
             self.assertEqual(1, len(re.findall(r'<h1\b[^>]*>.*?</h1>', p12.text, flags=re.S)))
-            self.assertIn('aria-current="page">Handbook (59)</a>', p12.text)
+            self.assertIn('aria-current="page">Handbook (55)</a>', p12.text)
 
             stuck = await web.get('/search?q=stuck+handoff')
             self.assertEqual(200, stuck.status_code)
@@ -1036,8 +1039,8 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
                     self.assertIn(tool_title, doc_res.text)
             self.assertIn('https://operationsmanagement.tools/mcp/server-card', llms.text)
             self.assertIn('https://operationsmanagement.tools/llms-full.txt', llms.text)
-            self.assertIn('## 2. Guided Operational Scenarios (35 MCP Prompts)', llms_full.text)
-            self.assertIn('## 3. Practitioner Handbook Chapters (55 Materials)', llms_full.text)
+            self.assertIn('## 2. Guided Operational Scenarios (23 MCP Prompts)', llms_full.text)
+            self.assertIn('## 3. Practitioner Handbook Chapters (51 Materials)', llms_full.text)
             self.assertIn('https://operationsmanagement.tools/unit/OM.P15', llms_full.text)
             self.assertIn('https://operationsmanagement.tools/connect?scenario=plan-sprint', llms_full.text)
 

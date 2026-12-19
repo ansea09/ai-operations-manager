@@ -632,7 +632,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             'name': MCP_REGISTRY_NAME,
             'title': MCP_DISPLAY_NAME,
             'version': __version__,
-            'description': 'Read-only handbook of 55 operations methods, flow models, and worked cases for managers & AI.',
+            'description': 'Read-only handbook of 51 operations methods, flow models, and cases for knowledge workers & AI.',
             'websiteUrl': origin + '/',
             'icons': icons(origin),
             'remotes': [{'type': 'streamable-http', 'url': origin + '/mcp'}],
@@ -664,7 +664,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
     _TOOL_SUMMARIES = (
         ('get_corpus_status', 'Verify active edition snapshot, completeness counts, and startup guidance (`include_guide=true` loads `OM.G05`).'),
         ('list_publications', 'List publications available in the active handbook edition (`AOM.Library`).'),
-        ('get_table_of_contents', 'Inspect compact unit cards, domain profiles, diagnostic routes (`route="OM.G04"`), and 35 scenario prompts.'),
+        ('get_table_of_contents', 'Inspect compact unit cards, domain profiles, diagnostic routes (`route="OM.G04"`), and 23 scenario prompts.'),
         ('search', 'Search methods, models, and cases by English keywords, unit IDs, or operational situation descriptions.'),
         ('read_pattern', 'Read a complete operational action pattern (`OM.P01`–`OM.P22`) pinned to `expected_snapshot`.'),
         ('read_section', 'Read any full unit (`OM.C*`, `OM.G*`, `OM.M*`, `OM.P*`, `OM.T*`) or anchored subsection range.'),
@@ -675,9 +675,9 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
     async def agent_guide(request: Request):
         origin = site_origin(request)
         lines = [
-            '# Applied Operations Management Handbook (AOM)',
+            '# Applied Operations Management Handbook for Knowledge Workers (AOM)',
             '',
-            '> An open, zero-data, read-only English handbook and remote Model Context Protocol (MCP) server of 55 practical operations methods, calculation models, and worked cases (plus 4 AI routing specifications; 59 materials total) and 35 guided operational scenarios for managers, delivery leads, and AI agents.',
+            '> An open, zero-data, read-only English handbook and remote Model Context Protocol (MCP) server of 51 practical operations methods, calculation models, and worked cases for knowledge work (plus 4 AI routing specifications; 55 materials total) and 23 guided operational scenarios — covering shared operating methods plus two domain profiles: Software & Product Operations and Case & Transaction Operations.',
             '',
             '## Connect & Machine Discovery',
             '',
@@ -685,8 +685,8 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             f'- [MCP Server Card]({origin}{SERVER_CARD_PATH}): SEP-2127 pre-connection server card (`{MCP_REGISTRY_NAME}`).',
             f'- [AI Catalog]({origin}{CATALOG}): Domain-level AI catalog (`application/ai-catalog+json`).',
             f'- [Setup guide]({origin}/connect): Copy-paste configuration for 10 MCP clients (claude.ai, Claude Desktop, ChatGPT, Antigravity, Cursor, Gemini CLI, Claude Code CLI, Codex CLI, DeepSeek Harness, DeepSeek).',
-            f'- [Complete LLM & Agent Index]({origin}/llms-full.txt): Full catalog of all 55 practitioner chapters, 35 scenario prompts, and 8 MCP tools.',
-            f'- [Handbook Catalogue]({origin}/catalogue): Browse all 55 practitioner methods, models, guides, trade-offs, and worked cases.',
+            f'- [Complete LLM & Agent Index]({origin}/llms-full.txt): Full catalog of all 51 practitioner chapters, 23 scenario prompts, and 8 MCP tools.',
+            f'- [Handbook Catalogue]({origin}/catalogue): Browse all 51 practitioner methods, models, guides, trade-offs, and worked cases.',
             f'- [Software Operations Profile]({origin}/software-operations): Dedicated entry point for IT PMs, Delivery Leads, Tech Leads, Product Ops, and PMO.',
             f'- [Privacy Guarantee]({origin}/privacy): Zero personal data processing, zero cookies, zero request-body logging (`CC-BY-4.0` / `MIT`).',
         ]
@@ -709,7 +709,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             '',
             '- **Flow, Bottlenecks & Sprint Capacity**: Event-ledger flow reconstruction (`OM.P04`, `OM.C02`), constraint & bottleneck diagnosis (`OM.P06`), work-entry readiness / full-kit preparation (`OM.P07`), shared-resource scheduling & DBR buffers (`OM.P08`), expedite displacement rules (`OM.P10`), and deterministic vs probabilistic commitments (`OM.P09`).',
             '- **Handoffs, KPIs & Software Delivery (DORA)**: Orphaned work & unaccepted handoff recovery (`OM.P15`), decision-bound KPI contracts preventing Goodhart gaming (`OM.P22`), five-metric DORA & AI-assisted pipeline reconciliation (`OM.G18`, `OM.C04`), software project & product portfolios (`OM.G09`, `OM.G13`, `OM.G14`, `OM.P21`).',
-            '- **Six Physical & Service Operating Profiles**: Software & IT Operations (`OM.G09`), Manufacturing & Shop-Floor Release (`OM.G10`), Marketplace Fulfillment, Pickup & Reverse Logistics (`OM.G11`), Maintenance & Field Service MRO (`OM.G12`), Scheduled & Walk-In Service (`OM.G15`), and Administrative Case & Transaction Operations (`OM.G16`).',
+            '- **Knowledge-Work Scope & Two Operating Profiles**: General operating methods for knowledge work plus Software & Product Operations (`OM.G09`, `OM.G13`, `OM.G14`, `OM.G18`) and Administrative Case & Transaction Operations (`OM.G16`); separate profiles for physical manufacturing, logistics, or field repair are not promised in this edition.',
             '',
         ])
         return PlainTextResponse('\n'.join(lines), headers={'Cache-Control': 'public, max-age=3600'})
@@ -734,11 +734,11 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
 
         faces = load_unit_human_faces()
         lines = [
-            '# Applied Operations Management Handbook (AOM) — Full Agent & LLM Reference',
+            '# Applied Operations Management Handbook for Knowledge Workers (AOM) — Full Agent & LLM Reference',
             '',
             f'> Server `{MCP_REGISTRY_NAME}` v{__version__}'
             + (f' · Active snapshot `{snapshot}`' if snapshot else '')
-            + '. Read-only Streamable HTTP MCP server (`CC-BY-4.0` corpus, `MIT` code) with zero authentication and zero personal data collection.',
+            + '. Read-only Streamable HTTP MCP server (`CC-BY-4.0` corpus, `MIT` code) with zero authentication and zero personal data collection. Covers shared operating methods for knowledge work plus two domain profiles: Software & Product Operations (`OM.G09`, `OM.G13`, `OM.G14`, `OM.G18`) and Case & Transaction Operations (`OM.G16`).',
             '',
             '## Discovery & Connection Endpoints',
             '',
@@ -932,18 +932,19 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                 f'(plus {agent_spec_count} {spec_noun})'
             )
             intro_desc = (
-                f'Overview of the Applied Operations Management Handbook: {practitioner_count} practical methods, '
+                f'Overview of the {BRAND_NAME}: {practitioner_count} practical methods, '
                 f'calculation models, and worked cases ({unit_count} total materials) readable in your browser or via MCP.'
             )
             home_desc = (
                 f'An open, zero-data handbook of {practitioner_count} practical operations methods, calculation models, '
-                f'and worked cases (plus {agent_spec_count} {spec_noun}; {unit_count} materials total). '
+                f'and worked cases for knowledge work (plus {agent_spec_count} {spec_noun}; {unit_count} materials total), '
+                'with profiles for Software & Product Operations and Case & Transaction Operations. '
                 'Read in your browser or connect your AI assistant via MCP.'
             )
         else:
             hero_count_html = f'<strong>{unit_count} practical methods, calculation models, and worked cases</strong>'
             intro_desc = (
-                f'Overview of the Applied Operations Management Handbook: read {unit_count} handbook materials '
+                f'Overview of the {BRAND_NAME}: read {unit_count} handbook materials '
                 'in your browser or connect your AI assistant via MCP.'
             )
             home_desc = DEFAULT_META_DESCRIPTION
@@ -962,7 +963,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                 official=official,
                 scenarios_catalog=scenarios_catalog,
             )
-            return await page('What is the Applied Operations Management Handbook?', content, snapshot,
+            return await page(f'What is the {BRAND_NAME}?', content, snapshot,
                               section='introduction', catalogue=url, version=selected.get('version', ''),
                               search_form='', unit_count=unit_count, canonical_path='/introduction',
                               description=intro_desc,
@@ -971,10 +972,10 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         # Screen 1: Hero
         content = (
             '<div class="hero"><div class="hero-copy">'
-            '<div class="kicker">Open Methods Library &amp; MCP Server</div>'
-            '<h1>Applied Operations Management <em>Handbook</em></h1>'
+            '<div class="kicker">Open Methods Library &amp; MCP Server for Knowledge Work</div>'
+            '<h1>Applied Operations Management <em>Handbook</em> for Knowledge Workers</h1>'
             f'<p class="lead">{hero_count_html} '
-            'for managers who plan, run, and improve day-to-day work — readable on this site or connected directly to your AI assistant.</p>'
+            'for knowledge-work managers and teams — pairing general operating methods with profiles for Software &amp; Product Operations and Case &amp; Transaction Operations, readable on this site or connected directly to your AI assistant.</p>'
             '<div class="actions hero-actions">'
             '<a class="button" href="/connect">Connect your AI →</a>'
             f'<a class="button secondary" href="{escape(url, quote=True)}">Browse the Handbook ({unit_count}) →</a>'
@@ -986,41 +987,28 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         )
         # Screen 2: 8-second proof (Ordinary AI vs AI + AOM Handbook)
         content += ai_contrast_block(contrast_urls, include_demo_cta=bool(contrast_urls))
-        # Screen 3: Start with a working scenario (Core + IT roles, plus non-IT industry showcase)
+        # Screen 3: Unified working scenario showcase (Core + 5 IT roles + Back-Office & Cases)
         content += scenario_showcase(
             scenarios_catalog,
             include_core=True,
             include_roles=True,
-            include_industries=False,
+            include_industries=True,
             heading='Start with a working scenario',
-            intro='Choose a core task, IT role, or pick an industry profile below to open a ready prompt and MCP setup.',
+            intro='Choose a core task, IT role, or Back-Office & Cases scenario to open a ready prompt and MCP setup.',
             radio_name='scenario-role',
             heading_id='scenario-showcase-heading',
         )
-        content += scenario_showcase(
-            scenarios_catalog,
-            include_core=False,
-            include_roles=False,
-            include_industries=True,
-            heading='Industry & domain scenarios',
-            intro='Choose an operating profile beyond software teams to open a ready prompt and MCP setup.',
-            radio_name='scenario-industry',
-            heading_id='industry-showcase-heading',
-        )
-        # Screen 4: Six operating profiles (3x2) + quick entries OM.G06 / OM.G07 + 2-line privacy block
+        # Screen 4: Two operating profiles + quick entries OM.G06 / OM.G07 + 2-line privacy block
         profile_ids = {profile['request']['arguments']['section'] for profile in catalogue['data']['profiles']}
         if profile_ids:
-            content += ('<section class="home-section"><h2>Six operating profiles — beyond software teams</h2>'
-                        '<p>Software Operations plus five physical, fulfillment, field-service, appointment, and back-office domains.</p>'
+            content += ('<section class="home-section"><h2>Two operating profiles</h2>'
+                        '<p>Shared operating methods for knowledge work, paired with two domain profiles: '
+                        'Software &amp; Product Operations and Case &amp; Transaction Operations.</p>'
                         '<div class="profiles">')
         for profile in catalogue['data']['profiles']:
             uid = profile['request']['arguments']['section']
             heading = profile['title']
             description = {'software-operations': 'I work in IT. For Project Managers, Delivery Managers, Operations Managers in IT and product operations teams.',
-                           'manufacturing-operations': 'Production and line-side supply.',
-                           'marketplace-fulfillment': 'Seller handover through customer collection.',
-                           'maintenance-field-service': 'Physical-asset maintenance, feasible visits and verified restoration.',
-                           'scheduled-walk-in-service': 'Appointments, walk-ins and joint customer-provider availability.',
                            'case-transaction': 'Administrative cases: evidence, authorized decisions, execution and usable results.'
                            }.get(profile['id'], cards[uid]['intended_use'])
             content += ('<article id="' + escape(profile['id'], quote=True) + '"><span class="id">' + escape(uid) +
@@ -1101,10 +1089,6 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         facets = data.get('facets', {})
         subjects = {row['value'] for row in facets['topics']}
         profiles = {profile['id'] for profile in data['profiles']}
-        requested_topic = topic
-        route = profile_route(topic) if pub == 'AOM.Library' else None
-        if topic not in subjects | profiles and route and route['topic'] in profiles:
-            topic = route['topic']
         kinds = {row['value'] for row in facets['kinds']}
         if (kind and kind not in kinds) or (topic and topic not in subjects | profiles):
             return await page('Library response', '<p>Unknown catalogue filter.</p>', snapshot, 400)
@@ -1124,8 +1108,6 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         if not dual_contour_catalogue:
             content += situation_navigation(data, snapshot)
         content += profile_entry(data['profiles'], snapshot)
-        if topic != requested_topic:
-            content += '<p>The former ' + escape(topic_name(requested_topic)) + ' is covered by Manufacturing Operations.</p>'
         if topic in profiles:
             content += '<p>This profile filter selects its guide. ' + anchor(
                 contents_url(pub, snapshot, **({'kind': kind} if kind else {})), 'Browse without the profile filter') + '</p>'
@@ -1774,17 +1756,10 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             'For software flow, DORA delivery metrics or pipeline signals, open Software Delivery &amp; Service Telemetry (<code>OM.G18</code>). '
             'Use multiple subprofiles when separate decisions are due; a shared software service question can stay in the main profile.' +
             subprofile_note + ' '
-            'For production or line-side supply, read Manufacturing Operations (<code>OM.G10</code>). '
-            'For a marketplace or logistics provider handling seller shipments, distribution centers, pickup points '
-            'and returns, read Marketplace Fulfillment and Pickup Networks (<code>OM.G11</code>). '
-            'For maintaining or restoring a physical asset, read Maintenance &amp; Field Service Operations (<code>OM.G12</code>). '
-            'It covers diagnosis, service visits, parts and access, and evidence of restored function. '
-            'For appointments, walk-ins and joint customer-provider availability, read Scheduled and Walk-in Service Operations '
-            '(<code>OM.G15</code>). It distinguishes a booking, arrival, readiness and completed service. '
             'For administrative requests, access, expense claims and account corrections, read Case and Transaction Operations '
             '(<code>OM.G16</code>). It follows evidence, authority, execution and the recipient\'s usable result. '
             'Choose the profile by the result and decision rather than the organization\'s industry. '
-            'If a local edition lacks the applicable profile, use the available general route.</p>'
+            'For other knowledge-work domains or if a local edition lacks the applicable profile, use the available general route.</p>'
             '<p>Optional English client skill: <a href="https://github.com/ansea09/ai-operations-manager/blob/main/skills/operations-manager/SKILL.md">Operations Manager</a>. '
             'The optional skill points to the same server guide. Server updates do not replace installed skill files; refresh the client connection if tool descriptions are cached. '
             'For operating-question routes, read the <a href="https://github.com/ansea09/ai-operations-manager/blob/main/corpus/en/overview/compose-patterns-through-receiving-results.md">published G04 guide</a>; a local subset may not include it.' + g17_note + '</p>'

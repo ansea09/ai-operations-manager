@@ -143,24 +143,6 @@
       "en_terms": "software operations IT delivery release management product engineering CTO architect rollout exposure continuing IT service incident priority",
       "ru_terms": "операции в разработке ПО ИТ доставка релизный менеджмент программные команды эксплуатация сервис инциденты архитектура развертывание"
     },
-    "OM.G10": {
-      "kind": "guide",
-      "fit_sha256": "668d06f94c40f9a4e12b274e6039258c2d235142c4794f0bddda476481be1d1b",
-      "en_terms": "manufacturing operations production planner factory shop floor batch release material quality equipment labour output deadline",
-      "ru_terms": "производственные операции управление производством цех цеховой поток завод планирование выпуска партии сырье станки оборудование брак отгрузка"
-    },
-    "OM.G11": {
-      "kind": "guide",
-      "fit_sha256": "1500f96304f9d4172a145efecacc46f9fe78f737997976ff3cd674d967a62225",
-      "en_terms": "marketplace fulfillment pickup networks logistics warehouse distribution sortation parcel delivery sellers merchants reverse logistics returns",
-      "ru_terms": "фулфилмент маркетплейса логистика склад сортировочный центр пункты выдачи заказов ПВЗ доставка посылок продавцы возвратная логистика"
-    },
-    "OM.G12": {
-      "kind": "guide",
-      "fit_sha256": "993e43c2c66d3bb23f4d4f28415d335cfef8a2a28dbbf391f766e56abd02366e",
-      "en_terms": "maintenance field service operations physical asset restoration technician visit spares tools depot preventive corrective repair outage",
-      "ru_terms": "техническое обслуживание техобслуживание выездной сервис ремонт оборудования физические активы визит техника запчасти простой восстановление"
-    },
     "OM.G13": {
       "kind": "guide",
       "fit_sha256": "c0eceeec0cd7b8b381c82338cb87976d20544199209f45b7cf75557c81932732",
@@ -172,12 +154,6 @@
       "fit_sha256": "c41e15da078ff8afc5a97765ed39b406a26b183624a179f2f546944a7a5fcac7",
       "en_terms": "product organizations product management product operations roadmap investment customer adoption lifecycle internal tools enablement coaching",
       "ru_terms": "продуктовые организации продуктовый менеджмент продуктовые операции дорожная карта инвестиции в продукт внедрение у клиентов внутренние инструменты"
-    },
-    "OM.G15": {
-      "kind": "guide",
-      "fit_sha256": "659cc494b146e5eaf4bf3749e2dc3ac4bf6f3ea7ad368e3055c96687e5f33337",
-      "en_terms": "scheduled walk-in service operations appointments booking attendance late arrivals cancellations repeat visits clinic salon front desk queue",
-      "ru_terms": "прием по записи и живая очередь обслуживание без записи бронирование слотов опоздания отмены повторные визиты клиника расписание клиентов"
     },
     "OM.G16": {
       "kind": "guide",

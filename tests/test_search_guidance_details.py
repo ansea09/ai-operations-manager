@@ -102,8 +102,8 @@ class SearchGuidanceHelperTests(unittest.TestCase):
                          [row["kind"] for row in available_retry["suggestions"]])
 
     def test_independently_omitted_domain_profile_never_offers_a_missing_guide(self):
-        for topic, other in (("manufacturing-operations", "OM.G11"), ("marketplace-fulfillment", "OM.G10"),
-                             ("maintenance-field-service", "OM.G10"), ("scheduled-walk-in-service", "OM.G12")):
+        for topic, other in (("software-operations", "OM.G16"),
+                             ("case-transaction", "OM.G09:choose-the-method")):
             args = {"query": "noresult", "topic": topic, "kind": "guide"}
             sections = {"OM.G04:operating-questions", other}
             with self.subTest(topic=topic):
@@ -146,17 +146,17 @@ class SearchGuidanceHelperTests(unittest.TestCase):
         self.assertIn("batch-and-flow-metrics", entries)
         self.assertTrue(all(len(entry["queries"]) <= 2 for entry in entries.values()))
 
-    def test_scheduled_service_entry_uses_complete_phrases_and_available_sources(self):
-        for query in ("WALK-IN", "no shows", "appointment slot", "joint availability",
-                      "ЖИВАЯ ОЧЕРЕДЬ", "окно приёма", "неявка клиента"):
+    def test_case_transaction_entry_uses_complete_phrases_and_available_sources(self):
+        for query in ("EXPENSE REIMBURSEMENT", "access request", "account correction", "payment instruction",
+                      "ВОЗМЕЩЕНИЕ РАСХОДОВ", "заявка на доступ", "исправление данных клиента"):
             with self.subTest(query=query):
                 self.assertTrue(recovery_needed(query, empty=False))
                 recovery = self.recover(query)
-                entry = next(row for row in recovery["entry_terms"] if row["id"] == "scheduled-walk-in-service")
-                self.assertEqual(["OM.G15"], entry["source_sections"])
-                unavailable = self.recover(query, sections=self.sections - {"OM.G15"})
-                self.assertNotIn("scheduled-walk-in-service", [row["id"] for row in unavailable["entry_terms"]])
-        for query in ("appointmentish", "walk into the building", "arrival time", "database slot", "записной блокнот"):
+                entry = next(row for row in recovery["entry_terms"] if row["id"] == "case-transaction")
+                self.assertEqual(["OM.G16"], entry["source_sections"])
+                unavailable = self.recover(query, sections=self.sections - {"OM.G16"})
+                self.assertNotIn("case-transaction", [row["id"] for row in unavailable["entry_terms"]])
+        for query in ("reimbursementish", "access point", "database transaction", "записной блокнот"):
             with self.subTest(query=query):
                 self.assertFalse(recovery_needed(query, empty=False))
 
