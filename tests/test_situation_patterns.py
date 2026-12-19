@@ -142,10 +142,10 @@ class SituationTests(unittest.TestCase):
         self.assertTrue(v['question'].endswith('?'))
         self.assertEqual(['OM.P14'], [x['unit'] for x in
                          self.suggestions(query, topic='flow-capacity', kind='pattern')['candidates']])
-        guide_sugg = self.suggestions('Операционное управление на производстве и цеховой поток', kind='guide')
+        guide_sugg = self.suggestions('Обработка административных дел и транзакций, компенсация расходов', kind='guide')
         self.assertEqual('suggested', guide_sugg['status'])
         self.assertTrue(all(c['kind'] == 'guide' for c in guide_sugg['candidates']))
-        self.assertIn('OM.G10', [c['unit'] for c in guide_sugg['candidates']])
+        self.assertIn('OM.G16', [c['unit'] for c in guide_sugg['candidates']])
         undecided = self.suggestions('У нас заявка зависла. Что проверить?')
         self.assertEqual('clarify', undecided['status'])
         self.assertEqual([], undecided['candidates'])
@@ -211,9 +211,9 @@ class SituationTests(unittest.TestCase):
         index_path = self.store / 'snapshots' / self.snapshot / 'index.sqlite'
         with closing(sqlite3.connect(index_path.as_uri() + '?mode=ro', uri=True)) as conn:
             count = conn.execute("SELECT COUNT(*) FROM situation_cards").fetchone()[0]
-        self.assertEqual(59, count)
+        self.assertEqual(55, count)
         probes = (
-            ('Операционное управление на производстве и цеховой поток', 'OM.G10', 'guide'),
+            ('Обработка административных дел и транзакций, компенсация расходов', 'OM.G16', 'guide'),
             ('Локальная автономия команд или общий контроль и надзор?', 'OM.T02', 'tradeoff'),
             ('Почему жёсткие KPI и плановые цели искажают отчётность?', 'OM.M13', 'model'),
             ('Пример разбора восстановления релиза при общем тестировании', 'OM.C01', 'case'),

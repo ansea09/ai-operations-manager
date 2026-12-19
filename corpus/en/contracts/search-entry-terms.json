@@ -1,6 +1,6 @@
 {
   "schema_version": "aom-search-entry-terms-v1",
-  "dictionary_version": "1.20.2",
+  "dictionary_version": "1.21.0",
   "definition": "An entry term is a reader's wording that can lead to an authored operating question. It is a discovery aid, not a synonym assertion, diagnosis, or instruction to apply a method.",
   "maintenance_rule": "An editor adds or changes an entry only with an observed wording problem, an available authored source section, an ordinary example, a boundary example, and a regression check. Keep the list small; review terminology with changes to its source sections. Do not add private case text.",
   "matching_rule": "Match complete case-insensitive word sequences in the original query. Show at most two matching entries and two short English queries per entry. Working questions use the listed English word forms. A question matches an explicit phrase or one clue from each group in a rule, in any order. A single ambiguous symptom is insufficient. Exclusions apply to the whole question. Never change the submitted query automatically.",
@@ -18,29 +18,6 @@
       "section": "OM.G09:choose-the-method",
       "label": "Choose a method for Software Operations",
       "topic": "software-operations"
-    },
-    {
-      "section": "OM.G10",
-      "label": "Choose a method for manufacturing operations",
-      "topic": "manufacturing-operations",
-      "former_topics": [
-        "plant-warehouse-operations"
-      ]
-    },
-    {
-      "section": "OM.G11",
-      "label": "Choose a method for marketplace fulfillment and pickup networks",
-      "topic": "marketplace-fulfillment"
-    },
-    {
-      "section": "OM.G12",
-      "label": "Choose a method for maintenance and field service operations",
-      "topic": "maintenance-field-service"
-    },
-    {
-      "section": "OM.G15",
-      "label": "Choose a method for scheduled and walk-in service operations",
-      "topic": "scheduled-walk-in-service"
     },
     {
       "section": "OM.G16",
@@ -2872,7 +2849,7 @@
         "административное обращение"
       ],
       "definition": "Follow an administrative request through sufficient evidence, an authorized decision, executed effects and the recipient's usable result.",
-      "boundary": "A case record, approval or sent instruction does not by itself establish execution. Choose by the result: a software release belongs in Software Operations, physical restoration in Maintenance & Field Service Operations and parcel handover in Marketplace Fulfillment. A database transaction or the word case alone does not select this profile.",
+      "boundary": "A case record, approval or sent instruction does not by itself establish execution. Choose by the result: a software release belongs in Software Operations, while broader operating questions use the general navigation routes. A database transaction or the word case alone does not select this profile.",
       "queries": [
         "OM.G16",
         "administrative case"
@@ -2882,101 +2859,6 @@
       ],
       "ordinary_example": "An expense reimbursement was approved, but the payment instruction timed out and the execution outcome is unknown.",
       "boundary_example": "A team is releasing access request software. Use Software Operations for the release and this profile only for the administrative result it must support."
-    },
-    {
-      "id": "scheduled-walk-in-service",
-      "input_terms": [
-        "appointment",
-        "appointments",
-        "walk-in",
-        "walk-ins",
-        "no-show",
-        "no-shows",
-        "booked slot",
-        "service slot",
-        "joint availability",
-        "customer arrival",
-        "client arrival",
-        "по записи",
-        "без записи",
-        "живая очередь",
-        "живой очереди",
-        "неявка клиента",
-        "клиент не пришел",
-        "клиент не пришёл",
-        "запись на прием",
-        "запись на приём",
-        "окно приема",
-        "окно приёма"
-      ],
-      "definition": "Connect an appointment or walk-in request to the customer's presence, qualified provider, resources and time window needed for service together.",
-      "boundary": "A booking, arrival or apparently free slot alone does not establish readiness, completed service or permission to displace an existing appointment. Choose by the decision: a scheduling software release belongs in Software Operations; a professional priority remains with its authorized decision maker.",
-      "queries": [
-        "walk-in",
-        "scheduled service"
-      ],
-      "source_sections": [
-        "OM.G15"
-      ],
-      "ordinary_example": "A walk-in arrives before the next appointment. Can the provider complete service and restore the required room and equipment in time?",
-      "boundary_example": "An appointment-booking company asks whether its scheduling software release is ready. Use Software Operations for the software delivery decision."
-    },
-    {
-      "id": "maintenance-field-service",
-      "input_terms": [
-        "field service",
-        "service visit",
-        "technician visit",
-        "equipment repair",
-        "asset restoration",
-        "preventive maintenance",
-        "preventative maintenance",
-        "planned maintenance",
-        "condition-based maintenance",
-        "onsite repair",
-        "on-site repair",
-        "on site repair"
-      ],
-      "definition": "Connect a physical asset's required function to the diagnosis, parts, qualified people, access and windows needed for a feasible service visit or restoration.",
-      "boundary": "A free technician, a completed visit or a closed work order alone does not establish restoration. Choose by the result under review: a software release belongs in Software Operations and a production-line materials kit belongs in Manufacturing Operations.",
-      "queries": [
-        "field service",
-        "asset restoration"
-      ],
-      "source_sections": [
-        "OM.G12"
-      ],
-      "ordinary_example": "A technician is free tomorrow, but the equipment diagnosis and compatible spare part are unconfirmed. What can we promise the customer?",
-      "boundary_example": "A field service company asks whether its dispatch software release is ready. Use Software Operations for the software delivery decision."
-    },
-    {
-      "id": "marketplace-fulfillment",
-      "input_terms": [
-        "pickup point",
-        "pickup points",
-        "pick up point",
-        "collection point",
-        "parcel shop",
-        "pvz",
-        "collect their order",
-        "collect my order",
-        "sortation center",
-        "sortation centre",
-        "marketplace fulfillment",
-        "marketplace fulfilment",
-        "linehaul"
-      ],
-      "definition": "Trace the seller, warehouse, distribution center, transport and pickup point that carry an order to the customer or receive a return.",
-      "boundary": "A pickup scan, a late truck or a crowded shelf alone cannot establish whether the recipient's promise was missed or which change would restore it.",
-      "queries": [
-        "pickup point",
-        "marketplace fulfillment"
-      ],
-      "source_sections": [
-        "OM.G11"
-      ],
-      "ordinary_example": "The truck reached a pickup point before closing. Can the customer collect the complete order today?",
-      "boundary_example": "A factory needs to replenish a line-side kit before the next assembly run. Use the manufacturing guide."
     },
     {
       "id": "handover",

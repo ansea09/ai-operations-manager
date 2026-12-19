@@ -555,24 +555,6 @@
       "sha256": "97a43945c62e9b76185cc531cdb73e8c2b52e9081db1935970d6bfdb52d823f7"
     },
     {
-      "path": "corpus/en/overview/maintenance-field-service-operations.md",
-      "sha256": "5cfff9fd37ec2159a8a97f5957ff65ddba8149feced5cc8055cc00d5d6419c9e",
-      "bytes": 62832,
-      "license": "CC-BY-4.0"
-    },
-    {
-      "bytes": 30817,
-      "license": "CC-BY-4.0",
-      "path": "corpus/en/overview/manufacturing-operations.md",
-      "sha256": "6e341876891b669dbfb402b65d2de1744249b8963142472ab5a0924a8a0c93e7"
-    },
-    {
-      "bytes": 47377,
-      "license": "CC-BY-4.0",
-      "path": "corpus/en/overview/marketplace-fulfillment.md",
-      "sha256": "060b93c4414cc9fb75cdbe73c3847f855de9f0b40a3c9c170ea7f5a8447e4ab8"
-    },
-    {
       "bytes": 28173,
       "license": "CC-BY-4.0",
       "path": "corpus/en/overview/mcp-retrieval-and-fpf-reference.md",
@@ -583,12 +565,6 @@
       "license": "CC-BY-4.0",
       "path": "corpus/en/overview/operations-management-purpose-and-architecture.md",
       "sha256": "dec31de9007ec8b40899373ede7d4a728941f8bf95645c41222c344e7d42e04a"
-    },
-    {
-      "path": "corpus/en/overview/scheduled-walk-in-service-operations.md",
-      "sha256": "1c8435d5c26d8919f0797ded9268bbebfcae76bd892ee3b875ddd05ad9302106",
-      "bytes": 41757,
-      "license": "CC-BY-4.0"
     },
     {
       "path": "corpus/en/overview/software-delivery-telemetry.md",

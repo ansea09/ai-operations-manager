@@ -136,7 +136,7 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
         schema = json.loads((ROOT / 'schemas/application-contract.schema.json').read_text())
         units = json.loads((ROOT / 'selections/public.json').read_text())['units']
         profiles = [row for row in units if 'OM.G09' <= row['metadata']['id'] <= 'OM.G16']
-        self.assertEqual(8, len(profiles))
+        self.assertEqual(4, len(profiles))
         async with self.session() as client, self.web() as web:
             for row in profiles:
                 uid = row['metadata']['id']
@@ -364,8 +364,7 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('acceptance condition', response.text)
 
     async def test_domain_profiles_are_reachable_from_startup_and_profile_filters(self):
-        profiles = {"manufacturing-operations": "OM.G10", "marketplace-fulfillment": "OM.G11",
-                    "maintenance-field-service": "OM.G12", "scheduled-walk-in-service": "OM.G15", "case-transaction": "OM.G16"}
+        profiles = {"case-transaction": "OM.G16"}
         async with self.session() as client:
             status = await client.call_tool('get_corpus_status', {})
             tools = await client.list_tools()
@@ -389,9 +388,7 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                     request = guide['request']
                     self.assertEqual(self.snapshot, request['arguments']['expected_snapshot'])
                     read = self.payload(await client.call_tool(request['tool'], request['arguments']))
-                    filename = {'OM.G12': 'maintenance-field-service-operations.md',
-                                'OM.G15': 'scheduled-walk-in-service-operations.md',
-                                'OM.G16': 'case-transaction-operations.md'}.get(uid, topic + '.md')
+                    filename = {'OM.G16': 'case-transaction-operations.md'}.get(uid, topic + '.md')
                     source = ROOT / 'corpus/en/overview' / filename
                     self.assertEqual(source.read_text(), read['data']['text'])
         async with self.web() as web:
@@ -400,58 +397,56 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
             for topic, uid in profiles.items():
                 self.assertTrue(any(urlsplit(link).path == '/unit/' + uid for link in home.links))
                 self.assertFalse(any(parse_qs(urlsplit(link).query).get('topic') == [topic] for link in home.links))
-            self.assertIn('Physical-asset maintenance, feasible visits and verified restoration.', response.text)
-            self.assertIn('Appointments, walk-ins and joint customer-provider availability.', response.text)
+            self.assertTrue(any(urlsplit(link).path == '/software-operations' for link in home.links))
+            self.assertIn('Administrative cases: evidence, authorized decisions, execution and usable results.', response.text)
             connect = await web.get('/connect')
-            self.assertIn('OM.G12', connect.text)
-            self.assertIn('OM.G15', connect.text)
+            self.assertIn('OM.G09:software-subprofiles', connect.text)
             self.assertIn('OM.G16', connect.text)
             self.assertIn('Choose the profile by the result and decision', connect.text)
 
-    async def test_maintenance_empty_search_keeps_its_query_and_exposes_the_full_profile(self):
+    async def test_case_transaction_empty_search_keeps_its_query_and_exposes_the_full_profile(self):
         async with self.web() as web:
-            query = 'Why did our technician visit leave the asset unavailable?'
+            query = 'Why did the approved reimbursement instruction leave the account unchanged?'
             response = await web.get('/search', params={
-                'q': query, 'topic': 'maintenance-field-service', 'kind': 'pattern',
+                'q': query, 'topic': 'case-transaction', 'kind': 'pattern',
                 'snapshot': self.snapshot})
             self.assertEqual(200, response.status_code)
             page = SearchHTML(response.text)
             self.assertEqual([], page.cards)
             self.assertEqual(query, page.inputs['q']['value'])
             self.assertIn('does not include every method', response.text)
-            guide = next(link for link in page.links if urlsplit(link).path == '/unit/OM.G12')
+            guide = next(link for link in page.links if urlsplit(link).path == '/unit/OM.G16')
             self.assertEqual([self.snapshot], parse_qs(urlsplit(guide).query)['snapshot'])
             reading = await web.get(guide)
             self.assertEqual(200, reading.status_code)
-            self.assertIn('Maintenance and Field Service Operations', reading.text)
+            self.assertIn('Case and Transaction Operations', reading.text)
 
-    async def test_scheduled_service_search_keeps_russian_wording_and_offers_a_guide_when_filters_cannot_help(self):
+    async def test_case_transaction_search_keeps_russian_wording_and_offers_a_guide_when_filters_cannot_help(self):
         async with self.web() as web:
-            query = 'Можно ли принять клиента без записи перед следующим приёмом?'
+            query = 'Как проверить исполнение административного обращения и заявки на доступ?'
             response = await web.get('/search', params={
-                'q': query, 'topic': 'scheduled-walk-in-service', 'kind': 'pattern',
+                'q': query, 'topic': 'case-transaction', 'kind': 'pattern',
                 'snapshot': self.snapshot})
             self.assertEqual(200, response.status_code)
             page = SearchHTML(response.text)
             self.assertEqual([], page.cards)
             self.assertEqual(query, page.inputs['q']['value'])
             self.assertIn('does not include every method', response.text)
-            guide = next(link for link in page.links if urlsplit(link).path == '/unit/OM.G15')
+            guide = next(link for link in page.links if urlsplit(link).path == '/unit/OM.G16')
             self.assertEqual([self.snapshot], parse_qs(urlsplit(guide).query)['snapshot'])
             reading = await web.get(guide)
             self.assertEqual(200, reading.status_code)
-            self.assertIn('Scheduled and Walk-in Service Operations', reading.text)
+            self.assertIn('Case and Transaction Operations', reading.text)
             self.assertIn('Removing filters alone gives no matches', response.text)
             self.assertFalse(any(parse_qs(urlsplit(link).query).get('q') == [query] for link in page.links))
             self.assert_pinned_links(page)
 
-    async def test_former_plant_catalogue_link_shows_the_manufacturing_guide(self):
+    async def test_unknown_catalogue_topic_filter_returns_400(self):
         async with self.web() as web:
             response = await web.get('/publication/AOM.Library', params={
-                'topic': 'plant-warehouse-operations', 'snapshot': self.snapshot})
-            self.assertEqual(200, response.status_code, response.text)
-            self.assertIn("covered by Manufacturing Operations", response.text)
-            self.assertEqual(["OM.G10"], SearchHTML(response.text).cards)
+                'topic': 'retired-domain-topic', 'snapshot': self.snapshot})
+            self.assertEqual(400, response.status_code, response.text)
+            self.assertIn('Unknown catalogue filter.', response.text)
 
     async def test_mcp_situation_choices_are_pinned_and_keep_case_wording_out_of_guidance(self):
         async with self.session() as client:

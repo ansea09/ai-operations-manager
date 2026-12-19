@@ -198,7 +198,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn(title, label)
             self.assertTrue(label.split(title, 1)[1].strip(), 'Include the summary in the clickable link.')
             landmarks = ('Applied Operations Management <em>Handbook</em>', 'Ordinary AI vs AI + AOM Handbook',
-                         'Start with a working scenario', 'Six operating profiles — beyond software teams')
+                         'Start with a working scenario', 'Two operating profiles')
             positions = [response.text.index(landmark) for landmark in landmarks]
             self.assertEqual(sorted(positions), positions)
 
@@ -255,7 +255,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
         async with self.web() as web:
             direct = self.html(await web.get('/connect'))
             choices = [link for link in direct.links if urlsplit(link).path == '/connect' and '?' in link]
-            self.assertEqual(35, len(choices))
+            self.assertEqual(23, len(choices))
             self.assertIn('/connect?scenario=plan-day#first-question', choices)
             self.assertIn('/connect?scenario=answer-in-progress#first-question', choices)
             self.assertIn('/connect?scenario=prep-meeting#first-question', choices)

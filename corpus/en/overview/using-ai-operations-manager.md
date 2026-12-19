@@ -28,18 +28,6 @@ relations:
     target: OM.G16
     note: Routes administrative cases through evidence, authority, execution, communication and the recipient's usable result.
   - type: explains
-    target: OM.G10
-    note: Points a plant planning or production decision to its manufacturing profile.
-  - type: explains
-    target: OM.G11
-    note: Routes end-to-end marketplace fulfillment, pickup and reverse logistics decisions to the network profile.
-  - type: explains
-    target: OM.G12
-    note: Routes physical-asset maintenance, service visits and restoration decisions to the maintenance and field service profile.
-  - type: explains
-    target: OM.G15
-    note: Routes appointments, walk-ins and time-bound customer participation to coordinated participants and resources, usable windows and service promises.
-  - type: explains
     target: OM.G04
     note: Explains how to retrieve and use conditional navigation guidance while preserving the original operating question.
   - type: explains
@@ -56,12 +44,12 @@ Use this guide when applying the library to a user's question. It is the canonic
 
 Start with the result the user needs and its recipient, scope and time window. A request may need a bounded assessment, a calculation, a better question, a prepared next step or an operating choice; it need not require an intervention.
 
-This guide (`OM.G05`) is a navigation router only—never answer an operating question from `OM.G05` alone. Before writing a first-turn work product or an inquiry record, always retrieve and read the applicable profile or navigation section (`OM.G09`, `OM.G07`, `OM.G04`, or another domain profile) or the complete applicable method at the current `expected_snapshot` using `read_materials`, `read_pattern` or `read_section`. After completing that required reading, deliver a usable work product or populated inquiry record in your first reply from the facts in chat, marking consequential assumptions and missing inputs explicitly without blocking on external tool connections.
+This guide (`OM.G05`) is a navigation router only—never answer an operating question from `OM.G05` alone. This handbook edition covers shared operating methods for knowledge work alongside two domain profiles—Software Operations (`OM.G09`, with subprofiles `OM.G13`, `OM.G14` and `OM.G18`) and Case & Transaction Operations (`OM.G16`)—and does not supply separate domain profiles for physical manufacturing, logistics or field repair. Before writing a first-turn work product or an inquiry record, always retrieve and read the applicable profile or navigation section (`OM.G09`, `OM.G16`, `OM.G07`, or `OM.G04`) or the complete applicable method at the current `expected_snapshot` using `read_materials`, `read_pattern` or `read_section`. After completing that required reading, deliver a usable work product or populated inquiry record in your first reply from the facts in chat, marking consequential assumptions and missing inputs explicitly without blocking on external tool connections.
 
 <a id="OM.G05:choose-a-scenario"></a>
 ## Choose how to use the library
 
-When someone asks what they can do with the Applied Operations Management Handbook (AOM) or wants help getting started, offer these five core entry points in their language, with planning and diagnosis first—or inspect `data.scenarios` in `get_table_of_contents(publication="AOM.Library", expected_snapshot=...)` for the complete catalogue of 35 core, role-based and industry scenarios (also available as `/aom-<id>` MCP prompts):
+When someone asks what they can do with the Applied Operations Management Handbook for Knowledge Workers (AOM) or wants help getting started, offer these five core entry points in their language, with planning and diagnosis first—or inspect `data.scenarios` in `get_table_of_contents(publication="AOM.Library", expected_snapshot=...)` for the complete catalogue of 23 core, role-based and case-operations scenarios (also available as `/aom-<id>` MCP prompts):
 
 1. **Diagnose a stalled work case** (`/aom-diagnose-case`) — separate observed facts, recipient impact and one discriminating check ([start from an observation](compose-patterns-through-receiving-results.md#OM.G04:start-observation)).
 2. [Plan my work or my team’s work](#OM.G05:plan-work) (`/aom-plan-day`) — protect capacity around fixed commitments, usable windows and urgent arrivals.
@@ -69,7 +57,7 @@ When someone asks what they can do with the Applied Operations Management Handbo
 4. [Plan a team sprint or delivery window](#OM.G05:plan-work) (`/aom-plan-sprint`) — size scope against actual capacity, review bottlenecks, support duty and displaced commitments.
 5. [Answer a question about work already in progress](#OM.G05:answer-in-progress) (`/aom-answer-in-progress`) — separate an honest current reply from closed-ticket averages and identify what to verify before promising a date.
 
-For IT and software roles (`IT PM` `/aom-pm-1..3`, `Delivery Lead` `/aom-dm-1..3`, `TechLead` `/aom-tl-1..3`, `Product Ops` `/aom-pops-1..3`, `PMO` `/aom-pmo-1..3`) and non-IT industry profiles (`Manufacturing` `/aom-mfg-1..3`, `Fulfillment & Pickup` `/aom-ful-1..3`, `Maintenance & Field` `/aom-mro-1..3`, `Scheduled Service` `/aom-svc-1..3`, `Back-Office & Cases` `/aom-adm-1..3`), call `get_table_of_contents` with `publication: "AOM.Library"` and `expected_snapshot` to read `data.scenarios` (available in tools-only clients without MCP prompt menus) and follow the selected scenario's `entry_request` and `bundle_request`. For broader non-IT domain questions outside those scenarios, route directly to `OM.G10–OM.G12`, `OM.G15` or `OM.G16` under [Choose the operating profile](#OM.G05:choose-the-operating-profile).
+For IT and software roles (`IT PM` `/aom-pm-1..3`, `Delivery Lead` `/aom-dm-1..3`, `TechLead` `/aom-tl-1..3`, `Product Ops` `/aom-pops-1..3`, `PMO` `/aom-pmo-1..3`) and administrative case operations (`Back-Office & Cases` `/aom-adm-1..3`), call `get_table_of_contents` with `publication: "AOM.Library"` and `expected_snapshot` to read `data.scenarios` (available in tools-only clients without MCP prompt menus) and follow the selected scenario's `entry_request` and `bundle_request`. For broader administrative case or transaction questions outside those scenarios, route directly to `OM.G16` under [Choose the operating profile](#OM.G05:choose-the-operating-profile).
 
 When the person has already described a task, use it directly. Someone asking for a sprint plan has already chosen team planning. Other operating questions can go straight to an applicable profile or method. AOM supplies public methods. Calendars, trackers, names, internal links and case records belong in the authorized client context. Send only general method questions to the public library.
 
@@ -119,15 +107,9 @@ For software delivery, IT service or product work, choose by the decision due no
 
 For a customer commitment consult [G13](software-project-organizations.md#OM.G13:commitment). For a product investment or team enablement consult [G14](software-product-organizations.md). For software delivery telemetry, flow metrics or DORA signals consult [G18](software-delivery-telemetry.md). For a hybrid case combine the relevant subprofiles, separate the decisions and count shared work once. Recover wider context when a dependency, exception or agreement could change the answer. The complete [G09](software-operations.md) remains available. Read each method you apply in full. Stop when the recipient can act or name the missing fact and how to obtain it.
 
-For factory production, plant stores or line-side supply, read [Manufacturing Operations (OM.G10)](manufacturing-operations.md). For marketplace fulfillment or logistics as a service, start with [Marketplace Fulfillment and Pickup Networks (OM.G11)](marketplace-fulfillment.md). Use it for seller inbound, stock allocation, warehouses, distribution or sortation centers, transport, pickup points and returns.
+For access requests, expense reimbursements, administrative claims or account corrections, read [Case & Transaction Operations (OM.G16)](case-transaction-operations.md). Retrieve the chosen guide with `read_section`, publication `AOM.Library` and the same snapshot, and trace the requested result through sufficient evidence, an authorized decision, executed effects and delivery. It keeps return iterations, original waiting and remaining duties visible. A software or support ticket does not select this profile merely because it is called a case.
 
-For maintaining or restoring a physical asset, read [Maintenance & Field Service Operations (OM.G12)](maintenance-field-service-operations.md). Use it to distinguish a diagnostic visit from a restoration promise, align qualified people, parts, travel and site access, or establish whether the required function has been restored. Choose by the result and promise under review. A software change at a marketplace or a field service company may belong in Software Operations; production output affected by equipment downtime may also need Manufacturing Operations. Retrieve the chosen guide with `read_section`, publication `AOM.Library` and the same snapshot.
-
-For appointments and walk-ins that need customer and provider participation in the same usable window, read [Scheduled & Walk-in Service Operations (OM.G15)](scheduled-walk-in-service-operations.md). Use it to align participants and resources, handle booking, lateness and cancellations, decide whether a walk-in can be served before the next booking, and follow the promised result through completion. The service's actual priority, accessibility and professional conditions remain in force.
-
-For access requests, expense reimbursements, administrative claims or account corrections, read [Case & Transaction Operations (OM.G16)](case-transaction-operations.md). Trace the requested result through sufficient evidence, an authorized decision, executed effects and delivery. It keeps return iterations, original waiting and remaining duties visible. A software, repair or fulfillment ticket does not select this profile merely because it is called a case.
-
-Choose by the decision and the user's requested scope. A software release at a factory can still belong in G09. For an unspecified domain or an explicitly general question, follow [OM.G04](compose-patterns-through-receiving-results.md). If a relevant guide is missing from the selected edition, identify the gap and continue with the applicable material in its catalogue.
+Choose by the decision and the user's requested scope. A software release supporting another department still belongs in G09. For an unspecified domain or an explicitly general question, follow [OM.G04](compose-patterns-through-receiving-results.md); this edition does not promise separate domain profiles for physical manufacturing, logistics or field repair. If a relevant guide is missing from the selected edition, identify the gap and continue with the applicable material in its catalogue.
 
 <a id="OM.G05:choose-a-supported-continuation"></a>
 ## Resolve the consequential choice

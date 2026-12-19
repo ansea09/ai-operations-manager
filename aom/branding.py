@@ -2,7 +2,8 @@
 from base64 import b64decode, b64encode
 from pathlib import Path
 
-BOOK_TITLE = 'Applied Operations Management Handbook'
+BOOK_TITLE = 'Applied Operations Management Handbook for Knowledge Workers'
+HEADER_WORDMARK = 'Applied Operations Management Handbook'
 MCP_DISPLAY_NAME = 'AOM Handbook'
 MCP_SLUG = 'aom-handbook'
 MCP_REGISTRY_NAME = 'tools.operationsmanagement/' + MCP_SLUG

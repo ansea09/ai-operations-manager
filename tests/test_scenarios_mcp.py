@@ -99,21 +99,21 @@ class ScenariosAndMCPPromptsTests(unittest.IsolatedAsyncioTestCase):
             listed = await session.list_prompts()
             prompt_names = [p.name for p in listed.prompts]
             expected_names = ['aom-' + s['id'] for s in self.contract['scenarios']]
-            self.assertEqual(35, len(prompt_names))
+            self.assertEqual(23, len(prompt_names))
             self.assertEqual(expected_names, prompt_names)
             toc_res = await session.call_tool(
                 'get_table_of_contents',
                 {'publication': 'AOM.Library', 'expected_snapshot': self.snapshot},
             )
             toc_data = json.loads(toc_res.content[0].text)['data']
-            self.assertEqual(35, len(toc_data['scenarios']))
+            self.assertEqual(23, len(toc_data['scenarios']))
             self.assertEqual(
                 [s['id'] for s in self.contract['scenarios']],
                 [s['id'] for s in toc_data['scenarios']],
             )
             connect_root = await web.get('/connect')
             self.assertEqual(200, connect_root.status_code)
-            self.assertIn('Switch working scenario (35 available)', connect_root.text)
+            self.assertIn('Switch working scenario (23 available)', connect_root.text)
             for p in listed.prompts:
                 self.assertEqual(1, len(p.arguments))
                 self.assertEqual('mode', p.arguments[0].name)
@@ -193,7 +193,7 @@ class ScenariosAndMCPPromptsTests(unittest.IsolatedAsyncioTestCase):
             snap = built['snapshot']
             activate(store, snap, None)
             library = Library(store)
-            self.assertEqual(35, len(library.list_prompts()['prompts']))
+            self.assertEqual(23, len(library.list_prompts()['prompts']))
 
             record_disposition(store, snap, 'unavailable', reason='test revocation', decision_ref='TEST-001', expected_revision=0)
             origin = 'https://revoked.example'
@@ -287,11 +287,10 @@ class ScenariosAndMCPPromptsTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('width="800" height="800"', home.text)
             self.assertIn('class="privacy-strip"', home.text)
             for label in ('Core Tasks', 'IT PM', 'Delivery Lead', 'TechLead', 'Product Ops', 'PMO',
-                          'Manufacturing', 'Fulfillment &amp; Pickup', 'Maintenance &amp; Field',
-                          'Scheduled Service', 'Back-Office &amp; Cases'):
+                          'Back-Office &amp; Cases'):
                 self.assertIn(label, home.text)
             self.assertIn('/connect?scenario=pm-1', home.text)
-            self.assertIn('/connect?scenario=mfg-1', home.text)
+            self.assertIn('/connect?scenario=adm-1', home.text)
 
             sw = await web.get('/software-operations?snapshot=' + self.snapshot)
             self.assertEqual(200, sw.status_code)
@@ -299,8 +298,8 @@ class ScenariosAndMCPPromptsTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('class="privacy-note"', sw.text)
             for label in ('IT PM', 'Delivery Lead', 'TechLead', 'Product Ops', 'PMO'):
                 self.assertIn(label, sw.text)
-            for ind_slug in ('manufacturing', 'fulfillment', 'maintenance', 'scheduled-service', 'back-office'):
-                self.assertNotIn(f'id="role-{ind_slug}"', sw.text)
+            for excluded_slug in ('core', 'back-office'):
+                self.assertNotIn(f'id="role-{excluded_slug}"', sw.text)
             self.assertIn('/connect?scenario=tl-1', sw.text)
             # ADR09: all 23 decision_entries preserved + 400 on extra query params
             self.assertEqual(23, len(re.findall(r'<div class="profiles">.*?</div>', sw.text, re.S)[0].split('<article>')) - 1
@@ -419,10 +418,10 @@ class ScenariosV2AndHumanFacesGateTests(unittest.TestCase):
         snapshot, handle = self.library._admitted_handle(require_discover=True)
         catalog = available_scenarios(handle.units, handle.lookup.addresses, snapshot)
         self.assertEqual('aom-onboarding-scenarios-v2', catalog['format_version'])
-        self.assertEqual(35, len(catalog['scenarios']))
+        self.assertEqual(23, len(catalog['scenarios']))
 
         toc_entries = toc_scenario_entries(handle.units, handle.lookup.addresses, snapshot)
-        self.assertEqual(35, len(toc_entries))
+        self.assertEqual(23, len(toc_entries))
         self.assertEqual(
             [s['id'] for s in catalog['scenarios']],
             [e['id'] for e in toc_entries],
@@ -445,11 +444,11 @@ class ScenariosV2AndHumanFacesGateTests(unittest.TestCase):
     def test_g02_and_g04_gates_pass_and_reject_banlist_leaks(self):
         scenario_errors, scenario_count = CONTRACTS_CHECK.check_onboarding_scenarios(ROOT)
         self.assertEqual([], scenario_errors)
-        self.assertEqual(35, scenario_count)
+        self.assertEqual(23, scenario_count)
 
         face_errors, face_count = CONTRACTS_CHECK.check_unit_human_faces(ROOT)
         self.assertEqual([], face_errors)
-        self.assertEqual(59, face_count)
+        self.assertEqual(55, face_count)
 
         # G-05: aom/scenarios.py must never reference unit-human-faces.json
         scenarios_src = (ROOT / 'aom/scenarios.py').read_text(encoding='utf-8')

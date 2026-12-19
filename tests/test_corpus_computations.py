@@ -66,7 +66,7 @@ class EmbeddedCorpusPythonBlocksTests(unittest.TestCase):
         self.assertIn('`55/2 115/2 85 110 3/5 2/5 45`', text)
 
     def test_non_code_chapters_remain_free_of_embedded_python_blocks(self):
-        """Enforce M-5: no Python code blocks inserted into models, patterns, C01/C03, or G10."""
+        """Enforce M-5: no Python code blocks inserted into models, patterns, C01/C03, or G16."""
         checked_paths = (
             sorted((CORPUS_EN / 'models').glob('OM.M*.md'))
             + [
@@ -74,7 +74,7 @@ class EmbeddedCorpusPythonBlocksTests(unittest.TestCase):
                 CORPUS_EN / 'patterns/OM.P06-discriminate-the-operating-constraint.md',
                 CORPUS_EN / 'cases/OM.C01-release-recovery-with-shared-qa.md',
                 CORPUS_EN / 'cases/OM.C03-portfolio-starts-and-operating-load.md',
-                CORPUS_EN / 'overview/manufacturing-operations.md',
+                CORPUS_EN / 'overview/case-transaction-operations.md',
             ]
         )
         self.assertEqual(18, len(checked_paths))
@@ -558,146 +558,6 @@ class ModelComputationsTests(unittest.TestCase):
         pairs = [(e1, e2) for e1 in support for e2 in support]
         var_tampered = sum((e2 - e1) * (e2 - e1) for e1, e2 in pairs) / len(pairs)
         self.assertEqual(2 * sigma_sq, var_tampered)
-
-
-class ManufacturingProfileComputationsTests(unittest.TestCase):
-    def test_om_g10_depot_delivery_schedule_and_margins(self):
-        text = _read_corpus('overview/manufacturing-operations.md')
-        self.assertIn('The latest start for the second run is **14:50**', text)
-        self.assertIn('misses dispatch by seven minutes', text)
-        self.assertIn('packing finishes at 15:30 and only five minutes remain', text)
-
-        chamber_run = 36
-        pack_per_unit = 3
-        dispatch_cutoff = _hm(15, 35)
-        departure = _hm(15, 40)
-        transit = 15
-        receiving = 10
-
-        self.assertEqual(_hm(16, 5), departure + transit + receiving)
-
-        # Batch 1 (6 units) and Batch 2 (3 units).
-        run1_start = _hm(13, 45)
-        run1_end = run1_start + chamber_run
-        pack1_end = run1_end + 6 * pack_per_unit
-        self.assertEqual(_hm(14, 21), run1_end)
-        self.assertEqual(_hm(14, 39), pack1_end)
-
-        run2_start = _hm(14, 38)
-        run2_end = run2_start + chamber_run
-        pack2_end = run2_end + 3 * pack_per_unit
-        self.assertEqual(_hm(15, 14), run2_end)
-        self.assertEqual(_hm(15, 23), pack2_end)
-        self.assertEqual(12, dispatch_cutoff - pack2_end)
-
-        # Latest start for second run.
-        latest_run2_start = dispatch_cutoff - 3 * pack_per_unit - chamber_run
-        self.assertEqual(_hm(14, 50), latest_run2_start)
-
-        # Operator unavailable until 14:57 -> finishes 15:42 (7 min late).
-        delayed_op_finish = _hm(14, 57) + chamber_run + 3 * pack_per_unit
-        self.assertEqual(_hm(15, 42), delayed_op_finish)
-        self.assertEqual(7, delayed_op_finish - dispatch_cutoff)
-
-        # Second run starts 7 min late (14:45) -> finishes 15:30 (5 min margin).
-        late_7_finish = (run2_start + 7) + chamber_run + 3 * pack_per_unit
-        self.assertEqual(_hm(15, 30), late_7_finish)
-        self.assertEqual(5, dispatch_cutoff - late_7_finish)
-
-    def test_om_g10_clutch_lot_matching_kit_count(self):
-        text = _read_corpus('overview/manufacturing-operations.md')
-        self.assertIn('Dividing the twelve free discs by three suggests four clutches', text)
-        self.assertIn('The lot rule permits only three sets from A and none from B', text)
-
-        discs_per_clutch = 3
-        free_heat_a = 13 - 3
-        free_heat_b = 2
-        self.assertEqual(12, free_heat_a + free_heat_b)
-        self.assertEqual(4, (free_heat_a + free_heat_b) // discs_per_clutch)
-        lot_constrained = (free_heat_a // discs_per_clutch) + (free_heat_b // discs_per_clutch)
-        self.assertEqual(3, lot_constrained)
-
-    def test_om_g10_test_bench_rework_load(self):
-        text = _read_corpus('overview/manufacturing-operations.md')
-        self.assertIn('testing needs 672 bench minutes', text)
-        self.assertIn('80 × 7 ÷ (1 − 0.20) = 700 minutes', text)
-
-        fresh = Fraction(80)
-        minutes_per_visit = Fraction(7)
-        one_repeat = Fraction(16)
-        self.assertEqual(Fraction(672), (fresh + one_repeat) * minutes_per_visit)
-
-        p_reject = Fraction(1, 5)
-        expected_geometric = fresh * minutes_per_visit / (1 - p_reject)
-        self.assertEqual(Fraction(700), expected_geometric)
-
-    def test_om_g10_coating_line_batching_transfer_and_eoq_epq(self):
-        text = _read_corpus('overview/manufacturing-operations.md')
-        self.assertIn('240 + 216 = 456', text)
-        self.assertIn('240 + 72 = 312', text)
-        self.assertIn('240 + 36 = 276', text)
-        self.assertIn('33 minutes from the start of setup', text)
-        self.assertIn('Waiting for the whole 48 takes 138 minutes', text)
-
-        total_pieces = 48 + 48
-        coat_min = Fraction(5, 2)
-        setup_min = Fraction(18)
-        usable_min = Fraction(312)
-        process_total = total_pieces * coat_min
-        self.assertEqual(Fraction(240), process_total)
-
-        cases = [
-            (8, 12, Fraction(216), Fraction(456)),
-            (24, 4, Fraction(72), Fraction(312)),
-            (48, 2, Fraction(36), Fraction(276)),
-        ]
-        for pieces_per_run, expected_runs, expected_setup, expected_total in cases:
-            runs = total_pieces // pieces_per_run
-            setup_total = runs * setup_min
-            total = process_total + setup_total
-            self.assertEqual(expected_runs, runs)
-            self.assertEqual(expected_setup, setup_total)
-            self.assertEqual(expected_total, total)
-
-        self.assertGreater(Fraction(456), usable_min)
-        self.assertEqual(Fraction(0), usable_min - Fraction(312))
-        self.assertEqual(Fraction(36), usable_min - Fraction(276))
-
-        # Transfer batch of 6 vs full batch of 48.
-        self.assertEqual(Fraction(33), setup_min + 6 * coat_min)
-        self.assertEqual(Fraction(138), setup_min + 48 * coat_min)
-
-        # EOQ and EPQ formula consistency on exact rational squares:
-        # D = 1000, S = 50, H = 4 -> Q_EOQ = sqrt(2*1000*50/4) = sqrt(25000) ... use exact square:
-        # D = 800, S = 25, H = 4 -> 2*D*S/H = 10000 -> Q_EOQ = 100.
-        d_annual, s_order, h_hold = Fraction(800), Fraction(25), Fraction(4)
-        q_eoq_sq = 2 * d_annual * s_order / h_hold
-        self.assertEqual(Fraction(10000), q_eoq_sq)
-        self.assertEqual(100, math.isqrt(int(q_eoq_sq)))
-
-        # EPQ with d/p = 3/4 -> (1 - d/p) = 1/4 -> Q_EPQ = Q_EOQ / sqrt(1/4) = 200.
-        d_rate, p_rate = Fraction(3), Fraction(4)
-        q_epq_sq = 2 * d_annual * s_order / (h_hold * (1 - d_rate / p_rate))
-        self.assertEqual(Fraction(40000), q_epq_sq)
-        self.assertEqual(200, math.isqrt(int(q_epq_sq)))
-
-    def test_om_g10_service_review_cohort_vs_completed_only(self):
-        text = _read_corpus('overview/manufacturing-operations.md')
-        self.assertIn('service against the original terms is 14/18, or 77.8%', text)
-        self.assertIn('Reporting 14/16 from completed deliveries would hide both open failures', text)
-
-        due = 18
-        on_time = 14
-        late = 2
-        overdue = 2
-        self.assertEqual(due, on_time + late + overdue)
-
-        true_service = Fraction(on_time, due)
-        completed_only = Fraction(on_time, on_time + late)
-        self.assertEqual(Fraction(7, 9), true_service)
-        self.assertAlmostEqual(77.8, float(true_service * 100), places=1)
-        self.assertEqual(Fraction(7, 8), completed_only)
-        self.assertGreater(completed_only, true_service)
 
 
 if __name__ == '__main__':

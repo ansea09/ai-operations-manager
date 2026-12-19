@@ -1431,10 +1431,6 @@ code { overflow-wrap: anywhere; }
 #role-tech-lead:checked ~ .tab-group label[for="role-tech-lead"],
 #role-product-ops:checked ~ .tab-group label[for="role-product-ops"],
 #role-pmo:checked ~ .tab-group label[for="role-pmo"],
-#role-manufacturing:checked ~ .tab-group label[for="role-manufacturing"],
-#role-fulfillment:checked ~ .tab-group label[for="role-fulfillment"],
-#role-maintenance:checked ~ .tab-group label[for="role-maintenance"],
-#role-scheduled-service:checked ~ .tab-group label[for="role-scheduled-service"],
 #role-back-office:checked ~ .tab-group label[for="role-back-office"],
 #cat-tab-practitioner:checked ~ .tab-group label[for="cat-tab-practitioner"],
 #cat-tab-agent:checked ~ .tab-group label[for="cat-tab-agent"] {
@@ -1464,10 +1460,6 @@ code { overflow-wrap: anywhere; }
 #role-tech-lead:focus-visible ~ .tab-group label[for="role-tech-lead"],
 #role-product-ops:focus-visible ~ .tab-group label[for="role-product-ops"],
 #role-pmo:focus-visible ~ .tab-group label[for="role-pmo"],
-#role-manufacturing:focus-visible ~ .tab-group label[for="role-manufacturing"],
-#role-fulfillment:focus-visible ~ .tab-group label[for="role-fulfillment"],
-#role-maintenance:focus-visible ~ .tab-group label[for="role-maintenance"],
-#role-scheduled-service:focus-visible ~ .tab-group label[for="role-scheduled-service"],
 #role-back-office:focus-visible ~ .tab-group label[for="role-back-office"],
 #cat-tab-practitioner:focus-visible ~ .tab-group label[for="cat-tab-practitioner"],
 #cat-tab-agent:focus-visible ~ .tab-group label[for="cat-tab-agent"] {
@@ -1499,10 +1491,6 @@ code { overflow-wrap: anywhere; }
   #role-tech-lead:checked ~ .tab-group label[for="role-tech-lead"],
   #role-product-ops:checked ~ .tab-group label[for="role-product-ops"],
   #role-pmo:checked ~ .tab-group label[for="role-pmo"],
-  #role-manufacturing:checked ~ .tab-group label[for="role-manufacturing"],
-  #role-fulfillment:checked ~ .tab-group label[for="role-fulfillment"],
-  #role-maintenance:checked ~ .tab-group label[for="role-maintenance"],
-  #role-scheduled-service:checked ~ .tab-group label[for="role-scheduled-service"],
   #role-back-office:checked ~ .tab-group label[for="role-back-office"],
   #cat-tab-practitioner:checked ~ .tab-group label[for="cat-tab-practitioner"],
   #cat-tab-agent:checked ~ .tab-group label[for="cat-tab-agent"] {
@@ -1531,10 +1519,6 @@ code { overflow-wrap: anywhere; }
 #role-tech-lead:checked ~ .role-panel[data-role-panel="tech-lead"],
 #role-product-ops:checked ~ .role-panel[data-role-panel="product-ops"],
 #role-pmo:checked ~ .role-panel[data-role-panel="pmo"],
-#role-manufacturing:checked ~ .role-panel[data-role-panel="manufacturing"],
-#role-fulfillment:checked ~ .role-panel[data-role-panel="fulfillment"],
-#role-maintenance:checked ~ .role-panel[data-role-panel="maintenance"],
-#role-scheduled-service:checked ~ .role-panel[data-role-panel="scheduled-service"],
 #role-back-office:checked ~ .role-panel[data-role-panel="back-office"],
 #cat-tab-practitioner:checked ~ .catalogue-panel[data-catalogue-panel="practitioner"],
 #cat-tab-agent:checked ~ .catalogue-panel[data-catalogue-panel="agent"] {

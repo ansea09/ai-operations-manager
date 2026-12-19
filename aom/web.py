@@ -8,7 +8,7 @@ import re
 import struct
 from typing import NamedTuple
 
-from .branding import BOOK_TITLE as BRAND_NAME
+from .branding import BOOK_TITLE as BRAND_NAME, HEADER_WORDMARK
 from .branding import ICON_64_PNG_BYTES, MARK, MCP_DISPLAY_NAME, MCP_SLUG
 from .hosting import CATALOG
 from .scenarios import (
@@ -419,7 +419,7 @@ def client_setup_tabs(mcp_url=PUBLIC_MCP_URL, *, show_copy=True):
 def scenario_showcase(scenarios_catalog, *, include_core=True, include_roles=True,
                       include_industries=True,
                       heading='Start with a working scenario',
-                      intro='Choose a core task, IT role, or industry profile to open a ready prompt and MCP setup.',
+                      intro='Choose a core task, IT role, or Back-Office & Cases scenario to open a ready prompt and MCP setup.',
                       radio_name='scenario-role',
                       heading_id='scenario-showcase-heading'):
     if not scenarios_catalog or not scenarios_catalog.get('scenarios'):
@@ -590,15 +590,17 @@ def home_introduction(catalogue_url, reading_urls, *, show_book, mcp_url=PUBLIC_
                       scenarios_catalog=None):
     introduction = (
         '<div class="hero"><div class="hero-copy"><h1>' + BRAND_NAME + '</h1>'
-        '<p class="lead"><strong>An open library of methods for operations managers and the people who plan, run, '
-        'and improve day-to-day work.</strong> You can read the handbook on this website or connect your AI assistant '
-        'to the same collection.</p>'
-        '<p>Operations managers decide what work can start, how to use people’s time and shared equipment, '
+        '<p class="lead"><strong>An open library of methods for operations managers and knowledge-work teams who plan, run, '
+        'and improve day-to-day work.</strong> It pairs shared operations methods with two domain profiles — '
+        'Software &amp; Product Operations and Case &amp; Transaction Operations — readable on this website or connected '
+        'to your AI assistant.</p>'
+        '<p>Operations managers decide what work can start, how to use people’s time and shared specialist windows, '
         'and what the organization can promise its customers. Those decisions involve trade-offs. '
         'Taking an urgent order may delay an order you have already promised. Keeping some capacity free gives you '
         'room to respond when priorities change, but that flexibility comes at a cost.</p>'
         '<p>The handbook helps you understand how work moves through an operation, investigate why a problem occurs, '
-        'and judge which trade-offs make sense in your situation.</p></div>'
+        'and judge which trade-offs make sense in knowledge and case-based work, without claiming separate domain profiles '
+        'for physical manufacturing, fulfillment, or field repair.</p></div>'
         + (HERO_MEDIA if show_book else '') + '</div>'
     )
     if scenarios_catalog and scenarios_catalog.get('scenarios'):
@@ -608,7 +610,7 @@ def home_introduction(catalogue_url, reading_urls, *, show_book, mcp_url=PUBLIC_
             include_roles=True,
             include_industries=True,
             heading='What can you do with your AI assistant?',
-            intro='Pick a core task, IT role, or industry profile to open its ready prompt and MCP setup.',
+            intro='Pick a core task, IT role, or Back-Office & Cases scenario to open its ready prompt and MCP setup.',
         )
     else:
         scenario_items = ''.join(
@@ -751,7 +753,8 @@ def about_library(contact_label='', *, official=True):
     return (
         '<article class="info-page"><h1>About, provenance &amp; feedback</h1>'
         '<h2 id="author">Anna Lubenchenko</h2><p>Anna Lubenchenko writes and maintains the ' + BRAND_NAME + ' (AOM). '
-        'This English-language handbook gives people and their AI assistants access to the same operations methods.</p>'
+        'This English-language handbook gives knowledge-work managers, teams, and their AI assistants access to shared operations methods '
+        'alongside two domain profiles: Software &amp; Product Operations and Case &amp; Transaction Operations.</p>'
         + privacy_note(official=official) +
         '<h2>Sources and attribution</h2><p>Each material has an ID, an edition and a complete source text. '
         'Its reading page includes its sources and a copy of the exact Markdown. '
@@ -906,7 +909,7 @@ def layout(title, content, snapshot, *, public, section='', catalogue='/catalogu
         '<body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="wrap head-row">'
         f'<a class="wordmark" href="/" aria-label="{BRAND_NAME}">'
         + MARK_IMAGE +
-        f'<span class="brand-full" aria-hidden="true">{BRAND_NAME}</span>'
+        f'<span class="brand-full" aria-hidden="true">{HEADER_WORDMARK}</span>'
         f'<span class="brand-short" aria-hidden="true">{MCP_DISPLAY_NAME}</span></a>'
         + ('' if section == 'feedback' else header_search(resolved_count)) +
         '<nav class="top-nav" aria-label="Main navigation">' + navigation + '</nav></div></header>'

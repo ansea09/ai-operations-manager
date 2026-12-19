@@ -20,7 +20,7 @@ from scripts.check_engineering_contracts import validate, schema_support
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTION = ROOT / "selections/public.json"
-REVISION = "aom-second-technical-prerelease-patterns"
+REVISION = "aom-0.34.0-knowledge-workers"
 SPEC = importlib.util.spec_from_file_location("prepare_public_selection_for_tests", ROOT / "scripts/prepare_public_selection.py")
 PREPARE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PREPARE)
@@ -332,12 +332,12 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                     references.add(source['reference'])
         self.assertIn("source:AOM-PUBLIC-CORPUS", references)
         self.assertIn("source:FPF-OCE7-9d38fbf", references)
-        self.assertEqual(59, len(references))
+        self.assertEqual(42, len(references))
         # The other source IDs retain direct public URLs in admitted metadata.
         # Their authored IDs also remain individually addressable in the catalogue.
         authored = {ref for raw in self.original.values()
                     for ref in re.findall(r"^  - id: (.+)$", raw.decode('utf-8').split('---', 2)[1], re.M)}
-        self.assertEqual(89, len(authored))
+        self.assertEqual(72, len(authored))
         for reference in authored:
             self.assertEqual('ok', self.read('OM.G08:' + reference)['status'], reference)
 
@@ -414,8 +414,8 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
                                  ids(topic=topic, kind='pattern'))
 
     def test_all_published_bodies_read_in_full_without_rewriting_frontmatter_or_status(self):
-        self.assertEqual(59, len(self.selection["units"]))
-        self.assertEqual(59, len(self.manifest["units"]))
+        self.assertEqual(55, len(self.selection["units"]))
+        self.assertEqual(55, len(self.manifest["units"]))
         self.assertEqual("authored_public_library_v1", self.manifest["content_identity"]["scope"])
         for unit in self.selection["units"]:
             meta = unit["metadata"]
@@ -502,13 +502,13 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
 
     def test_current_source_revision_and_metadata_mapping_are_explicit(self):
         self.assertEqual([{"id": "AOM.Library", "revision": REVISION}], self.selection["source_revisions"])
-        self.assertEqual([{"id": "AOM.Library", "title": "Applied Operations Management Handbook",
+        self.assertEqual([{"id": "AOM.Library", "title": "Applied Operations Management Handbook for Knowledge Workers",
                            "version": "0.34.0", "language": "en"}], self.selection["publications"])
         for unit in self.selection["units"]:
             with self.subTest(id=unit["metadata"]["id"]):
                 self.assertTrue(unit["path"].startswith("corpus/en/") or (unit["metadata"]["id"] == "OM.G08" and unit["path"] == "corpus/bibliography.md"))
                 self.assertTrue(unit["metadata"]["topics"])
-                self.assertTrue(set(unit["metadata"]["topics"]) <= {"work-requests", "flow-capacity", "commitments-forecasting", "handoffs-acceptance", "practice-capability", "service-portfolio", "library-use", "software-operations", "manufacturing-operations", "marketplace-fulfillment", "maintenance-field-service", "scheduled-walk-in-service", "case-transaction"})
+                self.assertTrue(set(unit["metadata"]["topics"]) <= {"work-requests", "flow-capacity", "commitments-forecasting", "handoffs-acceptance", "practice-capability", "service-portfolio", "library-use", "software-operations", "case-transaction"})
                 self.assertTrue(all(s.startswith(("source:", "https://")) for s in unit["metadata"]["source_refs"]))
                 metadata = unit["metadata"]
                 self.assertEqual(metadata["kind"] == "pattern", "receiving_result" in metadata)

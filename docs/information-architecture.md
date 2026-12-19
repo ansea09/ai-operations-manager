@@ -18,36 +18,22 @@ To check selection, give fresh clients the same proposed integration twice, vary
 
 ## One publication, several ways to enter
 
-`AOM.Library` remains the publication. Its 59 readable materials comprise 22 patterns, 13 causal models, 18 guides, four cases and two trade-off accounts. The [edition concordance](trials/second-prerelease-patterns.md) maps the 20 retained methods to their numbers in the review edition. Numbered release histories below use their own editions.
+`AOM.Library` remains the publication. Its 55 readable materials comprise 22 patterns, 13 causal models, 14 guides, four cases and two trade-off accounts. The [edition concordance](trials/second-prerelease-patterns.md) maps the 20 retained methods to their numbers in the review edition. Numbered release histories below use their own editions.
 
 | Entry | Contribution |
 | --- | --- |
 | [OM.G06: Purpose and Architecture](../corpus/en/overview/operations-management-purpose-and-architecture.md) | Explains the work of the operations manager and how results, commitments, flow, resources, trade-offs and development fit together. |
 | [OM.G04: Compose Patterns through Receiving Results](../corpus/en/overview/compose-patterns-through-receiving-results.md) | Connects a working question to conditional candidates, the result needed next and a sufficient stopping point. |
 | [OM.G09: Software Operations](../corpus/en/overview/software-operations.md) | Offers a short decision overview and direct access to software sections after OM.G05. |
-| [OM.G10: Manufacturing Operations](../corpus/en/overview/manufacturing-operations.md) | Connects a plant decision about release, buffers, shared capacity or a delivery promise to the method it needs. |
-| [OM.G11: Marketplace Fulfillment and Pickup Networks](../corpus/en/overview/marketplace-fulfillment.md) | Follows the marketplace service promise across seller handover, fulfillment and distribution nodes, transport, pickup, customer collection and returns. |
-| [OM.G12: Maintenance & Field Service Operations](../corpus/en/overview/maintenance-field-service-operations.md) | Connects the physical asset's required function to a feasible diagnosis, visit, intervention and verification of restoration. |
+| [OM.G16: Case and Transaction Operations](../corpus/en/overview/case-transaction-operations.md) | Traces administrative requests, access decisions, claims and account corrections through sufficient evidence, authority, execution and usable results. |
 | [OM.G07: Operations Concepts and Distinctions](../corpus/en/concepts/operations-concepts-and-distinctions.md) | Locates definitions and distinctions whose interpretation can change an operating decision. |
 | [OM.G08: Public Sources and Attribution](../corpus/bibliography.md) | Resolves source identifiers to their public bibliographic or attribution entries. |
 | [OM.G05: Using AI Operations Manager](../corpus/en/overview/using-ai-operations-manager.md) | Explains usage scenarios, operating profiles, framing, method conditions and receiving results. |
 | [OM.G17: MCP Retrieval, Recovery and FPF Reference](../corpus/en/overview/mcp-retrieval-and-fpf-reference.md) | Supplies detailed MCP startup, catalogue and section navigation, bounded batch reading, search recovery and FPF Tools routing. |
 
-A topic is independent of a material's kind. The authored topic vocabulary is `work-requests`, `flow-capacity`, `commitments-forecasting`, `handoffs-acceptance`, `practice-capability`, `service-portfolio`, `library-use`, `software-operations`, `manufacturing-operations`, `marketplace-fulfillment` and `maintenance-field-service`. Each domain topic locates its guide. Follow its links to full methods across topics. A unit can contribute to several topics. The catalogue reports the values and counts available in the selected edition, so clients can discover filters without guessing them.
+A topic is independent of a material's kind. The authored topic vocabulary is `work-requests`, `flow-capacity`, `commitments-forecasting`, `handoffs-acceptance`, `practice-capability`, `service-portfolio`, `library-use`, `software-operations` and `case-transaction`. Each domain topic locates its guide. Follow its links to full methods across topics. A unit can contribute to several topics. The catalogue reports the values and counts available in the selected edition, so clients can discover filters without guessing them.
 
 Question routes are conditional. An old task can be waiting in an accepted queue, lack an accepted recipient, have a changed commitment or have an unreliable record. Those situations require different contributions. A sufficient existing result can finish the inquiry. The route does not infer a diagnosis from a matching title or impose a universal sequence of patterns.
-
-## Maintenance and field service entry
-
-G12 serves decisions about maintaining or restoring the required function of a physical asset. The profile is reachable from server initialization, G05, the home page, the catalogue and search recovery. The `maintenance-field-service` topic locates this guide; it does not restrict applicable general methods to one industry. A profile-filtered search offers the pinned G12 reading and a repeat of the same query without that topic. A deployment of dispatch software remains a G09 decision, while the production quantity affected by equipment downtime may also require G10.
-
-Authored entry phrases such as “field service”, “technician visit” and “preventive maintenance” offer optional short English searches. The original query and literal hits remain unchanged. The entry's boundary warns that a free technician, a completed visit or a closed work order does not establish restoration. Regression checks cover profile discovery and full reading, missing-profile behavior, conditional recovery, and retention of the software and production boundaries.
-
-G12 v0.2.0 adds a restoration-flow route through P15 and P05, with M03 for shared downstream demand and M13 for reporting or incentive hypotheses. Its examples retain the distinction between an independently accepted component and a required system function, a repair estimate and a whole outage, future supply and an operation-ready kit, and a fast exchange and replenishment of the serviceable pool. Selected *Built to Fail* passages supply the source contribution recorded in G08. The same profile ID, topic and server entry remain usable.
-
-## Marketplace fulfillment in 0.18.0
-
-G11 serves operators of a logistics network. A reader deciding whether a pickup promise can be kept can trace the parcel beyond the warehouse to its receiving point. A reader serving a production line starts with G10. The retired `plant-warehouse-operations` catalogue filter points to manufacturing. Search preserves the submitted filter and offers the G10 guide and an explicit retry without the filter. The current catalogue lists four active profiles.
 
 ## Starting with a situation in 0.17.0
 
@@ -165,7 +151,7 @@ The release keeps the literal AND candidate rule and changes the order within th
 
 Search execution accepts at most 512 Unicode characters and 32 raw word occurrences. The word counter uses sequences of Unicode alphanumeric characters, excludes underscores and counts repeated words before deduplication or SQLite tokenization. The separate intake ceiling is 4,096 characters. An otherwise valid, admitted request within that ceiling but over an execution limit returns `status: "error"`, `error.code: "invalid_argument"` and the actual top-level snapshot. `error.details` supplies the limits, received character and term counts, `reason: "query_limit_exceeded"` and `search_executed: false`. `error.recovery` retains the original query and active filters with `effective_query: null`, and offers explicit shorter queries or available question routes pinned to that snapshot. The server neither truncates the query nor runs a suggested request. Input above the intake ceiling receives the bounded generic validation error rather than an expanded recovery response.
 
-A successful search using a domain profile topic includes `data.filter_context`, even when results are nonempty and no entry wording matches. The topic locates G09, G10 or G11. Each points to the applicable methods across operating topics. The context offers the available guide route and a `retry_without_profile_filter` request. That retry preserves the submitted query and kind, effective detail level and limit, and current snapshot; it drops the profile topic and cursor so the changed search starts at its first page. An execution-limit error can include `error.filter_context` and the available guide route, but it offers no repeat of the invalid query with the topic removed.
+A successful search using a domain profile topic includes `data.filter_context`, even when results are nonempty and no entry wording matches. The topic locates the corresponding domain guide, which points to the applicable methods across operating topics. The context offers the available guide route and a `retry_without_profile_filter` request. That retry preserves the submitted query and kind, effective detail level and limit, and current snapshot; it drops the profile topic and cursor so the changed search starts at its first page. An execution-limit error can include `error.filter_context` and the available guide route, but it offers no repeat of the invalid query with the topic removed.
 
 The entry vocabulary is version 1.2.0 with seven groups and routes to the available domain guides. The new `missing-task-description` and `completion-evidence` groups supply bounded wording choices beside matching empty or nonempty queries. An absent description does not establish unreadiness when an accepted specification supplies the needed context; completed child tasks do not establish acceptance of the parent result. The vocabulary retains those boundaries and source sections. Its version and digest identify the serving resource separately from a corpus snapshot. Neither vocabulary help nor profile context changes the original query automatically.
 
@@ -242,34 +228,26 @@ These grounds do not require another Suite, embeddings or duplicate publications
 
 © 2026 Anna Lubenchenko. [CC BY 4.0](../LICENSES/CC-BY-4.0.txt).
 
-## Scheduled and walk-in service profile
-
-G15 adds the `scheduled-walk-in-service` profile topic for decisions requiring customer and provider participation in a usable time window. It distinguishes the service case, booking, arrival, readiness, operation and promised result. Its entry routes lead to P07/P08/P09/P10/P15/P04 and the shared-capacity account, preserving existing method IDs and the other profiles. G04, G05, the reader, bootstrap guidance and search recovery point to the same canonical guide.
-
-This topic locates G15; it does not claim that every applicable method has that tag. Profile-filter context offers the complete guide and an explicit query retry without the topic. The entry dictionary adds bounded English and Russian appointment/walk-in wording; suggestions never rewrite or execute the query. Generic service wording and asset-restoration questions retain their other routes.
-
-Acceptance checks cover inclusion in the explicit selection, full exact reading, source and relation resolution, direct and recovered discovery, profile-filter recovery with preserved query parameters, missing-profile behavior and rendered guide links. Source review and constructed decision pairs separately check feasible and conflicting walk-ins, joint calendars, released versus merely unattended bookings, diagnostic readiness, downstream delivery and preservation of customer waiting. These checks establish the stated candidate behavior; they are not a report of a production deployment or field outcomes.
-
 ## Case and transaction profile
 
 G16 adds the `case-transaction` locator for administrative requests, access, expense claims, claim dispositions and account corrections. Its receiving result connects sufficient evidence, an authorized decision, executed effects and a usable outcome. It does not select every work item called a case or every technical database transaction. A case-review conversation remains a general usage scenario.
 
 G04, G05, startup instructions, the catalogue, profile reader and connection page lead to the same canonical guide. Bounded English and Russian entry phrases can offer G16 beside literal search results or after an empty result; they do not change the query or decide the method. The profile filter offers a pinned complete guide and a retry without that filter so shared methods remain reachable. An unavailable G16 produces no fabricated reading address. Source attribution and detailed relations remain available on demand.
 
-## Handbook onboarding, 35 scenarios, and 10 AI clients in 0.33.0
+## Handbook onboarding, 23 scenarios, and knowledge-work scope in 0.34.0
 
-The public reader presents the **Applied Operations Management Handbook (AOM)** with the canonical publication identifier `AOM.Library`. MCP reports `AOM Handbook` as both the server name and title. Its 57 published materials are organized for human readers into 53 practitioner chapters and 4 internal AI routing specifications (`OM.G04`, `OM.G05`, `OM.G08`, `OM.G17`).
+The public reader presents the **Applied Operations Management Handbook for Knowledge Workers (AOM)** with the canonical publication identifier `AOM.Library` (preserving the concise header wordmark `Applied Operations Management Handbook` so the desktop header stays single-row above `78rem`). MCP reports `AOM Handbook` as both the server name and title. Its 55 published materials are organized for human readers into 51 practitioner chapters and 4 internal AI routing specifications (`OM.G04`, `OM.G05`, `OM.G08`, `OM.G17`), pairing shared operating methods for knowledge work with two domain profiles: Software Operations (`OM.G09`, with subprofiles `OM.G13`, `OM.G14`, `OM.G18`) and Case & Transaction Operations (`OM.G16`).
 
-Onboarding exposes **35 zero-text scenarios** with triple parity across the website, MCP `prompts/list`, and `get_table_of_contents` (`data.scenarios`):
+Onboarding exposes **23 zero-text scenarios** across `7` groups with triple parity across the website, MCP `prompts/list`, and `get_table_of_contents` (`data.scenarios`):
 - `5` core tasks (`kind: "core"`),
 - `15` software and IT role scenarios (`kind: "role"`), also isolated on `/software-operations`, and
-- `15` non-IT industry scenarios (`kind: "industry"`) across Manufacturing (`OM.G10`), Marketplace Fulfillment & Pickup (`OM.G11`), Maintenance & Field Service (`OM.G12`), Scheduled & Walk-in Service (`OM.G15`), and Case & Transaction Operations (`OM.G16`).
+- `3` administrative case and transaction scenarios (`kind: "industry"`, `Back-Office & Cases` `adm-1..3` for `OM.G16`), presented as the seventh tab in the unified scenario showcase on `/`.
 
 `/connect` provides native remote HTTP MCP setup tabs (no sign-in, no local npm bridge, server key `aom-handbook` in new examples) for **10 AI clients**: `claude.ai`, `Claude Desktop`, `ChatGPT`, `Antigravity`, `Cursor`, `Gemini CLI`, `Claude Code CLI`, `Codex CLI`, `DeepSeek Harness`, and `DeepSeek`.
 
-## English-only web surface, SEO, and print clarity in 0.33.1
+## English-only web surface, SEO, and print clarity in 0.33.1–0.34.0
 
-The public web surface (`HTML`, `CSS`, `/search`, and the `35` visible web prompt templates) is strictly English-only (`0` Cyrillic UI strings or `lang="ru"` branches) while the MCP `search` tool retains its bilingual English/Russian situation dictionary for local AI chats. Pages expose canonical URLs, `OpenGraph` / `Twitter` metadata with `/assets/og-card.png`, `JSON-LD` (`WebSite` and `TechArticle`), `/robots.txt` (`Disallow: /search`), and `/sitemap.xml` (indexing the 53 practitioner chapters, 35 scenarios, and public service routes while omitting the 4 internal `agent_spec` units). Reading views strip duplicate inner `<h1>` headings, preserve section anchor IDs (`h2–h6`), and include `@media print` and mobile-bounded TOC styles.
+The public web surface (`HTML`, `CSS`, `/search`, and the `23` visible web prompt templates) is strictly English-only (`0` Cyrillic UI strings or `lang="ru"` branches) while the MCP `search` tool retains its bilingual English/Russian situation dictionary for local AI chats. Pages expose canonical URLs, `OpenGraph` / `Twitter` metadata with `/assets/og-card.png`, `JSON-LD` (`WebSite` and `TechArticle`), `/robots.txt` (`Disallow: /search`), and `/sitemap.xml` (indexing the 51 practitioner chapters, 23 scenarios, and public service routes while omitting the 4 internal `agent_spec` units). Reading views strip duplicate inner `<h1>` headings, preserve section anchor IDs (`h2–h6`), and include `@media print` and mobile-bounded TOC styles.
 
 ## Web design in 0.33.3 and discovery in 0.33.2
 
