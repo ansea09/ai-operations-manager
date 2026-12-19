@@ -500,6 +500,29 @@ class PublicCorpusDeliveryTests(unittest.TestCase):
             self.assertEqual(self.original[relation["target"]], response["data"]["text"].encode("utf-8"))
         # No diagnosis, handoff repair or organizational improvement is inferred.
 
+    def test_p21_start_authority_disposition_and_g02_handoff_continuation_are_explicit(self):
+        p21_entry = self.read("OM.P21:enter-only-for-the-unresolved-cross-case-question")
+        self.assertEqual("ok", p21_entry["status"])
+        self.assertIn("does not by itself confer authority to choose among competing starts", p21_entry["data"]["text"])
+        self.assertIn("leaving the contested start open and protecting current support commitments", p21_entry["data"]["text"])
+
+        p21_proc = self.read("OM.P21:procedure")
+        self.assertEqual("ok", p21_proc["status"])
+        self.assertIn("leave the contested start open and keep current support commitments protected", p21_proc["data"]["text"])
+
+        p19_full = self.read("OM.P19")
+        self.assertEqual("ok", p19_full["status"])
+        self.assertTrue(p19_full["data"]["complete"])
+
+        g02_full = self.read("OM.G02")
+        self.assertEqual("ok", g02_full["status"])
+        self.assertIn("OM.P15, Reconcile Handoffs and Recover Orphaned Work", g02_full["data"]["text"])
+        related = g02_full["data"].get("related_methods", [])
+        continuations = {row["request"]["arguments"]["section"]: row for row in related if row.get("kind") == "continuation"}
+        self.assertEqual({"OM.P13", "OM.P15"}, set(continuations))
+        self.assertIn("cross-team handoff delays", continuations["OM.P15"]["condition"])
+        self.assertIn("do not open handoff reconciliation for a local classification question", continuations["OM.P15"]["reuse_or_stop"])
+
     def test_current_source_revision_and_metadata_mapping_are_explicit(self):
         self.assertEqual([{"id": "AOM.Library", "revision": REVISION}], self.selection["source_revisions"])
         self.assertEqual([{"id": "AOM.Library", "title": "Applied Operations Management Handbook for Knowledge Workers",

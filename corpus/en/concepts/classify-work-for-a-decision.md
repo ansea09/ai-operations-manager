@@ -2,9 +2,9 @@
 id: OM.G02
 kind: guide
 title: Classify Work for a Decision
-version: 0.3.6
+version: 0.3.7
 language: en
-updated: 2026-12-13
+updated: 2026-12-19
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -40,6 +40,12 @@ relations:
     condition: "A proposed work distinction is meant to change a route, allocation, forecast or other operating decision, and its practical effect is still uncertain."
     result: "The proposed distinction, the decision it is intended to change, and the recipient result and current comparison that would reveal a useful effect."
     reuse_or_stop: "Use comparable evidence already available. Test only a distinction whose effect could change what the decision maker keeps, simplifies or stops."
+  - type: continues_with
+    target: OM.P15
+    note: Reconcile accepted receiving responsibility and later waiting before comparing handoff delays across teams.
+    condition: "A proposed classification is evaluated against cross-team handoff delays, and differing status labels or records leave accepted receiving responsibility separate from when work starts."
+    result: "The proposed classes, the cross-team transfer boundary under review, and the events or status records available on the sending and receiving sides."
+    reuse_or_stop: "Stop when transfer rules already separate accepted responsibility from later waiting before start; do not open handoff reconciliation for a local classification question."
 ---
 
 # Classify Work for a Decision
@@ -56,7 +62,7 @@ A classification is useful when distinguishing its classes changes a decision or
 
 Select the smallest set of distinctions that supports the question. Test it on real examples: does it route a case differently for a stated reason, identify missing provision or prevent a misleading forecast? If two cases require different actions but receive the same label, refine the consequential distinction. If extra labels never change the use, consider omitting them and their maintenance burden.
 
-When the question is whether to keep a classification practice, use [OM.P13, Test a Practice Change and Decide What to Keep](../patterns/OM.P13-test-a-practice-change-and-decide-what-to-keep.md). For each proposed distinction, name the decision it should change and compare it with handling comparable cases under the current rule. Check the recipient's usable result alongside any earlier handoff and count the effort of maintaining the distinction. Keep a distinction when it improves the decision and supports the intended result within the agreed burden. Simplify when the same decisions and results hold without a field. Stop the trial when the added work or lost protection makes continued use unsuitable. If the cases or observation window cannot support the judgment, state which choice remains open.
+When the question is whether to keep a classification practice, use [OM.P13, Test a Practice Change and Decide What to Keep](../patterns/OM.P13-test-a-practice-change-and-decide-what-to-keep.md). For each proposed distinction, name the decision it should change and compare it with handling comparable cases under the current rule. Check the recipient's usable result alongside any earlier handoff and count the effort of maintaining the distinction. When teams use different status names or handoff timestamps do not separate accepted receiving responsibility from later waiting before work starts, reconcile that boundary first with [OM.P15, Reconcile Handoffs and Recover Orphaned Work](../patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md). Keep a distinction when it improves the decision and supports the intended result within the agreed burden. Simplify when the same decisions and results hold without a field. Stop the trial when the added work or lost protection makes continued use unsuitable. If the cases or observation window cannot support the judgment, state which choice remains open.
 
 Keep the original request linked to its internal work items. A request may need several routes and an eventual join. A split may create new work items. Preserve the request's original waiting time and count accepted results under the recipient's completion rule. A parent case, an implementation task and a work product have different counting rules.
 

@@ -2,12 +2,12 @@
 id: OM.P21
 kind: pattern
 title: Reconcile Portfolio Starts, Buffers and Operating Commitments
-version: 0.1.15
+version: 0.1.16
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-13
+updated: 2026-12-19
 editorial_status: published
 distribution: public
 topics:
@@ -81,7 +81,7 @@ Starting now could displace work or protection another recipient relies on. When
 
 Options for the portfolio owner showing what can start now or later, what each option displaces and who can agree to the change.
 
-**Who decides what can start?** Name the role authorized to choose the starts. If the assignment is unclear, give the recipient a concrete way to resolve it. For example, check the current portfolio decision rule or ask the person responsible for allocating the shared capacity who is authorized to decide. If a service promise would have to move, separately name who can revise that promise.
+**Who decides what can start?** Allocating or scheduling shared time does not by itself confer authority to choose among competing starts. Name the role authorized to choose which initiative starts. When that assignment is unknown, state how to establish it—check the current rule for choosing among competing initiatives or ask the person scheduling the shared specialists who is authorized to resolve the start conflict—while keeping the feasible options, leaving the contested start open and protecting current support commitments until decided. If a service promise would have to move, separately name who can revise that promise.
 
 Use [OM.P08](OM.P08-protect-shared-capacity-and-control-release.md) when one current resource arrangement settles the question, P09 for one forecast/promise reconciliation, and P12 for a comparison their adequate results already support. Reuse a mature integrated account if it preserves the material conditions. Neither the word portfolio nor the number of projects requires a new master plan.
 
@@ -105,7 +105,7 @@ Build work, run/service work and capability work can overlap in time while remai
 4. **Keep the protections distinct and executable.** Recover each buffer or reserve's protected result, units, location, source of provision, replenishment/consumption events, size basis, usable response window and actual authority. A ready-work buffer protects a resource against missing input; a commitment time reserve protects a receiving event; reserved capacity protects an ability to respond. Budget is spendable only under its actual terms and cannot supply unavailable competence or an earlier window. Do not spend the same reserve independently in several alternatives or branches.
 5. **Construct materially different whole arrangements.** Compare the current arrangement with a changed start/order, bounded hold, qualified handoff, narrower agreed outcome, additional provision or a supported refusal where applicable. Preserve mandatory joins and recipient acceptance. For each arrangement identify the exact donor work or protection that loses a resource, and the receiving result expected to improve. A green donor dashboard does not establish spare qualified capacity.
 6. **Check feasibility, then compare consequences.** Use P08's necessary bounds and checked sequences for the actual windows, interruptions, predecessors and joint work. A failed ordering rules out that ordering; a violated necessary bound can rule out the whole requested combination within its assumptions. Include preparation, donor recovery, coordination and transition. Compare service, cash, quality, recovery and evidence on their own subjects. Use [OM.P12](OM.P12-compare-service-and-fallback-options.md) when whole-period economics, indivisible expense, demand or dated funding changes the choice. Do not average unlike consequences into an unsupported score or let a contribution-per-hour ranking decide accepted obligations.
-7. **Who decides which work starts?** Name the role authorized to choose among the feasible options. If that role is unclear, check the current portfolio rule or ask the person scheduling the specialists, “Who can decide which product gets this window?” Scheduling authority alone does not confer that choice. If a start would displace promised work, use the agreement to identify who can revise the promise and whose consent they need.
+7. **Who decides which work starts?** Name the role authorized to choose among the feasible options; scheduling authority alone does not confer that choice. If that role is unknown, check the active rule for choosing among competing initiatives or ask the person scheduling the specialists who is authorized to resolve the start conflict, and until that answer arrives keep the feasible options visible, leave the contested start open and keep current support commitments protected. If a start would displace promised work, use the agreement to identify who can revise the promise and whose consent they need.
    - **Constructed example.** Two products need the same specialist on Tuesday. After allowing for support and mentoring, only one can start. Under the rule in this example, the portfolio owner chooses which product starts and the team lead books the specialist. Starting both would displace a promised support visit. The service agreement allows the service owner to move the visit only with the customer's consent. Until a revised date takes effect, keep the visit and ask the portfolio owner which product to start.
    - One person may hold several roles. Use existing delegations without adding approvals. A coordinator's recommendation cannot settle a choice reserved to another decision maker. Check who may borrow a reserve, change priority, release a product or accept a handoff when the option calls for it. Independently authorized protection can proceed while the remaining conflict is resolved. Preserve existing obligations until their permitted revision takes effect.
 8. **Return the disposition with an executable continuation.** State what may start, what remains held, what is preserved, the supported reason, affected recipients, remaining input or decision, and a useful review trigger. Where the task includes authorized execution, verify the actual event and receiving result before reporting it. A proposed reallocation is not implemented capacity; a revised forecast is not a revised agreement.
