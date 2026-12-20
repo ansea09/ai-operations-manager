@@ -475,8 +475,8 @@ main :is(ul, ol):not(.topics):not(.scenario-list):not(.home-uses) li {
   letter-spacing: -.028em;
   margin: .2em 0 .32em;
 }
-.hero h1 em { display: block; font-weight: 400; font-style: italic; }
-.hero h1 em::after { content: "."; color: var(--tab); font-style: normal; }
+.hero h1 em { font-weight: 400; font-style: italic; }
+.hero h1::after { content: "."; color: var(--tab); font-style: normal; }
 .hero-copy > :where(p) { max-width: 60ch; }
 
 .lead {
