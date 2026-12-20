@@ -624,6 +624,8 @@ class WebOnboardingTests(unittest.TestCase):
         self.assertIsNotNone(pub_nav_block)
         self.assertIn('font-size: var(--text-ui);', pub_block.group(1))
         self.assertIn('font-size: var(--text-ui);', pub_nav_block.group(1))
+        self.assertNotIn('.hero h1 em::after', css)
+        self.assertRegex(css, r'\.hero\s+h1::after\s*\{[^}]*content:\s*"\."')
 
         # 5. Human prose UI selectors must not regress to monospace var(--mono)
         for selector in ('.deliverable-badge', '.read-time', '.at-a-glance-title',
