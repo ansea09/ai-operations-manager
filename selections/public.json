@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/bibliography.md",
-      "sha256": "66841705a83553800cbe2e38266ac33b337b246855a2c02d63f591e3ca64523f"
+      "sha256": "45ee3e9cc91ab865a420dfa7831ce19fbdc009fc6efbc5bb1adf1621417e5232"
     }
   ],
   "publications": [
@@ -35,14 +35,14 @@
       "id": "AOM.Library",
       "language": "en",
       "title": "Applied Operations Management Handbook for Knowledge Workers",
-      "version": "0.34.0"
+      "version": "0.34.1"
     }
   ],
   "scope": "authored_public_library_v1",
   "source_revisions": [
     {
       "id": "AOM.Library",
-      "revision": "aom-0.34.0-knowledge-workers"
+      "revision": "aom-0.34.1-knowledge-workers"
     }
   ],
   "unavailable_entries": [],
@@ -476,9 +476,9 @@
       "path": "corpus/en/overview/compose-patterns-through-receiving-results.md"
     },
     {
-      "expected_body_sha256": "8e772bf36f04b64f3ba912907a0881e566fcdf013a1622cf6271f7fd2c13dea3",
+      "expected_body_sha256": "1bb01bd099820a0ab185d2877300fd880fbd749812e05c2a0b7318d3db6e9f91",
       "metadata": {
-        "applicability": "An assistant or person is using AI Operations Manager through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
+        "applicability": "An assistant or person is using AOM Handbook through MCP to answer an operating question.\nA client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.",
         "author": "Anna Lubenchenko",
         "distribution": "public",
         "editorial_status": "published",
@@ -515,11 +515,11 @@
           "https://github.com/ansea09/ai-operations-manager/blob/2bbbd804a4d722656b0a5149eb6681248c3e9989/skills/operations-manager/SKILL.md",
           "source:AOM-FPF-METHOD-ROUTES-2026-12-01"
         ],
-        "title": "Using AI Operations Manager",
+        "title": "Using AOM Handbook",
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.21.6",
+        "unit_version": "0.21.7",
         "validation_refs": []
       },
       "path": "corpus/en/overview/using-ai-operations-manager.md"
@@ -620,7 +620,7 @@
       "path": "corpus/en/concepts/operations-concepts-and-distinctions.md"
     },
     {
-      "expected_body_sha256": "66841705a83553800cbe2e38266ac33b337b246855a2c02d63f591e3ca64523f",
+      "expected_body_sha256": "45ee3e9cc91ab865a420dfa7831ce19fbdc009fc6efbc5bb1adf1621417e5232",
       "metadata": {
         "applicability": "A reader needs the bibliographic basis of an AOM unit or the meaning of a source identifier returned by the library.\nAn author checks whether a proposed reuse preserves source attribution, edition and the contribution actually used.",
         "author": "Anna Lubenchenko",
@@ -651,7 +651,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.18.1",
+        "unit_version": "0.18.2",
         "validation_refs": []
       },
       "path": "corpus/bibliography.md"
@@ -747,7 +747,7 @@
       "path": "corpus/en/overview/software-operations.md"
     },
     {
-      "expected_body_sha256": "d855c02158423557a8faca107fc38c84c7abfe32f4b090c5ce77b8999dfae327",
+      "expected_body_sha256": "0d1e3fbf00c088b3acf5f915330bef79d9fa0aa86290bfe6b1bca0d92a09b62c",
       "metadata": {
         "applicability": "A customer, sponsor or receiving service needs a defined software result under proposed or agreed conditions.\nSeveral commitments compete for the same qualified person, supplier or acceptance window.",
         "author": "Anna Lubenchenko",
@@ -790,13 +790,13 @@
           "commitments-forecasting",
           "service-portfolio"
         ],
-        "unit_version": "0.3.1",
+        "unit_version": "0.3.2",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-project-organizations.md"
     },
     {
-      "expected_body_sha256": "cf17bbe5cf2743d334cf59db36175a03dcd6e55d60fb338ed7e94b0cc1b0cfd1",
+      "expected_body_sha256": "20c99ed78e0d37b617179e815ad3a0d725239769bcd5582fd08f67225b028680",
       "metadata": {
         "applicability": "A product decision concerns adoption, customer terms or continuing service across a product's life.\nProduct teams use internal tools, coaching or common practices, and someone must decide whether to support, change or extend them.",
         "author": "Anna Lubenchenko",
@@ -839,7 +839,7 @@
           "practice-capability",
           "service-portfolio"
         ],
-        "unit_version": "0.3.1",
+        "unit_version": "0.3.2",
         "validation_refs": []
       },
       "path": "corpus/en/overview/software-product-organizations.md"
@@ -933,7 +933,7 @@
       "path": "corpus/en/overview/case-transaction-operations.md"
     },
     {
-      "expected_body_sha256": "7cde1198add2c959b019ee7463a4f479972dbb741de72c705995f12d972bcff3",
+      "expected_body_sha256": "344de1f0b2b1cb8bcecb01534419481281336447a056784acfbd1bd51f8d5e15",
       "metadata": {
         "applicability": "An assistant or client needs detailed rules for MCP startup continuations, catalogue navigation, section ranges or bounded read_materials bundles.\nA literal search returns zero hits, triggers a profile filter notice or reaches execution limits and needs bounded recovery.\nProblem framing, unit counting, cross-system mapping, capacity-cost decisions or practice redesign requires consulting FPF Tools.",
         "author": "Anna Lubenchenko",
@@ -972,7 +972,7 @@
         "topics": [
           "library-use"
         ],
-        "unit_version": "0.2.1",
+        "unit_version": "0.2.2",
         "validation_refs": []
       },
       "path": "corpus/en/overview/mcp-retrieval-and-fpf-reference.md"
@@ -2441,7 +2441,7 @@
       "path": "corpus/en/patterns/OM.P13-test-a-practice-change-and-decide-what-to-keep.md"
     },
     {
-      "expected_body_sha256": "05e67b026e2031f8ce04375d539e864580e409fc72d3bfc8c8e06247bb511294",
+      "expected_body_sha256": "d39e3f1ca8df72ceeaafb976cb07b32537404f646ad22fdd62754205d03dda3a",
       "metadata": {
         "applicability": "A plan, tracker or outcome report omits work that may affect the receiving decision.\nThe practitioner can inspect relevant work evidence and clarify its meaning with participants.",
         "author": "Anna Lubenchenko",
@@ -2490,13 +2490,13 @@
           "flow-capacity",
           "work-requests"
         ],
-        "unit_version": "0.3.10",
+        "unit_version": "0.3.11",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P14-discover-and-account-for-invisible-work.md"
     },
     {
-      "expected_body_sha256": "4d52e41c4bfc0c13be7eeeaac955719ac8e31f6e2f978bb09011c55eedfa7b61",
+      "expected_body_sha256": "cf0475a236a26afdb334a4f19687e06491bf87340aa4c6c8e802ba3bc83c2803",
       "metadata": {
         "applicability": "A request, completed contribution or expected acceptance has no reliable account of its next responsible step.\nThe practitioner can inspect the applicable handoff rule and evidence from the sending and receiving sides.",
         "author": "Anna Lubenchenko",
@@ -2544,7 +2544,7 @@
         "topics": [
           "handoffs-acceptance"
         ],
-        "unit_version": "0.5.1",
+        "unit_version": "0.5.2",
         "validation_refs": []
       },
       "path": "corpus/en/patterns/OM.P15-reconcile-handoffs-and-recover-orphaned-work.md"

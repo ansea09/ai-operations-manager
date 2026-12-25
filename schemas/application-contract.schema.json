@@ -3205,7 +3205,7 @@
     "situation_suggestions": {
       "type": "object",
       "properties": {
-        "language": {"enum": ["en", "ru"]},
+        "language": {"enum": ["en"]},
         "status": {"enum": ["suggested", "clarify", "no_match"]},
         "matched_across_library": {"type": "boolean"},
         "question": {"type": "string", "minLength": 1},

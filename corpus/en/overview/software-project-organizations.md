@@ -2,12 +2,12 @@
 id: OM.G13
 kind: guide
 title: "Project Organizations: Project & Program Delivery"
-version: 0.3.1
+version: 0.3.2
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-13
+updated: 2026-12-25
 editorial_status: published
 distribution: public
 topics:
@@ -129,4 +129,4 @@ Record the choice or recommendation, who may act on it, the supporting condition
 <a id="OM.G13:attribution"></a>
 ## Attribution and source scope
 
-An English application guide for AI Operations Manager, © Anna Lubenchenko, CC BY 4.0. The examples are constructed. [PSDA.9](https://fpf.tools/PSDA.9) informs the check for a decision that timely information could change. The linked AOM patterns supply the delivery, resource and commercial comparisons. [Sources for the software decision subprofiles](../../bibliography.md#OM.G08:software-decision-subprofiles)
+An English application guide for the Applied Operations Management Handbook, © Anna Lubenchenko, CC BY 4.0. The examples are constructed. [PSDA.9](https://fpf.tools/PSDA.9) informs the check for a decision that timely information could change. The linked AOM patterns supply the delivery, resource and commercial comparisons. [Sources for the software decision subprofiles](../../bibliography.md#OM.G08:software-decision-subprofiles)

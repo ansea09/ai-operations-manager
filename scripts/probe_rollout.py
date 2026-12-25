@@ -425,7 +425,7 @@ async def sample(url, number, timeout, *, connect_timeout=None, context_extra=No
                                 emit(context, name, 'skipped', reason='status_failed')
                             return False
                         operations = (
-                            ('search', {'query': 'Using AI Operations Manager', 'limit': 1}),
+                            ('search', {'query': 'Using AOM Handbook', 'limit': 1}),
                             ('read_section', {'publication': 'AOM.Library', 'section': GUIDE}),
                         )
                         for name, args in operations:

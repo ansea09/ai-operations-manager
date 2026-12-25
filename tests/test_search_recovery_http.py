@@ -89,15 +89,19 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
         from tests.test_information_hosting import ReaderHTML
         schema = json.loads((ROOT / 'schemas/application-contract.schema.json').read_bytes())
         async with self.session() as client, self.web() as web:
-            for query, expected in (
-                    ('Работу передали, но непонятно кто принял.', ['OM.P15']),
-                    ('Which date can we promise for delivery?', ['OM.P09']),
-                    ('Заявка зависла', []), ('Какая завтра погода?', [])):
+            for query, expected, status in (
+                    ('We sent the ticket. Who took over?', ['OM.P15'], 'suggested'),
+                    ('Which date can we promise for delivery?', ['OM.P09'], 'suggested'),
+                    ('Why is my request stuck?', [], 'clarify'),
+                    ('Who wrote War and Peace?', [], 'no_match'),
+                    ('Работу передали, но непонятно кто принял.', [], 'no_match')):
                 with self.subTest(query=query):
                     response = await client.call_tool('search', {'query': query, 'kind': 'pattern'})
                     body = self.payload(response)
                     self.assertEqual([], validate(body, schema['$defs']['response'], schema))
                     v = body['data']['situation_suggestions']
+                    self.assertEqual('en', v['language'])
+                    self.assertEqual(status, v['status'])
                     if expected:
                         self.assertEqual(expected[0], v['candidates'][0]['unit'])
                         self.assertEqual('pattern', v['candidates'][0]['kind'])
@@ -107,9 +111,10 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                     page = await web.get('/search', params={'q': query, 'kind': 'pattern'})
                     self.assertEqual(200, page.status_code)
                     self.assertNotIn('lang="ru"', page.text)
-                    if v['language'] == 'ru':
+                    if status == 'no_match':
                         self.assertIn('No material matched all the search words and filters.', page.text)
-                        self.assertIn('Searching in another language?', page.text)
+                        if any('\u0400' <= ch <= '\u04ff' for ch in query):
+                            self.assertIn('Searching in another language?', page.text)
                         self.assertNotIn('id="situation-choices"', page.text)
                     else:
                         if not body['data']['total_matches']:
@@ -398,7 +403,7 @@ class SearchRecoveryHTTPTests(unittest.IsolatedAsyncioTestCase):
                 self.assertTrue(any(urlsplit(link).path == '/unit/' + uid for link in home.links))
                 self.assertFalse(any(parse_qs(urlsplit(link).query).get('topic') == [topic] for link in home.links))
             self.assertTrue(any(urlsplit(link).path == '/software-operations' for link in home.links))
-            self.assertIn('Administrative cases: evidence, authorized decisions, execution and usable results.', response.text)
+            self.assertIn('Dedicated profile for applications, claims, approvals, onboarding, and account changes:', response.text)
             connect = await web.get('/connect')
             self.assertIn('OM.G09:software-subprofiles', connect.text)
             self.assertIn('OM.G16', connect.text)

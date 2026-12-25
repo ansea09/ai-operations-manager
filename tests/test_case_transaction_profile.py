@@ -28,9 +28,7 @@ class CaseTransactionProfileTests(unittest.TestCase):
     def test_reader_wording_offers_pinned_profile_without_rewriting_input(self):
         for query in ('Our expense reimbursement was approved but has not arrived.',
                       'How do we handle an access request with incomplete evidence?',
-                      'The payment instruction timed out; can we send it again?',
-                      'Что делать с заявкой на доступ?',
-                      'Нужно проверить возмещение расходов'):
+                      'The payment instruction timed out; can we send it again?'):
             with self.subTest(query=query):
                 result = self.call('search', query=query, expected_snapshot=self.snapshot)
                 self.assertEqual('ok', result['status'])

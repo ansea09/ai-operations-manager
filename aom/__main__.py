@@ -10,7 +10,7 @@ from .common import AOMError
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="AI Operations Manager local technical core")
+    parser = argparse.ArgumentParser(description="Applied Operations Management Handbook (AOM) local technical core")
     commands = parser.add_subparsers(dest="command", required=True)
     build = commands.add_parser("build", help="Build an immutable explicitly selected local snapshot")
     build.add_argument("--source-root", type=Path, required=True)

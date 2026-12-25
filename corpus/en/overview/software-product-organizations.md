@@ -2,12 +2,12 @@
 id: OM.G14
 kind: guide
 title: "Product Organizations: Product Management & Product Operations"
-version: 0.3.1
+version: 0.3.2
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
-updated: 2026-12-13
+updated: 2026-12-25
 editorial_status: published
 distribution: public
 topics:
@@ -111,4 +111,4 @@ Confirm the text appeared in the approved channel and give the lead the message 
 <a id="OM.G14:attribution"></a>
 ## Attribution and source scope
 
-An English application guide for AI Operations Manager, © Anna Lubenchenko, CC BY 4.0. The integration and AI examples and their numbers are constructed. [HCD.12](https://fpf.tools/HCD.12) informs the check on unfamiliar work with representative support. The linked AOM methods supply the operating, adoption and portfolio comparisons. [Sources for the software decision subprofiles](../../bibliography.md#OM.G08:software-decision-subprofiles)
+An English application guide for the Applied Operations Management Handbook, © Anna Lubenchenko, CC BY 4.0. The integration and AI examples and their numbers are constructed. [HCD.12](https://fpf.tools/HCD.12) informs the check on unfamiliar work with representative support. The linked AOM methods supply the operating, adoption and portfolio comparisons. [Sources for the software decision subprofiles](../../bibliography.md#OM.G08:software-decision-subprofiles)

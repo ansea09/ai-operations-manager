@@ -286,7 +286,7 @@ class ScenariosAndMCPPromptsTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('handbook-mcp-light.webp', home.text)
             self.assertIn('width="800" height="800"', home.text)
             self.assertIn('class="privacy-strip"', home.text)
-            for label in ('Core Tasks', 'IT PM', 'Delivery Lead', 'TechLead', 'Product Ops', 'PMO',
+            for label in ('All Knowledge Work', 'IT PM', 'Delivery Lead', 'TechLead', 'Product Ops', 'PMO',
                           'Back-Office &amp; Cases'):
                 self.assertIn(label, home.text)
             self.assertIn('/connect?scenario=pm-1', home.text)

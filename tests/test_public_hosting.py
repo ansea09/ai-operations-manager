@@ -136,12 +136,16 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                     tools = await client.list_tools()
                     self.assertEqual(8, len(tools.tools))
                     self.assertTrue(all(tool.annotations.read_only_hint for tool in tools.tools))
-                    handoff = self.payload(await client.call_tool('search', {'query': 'передача задач'}))
+                    handoff = self.payload(await client.call_tool('search', {
+                        'query': 'We sent the ticket. Who took over?',
+                        'topic': 'software-operations',
+                        'kind': 'pattern',
+                    }))
                     self.assertEqual(0, handoff['data']['total_matches'])
                     suggestions = handoff['data']['situation_suggestions']
                     self.assertEqual('suggested', suggestions['status'])
                     self.assertEqual('OM.P15', suggestions['candidates'][0]['unit'])
-                    result = await client.call_tool('search', {'query': 'Работу передали, непонятно кто принял.'})
+                    result = await client.call_tool('search', {'query': 'We sent the ticket. Who took over?'})
                     self.assertFalse(result.is_error)
                     body = self.payload(result)
                     self.assertEqual(self.public, body['snapshot'])
@@ -206,7 +210,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                         self.assertIn(alias + '/healthz', prompt)
                         claude_section = connection.text.split('<h2 id="claude">', 1)[1].split('<h2', 1)[0]
                         claude_prompt = re.search(r'<pre\b[^>]*>(.*?)</pre>', claude_section, re.S).group(1)
-                        self.assertIn('Use the Applied Operations Management Handbook connector for ' + origin + '/mcp.', claude_prompt)
+                        self.assertIn('Use the AOM Handbook connector for ' + origin + '/mcp.', claude_prompt)
                         self.assertIn('No sign-in', claude_prompt)
                         self.assertIn('get_corpus_status with no arguments', claude_prompt)
                         self.assertIn(primary + '/healthz', claude_prompt)
@@ -223,7 +227,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
                         async with streamable_http_client(origin+'/mcp', http_client=http) as (read, write):
                             async with ClientSession(read, write) as client:
                                 initialized = await client.initialize()
-                                self.assertEqual('0.34.0', initialized.server_info.version)
+                                self.assertEqual('0.34.1', initialized.server_info.version)
                                 status = self.payload(await client.call_tool('get_corpus_status', {}))
                                 self.assertEqual('ok', status['status']); self.assertEqual(self.public, status['snapshot'])
                                 result = self.payload(await client.call_tool('read_pattern', {'pattern_id': 'OM.P15', 'expected_snapshot': self.public}))
@@ -260,7 +264,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             for origin in settings.origins:
                 async with self.web(app, origin, {'X-Forwarded-Host': 'untrusted.example'}) as http:
                     home = await http.get('/')
-                    self.assertIn('<h1>Applied Operations Management <em>Handbook</em> for Knowledge Workers</h1>', home.text)
+                    self.assertIn('<h1>Applied Operations Management <em>Handbook</em></h1>', home.text)
                     self.assertIn('Accept', home.headers['vary'])
                     catalog_path = re.fullmatch(r'<([^>]+)>; rel="ai-catalog"', home.headers['link'])[1]
                     self.assertIn(f'rel="ai-catalog" href="{catalog_path}"', home.text)
@@ -407,7 +411,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
             with patch.object(library, '_call', wraps=original) as calls:
                 self.assertEqual(200, (await web.get('/healthz')).status_code)
             by_tool = {item.args[0]['tool']: item.args[0]['arguments'] for item in calls.call_args_list}
-            self.assertEqual({'query': 'Using AI Operations Manager', 'limit': 1,
+            self.assertEqual({'query': 'Using AOM Handbook', 'limit': 1,
                               'expected_snapshot': self.public}, by_tool['search'])
             self.assertEqual({'publication': 'AOM.Library', 'section': 'OM.G05',
                               'expected_snapshot': self.public}, by_tool['read_section'])
@@ -815,7 +819,7 @@ class PublicHTTPTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((24, 16), (settings.max_concurrent, settings.max_pattern_searches))
         app = create_app(self.store, public=settings, ready_snapshot=self.public)
         library = app.state.library
-        question = 'Работу передали, непонятно кто принял.'
+        question = 'We sent the ticket. Who took over?'
         read_args = {'publication': 'AOM.Library', 'section': 'OM.G09'}
         original = library._dispatch
         ready = {key: threading.Event() for key in ('search', 'read_section')}

@@ -3,7 +3,7 @@
   "name": "tools.operationsmanagement/aom-handbook",
   "title": "AOM Handbook",
   "description": "Read-only handbook of 51 operations methods, flow models, and cases for knowledge workers & AI.",
-  "version": "0.34.0",
+  "version": "0.34.1",
   "websiteUrl": "https://operationsmanagement.tools/",
   "repository": {
     "url": "https://github.com/ansea09/ai-operations-manager",

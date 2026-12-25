@@ -70,7 +70,7 @@ def check(client, server, expected):
     snapshot = status['snapshot']
     if expected and snapshot != expected:
         raise ValueError('Connected AOM edition differs from the requested edition.')
-    search = call('search', {'query': 'Using AI Operations Manager', 'limit': 1,
+    search = call('search', {'query': 'Using AOM Handbook', 'limit': 1,
                             'expected_snapshot': snapshot})
     if search['snapshot'] != snapshot or search['data']['results'][0]['id'] != 'OM.G05':
         raise ValueError('Guide search did not return the expected edition and unit.')

@@ -15,12 +15,14 @@ from .hosting import CATALOG, SERVER_CARD_PATH, WELL_KNOWN_SERVER_CARD_PATH
 from .mcp_adapter import TOOL_TITLES
 from .reading import ReadingView, external_url, material_label, unit_url
 from .scenarios import known_scenario_keys
-from .web import (ASSETS, BOOK, BRAND_NAME, DEFAULT_META_DESCRIPTION, HERO_MEDIA,
+from .web import (ASSETS, BOOK, BRAND_NAME, COMPACT_BOOK_TITLE, DEFAULT_META_DESCRIPTION, HERO_MEDIA,
                   MARK_IMAGE, OG_CARD_PATH, PUBLIC_ORIGIN,
                   PRACTITIONER_RUBRICS, SCENARIOS, about_library, agent_spec_banner, ai_contrast_block,
-                  at_a_glance_card, compact_privacy_strip, connect_url, edition_page, favicon_ico_bytes,
-                  first_question, genre_badge, home_introduction, layout,
-                  load_unit_human_faces, privacy_note, scenario_showcase, search_box)
+                  at_a_glance_card, compact_privacy_strip, connect_url, domain_coverage_section,
+                  edition_page, favicon_ico_bytes, first_question, genre_badge, home_hero_section,
+                  home_introduction, home_search_strip, layout, load_unit_human_faces,
+                  practitioner_unit_count, privacy_note, relation_result_label, rubric_jump_strip,
+                  scenario_showcase, search_box)
 
 
 def build_web_routes(library, *, public=None, official=False, managed_origins=(),
@@ -365,14 +367,14 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                  'offers_alternative': 'Offers an alternative to', 'explains': 'Explains',
                  'illustrates': 'Illustrates', 'shows_boundary': 'Shows a boundary of',
                  'tests_hypothesis': 'Tests a hypothesis from', 'uses_model': 'Uses the model'}
-        content = '<h2>Connected contributions</h2><p>Follow a connection when its condition matters to the result you need.</p><dl>'
+        content = '<h2>Connected contributions</h2><p>Follow a connection when its condition matters to the result you need.</p><dl class="relations-list">'
         for row in rows:
             target = cards.get(row['target'])
             label = material_label(target) if target else row['target']
             content += ('<dt>' + escape(names.get(row['relation_type'], row['relation_type'])) + ' ' +
                         anchor(unit_url(row['target'], card['publication'], snapshot), label) + '</dt><dd>' +
                         escape(row['note']))
-            for key, label in [('condition', 'When'), ('result', 'Needed result'), ('reuse_or_stop', 'Reuse or stop')]:
+            for key, label in [('condition', 'When'), ('result', relation_result_label(row['relation_type'])), ('reuse_or_stop', 'Reuse or stop')]:
                 if row.get(key):
                     content += '<p><strong>' + label + ':</strong> ' + escape(row[key]) + '</p>'
             content += '</dd>'
@@ -401,7 +403,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                  'tests_hypothesis': 'Hypothesis tested in', 'uses_model': 'Used as a model in'}
         content = ''
         if authored:
-            content += '<h2>Incoming connections</h2><p>Materials in this edition that build on, explain or illustrate this material.</p><dl>'
+            content += '<h2>Incoming connections</h2><p>Materials in this edition that build on, explain or illustrate this material.</p><dl class="relations-list">'
             for row in authored:
                 src_id = row['source']
                 pub = row['citation']['publication']
@@ -409,7 +411,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                 label = material_label(source_card) if source_card else src_id
                 content += ('<dt>' + escape(names.get(row['relation_type'], row['relation_type'])) + ' ' +
                             anchor(unit_url(src_id, pub, snapshot), label) + '</dt><dd>' + escape(row['note']))
-                for key, field_label in [('condition', 'When'), ('result', 'Needed result'), ('reuse_or_stop', 'Reuse or stop')]:
+                for key, field_label in [('condition', 'When'), ('result', relation_result_label(row['relation_type'])), ('reuse_or_stop', 'Reuse or stop')]:
                     if row.get(key):
                         content += '<p><strong>' + field_label + ':</strong> ' + escape(row[key]) + '</p>'
                 content += '</dd>'
@@ -677,7 +679,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         lines = [
             '# Applied Operations Management Handbook for Knowledge Workers (AOM)',
             '',
-            '> An open, zero-data, read-only English handbook and remote Model Context Protocol (MCP) server of 51 practical operations methods, calculation models, and worked cases for knowledge work (plus 4 AI routing specifications; 55 materials total) and 23 guided operational scenarios — covering shared operating methods plus two domain profiles: Software & Product Operations and Case & Transaction Operations.',
+            '> An open, zero-data, read-only English handbook and remote Model Context Protocol (MCP) server of 51 practical operations methods, calculation models, and worked cases for managers, leads, researchers, and specialists across knowledge-work domains (research labs, engineering design, software delivery, product, marketing, consulting, and case operations; plus 4 AI routing specifications, 55 materials total) and 23 guided operational scenarios — covering shared operating methods plus two domain profiles: Software & Product Operations and Case & Transaction Operations.',
             '',
             '## Connect & Machine Discovery',
             '',
@@ -709,7 +711,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             '',
             '- **Flow, Bottlenecks & Sprint Capacity**: Event-ledger flow reconstruction (`OM.P04`, `OM.C02`), constraint & bottleneck diagnosis (`OM.P06`), work-entry readiness / full-kit preparation (`OM.P07`), shared-resource scheduling & DBR buffers (`OM.P08`), expedite displacement rules (`OM.P10`), and deterministic vs probabilistic commitments (`OM.P09`).',
             '- **Handoffs, KPIs & Software Delivery (DORA)**: Orphaned work & unaccepted handoff recovery (`OM.P15`), decision-bound KPI contracts preventing Goodhart gaming (`OM.P22`), five-metric DORA & AI-assisted pipeline reconciliation (`OM.G18`, `OM.C04`), software project & product portfolios (`OM.G09`, `OM.G13`, `OM.G14`, `OM.P21`).',
-            '- **Knowledge-Work Scope & Two Operating Profiles**: General operating methods for knowledge work plus Software & Product Operations (`OM.G09`, `OM.G13`, `OM.G14`, `OM.G18`) and Administrative Case & Transaction Operations (`OM.G16`); separate profiles for physical manufacturing, logistics, or field repair are not promised in this edition.',
+            '- **Knowledge-Work Scope & Two Operating Profiles**: General operating methods for managers, leads, researchers, and specialists across knowledge-work domains (research labs, engineering design, software delivery, product, marketing, consulting, and case operations), paired with Software & Product Operations (`OM.G09`, `OM.G13`, `OM.G14`, `OM.G18`) and Administrative Case & Transaction Operations (`OM.G16`); separate profiles for physical manufacturing, logistics, or field repair are not promised in this edition.',
             '',
         ])
         return PlainTextResponse('\n'.join(lines), headers={'Cache-Control': 'public, max-age=3600'})
@@ -738,7 +740,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             '',
             f'> Server `{MCP_REGISTRY_NAME}` v{__version__}'
             + (f' · Active snapshot `{snapshot}`' if snapshot else '')
-            + '. Read-only Streamable HTTP MCP server (`CC-BY-4.0` corpus, `MIT` code) with zero authentication and zero personal data collection. Covers shared operating methods for knowledge work plus two domain profiles: Software & Product Operations (`OM.G09`, `OM.G13`, `OM.G14`, `OM.G18`) and Case & Transaction Operations (`OM.G16`).',
+            + '. Read-only Streamable HTTP MCP server (`CC-BY-4.0` corpus, `MIT` code) with zero authentication and zero personal data collection. Covers shared operating methods for managers, leads, researchers, and specialists across knowledge-work domains (research labs, engineering design, software delivery, product, marketing, consulting, and case operations) plus two domain profiles: Software & Product Operations (`OM.G09`, `OM.G13`, `OM.G14`, `OM.G18`) and Case & Transaction Operations (`OM.G16`).',
             '',
             '## Discovery & Connection Endpoints',
             '',
@@ -923,26 +925,15 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         scenarios_catalog = await load_scenarios_catalog(snapshot)
         unit_count = len(cards)
         home_faces = load_unit_human_faces() if publication == 'AOM.Library' else {}
-        agent_spec_count = sum(1 for uid in cards if home_faces.get(uid, {}).get('audience') == 'agent_spec')
-        practitioner_count = unit_count - agent_spec_count
-        if agent_spec_count and practitioner_count > 0:
-            spec_noun = 'AI routing spec' if agent_spec_count == 1 else 'AI routing specs'
-            hero_count_html = (
-                f'<strong>{practitioner_count} practical methods, calculation models, and worked cases</strong> '
-                f'(plus {agent_spec_count} {spec_noun})'
-            )
+        practitioner_count = practitioner_unit_count(cards)
+        if publication == 'AOM.Library' and practitioner_count > 0:
             intro_desc = (
-                f'Overview of the {BRAND_NAME}: {practitioner_count} practical methods, '
-                f'calculation models, and worked cases ({unit_count} total materials) readable in your browser or via MCP.'
+                f'How to use the {BRAND_NAME}: {practitioner_count} practical methods, '
+                'causal models, and worked examples for managers, leads, researchers, and specialists '
+                'across knowledge-work domains.'
             )
-            home_desc = (
-                f'An open, zero-data handbook of {practitioner_count} practical operations methods, calculation models, '
-                f'and worked cases for knowledge work (plus {agent_spec_count} {spec_noun}; {unit_count} materials total), '
-                'with profiles for Software & Product Operations and Case & Transaction Operations. '
-                'Read in your browser or connect your AI assistant via MCP.'
-            )
+            home_desc = DEFAULT_META_DESCRIPTION
         else:
-            hero_count_html = f'<strong>{unit_count} practical methods, calculation models, and worked cases</strong>'
             intro_desc = (
                 f'Overview of the {BRAND_NAME}: read {unit_count} handbook materials '
                 'in your browser or connect your AI assistant via MCP.'
@@ -969,54 +960,27 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                               description=intro_desc,
                               request=request)
         contrast_urls = {uid: unit_url(uid, publication, snapshot) for uid in ('OM.C02', 'OM.P15') if uid in cards}
-        # Screen 1: Hero
-        content = (
-            '<div class="hero"><div class="hero-copy">'
-            '<div class="kicker">Open Methods Library &amp; MCP Server for Knowledge Work</div>'
-            '<h1>Applied Operations Management <em>Handbook</em> for Knowledge Workers</h1>'
-            f'<p class="lead">{hero_count_html} '
-            'for knowledge-work managers and teams — pairing general operating methods with profiles for Software &amp; Product Operations and Case &amp; Transaction Operations, readable on this site or connected directly to your AI assistant.</p>'
-            '<div class="actions hero-actions">'
-            '<a class="button" href="/connect">Connect your AI →</a>'
-            f'<a class="button secondary" href="{escape(url, quote=True)}">Browse the Handbook ({unit_count}) →</a>'
-            '</div>'
-            '<p class="hero-trust">CC BY 4.0 / MIT · Use with your AI in any language · '
-            'No personal data collected · <a href="/introduction">New here? How to use the handbook on this site or with AI →</a></p>'
-            '</div>'
-            + (HERO_MEDIA if 'OM.G04' in cards else '') + '</div>'
-        )
+        # Screen 1: Hero + quick lookup strip
+        content = home_hero_section(url, practitioner_count=practitioner_count, show_media='OM.G04' in cards)
+        content += home_search_strip(cards, home_faces, catalogue_url=url)
         # Screen 2: 8-second proof (Ordinary AI vs AI + AOM Handbook)
         content += ai_contrast_block(contrast_urls, include_demo_cta=bool(contrast_urls))
-        # Screen 3: Unified working scenario showcase (Core + 5 IT roles + Back-Office & Cases)
+        # Screen 3: Unified working scenario showcase (All Knowledge Work + 5 IT roles + Back-Office & Cases)
         content += scenario_showcase(
             scenarios_catalog,
             include_core=True,
             include_roles=True,
             include_industries=True,
-            heading='Start with a working scenario',
-            intro='Choose a core task, IT role, or Back-Office & Cases scenario to open a ready prompt and MCP setup.',
-            radio_name='scenario-role',
-            heading_id='scenario-showcase-heading',
         )
-        # Screen 4: Two operating profiles + quick entries OM.G06 / OM.G07 + 2-line privacy block
-        profile_ids = {profile['request']['arguments']['section'] for profile in catalogue['data']['profiles']}
-        if profile_ids:
-            content += ('<section class="home-section"><h2>Two operating profiles</h2>'
-                        '<p>Shared operating methods for knowledge work, paired with two domain profiles: '
-                        'Software &amp; Product Operations and Case &amp; Transaction Operations.</p>'
-                        '<div class="profiles">')
-        for profile in catalogue['data']['profiles']:
-            uid = profile['request']['arguments']['section']
-            heading = profile['title']
-            description = {'software-operations': 'I work in IT. For Project Managers, Delivery Managers, Operations Managers in IT and product operations teams.',
-                           'case-transaction': 'Administrative cases: evidence, authorized decisions, execution and usable results.'
-                           }.get(profile['id'], cards[uid]['intended_use'])
-            content += ('<article id="' + escape(profile['id'], quote=True) + '"><span class="id">' + escape(uid) +
-                        '</span><h3><a aria-label="' + escape(heading + ' profile', quote=True) + '" href="' +
-                        escape(profile_url(profile, snapshot), quote=True) + '">' + escape(heading) + '</a></h3><p>' +
-                        escape(description) + '</p>' + full_profile_link(profile, snapshot) + '</article>')
-        if profile_ids:
-            content += '</div></section>'
+        # Screen 4: 3-card symmetric coverage grid + quick entries OM.G06 / OM.G07 + 2-line privacy block
+        profiles_by_id = {p['id']: p for p in catalogue['data'].get('profiles', ())}
+        software_url = profile_url(profiles_by_id['software-operations'], snapshot) if 'software-operations' in profiles_by_id else ''
+        case_url = (
+            profile_url(profiles_by_id['case-transaction'], snapshot)
+            if 'case-transaction' in profiles_by_id
+            else (unit_url('OM.G16', publication, snapshot) if 'OM.G16' in cards else '')
+        )
+        content += domain_coverage_section(cards, catalogue_url=url, software_url=software_url, case_url=case_url)
         quick_entries = [
             ('OM.G06', 'Understand the operating manager’s work', 'See how work, commitments, and resources fit together.'),
             ('OM.G07', 'Find a concept or distinction', 'Clarify a term when its meaning changes a decision.'),
@@ -1030,7 +994,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         if quick_cards:
             content += (
                 '<section class="home-section"><div class="section-heading"><h2>Quick handbook entries</h2>'
-                + anchor(url, f'Browse all {unit_count} materials') + '</div>'
+                + anchor(url, f'Browse all {practitioner_count} practical materials →') + '</div>'
                 '<div class="entries entries--two">' + quick_cards + '</div></section>'
             )
         content += compact_privacy_strip(official=official)
@@ -1096,7 +1060,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
         unit_count = len(data['sections'])
         human_faces = load_unit_human_faces() if pub == 'AOM.Library' else {}
         content = (
-            '<div class="kicker">' + escape(BRAND_NAME if pub == 'AOM.Library' else pub) + '</div>'
+            '<div class="kicker">' + escape(COMPACT_BOOK_TITLE if pub == 'AOM.Library' else pub) + '</div>'
             '<h1>Handbook Catalogue</h1>' +
             filter_form(facets, snapshot, kind=kind, topic=topic)
         )
@@ -1171,7 +1135,9 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
                 f'<label class="tab-label" for="cat-tab-practitioner">For Managers &amp; Teams ({len(practitioner_rows)})</label>'
                 f'<label class="tab-label" for="cat-tab-agent">For AI Agents &amp; Integrators ({len(agent_rows)})</label>'
                 '</div></fieldset>'
-                '<div class="catalogue-panel" data-catalogue-panel="practitioner">' + ''.join(practitioner_sections) + '</div>'
+                '<div class="catalogue-panel" data-catalogue-panel="practitioner">'
+                + rubric_jump_strip(practitioner_rows, human_faces, label='Jump to:', count_first=False)
+                + ''.join(practitioner_sections) + '</div>'
                 '<div class="catalogue-panel" data-catalogue-panel="agent">' + agent_panel + '</div>'
                 '</div>'
             )
@@ -1634,7 +1600,7 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             'and the time with time zone. If the environment blocks a request, report the restriction.'
         )
         claude_prompt = (
-            f'Use the Applied Operations Management Handbook connector for {origin}/mcp. If it is unavailable in this chat, '
+            f'Use the {MCP_DISPLAY_NAME} connector for {origin}/mcp. If it is unavailable in this chat, '
             'show me how to add or enable it using this server address and No sign-in.\n\n'
             'Once connected, call get_corpus_status with no arguments. Show the status, snapshot, '
             'and available and required unit counts from the tool response. '
@@ -1649,12 +1615,12 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             <p><strong>On Claude Free, you have one custom connector slot.</strong> When it is in use,
             Claude disables <strong>Add custom connector</strong>. If you decide to replace a connector,
             save its URL and make sure you can sign in again. Removing it interrupts access to any
-            synced project files. To switch back after testing, remove Applied Operations Management Handbook and
+            synced project files. To switch back after testing, remove {escape(MCP_DISPLAY_NAME)} and
             add the original connector again.</p>
             <ol>
               <li>Sign in to Claude and open <a href="https://claude.ai/plugins">Plugins</a>.
               Choose <strong>Add</strong>, then <strong>Add custom connector</strong>.</li>
-              <li>Enter <strong>Applied Operations Management Handbook</strong> as the name. Paste
+              <li>Enter <strong>{escape(MCP_DISPLAY_NAME)}</strong> as the name. Paste
               <code>{escape(origin)}/mcp</code> into <strong>MCP server URL</strong>.
               Select <strong>Continue</strong>.</li>
               <li>Under <strong>Authentication</strong>, select <strong>No sign-in</strong>.
@@ -1721,7 +1687,8 @@ def build_web_routes(library, *, public=None, official=False, managed_origins=()
             '<div class="kicker">Step 1 · Model Context Protocol</div><h1>Connect your MCP client</h1>'
             '<p class="lead">Use the Applied Operations Management Handbook directly inside your AI assistant. '
             'Add the server address below (no account, sign-in, or API key required).</p>'
-            '<div class="server-card">' + MARK_IMAGE + '<div><h2>' + BRAND_NAME + '</h2><small>Free · Read-only · No sign-in or API key</small></div></div>'
+            '<div class="server-card">' + MARK_IMAGE + '<div><h2>' + escape(MCP_DISPLAY_NAME) + '</h2>'
+            '<p class="server-card-sub">' + escape(COMPACT_BOOK_TITLE) + ' · Free · Read-only · No sign-in or API key</p></div></div>'
             '<label for="server-address">Server address</label><div class="copy-row"><input id="server-address" readonly value="' +
             escape(origin + '/mcp', quote=True) + '"><button class="button secondary" id="copy-address" type="button" hidden>Copy address</button></div>'
             '<div id="copy-status" class="copy-status" role="status"></div>'

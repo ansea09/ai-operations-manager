@@ -1,6 +1,6 @@
 {
   "schema_version": "aom-search-entry-terms-v1",
-  "dictionary_version": "1.21.0",
+  "dictionary_version": "1.22.0",
   "definition": "An entry term is a reader's wording that can lead to an authored operating question. It is a discovery aid, not a synonym assertion, diagnosis, or instruction to apply a method.",
   "maintenance_rule": "An editor adds or changes an entry only with an observed wording problem, an available authored source section, an ordinary example, a boundary example, and a regression check. Keep the list small; review terminology with changes to its source sections. Do not add private case text.",
   "matching_rule": "Match complete case-insensitive word sequences in the original query. Show at most two matching entries and two short English queries per entry. Working questions use the listed English word forms. A question matches an explicit phrase or one clue from each group in a rule, in any order. A single ambiguous symptom is insufficient. Exclusions apply to the whole question. Never change the submitted query automatically.",
@@ -717,32 +717,6 @@
             "still",
             "revisit"
           ]
-        ],
-        [
-          [
-            "поставить",
-            "поставка",
-            "поставки",
-            "релиз",
-            "выпуск",
-            "объёма",
-            "объема",
-            "приёмка",
-            "приёмочный импорт",
-            "приемка"
-          ],
-          [
-            "подтвердить срок",
-            "обещанный",
-            "согласованный срок",
-            "сдвинется срок",
-            "успеем",
-            "обещать заказчику",
-            "обещать клиенту",
-            "перенести срок",
-            "срок под угрозой",
-            "пересчитать прогноз"
-          ]
         ]
       ],
       "exclude": [
@@ -777,25 +751,6 @@
             "milestone",
             "launch",
             "outcome"
-          ]
-        ],
-        [
-          [
-            "этап программы",
-            "результат программы",
-            "запуск филиала",
-            "запуска филиала",
-            "веха программы"
-          ],
-          [
-            "задержка",
-            "опоздание",
-            "риск",
-            "перенос",
-            "сдвинется",
-            "успеем",
-            "задерживается",
-            "сохраняется ли"
           ]
         ]
       ],
@@ -832,36 +787,6 @@
             "schema migration",
             "read new events"
           ]
-        ],
-        [
-          [
-            "схему данных",
-            "формат события",
-            "формат событий",
-            "схема данных",
-            "миграция данных",
-            "миграции данных",
-            "старый потребитель",
-            "старый сервис",
-            "старый код",
-            "прежняя версия",
-            "совместимость версий",
-            "старая версия"
-          ],
-          [
-            "две версии",
-            "переходить",
-            "миграции",
-            "миграцию",
-            "новые данные",
-            "новые записи",
-            "новый статус",
-            "отката",
-            "откат",
-            "откатить",
-            "старые события",
-            "совместимы"
-          ]
         ]
       ],
       "exclude": [
@@ -879,8 +804,7 @@
         "release readiness",
         "configuration revalidation",
         "go no go for release",
-        "can we release this build",
-        "допуск к релизу"
+        "can we release this build"
       ],
       "clues": [
         [
@@ -899,32 +823,11 @@
             "revalidate",
             "hold the release"
           ]
-        ],
-        [
-          [
-            "сборку",
-            "сборка",
-            "сборки",
-            "релиз",
-            "пилот",
-            "выкатку"
-          ],
-          [
-            "можно ли выпускать",
-            "можно выпускать",
-            "готова к выпуску",
-            "расширять",
-            "расширить",
-            "остановить выкатку",
-            "обязательная проверка",
-            "повторная проверка"
-          ]
         ]
       ],
       "exclude": [
         "release notes",
-        "release party",
-        "текст релизных заметок"
+        "release party"
       ],
       "choices": []
     },
@@ -936,11 +839,7 @@
       "phrases": [
         "Should we delay delivery to reduce technical debt?",
         "technical debt",
-        "tech debt",
-        "техдолг",
-        "техдолга",
-        "технический долг",
-        "технического долга"
+        "tech debt"
       ],
       "clues": [
         [
@@ -954,28 +853,12 @@
             "invest",
             "delivery"
           ]
-        ],
-        [
-          [
-            "платформенная доработка",
-            "обновление платформы"
-          ],
-          [
-            "поставку",
-            "отодвинет",
-            "перенос",
-            "интеграцию"
-          ]
         ]
       ],
       "exclude": [
         "definition of technical debt",
         "what is technical debt",
-        "что такое техдолг",
-        "что такое технический долг",
-        "not about technical debt",
-        "не про техдолг",
-        "не про технический долг"
+        "not about technical debt"
       ],
       "choices": []
     },
@@ -1007,28 +890,6 @@
             "cycle times",
             "closure rules"
           ]
-        ],
-        [
-          [
-            "команд",
-            "команды",
-            "командами"
-          ],
-          [
-            "сравнить",
-            "сравнивать",
-            "сопоставить",
-            "сопоставимы"
-          ],
-          [
-            "сроки",
-            "срокам",
-            "времени поставки",
-            "время поставки",
-            "время цикла",
-            "длительность",
-            "правила закрытия"
-          ]
         ]
       ],
       "exclude": [],
@@ -1058,28 +919,10 @@
             "expand",
             "adopt"
           ]
-        ],
-        [
-          [
-            "шаблон требований",
-            "шаблона требований",
-            "шаблон PRD",
-            "практику команды"
-          ],
-          [
-            "решения",
-            "принимать",
-            "помогает",
-            "расширять",
-            "переделку",
-            "внедрять",
-            "доработку"
-          ]
         ]
       ],
       "exclude": [
-        "download template",
-        "скачать шаблон"
+        "download template"
       ],
       "choices": []
     },
@@ -1111,30 +954,6 @@
             "agreed",
             "approved",
             "proposed"
-          ]
-        ],
-        [
-          [
-            "заказчик",
-            "клиент",
-            "демо",
-            "демонстрации"
-          ],
-          [
-            "просит",
-            "попросил",
-            "изменил",
-            "изменился",
-            "согласован",
-            "согласовали",
-            "поменялся"
-          ],
-          [
-            "объём",
-            "объем",
-            "формат",
-            "требования",
-            "согласование"
           ]
         ]
       ],
@@ -1289,24 +1108,6 @@
             "waiting",
             "pending"
           ]
-        ],
-        [
-          [
-            "начать",
-            "делать"
-          ],
-          [
-            "зависимость",
-            "зависимости",
-            "интеграционного теста"
-          ],
-          [
-            "пока",
-            "не готова",
-            "ждём",
-            "ждем",
-            "завтра"
-          ]
         ]
       ],
       "choices": [
@@ -1373,31 +1174,6 @@
             "occupied",
             "at capacity",
             "fully allocated"
-          ]
-        ],
-        [
-          [
-            "проект",
-            "проекта",
-            "запуска",
-            "инициативы"
-          ],
-          [
-            "начать",
-            "запустить",
-            "принять оба",
-            "запускать",
-            "потянем",
-            "возьмём",
-            "возьмем"
-          ],
-          [
-            "теми же людьми",
-            "же разработчиками",
-            "та же команда",
-            "специалиста",
-            "общей командой",
-            "одной командой"
           ]
         ]
       ],
@@ -2839,14 +2615,7 @@
         "account correction",
         "customer record correction",
         "claim disposition",
-        "payment instruction",
-        "возмещение расходов",
-        "заявка на доступ",
-        "заявки на доступ",
-        "заявкой на доступ",
-        "заявку на доступ",
-        "исправление данных клиента",
-        "административное обращение"
+        "payment instruction"
       ],
       "definition": "Follow an administrative request through sufficient evidence, an authorized decision, executed effects and the recipient's usable result.",
       "boundary": "A case record, approval or sent instruction does not by itself establish execution. Choose by the result: a software release belongs in Software Operations, while broader operating questions use the general navigation routes. A database transaction or the word case alone does not select this profile.",
@@ -3048,13 +2817,7 @@
         "end-to-end workflow",
         "end to end workflow",
         "process map",
-        "value stream",
-        "производственная линия",
-        "производственной линии",
-        "конвейер",
-        "конвейер релизов",
-        "как устроен выпуск",
-        "схема процесса"
+        "value stream"
       ],
       "definition": "Reconstruct the end-to-end sequence of operations, shared resources, joins and acceptance conditions that carry work to its recipient.",
       "boundary": "A process diagram or pipeline name alone does not establish actual bottlenecks, shared resource contention or acceptance rules; trace concrete episodes and records.",
@@ -3082,17 +2845,7 @@
         "period review",
         "policy pin",
         "check reuse",
-        "cached checks",
-        "размер партии",
-        "передаточная партия",
-        "метрики потока",
-        "эффективность потока",
-        "выбрать метрики",
-        "настроить метрики",
-        "система метрик",
-        "итоги периода",
-        "время цикла",
-        "кэш проверок"
+        "cached checks"
       ],
       "definition": "Distinguish designing decision-bound operating indicators and reviewing period trade-offs from how work is batched, protected and qualified in historical records.",
       "boundary": "A smaller batch, higher aggregate flow efficiency or green binary SLA does not by itself establish faster end-to-end delivery or absence of recipient harm; qualify the counted unit, clock, regime pin and paired protections.",
@@ -3145,16 +2898,7 @@
         "slo",
         "engineering metrics",
         "ai productivity metrics",
-        "ai coding metrics",
-        "метрики поставки",
-        "частота релизов",
-        "частота выкладок",
-        "время восстановления",
-        "доля отказов",
-        "доля переделок",
-        "оценка эффективности команды",
-        "метрики ии",
-        "агентная разработка"
+        "ai coding metrics"
       ],
       "definition": "Disambiguate DORA software delivery telemetry from EU Regulation 2022/2554 compliance, then bind delivery, flow, service-level and AI-pipeline indicators to concrete decisions, qualified clocks and paired protections.",
       "boundary": "Industry DORA clusters, aggregate flow efficiency, raw commit counts and binary SLA pass rates are neither universal team grades nor individual engineer KPIs; regulated ICT change evidence and emergency hotfix bypasses require acceptance and release controls rather than a metrics dashboard.",

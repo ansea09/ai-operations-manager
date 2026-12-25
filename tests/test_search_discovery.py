@@ -178,8 +178,7 @@ class SearchDiscoveryTests(unittest.TestCase):
 
     def test_case_transaction_wording_offers_the_profile_without_changing_the_query(self):
         for query in ("An expense reimbursement was approved, but the payment instruction timed out",
-                      "Who approves an access request and verifies account correction?",
-                      "Как проверить исполнение заявки на доступ и возмещение расходов?"):
+                      "Who approves an access request and verifies account correction?"):
             with self.subTest(query=query):
                 data = self.search(query)
                 recovery = data["recovery"]

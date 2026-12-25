@@ -1,10 +1,10 @@
 ---
 id: OM.G05
 kind: guide
-title: Using AI Operations Manager
-version: 0.21.6
+title: Using AOM Handbook
+version: 0.21.7
 language: en
-updated: 2026-12-08
+updated: 2026-12-25
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -14,7 +14,7 @@ topics:
   - library-use
 intended_use: Use the MCP library to obtain an applicable method and a supported receiving result without installing a separate client skill.
 applicability:
-  - An assistant or person is using AI Operations Manager through MCP to answer an operating question.
+  - An assistant or person is using AOM Handbook through MCP to answer an operating question.
   - A client needs guidance for discovery, complete reading, search recovery or preserving the limits of a method.
 source_refs:
   - id: FPF-OPERATING-DIAGNOSIS-9d38fbf
@@ -38,7 +38,7 @@ relations:
     note: Detailed MCP retrieval, search recovery and FPF routing.
 ---
 
-# Using AI Operations Manager
+# Using AOM Handbook
 
 Use this guide when applying the library to a user's question. It is the canonical usage instruction for the server and the optional client skill. A compatible MCP connection supplies access to this text; no separate skill installation is required. The client's governing instructions and the user's authorized scope continue to apply. Receiving this text does not grant authority to act on an enterprise.
 
@@ -177,4 +177,4 @@ For example, a shift lead reports that two temperature readings arrived after di
 
 The server is read-only. This guide does not authorize writes to corporate systems or intervention in operations. Preserve each returned editorial and distribution status.
 
-Authored usage instructions: Anna Lubenchenko, AI Operations Manager, CC BY 4.0. The guide incorporates the Operations Manager client skill 0.1.0 and the library navigation instructions. Source: https://github.com/ansea09/ai-operations-manager. License: https://creativecommons.org/licenses/by/4.0/.
+Authored usage instructions: Anna Lubenchenko, Applied Operations Management Handbook, CC BY 4.0. The guide incorporates the Operations Manager client skill 0.1.0 and the library navigation instructions. Source: https://github.com/ansea09/ai-operations-manager. License: https://creativecommons.org/licenses/by/4.0/.

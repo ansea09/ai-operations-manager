@@ -2,9 +2,9 @@
 id: OM.G17
 kind: guide
 title: MCP Retrieval, Recovery and FPF Reference
-version: 0.2.1
+version: 0.2.2
 language: en
-updated: 2026-12-13
+updated: 2026-12-25
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
@@ -40,7 +40,7 @@ relations:
 
 # MCP Retrieval, Recovery and FPF Reference
 
-Use this companion reference to [Using AI Operations Manager (OM.G05)](using-ai-operations-manager.md) when you need detailed MCP startup rules, catalogue and section navigation, bounded `read_materials` bundles, search recovery or FPF Tools routing.
+Use this companion reference to [Using AOM Handbook (OM.G05)](using-ai-operations-manager.md) when you need detailed MCP startup rules, catalogue and section navigation, bounded `read_materials` bundles, search recovery or FPF Tools routing.
 
 <a id="OM.G17:start-through-the-connected-server"></a>
 ## Start through the connected server
@@ -136,4 +136,4 @@ For the other source questions above, a link to the specific passage can serve a
 
 The [edition and method links in G08](../../bibliography.md#OM.G08:AOM-FPF-METHOD-ROUTES-2026-12-01) distinguish the authoring basis of an AOM unit from the FPF method available for consultation today.
 
-Authored usage instructions: Anna Lubenchenko, AI Operations Manager, CC BY 4.0. Source: https://github.com/ansea09/ai-operations-manager. License: https://creativecommons.org/licenses/by/4.0/.
+Authored usage instructions: Anna Lubenchenko, Applied Operations Management Handbook, CC BY 4.0. Source: https://github.com/ansea09/ai-operations-manager. License: https://creativecommons.org/licenses/by/4.0/.

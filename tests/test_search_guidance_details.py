@@ -147,8 +147,7 @@ class SearchGuidanceHelperTests(unittest.TestCase):
         self.assertTrue(all(len(entry["queries"]) <= 2 for entry in entries.values()))
 
     def test_case_transaction_entry_uses_complete_phrases_and_available_sources(self):
-        for query in ("EXPENSE REIMBURSEMENT", "access request", "account correction", "payment instruction",
-                      "ВОЗМЕЩЕНИЕ РАСХОДОВ", "заявка на доступ", "исправление данных клиента"):
+        for query in ("EXPENSE REIMBURSEMENT", "access request", "account correction", "payment instruction"):
             with self.subTest(query=query):
                 self.assertTrue(recovery_needed(query, empty=False))
                 recovery = self.recover(query)

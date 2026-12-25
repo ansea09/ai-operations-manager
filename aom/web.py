@@ -26,6 +26,7 @@ PUBLIC_MCP_URL = 'https://operationsmanagement.tools/mcp'
 OG_CARD_PATH = '/assets/og-card.png'
 SOURCE_REPO = 'https://github.com/ansea09/ai-operations-manager'
 LICENSING = SOURCE_REPO + '/blob/main/LICENSING.md'
+COMPACT_BOOK_TITLE = 'Applied Operations Management Handbook'
 MARK_IMAGE = '<span class="brand-mark" aria-hidden="true"></span>'
 HERO_MEDIA = (
     '<div class="theme-media"><picture>'
@@ -57,6 +58,14 @@ PRACTITIONER_RUBRICS = (
     ('tradeoffs', 'Trade-off Comparisons'),
 )
 
+PRACTITIONER_RUBRIC_SHORT_LABELS = (
+    ('worked_examples', 'Worked Examples'),
+    ('action_patterns', 'Action Patterns'),
+    ('calculation_models', 'Calculation Models'),
+    ('industry_guides', 'Domain Guides'),
+    ('tradeoffs', 'Trade-offs'),
+)
+
 GENRE_BADGE_LABELS = {
     'case': 'Worked Example',
     'pattern': 'Action Pattern',
@@ -65,6 +74,17 @@ GENRE_BADGE_LABELS = {
     'tradeoff': 'Trade-off',
     'agent_spec': 'AI Routing Spec',
 }
+
+RELATION_RESULT_LABELS = {
+    'requires_result': 'Required result',
+    'continues_with': 'Result passed forward',
+    'offers_alternative': 'Shared question / result',
+}
+
+
+def relation_result_label(relation_type):
+    """Return the exact role label for an operational relation's result field."""
+    return RELATION_RESULT_LABELS.get(relation_type, 'Related result')
 
 
 @lru_cache(maxsize=1)
@@ -75,6 +95,27 @@ def load_unit_human_faces():
     data = json.loads(UNIT_HUMAN_FACES_PATH.read_text(encoding='utf-8'))
     units = data.get('units')
     return units if isinstance(units, dict) else {}
+
+
+def practitioner_unit_count(unit_ids=None, *, total_count=None):
+    """Resolve the human-facing practitioner material count, excluding internal agent_spec units."""
+    faces = load_unit_human_faces()
+    if unit_ids is not None:
+        ids = tuple(unit_ids)
+        if not ids:
+            return 0
+        if faces and any(uid in faces for uid in ids):
+            return sum(1 for uid in ids if faces.get(uid, {}).get('audience') != 'agent_spec')
+        return len(ids)
+    practitioner_faces = sum(1 for face in faces.values() if face.get('audience') != 'agent_spec')
+    agent_faces = sum(1 for face in faces.values() if face.get('audience') == 'agent_spec')
+    if total_count is not None:
+        if faces and total_count == (practitioner_faces + agent_faces) and practitioner_faces > 0:
+            return practitioner_faces
+        return total_count
+    if practitioner_faces > 0:
+        return practitioner_faces
+    return len(faces)
 
 
 def genre_badge(kind, *, audience='practitioner'):
@@ -91,6 +132,10 @@ def at_a_glance_card(uid, face, *, available_scenarios=None):
     read_time = f'<span class="read-time">~{int(minutes)} min read</span>' if isinstance(minutes, int) and minutes > 0 else ''
     when_text = face.get('when_you_need_this', '')
     get_text = face.get('what_you_get', '')
+    cue = (
+        '<dt>Use in your connected AI</dt>'
+        f'<dd class="prompt-cue"><code>Use AOM method {escape(uid)} on my case</code></dd>'
+    ) if uid else ''
     paired = face.get('paired_scenario_id')
     cta = ''
     if paired and (available_scenarios is None or paired in available_scenarios):
@@ -106,6 +151,7 @@ def at_a_glance_card(uid, face, *, available_scenarios=None):
         '<dl>'
         '<dt>When you need this</dt><dd>' + escape(when_text) + '</dd>'
         '<dt>What you get</dt><dd>' + escape(get_text) + '</dd>'
+        + cue +
         '</dl>' + cta + '</aside>'
     )
 
@@ -266,12 +312,12 @@ def client_guides(mcp_url=PUBLIC_MCP_URL):
             'DeepSeek Harness',
             'Add the remote MCP server plugin block to cordis.yml or cordis.patch.yml (no auth headers needed):',
             '- insert:\n'
-            f'    - id: mcp-{MCP_SLUG}\n'
-            "      name: '@deepseek-ai/dsh-mcp-client'\n"
-            '      config:\n'
-            f'        serverName: {MCP_SLUG}\n'
-            '        transport: streamable-http\n'
-            '        url: ' + mcp_url,
+            f'  - id: mcp-{MCP_SLUG}\n'
+            "    name: '@deepseek-ai/dsh-mcp-client'\n"
+            '    config:\n'
+            f'      serverName: {MCP_SLUG}\n'
+            '      transport: streamable-http\n'
+            '      url: ' + mcp_url,
             'Copy config',
             'DeepSeek Harness config',
         ),
@@ -356,12 +402,12 @@ def ai_contrast_block(reading_urls=None, *, example_link='', include_demo_cta=Fa
         if handoff_url else '<code>OM.P15</code> (handoff confirmation)',
     ]
     if include_demo_cta:
-        refs.append('<a href="/connect?scenario=pm-2">Try the 60-second demo →</a>')
+        refs.append('<a href="/connect?scenario=pm-2">Try a 60-second demo in your AI →</a>')
     ref_line = '<p class="contrast-links">Grounded in inspectable methods: ' + ' · '.join(refs) + '.</p>'
     return (
         '<section class="contrast-block" aria-labelledby="contrast-heading">'
         '<h2 id="contrast-heading">Ordinary AI vs AI + AOM Handbook</h2>'
-        '<p>See the difference in eight seconds before connecting a client.</p>'
+        '<p>See how inspectable methods change your assistant’s answer before you connect.</p>'
         '<div class="contrast-grid">'
         '<div class="contrast-card">'
         '<h3>Ordinary AI alone</h3>'
@@ -377,6 +423,139 @@ def ai_contrast_block(reading_urls=None, *, example_link='', include_demo_cta=Fa
         '<li>Distinguishes work completed internally from confirmed handoff receipt by the next team (<code>OM.P15</code>).</li>'
         '<li>Prepares a usable message or review brief while keeping your case facts inside your own chat.</li>'
         '</ul></div></div>' + ref_line + '</section>'
+    )
+
+
+def rubric_jump_strip(cards, faces=None, *, catalogue_url='', label='Jump to:', count_first=False):
+    """Render quick jump chips across the 5 practitioner rubrics for / and /catalogue."""
+    resolved_faces = faces if faces is not None else load_unit_human_faces()
+    rows = cards.values() if isinstance(cards, dict) else (cards or ())
+    counts = {}
+    kind_fallback = {
+        'case': 'worked_examples',
+        'pattern': 'action_patterns',
+        'model': 'calculation_models',
+        'guide': 'industry_guides',
+        'tradeoff': 'tradeoffs',
+    }
+    for row in rows:
+        uid = row['id'] if isinstance(row, dict) else str(row)
+        face = resolved_faces.get(uid, {})
+        if face.get('audience') == 'agent_spec':
+            continue
+        rubric = face.get('human_rubric')
+        if not rubric and isinstance(row, dict):
+            rubric = kind_fallback.get(row.get('kind'), 'industry_guides')
+        if rubric:
+            counts[rubric] = counts.get(rubric, 0) + 1
+    chips = []
+    base = catalogue_url or ''
+    for rubric_key, short_label in PRACTITIONER_RUBRIC_SHORT_LABELS:
+        count = counts.get(rubric_key, 0)
+        if not count:
+            continue
+        href = f'{base}#rubric-{rubric_key}'
+        text = f'{count} {short_label}' if count_first else f'{short_label} ({count})'
+        chips.append(f'<li><a class="jump-chip" href="{escape(href, quote=True)}">{escape(text)}</a></li>')
+    if not chips:
+        return ''
+    prefix = f'<li class="genre-jumps-label">{escape(label)}</li>' if label else ''
+    return '<ul class="genre-jumps" aria-label="Browse methods by type">' + prefix + ''.join(chips) + '</ul>'
+
+
+def home_hero_section(catalogue_url='/catalogue', *, practitioner_count=51, show_media=True):
+    """Render Screen 1A on /: compact book title H1 + inclusive knowledge-work positioning."""
+    return (
+        '<div class="hero"><div class="hero-copy">'
+        '<div class="kicker">Open Methods Handbook &amp; MCP Server</div>'
+        '<h1>Applied Operations Management <em>Handbook</em></h1>'
+        '<p class="lead"><strong>For managers, leads, researchers, and specialists in any knowledge-work domain</strong> '
+        '— including research labs, engineering design, software delivery, product, marketing, consulting, '
+        'and case operations.</p>'
+        f'<p class="lead">{int(practitioner_count)} practical methods, calculation models, and worked examples. '
+        'Read them in your browser or connect Claude, ChatGPT, Cursor, Codex, or Gemini via MCP in 60 seconds '
+        '— so your AI diagnoses real workflow constraints instead of giving generic advice.</p>'
+        '<div class="actions hero-actions">'
+        '<a class="button" href="/connect">Connect your AI →</a>'
+        f'<a class="button secondary" href="{escape(catalogue_url, quote=True)}">Browse {int(practitioner_count)} Methods →</a>'
+        '</div>'
+        '<p class="hero-trust">Zero personal data collected · Free &amp; open (CC BY 4.0 / MIT) · '
+        'Works in your language via AI · '
+        '<a href="/introduction">New here? How it works →</a></p>'
+        '</div>' + (HERO_MEDIA if show_media else '') + '</div>'
+    )
+
+
+def home_search_strip(cards, faces=None, *, catalogue_url='/catalogue'):
+    """Render Screen 1B on /: direct symptom / OM.* ID lookup for experienced users."""
+    box = search_box(
+        placeholder='Search by symptom, keyword, or ID (e.g. OM.P15, handoff, shared specialist, DORA)…'
+    )
+    jumps = rubric_jump_strip(
+        cards,
+        faces,
+        catalogue_url=catalogue_url,
+        label='Browse by type:',
+        count_first=True,
+    )
+    return (
+        '<section class="home-search-strip" aria-label="Quick method and ID lookup">'
+        + box + jumps + '</section>'
+    )
+
+
+def domain_coverage_section(cards, *, catalogue_url='/catalogue', software_url='', case_url=''):
+    """Render Screen 4 on /: 3 symmetric domain coverage cards without orphan columns."""
+    items = [
+        (
+            'shared-knowledge-work',
+            'OM.P01–P22 · OM.M01–M13',
+            'Shared Knowledge-Work Methods',
+            'Applicable across knowledge-work domains — including research labs, R&D, engineering design, '
+            'analytics, marketing, and consulting. Frame open inquiries, qualify evidence, untangle stalled '
+            'handoffs, protect scarce specialist or lab windows, and prevent metric distortion.',
+            f'{catalogue_url}#rubric-action_patterns',
+            'Browse patterns & models →',
+        ),
+    ]
+    if software_url:
+        items.append((
+            'software-operations',
+            'OM.G09 · OM.G13 · OM.G14 · OM.G18',
+            'Software & Product Operations',
+            'Dedicated profile for IT PMs, Delivery Leads, Tech Leads, Product Ops, and PMO: customer commitments, '
+            'product investments, architecture transitions, and five-metric DORA telemetry.',
+            software_url,
+            'Open Software Operations →',
+        ))
+    if case_url:
+        items.append((
+            'case-transaction',
+            'OM.G16',
+            'Case & Transaction Operations',
+            'Dedicated profile for applications, claims, approvals, onboarding, and account changes: '
+            'trace work from evidence and authorized decision to a usable result.',
+            case_url,
+            'Read Case Operations guide →',
+        ))
+    rendered_cards = []
+    for card_id, id_badge, title, body, href, cta_label in items:
+        rendered_cards.append(
+            f'<article class="handbook-card" id="{escape(card_id, quote=True)}">'
+            f'<div class="handbook-card-meta"><span class="id">{escape(id_badge)}</span></div>'
+            f'<h3><a href="{escape(href, quote=True)}">{escape(title)}</a></h3>'
+            f'<p>{escape(body)}</p>'
+            f'<p class="domain-card-action"><a href="{escape(href, quote=True)}">{escape(cta_label)}</a></p>'
+            '</article>'
+        )
+    grid_class = 'domain-grid' if len(rendered_cards) >= 3 else 'profiles'
+    count_attr = f' data-count="{len(rendered_cards)}"' if grid_class == 'profiles' else ''
+    return (
+        '<section class="home-section" aria-labelledby="domain-coverage-heading">'
+        '<h2 id="domain-coverage-heading">How the handbook covers your work</h2>'
+        '<p>Every team can use the shared knowledge-work core; two operating profiles add domain-specific routing '
+        'where software pipelines or administrative case rules apply.</p>'
+        f'<div class="{grid_class}"{count_attr}>' + ''.join(rendered_cards) + '</div></section>'
     )
 
 
@@ -419,7 +598,10 @@ def client_setup_tabs(mcp_url=PUBLIC_MCP_URL, *, show_copy=True):
 def scenario_showcase(scenarios_catalog, *, include_core=True, include_roles=True,
                       include_industries=True,
                       heading='Start with a working scenario',
-                      intro='Choose a core task, IT role, or Back-Office & Cases scenario to open a ready prompt and MCP setup.',
+                      intro=(
+                          'Start with All Knowledge Work for any research, engineering, creative, advisory, '
+                          'or project work — or switch to an IT role or Case Operations tab for domain-specific prompts.'
+                      ),
                       radio_name='scenario-role',
                       heading_id='scenario-showcase-heading'):
     if not scenarios_catalog or not scenarios_catalog.get('scenarios'):
@@ -450,7 +632,7 @@ def scenario_showcase(scenarios_catalog, *, include_core=True, include_roles=Tru
         input_id = 'role-' + slug
         checked = ' checked' if index == 0 else ''
         group_items = by_group[group['id']]
-        tab_title = 'Core Tasks' if group['id'] == 'core' else group['label']
+        tab_title = 'All Knowledge Work' if group['id'] == 'core' else group['label']
         tab_label = f'{tab_title} ({len(group_items)})'
         inputs.append(f'<input class="tab-input" type="radio" name="{safe_radio_name}" id="{input_id}"{checked}>')
         labels.append(f'<label class="tab-label" for="{input_id}">{escape(tab_label)}</label>')
@@ -588,85 +770,62 @@ def first_question(key, choices, example_link, *, mcp_url=PUBLIC_MCP_URL, offici
 
 def home_introduction(catalogue_url, reading_urls, *, show_book, mcp_url=PUBLIC_MCP_URL, official=True,
                       scenarios_catalog=None):
-    introduction = (
-        '<div class="hero"><div class="hero-copy"><h1>' + BRAND_NAME + '</h1>'
-        '<p class="lead"><strong>An open library of methods for operations managers and knowledge-work teams who plan, run, '
-        'and improve day-to-day work.</strong> It pairs shared operations methods with two domain profiles — '
-        'Software &amp; Product Operations and Case &amp; Transaction Operations — readable on this website or connected '
-        'to your AI assistant.</p>'
-        '<p>Operations managers decide what work can start, how to use people’s time and shared specialist windows, '
-        'and what the organization can promise its customers. Those decisions involve trade-offs. '
-        'Taking an urgent order may delay an order you have already promised. Keeping some capacity free gives you '
-        'room to respond when priorities change, but that flexibility comes at a cost.</p>'
-        '<p>The handbook helps you understand how work moves through an operation, investigate why a problem occurs, '
-        'and judge which trade-offs make sense in knowledge and case-based work, without claiming separate domain profiles '
-        'for physical manufacturing, fulfillment, or field repair.</p></div>'
-        + (HERO_MEDIA if show_book else '') + '</div>'
-    )
-    if scenarios_catalog and scenarios_catalog.get('scenarios'):
-        assistant_uses = scenario_showcase(
-            scenarios_catalog,
-            include_core=True,
-            include_roles=True,
-            include_industries=True,
-            heading='What can you do with your AI assistant?',
-            intro='Pick a core task, IT role, or Back-Office & Cases scenario to open its ready prompt and MCP setup.',
-        )
-    else:
-        scenario_items = ''.join(
-            f'<li><strong><a href="{escape(url, quote=True)}">{escape(item.label)}</a></strong> {escape(item.description)}</li>'
-            for key, item in SCENARIOS.items() if (url := reading_urls.get('OM.G05:' + key))
-        )
-        assistant_uses = (
-            '<section class="home-section" id="assistant-scenarios"><h2>What can you do with your AI assistant?</h2>'
-            '<ul class="home-uses">' + scenario_items + '</ul></section>'
-        ) if scenario_items else ''
-    uses = (
-        '<section class="home-section"><h2>What can you use the library for?</h2><ul class="home-uses">'
-        '<li><strong>Learn how operations work.</strong> Explore how demand, capacity, queues, and handoffs '
-        'affect the time it takes to deliver what someone needs.</li>'
-        '<li><strong>Investigate a problem.</strong> Start with something you have observed, such as work waiting '
-        'between teams. Identify the possible causes and what you could check to tell them apart.</li>'
-        '<li><strong>Assess a proposed change.</strong> Work out which problem the change is meant to solve, '
-        'who would be affected, and how you would tell whether it helped.</li>'
-        '<li><strong>Prepare the next step.</strong> Choose a method, clarify what you need to produce, and '
-        'agree with the person receiving the work on what they need in order to use it.</li></ul></section>'
+    del show_book, mcp_url, scenarios_catalog
+    intro_head = (
+        '<article class="info-page">'
+        '<div class="kicker">Orientation Guide</div>'
+        '<h1>How to Use the Handbook</h1>'
+        '<p class="lead"><strong>The ' + escape(BRAND_NAME) + ' is an open library of practical operations methods, '
+        'causal models, and worked examples for managers, leads, researchers, and specialists in any '
+        'knowledge-work domain</strong> — including research labs, engineering design, software delivery, '
+        'product, marketing, consulting, and case operations.</p>'
+        '<p>It pairs shared operating methods with two specialized profiles — Software &amp; Product Operations '
+        'and Case &amp; Transaction Operations — without claiming separate domain profiles for physical '
+        'manufacturing, fulfillment, or field repair.</p>'
     )
     access = (
-        '<section class="home-section"><h2>Two ways to use the library</h2><div class="home-ways">'
-        '<p><strong>Read it on this website.</strong> Start with a question from your work or browse a subject '
-        'you want to understand. Each method explains when it applies, what information you need, and how '
-        'to use the result. <a href="' + escape(catalogue_url, quote=True) + '">Browse the methods</a></p>'
-        '<p><strong>Use it with your AI assistant.</strong> Connect a compatible assistant through the Model '
-        'Context Protocol (MCP), then ask your question in your own words. Your assistant can find and read '
-        'a method, apply it to the facts you provide, and help you prepare something you can use — for example, '
-        'a note setting out what you know and what still needs checking before a decision. '
-        '<a href="/connect">Connect your AI assistant</a></p></div>'
-        + privacy_note(official=official)
-        + client_setup_tabs(mcp_url, show_copy=False)
-        + '</section>'
+        '<h2>Two ways to work with it</h2>'
+        '<div class="home-ways">'
+        '<p><strong>Read in your browser.</strong> Open any chapter by symptom, ID, or rubric. '
+        'Each material states when it applies, what evidence it requires, and what deliverable it produces. '
+        '<a href="' + escape(catalogue_url, quote=True) + '">Browse the handbook →</a></p>'
+        '<p><strong>Connect your AI assistant via MCP.</strong> Add the read-only server in 60 seconds, '
+        'then work in your own language. Your assistant retrieves the exact method while your private records '
+        'stay inside your local chat. <a href="/connect">Connect your AI →</a></p>'
+        '</div>'
+        + compact_privacy_strip(official=official)
     )
-    contrast = ai_contrast_block(reading_urls, include_demo_cta=bool(reading_urls))
+    genres = (
+        '<h2>Five material types at a glance</h2>'
+        '<ul>'
+        '<li>' + genre_badge('case') + ' — Step-by-step reconstructions showing how raw records and conflicting signals turn into a defensible decision.</li>'
+        '<li>' + genre_badge('pattern') + ' — Actionable procedures for framing requests, qualifying evidence, unblocking handoffs, scheduling shared specialists, and designing KPIs.</li>'
+        '<li>' + genre_badge('model') + ' — Quantitative and causal explanations of queueing, rework loops, metric distortion, and reactive tampering.</li>'
+        '<li>' + genre_badge('guide') + ' — Domain profiles and concept maps routing software delivery, product work, and administrative case operations.</li>'
+        '<li>' + genre_badge('tradeoff') + ' — Structured comparisons when current delivery competes with future capability or shared oversight.</li>'
+        '</ul>'
+    )
     obs_url = reading_urls.get('OM.P17')
     chg_url = reading_urls.get('OM.P02') or reading_urls.get('OM.P13')
     starts = [
-        (obs_url, 'Unsure where to start? Reconstruct what actually moves through the operation, '
-         'where work waits, and what changed for the recipient.', 'Investigate an observed problem'),
-        (chg_url, 'If someone has already suggested a new rule, tool, or batch policy, test which problem '
-         'the proposal solves before committing capacity.', 'Assess a proposed change'),
+        (obs_url, 'Unsure where work is stalling? Reconstruct what actually moves across handoffs, '
+         'shared windows, and acceptance checks.', 'Investigate an observed problem (OM.P17) →'),
+        (chg_url, 'Evaluating a new rule, tool, or workflow gate? Check which problem the proposal '
+         'solves before committing scarce capacity.', 'Assess a proposed change →'),
     ]
     if 'OM.C02' in reading_urls:
-        starts.append((reading_urls['OM.C02'],
-                       'If you would like to see a method in use first, follow a worked example. A service owner '
-                       'has an average completion time for past requests. What can they tell someone whose request is still open?',
-                       'Read the worked example'))
+        starts.append((
+            reading_urls['OM.C02'],
+            'Want to see a method in action first? Follow how closed-only averages mislead an open-request '
+            'ETA and how to reply honestly.',
+            'Read a worked example (OM.C02) →',
+        ))
     choices = ''.join(
-        f'<p>{description} <a href="{escape(target_url, quote=True)}">{label}</a></p>'
+        f'<li>{description} <a href="{escape(target_url, quote=True)}">{label}</a></li>'
         for target_url, description, label in starts if target_url
     )
-    situation = ('<section class="home-section home-situation"><h2>Start with your situation</h2>' +
-                 choices + '</section>') if choices else ''
-    return introduction + assistant_uses + uses + access + contrast + situation
+    situation = ('<h2>Three places to start</h2><ul>' + choices + '</ul>') if choices else ''
+    return intro_head + access + genres + situation + '</article>'
 
 
 def favicon_ico_bytes(png32_bytes=None):
@@ -699,7 +858,7 @@ def search_box(query='', *, fields='', hidden='', placeholder='Situation, words,
 
 
 def header_search(unit_count=None):
-    resolved = unit_count if unit_count is not None else len(load_unit_human_faces())
+    resolved = practitioner_unit_count(total_count=unit_count)
     placeholder = f'Search {resolved} materials…' if resolved else 'Search materials…'
     form = (
         '<form class="header-search-form" action="/search" method="get" role="search" aria-label="Search handbook">'
@@ -753,8 +912,10 @@ def about_library(contact_label='', *, official=True):
     return (
         '<article class="info-page"><h1>About, provenance &amp; feedback</h1>'
         '<h2 id="author">Anna Lubenchenko</h2><p>Anna Lubenchenko writes and maintains the ' + BRAND_NAME + ' (AOM). '
-        'This English-language handbook gives knowledge-work managers, teams, and their AI assistants access to shared operations methods '
-        'alongside two domain profiles: Software &amp; Product Operations and Case &amp; Transaction Operations.</p>'
+        'This English-language handbook gives managers, leads, researchers, specialists, and their AI assistants '
+        'across any knowledge-work domain — including research labs, engineering design, software delivery, '
+        'product, marketing, consulting, and case operations — access to shared operations methods alongside '
+        'two domain profiles: Software &amp; Product Operations and Case &amp; Transaction Operations.</p>'
         + privacy_note(official=official) +
         '<h2>Sources and attribution</h2><p>Each material has an ID, an edition and a complete source text. '
         'Its reading page includes its sources and a copy of the exact Markdown. '
@@ -804,9 +965,9 @@ def _sync_instance_presentation(content, *, section, official):
 
 
 DEFAULT_META_DESCRIPTION = (
-    'An open, zero-data handbook of practical operations methods, calculation models, and worked cases. '
-    'Connect it to Claude, ChatGPT, or Cursor in 60 seconds so your AI catches unaccepted handoffs, '
-    'gamed KPIs, and scope traps—or read directly in your browser.'
+    'An open, zero-data handbook of 51 practical operations methods, causal models, and worked examples '
+    'for managers, leads, researchers, and specialists in any knowledge-work domain. '
+    'Read in your browser or connect Claude, ChatGPT, Cursor, Codex, or Gemini via MCP in 60 seconds.'
 )
 
 
@@ -820,11 +981,10 @@ def layout(title, content, snapshot, *, public, section='', catalogue='/catalogu
         return f'<a{cls} href="{escape(url, quote=True)}"{active}>{label}</a>'
 
     content = _sync_instance_presentation(content, section=section, official=official)
-    resolved_count = unit_count
-    if resolved_count is None and edition_data and isinstance(edition_data.get('completeness'), dict):
-        resolved_count = edition_data['completeness'].get('available_units')
-    if resolved_count is None:
-        resolved_count = len(load_unit_human_faces())
+    raw_count = unit_count
+    if raw_count is None and edition_data and isinstance(edition_data.get('completeness'), dict):
+        raw_count = edition_data['completeness'].get('available_units')
+    resolved_count = practitioner_unit_count(total_count=raw_count)
     handbook_label = f'Handbook ({resolved_count})' if resolved_count else 'Handbook'
     navigation = nav_link('/', 'Overview', 'home')
     if catalogue:
@@ -858,7 +1018,7 @@ def layout(title, content, snapshot, *, public, section='', catalogue='/catalogu
             '<meta property="og:image:type" content="image/png">'
             '<meta property="og:image:width" content="1200">'
             '<meta property="og:image:height" content="630">'
-            f'<meta property="og:image:alt" content="{escape(BRAND_NAME, quote=True)} — practical operations methods, calculation models, worked cases, and MCP server">'
+            f'<meta property="og:image:alt" content="{escape(BRAND_NAME, quote=True)} — practical operations methods, causal models, worked examples, and MCP server">'
         ) if is_wide_card else ''
         tw_card = 'summary_large_image' if is_wide_card else 'summary'
         social_img_tags = (
@@ -884,6 +1044,7 @@ def layout(title, content, snapshot, *, public, section='', catalogue='/catalogu
             .replace('&', '\\u0026')
         )
         ld_tag = f'<script type="application/ld+json">{safe_ld}</script>'
+    wordmark_text = HEADER_WORDMARK if len(HEADER_WORDMARK) <= 44 else COMPACT_BOOK_TITLE
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -907,10 +1068,10 @@ def layout(title, content, snapshot, *, public, section='', catalogue='/catalogu
         '<meta name="theme-color" content="#0f1724" media="(prefers-color-scheme: dark)">'
         '<link rel="stylesheet" href="/assets/library.css"><title>' + escape(title) + '</title>' + script + '</head>'
         '<body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="wrap head-row">'
-        f'<a class="wordmark" href="/" aria-label="{BRAND_NAME}">'
+        f'<a class="wordmark" href="/" aria-label="{escape(BRAND_NAME, quote=True)}">'
         + MARK_IMAGE +
-        f'<span class="brand-full" aria-hidden="true">{HEADER_WORDMARK}</span>'
-        f'<span class="brand-short" aria-hidden="true">{MCP_DISPLAY_NAME}</span></a>'
+        f'<span class="brand-full" aria-hidden="true">{escape(wordmark_text)}</span>'
+        f'<span class="brand-short" aria-hidden="true">{escape(MCP_DISPLAY_NAME)}</span></a>'
         + ('' if section == 'feedback' else header_search(resolved_count)) +
         '<nav class="top-nav" aria-label="Main navigation">' + navigation + '</nav></div></header>'
         '<main class="wrap" id="main">' + content + '</main><footer class="site-foot"><div class="wrap">'

@@ -25,7 +25,7 @@ def _index(path, units, bodies, identity):
         connection.execute("CREATE VIRTUAL TABLE search_index USING fts5(id UNINDEXED, title, text, tokenize='porter unicode61')")
         connection.execute("CREATE TABLE literal_mentions (target TEXT NOT NULL, source TEXT NOT NULL, excerpt TEXT NOT NULL, PRIMARY KEY (target, source))")
         connection.execute("CREATE TABLE situation_cards (id TEXT PRIMARY KEY, kind TEXT NOT NULL, fit_sha256 TEXT NOT NULL, vocab_sha256 TEXT NOT NULL)")
-        connection.execute("CREATE VIRTUAL TABLE situation_index USING fts5(id UNINDEXED, en_text, ru_text, tokenize='porter unicode61')")
+        connection.execute("CREATE VIRTUAL TABLE situation_index USING fts5(id UNINDEXED, en_text, tokenize='porter unicode61')")
         decoded = {}
         for unit, entry in zip(units, identity["admitted_entries"]):
             body = bodies[unit["id"]].decode("utf-8")
@@ -41,7 +41,7 @@ def _index(path, units, bodies, identity):
         card_rows, sit_fts_rows = situation_index_rows(units, identity["admitted_entries"])
         if card_rows:
             connection.executemany("INSERT INTO situation_cards (id,kind,fit_sha256,vocab_sha256) VALUES (?,?,?,?)", card_rows)
-            connection.executemany("INSERT INTO situation_index (id,en_text,ru_text) VALUES (?,?,?)", sit_fts_rows)
+            connection.executemany("INSERT INTO situation_index (id,en_text) VALUES (?,?)", sit_fts_rows)
         connection.execute("INSERT INTO search_index(search_index) VALUES ('integrity-check')")
         connection.execute("INSERT INTO situation_index(situation_index) VALUES ('integrity-check')")
     # Closing commits and leaves no WAL/journal in the candidate package.

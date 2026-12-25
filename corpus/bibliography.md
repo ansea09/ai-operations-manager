@@ -2,14 +2,14 @@
 id: OM.G08
 kind: guide
 title: Public Sources and Attribution
-version: 0.18.1
+version: 0.18.2
 language: en
 author: Anna Lubenchenko
 license: CC-BY-4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 editorial_status: published
 distribution: public
-updated: 2026-12-13
+updated: 2026-12-25
 topics:
   - library-use
 intended_use: Resolve an AOM source identifier to its author, edition, contribution and public source locator while preserving attribution and the source's scope.
@@ -19,7 +19,7 @@ applicability:
 source_refs:
   - id: AOM-PUBLIC-CORPUS
     url: https://operationsmanagement.tools/catalogue
-    description: Anna Lubenchenko, AI Operations Manager. The catalogue identifies the published materials whose sources are listed here.
+    description: Anna Lubenchenko, Applied Operations Management Handbook. The catalogue identifies the published materials whose sources are listed here.
 relations:
   - type: explains
     target: OM.G06
@@ -31,7 +31,7 @@ relations:
 
 # Public Sources and Attribution
 
-This bibliography identifies the sources behind the English AI Operations Manager library and the contribution used from each. Use the edition, section and contribution listed here to trace a particular claim.
+This bibliography identifies the sources behind the English Applied Operations Management Handbook and the contribution used from each. Use the edition, section and contribution listed here to trace a particular claim.
 
 Anna Lubenchenko's original AOM text is licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). That credit applies to the newly authored AOM expression, explanations and constructed examples. The source authors below retain credit for their work. Third-party works retain their own licenses. `distribution: public` permits distribution of the selected source texts; `editorial_status: published` records their release as authored text.
 
@@ -458,31 +458,31 @@ The underlying *Engineering DPF Suite* is by Anatoly Levenchuk and is licensed u
 <a id="OM.G08:AOM-CLIENT-SKILL-0.1.0"></a>
 ### Operations Manager client skill 0.1.0
 
-Anna Lubenchenko, Operations Manager client skill 0.1.0, AI Operations Manager. Its authored method-use instructions were transferred to G05 so that the server supplies the canonical guidance. The optional client skill is a connection shortcut.
+Anna Lubenchenko, Operations Manager client skill 0.1.0, Applied Operations Management Handbook. Its authored method-use instructions were transferred to G05 so that the server supplies the canonical guidance. The optional client skill is a connection shortcut.
 
 [Public source and retained edition](https://github.com/ansea09/ai-operations-manager/blob/2bbbd804a4d722656b0a5149eb6681248c3e9989/skills/operations-manager/SKILL.md).
 
 <a id="OM.G08:AOM-CONTENT-ARCHITECTURE-2026-11-30"></a>
 ### AOM content architecture and concept index
 
-Anna Lubenchenko, AI Operations Manager, 30 November 2026. Authored synthesis connecting the existing operating methods, causal models, trade-offs and receiving-result guidance in G06 and G07. The entries in those guides point back to the full AOM units; this synthesis does not change their source editions or replace their procedures.
+Anna Lubenchenko, Applied Operations Management Handbook, 30 November 2026. Authored synthesis connecting the existing operating methods, causal models, trade-offs and receiving-result guidance in G06 and G07. The entries in those guides point back to the full AOM units; this synthesis does not change their source editions or replace their procedures.
 
 <a id="OM.G08:AOM-OPERATING-GUIDES"></a>
 ### AOM operating-guide synthesis
 
-Anna Lubenchenko, AI Operations Manager, 26 November 2026. Authored operating-guide synthesis covering evidence, receiving work, shared resources, signals and operating choices. The public FPF and book entries identify the methodological source contributions; the AOM units supply their own procedures and constructed examples.
+Anna Lubenchenko, Applied Operations Management Handbook, 26 November 2026. Authored operating-guide synthesis covering evidence, receiving work, shared resources, signals and operating choices. The public FPF and book entries identify the methodological source contributions; the AOM units supply their own procedures and constructed examples.
 
 <a id="OM.G08:AOM-PUBLIC-CORPUS"></a>
-### AI Operations Manager public corpus
+### Applied Operations Management Handbook public corpus
 
-Anna Lubenchenko, AI Operations Manager. The catalogue lists the published AOM materials. Each material identifies the sources that informed its explanations and constructed examples. Authored corpus text is licensed under CC BY 4.0.
+Anna Lubenchenko, Applied Operations Management Handbook. The catalogue lists the published AOM materials. Each material identifies the sources that informed its explanations and constructed examples. Authored corpus text is licensed under CC BY 4.0.
 
 [Published catalogue](https://operationsmanagement.tools/catalogue).
 
 <a id="OM.G08:AOM-SEVEN-BOOKS-2026-11-26"></a>
 ### AOM integration of the seven-book sources
 
-Anna Lubenchenko, AI Operations Manager, 26 November 2026. Authored integration of the seven editions identified in the seven-book section of this bibliography. The identifier connects the resulting operating explanations, examples and receiving-result contracts to that source family; the individual books retain their authors and edition-specific contributions.
+Anna Lubenchenko, Applied Operations Management Handbook, 26 November 2026. Authored integration of the seven editions identified in the seven-book section of this bibliography. The identifier connects the resulting operating explanations, examples and receiving-result contracts to that source family; the individual books retain their authors and edition-specific contributions.
 
 <a id="OM.G08:FPF-A3.2.DE-423f9d3"></a>
 ### FPF A.3.2.DE — a description for its intended use

@@ -378,7 +378,7 @@ class Library:
             return False
 
         search = self._call({'tool': 'search', 'arguments': {
-            'query': 'Using AI Operations Manager', 'limit': 1, 'expected_snapshot': expected_snapshot}})
+            'query': 'Using AOM Handbook', 'limit': 1, 'expected_snapshot': expected_snapshot}})
         if search['snapshot'] != expected_snapshot:
             return False
         try:

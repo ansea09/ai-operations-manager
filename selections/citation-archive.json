@@ -1073,6 +1073,66 @@
         "OM.T02": "30fd7c64b281746f2109a12e1a8d0fe086b87ca9133e103a9bd9ebeadeeca7aa"
       }
     },
+    "b097f99d422e8d2b7e6358400c932de0c5789528ce38b859b06de5cef99772a9": {
+      "commit": "1d7ad1b374cfaeafd2ace861e433c1294de3a78b",
+      "units": {
+        "OM.C01": "e891cb33d7c76ab2457a92fba3e8e6c704dec3390aba90c880437b05a6de7a9a",
+        "OM.C02": "9fbc6da28b2d8fd1d803da8dd5dc3baf66d6b2dba0a04369f4e8f6abce28d36f",
+        "OM.C03": "76c4d3b6145b4e99df3e621c057d45b519bc64a127e9a88e7a2d41d82fb1567f",
+        "OM.C04": "248e80857cae3ef390e60066a6584fb4425c2028d4973f5e9436f8432c008c3a",
+        "OM.G01": "f855914a6d57bd7061cf69beab497641c0e1e5c0251fae79ba3760ac2a79cebc",
+        "OM.G02": "fa3bc0e430425dfe062e4d30ce7170a314394058066d3a855d07e0a1f4ef8d24",
+        "OM.G03": "bf8390f616456a94a545a54b2dc2d98653f6fae4c2a64d55ee6ae650e07a3b9a",
+        "OM.G04": "89ede0de76af1384b3e1fa19e0bfd527b7d725cf8526b8706cfbb0811a30dfac",
+        "OM.G05": "eacd240f02b1a9eba68577c8b3acb76112dad26397c4f3fb3aff14509d44ac17",
+        "OM.G06": "9e04a219da1ba8ee9b3bbb40fc8304956dbf2a1d9753de451f38d10058e3412e",
+        "OM.G07": "c761df8abe94b9e99212a1a799e641d0b252237286e499ddbb96524ce62d4de5",
+        "OM.G08": "c3719297c529f85a311f6008b982c6a2b7a3d3e5fc95b8e7fbaaa3abceb3eb9d",
+        "OM.G09": "5cddc2ef6115bb087fe388ac094dc298ca3add5921e71e79907ea565a60f58ef",
+        "OM.G13": "3bd3ae6458d0b8d56442891cbecbf16a6f26120376f0300f69bbdf4da3a878d2",
+        "OM.G14": "ca9f72e3f07066ecb766d48e79cbd2fc3b8dfa00a13a7cd05856b452eb47dd02",
+        "OM.G16": "8d4fd42eeb77a7a97fd21272d207c1819cc477f3cf04f0547818ac03759ad8d1",
+        "OM.G17": "7679fb5f80b6199a756702585ff228e76abdf370a4011896e9bb677dd3b32f41",
+        "OM.G18": "e1e213332f0946a437f1d33d91355907c40e02d0d516db73d014cfdba555acc6",
+        "OM.M01": "ee5c3f001d220e149a038092370ce07643f1f5893a960fe8ea4ed035c278ea5a",
+        "OM.M02": "d646a2e90fed6e0f036c189e7d7e725fc527987d0016ac74a85e52c6cdbedadd",
+        "OM.M03": "2c4adc2308eab3dabad84632ee65e21ec418f390ebe21f29befb1b96e6e2251f",
+        "OM.M04": "71cb846b3b960b10a999380726db3a32f44b3f26cdb88b657903922debd3a8c9",
+        "OM.M05": "f6f1794c9cd2c84f7f935ab8da3c340f321bfb50763ace25a17618c2664fb9dd",
+        "OM.M06": "92788a976c0e88edaa5889b1ba77ce0cd225ab316b532587b3bb8a192d281e4b",
+        "OM.M07": "286206d3fc3759efcaa7f456df90e5af075af1bb846c49aaf40b1f96687a1834",
+        "OM.M08": "c5d434ecd6a6c0eba5136883812e87893c3a24d80304241b533756992fe7f778",
+        "OM.M09": "96f576e44cb1a5cd4e7aba58840d5605f21dc1686dc6f4f4a50c52290a9fc3d8",
+        "OM.M10": "8b699d76d3d76810af5e12ed2a70221910988c7475074f0000aa2d8e7204cf59",
+        "OM.M11": "366ae106e26a800a9603ce74607dd6a522a675f7e0c1cad11aabbfd97e30e84e",
+        "OM.M12": "ddc71e82092376a1570cbe43cf8a44ce89ce585edb108b72960c80a056c37b8d",
+        "OM.M13": "3902237ca16e13106a53ef04b9992e40a5523af4ab4c268c0275964c0fca011d",
+        "OM.P01": "32dfc9ef3ce2eefbf1137645d7422a6ccc4e1b0ecf8eceb2902c11bc371fbba3",
+        "OM.P02": "d7b4352b3fb3b3e3bf14046fe53825c3db96f7e678245abcd7317065159e1996",
+        "OM.P03": "fff6880865a695cc11298cad4a4e5597d943d9ed9d9ea41d0be0098d9e1ab08d",
+        "OM.P04": "553038a06a43a4484165e4e6418d732bdf0f2bd232125281ccf0b4870de75dcc",
+        "OM.P05": "a65b2b551d9fccb2455052e6502dcaf0fc1b7e10db1695cdc9821a99f04e553f",
+        "OM.P06": "944c551e3814658eef85ad5b6ee5ebd081ea60ada1d8d9679bdd5da2e028786e",
+        "OM.P07": "d7fbac05e6d1416c233d6bf9a9d8299abdbed2cb537b87c8fd9d91a977a5fbf0",
+        "OM.P08": "a14c3d37baa9d9d79da7b5baa3c34367a6a55a5beb1e4dc58faa085b71248cd8",
+        "OM.P09": "a4f56f662aa1ee8967054b34691e07ca828f4c78151b80913eaa0be451382e7d",
+        "OM.P10": "bf4df6e4e7a1d5920aaf6e502bc8b2eb840b2836834214d493365402d7ad838a",
+        "OM.P11": "ee03894747d594dc83914779a3ed6cc01768a9a725e08209b8df294328454fb2",
+        "OM.P12": "52dbf3a7908e156fafca486197b757ce06c5798aa0a0de93fdf82da9eae2179e",
+        "OM.P13": "fb29693fb261e0b9d189aad36b6252975498aaa1ae1006bccb7d9efe3f21cd71",
+        "OM.P14": "085d1c2d0f6cf956fb5fe50687ec41c27ade064c90b050aeaa16c105a45379b0",
+        "OM.P15": "6b920b7c445978244d5bbcbdc7072b5be41e3d9cddee7f8f9a37b1d3209b87e5",
+        "OM.P16": "1b23310cc53719f9927bab7d3795e743544b344830ff1f1c330ebb6278974010",
+        "OM.P17": "1951fbe6b6a73cb4c15cd1d777adbb400c368cdbf5321026192522da5b91a4fe",
+        "OM.P18": "abcf62546bc4a928363a52a09a8daf5b5b0abf17c1c880e08035b06f52a4e8ef",
+        "OM.P19": "b1e4de21bc0ef3b66f0e55090e0942ba4d48b96b5de79f79eb9f24f262b30f29",
+        "OM.P20": "e4974d24f33377d8e78194be6202bed137be3a28b53c24c4c71450b4f49068b0",
+        "OM.P21": "333173c399c405935402d28c59fc59c81b4a1b35a569a7c7dede730367444e41",
+        "OM.P22": "659588e38104945a20be5c4f19518135008b34ccae88393b184b8c28b7c723f8",
+        "OM.T01": "3c34f878208ecf3cafa35e324bb06e38c7c26b03710cc4039507f10a33dd7607",
+        "OM.T02": "6918b98338ba079a08b627f499c00bb5ab64d8b5b0be762abb4626d9437144a5"
+      }
+    },
     "b3718c51f4f88a05102809ab7ca38609e019d4cf48649e8d2f87a05a957debe5": {
       "commit": "1faac4d8b8e00a0d32079fb2cd6a1a2dbfee44b5",
       "units": {
@@ -4913,6 +4973,54 @@
         ]
       },
       "sha256": "d68e56a8b622d79572ae4f790c0e437ea4b6a3dafda1f455b8d201b3ab2b1fb8"
+    },
+    "333173c399c405935402d28c59fc59c81b4a1b35a569a7c7dede730367444e41": {
+      "kind": "pattern",
+      "path": "corpus/en/patterns/OM.P21-reconcile-portfolio-starts-buffers-and-operating-commitments.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.P21:attribution": [
+          180,
+          183
+        ],
+        "OM.P21:constructed-application-and-contrasting-returns": [
+          162,
+          170
+        ],
+        "OM.P21:customer-cohorts": [
+          142,
+          150
+        ],
+        "OM.P21:enter-only-for-the-unresolved-cross-case-question": [
+          71,
+          89
+        ],
+        "OM.P21:grounds": [
+          171,
+          179
+        ],
+        "OM.P21:minimum-account": [
+          90,
+          98
+        ],
+        "OM.P21:procedure": [
+          99,
+          112
+        ],
+        "OM.P21:read-future-workload-without-mistaking-it-for-readiness": [
+          113,
+          132
+        ],
+        "OM.P21:reallocate-only-the-provision-the-receiver-can-use": [
+          133,
+          141
+        ],
+        "OM.P21:result": [
+          151,
+          161
+        ]
+      },
+      "sha256": "746d747ac8735288a18270ec3b9e3ad3c9c8942a12a697878f9ad6853f5958ad"
     },
     "3429ea0487614813524edd5d6effd250f64319f4a3538f33bc4bc13d62d0de7e": {
       "kind": "model",
@@ -19457,6 +19565,46 @@
         ]
       },
       "sha256": "e7d576287ac0e2d6ea1514ec61a7a3ea7b6f83205a316f7717b7d266824119fa"
+    },
+    "fa3bc0e430425dfe062e4d30ce7170a314394058066d3a855d07e0a1f4ef8d24": {
+      "kind": "guide",
+      "path": "corpus/en/concepts/classify-work-for-a-decision.md",
+      "publication": "AOM.Library",
+      "sections": {
+        "OM.G02:attribution": [
+          154,
+          157
+        ],
+        "OM.G02:choose-work-item-boundaries": [
+          69,
+          77
+        ],
+        "OM.G02:constructed-examples": [
+          122,
+          132
+        ],
+        "OM.G02:decompose-work-for-the-next-decision": [
+          78,
+          86
+        ],
+        "OM.G02:distinguish-why-work-was-outside-the-plan": [
+          107,
+          121
+        ],
+        "OM.G02:forecast-and-count-after-decomposition": [
+          87,
+          93
+        ],
+        "OM.G02:return-and-check": [
+          133,
+          153
+        ],
+        "OM.G02:version-group-release-item-and-release-type": [
+          94,
+          106
+        ]
+      },
+      "sha256": "56585a29fc3a7899661c8d34e07febfd0b4e6674c837dbe61ff7bd635cfb719d"
     },
     "facb5c117e911e8ffb8d74fdd9036a538efae8b924c19cc4895419fd88486fd7": {
       "kind": "pattern",

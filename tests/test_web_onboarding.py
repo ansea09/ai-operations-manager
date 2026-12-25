@@ -150,27 +150,27 @@ class WebOnboardingTests(unittest.TestCase):
 
     def test_introduction_and_about_include_privacy_note_and_onboarding_blocks(self):
         reading_urls = {
-            'OM.G05:plan-work': '/unit/OM.G05:plan-work',
+            'OM.P17': '/unit/OM.P17',
+            'OM.P02': '/unit/OM.P02',
             'OM.C02': '/unit/OM.C02',
-            'OM.P15': '/unit/OM.P15',
         }
         intro = home_introduction('/publication/AOM.Library', reading_urls, show_book=True)
-        self.assertIn('class="privacy-note"', intro)
-        self.assertIn('No personal data processing', intro)
-        self.assertIn('Ordinary AI vs AI + AOM', intro)
-        self.assertIn('Worked example (OM.C02)', intro)
-        self.assertIn('Handoff check (OM.P15)', intro)
-        self.assertIn('class="client-tabs"', intro)
-        self.assertIn('<fieldset class="tab-group"><legend>Choose MCP client</legend>', intro)
+        self.assertIn('class="privacy-strip"', intro)
+        self.assertIn('No personal data collected', intro)
+        self.assertIn('How to Use the Handbook', intro)
+        self.assertIn('Five material types at a glance', intro)
+        self.assertIn('Three places to start', intro)
+        self.assertIn('Read a worked example (OM.C02) →', intro)
+        self.assertIn('researchers', intro)
+        self.assertIn('research labs', intro)
         self.assertNotIn('role="tablist"', intro)
         self.assertNotIn('data-copy-target=', intro)
-        for slug, name, *_ in CLIENT_GUIDES:
-            self.assertIn(f'id="client-{slug}"', intro)
-            self.assertIn(name, intro)
 
         about = about_library('Contact the author')
         self.assertIn('class="privacy-note"', about)
         self.assertIn('No personal data processing', about)
+        self.assertIn('researchers', about)
+        self.assertIn('research labs', about)
 
     def test_visual_assets_match_s2_csp_and_theme_contracts(self):
         svg = (ASSETS / 'mark.svg').read_text(encoding='utf-8')
@@ -204,7 +204,7 @@ class WebOnboardingTests(unittest.TestCase):
         self.assertIn('.privacy-note', css)
         self.assertIn('.contrast-grid', css)
         self.assertIn('.site-foot a', css)
-        self.assertIn('min-height: 44px;', css)
+        self.assertIn('min-height: 2.75rem;', css)
         self.assertIn('url("/assets/mark-light.svg")', css)
         self.assertIn('url("/assets/mark-dark.svg")', css)
         self.assertNotIn('.local-nav:has(details[open])', css)
@@ -733,8 +733,8 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             intro = await web.get('/introduction')
             self.assertEqual(200, intro.status_code)
             self.assertIn('href="/unit/OM.C02?publication=AOM.Library&amp;snapshot=' + self.snapshot + '"', intro.text)
-            self.assertIn('href="/unit/OM.P15?publication=AOM.Library&amp;snapshot=' + self.snapshot + '"', intro.text)
-            self.assertIn('This Applied Operations Management Handbook (AOM) instance does not request', intro.text)
+            self.assertIn('href="/unit/OM.P17?publication=AOM.Library&amp;snapshot=' + self.snapshot + '"', intro.text)
+            self.assertIn('This Applied Operations Management Handbook instance has no accounts', intro.text)
 
         official = create_app(self.store, public=PublicHosting('https://operationsmanagement.tools'))
         async with httpx2.AsyncClient(
@@ -785,20 +785,24 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             transport=httpx2.ASGITransport(app=app),
             base_url='https://operationsmanagement.tools',
         ) as web:
-            # Home 4-screen & brand contracts
+            # Home 5-screen & brand contracts
             home = await web.get('/')
             self.assertEqual(200, home.status_code)
-            self.assertIn('Applied Operations Management <em>Handbook</em> for Knowledge Workers', home.text)
+            self.assertIn('<h1>Applied Operations Management <em>Handbook</em></h1>', home.text)
             self.assertIn('<span class="brand-full" aria-hidden="true">Applied Operations Management Handbook</span>', home.text)
             self.assertIn('AOM Handbook', home.text)
             self.assertIn('Ordinary AI vs AI + AOM Handbook', home.text)
             self.assertIn('/connect?scenario=pm-2', home.text)
-            self.assertIn('Core Tasks (5)', home.text)
+            self.assertIn('All Knowledge Work (5)', home.text)
             self.assertIn('data-count="5"', home.text)
             self.assertNotIn('no JavaScript required', home.text)
-            self.assertIn('Two operating profiles', home.text)
+            self.assertIn('How the handbook covers your work', home.text)
+            self.assertIn('id="shared-knowledge-work"', home.text)
+            self.assertIn('id="software-operations"', home.text)
+            self.assertIn('id="case-transaction"', home.text)
+            self.assertNotIn('Two operating profiles', home.text)
             self.assertNotIn('Six operating profiles', home.text)
-            self.assertIn('Library edition 0.34.0', home.text)
+            self.assertIn('Library edition 0.34.1', home.text)
 
             # Catalog metadata & llms.txt
             ai_cat = await web.get('/.well-known/ai-catalog.json')
@@ -816,8 +820,10 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('For Managers &amp; Teams (51)', cat.text)
             self.assertIn('For AI Agents &amp; Integrators (4)', cat.text)
             self.assertIn('55 materials in this edition: 51 for managers &amp; teams and 4 for AI agents &amp; integrators.', cat.text)
-            self.assertIn('<strong>51 practical methods, calculation models, and worked cases</strong> (plus 4 AI routing specs)', home.text)
-            self.assertIn('placeholder="Search 55 materials…"', home.text)
+            self.assertIn('51 practical methods, calculation models, and worked examples.', home.text)
+            self.assertIn('placeholder="Search 51 materials…"', home.text)
+            self.assertIn('>Handbook (51)</a>', home.text)
+            self.assertIn('class="genre-jumps"', cat.text)
             for rubric_heading in (
                 'Start Here — Worked Examples <span class="rubric-count">(4)</span>',
                 'Action Patterns <span class="rubric-count">(22)</span>',
@@ -829,9 +835,19 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn('When you need this:', cat.text)
             self.assertIn('What you get:', cat.text)
 
-            # G-06 /connect?scenario=pm-1
+            # G-06 /connect?scenario=pm-1 & inclusive knowledge-work scope on /, /introduction, /about
             intro = await web.get('/introduction')
             self.assertEqual(200, intro.status_code)
+            about = await web.get('/about')
+            self.assertEqual(200, about.status_code)
+            for kw_page in (home, intro, about):
+                self.assertIn('researchers', kw_page.text)
+                self.assertIn('research labs', kw_page.text)
+            llms_full = await web.get('/llms-full.txt')
+            self.assertEqual(200, llms_full.status_code)
+            for llm_doc in (llms, llms_full):
+                self.assertIn('researchers', llm_doc.text)
+                self.assertIn('research labs', llm_doc.text)
             conn = await web.get('/connect?scenario=pm-1')
             self.assertEqual(200, conn.status_code)
             for page_res in (home, cat, intro, conn):
@@ -904,7 +920,37 @@ class WebOnboardingRouteTests(unittest.IsolatedAsyncioTestCase):
 
             # Audit regressions: single <h1> on practitioner units, active nav on /unit, open Working questions on /search
             self.assertEqual(1, len(re.findall(r'<h1\b[^>]*>.*?</h1>', p12.text, flags=re.S)))
-            self.assertIn('aria-current="page">Handbook (55)</a>', p12.text)
+            self.assertIn('aria-current="page">Handbook (51)</a>', p12.text)
+
+            # 0.34.1 contracts: .prompt-cue on practitioner OM.P21 vs absent on agent_spec OM.G05, relation labels on OM.P14, C-1 stale 0.34.0 link
+            p21 = await web.get('/unit/OM.P21')
+            self.assertEqual(200, p21.status_code)
+            self.assertIn('<dd class="prompt-cue"><code>Use AOM method OM.P21 on my case</code></dd>', p21.text)
+            g05 = await web.get('/unit/OM.G05')
+            self.assertEqual(200, g05.status_code)
+            self.assertIn('Using AOM Handbook', g05.text)
+            self.assertNotIn('class="prompt-cue"', g05.text)
+            p14 = await web.get('/unit/OM.P14')
+            self.assertEqual(200, p14.status_code)
+            self.assertIn('<dl class="relations-list">', p14.text)
+            self.assertIn('Result passed forward:', p14.text)
+            self.assertIn('Required result:', p14.text)
+            self.assertNotIn('Needed result:', p14.text)
+            from unittest.mock import patch
+            outgoing_0340 = 'b097f99d422e8d2b7e6358400c932de0c5789528ce38b859b06de5cef99772a9'
+            with (
+                patch('aom.archives.release_policy.managed', return_value=True),
+                patch(
+                    'aom.archives.release_policy.decision',
+                    return_value={'serve': True, 'discover': True, 'activate': True},
+                ),
+            ):
+                stale_0340 = await web.get(
+                    '/unit/OM.G05?publication=AOM.Library&snapshot=' + outgoing_0340
+                )
+            self.assertEqual(409, stale_0340.status_code)
+            self.assertIn('Open the cited edition', stale_0340.text)
+            self.assertIn('1d7ad1b374cfaeafd2ace861e433c1294de3a78b', stale_0340.text)
 
             stuck = await web.get('/search?q=stuck+handoff')
             self.assertEqual(200, stuck.status_code)

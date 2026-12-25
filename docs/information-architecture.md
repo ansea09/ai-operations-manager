@@ -232,7 +232,7 @@ These grounds do not require another Suite, embeddings or duplicate publications
 
 G16 adds the `case-transaction` locator for administrative requests, access, expense claims, claim dispositions and account corrections. Its receiving result connects sufficient evidence, an authorized decision, executed effects and a usable outcome. It does not select every work item called a case or every technical database transaction. A case-review conversation remains a general usage scenario.
 
-G04, G05, startup instructions, the catalogue, profile reader and connection page lead to the same canonical guide. Bounded English and Russian entry phrases can offer G16 beside literal search results or after an empty result; they do not change the query or decide the method. The profile filter offers a pinned complete guide and a retry without that filter so shared methods remain reachable. An unavailable G16 produces no fabricated reading address. Source attribution and detailed relations remain available on demand.
+G04, G05, startup instructions, the catalogue, profile reader and connection page lead to the same canonical guide. Bounded English entry phrases can offer G16 beside literal search results or after an empty result; they do not change the query or decide the method. The profile filter offers a pinned complete guide and a retry without that filter so shared methods remain reachable. An unavailable G16 produces no fabricated reading address. Source attribution and detailed relations remain available on demand.
 
 ## Handbook onboarding, 23 scenarios, and knowledge-work scope in 0.34.0
 
@@ -247,7 +247,7 @@ Onboarding exposes **23 zero-text scenarios** across `7` groups with triple pari
 
 ## English-only web surface, SEO, and print clarity in 0.33.1–0.34.0
 
-The public web surface (`HTML`, `CSS`, `/search`, and the `23` visible web prompt templates) is strictly English-only (`0` Cyrillic UI strings or `lang="ru"` branches) while the MCP `search` tool retains its bilingual English/Russian situation dictionary for local AI chats. Pages expose canonical URLs, `OpenGraph` / `Twitter` metadata with `/assets/og-card.png`, `JSON-LD` (`WebSite` and `TechArticle`), `/robots.txt` (`Disallow: /search`), and `/sitemap.xml` (indexing the 51 practitioner chapters, 23 scenarios, and public service routes while omitting the 4 internal `agent_spec` units). Reading views strip duplicate inner `<h1>` headings, preserve section anchor IDs (`h2–h6`), and include `@media print` and mobile-bounded TOC styles.
+The public web surface (`HTML`, `CSS`, `/search`, and the `23` visible web prompt templates) and the MCP `search` situation and entry-term dictionaries are strictly English-only (`0` Cyrillic UI strings, `lang="ru"` branches, or Cyrillic matching rules). Pages expose canonical URLs, `OpenGraph` / `Twitter` metadata with `/assets/og-card.png`, `JSON-LD` (`WebSite` and `TechArticle`), `/robots.txt` (`Disallow: /search`), and `/sitemap.xml` (indexing the 51 practitioner chapters, 23 scenarios, and public service routes while omitting the 4 internal `agent_spec` units). Reading views strip duplicate inner `<h1>` headings, preserve section anchor IDs (`h2–h6`), and include `@media print` and mobile-bounded TOC styles.
 
 ## Web design in 0.33.3 and discovery in 0.33.2
 

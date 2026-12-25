@@ -130,7 +130,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             page = self.html(response)
             catalogue_response = await web.get('/publication/AOM.Library', params=self.params())
             catalogue_page = self.html(catalogue_response)
-        for role in ('project managers', 'delivery managers', 'operations managers in it'):
+        for role in ('it pms', 'delivery leads', 'tech leads', 'researchers'):
             self.assertIn(role, response.text.lower())
         for uid in ('OM.C02', 'OM.P15', 'OM.G06', 'OM.G07'):
             self.assertTrue(any(urlsplit(url).path == '/unit/' + uid for url in page.links), uid)
@@ -142,8 +142,8 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn('name="kind"', catalogue_response.text)
         self.assertIn('name="topic"', catalogue_response.text)
         self.assertNotRegex(response.text.lower(), r'\b(?:preview|draft\s+(?:edition|library|release|version|site))\b')
-        self.assertIn('Software Operations profile', response.text)
-        self.assertIn('I work in IT', response.text)
+        self.assertIn('Software &amp; Product Operations', response.text)
+        self.assertIn('Shared Knowledge-Work Methods', response.text)
         self.assertNotIn('<option value="software-operations"', catalogue_response.text)
         self.assertIn('Filter counts cover the full publication', catalogue_response.text)
         async with self.web() as web:
@@ -159,22 +159,26 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
         async with self.web() as web:
             home = await web.get('/')
             self.html(home)
-            _, software_card = home.text.split('<article id="software-operations">', 1)
+            _, software_card = home.text.split('<article class="handbook-card" id="software-operations">', 1)
             software_card = software_card.split('</article>', 1)[0]
-            description = ('I work in IT. For Project Managers, Delivery Managers, '
-                           'Operations Managers in IT and product operations teams.')
+            description = (
+                'Dedicated profile for IT PMs, Delivery Leads, Tech Leads, Product Ops, and PMO: customer commitments, '
+                'product investments, architecture transitions, and five-metric DORA telemetry.'
+            )
+            cta_label = 'Open Software Operations →'
             guide_label = 'Read the complete Software Operations guide'
             self.assertIn('<p>' + description + '</p>', software_card)
-            self.assertTrue(software_card.endswith(guide_label + '</a></p>'))
+            self.assertTrue(software_card.endswith(cta_label + '</a></p>'))
             self.assertIn('OM.G09', software_card)
             card = ReaderHTML()
             card.feed(software_card)
-            self.assertEqual(['Software Operations', guide_label], card.labels)
-            overview, guide = card.links
+            self.assertEqual(['Software & Product Operations', cta_label], card.labels)
+            overview, cta_href = card.links
+            self.assertEqual(overview, cta_href)
             self.assertEqual('/software-operations', urlsplit(overview).path)
             self.assertEqual([self.snapshot], parse_qs(urlsplit(overview).query)['snapshot'])
             profile = self.html(await web.get(overview))
-            self.assertEqual(guide, profile.href_for(guide_label))
+            guide = profile.href_for(guide_label)
             self.assertEqual('/unit/OM.G09', urlsplit(guide).path)
             self.assertEqual([self.snapshot], parse_qs(urlsplit(guide).query)['snapshot'])
             self.assertEqual(self.source('OM.G09'), ''.join(self.html(await web.get(guide)).canonical))
@@ -198,22 +202,25 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn(title, label)
             self.assertTrue(label.split(title, 1)[1].strip(), 'Include the summary in the clickable link.')
             landmarks = ('Applied Operations Management <em>Handbook</em>', 'Ordinary AI vs AI + AOM Handbook',
-                         'Start with a working scenario', 'Two operating profiles')
+                         'Start with a working scenario', 'How the handbook covers your work')
             positions = [response.text.index(landmark) for landmark in landmarks]
             self.assertEqual(sorted(positions), positions)
 
             guide = await web.get(link)
             introduction = self.html(guide)
-            for text in ('Taking an urgent order', 'What can you use the library for?',
-                         'Two ways to use the library', 'Read the worked example'):
+            for text in ('How to Use the Handbook', 'Two ways to work with it',
+                         'Five material types at a glance', 'Three places to start'):
                 self.assertNotIn(text, response.text)
                 self.assertIn(text, guide.text)
-            catalogue = await web.get(introduction.href_for('Browse the methods'), follow_redirects=True)
+            catalogue = await web.get(introduction.href_for('Browse the handbook →'), follow_redirects=True)
             self.assertEqual('/publication/AOM.Library', catalogue.url.path)
             self.assertEqual(self.snapshot, catalogue.url.params['snapshot'])
             self.assertEqual(set(self.units), set(self.html(catalogue).card_ids))
 
-            connect = await web.get(introduction.href_for('Connect your AI assistant'))
+            connect_urls = {url for text, url in zip(introduction.labels, introduction.links, strict=True)
+                            if text == 'Connect your AI →'}
+            self.assertEqual({'/connect'}, connect_urls)
+            connect = await web.get('/connect')
             self.assertEqual('/connect', connect.url.path)
             self.assertEqual(200, connect.status_code)
             self.assertIn('Connect your MCP client', connect.text)
@@ -227,11 +234,11 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             reply = await web.get(connection.href_for("Answer 'when will this be ready?' without fake dates"))
             self.assertIn('average completion time for closed requests', reply.text)
             self.assertIn('when their open request will be ready', reply.text)
-            self.assertIn('what should I check first?', reply.text)
-            self.assertEqual(introduction.href_for('Read the worked example'),
+            self.assertIn('What can I tell them now, and what should I check first?', reply.text)
+            self.assertEqual(introduction.href_for('Read a worked example (OM.C02) →'),
                              self.html(reply).href_for('See the worked example'))
 
-            case = await web.get(introduction.href_for('Read the worked example'))
+            case = await web.get(introduction.href_for('Read a worked example (OM.C02) →'))
             self.assertEqual('/unit/OM.C02', case.url.path)
             self.assertEqual(self.snapshot, case.url.params['snapshot'])
             self.assertEqual(self.source('OM.C02'), ''.join(self.html(case).canonical))
@@ -240,11 +247,17 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
         async with self.web() as web:
             response = await web.get('/introduction')
             introduction = self.html(response)
-            heading = 'What can you do with your AI assistant?'
-            self.assertLess(response.text.index('An open library of methods'), response.text.index(heading))
-            self.assertLess(response.text.index(heading), response.text.index('Core Tasks (5)'))
-            for sid in ('diagnose-case', 'plan-day', 'prep-meeting', 'plan-sprint', 'answer-in-progress', 'pm-1', 'tl-1'):
-                self.assertIn('/connect?scenario=' + sid, introduction.links)
+            landmarks = (
+                'is an open library of practical operations methods',
+                'Two ways to work with it',
+                'Five material types at a glance',
+                'Three places to start',
+            )
+            positions = [response.text.index(item) for item in landmarks]
+            self.assertEqual(sorted(positions), positions)
+            self.assertIn('/connect', introduction.links)
+            for uid in ('OM.P17', 'OM.P02', 'OM.C02'):
+                self.assertTrue(any(urlsplit(url).path == '/unit/' + uid for url in introduction.links))
 
     async def test_scenario_action_and_header_keep_the_task_through_connection(self):
         actions = {
@@ -306,13 +319,15 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn('assistant-scenarios', response.text)
             introduction = ReaderHTML()
             introduction.feed(response.text)
-            catalogue = await web.get(introduction.href_for('Browse the methods'), follow_redirects=True)
+            catalogue = await web.get(introduction.href_for('Browse the handbook →'), follow_redirects=True)
             self.assertEqual(200, catalogue.status_code)
             self.assertEqual(subset, catalogue.headers['X-AOM-Snapshot'])
-            self.assertEqual('/connect', introduction.href_for('Connect your AI assistant'))
+            connect_urls = {url for text, url in zip(introduction.labels, introduction.links, strict=True)
+                            if text == 'Connect your AI →'}
+            self.assertEqual({'/connect'}, connect_urls)
             connect = await web.get('/connect')
             self.assertEqual(200, connect.status_code)
-            self.assertIn('what should I check first?', connect.text)
+            self.assertIn('What can I tell them now, and what should I check first?', connect.text)
             self.assertNotIn('See the worked example', connect.text)
             self.assertNotIn('/connect?scenario=', connect.text)
             unavailable = await web.get('/connect?scenario=plan-work')
@@ -321,7 +336,8 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn('id="question-text"', unavailable.text)
         for page in (home, introduction):
             self.assertFalse(any(urlsplit(url).path.startswith('/unit/OM.') for url in page.links))
-        for label in ('Investigate an observed problem', 'Assess a proposed change', 'Read the worked example'):
+        for label in ('Investigate an observed problem (OM.P17) →', 'Assess a proposed change →',
+                      'Read a worked example (OM.C02) →'):
             self.assertNotIn(label, introduction.labels)
 
     async def test_situation_starts_open_the_exact_sections_from_each_entry_point(self):
@@ -331,12 +347,11 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                 with self.subTest(path=path):
                     response = await web.get(path, params=args)
                     page = self.html(response)
-                    self.assertIn('<h2>Start with your situation</h2>', response.text)
                     if path == '/introduction':
-                        self.assertIn('Unsure where to start?', response.text)
-                    if path == '/introduction':
-                        for uid, label in [('OM.P17', 'Investigate an observed problem'),
-                                           ('OM.P02', 'Assess a proposed change')]:
+                        self.assertIn('<h2>Three places to start</h2>', response.text)
+                        self.assertIn('Unsure where work is stalling?', response.text)
+                        for uid, label in [('OM.P17', 'Investigate an observed problem (OM.P17) →'),
+                                           ('OM.P02', 'Assess a proposed change →')]:
                             url = page.href_for(label)
                             self.assertEqual('/unit/' + uid, urlsplit(url).path)
                             self.assertEqual({'publication': ['AOM.Library'], 'snapshot': [self.snapshot]},
@@ -344,6 +359,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
                             read = self.html(await web.get(url))
                             self.assertEqual(self.source(uid), ''.join(read.canonical))
                     else:
+                        self.assertIn('<h2>Start with your situation</h2>', response.text)
                         starts = [
                             ('OM.G04:start-observation', 'Describe what is happening'),
                             ('OM.G04:start-proposed-change', 'Check a proposed change'),
@@ -474,7 +490,7 @@ class InformationHostingTests(unittest.IsolatedAsyncioTestCase):
             sections = [url for url in page.links if urlsplit(url).path.startswith('/unit/OM.P02:')]
             self.assertTrue(sections)
             self.assertIn('Connected contributions', response.text)
-            self.assertIn('Needed result:', response.text)
+            self.assertIn('Result passed forward:', response.text)
             self.assertIn('Reuse or stop:', response.text)
             self.assertIn('Sources and attribution', response.text)
             self.assertIn('Select a Method and Prepare the Next Step (OM.P16)', response.text)

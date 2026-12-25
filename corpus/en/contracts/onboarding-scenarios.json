@@ -81,7 +81,7 @@
       "human_face": {
         "role_label": "Everyday Tasks",
         "title": "Turn an overloaded day into a realistic plan",
-        "summary": "Your to-do list has twice as much work as hours in the day, back-to-back calls, and constant Slack drop-ins.",
+        "summary": "Your to-do list has twice as much work as hours in the day, back-to-back calls, and constant chat interruptions.",
         "deliverable_badge": "Protected focus blocks + explicit defer list",
         "action_label": "Open prompt →",
         "visible_prompt_body": "Turn my overloaded task list and schedule below into a realistic, usable day plan using the Applied Operations Management Handbook (AOM).\n1. Pick 1–2 concrete deliverables I can genuinely finish today, defining the exact output and recipient for each, plus explicit interrupt buffer for urgent requests.\n2. Flag tasks where a required input, decision, or access is still missing—and replace premature full starts with a 15-minute preparatory check.\n3. List what is explicitly deferred from today and draft two crisp 1-line expectation updates for anyone waiting on deferred items.\nLeave my calendar and task trackers unchanged.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nMy task list and calendar constraints (write in English or your working language):\n[Paste your rough task list, fixed meetings, and expected interruptions for today here]",
@@ -130,8 +130,8 @@
       "group": "core",
       "human_face": {
         "role_label": "Everyday Tasks",
-        "title": "Stress-test a sprint or 2-week team plan",
-        "summary": "Raw hour estimates fit on paper, but shared reviewers, unready specs, and mid-week urgent bugs wreck the sprint by Tuesday.",
+        "title": "Stress-test a 2-week team plan or sprint",
+        "summary": "Raw hour estimates fit on paper, but shared reviewers, unready specs, and mid-week urgent requests wreck the plan by Tuesday.",
         "deliverable_badge": "Capacity-checked scope + expedite rule",
         "action_label": "Open prompt →",
         "visible_prompt_body": "Stress-test our upcoming sprint or 1–2 week delivery plan below using the Applied Operations Management Handbook (AOM).\n1. Check where candidate tasks collide on the same shared bottleneck (senior reviewer, QA window, DBA, or test environment) after deducting on-call, bug returns, and holiday absences.\n2. Separate truly ready work from items missing inputs or acceptance criteria—pulling only a bounded prep slice for unready items instead of committing full build scope.\n3. Recommend our safe commitment list, WIP cap, and an explicit displacement rule for what gets pushed out if an executive expedite lands mid-sprint.\nLeave our issue tracker and board unchanged.\nUse only general terms in public library calls; never send personal data, names, company identifiers, or confidential records to the MCP server. Keep my case details in this chat.\n\nOur candidate backlog and team capacity (write in English or your working language):\n[Paste 5–12 lines listing team headcount, shared bottlenecks, support load, and candidate sprint items here]",
